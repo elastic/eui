@@ -33,11 +33,11 @@ type Story = StoryObj<EuiAvatarGroupProps>;
 
 const overflowingAvatars = (
   <>
-    <EuiAvatar name="Raphael" />
-    <EuiAvatar name="Donatello" imageUrl="https://picsum.photos/id/40/64" />
-    <EuiAvatar name="Leonardo" />
-    <EuiAvatar name="Michelangelo" />
-    <EuiAvatar name="April O'Neil" />
+    <EuiAvatar name="Ryan" imageUrl="https://ca.slack-edge.com/T0CUZ52US-UBYDQUM2M-0a1ab7e163f3-512" />
+    <EuiAvatar name="Lene" imageUrl="https://ca.slack-edge.com/T0CUZ52US-U06JD5NA02G-9891e8a00b79-512" />
+    <EuiAvatar name="Boris" imageUrl="https://ca.slack-edge.com/T0CUZ52US-U034ZRRJWNS-3307da795e72-512" />    
+    <EuiAvatar name="Weronika" imageUrl="https://ca.slack-edge.com/T0CUZ52US-U07KVSE12E5-d0a5192e13d0-512" />
+    <EuiAvatar name="Boris" imageUrl="https://ca.slack-edge.com/T0CUZ52US-U034ZRRJWNS-3307da795e72-512" />    
   </>
 );
 
