@@ -24,9 +24,11 @@ const source = `---
 title: Button
 description: "Button guidance."
 navigation_title: "Button"
-public_path: /docs/components/navigation/buttons/button/
+public_path: /docs/components/button/
 codex_path: components/button.md
-website_partial: packages/website/docs/button.generated.mdx
+website_path: packages/website/docs/components/button.mdx
+website_slug: /components/button
+api_import: "@elastic/eui-docgen/dist/components/button"
 ---
 
 # Button
@@ -101,12 +103,16 @@ test('transforms stories and API references for each renderer', () => {
   );
   assert.match(
     codex,
-    /https:\/\/eui\.elastic\.co\/docs\/components\/navigation\/buttons\/button\/#props/
+    /https:\/\/eui\.elastic\.co\/docs\/components\/button\/#props/
   );
   assert.doesNotMatch(codex, /eui-story|eui-api/);
-  assert.match(website, /<StorybookLink id="navigation-euibutton--playground"/);
-  assert.match(website, /\[View the generated Button API tables]\(#props\)/);
-  assert.doesNotMatch(website, /^# Button$/m);
+  assert.match(
+    website,
+    /<StorybookEmbed id="navigation-euibutton--playground" label="Button playground"/
+  );
+  assert.match(website, /<PropTable definition={docgen.EuiButton} \/>/);
+  assert.match(website, /^# Button$/m);
+  assert.match(website, /slug: "\/components\/button"/);
 });
 
 test('rejects unknown stories and broken relative links', () => {
@@ -146,7 +152,7 @@ test('generates disposable Codex and website output and detects staleness', () =
   const docsetPath = path.join(fixtureRoot, 'docs-codex/docset.yml');
   const websitePath = path.join(
     fixtureRoot,
-    'packages/website/docs/button.generated.mdx'
+    'packages/website/docs/components/button.mdx'
   );
 
   assert.match(fs.readFileSync(codexPath, 'utf8'), /GENERATED FILE/);

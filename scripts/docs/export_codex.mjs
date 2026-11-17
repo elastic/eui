@@ -11,7 +11,9 @@ const REQUIRED_METADATA = [
   'navigation_title',
   'public_path',
   'codex_path',
-  'website_partial',
+  'website_path',
+  'website_slug',
+  'api_import',
 ];
 
 const normalizePath = (value) => value.split(path.sep).join('/');
@@ -189,20 +191,29 @@ ${output}
 };
 
 export const toWebsiteMdx = ({ body, metadata }) => {
-  let output = body.replace(/^# .+\n+/, '');
+  let output = body;
   output = replaceStories(
     output,
-    ({ id, label }) =>
-      `**Interactive example:** ${label}\n\n<StorybookLink id="${id}" />`
+    ({ id, label }) => `<StorybookEmbed id="${id}" label="${label}" />`
   );
-  output = replaceApi(
-    output,
-    () => `[View the generated Button API tables](#props).`
+  output = replaceApi(output, (components) =>
+    components
+      .map(
+        (component) => `<PropTable definition={docgen.${component.trim()}} />`
+      )
+      .join('\n')
   );
 
-  return `${GENERATED_NOTICE}
+  return `---
+title: "${metadata.title}"
+description: "${metadata.description}"
+slug: "${metadata.website_slug}"
+---
 
-import { StorybookLink } from '@site/src/components';
+${GENERATED_NOTICE}
+
+import { StorybookEmbed } from '@site/src/components';
+import docgen from '${metadata.api_import}';
 
 ${output}
 `;
@@ -275,7 +286,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
     writeOrCheck({
       outputPath: assertSafeOutputPath(
         repoRoot,
-        document.metadata.website_partial
+        document.metadata.website_path
       ),
       content: toWebsiteMdx(document),
       check,
