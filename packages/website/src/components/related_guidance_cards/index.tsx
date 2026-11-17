@@ -14,7 +14,16 @@ export const RelatedGuidanceCards = ({
   <EuiFlexGrid columns={2}>
     {items.map(({ title, description, href }) => (
       <EuiFlexItem key={href}>
-        <EuiCard title={title} description={description} href={href} />
+        <EuiCard
+          layout="horizontal"
+          title={title}
+          titleElement="h3"
+          titleSize="xs"
+          description={description}
+          href={href}
+          hasBorder
+          paddingSize="m"
+        />
       </EuiFlexItem>
     ))}
   </EuiFlexGrid>
