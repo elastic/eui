@@ -13,7 +13,13 @@ const REQUIRED_METADATA = [
   'codex_path',
   'website_path',
   'website_slug',
-  'api_import',
+];
+const REQUIRED_SECTIONS = [
+  'Types',
+  'Usage',
+  'Guidelines',
+  'API',
+  'Related guidance',
 ];
 
 const normalizePath = (value) => value.split(path.sep).join('/');
@@ -140,8 +146,21 @@ export const validateDocument = ({ body, metadata, sourcePath, storyIds }) => {
     }
   }
 
-  if (!/<!--\s*eui-api\s+components="[^"]+"\s*-->/.test(body)) {
+  if (!/<!--\s*eui-api\s+definitions="[^"]+"\s*-->/.test(body)) {
     throw new Error(`${sourcePath}: missing eui-api reference`);
+  }
+
+  let previousSectionIndex = -1;
+  for (const section of REQUIRED_SECTIONS) {
+    const sectionIndex = body.indexOf(`## ${section}`);
+    if (sectionIndex === -1 || sectionIndex < previousSectionIndex) {
+      throw new Error(
+        `${sourcePath}: expected component page sections in order: ${REQUIRED_SECTIONS.join(
+          ', '
+        )}`
+      );
+    }
+    previousSectionIndex = sectionIndex;
   }
 
   if (!metadata.public_path.startsWith('/docs/')) {
@@ -161,23 +180,46 @@ const replaceStories = (body, renderStory) =>
 
 const replaceApi = (body, renderApi) =>
   body.replace(
-    /<!--\s*eui-api\s+components="([^"]+)"\s*-->/g,
-    (_, components) => renderApi(components.split(','))
+    /<!--\s*eui-api\s+definitions="([^"]+)"\s*-->/g,
+    (_, definitions) =>
+      renderApi(
+        definitions.split(',').map((definition) => {
+          const [displayName, typeName] = definition.split(':');
+          return { displayName, typeName };
+        })
+      )
   );
 
-export const toCodexMarkdown = ({ body, metadata }) => {
+const replaceRelated = (body, renderRelated) =>
+  body.replace(/<!--\s*eui-related\s+paths="([^"]+)"\s*-->/g, (_, paths) =>
+    renderRelated(paths.split(','))
+  );
+
+export const toCodexMarkdown = (
+  { body, metadata },
+  relatedPages = new Map()
+) => {
   let output = replaceStories(body, ({ id, label }) => {
     const storyUrl = `${STORYBOOK_BASE_URL}/index.html?path=/story/${encodeURIComponent(
       id
     )}`;
     return `**Interactive example:** [${label}](${storyUrl})`;
   });
-  output = replaceApi(output, (components) => {
-    const apiUrl = `${PUBLIC_SITE_URL}${metadata.public_path}#props`;
-    return `API details for ${components
-      .map((component) => `\`${component.trim()}\``)
+  output = replaceApi(output, (definitions) => {
+    const apiUrl = `${PUBLIC_SITE_URL}${metadata.public_path}#api`;
+    return `API details for ${definitions
+      .map(({ displayName }) => `\`${displayName.trim()}\``)
       .join(', ')} are available in the [public EUI API tables](${apiUrl}).`;
   });
+  output = replaceRelated(output, (paths) =>
+    paths
+      .map((relatedPath) => {
+        const page = relatedPages.get(relatedPath);
+        if (!page) throw new Error(`Related page not found: ${relatedPath}`);
+        return `- [${page.title}](${PUBLIC_SITE_URL}${relatedPath}) — ${page.description}`;
+      })
+      .join('\n')
+  );
 
   return `---
 description: "${metadata.description}"
@@ -190,19 +232,31 @@ ${output}
 `;
 };
 
-export const toWebsiteMdx = ({ body, metadata }) => {
+export const toWebsiteMdx = ({ body, metadata }, relatedPages = new Map()) => {
   let output = body;
   output = replaceStories(
     output,
-    ({ id, label }) => `<StorybookEmbed id="${id}" label="${label}" />`
+    ({ id, label, controls }) =>
+      `<StorybookEmbed id="${id}" label="${label}"${
+        controls === 'true' ? ' controls' : ''
+      } />`
   );
-  output = replaceApi(output, (components) =>
-    components
+  output = replaceApi(output, (definitions) =>
+    definitions
       .map(
-        (component) => `<PropTable definition={docgen.${component.trim()}} />`
+        ({ displayName, typeName }) =>
+          `<TypeDocPropTable displayName="${displayName.trim()}" typeName="${typeName.trim()}" />`
       )
       .join('\n')
   );
+  output = replaceRelated(output, (paths) => {
+    const items = paths.map((relatedPath) => {
+      const page = relatedPages.get(relatedPath);
+      if (!page) throw new Error(`Related page not found: ${relatedPath}`);
+      return { ...page, href: relatedPath };
+    });
+    return `<RelatedGuidanceCards items={${JSON.stringify(items)}} />`;
+  });
 
   return `---
 title: "${metadata.title}"
@@ -212,8 +266,7 @@ slug: "${metadata.website_slug}"
 
 ${GENERATED_NOTICE}
 
-import { StorybookEmbed } from '@site/src/components';
-import docgen from '${metadata.api_import}';
+import { RelatedGuidanceCards, StorybookEmbed, TypeDocPropTable } from '@site/src/components';
 
 ${output}
 `;
@@ -257,6 +310,34 @@ const writeOrCheck = ({ outputPath, content, check }) => {
   fs.writeFileSync(outputPath, content);
 };
 
+export const discoverRelatedPages = (repoRoot) => {
+  const docsRoot = path.join(repoRoot, 'packages/website/docs');
+  const pages = new Map();
+
+  for (const filePath of walk(docsRoot).filter((candidate) =>
+    candidate.endsWith('.mdx')
+  )) {
+    const content = fs.readFileSync(filePath, 'utf8');
+    const frontmatter = content.match(/^---\n([\s\S]*?)\n---\n?/)?.[1] ?? '';
+    const getValue = (key) =>
+      frontmatter
+        .match(new RegExp(`^${key}:\\s*(.+)$`, 'm'))?.[1]
+        ?.trim()
+        .replace(/^['"]|['"]$/g, '');
+    const title = getValue('title') ?? content.match(/^#\s+(.+)$/m)?.[1];
+    const description = getValue('description');
+    if (!title || !description) continue;
+
+    const relativePath = normalizePath(path.relative(docsRoot, filePath))
+      .replace(/\.mdx$/, '')
+      .replace(/\/index$/, '');
+    const route = `/docs/${relativePath}/`;
+    pages.set(route, { title, description });
+  }
+
+  return pages;
+};
+
 export const generatePrototype = ({ repoRoot, check = false }) => {
   const sourcePaths = discoverDocs(repoRoot);
   if (sourcePaths.length === 0) {
@@ -273,6 +354,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
     return { ...document, sourcePath };
   });
 
+  const relatedPages = discoverRelatedPages(repoRoot);
   const codexRoot = path.join(repoRoot, 'docs-codex');
   for (const document of documents) {
     writeOrCheck({
@@ -280,7 +362,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
         path.join(codexRoot, 'generated'),
         document.metadata.codex_path
       ),
-      content: toCodexMarkdown(document),
+      content: toCodexMarkdown(document, relatedPages),
       check,
     });
     writeOrCheck({
@@ -288,7 +370,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
         repoRoot,
         document.metadata.website_path
       ),
-      content: toWebsiteMdx(document),
+      content: toWebsiteMdx(document, relatedPages),
       check,
     });
   }

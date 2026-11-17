@@ -28,16 +28,31 @@ public_path: /docs/components/button/
 codex_path: components/button.md
 website_path: packages/website/docs/components/button.mdx
 website_slug: /components/button
-api_import: "@elastic/eui-docgen/dist/components/button"
 ---
 
 # Button
 
 Use a button.
 
-<!-- eui-story id="navigation-euibutton--playground" label="Button playground" -->
+## Types
 
-<!-- eui-api components="EuiButton" -->
+<!-- eui-story id="navigation-euibutton--documentation" label="Button playground" controls="true" -->
+
+## Usage
+
+Usage.
+
+## Guidelines
+
+Guidelines.
+
+## API
+
+<!-- eui-api definitions="EuiButton:EuiButtonProps" -->
+
+## Related guidance
+
+<!-- eui-related paths="/docs/patterns/save-buttons/" -->
 `;
 
 const createFixture = () => {
@@ -54,7 +69,22 @@ const createFixture = () => {
     path.join(componentDirectory, 'button.stories.tsx'),
     `const meta = { title: 'Navigation/EuiButton' };
 export default meta;
-export const Playground: Story = {};
+export const Documentation: Story = {};
+`
+  );
+  const relatedDirectory = path.join(
+    fixtureRoot,
+    'packages/website/docs/patterns'
+  );
+  fs.mkdirSync(relatedDirectory, { recursive: true });
+  fs.writeFileSync(
+    path.join(relatedDirectory, 'save-buttons.mdx'),
+    `---
+title: Save buttons
+description: Save action guidance.
+---
+
+# Save buttons
 `
   );
   return fixtureRoot;
@@ -73,7 +103,7 @@ test('discovers colocated documentation sources only', () => {
   );
 });
 
-test('validates the Button pilot against existing stable story IDs', () => {
+test('validates the Button page against existing stable story IDs', () => {
   const sourcePath = path.join(
     repoRoot,
     'packages/eui/src/components/button/button.docs.md'
@@ -84,9 +114,9 @@ test('validates the Button pilot against existing stable story IDs', () => {
   );
   const storyIds = discoverStoryIds(repoRoot);
 
-  assert.ok(storyIds.has('navigation-euibutton--playground'));
-  assert.ok(storyIds.has('navigation-euibuttonempty--playground'));
-  assert.ok(storyIds.has('navigation-euibuttonicon--playground'));
+  assert.ok(storyIds.has('navigation-euibutton--documentation'));
+  assert.ok(storyIds.has('navigation-euibuttonempty--documentation'));
+  assert.ok(storyIds.has('navigation-euibuttonicon--documentation'));
   assert.doesNotThrow(() =>
     validateDocument({ ...document, sourcePath, storyIds })
   );
@@ -94,23 +124,33 @@ test('validates the Button pilot against existing stable story IDs', () => {
 
 test('transforms stories and API references for each renderer', () => {
   const document = parseDocument(source);
-  const codex = toCodexMarkdown(document);
-  const website = toWebsiteMdx(document);
+  const relatedPages = new Map([
+    [
+      '/docs/patterns/save-buttons/',
+      { title: 'Save buttons', description: 'Save action guidance.' },
+    ],
+  ]);
+  const codex = toCodexMarkdown(document, relatedPages);
+  const website = toWebsiteMdx(document, relatedPages);
 
   assert.match(
     codex,
-    /https:\/\/eui\.elastic\.co\/storybook\/index\.html\?path=\/story\/navigation-euibutton--playground/
+    /https:\/\/eui\.elastic\.co\/storybook\/index\.html\?path=\/story\/navigation-euibutton--documentation/
   );
   assert.match(
     codex,
-    /https:\/\/eui\.elastic\.co\/docs\/components\/button\/#props/
+    /https:\/\/eui\.elastic\.co\/docs\/components\/button\/#api/
   );
   assert.doesNotMatch(codex, /eui-story|eui-api/);
   assert.match(
     website,
-    /<StorybookEmbed id="navigation-euibutton--playground" label="Button playground"/
+    /<StorybookEmbed id="navigation-euibutton--documentation" label="Button playground" controls/
   );
-  assert.match(website, /<PropTable definition={docgen.EuiButton} \/>/);
+  assert.match(
+    website,
+    /<TypeDocPropTable displayName="EuiButton" typeName="EuiButtonProps" \/>/
+  );
+  assert.match(website, /<RelatedGuidanceCards items=/);
   assert.match(website, /^# Button$/m);
   assert.match(website, /slug: "\/components\/button"/);
 });
@@ -135,7 +175,7 @@ test('rejects unknown stories and broken relative links', () => {
         ...document,
         body: `${document.body}\n[Missing](missing.md)`,
         sourcePath,
-        storyIds: new Set(['navigation-euibutton--playground']),
+        storyIds: new Set(['navigation-euibutton--documentation']),
       }),
     /broken relative link/
   );

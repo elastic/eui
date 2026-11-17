@@ -5,8 +5,9 @@
   "scripts": {
     "clear": "rimraf dist/ lib/",
     "generate": "ts-node src/main.ts",
-    "build": "tsc && yarn generate && yarn typedoc",
-    "typedoc": "typedoc"
+    "build": "tsc && yarn generate && yarn typedoc && yarn typedoc:docs",
+    "typedoc": "typedoc",
+    "typedoc:docs": "typedoc --options typedoc.docs.json"
   },
   "repository": {
     "type": "git",

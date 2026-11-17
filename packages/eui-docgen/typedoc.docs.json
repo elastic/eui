@@ -1,0 +1,19 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "tsconfig": "../eui/tsconfig.json",
+  "entryPoints": ["../eui/src/components"],
+  "entryPointStrategy": "expand",
+  "outputs": [
+    {
+      "name": "json",
+      "path": "dist/docs-types.json"
+    }
+  ],
+  "exclude": [
+    "**/node_modules/**",
+    "**/*.test.*",
+    "**/*.spec.*",
+    "**/*.stories.*",
+    "**/__snapshots__/**"
+  ]
+}
