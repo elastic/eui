@@ -1,0 +1,317 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const GENERATED_NOTICE = '<!-- GENERATED FILE. DO NOT EDIT. -->';
+const STORYBOOK_BASE_URL = 'https://eui.elastic.co/storybook';
+const PUBLIC_SITE_URL = 'https://eui.elastic.co';
+const REQUIRED_METADATA = [
+  'title',
+  'description',
+  'navigation_title',
+  'public_path',
+  'codex_path',
+  'website_partial',
+];
+
+const normalizePath = (value) => value.split(path.sep).join('/');
+
+const parseAttributes = (value) =>
+  Object.fromEntries(
+    [...value.matchAll(/([a-z_]+)="([^"]+)"/g)].map((match) => [
+      match[1],
+      match[2],
+    ])
+  );
+
+export const parseDocument = (content, sourcePath = 'document') => {
+  const frontmatterMatch = content.match(/^---\n([\s\S]*?)\n---\n?/);
+  if (!frontmatterMatch) {
+    throw new Error(`${sourcePath}: missing YAML frontmatter`);
+  }
+
+  const metadata = {};
+  for (const line of frontmatterMatch[1].split('\n')) {
+    const separator = line.indexOf(':');
+    if (separator === -1) continue;
+    metadata[line.slice(0, separator).trim()] = line
+      .slice(separator + 1)
+      .trim()
+      .replace(/^['"]|['"]$/g, '');
+  }
+
+  for (const key of REQUIRED_METADATA) {
+    if (!metadata[key]) {
+      throw new Error(`${sourcePath}: missing required metadata "${key}"`);
+    }
+  }
+
+  const body = content.slice(frontmatterMatch[0].length).trim();
+  if (!body.startsWith(`# ${metadata.title}\n`)) {
+    throw new Error(`${sourcePath}: expected one H1 matching title`);
+  }
+  if ((body.match(/^# /gm) ?? []).length !== 1) {
+    throw new Error(`${sourcePath}: expected exactly one H1`);
+  }
+
+  return { metadata, body };
+};
+
+const walk = (directory) => {
+  if (!fs.existsSync(directory)) return [];
+
+  return fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const entryPath = path.join(directory, entry.name);
+    return entry.isDirectory() ? walk(entryPath) : [entryPath];
+  });
+};
+
+export const discoverDocs = (repoRoot) =>
+  walk(path.join(repoRoot, 'packages/eui/src/components'))
+    .filter((filePath) => filePath.endsWith('.docs.md'))
+    .sort();
+
+const storySlug = (value) =>
+  value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+
+export const discoverStoryIds = (repoRoot) => {
+  const storyIds = new Set();
+  const storyFiles = walk(
+    path.join(repoRoot, 'packages/eui/src/components')
+  ).filter((filePath) => filePath.endsWith('.stories.tsx'));
+
+  for (const storyFile of storyFiles) {
+    const content = fs.readFileSync(storyFile, 'utf8');
+    const title = content.match(/\btitle:\s*['"]([^'"]+)['"]/)?.[1];
+    if (!title) continue;
+
+    for (const match of content.matchAll(
+      /\bexport\s+const\s+([A-Za-z0-9_]+)\s*:/g
+    )) {
+      storyIds.add(`${storySlug(title)}--${storySlug(match[1])}`);
+    }
+  }
+
+  return storyIds;
+};
+
+export const extractStoryReferences = (body) =>
+  [...body.matchAll(/<!--\s*eui-story\s+([^>]+?)\s*-->/g)].map((match) => {
+    const attributes = parseAttributes(match[1]);
+    if (!attributes.id || !attributes.label) {
+      throw new Error('Story references require "id" and "label"');
+    }
+    return attributes;
+  });
+
+const extractMarkdownLinks = (body) =>
+  [...body.matchAll(/!?\[[^\]]*]\(([^)\s]+)(?:\s+"[^"]*")?\)/g)].map(
+    (match) => match[1]
+  );
+
+export const validateLinks = ({ body, sourcePath }) => {
+  for (const link of extractMarkdownLinks(body)) {
+    if (link.startsWith('#')) continue;
+    if (/^https?:\/\//.test(link)) {
+      new URL(link);
+      continue;
+    }
+
+    const targetPath = path.resolve(
+      path.dirname(sourcePath),
+      link.split('#')[0]
+    );
+    if (!fs.existsSync(targetPath)) {
+      throw new Error(`${sourcePath}: broken relative link "${link}"`);
+    }
+  }
+};
+
+export const validateDocument = ({ body, metadata, sourcePath, storyIds }) => {
+  for (const { id } of extractStoryReferences(body)) {
+    if (!storyIds.has(id)) {
+      throw new Error(`${sourcePath}: unknown Storybook story "${id}"`);
+    }
+  }
+
+  if (!/<!--\s*eui-api\s+components="[^"]+"\s*-->/.test(body)) {
+    throw new Error(`${sourcePath}: missing eui-api reference`);
+  }
+
+  if (!metadata.public_path.startsWith('/docs/')) {
+    throw new Error(`${sourcePath}: public_path must preserve a /docs/ route`);
+  }
+  if (path.isAbsolute(metadata.codex_path)) {
+    throw new Error(`${sourcePath}: codex_path must be relative`);
+  }
+
+  validateLinks({ body, sourcePath });
+};
+
+const replaceStories = (body, renderStory) =>
+  body.replace(/<!--\s*eui-story\s+([^>]+?)\s*-->/g, (_, attributeSource) =>
+    renderStory(parseAttributes(attributeSource))
+  );
+
+const replaceApi = (body, renderApi) =>
+  body.replace(
+    /<!--\s*eui-api\s+components="([^"]+)"\s*-->/g,
+    (_, components) => renderApi(components.split(','))
+  );
+
+export const toCodexMarkdown = ({ body, metadata }) => {
+  let output = replaceStories(body, ({ id, label }) => {
+    const storyUrl = `${STORYBOOK_BASE_URL}/index.html?path=/story/${encodeURIComponent(
+      id
+    )}`;
+    return `**Interactive example:** [${label}](${storyUrl})`;
+  });
+  output = replaceApi(output, (components) => {
+    const apiUrl = `${PUBLIC_SITE_URL}${metadata.public_path}#props`;
+    return `API details for ${components
+      .map((component) => `\`${component.trim()}\``)
+      .join(', ')} are available in the [public EUI API tables](${apiUrl}).`;
+  });
+
+  return `---
+description: "${metadata.description}"
+navigation_title: "${metadata.navigation_title}"
+---
+
+${GENERATED_NOTICE}
+
+${output}
+`;
+};
+
+export const toWebsiteMdx = ({ body, metadata }) => {
+  let output = body.replace(/^# .+\n+/, '');
+  output = replaceStories(
+    output,
+    ({ id, label }) =>
+      `**Interactive example:** ${label}\n\n<StorybookLink id="${id}" />`
+  );
+  output = replaceApi(
+    output,
+    () => `[View the generated Button API tables](#props).`
+  );
+
+  return `${GENERATED_NOTICE}
+
+import { StorybookLink } from '@site/src/components';
+
+${output}
+`;
+};
+
+export const createDocset = (documents) => `# GENERATED FILE. DO NOT EDIT.
+project: 'Elastic UI'
+registry: internal
+toc:
+${documents
+  .map(({ metadata }) => `  - file: generated/${metadata.codex_path}`)
+  .join('\n')}
+`;
+
+const assertSafeOutputPath = (baseDirectory, relativePath) => {
+  const outputPath = path.resolve(baseDirectory, relativePath);
+  const relativeOutputPath = path.relative(baseDirectory, outputPath);
+  if (
+    relativeOutputPath.startsWith(`..${path.sep}`) ||
+    path.isAbsolute(relativeOutputPath)
+  ) {
+    throw new Error(`Output escapes generated directory: ${relativePath}`);
+  }
+  return outputPath;
+};
+
+const writeOrCheck = ({ outputPath, content, check }) => {
+  if (check) {
+    const existing = fs.existsSync(outputPath)
+      ? fs.readFileSync(outputPath, 'utf8')
+      : undefined;
+    if (existing !== content) {
+      throw new Error(
+        `${normalizePath(outputPath)} is stale; run docs:prototype:generate`
+      );
+    }
+    return;
+  }
+
+  fs.mkdirSync(path.dirname(outputPath), { recursive: true });
+  fs.writeFileSync(outputPath, content);
+};
+
+export const generatePrototype = ({ repoRoot, check = false }) => {
+  const sourcePaths = discoverDocs(repoRoot);
+  if (sourcePaths.length === 0) {
+    throw new Error('No colocated *.docs.md sources found');
+  }
+
+  const storyIds = discoverStoryIds(repoRoot);
+  const documents = sourcePaths.map((sourcePath) => {
+    const document = parseDocument(
+      fs.readFileSync(sourcePath, 'utf8'),
+      normalizePath(path.relative(repoRoot, sourcePath))
+    );
+    validateDocument({ ...document, sourcePath, storyIds });
+    return { ...document, sourcePath };
+  });
+
+  const codexRoot = path.join(repoRoot, 'docs-codex');
+  for (const document of documents) {
+    writeOrCheck({
+      outputPath: assertSafeOutputPath(
+        path.join(codexRoot, 'generated'),
+        document.metadata.codex_path
+      ),
+      content: toCodexMarkdown(document),
+      check,
+    });
+    writeOrCheck({
+      outputPath: assertSafeOutputPath(
+        repoRoot,
+        document.metadata.website_partial
+      ),
+      content: toWebsiteMdx(document),
+      check,
+    });
+  }
+
+  writeOrCheck({
+    outputPath: path.join(codexRoot, 'docset.yml'),
+    content: createDocset(documents),
+    check,
+  });
+
+  return documents;
+};
+
+const isMain =
+  process.argv[1] &&
+  path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+
+if (isMain) {
+  const repoRoot = path.resolve(
+    path.dirname(fileURLToPath(import.meta.url)),
+    '../..'
+  );
+  try {
+    const documents = generatePrototype({
+      repoRoot,
+      check: process.argv.includes('--check'),
+    });
+    console.log(
+      `${process.argv.includes('--check') ? 'Validated' : 'Generated'} ${
+        documents.length
+      } colocated documentation source(s).`
+    );
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

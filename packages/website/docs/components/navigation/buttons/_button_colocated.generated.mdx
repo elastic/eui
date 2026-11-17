@@ -1,0 +1,52 @@
+<!-- GENERATED FILE. DO NOT EDIT. -->
+
+import { StorybookLink } from '@site/src/components';
+
+Buttons trigger actions. Use `EuiButton` for primary and secondary actions, `EuiButtonEmpty` for lower-prominence actions, and `EuiButtonIcon` only when a familiar icon communicates the action without visible text.
+
+## Choose a button
+
+- Use one filled `EuiButton` for the primary action in a layout.
+- Use an unfilled `EuiButton` for a secondary action.
+- Use `EuiButtonEmpty` for tertiary actions such as cancel, close, filter, or refresh.
+- Use `EuiButtonIcon` for compact, universally understood actions. Give it an `aria-label` and wrap it in `EuiToolTip`.
+- Use `EuiLink` instead when navigating through text.
+
+## Interactive examples
+
+The Storybook playgrounds are the canonical executable examples. Use their controls to inspect colors, sizes, icons, loading, selected, and disabled states.
+
+### Regular button
+
+**Interactive example:** EuiButton playground
+
+<StorybookLink id="navigation-euibutton--playground" />
+
+### Empty button
+
+**Interactive example:** EuiButtonEmpty playground
+
+<StorybookLink id="navigation-euibuttonempty--playground" />
+
+### Icon button
+
+**Interactive example:** EuiButtonIcon playground
+
+<StorybookLink id="navigation-euibuttonicon--playground" />
+
+## Accessibility
+
+Button labels should describe the action, generally with a verb and an object such as “Create dashboard.” Do not rely on color alone to communicate meaning.
+
+Icon-only buttons require an `aria-label`. Add an `EuiToolTip` for sighted users, and set `disableScreenReaderOutput` when the tooltip repeats the accessible label.
+
+Native disabled buttons cannot receive focus. Use `hasAriaDisabled` only when a disabled action must remain focusable to expose supporting context.
+
+## API reference
+
+[View the generated Button API tables](#props).
+
+## Related guidance
+
+- [Save button patterns](https://eui.elastic.co/docs/patterns/save-buttons/)
+- [Tooltip](https://eui.elastic.co/docs/components/display/tooltip/)

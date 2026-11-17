@@ -1,0 +1,5 @@
+# GENERATED FILE. DO NOT EDIT.
+project: 'Elastic UI'
+registry: internal
+toc:
+  - file: generated/components/button.md
