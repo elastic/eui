@@ -12,10 +12,12 @@ import React, {
   useContext,
   useRef,
   useState,
+  type ForwardRefExoticComponent,
   type HTMLAttributes,
   type KeyboardEvent,
   type ReactElement,
   type ReactNode,
+  type RefAttributes,
 } from 'react';
 import classNames from 'classnames';
 
@@ -305,7 +307,8 @@ const _EuiTreeView = forwardRef<HTMLUListElement, CommonTreeProps>(
                     }
                   >
                     {isNodeExpanded && (
-                      <EuiTreeView
+                      // eslint-disable-next-line react/jsx-pascal-case
+                      <_EuiTreeView
                         items={node.children}
                         display={display}
                         showExpansionArrows={showExpansionArrows}
@@ -328,6 +331,9 @@ _EuiTreeView.displayName = 'EuiTreeView';
 /**
  * @see {@link https://eui.elastic.co/docs/components/navigation/tree-view/|EuiTreeView documentation}
  */
-export const EuiTreeView = Object.assign(_EuiTreeView, {
-  Item: EuiTreeViewItem,
-});
+export const EuiTreeView = Object.assign(
+  _EuiTreeView as ForwardRefExoticComponent<
+    EuiTreeViewProps & RefAttributes<HTMLUListElement>
+  >,
+  { Item: EuiTreeViewItem }
+);

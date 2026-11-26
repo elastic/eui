@@ -88,7 +88,9 @@ const getItems = (): Node[] => [
 ];
 
 describe('EuiTreeView', () => {
-  shouldRenderCustomStyles(<EuiTreeView items={getItems()} />);
+  shouldRenderCustomStyles(
+    <EuiTreeView items={getItems()} aria-label="Tree" />
+  );
 
   test('is rendered', () => {
     const { container } = render(

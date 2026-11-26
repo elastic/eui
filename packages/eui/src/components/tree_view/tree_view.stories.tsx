@@ -12,9 +12,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiIcon } from '../icon';
 import { EuiToken } from '../token';
 
-import { EuiTreeView } from './tree_view';
+import { EuiTreeView, EuiTreeViewProps } from './tree_view';
 
-const meta: Meta<typeof EuiTreeView> = {
+const meta: Meta<EuiTreeViewProps> = {
   title: 'Navigation/EuiTreeView/EuiTreeView',
   component: EuiTreeView,
   decorators: [
@@ -49,7 +49,7 @@ const meta: Meta<typeof EuiTreeView> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof EuiTreeView>;
+type Story = StoryObj<EuiTreeViewProps>;
 
 export const Playground: Story = {
   args: {
