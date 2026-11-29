@@ -49,6 +49,18 @@ const meta: Meta<EuiFormControlLayoutProps> = {
   title: 'Forms/EuiForm/EuiFormControlLayout',
   component: EuiFormControlLayout,
   argTypes: {
+    isDropdown: {
+      control: 'radio',
+      // `false` and `true` are passed through as-is, `button` is mapped
+      // to the object API that renders an interactive dropdown button
+      options: [false, true, 'button'],
+      mapping: {
+        button: {
+          'aria-label': 'Toggle options',
+          onClick: action('onDropdownClick'),
+        },
+      },
+    },
     append: {
       control: 'radio',
       options: [undefined, 'icon', 'text'],
@@ -699,7 +711,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: 1;
+                            z-index: ${Number(euiTheme.levels.content) + 1};
                             color: ${euiTheme.colors.textDisabled};
 
                             &:is(:hover, :active) {
@@ -985,7 +997,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: 1;
+                            z-index: ${Number(euiTheme.levels.content) + 1};
                             color: ${euiTheme.colors.textDisabled};
                           `}
                         >
