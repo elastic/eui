@@ -61,6 +61,19 @@ describe('EuiFacetButton', () => {
 
         expect(container.firstChild).toMatchSnapshot();
       });
+
+      it('renders primary notification badge when quantity is provided', () => {
+        const { container } = render(
+          <EuiFacetButton isSelected quantity={6}>
+            Content
+          </EuiFacetButton>
+        );
+
+        expect(
+          container.querySelector('.euiFacetButton__quantity')?.className
+        ).toContain('primary');
+        expect(container.firstChild).toMatchSnapshot();
+      });
     });
 
     describe('quantity', () => {

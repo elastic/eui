@@ -120,6 +120,30 @@ exports[`EuiFacetButton props isSelected is rendered 1`] = `
 </button>
 `;
 
+exports[`EuiFacetButton props isSelected renders primary notification badge when quantity is provided 1`] = `
+<button
+  class="euiFacetButton emotion-euiButtonDisplay-s-euiFacetButton"
+  title="Content"
+  type="button"
+>
+  <span
+    class="emotion-euiButtonDisplayContent"
+  >
+    <span
+      class="euiFacetButton__text emotion-euiFacetButton__text-isSelected"
+      data-text="Content"
+    >
+      Content
+    </span>
+    <span
+      class="euiNotificationBadge euiFacetButton__quantity emotion-euiNotificationBadge-m-primary"
+    >
+      6
+    </span>
+  </span>
+</button>
+`;
+
 exports[`EuiFacetButton props quantity is rendered 1`] = `
 <button
   class="euiFacetButton emotion-euiButtonDisplay-s-euiFacetButton"
