@@ -704,10 +704,15 @@ describe('EuiComboBox', () => {
         expect(input.getBoundingClientRect().right).to.be.at.most(
           contentRight + 1
         );
-        // ... and stays on the first row, instead of wrapping out of view
-        expect(input.getBoundingClientRect().bottom).to.be.at.most(
-          $wrap[0].getBoundingClientRect().bottom + 1
-        );
+        // ... and stays on the first row, level with the +N badge
+        const badge = $wrap[0].querySelector<HTMLElement>(
+          '[data-test-subj="comboBoxCollapsedBadge"]'
+        )!;
+        const center = (el: HTMLElement) => {
+          const rect = el.getBoundingClientRect();
+          return rect.top + rect.height / 2;
+        };
+        expect(Math.abs(center(input) - center(badge))).to.be.at.most(1);
       });
     });
 

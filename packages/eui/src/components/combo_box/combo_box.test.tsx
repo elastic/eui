@@ -280,6 +280,7 @@ describe('EuiComboBox', () => {
       )!;
 
       let controlWidth = 400;
+      let pillWidth = 100;
 
       beforeAll(() => {
         // jsdom has no layout: fake a 400px wide control with 100px pills
@@ -289,11 +290,12 @@ describe('EuiComboBox', () => {
         });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
           configurable: true,
-          get: () => 100,
+          get: () => pillWidth,
         });
       });
       afterEach(() => {
         controlWidth = 400;
+        pillWidth = 100;
       });
       afterAll(() => {
         Object.defineProperty(Element.prototype, 'clientWidth', clientWidth);
@@ -717,13 +719,43 @@ describe('EuiComboBox', () => {
           const hiddenBefore = hidden();
           expect(hiddenBefore).toBeGreaterThan(0);
 
-          // all selections fit now
-          controlWidth = 1000;
+          // the fallback font was wider: with the web font, pills are narrower
+          pillWidth = 40;
           act(() => {
             fonts.dispatchEvent(new Event('loadingdone'));
           });
 
           expect(hidden()).toBeLessThan(hiddenBefore);
+        } finally {
+          delete (document as { fonts?: unknown }).fonts;
+        }
+      });
+
+      it('moves focus to the input when a recount removes the focused badge', () => {
+        const fonts = new EventTarget();
+        Object.defineProperty(document, 'fonts', {
+          value: fonts,
+          configurable: true,
+        });
+
+        try {
+          const { getByTestSubject, queryByTestSubject } = render(
+            <EuiComboBox
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          );
+          getByTestSubject('comboBoxCollapsedBadge').focus();
+          expect(getByTestSubject('comboBoxCollapsedBadge')).toHaveFocus();
+
+          pillWidth = 20;
+          act(() => {
+            fonts.dispatchEvent(new Event('loadingdone'));
+          });
+
+          expect(queryByTestSubject('comboBoxCollapsedBadge')).toBeNull();
+          expect(getByTestSubject('comboBoxSearchInput')).toHaveFocus();
         } finally {
           delete (document as { fonts?: unknown }).fonts;
         }
