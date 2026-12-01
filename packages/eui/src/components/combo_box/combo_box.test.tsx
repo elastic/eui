@@ -290,7 +290,10 @@ describe('EuiComboBox', () => {
         });
         Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
           configurable: true,
-          get: () => pillWidth,
+          get(this: HTMLElement) {
+            // Only the selections change width, not the badge used to measure
+            return this.classList.contains('euiComboBoxPill') ? pillWidth : 100;
+          },
         });
       });
       afterEach(() => {
