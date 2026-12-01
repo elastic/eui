@@ -48,14 +48,16 @@ concurrency:
   cancel-in-progress: false
   queue: max
 permissions:
-  id-token: write # Required for OIDC (Vault ephemeral token)
   contents: read
-  actions: write # Required to dispatch the open-PR workflow
 
 jobs:
   update:
     name: Prepare changes
     runs-on: ubuntu-24.04
+    permissions:
+      id-token: write # Required for OIDC (Vault ephemeral token)
+      contents: read
+      actions: write # Required to dispatch the open-PR workflow
     steps:
       - name: Verify dependencies input
         env:
