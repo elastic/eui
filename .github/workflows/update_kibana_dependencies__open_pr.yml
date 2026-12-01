@@ -287,13 +287,13 @@ jobs:
             **Branch:** `${{ inputs.pr_head }}`
             **Kibana PR:** ${{ needs.open_pr.outputs.pr_url }}
   check_ci_status_1:
-    name: Check CI status - attempt 1/2
+    name: Check CI status - attempt 1/3
     if: >-
       !cancelled() &&
       needs.open_pr.result == 'success' &&
       needs.post_open_pr.result == 'success'
     runs-on: ubuntu-slim
-    environment: delayed-2h
+    environment: delayed-40m
     needs: [open_pr, post_open_pr]
     permissions:
       contents: read # Check out the trusted CI status helper.
@@ -322,15 +322,51 @@ jobs:
         # language=bash
         run: scripts/check_pr_status.sh "$PR_URL" retry
   check_ci_status_2:
-    name: Check CI status - attempt 2/2
+    name: Check CI status - attempt 2/3
     runs-on: ubuntu-slim
-    environment: delayed-2h
+    environment: delayed-40m
     needs: [open_pr, check_ci_status_1]
     if: >-
       !cancelled() &&
       needs.open_pr.result == 'success' &&
       needs.check_ci_status_1.result == 'success' &&
       needs.check_ci_status_1.outputs.pending == 'true'
+    permissions:
+      contents: read # Check out the trusted CI status helper.
+      id-token: write # Fetch the short-lived token used to read Kibana checks.
+    outputs:
+      pending: ${{ steps.check_status.outputs.pending }}
+      buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      # Token cannot be reused in this job because it's short-lived
+      - name: Fetch GitHub token
+        id: ephemeral_token
+        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        with:
+          vault-instance: ci-prod
+          vault-role: token-policy-6becee3e5a43
+      - name: Check status
+        id: check_status
+        env:
+          GH_TOKEN: ${{ steps.ephemeral_token.outputs.token }}
+          PR_URL: ${{ needs.open_pr.outputs.pr_url }}
+        # language=bash
+        run: scripts/check_pr_status.sh "$PR_URL" retry
+  check_ci_status_3:
+    name: Check CI status - attempt 3/3
+    runs-on: ubuntu-slim
+    environment: delayed-40m
+    needs: [open_pr, check_ci_status_2]
+    if: >-
+      !cancelled() &&
+      needs.open_pr.result == 'success' &&
+      needs.check_ci_status_2.result == 'success' &&
+      needs.check_ci_status_2.outputs.pending == 'true'
     permissions:
       contents: read # Check out the trusted CI status helper.
       id-token: write # Fetch the short-lived token used to read Kibana checks.
@@ -362,14 +398,16 @@ jobs:
       contents: read # Check out the trusted comment action.
       pull-requests: write # Update the source EUI PR status comment.
     runs-on: ubuntu-slim
-    needs: [open_pr, check_ci_status_1, check_ci_status_2]
+    needs: [open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3]
     if: |
       !cancelled() &&
       (inputs.source_pr_number || inputs.nightly) &&
       (
         (needs.check_ci_status_1.result == 'success' && needs.check_ci_status_2.result == 'skipped') ||
         (needs.check_ci_status_1.result == 'failure' && needs.check_ci_status_2.result == 'skipped') ||
-        (needs.check_ci_status_2.result != 'skipped')
+        (needs.check_ci_status_2.result == 'success' && needs.check_ci_status_3.result == 'skipped') ||
+        (needs.check_ci_status_2.result == 'failure' && needs.check_ci_status_3.result == 'skipped') ||
+        (needs.check_ci_status_3.result != 'skipped')
       )
     steps:
       - name: Checkout trusted comment action
@@ -385,13 +423,23 @@ jobs:
           PR_HEAD: ${{ inputs.pr_head }}
           CHECK_1_RESULT: ${{ needs.check_ci_status_1.result }}
           CHECK_2_RESULT: ${{ needs.check_ci_status_2.result }}
+          CHECK_3_RESULT: ${{ needs.check_ci_status_3.result }}
           NIGHTLY: ${{ inputs.nightly }}
           EUI_REF: ${{ inputs.eui_ref }}
           EUI_LAST_RELEASE: ${{ inputs.eui_last_release }}
-          BUILDKITE_URL: ${{ needs.check_ci_status_2.result != 'skipped' && needs.check_ci_status_2.outputs.buildkite_url || needs.check_ci_status_1.outputs.buildkite_url }}
+          BUILDKITE_URL: ${{ needs.check_ci_status_3.result != 'skipped' && needs.check_ci_status_3.outputs.buildkite_url || needs.check_ci_status_2.result != 'skipped' && needs.check_ci_status_2.outputs.buildkite_url || needs.check_ci_status_1.outputs.buildkite_url }}
         # language=bash
         run: |
-          if [[ "$CHECK_2_RESULT" == "skipped" && "$CHECK_1_RESULT" != "success" ]] || [[ "$CHECK_2_RESULT" != "success" && "$CHECK_2_RESULT" != "skipped" ]]; then
+          # The result of the last attempt that ran decides the status
+          if [[ "$CHECK_3_RESULT" != "skipped" ]]; then
+            final_result="$CHECK_3_RESULT"
+          elif [[ "$CHECK_2_RESULT" != "skipped" ]]; then
+            final_result="$CHECK_2_RESULT"
+          else
+            final_result="$CHECK_1_RESULT"
+          fi
+
+          if [[ "$final_result" != "success" ]]; then
             status=':broken_heart: Kibana CI failed'
             details='Please check Kibana CI logs for details.'
           else
