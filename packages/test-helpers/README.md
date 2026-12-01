@@ -66,6 +66,7 @@ their own version at runtime.
 | `EuiFieldPasswordObject` | [src/components/form/field_password/README.md](src/components/form/field_password/README.md) |
 | `EuiRadioGroupObject` | [src/components/form/radio/README.md](src/components/form/radio/README.md) |
 | `EuiFilePickerObject` | [src/components/form/file_picker/README.md](src/components/form/file_picker/README.md) |
+| `EuiStepsObject` | [src/components/steps/README.md](src/components/steps/README.md) |
 | `EuiFormRowObject` | [src/components/form/form_row/README.md](src/components/form/form_row/README.md) |
 | `EuiSelectObject` | [src/components/form/select/README.md](src/components/form/select/README.md) |
 | `EuiPopoverObject` | [src/components/popover/README.md](src/components/popover/README.md) |
