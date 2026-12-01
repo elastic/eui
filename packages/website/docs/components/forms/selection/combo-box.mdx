@@ -1239,7 +1239,7 @@ export default () => {
 Use the `selectionDisplay` prop to change how the selections of a combo box with multiple selections are displayed:
 
 - `selectionDisplay="wrap"` (default) lets the selections wrap onto additional rows, so the control grows taller to show every selection.
-- `selectionDisplay="collapse"` keeps the selections on a single row. The last visible selection is truncated to use the remaining space, and selections that don't fit are folded into a `+N` badge. Click the badge, or press <kbd>Enter</kbd> while it is focused, to list and remove the hidden selections.
+- `selectionDisplay="collapse"` keeps the selections on a single row. The last visible selection is truncated to use the remaining space, and selections that don't fit are folded into a `+N` badge. Click the badge, or press <kbd>Enter</kbd> while it is focused, to list and remove the hidden selections. When the combo box is disabled, the badge shows the count but cannot be opened. Use `selectionDisplay="wrap"` if every selection must remain visible.
 
 `prepend` and `append` are also supported on combo boxes with multiple selections. Their content is aligned with the first row, and their dividers stretch across the full height of the control.
 
