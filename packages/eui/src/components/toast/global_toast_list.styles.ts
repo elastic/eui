@@ -96,22 +96,33 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
       }
     `,
     stackItem: {
+      /**
+       * Stays overflow visible. The flat list gives the shadow room in its
+       * padding; this shell must not become a second clipping box.
+       */
       item: css`
         position: absolute;
         transform-origin: bottom center;
+        overflow: visible;
         ${logicalCSS('bottom', 0)}
         ${logicalCSS('left', 0)}
         ${logicalCSS('right', 0)}
-        overflow: hidden;
 
         ${euiCanAnimate} {
           transition: transform ${stackHoverTransition},
             height ${stackHoverTransition}, opacity ${stackHoverTransition};
         }
       `,
-      /* The front card is fully visible, so its badge can sit on the corner. */
-      front: css`
-        overflow: visible;
+      /**
+       * Crops a taller card to the stack slot. The xs shadow is drawn on this
+       * box: an element's own box-shadow is not clipped by its overflow, while
+       * the toast's shadow would be, because the toast is inside the crop.
+       */
+      clip: css`
+        ${logicalCSS('height', '100%')}
+        border-radius: ${euiTheme.border.radius.panel};
+        overflow: hidden;
+        box-shadow: ${euiTheme.shadows.xs.down};
       `,
       measure: css`
         ${logicalCSS('height', 'auto')}
@@ -122,7 +133,10 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
         position: absolute;
         inset-block-start: -${euiTheme.size.s};
         inset-inline-start: -${euiTheme.size.s};
-        z-index: ${Number(euiTheme.levels.content) + 1};
+        /* Above the toast highlight bar, which is levels.content + 2.
+           Named levels jump from content (0) to flyout (1000); this offset
+           only competes inside the toast shell. */
+        z-index: ${Number(euiTheme.levels.content) + 3};
 
         ${euiCanAnimate} {
           /* initial fade-in animation on mount; uses \`animation.normal\` to sync it with the toast animation */

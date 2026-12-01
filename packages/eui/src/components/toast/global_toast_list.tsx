@@ -8,6 +8,7 @@
 
 import React, {
   CSSProperties,
+  FocusEvent as ReactFocusEvent,
   FunctionComponent,
   HTMLAttributes,
   ReactNode,
@@ -82,7 +83,8 @@ export interface EuiGlobalToastListProps extends CommonProps {
    */
   role?: HTMLAttributes<HTMLElement>['role'];
   /**
-   * Renders a notification badge indicating the amount of toasts in the list.
+   * Renders a notification badge with the number of toasts.
+   * Shown only when the list has more than one toast.
    *
    * @default false
    */
@@ -229,10 +231,39 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
     setIsStackExpanded(false);
   }, [resumeDismissTimers]);
 
-  const onFocusIn = useCallback(() => {
-    isScrolledToBottom.current = true;
-    setIsStackExpanded(true);
+  // The front toast is the first tab stop. An older toast is further up the
+  // open stack, so the bottom pin has to let go and that card scrolls into view.
+  const syncScrollToFocusedToast = useCallback((target: EventTarget | null) => {
+    const item =
+      target instanceof Element
+        ? target.closest('[data-test-subj="euiGlobalToastListStackItem"]')
+        : null;
+    if (item == null) {
+      return;
+    }
+    if (item.hasAttribute('data-stack-front')) {
+      isScrolledToBottom.current = true;
+      return;
+    }
+    isScrolledToBottom.current = false;
+    item.scrollIntoView({ block: 'nearest' });
   }, []);
+
+  const onToastFocus = useCallback(
+    (event: ReactFocusEvent<HTMLElement>) => {
+      onMouseEnter();
+      syncScrollToFocusedToast(event.target);
+    },
+    [onMouseEnter, syncScrollToFocusedToast]
+  );
+
+  const onFocusIn = useCallback(
+    (event: FocusEvent) => {
+      setIsStackExpanded(true);
+      syncScrollToFocusedToast(event.target);
+    },
+    [syncScrollToFocusedToast]
+  );
 
   const onFocusOut = useCallback((event: FocusEvent) => {
     const next = event.relatedTarget;
@@ -469,7 +500,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
 
     return (
       showNotificationBadge &&
-      toasts.length > 0 && (
+      toasts.length > 1 && (
         <EuiNotificationBadge
           className="euiGlobalToastList__countBadge"
           css={[
@@ -495,7 +526,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
       return (
         <EuiToast
           onClose={() => dismissToast(toast)}
-          onFocus={onMouseEnter}
+          onFocus={onToastFocus}
           onBlur={onToastBlur}
           {...toastRest}
           animationMs={effectiveLifeTimeMs}
@@ -545,55 +576,63 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
         data-expanded={isStackExpanded || undefined}
         style={stackHeight > 0 ? { height: stackHeight } : undefined}
       >
-        {toasts.map((toast, index) => {
-          // Newest toast is the front of the pile, sitting on the bottom edge.
-          const depth = count - 1 - index;
-          const isFront = depth === 0;
-          const isHidden = !isStackExpanded && depth >= STACK_VISIBLE_TOASTS;
-          const clampedDepth = Math.min(depth, STACK_VISIBLE_TOASTS - 1);
-          const lift = isStackExpanded
-            ? expandedOffsets[index]
-            : peek * clampedDepth;
-          const scale = isStackExpanded ? 1 : 1 - clampedDepth * 0.05;
-          const height =
-            isFront || isStackExpanded ? heights[index] : frontHeight;
+        {toasts
+          .map((toast, index) => ({ toast, index }))
+          // Newest first in the DOM so Tab follows the visual stack: front
+          // toast, then each older one, then Clear all. Position is absolute,
+          // so this does not move the cards.
+          .reverse()
+          .map(({ toast, index }) => {
+            // Newest toast is the front of the pile, sitting on the bottom edge.
+            const depth = count - 1 - index;
+            const isFront = depth === 0;
+            const isHidden = !isStackExpanded && depth >= STACK_VISIBLE_TOASTS;
+            const clampedDepth = Math.min(depth, STACK_VISIBLE_TOASTS - 1);
+            const lift = isStackExpanded
+              ? expandedOffsets[index]
+              : peek * clampedDepth;
+            const scale = isStackExpanded ? 1 : 1 - clampedDepth * 0.05;
+            const height =
+              isFront || isStackExpanded ? heights[index] : frontHeight;
 
-          return (
-            <EuiGlobalToastListItem
-              key={toast.id}
-              isDismissed={toastIdToDismissedMap[toast.id]}
-              animateIn={false}
-            >
-              <div
-                css={[styles.stackItem.item, isFront && styles.stackItem.front]}
-                style={
-                  {
-                    zIndex: count - depth,
-                    transform: `translateY(${-lift}px) scale(${scale})`,
-                    height: height > 0 ? height : undefined,
-                    opacity: isHidden ? 0 : 1,
-                    pointerEvents:
-                      !isFront && !isStackExpanded ? 'none' : 'auto',
-                  } as CSSProperties
-                }
-                data-test-subj="euiGlobalToastListStackItem"
-                data-stack-front={isFront || undefined}
-                data-stack-hidden={isHidden || undefined}
-                aria-hidden={(!isFront && !isStackExpanded) || undefined}
-                // @ts-expect-error - inert is not in the React TS defs yet
-                inert={!isFront && !isStackExpanded ? '' : undefined}
+            return (
+              <EuiGlobalToastListItem
+                key={toast.id}
+                isDismissed={toastIdToDismissedMap[toast.id]}
+                animateIn={false}
               >
-                {isFront ? notificationBadge : null}
                 <div
-                  css={styles.stackItem.measure}
-                  data-toast-measure={toast.id}
+                  css={styles.stackItem.item}
+                  style={
+                    {
+                      zIndex: count - depth,
+                      transform: `translateY(${-lift}px) scale(${scale})`,
+                      height: height > 0 ? height : undefined,
+                      opacity: isHidden ? 0 : 1,
+                      pointerEvents:
+                        !isFront && !isStackExpanded ? 'none' : 'auto',
+                    } as CSSProperties
+                  }
+                  data-test-subj="euiGlobalToastListStackItem"
+                  data-stack-front={isFront || undefined}
+                  data-stack-hidden={isHidden || undefined}
+                  aria-hidden={(!isFront && !isStackExpanded) || undefined}
+                  // @ts-expect-error - inert is not in the React TS defs yet
+                  inert={!isFront && !isStackExpanded ? '' : undefined}
                 >
-                  {renderToast(toast)}
+                  {isFront ? notificationBadge : null}
+                  <div css={styles.stackItem.clip}>
+                    <div
+                      css={styles.stackItem.measure}
+                      data-toast-measure={toast.id}
+                    >
+                      {renderToast(toast)}
+                    </div>
+                  </div>
                 </div>
-              </div>
-            </EuiGlobalToastListItem>
-          );
-        })}
+              </EuiGlobalToastListItem>
+            );
+          })}
       </div>,
     ];
   }, [
@@ -602,7 +641,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
     toasts,
     toastIdToDismissedMap,
     dismissToast,
-    onMouseEnter,
+    onToastFocus,
     onToastBlur,
     toastLifeTimeMs,
     styles,
