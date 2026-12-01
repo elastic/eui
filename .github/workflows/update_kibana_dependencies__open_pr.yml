@@ -470,19 +470,36 @@ jobs:
             fi
 
             compare_url="https://github.com/elastic/eui/compare/$EUI_LAST_RELEASE...$EUI_REF"
-            slack_text="$slack_status"$'\n'"<$KIBANA_PR_URL|Kibana PR>"
-            if [[ -n "$BUILDKITE_URL" ]]; then
-              slack_text+=" · <$BUILDKITE_URL|Buildkite>"
-            else
-              slack_text+=' · Buildkite link unavailable'
-            fi
-            slack_text+=" · <$compare_url|EUI main diff>"
+            rerun_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/release.yml"
 
-            {
-              echo 'slack_text<<SLACK_DELIMITER'
-              echo "$slack_text"
-              echo 'SLACK_DELIMITER'
-            } >> "$GITHUB_OUTPUT"
+            # Block Kit message: a status line and link buttons.
+            # Link buttons open a URL, so no Slack interactivity is needed.
+            slack_payload="$(
+              jq -nc \
+                --arg status "$slack_status" \
+                --arg kibana_pr_url "$KIBANA_PR_URL" \
+                --arg buildkite_url "$BUILDKITE_URL" \
+                --arg compare_url "$compare_url" \
+                --arg rerun_url "$rerun_url" \
+                '
+                def button($text; $url): { type: "button", text: { type: "plain_text", text: $text }, url: $url };
+                {
+                  text: $status,
+                  blocks: [
+                    { type: "section", text: { type: "mrkdwn", text: $status } },
+                    {
+                      type: "actions",
+                      elements: (
+                        [ button("Kibana PR"; $kibana_pr_url) ]
+                        + (if $buildkite_url != "" then [ button("Buildkite"; $buildkite_url) ] else [] end)
+                        + [ button("EUI main diff"; $compare_url), button("Re-run"; $rerun_url) ]
+                      )
+                    }
+                  ]
+                }'
+            )"
+
+            echo "slack_payload=$slack_payload" >> "$GITHUB_OUTPUT"
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
@@ -498,7 +515,7 @@ jobs:
         if: ${{ inputs.nightly }}
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
-          SLACK_TEXT: ${{ steps.compose_comment_body.outputs.slack_text }}
+          SLACK_PAYLOAD: ${{ steps.compose_comment_body.outputs.slack_payload }}
         # language=bash
         run: |
           set -euo pipefail
@@ -506,5 +523,4 @@ jobs:
             echo "::error::KIBANA_NIGHTLY_SLACK_WEBHOOK is not set"
             exit 1
           fi
-          payload="$(jq -n --arg text "$SLACK_TEXT" '{ text: $text }')"
-          curl -fsSL -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
+          curl -fsSL -X POST -H 'Content-type: application/json' --data "$SLACK_PAYLOAD" "$SLACK_WEBHOOK_URL"
