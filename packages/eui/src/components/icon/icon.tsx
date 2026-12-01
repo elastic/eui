@@ -163,15 +163,15 @@ export const EuiIcon: FunctionComponent<EuiIconProps> = memo(
 
     const onIconLoadRef = useRef(onIconLoad);
     onIconLoadRef.current = onIconLoad;
-    const pendingOnLoadRef = useRef(true);
+    const pendingOnLoadRef = useRef(false);
 
     useEffect(() => {
       let isCancelled = false;
-      pendingOnLoadRef.current = true;
 
       if (isEuiIconType(type)) {
         if (iconComponentCache.hasOwnProperty(type)) {
           const cachedIcon = iconComponentCache[type];
+          pendingOnLoadRef.current = true;
           setState((prev) =>
             prev.icon === cachedIcon && !prev.isLoading && !prev.neededLoading
               ? prev
@@ -183,6 +183,7 @@ export const EuiIcon: FunctionComponent<EuiIconProps> = memo(
                 }
           );
         } else {
+          pendingOnLoadRef.current = false;
           setState((prev) =>
             prev.isLoading && prev.neededLoading
               ? prev
@@ -197,6 +198,7 @@ export const EuiIcon: FunctionComponent<EuiIconProps> = memo(
             iconComponentCache[type] = loadedIcon;
             enqueueStateChange(() => {
               if (!isCancelled) {
+                pendingOnLoadRef.current = true;
                 setState({
                   icon: loadedIcon,
                   iconTitle: type,
@@ -208,6 +210,7 @@ export const EuiIcon: FunctionComponent<EuiIconProps> = memo(
           });
         }
       } else {
+        pendingOnLoadRef.current = true;
         setState((prev) =>
           prev.icon === type && !prev.isLoading && !prev.neededLoading
             ? prev

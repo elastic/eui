@@ -411,5 +411,55 @@ describe('EuiIcon', () => {
       expect(onIconLoad1).toHaveBeenCalledTimes(1);
       expect(onIconLoad2).not.toHaveBeenCalled();
     });
+
+    it('invokes onIconLoad once after the new uncached icon renders when switching from a loaded icon', async () => {
+      const accessibilityDeferred = createDeferred<{
+        icon: typeof EuiIconAccessibility;
+      }>();
+      jest
+        .spyOn(typeToPathMap, 'accessibility')
+        .mockReturnValue(accessibilityDeferred.promise);
+
+      appendIconComponentCache({
+        videoPlayer: EuiIconVideoPlayer,
+      });
+
+      let iconTypeAtCallback: string | null = null;
+      const onIconLoad = jest.fn(() => {
+        iconTypeAtCallback =
+          document.querySelector('.euiIcon')?.getAttribute('data-icon-type') ??
+          null;
+      });
+
+      const { rerender } = render(
+        <EuiIcon
+          type="videoPlayer"
+          onIconLoad={onIconLoad}
+          aria-hidden={true}
+        />
+      );
+      expect(onIconLoad).toHaveBeenCalledTimes(1);
+      onIconLoad.mockClear();
+
+      rerender(
+        <EuiIcon
+          type="accessibility"
+          onIconLoad={onIconLoad}
+          aria-hidden={true}
+        />
+      );
+
+      // Must not fire prematurely before the new icon finishes loading
+      expect(onIconLoad).not.toHaveBeenCalled();
+
+      await act(async () => {
+        accessibilityDeferred.resolve({ icon: EuiIconAccessibility });
+        await accessibilityDeferred.promise;
+        await new Promise((resolve) => setTimeout(resolve, 0));
+      });
+
+      expect(onIconLoad).toHaveBeenCalledTimes(1);
+      expect(iconTypeAtCallback).toBe('accessibility');
+    });
   });
 });
