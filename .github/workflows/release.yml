@@ -280,3 +280,31 @@ jobs:
           result-encoding: string
       - name: Release
         run: yarn release run official --skip-prompts --skip-auth-check --use-auth-token --allow-custom --skip-update-versions ${{ inputs.dry_run && '--dry-run' || ''}} ${{ steps.prepare_npm_tag_arg.outputs.result }} ${{ steps.prepare_workspaces_arg.outputs.result }}
+  notify_nightly_failure:
+    name: Notify Slack about an incomplete nightly
+    runs-on: ubuntu-slim
+    needs: [lint_and_unit_tests, cypress_tests, release_snapshot, release_official]
+    # The nightly chain continues from this workflow, so a failure here would otherwise go unnoticed
+    if: ${{ always() && inputs.kibana_nightly && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RERUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/release.yml
+          JOB_RESULTS: ${{ join(needs.*.result, ' ') }}
+        # language=bash
+        run: |
+          OUTCOME=failed
+          if [[ " $JOB_RESULTS " == *" cancelled "* ]]; then
+            OUTCOME=cancelled
+          fi
+          OUTCOME="$OUTCOME" scripts/notify_nightly_failure.sh

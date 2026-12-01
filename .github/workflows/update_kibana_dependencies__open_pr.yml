@@ -230,6 +230,10 @@ jobs:
     name: Post open PR
     if: ${{ !cancelled() && needs.open_pr.result == 'success' }}
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
+      pull-requests: write
     # This job needs to be delayed so that GitHub can process the PR creation internally
     environment: delayed-1m
     needs: [open_pr]
@@ -293,6 +297,9 @@ jobs:
       needs.open_pr.result == 'success' &&
       needs.post_open_pr.result == 'success'
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
     environment: delayed-40m
     needs: [open_pr, post_open_pr]
     permissions:
@@ -324,6 +331,9 @@ jobs:
   check_ci_status_2:
     name: Check CI status - attempt 2/3
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
     environment: delayed-40m
     needs: [open_pr, check_ci_status_1]
     if: >-
@@ -360,6 +370,9 @@ jobs:
   check_ci_status_3:
     name: Check CI status - attempt 3/3
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      id-token: write
     environment: delayed-40m
     needs: [open_pr, check_ci_status_2]
     if: >-
@@ -398,6 +411,9 @@ jobs:
       contents: read # Check out the trusted comment action.
       pull-requests: write # Update the source EUI PR status comment.
     runs-on: ubuntu-slim
+    permissions:
+      contents: read
+      pull-requests: write
     needs: [open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3]
     if: |
       !cancelled() &&
@@ -524,3 +540,40 @@ jobs:
             exit 1
           fi
           curl -fsSL -X POST -H 'Content-type: application/json' --data "$SLACK_PAYLOAD" "$SLACK_WEBHOOK_URL"
+  notify_nightly_failure:
+    name: Notify Slack about an incomplete nightly
+    runs-on: ubuntu-slim
+    needs: [changelog, open_pr, post_open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3, report_status]
+    # A red Kibana CI result is reported by `report_status`, so only problems around it are handled here
+    if: |
+      always() && inputs.nightly && (
+        needs.changelog.result == 'failure' || needs.changelog.result == 'cancelled' ||
+        needs.open_pr.result == 'failure' || needs.open_pr.result == 'cancelled' ||
+        needs.post_open_pr.result == 'failure' || needs.post_open_pr.result == 'cancelled' ||
+        needs.check_ci_status_1.result == 'cancelled' ||
+        needs.check_ci_status_2.result == 'cancelled' ||
+        needs.check_ci_status_3.result == 'cancelled' ||
+        needs.report_status.result == 'failure' || needs.report_status.result == 'cancelled'
+      )
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RERUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/release.yml
+          JOB_RESULTS: ${{ join(needs.*.result, ' ') }}
+        # language=bash
+        run: |
+          OUTCOME=failed
+          if [[ " $JOB_RESULTS " == *" cancelled "* ]]; then
+            OUTCOME=cancelled
+          fi
+          OUTCOME="$OUTCOME" scripts/notify_nightly_failure.sh
