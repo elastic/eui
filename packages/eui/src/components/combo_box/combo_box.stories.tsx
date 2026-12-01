@@ -482,6 +482,7 @@ export const MultiSelectWithPrependAndAppend: Story = {
       // all args (including the long option lists and the default props)
       snippet: ({ args }: { args: EuiComboBoxProps<{}> }) => `
         <EuiComboBox
+          aria-label="Select items"
           options={options}
           selectedOptions={selectedOptions}
           onChange={setSelectedOptions}
@@ -493,6 +494,7 @@ export const MultiSelectWithPrependAndAppend: Story = {
             <EuiCopy
               textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
               beforeMessage="Copy selected options"
+              tooltipProps={{ disableScreenReaderOutput: true }}
             >
               {(copy) => (
                 <EuiFormAppend
