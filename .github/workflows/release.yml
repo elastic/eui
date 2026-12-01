@@ -64,11 +64,11 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ !(inputs.type == 'snapshot' && inputs.skip_tests) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ inputs.release_ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -85,11 +85,11 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ !(inputs.type == 'snapshot' && inputs.skip_tests) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ inputs.release_ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -113,7 +113,7 @@ jobs:
       contents: read
       actions: write # Required to dispatch the Kibana integration chain
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
           ref: ${{ inputs.release_ref }}
@@ -124,7 +124,7 @@ jobs:
         run: |
           git config --global user.name 'elasticmachine'
           git config --global user.email 'elasticmachine@users.noreply.github.com'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -216,7 +216,7 @@ jobs:
       id-token: write # Required for OIDC (npm trusted publishing)
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
           ref: ${{ inputs.release_ref }}
@@ -238,7 +238,7 @@ jobs:
         run: |
           git config --global user.name 'elasticmachine'
           git config --global user.email 'elasticmachine@users.noreply.github.com'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
