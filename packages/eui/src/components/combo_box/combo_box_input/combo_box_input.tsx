@@ -252,11 +252,17 @@ export class EuiComboBoxInput<T> extends Component<
       visibleCount < this.props.selectedOptions.length;
     const shouldClosePopover =
       this.state.isCollapsedPopoverOpen && !hasHiddenOptions;
+    const isBadgeFocused = !!wrap
+      .querySelector('.euiComboBoxCollapsedBadge')
+      ?.contains(document.activeElement);
+    // when no options are hidden, the badge is removed and we should move the focus
+    const shouldMoveFocus =
+      shouldClosePopover || (isBadgeFocused && !hasHiddenOptions);
 
     if (
       visibleCount !== this.state.visibleCount ||
       reservedSpace !== this.state.reservedSpace ||
-      shouldClosePopover
+      shouldMoveFocus
     ) {
       // Build on the latest state: writing the open state from a stale
       // snapshot would overwrite a close that is already queued
@@ -268,7 +274,9 @@ export class EuiComboBoxInput<T> extends Component<
           ...(shouldClosePopover && { isCollapsedPopoverOpen: false }),
         }),
         () => {
-          if (shouldClosePopover) this.searchInputRef?.focus();
+          if (shouldMoveFocus) {
+            this.searchInputRef?.focus();
+          }
         }
       );
     }
