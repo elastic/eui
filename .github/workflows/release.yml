@@ -56,7 +56,6 @@ concurrency:
   cancel-in-progress: false
   queue: max
 permissions:
-  id-token: write # Required for OIDC
   contents: read
 
 jobs:
@@ -65,11 +64,11 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ !(inputs.type == 'snapshot' && inputs.skip_tests) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ inputs.release_ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -86,11 +85,11 @@ jobs:
     runs-on: ubuntu-24.04
     if: ${{ !(inputs.type == 'snapshot' && inputs.skip_tests) }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           ref: ${{ inputs.release_ref }}
           persist-credentials: false
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
@@ -114,8 +113,9 @@ jobs:
       contents: read
       actions: write # Required to dispatch the Kibana integration chain
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           ref: ${{ inputs.release_ref }}
           # This is needed for yarn version to work properly, but it increases fetch time.
           # We can change this back to "1" if we replace yarn version with something else
@@ -124,50 +124,41 @@ jobs:
         run: |
           git config --global user.name 'elasticmachine'
           git config --global user.email 'elasticmachine@users.noreply.github.com'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
-        run: npm install -g npm@11.6.2 && yarn install --immutable
+        run: yarn install --immutable
       - name: Build release scripts
         run: yarn workspace @elastic/eui-release-cli run build
       - name: Rename git remote to upstream
         run: git remote rename origin upstream
-      - name: Prepare list of workspaces
-        id: prepare_workspaces_arg
-        uses: actions/github-script@v8
-        env:
-          WORKSPACES: ${{ inputs.workspaces }}
-        with:
-          # language=javascript
-          script: |
-            if (!process.env.WORKSPACES || typeof process.env.WORKSPACES !== 'string') {
-              return '';
-            }
-            return `--workspaces ${process.env.WORKSPACES.split(',').join(' ')}`;
-          result-encoding: string
-      - name: Prepare npm tag
-        id: prepare_npm_tag_arg
-        uses: actions/github-script@v8
-        env:
-          NPM_TAG: ${{ inputs.npm_tag }}
-        with:
-          # language=javascript
-          script: |
-            if (!process.env.NPM_TAG || typeof process.env.NPM_TAG !== 'string') {
-              return '';
-            }
-
-            if (process.env.NPM_TAG === 'latest') {
-              throw new Error('npm_tag cannot be set to "latest" for snapshot releases!');
-            }
-
-            return `--tag ${process.env.NPM_TAG}`;
-          result-encoding: string
       - name: Release
-        run: yarn release run snapshot --skip-prompts --skip-auth-check --use-auth-token --allow-custom ${{ inputs.dry_run && '--dry-run' || ''}} ${{ steps.prepare_npm_tag_arg.outputs.result }} ${{ steps.prepare_workspaces_arg.outputs.result }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          NPM_TAG: ${{ inputs.npm_tag }}
+          WORKSPACES: ${{ inputs.workspaces }}
+        # language=bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          if [[ -n "$NPM_TAG" ]]; then
+            if [[ "$NPM_TAG" == "latest" ]]; then
+              echo '::error::npm_tag cannot be set to "latest" for snapshot releases!'
+              exit 1
+            fi
+            args+=(--tag "$NPM_TAG")
+          fi
+          if [[ -n "$WORKSPACES" ]]; then
+            IFS=',' read -ra workspaces <<< "$WORKSPACES"
+            args+=(--workspaces "${workspaces[@]}")
+          fi
+          yarn release run snapshot --skip-prompts --skip-auth-check --use-auth-token --allow-custom ${args[@]+"${args[@]}"}
       - name: Trigger Kibana integration test
         # Keep `release.yml` as the npm trusted-publishing entry point; continue
         # the Kibana chain only after the snapshot package metadata exists.
@@ -221,16 +212,22 @@ jobs:
       needs.lint_and_unit_tests.result == 'success' &&
       needs.cypress_tests.result == 'success'
     needs: [ lint_and_unit_tests, cypress_tests ]
+    permissions:
+      id-token: write # Required for OIDC (npm trusted publishing)
+      contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
+          persist-credentials: false
           ref: ${{ inputs.release_ref }}
           # This is needed for yarn version to work properly, but it increases fetch time.
           # We can change this back to "1" if we replace yarn version with something else
           fetch-depth: 0
       - name: Verify release commit is tagged
+        env:
+          RELEASE_REF: ${{ inputs.release_ref }}
         run: |
-          tag=$(git tag --points-at ${{ inputs.release_ref }})
+          tag=$(git tag --points-at "$RELEASE_REF")
           if [[ "$?" -ne 0 ]] || [[ -z "$tag" ]]; then
             echo "::error:: Release ref does not point to any tag. Please tag the merge commit of the release PR and try again"
             exit 1
@@ -241,45 +238,37 @@ jobs:
         run: |
           git config --global user.name 'elasticmachine'
           git config --global user.email 'elasticmachine@users.noreply.github.com'
-      - uses: actions/setup-node@v6
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6.5.0
         with:
           node-version-file: .nvmrc
           cache: yarn
           registry-url: 'https://registry.npmjs.org'
       - name: Install dependencies
-        run: npm install -g npm@11.6.2 && yarn install --immutable
+        run: yarn install --immutable
       - name: Build release scripts
         run: yarn workspace @elastic/eui-release-cli run build
       - name: Rename git remote to upstream
         run: git remote rename origin upstream
-      - name: Prepare list of workspaces
-        id: prepare_workspaces_arg
-        uses: actions/github-script@v8
-        env:
-          WORKSPACES: ${{ inputs.workspaces }}
-        with:
-          # language=javascript
-          script: |
-            if (!process.env.WORKSPACES || typeof process.env.WORKSPACES !== 'string') {
-              return '';
-            }
-            return `--workspaces ${process.env.WORKSPACES.split(',').join(' ')}`;
-          result-encoding: string
-      - name: Prepare npm tag
-        id: prepare_npm_tag_arg
-        uses: actions/github-script@v8
-        env:
-          NPM_TAG: ${{ inputs.npm_tag }}
-        with:
-          # language=javascript
-          script: |
-            if (!process.env.NPM_TAG || typeof process.env.NPM_TAG !== 'string') {
-              return '';
-            }
-            return `--tag ${process.env.NPM_TAG}`;
-          result-encoding: string
       - name: Release
-        run: yarn release run official --skip-prompts --skip-auth-check --use-auth-token --allow-custom --skip-update-versions ${{ inputs.dry_run && '--dry-run' || ''}} ${{ steps.prepare_npm_tag_arg.outputs.result }} ${{ steps.prepare_workspaces_arg.outputs.result }}
+        env:
+          DRY_RUN: ${{ inputs.dry_run }}
+          NPM_TAG: ${{ inputs.npm_tag }}
+          WORKSPACES: ${{ inputs.workspaces }}
+        # language=bash
+        run: |
+          set -euo pipefail
+          args=()
+          if [[ "$DRY_RUN" == "true" ]]; then
+            args+=(--dry-run)
+          fi
+          if [[ -n "$NPM_TAG" ]]; then
+            args+=(--tag "$NPM_TAG")
+          fi
+          if [[ -n "$WORKSPACES" ]]; then
+            IFS=',' read -ra workspaces <<< "$WORKSPACES"
+            args+=(--workspaces "${workspaces[@]}")
+          fi
+          yarn release run official --skip-prompts --skip-auth-check --use-auth-token --allow-custom --skip-update-versions ${args[@]+"${args[@]}"}
   notify_nightly_failure:
     name: Notify Slack about an incomplete nightly
     runs-on: ubuntu-slim

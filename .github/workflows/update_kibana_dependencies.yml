@@ -8,8 +8,10 @@ on:
     # to run at a different time of the hour."
     # Source: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
     - cron: '5 3 * * 1-5'
-  # This dispatcher does not check out PR code; downstream publishing is hardened separately.
-  pull_request_target:
+  # Intentional exception to zizmor's `dangerous-triggers`: this dispatcher does not check out PR code
+  # (downstream publishing is hardened separately) and only acts on the
+  # `ci:regression-integration-test-kibana` label. Adding a label requires write access to elastic/eui.
+  pull_request_target: # zizmor: ignore[dangerous-triggers] label-gated, requires write access
     types: [labeled]
   workflow_dispatch:
     inputs:

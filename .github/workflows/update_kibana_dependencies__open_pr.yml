@@ -230,10 +230,6 @@ jobs:
     name: Post open PR
     if: ${{ !cancelled() && needs.open_pr.result == 'success' }}
     runs-on: ubuntu-slim
-    permissions:
-      contents: read
-      id-token: write
-      pull-requests: write
     # This job needs to be delayed so that GitHub can process the PR creation internally
     environment: delayed-1m
     needs: [open_pr]
@@ -277,8 +273,8 @@ jobs:
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
@@ -297,9 +293,6 @@ jobs:
       needs.open_pr.result == 'success' &&
       needs.post_open_pr.result == 'success'
     runs-on: ubuntu-slim
-    permissions:
-      contents: read
-      id-token: write
     environment: delayed-40m
     needs: [open_pr, post_open_pr]
     permissions:
@@ -331,9 +324,6 @@ jobs:
   check_ci_status_2:
     name: Check CI status - attempt 2/3
     runs-on: ubuntu-slim
-    permissions:
-      contents: read
-      id-token: write
     environment: delayed-40m
     needs: [open_pr, check_ci_status_1]
     if: >-
@@ -370,9 +360,6 @@ jobs:
   check_ci_status_3:
     name: Check CI status - attempt 3/3
     runs-on: ubuntu-slim
-    permissions:
-      contents: read
-      id-token: write
     environment: delayed-40m
     needs: [open_pr, check_ci_status_2]
     if: >-
@@ -407,13 +394,10 @@ jobs:
         run: scripts/check_pr_status.sh "$PR_URL" fail
   report_status:
     name: Report CI status
+    runs-on: ubuntu-slim
     permissions:
       contents: read # Check out the trusted comment action.
       pull-requests: write # Update the source EUI PR status comment.
-    runs-on: ubuntu-slim
-    permissions:
-      contents: read
-      pull-requests: write
     needs: [open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3]
     if: |
       !cancelled() &&
@@ -519,8 +503,8 @@ jobs:
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
