@@ -275,7 +275,7 @@ export class EuiComboBoxInput<T> extends Component<
         }),
         () => {
           if (shouldMoveFocus) {
-            this.searchInputRef?.focus();
+            this.searchInputRef?.focus({ preventScroll: true });
           }
         }
       );
