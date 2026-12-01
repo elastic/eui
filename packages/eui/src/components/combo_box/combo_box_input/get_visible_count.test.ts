@@ -15,14 +15,14 @@ describe('getVisibleCount', () => {
 
   it('shows every pill when they all fit', () => {
     expect(
-      getVisibleCount({ ...base, widths: [100, 100], available: 300 })
+      getVisibleCount({ ...base, widths: [100, 100], available: 300 }).count
     ).toBe(2);
   });
 
   it('truncates the last pill when it only partly fits', () => {
     // 250 - 100 - 16 (gaps) - 12 (input) = 122 left for a 200px pill
     expect(
-      getVisibleCount({ ...base, widths: [100, 200], available: 250 })
+      getVisibleCount({ ...base, widths: [100, 200], available: 250 }).count
     ).toBe(2);
   });
 
@@ -30,6 +30,7 @@ describe('getVisibleCount', () => {
     // 300 - 200 - 24 - 12 = 64 left for the third pill
     expect(
       getVisibleCount({ ...base, widths: [100, 100, 100], available: 300 })
+        .count
     ).toBe(3);
   });
 
@@ -37,6 +38,7 @@ describe('getVisibleCount', () => {
     // 3 pills: 299 - 200 - 24 - 12 = 63 < 64. 2 pills + badge: 299 - 100 - 40 - 24 - 12 = 123
     expect(
       getVisibleCount({ ...base, widths: [100, 100, 100], available: 299 })
+        .count
     ).toBe(2);
   });
 
@@ -44,21 +46,85 @@ describe('getVisibleCount', () => {
     // 2 pills + badge: 200 - 100 - 40 - 24 - 12 = 24 < 64. 1 pill + badge: 132
     expect(
       getVisibleCount({ ...base, widths: [100, 100, 100], available: 200 })
+        .count
     ).toBe(1);
   });
 
   it('truncates a lone pill that is too wide', () => {
-    expect(getVisibleCount({ ...base, widths: [500], available: 200 })).toBe(1);
+    expect(
+      getVisibleCount({ ...base, widths: [500], available: 200 }).count
+    ).toBe(1);
   });
 
   it('shows no pill when not even a truncated one fits next to the badge', () => {
     // 1 pill + badge: 100 - 40 - 16 - 12 = 32 < 64
     expect(
-      getVisibleCount({ ...base, widths: [500, 500], available: 100 })
+      getVisibleCount({ ...base, widths: [500, 500], available: 100 }).count
     ).toBe(0);
   });
 
   it('returns 0 without pills', () => {
-    expect(getVisibleCount({ ...base, widths: [], available: 500 })).toBe(0);
+    expect(getVisibleCount({ ...base, widths: [], available: 500 }).count).toBe(
+      0
+    );
+  });
+
+  describe('reservedSpace', () => {
+    it('is the space taken by everything but the last visible pill', () => {
+      // 2 pills, no badge: 100 (first pill) + 16 (gaps) + 12 (input)
+      expect(
+        getVisibleCount({ ...base, widths: [100, 200], available: 250 })
+          .reservedSpace
+      ).toBe(128);
+    });
+
+    it('includes the badge when pills are hidden', () => {
+      // 2 of 3 pills: 100 + 40 (badge) + 24 (gaps) + 12 (input)
+      expect(
+        getVisibleCount({ ...base, widths: [100, 100, 100], available: 299 })
+          .reservedSpace
+      ).toBe(176);
+    });
+
+    it('is the badge and its gap when no pill is shown', () => {
+      // Only the input can use the rest of the row
+      expect(
+        getVisibleCount({ ...base, widths: [500, 500], available: 100 })
+          .reservedSpace
+      ).toBe(48);
+    });
+
+    it('is undefined without pills', () => {
+      expect(
+        getVisibleCount({ ...base, widths: [], available: 500 }).reservedSpace
+      ).toBeUndefined();
+    });
+  });
+
+  describe('currentCount', () => {
+    // 2 pills need 150 + 16 (gaps) + 12 (input) + 41.81 (the last pill) = 219.81
+    const args = { ...base, widths: [150, 41.81] };
+
+    it('keeps the current count when the row is a little too narrow', () => {
+      expect(
+        getVisibleCount({ ...args, available: 217.5, currentCount: 2 }).count
+      ).toBe(2);
+      expect(getVisibleCount({ ...args, available: 217.5 }).count).toBe(1);
+    });
+
+    it('gives up the current count when the row is too narrow by more than the band', () => {
+      expect(
+        getVisibleCount({ ...args, available: 215, currentCount: 2 }).count
+      ).toBe(1);
+    });
+
+    it('shows one more pill only when it fits exactly', () => {
+      expect(
+        getVisibleCount({ ...args, available: 218, currentCount: 1 }).count
+      ).toBe(1);
+      expect(
+        getVisibleCount({ ...args, available: 219.81, currentCount: 1 }).count
+      ).toBe(2);
+    });
   });
 });

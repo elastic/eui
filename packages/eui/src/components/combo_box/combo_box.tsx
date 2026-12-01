@@ -130,6 +130,8 @@ export interface _EuiComboBoxProps<T>
    * `collapse`: the control stays on a single row, the last visible selection is
    * truncated to use the remaining space, and selections that don't fit fold into
    * a "+N" badge. Clicking or keyboard-activating the badge lists the hidden values.
+   * When disabled, the badge shows the count but cannot be opened. Use `wrap` to
+   * keep every selection visible.
    */
   selectionDisplay?: 'wrap' | 'collapse';
   /**

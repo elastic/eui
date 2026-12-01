@@ -29,8 +29,9 @@ export const textSelector = '*:is(.euiFormLabel, .euiText)';
 export const appendPrependSelector = '*:is(.euiFormAppend, .euiFormPrepend)';
 
 /* Ignore screen-reader-only elements when determining first/last child,
-   otherwise those are counted as the edge child */
-const notScreenReaderOnly = ':not([class*="euiScreenReaderOnly"])';
+   otherwise those are counted as the edge child. 
+   Uses `:where` to keep existing specificity.  */
+const notScreenReaderOnly = ':where(:not([class*="euiScreenReaderOnly"]))';
 const firstChild = `:nth-child(1 of ${notScreenReaderOnly})`;
 const lastChild = `:nth-last-child(1 of ${notScreenReaderOnly})`;
 

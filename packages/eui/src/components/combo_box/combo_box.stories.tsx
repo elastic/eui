@@ -6,7 +6,8 @@
  * Side Public License, v 1.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { ReactElement, useCallback, useEffect, useState } from 'react';
+import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, waitFor, expect } from 'storybook/test';
 
@@ -476,6 +477,36 @@ export const MultiSelectWithPrependAndAppend: Story = {
       ],
     },
     vrt: { selector: '#story-wrapper .euiComboBox' },
+    codeSnippet: {
+      // A function, to only list the props that matter: the generator would print
+      // all args (including the long option lists and the default props)
+      snippet: ({ args }: { args: EuiComboBoxProps<{}> }) => `
+        <EuiComboBox
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          selectionDisplay="${args.selectionDisplay}"
+          ${typeof args.prepend === 'string' ? `prepend="${args.prepend}"` : ''}
+          ${args.compressed ? 'compressed' : ''}
+          ${args.isDisabled ? 'isDisabled' : ''}
+          append={
+            <EuiCopy
+              textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
+              beforeMessage="Copy selected options"
+            >
+              {(copy) => (
+                <EuiFormAppend
+                  element="button"
+                  iconLeft="copy"
+                  aria-label="Copy selected options"
+                  onClick={copy}
+                />
+              )}
+            </EuiCopy>
+          }
+        />
+      `,
+    },
   },
   args: {
     singleSelection: false,
@@ -503,6 +534,76 @@ export const MultiSelectCollapse: Story = {
       expect(canvas.getByTestSubject('comboBoxCollapsedBadge')).toBeVisible()
     );
   }),
+};
+
+const ContainerSizingRow = ({
+  label,
+  inline,
+  children,
+}: {
+  label: string;
+  inline?: boolean;
+  children: ReactElement;
+}) => (
+  <div
+    css={({ euiTheme }) => css`
+      margin-block-end: ${euiTheme.size.base};
+    `}
+  >
+    <EuiFormRow
+      label={label}
+      css={css`
+        ${inline ? 'display: inline-block;' : 'max-inline-size: 400px;'}
+      `}
+    >
+      {children}
+    </EuiFormRow>
+  </div>
+);
+
+export const MultiSelectCollapseContainerSizing: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      include: ['selectionDisplay', 'compressed', 'selectedOptions'],
+    },
+  },
+  args: {
+    singleSelection: false,
+    selectionDisplay: 'collapse',
+    options: options,
+    selectedOptions: options,
+  },
+  // Makes sure the overflow has been calculated before the screenshot is taken.
+  play: playDecorator(async ({ bodyElement }) => {
+    const canvas = within(bodyElement);
+    await waitFor(() =>
+      expect(
+        canvas.getAllByTestSubject('comboBoxCollapsedBadge')[0]
+      ).toBeVisible()
+    );
+  }),
+  render: (args) => (
+    <>
+      <ContainerSizingRow label="Block container (400px)">
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (full)" inline>
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (1)" inline>
+        <StatefulComboBox
+          {...args}
+          selectedOptions={
+            args.selectedOptions?.[0] ? [args.selectedOptions[0]] : []
+          }
+        />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (0)" inline>
+        <StatefulComboBox {...args} selectedOptions={[]} />
+      </ContainerSizingRow>
+    </>
+  ),
 };
 
 /**

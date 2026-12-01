@@ -509,6 +509,12 @@ describe('EuiComboBox', () => {
     ];
     const collapseOptions = labels.map((label) => ({ label }));
 
+    // The text of the truncated pill is clamped to one line: when it doesn't fit
+    // it wraps, and the lines below the first are clipped
+    const isTextTruncated = (text: HTMLElement) =>
+      text.scrollWidth > text.clientWidth ||
+      text.scrollHeight > text.clientHeight;
+
     const ResizableCollapseComboBox = () => {
       const [width, setWidth] = useState(700);
       return (
@@ -643,7 +649,7 @@ describe('EuiComboBox', () => {
       cy.get('.euiComboBoxPill--shrinkable').then(($pill) => {
         expect($pill.outerWidth()).to.be.at.least(64);
         const text = $pill.find('.eui-textTruncate')[0];
-        expect(text.scrollWidth).to.be.greaterThan(text.clientWidth);
+        expect(isTextTruncated(text)).to.equal(true);
       });
     });
 
@@ -669,16 +675,13 @@ describe('EuiComboBox', () => {
 
       cy.get('.euiComboBoxPill--shrinkable').should(($pill) => {
         const text = $pill.find('.eui-textTruncate')[0];
-        expect(text.scrollWidth).to.be.greaterThan(text.clientWidth);
+        expect(isTextTruncated(text)).to.equal(true);
       });
-      // Only the pill shrinks: the input keeps the width it asked for
+      // Only the pill shrinks: the input keeps the room for its text
       cy.get('[data-test-subj="comboBoxSearchInput"]').should(($input) => {
-        const reserved = parseFloat($input[0].style.inlineSize);
-        expect(reserved).to.be.greaterThan(12);
-        expect($input[0].getBoundingClientRect().width).to.be.closeTo(
-          reserved,
-          1
-        );
+        expect($input[0].clientWidth).to.be.greaterThan(12);
+        // the text fits, so it doesn't scroll
+        expect($input[0].scrollWidth).to.be.at.most($input[0].clientWidth + 1);
       });
     });
 
@@ -701,15 +704,136 @@ describe('EuiComboBox', () => {
         expect(input.getBoundingClientRect().right).to.be.at.most(
           contentRight + 1
         );
+        // ... and stays on the first row, instead of wrapping out of view
+        expect(input.getBoundingClientRect().bottom).to.be.at.most(
+          $wrap[0].getBoundingClientRect().bottom + 1
+        );
+      });
+    });
+
+    it('lets the input use the room that is left after the badge', () => {
+      cy.mount(
+        <div style={{ inlineSize: 300 }}>
+          <EuiComboBox
+            aria-label="Collapsing combo box"
+            fullWidth
+            options={collapseOptions}
+            selectedOptions={collapseOptions}
+            selectionDisplay="collapse"
+          />
+        </div>
+      );
+      cy.get('[data-test-subj="comboBoxSearchInput"]').type(
+        'a-search-query-that-needs-most-of-the-row'
+      );
+
+      // No pill is left: the input takes everything that the badge leaves, up to
+      // the end of the content area. The hidden pills must not take that room.
+      cy.get('.euiComboBoxPill:not(.euiComboBoxPill--collapsed)').should(
+        'have.length',
+        0
+      );
+      cy.get('[data-test-subj="comboBoxInput"]').should(($wrap) => {
+        const wrap = $wrap[0];
+        const input = wrap
+          .querySelector<HTMLElement>('[data-test-subj="comboBoxSearchInput"]')!
+          .getBoundingClientRect();
+        const contentRight =
+          wrap.getBoundingClientRect().right -
+          parseFloat(getComputedStyle(wrap).paddingRight);
+
+        expect(input.width).to.be.greaterThan(100);
+        expect(contentRight - input.right).to.be.at.most(2);
+
+        // The hidden pills are in rows of their own, below the input
+        const hiddenPills = wrap.querySelectorAll<HTMLElement>(
+          '.euiComboBoxPill--collapsed'
+        );
+        expect(hiddenPills.length).to.be.greaterThan(0);
+        hiddenPills.forEach((pill) => {
+          expect(pill.getBoundingClientRect().top).to.be.at.least(
+            input.bottom - 1
+          );
+        });
+      });
+    });
+
+    it('keeps the input on the first row and the pills in place at any width', () => {
+      // The widths are not round numbers, so the content lands on fractions of
+      // a pixel at some of them, where a row that is a little too small would
+      // wrap the input out of view
+      [
+        247, 263, 279, 294, 311, 326, 342, 359, 373, 388, 404, 419, 437, 452,
+        468, 483, 499,
+      ].forEach((width) => {
+        cy.mount(
+          <div style={{ inlineSize: width }}>
+            <EuiComboBox
+              aria-label="Collapsing combo box"
+              fullWidth
+              options={collapseOptions}
+              selectedOptions={collapseOptions.slice(0, 8)}
+              selectionDisplay="collapse"
+            />
+          </div>
+        );
+
+        const measure = ($wrap: JQuery<HTMLElement>) => {
+          const wrap = $wrap[0];
+          const rect = wrap.getBoundingClientRect();
+          const style = getComputedStyle(wrap);
+          const input = wrap
+            .querySelector<HTMLElement>(
+              '[data-test-subj="comboBoxSearchInput"]'
+            )!
+            .getBoundingClientRect();
+          const pill = wrap.querySelector<HTMLElement>(
+            '.euiComboBoxPill:not(.euiComboBoxPill--collapsed)'
+          );
+          // One row is the padding plus the height of the input. A wrapped
+          // input, or hidden pills that have a height, would make it taller.
+          const oneRow =
+            parseFloat(style.paddingTop) +
+            input.height +
+            parseFloat(style.paddingBottom);
+          return {
+            height: rect.height,
+            oneRow,
+            pillTop: pill ? pill.getBoundingClientRect().top - rect.top : null,
+            scrollTop: wrap.scrollTop,
+          };
+        };
+
+        let pillTop: number | null = null;
+        cy.get('[data-test-subj="comboBoxInput"]').should(($wrap) => {
+          const result = measure($wrap);
+          expect(result.height, `height at ${width}px`).to.be.closeTo(
+            result.oneRow,
+            1
+          );
+          pillTop = result.pillTop;
+        });
+
+        // Focusing the input must not scroll the control (which would move the
+        // pills out of the middle of the row)
+        cy.get('[data-test-subj="comboBoxSearchInput"]').click({ force: true });
+        cy.get('[data-test-subj="comboBoxInput"]').should(($wrap) => {
+          const result = measure($wrap);
+          expect(result.scrollTop, `scroll at ${width}px`).to.equal(0);
+          expect(result.pillTop, `pill position at ${width}px`).to.equal(
+            pillTop
+          );
+        });
       });
     });
 
     it('recalculates the hidden selections when an icon changes the available width', () => {
       // Icons (e.g. loading or invalid) add padding to the control. That changes
-      // the space for the pills without changing the size of the control itself
+      // the space for the pills without changing the size of the control itself.
+      // The reference starts out with the icon, so it has the count that the
+      // control has to arrive at after the icon is added.
       const IconCombobox = ({ width }: { width: number }) => {
         const [isLoading, setLoading] = useState(false);
-        const [placeholder, setPlaceholder] = useState<string>();
         return (
           <>
             <EuiButton
@@ -718,41 +842,57 @@ describe('EuiComboBox', () => {
             >
               Loading
             </EuiButton>
-            {/* Re-measures without changing the layout (not shown with selections) */}
-            <EuiButton
-              data-test-subj="remeasure"
-              onClick={() => setPlaceholder('placeholder')}
-            >
-              Re-measure
-            </EuiButton>
-            <div style={{ inlineSize: width }}>
-              <EuiComboBox
-                aria-label="Collapsing combo box"
-                fullWidth
-                isLoading={isLoading}
-                placeholder={placeholder}
-                options={collapseOptions}
-                selectedOptions={collapseOptions}
-                selectionDisplay="collapse"
-              />
-            </div>
+            {(['interactive', 'reference'] as const).map((name) => (
+              <div
+                key={name}
+                data-test-subj={name}
+                style={{ inlineSize: width }}
+              >
+                <EuiComboBox
+                  aria-label="Collapsing combo box"
+                  fullWidth
+                  isLoading={name === 'reference' || isLoading}
+                  options={collapseOptions}
+                  selectedOptions={collapseOptions}
+                  selectionDisplay="collapse"
+                />
+              </div>
+            ))}
           </>
         );
+      };
+      const hiddenIn = ($body: JQuery<HTMLElement>, name: string) => {
+        const badge = $body.find(
+          `[data-test-subj="${name}"] [data-test-subj="comboBoxCollapsedBadge"]`
+        );
+        return badge.length ? Number(badge.text().slice(1)) : 0;
       };
 
       // The widths at which a pill stops fitting depend on the fonts, so check a
       // range that is wider than one pill
+      let widthsWhereTheIconChangedTheCount = 0;
       Cypress._.range(400, 640, 8).forEach((width) => {
         cy.mount(<IconCombobox width={width} />);
-        cy.get('[data-test-subj="showIcon"]').click();
         cy.get('body').then(($body) => {
-          const afterIcon = countHidden($body);
+          const before = hiddenIn($body, 'interactive');
 
-          cy.get('[data-test-subj="remeasure"]').click();
-          assertHiddenCount((count) =>
-            expect(count, `hidden count at ${width}px`).to.equal(afterIcon)
-          );
+          cy.get('[data-test-subj="showIcon"]').click();
+          cy.get('body').should(($current) => {
+            expect(
+              hiddenIn($current, 'interactive'),
+              `hidden count at ${width}px`
+            ).to.equal(hiddenIn($current, 'reference'));
+          });
+          cy.get('body').then(($current) => {
+            if (before !== hiddenIn($current, 'reference')) {
+              widthsWhereTheIconChangedTheCount++;
+            }
+          });
         });
+      });
+      // Without this, the test would also pass when the icon never changes the count
+      cy.then(() => {
+        expect(widthsWhereTheIconChangedTheCount).to.be.greaterThan(0);
       });
     });
 
@@ -917,6 +1057,108 @@ describe('EuiComboBox', () => {
       // Should be able to click the first option without an error
       // about the popover or flyout blocking the click
       cy.get('[role=option]').click('top');
+    });
+  });
+
+  describe('selectionDisplay="collapse" in a parent that sizes to its content', () => {
+    const shortOptions = Array.from({ length: 20 }, (_, index) => ({
+      label: `${index + 1}`,
+    }));
+
+    it('keeps the pills that fit instead of hiding them one by one', () => {
+      cy.viewport(900, 600);
+      cy.mount(
+        <div style={{ display: 'inline-block' }}>
+          <EuiComboBox
+            aria-label="Combo box"
+            options={shortOptions}
+            selectedOptions={shortOptions}
+            selectionDisplay="collapse"
+          />
+        </div>
+      );
+
+      const visiblePills = () =>
+        cy.get('.euiComboBoxPill:not(.euiComboBoxPill--collapsed)');
+
+      visiblePills().should('have.length.at.least', 2);
+      // The count must not keep dropping after the first calculation. A retried
+      // assertion passes at the first match, so let the layout settle for a number
+      // of frames (not a fixed time) before checking again
+      const waitForFrames = (frames: number) =>
+        cy.window().then(
+          (win) =>
+            new Cypress.Promise<void>((resolve) => {
+              let count = 0;
+              const tick = () =>
+                ++count < frames ? win.requestAnimationFrame(tick) : resolve();
+              win.requestAnimationFrame(tick);
+            })
+        );
+
+      visiblePills()
+        .its('length')
+        .then((count) => {
+          waitForFrames(30);
+          visiblePills().should('have.length', count);
+        });
+    });
+
+    it('follows the width of its parent', () => {
+      cy.viewport(900, 600);
+      cy.mount(
+        <div style={{ display: 'inline-block' }}>
+          <EuiComboBox
+            aria-label="Combo box"
+            options={shortOptions}
+            selectedOptions={shortOptions}
+            selectionDisplay="collapse"
+          />
+        </div>
+      );
+      const visibleCount = () =>
+        Cypress.$('.euiComboBoxPill:not(.euiComboBoxPill--collapsed)').length;
+
+      cy.get('.euiComboBox').invoke('outerWidth').should('be.greaterThan', 300);
+      cy.wrap(null)
+        .then(() => visibleCount())
+        .as('wide');
+
+      cy.viewport(250, 600);
+      cy.get('.euiComboBox').invoke('outerWidth').should('be.at.most', 250);
+      cy.get<number>('@wide').then((wide) => {
+        cy.wrap(null).should(() => {
+          expect(visibleCount()).to.be.lessThan(wide);
+          expect(visibleCount()).to.be.at.least(1);
+        });
+      });
+      // The input stays on the row and is usable
+      cy.get('[data-test-subj=comboBoxSearchInput]').should('be.visible');
+
+      cy.viewport(900, 600);
+      cy.get('.euiComboBox').invoke('outerWidth').should('be.greaterThan', 300);
+      cy.get<number>('@wide').then((wide) => {
+        cy.wrap(null).should(() => {
+          expect(visibleCount()).to.equal(wide);
+        });
+      });
+    });
+  });
+
+  describe('selectionDisplay="collapse" without selections in a parent that sizes to its content', () => {
+    it('keeps a usable width', () => {
+      cy.mount(
+        <div style={{ display: 'inline-block' }}>
+          <EuiComboBox
+            aria-label="Combo box"
+            options={defaultOptions}
+            selectedOptions={[]}
+            selectionDisplay="collapse"
+          />
+        </div>
+      );
+
+      cy.get('.euiComboBox').invoke('outerWidth').should('be.at.least', 112);
     });
   });
 });

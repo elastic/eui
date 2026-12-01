@@ -19,6 +19,31 @@ export interface GetVisibleCountArgs {
   inputWidth: number;
   /** The narrowest the last visible pill may be truncated to */
   pillMinWidth: number;
+  /** Number of pills that are shown now. It keeps its band of tolerance. */
+  currentCount?: number;
+}
+
+/**
+ * How much too narrow the row may be before the current count is given up.
+ * The measured widths and the laid out row differ by sub-pixel amounts, and a
+ * row that is sized to its content is exactly as wide as the pills it shows.
+ * Without this band, noise of a pixel makes a pill hide, which widens the row,
+ * which makes the pill show again, over and over. Showing one more pill still
+ * needs the room it takes, so the count only changes when the room really does.
+ */
+export const KEEP_COUNT_TOLERANCE = 3;
+
+export interface VisibleCountResult {
+  /** Number of pills to show */
+  count: number;
+  /**
+   * Space of the row that is taken by everything except the last item: the
+   * pills before the last visible pill, the badge, the gaps and the input. The
+   * last visible pill (or the input, when no pill is shown) can be as wide as
+   * the row minus this, so the row never overflows (which would wrap the input
+   * out of view). `undefined` when there are no pills.
+   */
+  reservedSpace?: number;
 }
 
 /**
@@ -34,7 +59,8 @@ export const getVisibleCount = ({
   badgeWidth,
   inputWidth,
   pillMinWidth,
-}: GetVisibleCountArgs): number => {
+  currentCount,
+}: GetVisibleCountArgs): VisibleCountResult => {
   const total = widths.length;
 
   const prefixWidths = [0];
@@ -46,17 +72,24 @@ export const getVisibleCount = ({
     const hasHiddenOptions = count < total;
     // Every pill and the badge are followed by a gap
     const gaps = gap * (count + Number(hasHiddenOptions));
-    const spaceForLastPill =
-      available -
-      prefixWidths[count - 1] -
-      (hasHiddenOptions ? badgeWidth : 0) -
-      gaps -
+    const reservedSpace =
+      prefixWidths[count - 1] +
+      (hasHiddenOptions ? badgeWidth : 0) +
+      gaps +
       inputWidth;
+    const spaceForLastPill = available - reservedSpace;
+    // Showing fewer or the same number of pills than now keeps its band
+    const tolerance =
+      currentCount != null && count <= currentCount ? KEEP_COUNT_TOLERANCE : 0;
 
-    if (spaceForLastPill >= Math.min(widths[count - 1], pillMinWidth)) {
-      return count;
+    if (
+      spaceForLastPill + tolerance >=
+      Math.min(widths[count - 1], pillMinWidth)
+    ) {
+      return { count, reservedSpace };
     }
   }
 
-  return 0;
+  // No pill fits: the row holds the badge and the input (if there are pills)
+  return { count: 0, ...(total > 0 && { reservedSpace: badgeWidth + gap }) };
 };

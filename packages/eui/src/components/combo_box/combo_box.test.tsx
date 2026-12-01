@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { createEvent, fireEvent, waitFor } from '@testing-library/react';
+import { act, createEvent, fireEvent, waitFor } from '@testing-library/react';
 import { render, showEuiComboBoxOptions } from '../../test/rtl';
 import {
   shouldRenderCustomStyles,
@@ -82,7 +82,7 @@ describe('EuiComboBox', () => {
     async () => {
       const { baseElement } = render(
         <EuiComboBox
-          aria-label="Multiple selection with prepend and append"
+          aria-label="Combo box"
           options={options}
           data-test-subj="alsoGetsAppliedToOptionsList"
         />
@@ -96,7 +96,7 @@ describe('EuiComboBox', () => {
   it('renders selectedOptions as pills', () => {
     const { getAllByTestSubject } = render(
       <EuiComboBox
-        aria-label="Multiple selection with existing layout"
+        aria-label="Combo box"
         options={options}
         selectedOptions={[options[2], options[4]]}
       />
@@ -135,7 +135,7 @@ describe('EuiComboBox', () => {
       test('renders in single selection', () => {
         const { getByTestSubject, queryByTestSubject } = render(
           <EuiComboBox
-            aria-label="Combobox with append button"
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             singleSelection={{ asPlainText: true }}
@@ -326,6 +326,42 @@ describe('EuiComboBox', () => {
         expect(badge).toHaveAttribute('aria-haspopup', 'dialog');
       });
 
+      it('renders the spacer after the input in collapse mode only', () => {
+        const { container, rerender } = render(
+          <EuiComboBox
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const spacers = () =>
+          container.querySelectorAll('.euiComboBoxCollapsedSpacer');
+
+        // with hidden selections
+        expect(
+          container.querySelectorAll('.euiComboBoxPill--collapsed').length
+        ).toBeGreaterThan(0);
+        expect(spacers()).toHaveLength(1);
+
+        // and when everything fits
+        rerender(
+          <EuiComboBox
+            options={options}
+            selectedOptions={options.slice(0, 2)}
+            selectionDisplay="collapse"
+          />
+        );
+        expect(spacers()).toHaveLength(1);
+
+        rerender(
+          <EuiComboBox
+            options={options}
+            selectedOptions={options.slice(0, 2)}
+          />
+        );
+        expect(spacers()).toHaveLength(0);
+      });
+
       it('prevents the +N trigger from submitting a form', () => {
         const { getByTestSubject } = render(
           <form>
@@ -440,6 +476,25 @@ describe('EuiComboBox', () => {
         fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
 
         await findByTestSubject('comboBoxCollapsedPopover');
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+      });
+
+      it('does not open the options list when clicking the panel of the hidden selections', async () => {
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with hidden selections"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+
+        // The panel is rendered in a portal, but a click on it (e.g. on its
+        // padding, outside of the list of pills) still bubbles to the combo box
+        fireEvent.click(await findByTestSubject('comboBoxCollapsedPopover'));
+
         expect(input).toHaveAttribute('aria-expanded', 'false');
       });
 
@@ -639,6 +694,39 @@ describe('EuiComboBox', () => {
           'aria-expanded',
           'false'
         );
+      });
+
+      it('measures the selections again when web fonts finish loading', () => {
+        // The width of the text changes without the control being resized
+        const fonts = new EventTarget();
+        Object.defineProperty(document, 'fonts', {
+          value: fonts,
+          configurable: true,
+        });
+
+        try {
+          const { container } = render(
+            <EuiComboBox
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          );
+          const hidden = () =>
+            container.querySelectorAll('.euiComboBoxPill--collapsed').length;
+          const hiddenBefore = hidden();
+          expect(hiddenBefore).toBeGreaterThan(0);
+
+          // all selections fit now
+          controlWidth = 1000;
+          act(() => {
+            fonts.dispatchEvent(new Event('loadingdone'));
+          });
+
+          expect(hidden()).toBeLessThan(hiddenBefore);
+        } finally {
+          delete (document as { fonts?: unknown }).fonts;
+        }
       });
 
       it('does not render a badge when every selection fits', () => {

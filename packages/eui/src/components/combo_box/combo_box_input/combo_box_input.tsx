@@ -39,12 +39,11 @@ import {
   EuiComboBoxSingleSelectionShape,
   OptionHandler,
 } from '../types';
-import { EuiComboBoxOptionAppendPrepend } from '../utils';
+import { EuiComboBoxOptionAppendPrepend, onFontsLoaded } from '../utils';
 import { EuiComboBoxPill } from './combo_box_pill';
 import { getVisibleCount } from './get_visible_count';
 import {
   euiComboBoxInputStyles,
-  COLLAPSE_INPUT_MIN_WIDTH,
   COLLAPSE_PILL_MIN_WIDTH,
 } from './combo_box_input.styles';
 
@@ -92,30 +91,44 @@ interface EuiComboBoxInputState {
   /** Number of pills that fit when `selectionDisplay="collapse"`. `undefined` renders all pills. */
   visibleCount?: number;
   /**
-   * Space taken by the "+N" badge and its gap, only set when selections are
-   * hidden. Used to calculate the input width to prevent overflow.
+   * Space of the row that is taken by everything except its last item: the last
+   * visible pill, or the input when no pill is visible. That item is capped to
+   * the rest of the row, so it is the only one that truncates and the row never
+   * overflows (which would wrap the input out of view).
    */
-  collapsedBadgeSpace?: number;
+  reservedSpace?: number;
   isCollapsedPopoverOpen: boolean;
 }
 
 /**
- * Width an element would have without being shrunk. Content that is clipped
- * (`overflow: hidden`) still counts towards `scrollWidth`, so this doesn't need
- * the element to be unshrunk while measuring.
+ * Natural (unshrunk) width of every pill. The last visible pill is capped, which
+ * truncates it, so the caps are lifted while measuring. Layout is only read
+ * after all caps are lifted and they are restored right away, before anything
+ * is painted.
  */
-const getNaturalWidth = (pill: HTMLElement) => {
-  const width = Math.max(pill.offsetWidth, pill.getBoundingClientRect().width);
-  const clipped = Math.max(
-    0,
-    ...Array.from(
-      pill.querySelectorAll<HTMLElement>(
-        '.euiBadge__content, .eui-textTruncate'
-      )
-    ).map((el) => el.scrollWidth - el.clientWidth)
-  );
+const getNaturalWidths = (pills: HTMLElement[]) => {
+  const caps = pills.map((pill) => pill.style.maxInlineSize);
 
-  return width + clipped;
+  pills.forEach((pill) => {
+    pill.style.maxInlineSize = 'none';
+  });
+
+  const widths = pills.map((pill) => {
+    // `offsetWidth` is rounded to whole pixels. A row that is sized to its
+    // content has no room for that error, so prefer the fractional width, unless
+    // a transform makes it differ from the layout width.
+    const layoutWidth = pill.offsetWidth;
+    const rectWidth = pill.getBoundingClientRect().width;
+    return Math.abs(rectWidth - layoutWidth) <= 1
+      ? rectWidth
+      : Math.max(layoutWidth, rectWidth);
+  });
+
+  pills.forEach((pill, index) => {
+    pill.style.maxInlineSize = caps[index];
+  });
+
+  return widths;
 };
 
 export class EuiComboBoxInput<T> extends Component<
@@ -133,9 +146,17 @@ export class EuiComboBoxInput<T> extends Component<
   private searchInputRef: HTMLInputElement | null = null;
   private resizeRefSource?: (node: HTMLElement | null) => void;
   private wrapRefCallback?: (node: HTMLDivElement | null) => void;
+  private fontsListener?: ReturnType<typeof onFontsLoaded>;
 
   componentDidMount() {
     this.updateVisibleCount();
+    // Text widths change when web fonts finish loading, without the row being
+    // resized, so the pills must be measured again
+    this.fontsListener = onFontsLoaded(this.updateVisibleCount);
+  }
+
+  componentWillUnmount() {
+    this.fontsListener?.cleanup();
   }
 
   /**
@@ -171,8 +192,10 @@ export class EuiComboBoxInput<T> extends Component<
    */
   updateVisibleCount = () => {
     const wrap = this.wrapRef.current;
+    // Not mounted (anymore)
+    if (!wrap) return;
     let visibleCount: number | undefined;
-    let badgeAndGapWidth = 0;
+    let reservedSpace: number | undefined;
 
     if (this.isCollapsed && wrap) {
       const pills = Array.from(wrap.children).filter((el) =>
@@ -180,8 +203,17 @@ export class EuiComboBoxInput<T> extends Component<
       ) as HTMLElement[];
       const style = window.getComputedStyle(wrap);
       const gap = parseFloat(style.columnGap) || 0;
+      // `clientWidth` is rounded to whole pixels, but the width is fractional in
+      // a parent that sizes to its content. Rounding up would let the row
+      // overflow, which wraps the input out of view. A transform makes the
+      // bounding box differ from the layout width, so don't use it then.
+      const rectWidth = wrap.getBoundingClientRect().width;
+      const layoutWidth =
+        Math.abs(rectWidth - wrap.offsetWidth) <= 1
+          ? rectWidth - wrap.clientLeft * 2
+          : wrap.clientWidth;
       const available =
-        wrap.clientWidth -
+        layoutWidth -
         (parseFloat(style.paddingLeft) || 0) -
         (parseFloat(style.paddingRight) || 0);
       // A hidden badge with the widest possible label is always rendered, so the
@@ -192,26 +224,25 @@ export class EuiComboBoxInput<T> extends Component<
       const badgeWidth = badge
         ? Math.max(badge.offsetWidth, badge.getBoundingClientRect().width)
         : 0;
-      badgeAndGapWidth = badgeWidth + gap;
-      const input = wrap.querySelector<HTMLInputElement>('.euiComboBox__input');
-      const inputWidthFromStyle = parseFloat(input?.style.inlineSize ?? '');
-      const inputWidth = Number.isFinite(inputWidthFromStyle)
-        ? Math.max(COLLAPSE_INPUT_MIN_WIDTH, inputWidthFromStyle)
-        : COLLAPSE_INPUT_MIN_WIDTH;
+      // The input is as wide as its text (at least 2px) and takes the room that
+      // is left, see the collapsed styles
+      const { inputWidth } = this.state;
 
       // Skip when not laid out (e.g. hidden or unit tests) to avoid hiding everything
       if (available > 0 && pills.length) {
-        // Read-only: a shrunk pill clips its content, so add the clipped part
-        const widths = pills.map(getNaturalWidth);
+        const widths = getNaturalWidths(pills);
 
-        visibleCount = getVisibleCount({
+        const result = getVisibleCount({
           widths,
           available,
           gap,
           badgeWidth,
           inputWidth,
           pillMinWidth: COLLAPSE_PILL_MIN_WIDTH,
+          currentCount: this.state.visibleCount,
         });
+        visibleCount = result.count;
+        reservedSpace = result.reservedSpace;
       }
     }
 
@@ -222,11 +253,9 @@ export class EuiComboBoxInput<T> extends Component<
     const shouldClosePopover =
       this.state.isCollapsedPopoverOpen && !hasHiddenOptions;
 
-    const collapsedBadgeSpace = hasHiddenOptions ? badgeAndGapWidth : undefined;
-
     if (
       visibleCount !== this.state.visibleCount ||
-      collapsedBadgeSpace !== this.state.collapsedBadgeSpace ||
+      reservedSpace !== this.state.reservedSpace ||
       shouldClosePopover
     ) {
       // Build on the latest state: writing the open state from a stale
@@ -235,7 +264,7 @@ export class EuiComboBoxInput<T> extends Component<
         (prevState) => ({
           ...prevState,
           visibleCount,
-          collapsedBadgeSpace,
+          reservedSpace,
           ...(shouldClosePopover && { isCollapsedPopoverOpen: false }),
         }),
         () => {
@@ -380,11 +409,13 @@ export class EuiComboBoxInput<T> extends Component<
     // Don't render the single pill selection while searching
     if (this.props.singleSelection && this.props.searchValue) return null;
 
-    const { selectedOptions } = this.props;
-    if (!selectedOptions || !selectedOptions.length) return null;
+    const { selectedOptions, searchValue } = this.props;
+    const isCollapsed = this.isCollapsed;
+    if (!selectedOptions || !selectedOptions.length) {
+      return isCollapsed && searchValue ? this.renderCollapsedSpacer() : null;
+    }
 
     const { visibleCount } = this.state;
-    const isCollapsed = this.isCollapsed;
 
     const pills = selectedOptions.map((option, index) =>
       this.renderPill(
@@ -409,10 +440,32 @@ export class EuiComboBoxInput<T> extends Component<
 
     const hiddenOptions =
       visibleCount == null ? [] : selectedOptions.slice(visibleCount);
-    if (!hiddenOptions.length) return [...pills, measureBadge];
+    // Always rendered: its gap adds room for the (empty) input to the width of a
+    // parent that sizes to its content, as the fit calculation reserves it
+    const spacer = this.renderCollapsedSpacer();
+    if (!hiddenOptions.length) return [...pills, measureBadge, spacer];
 
-    return [...pills, measureBadge, this.renderCollapsedBadge(hiddenOptions)];
+    return [
+      ...pills,
+      measureBadge,
+      this.renderCollapsedBadge(hiddenOptions),
+      spacer,
+    ];
   };
+
+  // After the input: forces a line break, so the hidden pills can't take room on
+  // the first row. Also holds the typed text (drawn by the styles, no text node),
+  // as the input itself has no width of its own.
+  renderCollapsedSpacer = () => (
+    <span
+      key="euiComboBoxCollapsedSpacer"
+      aria-hidden="true"
+      className="euiComboBoxCollapsedSpacer"
+      // The text is added as a pseudo element which takes part in the
+      // layout, but is no text node in the DOM
+      data-text={this.props.searchValue}
+    />
+  );
 
   closeCollapsedPopover = () => {
     this.setState({ isCollapsedPopoverOpen: false });
@@ -470,6 +523,13 @@ export class EuiComboBoxInput<T> extends Component<
         onClick={onClick}
         onClickAriaLabel={onClick ? 'Change' : undefined}
         {...rest}
+        {...(isLastVisible &&
+          this.state.reservedSpace != null && {
+            style: {
+              ...rest.style,
+              maxInlineSize: `calc(100% - ${this.state.reservedSpace}px)`,
+            },
+          })}
         // Hidden pills are only measured. The interactive copy is in the "+N"
         // popover, so don't duplicate the identity of the option on this one.
         // Only pass the props that are set, as `undefined` would replace the
@@ -524,6 +584,9 @@ export class EuiComboBoxInput<T> extends Component<
             key={isDisabled ? 'disabled' : 'enabled'}
             className="euiComboBoxCollapsedBadge"
             aria-label={collapsedSelectionsDialog}
+            // Clicks in the popover (rendered in a portal) bubble through the React
+            // tree to the control - stop them so they don't open the options list
+            onClick={(event) => event.stopPropagation()}
             button={badge}
             isOpen={this.state.isCollapsedPopoverOpen && !isDisabled}
             closePopover={this.closeCollapsedPopover}
@@ -536,13 +599,9 @@ export class EuiComboBoxInput<T> extends Component<
           >
             <RenderWithEuiStylesMemoizer>
               {(stylesMemoizer) => (
-                // Clicks in the popover (rendered in a portal) bubble through the React
-                // tree to the control - stop them so they don't open the options list
-                // eslint-disable-next-line jsx-a11y/no-static-element-interactions, jsx-a11y/click-events-have-key-events
                 <div
                   css={stylesMemoizer(euiComboBoxInputStyles).collapsedList}
                   className="euiComboBoxCollapsedList"
-                  onClick={(event) => event.stopPropagation()}
                 >
                   {hiddenOptions.map((option) => this.renderPill(option))}
                 </div>
@@ -663,8 +722,10 @@ export class EuiComboBoxInput<T> extends Component<
           const cssStyles = [
             styles.euiComboBoxInputWrapper,
             !singleSelection && styles.multiSelect,
-            this.isCollapsed && styles.collapsed,
+            this.isCollapsed && !hasSelectedOptions && styles.empty,
             compressed ? styles.compressed : styles.uncompressed,
+            // has to be after size styles to override row-gap
+            this.isCollapsed && styles.collapsed,
             ...(this.asPlainText || showPlaceholder
               ? [
                   styles.plainText.plainText,
@@ -742,12 +803,16 @@ export class EuiComboBoxInput<T> extends Component<
                           inlineSize:
                             this.asPlainText || showPlaceholder
                               ? '100%'
+                              : this.isCollapsed
+                              ? // takes the room that is left, the spacer holds the text
+                                0
                               : this.state.inputWidth,
                           // A long query can't be wider than what is left of
                           // the row after the "+N" badge
-                          ...(this.state.collapsedBadgeSpace
+                          ...(this.state.visibleCount === 0 &&
+                          this.state.reservedSpace != null
                             ? {
-                                maxInlineSize: `calc(100% - ${this.state.collapsedBadgeSpace}px)`,
+                                maxInlineSize: `calc(100% - ${this.state.reservedSpace}px)`,
                               }
                             : {}),
                         }}
