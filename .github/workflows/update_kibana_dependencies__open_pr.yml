@@ -277,8 +277,8 @@ jobs:
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
@@ -519,8 +519,8 @@ jobs:
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
