@@ -460,6 +460,28 @@ describe('EuiComboBox', () => {
     });
 
     describe('behavior', () => {
+      describe.each([
+        ['virtualized', undefined],
+        ['rowHeight="auto"', 'auto' as const],
+      ])('%s options list', (_, rowHeight) => {
+        it('keeps the rendered options mounted when the active option changes', async () => {
+          const { getByTestSubject } = render(
+            <EuiComboBox options={options} rowHeight={rowHeight} />
+          );
+          await showEuiComboBoxOptions();
+
+          const titanOption = getByTestSubject('titanOption');
+          const input = getByTestSubject('comboBoxSearchInput');
+          fireEvent.keyDown(input, { key: keys.ARROW_DOWN });
+
+          expect(input).toHaveAttribute(
+            'aria-activedescendant',
+            titanOption.id
+          );
+          expect(getByTestSubject('titanOption')).toBe(titanOption);
+        });
+      });
+
       describe('hitting "Enter"', () => {
         describe('when the search input matches a value', () => {
           it('selects the option', () => {

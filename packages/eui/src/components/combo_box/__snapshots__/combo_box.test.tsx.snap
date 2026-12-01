@@ -156,7 +156,7 @@ exports[`EuiComboBox renders the options list dropdown 1`] = `
             data-focus-lock-disabled="disabled"
           >
             <div
-              class="euiComboBoxOptionsList emotion-euiComboBoxOptionList-render"
+              class="euiComboBoxOptionsList emotion-euiComboBoxOptionList-EuiComboBoxOptionsList"
               data-test-subj="comboBoxOptionsList alsoGetsAppliedToOptionsList-optionsList"
             >
               <div
