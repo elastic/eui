@@ -1,5 +1,30 @@
 [
   {
+    "version": "124.0.0",
+    "changes": [
+      {
+        "token": "euiColorPicker.openButtonLabel",
+        "changeType": "added",
+        "value": "Open color selection dialog"
+      },
+      {
+        "token": "euiColorPicker.closeButtonLabel",
+        "changeType": "added",
+        "value": "Close color selection dialog"
+      }
+    ]
+  },
+  {
+    "version": "123.6.0",
+    "changes": [
+      {
+        "token": "euiExpression.invalid",
+        "changeType": "added",
+        "value": "Invalid expression"
+      }
+    ]
+  },
+  {
     "version": "123.4.0",
     "changes": [
       {
