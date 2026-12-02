@@ -24,6 +24,8 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
 
   // 500ms * 2. Height, lift, and fade share one curve so the pile fans open together.
   const stackHoverTransition = `calc(${euiTheme.animation.extraSlow} * 2) ${euiTheme.animation.resistance}`;
+  // 250ms * 3. Cards drop into a gap after a close. Hover keeps the slower curve.
+  const stackSettleTransition = `calc(${euiTheme.animation.normal} * 3) ${euiTheme.animation.resistance}`;
 
   const showNotificationBadge = keyframes`
     from { opacity: 0; }
@@ -110,6 +112,13 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
 
         ${euiCanAnimate} {
           transition: transform ${stackHoverTransition},
+            height ${stackHoverTransition}, opacity ${stackHoverTransition};
+        }
+      `,
+      /* translateY only. Height and opacity stay on the hover timing. */
+      settle: css`
+        ${euiCanAnimate} {
+          transition: transform ${stackSettleTransition},
             height ${stackHoverTransition}, opacity ${stackHoverTransition};
         }
       `,

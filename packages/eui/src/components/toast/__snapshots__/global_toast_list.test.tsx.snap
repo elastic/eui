@@ -25,7 +25,7 @@ exports[`EuiGlobalToastList props side can be changed to left 1`] = `
       style="height: 12px;"
     >
       <div
-        class="euiGlobalToastListItem css-r8rh5w-item-euiGlobalToastListItem-noEntrance"
+        class="euiGlobalToastListItem css-ogm28p-item-renderedToasts-euiGlobalToastListItem-noEntrance"
         data-stack-front="true"
         data-test-subj="euiGlobalToastListStackItem"
         style="z-index: 2; transform: translateY(0px) scale(1); opacity: 1; pointer-events: auto;"
@@ -106,7 +106,7 @@ exports[`EuiGlobalToastList props side can be changed to left 1`] = `
       </div>
       <div
         aria-hidden="true"
-        class="euiGlobalToastListItem css-r8rh5w-item-euiGlobalToastListItem-noEntrance"
+        class="euiGlobalToastListItem css-ogm28p-item-renderedToasts-euiGlobalToastListItem-noEntrance"
         data-test-subj="euiGlobalToastListStackItem"
         inert=""
         style="z-index: 1; transform: translateY(-12px) scale(0.95); opacity: 1; pointer-events: none;"
@@ -205,7 +205,7 @@ exports[`EuiGlobalToastList props toasts is rendered 1`] = `
       style="height: 12px;"
     >
       <div
-        class="euiGlobalToastListItem css-r8rh5w-item-euiGlobalToastListItem-noEntrance"
+        class="euiGlobalToastListItem css-ogm28p-item-renderedToasts-euiGlobalToastListItem-noEntrance"
         data-stack-front="true"
         data-test-subj="euiGlobalToastListStackItem"
         style="z-index: 2; transform: translateY(0px) scale(1); opacity: 1; pointer-events: auto;"
@@ -286,7 +286,7 @@ exports[`EuiGlobalToastList props toasts is rendered 1`] = `
       </div>
       <div
         aria-hidden="true"
-        class="euiGlobalToastListItem css-r8rh5w-item-euiGlobalToastListItem-noEntrance"
+        class="euiGlobalToastListItem css-ogm28p-item-renderedToasts-euiGlobalToastListItem-noEntrance"
         data-test-subj="euiGlobalToastListStackItem"
         inert=""
         style="z-index: 1; transform: translateY(-12px) scale(0.95); opacity: 1; pointer-events: none;"

@@ -122,6 +122,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
   }>({});
   const [toastsToDismiss, setToastsToDismiss] = useState<Toast[]>([]);
   const [isStackExpanded, setIsStackExpanded] = useState(false);
+  const [isStackSettling, setIsStackSettling] = useState(false);
   const stackElement = useRef<HTMLDivElement | null>(null);
   const toastHeightsRef = useRef<Record<string, number>>({});
   const [toastHeights, setToastHeights] = useState<Record<string, number>>({});
@@ -135,6 +136,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
   const isScrolledToBottom = useRef(true);
   const isPinningScroll = useRef(false);
   const isUserInteracting = useRef(false);
+  const stackSettleTimeoutRef = useRef<number | undefined>(undefined);
 
   // See [Return Value](https://developer.mozilla.org/en-US/docs/Web/API/Window/requestAnimationFrame#Return_value)
   // for information on initial value of 0
@@ -452,6 +454,22 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
     return () => observer.disconnect();
   }, [stacked, isStackExpanded]);
 
+  useEffect(() => () => window.clearTimeout(stackSettleTimeoutRef.current), []);
+
+  // A removed toast changes translateY on the cards above it. That drop is
+  // shorter than the hover fan-out, so the class has to be on before paint.
+  useLayoutEffect(() => {
+    if (!stacked || prevToasts.current.length <= toasts.length) {
+      return;
+    }
+    setIsStackSettling(true);
+    window.clearTimeout(stackSettleTimeoutRef.current);
+    const settleMs = Number.parseFloat(euiTheme.animation.normal) * 3;
+    stackSettleTimeoutRef.current = window.setTimeout(() => {
+      setIsStackSettling(false);
+    }, settleMs);
+  }, [stacked, toasts, euiTheme.animation.normal]);
+
   // componentDidUpdate
   useEffect(() => {
     scheduleAllToastsForDismissal();
@@ -602,7 +620,10 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
                 animateIn={false}
               >
                 <div
-                  css={styles.stackItem.item}
+                  css={[
+                    styles.stackItem.item,
+                    isStackSettling && styles.stackItem.settle,
+                  ]}
                   style={
                     {
                       zIndex: count - depth,
@@ -645,6 +666,7 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
     onToastBlur,
     toastLifeTimeMs,
     styles,
+    isStackSettling,
     notificationBadge,
     euiTheme,
     toastHeights,
