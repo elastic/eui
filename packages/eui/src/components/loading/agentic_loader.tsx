@@ -27,7 +27,7 @@ import { euiAgenticLoaderStyles } from './agentic_loader.styles';
 export const TYPES = ['elastic', 'default'] as const;
 export type EuiAgenticLoaderType = (typeof TYPES)[number];
 
-export const SIZES = ['s', 'm', 'l'] as const;
+export const SIZES = ['m', 'l', 'xl'] as const;
 export type EuiAgenticLoaderSize = (typeof SIZES)[number];
 
 type AgenticLoaderPhase = 'dots' | 'settled';
@@ -40,7 +40,7 @@ export type EuiAgenticLoaderProps = CommonProps &
      */
     type?: EuiAgenticLoaderType;
     /**
-     * `s` is 12px, `m` is 16px, and `l` is 24px.
+     * `m` is 16px, `l` is 24px, and `xl` is 32px.
      */
     size?: EuiAgenticLoaderSize;
     /**

@@ -243,8 +243,8 @@ export const euiAgenticLoaderStyles = ({ euiTheme }: UseEuiTheme) => {
         }
       }
     `,
-    s: sizeStyle(euiTheme.size.m),
     m: sizeStyle(euiTheme.size.base),
     l: sizeStyle(euiTheme.size.l),
+    xl: sizeStyle(euiTheme.size.xl),
   };
 };
