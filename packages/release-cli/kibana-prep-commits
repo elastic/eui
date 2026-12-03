@@ -8,9 +8,14 @@
 # Nightly cherry-picks both sections, skipping commits that are missing or already applied.
 
 # @next
-https://github.com/elastic/kibana/commit/13ce754ca37623bab176af0e86189950a1ad2da3
+https://github.com/elastic/kibana/pull/235177/commits/44164e64efe864c62dbac9349fba49ca2ae85d11
+https://github.com/elastic/kibana/pull/235177/commits/9d8291532e66619ad08f01f14263709299377c2e
 
 # @previous
-https://github.com/elastic/kibana/pull/294438/commits/7f815d4a4dd520f63996feddeb811b29eb80969a
-https://github.com/elastic/kibana/pull/294177/commits/cc7ee0c1cae23df31068671a603bf7b96e263cb3
-https://github.com/elastic/kibana/pull/244898/commits/bb045cf2476e690355dbbd8f394e36a3d0656066
+https://github.com/elastic/kibana/pull/307129/commits/9c4d8f5309a7d6e4a195b3270787b9ad615c1f0e
+https://github.com/elastic/kibana/pull/305837/commits/d6a598afeb0674343ca32a3c6d91c42bb96452e3
+https://github.com/elastic/kibana/pull/305837/commits/7f38e874321f21d4dd5eca0655f50e89235c3145
+https://github.com/elastic/kibana/pull/307133/commits/c5b7dc7216d0b0121bb1ccd98a6e63441c0b8326
+https://github.com/elastic/kibana/pull/307133/commits/26bf7c0c14a958e848e6ca0209a13195ba7baa7d
+https://github.com/elastic/kibana/pull/307133/commits/798bddae801c6844f7ae4bdef5c815deead5b3d6
+https://github.com/elastic/kibana/pull/294438/commits/649c1a9757e3fff2bfda863d64f4089fbc402ba2
