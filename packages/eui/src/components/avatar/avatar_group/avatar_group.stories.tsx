@@ -24,6 +24,7 @@ const meta: Meta<EuiAvatarGroupProps> = {
     legend: 'Team members',
     size: 'm',
     type: 'user',
+    max: 4,
     disableExpand: false,
   },
 };

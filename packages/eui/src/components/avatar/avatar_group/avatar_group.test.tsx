@@ -152,6 +152,49 @@ describe('EuiAvatarGroup', () => {
     });
   });
 
+  describe('max', () => {
+    it('sets the number of slots, including the surplus', () => {
+      const { getAllByRole, getByTestSubject } = render(
+        <EuiAvatarGroup legend="People" max={3}>
+          {overflowingAvatars}
+        </EuiAvatarGroup>
+      );
+
+      // 2 visible avatars + surplus
+      expect(getAllByRole('img')).toHaveLength(3);
+      expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveTextContent(
+        '+3'
+      );
+    });
+
+    it('shows every avatar without a surplus when they all fit', () => {
+      const { getAllByRole, queryByTestSubject } = render(
+        <EuiAvatarGroup legend="People" max={5}>
+          {overflowingAvatars}
+        </EuiAvatarGroup>
+      );
+
+      expect(getAllByRole('img')).toHaveLength(5);
+      expect(
+        queryByTestSubject('euiAvatarGroup-surplus')
+      ).not.toBeInTheDocument();
+    });
+
+    it('treats values below 2 as 2', () => {
+      const { getAllByRole, getByTestSubject } = render(
+        <EuiAvatarGroup legend="People" max={0}>
+          {overflowingAvatars}
+        </EuiAvatarGroup>
+      );
+
+      // 1 visible avatar + surplus
+      expect(getAllByRole('img')).toHaveLength(2);
+      expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveTextContent(
+        '+4'
+      );
+    });
+  });
+
   describe('surplus', () => {
     it('caps the visible count at +99', () => {
       const { getByTestSubject } = render(

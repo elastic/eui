@@ -31,8 +31,8 @@ import {
 } from './avatar_group.styles';
 import { EuiAvatarGroupSurplus } from './avatar_group_surplus';
 
-/** Hard cap: 4 slots. When there are more people, the last slot is `+N`. */
-const MAX_SLOTS = 4;
+/** One face plus the `+N` surplus. */
+const MIN_SLOTS = 2;
 
 // Unwrap fragments so `{avatars}` and nested `<>...</>` count as individual children
 function flattenAvatarGroupChildren(children: ReactNode): ReactElement[] {
@@ -76,9 +76,17 @@ export type EuiAvatarGroupProps = CommonProps &
     type?: EuiAvatarType;
     /**
      * Total number of people in the group when you are not passing every avatar
-     * as a child. Must be greater than or equal to the number of children.
+     * as a child. If smaller than the number of children, the number of
+     * children is used.
      */
     total?: number;
+    /**
+     * Maximum number of slots, including the `+N` surplus. When there are more
+     * people than slots, the last slot shows the remaining count.
+     * Values below 2 are treated as 2.
+     * @default 4
+     */
+    max?: number;
     /**
      * Hover spreads the stack so each face (and its tooltip) is easy
      * to reach. Pass `true` to keep the cluster collapsed; name tooltips
@@ -100,6 +108,7 @@ export const EuiAvatarGroup = forwardRef(
       size = 'm',
       type = 'user',
       total,
+      max = 4,
       disableExpand = false,
       style,
       ...rest
@@ -114,11 +123,12 @@ export const EuiAvatarGroup = forwardRef(
       [children]
     );
 
+    const maxSlots = Math.max(Math.floor(max), MIN_SLOTS);
     const resolvedTotal = Math.max(total ?? avatars.length, avatars.length);
-    const hasOverflow = resolvedTotal > MAX_SLOTS;
+    const hasOverflow = resolvedTotal > maxSlots;
     const visibleAvatarCount = hasOverflow
-      ? MAX_SLOTS - 1
-      : Math.min(avatars.length, MAX_SLOTS);
+      ? maxSlots - 1
+      : Math.min(avatars.length, maxSlots);
     const visibleAvatars = avatars.slice(0, visibleAvatarCount);
     const surplusCount = resolvedTotal - visibleAvatars.length;
     const itemCount = visibleAvatars.length + (surplusCount > 0 ? 1 : 0);
