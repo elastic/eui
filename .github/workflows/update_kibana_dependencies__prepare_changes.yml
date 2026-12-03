@@ -297,7 +297,7 @@ jobs:
             --mapping-file "$mapping_file"
 
           if ! git diff --quiet "$mapping_file"; then
-            node scripts/eslint --fix "$mapping_file"
+            node scripts/oxfmt "$mapping_file"
             node scripts/jest --config "$MAPPING_DIR/jest.config.js" --updateSnapshot
             node scripts/i18n_check --fix
           fi
