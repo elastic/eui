@@ -1,3 +1,53 @@
+## [`v124.0.0`](https://github.com/elastic/eui/releases/v124.0.0)
+
+- Added `confirmButtonProps` and `cancelButtonProps` to `EuiConfirmModal` to support passing additional props to the confirm and cancel buttons ([#10402](https://github.com/elastic/eui/pull/10402))
+- Added `extended` option to `euiPaletteColorBlind`, `useEuiPaletteColorBlind`, `euiPaletteColorBlindBehindText` and `useEuiPaletteColorBlindBehindText` to append two new visualization colors (`euiColorVis10`, `euiColorVis11`), extending the palette from 10 to 12 colors. ([#10004](https://github.com/elastic/eui/pull/10004))
+
+**Bug fixes**
+
+- Fixed the `EuiColorPicker` dropdown chevron interaction and cursor ([#10349](https://github.com/elastic/eui/pull/10349))
+- Fixed virtualized `EuiCodeBlock` remounting all rows on every re-render, which caused flickering and lost text selection when content updates ([#10390](https://github.com/elastic/eui/pull/10390))
+- Fixed virtualized `EuiCodeBlock` losing its scrollable height when a `style` prop is passed ([#10390](https://github.com/elastic/eui/pull/10390))
+- Fixed mismatched font sizes in compressed row and column `EuiDescriptionList` layouts ([#10302](https://github.com/elastic/eui/pull/10302))
+- Fixed `DataGrid` keyboard shortcut descriptions to match the text size of labels in the popover's compressed `EuiDescriptionList`. ([#10302](https://github.com/elastic/eui/pull/10302))
+
+**Breaking changes**
+
+- Virtualized `EuiCodeBlock` now ignores `height`, `minHeight`, `maxHeight`, `blockSize`, `minBlockSize`, `maxBlockSize` and `all` passed in `style`, as `react-window` controls the list's block size ([#10390](https://github.com/elastic/eui/pull/10390))
+
+**Accessibility**
+
+- Fixed `EuiFilterButton` and `EuiSearchBar` field value selection filters announcing a closed popover as expanded when filters are active; `aria-expanded` on collapsible `EuiFilterButton`s now only follows `isSelected` ([#10338](https://github.com/elastic/eui/pull/10338))
+
+## [`v123.6.0`](https://github.com/elastic/eui/releases/v123.6.0)
+
+- Updated color token values: ([#10331](https://github.com/elastic/eui/pull/10331))
+  - `accentSecondary`
+  - `textAccentSecondary`
+  - `backgroundBaseAccentSecondary`
+  - `backgroundLightAccentSecondary`
+  - `backgroundFilledAccentSecondary`
+  - `borderBaseAccentSecondary`
+  - `borderStrongAccentSecondary`
+  - `vis.euiColorVis0`
+  - `vis.euiColorVis1`
+  - `vis.euiColorVisBehindText0`
+  - `vis.euiColorVisBehindText1`
+  - `vis.euiColorVisText0`
+  - `vis.euiColorVisText1`
+- Updated internal stacking layers in `EuiBreadcrumbs`, `EuiButtonGroup`, `EuiCard`, `EuiColorPicker`, `EuiDataGrid`, `EuiDatePicker`, `EuiFilterGroup`, `EuiFlyout`, `EuiFormControlLayout`, `EuiLoadingLogo`, `EuiModal`, `EuiPopover`, `EuiResizableContainer` and `EuiTour` to derive their `z-index` from `euiTheme.levels.content`, so they follow a customized `levels.content`. With the default theme the rendered values are unchanged. ([#10278](https://github.com/elastic/eui/pull/10278))
+- Updated `EuiBottomBar` to use `euiShadowXSmall` instead of `euiShadowFlat` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated `EuiPopoverPanel` to use `euiShadowXSmall` instead of `euiShadowFlat` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated `EuiResizableCollapseButton` to use `euiShadowHover` instead of `euiSlightShadowHover` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated the deprecated `useEuiShadowFlat` and `useEuiSlightShadowHover` hooks to use `euiShadowXSmall` and `euiShadowHover` ([#10267](https://github.com/elastic/eui/pull/10267))
+
+**Accessibility**
+
+- Hid decorative icons from screen readers in `EuiCheckbox`, `EuiRadio`, `EuiSwitch`, `EuiFormControlLayout`, `EuiButton`, `EuiButtonEmpty`, `EuiBadge`, `EuiContextMenuItem`, `EuiDataGrid`, `EuiTable`, `EuiEmptyPrompt`, `EuiHealth`, `EuiImage`, `EuiLoadingElastic`, `EuiLoadingLogo` and the `EuiMarkdownFormat` tooltip ([#10329](https://github.com/elastic/eui/pull/10329))
+- Added an accessible "Invalid expression" label to the `EuiExpression` invalid icon ([#10329](https://github.com/elastic/eui/pull/10329))
+- Fixed decorative icons being exposed to screen readers in `EuiHeaderLinks`, `EuiHeaderSectionItemButton`, `EuiSideNav` and `EuiTreeView` by adding `aria-hidden` ([#10328](https://github.com/elastic/eui/pull/10328))
+- Fixed collapsible `EuiSideNav` items not exposing their expanded state to screen readers ([#10328](https://github.com/elastic/eui/pull/10328))
+
 ## [`v123.5.0`](https://github.com/elastic/eui/releases/v123.5.0)
 
 - Updated `EuiFormRow` to vertically align `label` and `labelAppend` to the bottom of the label wrapper when they have different heights ([#10293](https://github.com/elastic/eui/pull/10293))

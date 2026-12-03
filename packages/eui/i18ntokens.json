@@ -558,6 +558,24 @@
     "filepath": "src/components/stat/stat.tsx"
   },
   {
+    "token": "euiSideNav.mobileToggleAriaLabel",
+    "defString": "Toggle navigation",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 202,
+        "column": 14,
+        "index": 6182
+      },
+      "end": {
+        "line": 205,
+        "column": 15,
+        "index": 6307
+      }
+    },
+    "filepath": "src/components/side_nav/side_nav.tsx"
+  },
+  {
     "token": "euiSkeletonLoading.loadedAriaText",
     "defString": "Loaded {contentAriaLabel}",
     "highlighting": "string",
@@ -594,22 +612,58 @@
     "filepath": "src/components/skeleton/skeleton_loading.tsx"
   },
   {
-    "token": "euiSideNav.mobileToggleAriaLabel",
-    "defString": "Toggle navigation",
+    "token": "euiSearchBox.placeholder",
+    "defString": "Search...",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 202,
-        "column": 14,
-        "index": 6182
+        "line": 49,
+        "column": 29,
+        "index": 1399
       },
       "end": {
-        "line": 205,
-        "column": 15,
-        "index": 6307
+        "line": 52,
+        "column": 3,
+        "index": 1462
       }
     },
-    "filepath": "src/components/side_nav/side_nav.tsx"
+    "filepath": "src/components/search_bar/search_box.tsx"
+  },
+  {
+    "token": "euiSearchBox.incrementalAriaLabel",
+    "defString": "This is a search bar. As you type, the results lower in the page will automatically filter.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 53,
+        "column": 31,
+        "index": 1495
+      },
+      "end": {
+        "line": 56,
+        "column": 3,
+        "index": 1649
+      }
+    },
+    "filepath": "src/components/search_bar/search_box.tsx"
+  },
+  {
+    "token": "euiSearchBox.ariaLabel",
+    "defString": "This is a search bar. After typing your query, hit enter to filter the results lower in the page.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 57,
+        "column": 25,
+        "index": 1676
+      },
+      "end": {
+        "line": 60,
+        "column": 3,
+        "index": 1825
+      }
+    },
+    "filepath": "src/components/search_bar/search_box.tsx"
   },
   {
     "token": "euiSelectable.loadingOptions",
@@ -738,58 +792,22 @@
     "filepath": "src/components/selectable/selectable.tsx"
   },
   {
-    "token": "euiSearchBox.placeholder",
-    "defString": "Search...",
+    "token": "euiProgress.valueText",
+    "defString": "{value}%",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 49,
-        "column": 29,
-        "index": 1399
+        "line": 164,
+        "column": 6,
+        "index": 4671
       },
       "end": {
-        "line": 52,
-        "column": 3,
-        "index": 1462
+        "line": 170,
+        "column": 8,
+        "index": 4799
       }
     },
-    "filepath": "src/components/search_bar/search_box.tsx"
-  },
-  {
-    "token": "euiSearchBox.incrementalAriaLabel",
-    "defString": "This is a search bar. As you type, the results lower in the page will automatically filter.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 53,
-        "column": 31,
-        "index": 1495
-      },
-      "end": {
-        "line": 56,
-        "column": 3,
-        "index": 1649
-      }
-    },
-    "filepath": "src/components/search_bar/search_box.tsx"
-  },
-  {
-    "token": "euiSearchBox.ariaLabel",
-    "defString": "This is a search bar. After typing your query, hit enter to filter the results lower in the page.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 57,
-        "column": 25,
-        "index": 1676
-      },
-      "end": {
-        "line": 60,
-        "column": 3,
-        "index": 1825
-      }
-    },
-    "filepath": "src/components/search_bar/search_box.tsx"
+    "filepath": "src/components/progress/progress.tsx"
   },
   {
     "token": "euiResizablePanel.toggleButtonAriaLabel",
@@ -846,24 +864,6 @@
     "filepath": "src/components/resizable_container/resizable_button.tsx"
   },
   {
-    "token": "euiProgress.valueText",
-    "defString": "{value}%",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 164,
-        "column": 6,
-        "index": 4671
-      },
-      "end": {
-        "line": 170,
-        "column": 8,
-        "index": 4799
-      }
-    },
-    "filepath": "src/components/progress/progress.tsx"
-  },
-  {
     "token": "euiPopover.screenReaderAnnouncement",
     "defString": "You are in a dialog. Press Escape, or tap/click outside the dialog to close.",
     "highlighting": "string",
@@ -880,42 +880,6 @@
       }
     },
     "filepath": "src/components/popover/popover.tsx"
-  },
-  {
-    "token": "euiPaginationButton.longPageString",
-    "defString": "Page {page} of {totalPages}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 65,
-        "column": 4,
-        "index": 1907
-      },
-      "end": {
-        "line": 69,
-        "column": 5,
-        "index": 2074
-      }
-    },
-    "filepath": "src/components/pagination/pagination_button.tsx"
-  },
-  {
-    "token": "euiPaginationButton.shortPageString",
-    "defString": "Page {page}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 71,
-        "column": 8,
-        "index": 2120
-      },
-      "end": {
-        "line": 75,
-        "column": 9,
-        "index": 2264
-      }
-    },
-    "filepath": "src/components/pagination/pagination_button.tsx"
   },
   {
     "token": "euiPaginationButtonArrow.firstPage",
@@ -988,6 +952,42 @@
       }
     },
     "filepath": "src/components/pagination/pagination_button_arrow.tsx"
+  },
+  {
+    "token": "euiPaginationButton.longPageString",
+    "defString": "Page {page} of {totalPages}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 65,
+        "column": 4,
+        "index": 1907
+      },
+      "end": {
+        "line": 69,
+        "column": 5,
+        "index": 2074
+      }
+    },
+    "filepath": "src/components/pagination/pagination_button.tsx"
+  },
+  {
+    "token": "euiPaginationButton.shortPageString",
+    "defString": "Page {page}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 71,
+        "column": 8,
+        "index": 2120
+      },
+      "end": {
+        "line": 75,
+        "column": 9,
+        "index": 2264
+      }
+    },
+    "filepath": "src/components/pagination/pagination_button.tsx"
   },
   {
     "token": "euiPagination.pageOfTotalCompressed",
@@ -1663,12 +1663,12 @@
       "start": {
         "line": 191,
         "column": 27,
-        "index": 6012
+        "index": 5991
       },
       "end": {
         "line": 195,
         "column": 3,
-        "index": 6133
+        "index": 6112
       }
     },
     "filepath": "src/components/filter_group/filter_button.tsx"
@@ -1681,12 +1681,12 @@
       "start": {
         "line": 196,
         "column": 30,
-        "index": 6165
+        "index": 6144
       },
       "end": {
         "line": 200,
         "column": 3,
-        "index": 6292
+        "index": 6271
       }
     },
     "filepath": "src/components/filter_group/filter_button.tsx"
@@ -1697,14 +1697,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 1328,
+        "line": 1330,
         "column": 14,
-        "index": 48006
+        "index": 48133
       },
       "end": {
-        "line": 1331,
+        "line": 1333,
         "column": 16,
-        "index": 48221
+        "index": 48348
       }
     },
     "filepath": "src/components/flyout/flyout.component.tsx"
@@ -1715,14 +1715,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 1333,
+        "line": 1335,
         "column": 14,
-        "index": 48254
+        "index": 48381
       },
       "end": {
-        "line": 1336,
+        "line": 1338,
         "column": 16,
-        "index": 48433
+        "index": 48560
       }
     },
     "filepath": "src/components/flyout/flyout.component.tsx"
@@ -1733,14 +1733,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 1339,
+        "line": 1341,
         "column": 14,
-        "index": 48513
+        "index": 48640
       },
       "end": {
-        "line": 1342,
+        "line": 1344,
         "column": 16,
-        "index": 48694
+        "index": 48821
       }
     },
     "filepath": "src/components/flyout/flyout.component.tsx"
@@ -1780,6 +1780,42 @@
       }
     },
     "filepath": "src/components/error_boundary/error_boundary.tsx"
+  },
+  {
+    "token": "euiExpression.invalid",
+    "defString": "Invalid expression",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 147,
+        "column": 27,
+        "index": 4121
+      },
+      "end": {
+        "line": 150,
+        "column": 3,
+        "index": 4190
+      }
+    },
+    "filepath": "src/components/expression/expression.tsx"
+  },
+  {
+    "token": "euiContextMenuPanelTitle.ariaLabel",
+    "defString": "Close current panel:",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 44,
+        "column": 26,
+        "index": 1484
+      },
+      "end": {
+        "line": 47,
+        "column": 3,
+        "index": 1568
+      }
+    },
+    "filepath": "src/components/context_menu/context_menu_panel_title.tsx"
   },
   {
     "token": "euiDataGrid.ariaLabel",
@@ -1836,24 +1872,6 @@
     "filepath": "src/components/datagrid/data_grid.tsx"
   },
   {
-    "token": "euiContextMenuPanelTitle.ariaLabel",
-    "defString": "Close current panel:",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 44,
-        "column": 26,
-        "index": 1484
-      },
-      "end": {
-        "line": 47,
-        "column": 3,
-        "index": 1568
-      }
-    },
-    "filepath": "src/components/context_menu/context_menu_panel_title.tsx"
-  },
-  {
     "token": "euiComboBox.listboxAriaLabel",
     "defString": "Choose from the following options",
     "highlighting": "string",
@@ -1870,6 +1888,114 @@
       }
     },
     "filepath": "src/components/combo_box/combo_box.tsx"
+  },
+  {
+    "token": "euiCodeBlockFullScreen.fullscreenCollapse",
+    "defString": "Collapse",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 72,
+        "column": 49,
+        "index": 2157
+      },
+      "end": {
+        "line": 78,
+        "column": 3,
+        "index": 2312
+      }
+    },
+    "filepath": "src/components/code/code_block_full_screen.tsx"
+  },
+  {
+    "token": "euiCodeBlockFullScreen.fullscreenExpand",
+    "defString": "Expand",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 72,
+        "column": 49,
+        "index": 2157
+      },
+      "end": {
+        "line": 78,
+        "column": 3,
+        "index": 2312
+      }
+    },
+    "filepath": "src/components/code/code_block_full_screen.tsx"
+  },
+  {
+    "token": "euiCodeBlockFullScreen.ariaLabel",
+    "defString": "Expanded code block",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 131,
+        "column": 20,
+        "index": 3749
+      },
+      "end": {
+        "line": 134,
+        "column": 3,
+        "index": 3830
+      }
+    },
+    "filepath": "src/components/code/code_block_full_screen.tsx"
+  },
+  {
+    "token": "euiCodeBlockCopy.copy",
+    "defString": "Copy",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 54,
+        "column": 31,
+        "index": 1895
+      },
+      "end": {
+        "line": 54,
+        "column": 74,
+        "index": 1938
+      }
+    },
+    "filepath": "src/components/code/code_block_copy.tsx"
+  },
+  {
+    "token": "euiCodeBlockAnnotations.ariaLabel",
+    "defString": "Click to view a code annotation for line {lineNumber}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 37,
+        "column": 20,
+        "index": 1198
+      },
+      "end": {
+        "line": 41,
+        "column": 3,
+        "index": 1334
+      }
+    },
+    "filepath": "src/components/code/code_block_annotations.tsx"
+  },
+  {
+    "token": "euiCodeBlock.label",
+    "defString": "{language} code block:",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 269,
+        "column": 25,
+        "index": 7663
+      },
+      "end": {
+        "line": 275,
+        "column": 3,
+        "index": 7762
+      }
+    },
+    "filepath": "src/components/code/code_block.tsx"
   },
   {
     "token": "euiSaturation.ariaLabel",
@@ -2003,14 +2129,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2021,14 +2147,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2039,14 +2165,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2057,14 +2183,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2075,14 +2201,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2093,14 +2219,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2111,14 +2237,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2129,14 +2255,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
@@ -2147,125 +2273,197 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 230,
+        "line": 234,
         "column": 6,
-        "index": 6220
+        "index": 6346
       },
       "end": {
-        "line": 253,
+        "line": 261,
         "column": 3,
-        "index": 6903
+        "index": 7185
       }
     },
     "filepath": "src/components/color_picker/color_picker.tsx"
   },
   {
-    "token": "euiCodeBlockFullScreen.fullscreenCollapse",
-    "defString": "Collapse",
+    "token": "euiColorPicker.openButtonLabel",
+    "defString": "Open color selection dialog",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 72,
-        "column": 49,
-        "index": 2157
+        "line": 234,
+        "column": 6,
+        "index": 6346
       },
       "end": {
-        "line": 78,
+        "line": 261,
         "column": 3,
-        "index": 2312
+        "index": 7185
       }
     },
-    "filepath": "src/components/code/code_block_full_screen.tsx"
+    "filepath": "src/components/color_picker/color_picker.tsx"
   },
   {
-    "token": "euiCodeBlockFullScreen.fullscreenExpand",
-    "defString": "Expand",
+    "token": "euiColorPicker.closeButtonLabel",
+    "defString": "Close color selection dialog",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 72,
-        "column": 49,
-        "index": 2157
+        "line": 234,
+        "column": 6,
+        "index": 6346
       },
       "end": {
-        "line": 78,
+        "line": 261,
         "column": 3,
-        "index": 2312
+        "index": 7185
       }
     },
-    "filepath": "src/components/code/code_block_full_screen.tsx"
+    "filepath": "src/components/color_picker/color_picker.tsx"
   },
   {
-    "token": "euiCodeBlockFullScreen.ariaLabel",
-    "defString": "Expanded code block",
+    "token": "euiBreadcrumbs.nav.ariaLabel",
+    "defString": "Breadcrumbs",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 131,
+        "line": 45,
         "column": 20,
-        "index": 3749
+        "index": 1390
       },
       "end": {
-        "line": 134,
-        "column": 3,
-        "index": 3830
+        "line": 45,
+        "column": 77,
+        "index": 1447
       }
     },
-    "filepath": "src/components/code/code_block_full_screen.tsx"
+    "filepath": "src/components/breadcrumbs/breadcrumbs.tsx"
   },
   {
-    "token": "euiCodeBlockCopy.copy",
-    "defString": "Copy",
+    "token": "euiBreadcrumb.collapsedBadge.ariaLabel",
+    "defString": "See collapsed breadcrumbs",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 54,
-        "column": 31,
-        "index": 1895
-      },
-      "end": {
-        "line": 54,
-        "column": 74,
-        "index": 1938
-      }
-    },
-    "filepath": "src/components/code/code_block_copy.tsx"
-  },
-  {
-    "token": "euiCodeBlockAnnotations.ariaLabel",
-    "defString": "Click to view a code annotation for line {lineNumber}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 37,
+        "line": 56,
         "column": 20,
-        "index": 1198
+        "index": 1691
       },
       "end": {
-        "line": 41,
+        "line": 59,
         "column": 3,
-        "index": 1334
+        "index": 1784
       }
     },
-    "filepath": "src/components/code/code_block_annotations.tsx"
+    "filepath": "src/components/breadcrumbs/breadcrumb.tsx"
   },
   {
-    "token": "euiCodeBlock.label",
-    "defString": "{language} code block:",
+    "token": "euiBreadcrumb.popoverAriaLabel",
+    "defString": "Clicking this button will toggle a popover dialog.",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 269,
-        "column": 25,
-        "index": 7663
+        "line": 183,
+        "column": 29,
+        "index": 5213
       },
       "end": {
-        "line": 275,
-        "column": 3,
-        "index": 7762
+        "line": 189,
+        "column": 5,
+        "index": 5546
       }
     },
-    "filepath": "src/components/code/code_block.tsx"
+    "filepath": "src/components/breadcrumbs/_breadcrumb_content.tsx"
+  },
+  {
+    "token": "euiCallOut.dismissAriaLabel",
+    "defString": "Dismiss this callout",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 189,
+        "column": 8,
+        "index": 6208
+      },
+      "end": {
+        "line": 192,
+        "column": 9,
+        "index": 6313
+      }
+    },
+    "filepath": "src/components/call_out/call_out.tsx"
+  },
+  {
+    "token": "euiBottomBar.screenReaderHeading",
+    "defString": "Page level controls",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 192,
+        "column": 8,
+        "index": 5428
+      },
+      "end": {
+        "line": 195,
+        "column": 9,
+        "index": 5537
+      }
+    },
+    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
+  },
+  {
+    "token": "euiBottomBar.customScreenReaderAnnouncement",
+    "defString": "There is a new region landmark called {landmarkHeading} with page level controls at the end of the document.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 222,
+        "column": 14,
+        "index": 6478
+      },
+      "end": {
+        "line": 226,
+        "column": 16,
+        "index": 6751
+      }
+    },
+    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
+  },
+  {
+    "token": "euiBottomBar.screenReaderAnnouncement",
+    "defString": "There is a new region landmark with page level controls at the end of the document.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 228,
+        "column": 14,
+        "index": 6784
+      },
+      "end": {
+        "line": 231,
+        "column": 16,
+        "index": 6981
+      }
+    },
+    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
+  },
+  {
+    "token": "euiBanner.dismissAriaLabel",
+    "defString": "Dismiss \"{title}\" announcement",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 122,
+        "column": 29,
+        "index": 3547
+      },
+      "end": {
+        "line": 126,
+        "column": 5,
+        "index": 3656
+      }
+    },
+    "filepath": "src/components/banner/banner.tsx"
   },
   {
     "token": "euiCollapsedItemActions.allActionsTooltip",
@@ -2484,150 +2682,6 @@
     "filepath": "src/components/basic_table/basic_table.tsx"
   },
   {
-    "token": "euiBanner.dismissAriaLabel",
-    "defString": "Dismiss \"{title}\" announcement",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 122,
-        "column": 29,
-        "index": 3547
-      },
-      "end": {
-        "line": 126,
-        "column": 5,
-        "index": 3656
-      }
-    },
-    "filepath": "src/components/banner/banner.tsx"
-  },
-  {
-    "token": "euiBreadcrumb.collapsedBadge.ariaLabel",
-    "defString": "See collapsed breadcrumbs",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 56,
-        "column": 20,
-        "index": 1691
-      },
-      "end": {
-        "line": 59,
-        "column": 3,
-        "index": 1784
-      }
-    },
-    "filepath": "src/components/breadcrumbs/breadcrumb.tsx"
-  },
-  {
-    "token": "euiBreadcrumbs.nav.ariaLabel",
-    "defString": "Breadcrumbs",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 45,
-        "column": 20,
-        "index": 1390
-      },
-      "end": {
-        "line": 45,
-        "column": 77,
-        "index": 1447
-      }
-    },
-    "filepath": "src/components/breadcrumbs/breadcrumbs.tsx"
-  },
-  {
-    "token": "euiBreadcrumb.popoverAriaLabel",
-    "defString": "Clicking this button will toggle a popover dialog.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 183,
-        "column": 29,
-        "index": 5213
-      },
-      "end": {
-        "line": 189,
-        "column": 5,
-        "index": 5546
-      }
-    },
-    "filepath": "src/components/breadcrumbs/_breadcrumb_content.tsx"
-  },
-  {
-    "token": "euiCallOut.dismissAriaLabel",
-    "defString": "Dismiss this callout",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 189,
-        "column": 8,
-        "index": 6208
-      },
-      "end": {
-        "line": 192,
-        "column": 9,
-        "index": 6313
-      }
-    },
-    "filepath": "src/components/call_out/call_out.tsx"
-  },
-  {
-    "token": "euiBottomBar.screenReaderHeading",
-    "defString": "Page level controls",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 192,
-        "column": 8,
-        "index": 5428
-      },
-      "end": {
-        "line": 195,
-        "column": 9,
-        "index": 5537
-      }
-    },
-    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
-  },
-  {
-    "token": "euiBottomBar.customScreenReaderAnnouncement",
-    "defString": "There is a new region landmark called {landmarkHeading} with page level controls at the end of the document.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 222,
-        "column": 14,
-        "index": 6478
-      },
-      "end": {
-        "line": 226,
-        "column": 16,
-        "index": 6751
-      }
-    },
-    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
-  },
-  {
-    "token": "euiBottomBar.screenReaderAnnouncement",
-    "defString": "There is a new region landmark with page level controls at the end of the document.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 228,
-        "column": 14,
-        "index": 6784
-      },
-      "end": {
-        "line": 231,
-        "column": 16,
-        "index": 6981
-      }
-    },
-    "filepath": "src/components/bottom_bar/bottom_bar.tsx"
-  },
-  {
     "token": "euiTablePagination.allRows",
     "defString": "Showing all rows",
     "highlighting": "string",
@@ -2716,6 +2770,24 @@
       }
     },
     "filepath": "src/components/table/mobile/table_sort_mobile.tsx"
+  },
+  {
+    "token": "euiFieldValueSelectionFilter.buttonLabelHint",
+    "defString": "Selection",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 302,
+        "column": 6,
+        "index": 8624
+      },
+      "end": {
+        "line": 305,
+        "column": 7,
+        "index": 8729
+      }
+    },
+    "filepath": "src/components/search_bar/filters/field_value_selection_filter.tsx"
   },
   {
     "token": "euiSelectableTemplateSitewide.searchPlaceholder",
@@ -2934,24 +3006,6 @@
     "filepath": "src/components/selectable/selectable_list/selectable_list_item.tsx"
   },
   {
-    "token": "euiFieldValueSelectionFilter.buttonLabelHint",
-    "defString": "Selection",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 302,
-        "column": 6,
-        "index": 8615
-      },
-      "end": {
-        "line": 305,
-        "column": 7,
-        "index": 8720
-      }
-    },
-    "filepath": "src/components/search_bar/filters/field_value_selection_filter.tsx"
-  },
-  {
     "token": "euiPinnableListGroup.pinExtraActionLabel",
     "defString": "Pin item",
     "highlighting": "string",
@@ -2986,6 +3040,42 @@
       }
     },
     "filepath": "src/components/list_group/pinnable_list_group/pinnable_list_group.tsx"
+  },
+  {
+    "token": "euiHeaderLinks.appNavigation",
+    "defString": "App menu",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 116,
+        "column": 4,
+        "index": 3499
+      },
+      "end": {
+        "line": 116,
+        "column": 69,
+        "index": 3564
+      }
+    },
+    "filepath": "src/components/header/header_links/header_links.tsx"
+  },
+  {
+    "token": "euiHeaderLinks.openNavigationMenu",
+    "defString": "Open menu",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 139,
+        "column": 16,
+        "index": 4198
+      },
+      "end": {
+        "line": 142,
+        "column": 17,
+        "index": 4322
+      }
+    },
+    "filepath": "src/components/header/header_links/header_links.tsx"
   },
   {
     "token": "euiSuperSelect.screenReaderAnnouncement",
@@ -3168,24 +3258,6 @@
     "filepath": "src/components/form/file_picker/file_picker.tsx"
   },
   {
-    "token": "euiFieldSearch.clearSearchButtonLabel",
-    "defString": "Clear search input",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 260,
-        "column": 6,
-        "index": 7437
-      },
-      "end": {
-        "line": 263,
-        "column": 7,
-        "index": 7544
-      }
-    },
-    "filepath": "src/components/form/field_search/field_search.tsx"
-  },
-  {
     "token": "euiFieldPassword.showPassword",
     "defString": "Show password as plain text. Note: this will visually expose your password on the screen.",
     "highlighting": "string",
@@ -3222,40 +3294,40 @@
     "filepath": "src/components/form/field_password/field_password.tsx"
   },
   {
-    "token": "euiHeaderLinks.appNavigation",
-    "defString": "App menu",
+    "token": "euiFieldSearch.clearSearchButtonLabel",
+    "defString": "Clear search input",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 116,
-        "column": 4,
-        "index": 3499
+        "line": 260,
+        "column": 6,
+        "index": 7437
       },
       "end": {
-        "line": 116,
-        "column": 69,
-        "index": 3564
+        "line": 263,
+        "column": 7,
+        "index": 7544
       }
     },
-    "filepath": "src/components/header/header_links/header_links.tsx"
+    "filepath": "src/components/form/field_search/field_search.tsx"
   },
   {
-    "token": "euiHeaderLinks.openNavigationMenu",
-    "defString": "Open menu",
+    "token": "euiFlyoutManaged.defaultTitle",
+    "defString": "Unknown Flyout",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 139,
-        "column": 16,
-        "index": 4198
+        "line": 179,
+        "column": 25,
+        "index": 5761
       },
       "end": {
-        "line": 142,
-        "column": 17,
-        "index": 4322
+        "line": 182,
+        "column": 5,
+        "index": 5840
       }
     },
-    "filepath": "src/components/header/header_links/header_links.tsx"
+    "filepath": "src/components/flyout/manager/flyout_managed.tsx"
   },
   {
     "token": "euiFlyoutMenu.maximize",
@@ -3454,222 +3526,6 @@
       }
     },
     "filepath": "src/components/flyout/flyout_menu/flyout_menu.tsx"
-  },
-  {
-    "token": "euiFlyoutManaged.defaultTitle",
-    "defString": "Unknown Flyout",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 179,
-        "column": 25,
-        "index": 5761
-      },
-      "end": {
-        "line": 182,
-        "column": 5,
-        "index": 5840
-      }
-    },
-    "filepath": "src/components/flyout/manager/flyout_managed.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.label",
-    "defString": "Time window controls",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 87,
-        "column": 21,
-        "index": 2433
-      },
-      "end": {
-        "line": 90,
-        "column": 3,
-        "index": 2509
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.previousDescription",
-    "defString": "Previous {displayInterval}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 92,
-        "column": 30,
-        "index": 2542
-      },
-      "end": {
-        "line": 96,
-        "column": 3,
-        "index": 2663
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.nextDescription",
-    "defString": "Next {displayInterval}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 97,
-        "column": 26,
-        "index": 2691
-      },
-      "end": {
-        "line": 101,
-        "column": 3,
-        "index": 2804
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.invalidShiftLabel",
-    "defString": "Cannot shift invalid time window",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 102,
-        "column": 34,
-        "index": 2840
-      },
-      "end": {
-        "line": 105,
-        "column": 3,
-        "index": 2940
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.invalidZoomInLabel",
-    "defString": "Cannot zoom in invalid time window",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 106,
-        "column": 35,
-        "index": 2977
-      },
-      "end": {
-        "line": 109,
-        "column": 3,
-        "index": 3080
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.cannotZoomInLabel",
-    "defString": "Cannot zoom in any further",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 110,
-        "column": 34,
-        "index": 3116
-      },
-      "end": {
-        "line": 113,
-        "column": 3,
-        "index": 3210
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.invalidZoomOutLabel",
-    "defString": "Cannot zoom out invalid time window",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 114,
-        "column": 36,
-        "index": 3248
-      },
-      "end": {
-        "line": 117,
-        "column": 3,
-        "index": 3353
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.previousLabel",
-    "defString": "Previous",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 120,
-        "column": 24,
-        "index": 3445
-      },
-      "end": {
-        "line": 123,
-        "column": 3,
-        "index": 3517
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.zoomInLabel",
-    "defString": "Zoom in",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 129,
-        "column": 22,
-        "index": 3704
-      },
-      "end": {
-        "line": 129,
-        "column": 79,
-        "index": 3761
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.zoomOutLabel",
-    "defString": "Zoom out",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 137,
-        "column": 23,
-        "index": 3999
-      },
-      "end": {
-        "line": 140,
-        "column": 3,
-        "index": 4070
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
-  },
-  {
-    "token": "euiTimeWindowButtons.nextLabel",
-    "defString": "Next",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 146,
-        "column": 20,
-        "index": 4244
-      },
-      "end": {
-        "line": 146,
-        "column": 72,
-        "index": 4296
-      }
-    },
-    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
   },
   {
     "token": "euiTimeOptions.last",
@@ -4356,6 +4212,204 @@
     "filepath": "src/components/date_picker/super_date_picker/time_options.tsx"
   },
   {
+    "token": "euiTimeWindowButtons.label",
+    "defString": "Time window controls",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 87,
+        "column": 21,
+        "index": 2433
+      },
+      "end": {
+        "line": 90,
+        "column": 3,
+        "index": 2509
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.previousDescription",
+    "defString": "Previous {displayInterval}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 92,
+        "column": 30,
+        "index": 2542
+      },
+      "end": {
+        "line": 96,
+        "column": 3,
+        "index": 2663
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.nextDescription",
+    "defString": "Next {displayInterval}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 97,
+        "column": 26,
+        "index": 2691
+      },
+      "end": {
+        "line": 101,
+        "column": 3,
+        "index": 2804
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.invalidShiftLabel",
+    "defString": "Cannot shift invalid time window",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 102,
+        "column": 34,
+        "index": 2840
+      },
+      "end": {
+        "line": 105,
+        "column": 3,
+        "index": 2940
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.invalidZoomInLabel",
+    "defString": "Cannot zoom in invalid time window",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 106,
+        "column": 35,
+        "index": 2977
+      },
+      "end": {
+        "line": 109,
+        "column": 3,
+        "index": 3080
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.cannotZoomInLabel",
+    "defString": "Cannot zoom in any further",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 110,
+        "column": 34,
+        "index": 3116
+      },
+      "end": {
+        "line": 113,
+        "column": 3,
+        "index": 3210
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.invalidZoomOutLabel",
+    "defString": "Cannot zoom out invalid time window",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 114,
+        "column": 36,
+        "index": 3248
+      },
+      "end": {
+        "line": 117,
+        "column": 3,
+        "index": 3353
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.previousLabel",
+    "defString": "Previous",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 120,
+        "column": 24,
+        "index": 3445
+      },
+      "end": {
+        "line": 123,
+        "column": 3,
+        "index": 3517
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.zoomInLabel",
+    "defString": "Zoom in",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 129,
+        "column": 22,
+        "index": 3704
+      },
+      "end": {
+        "line": 129,
+        "column": 79,
+        "index": 3761
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.zoomOutLabel",
+    "defString": "Zoom out",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 137,
+        "column": 23,
+        "index": 3999
+      },
+      "end": {
+        "line": 140,
+        "column": 3,
+        "index": 4070
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
+    "token": "euiTimeWindowButtons.nextLabel",
+    "defString": "Next",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 146,
+        "column": 20,
+        "index": 4244
+      },
+      "end": {
+        "line": 146,
+        "column": 72,
+        "index": 4296
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/time_window_buttons.tsx"
+  },
+  {
     "token": "euiSuperUpdateButton.updatingButtonLabel",
     "defString": "Updating",
     "highlighting": "string",
@@ -5040,60 +5094,6 @@
     "filepath": "src/components/date_picker/super_date_picker/pretty_duration.tsx"
   },
   {
-    "token": "euiAutoRefresh.autoRefreshLabel",
-    "defString": "Auto refresh",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 54,
-        "column": 26,
-        "index": 1846
-      },
-      "end": {
-        "line": 57,
-        "column": 3,
-        "index": 1919
-      }
-    },
-    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
-  },
-  {
-    "token": "euiAutoRefresh.buttonLabelOff",
-    "defString": "Auto refresh is off",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 129,
-        "column": 29,
-        "index": 3809
-      },
-      "end": {
-        "line": 132,
-        "column": 3,
-        "index": 3887
-      }
-    },
-    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
-  },
-  {
-    "token": "euiAutoRefresh.buttonLabelOn",
-    "defString": "Auto refresh is on and set to {prettyInterval}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 133,
-        "column": 28,
-        "index": 3917
-      },
-      "end": {
-        "line": 141,
-        "column": 3,
-        "index": 4151
-      }
-    },
-    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
-  },
-  {
     "token": "euiRefreshInterval.fullDescriptionOff",
     "defString": "Refresh is off, interval set to {optionValue} {optionText}.",
     "highlighting": "string",
@@ -5202,40 +5202,58 @@
     "filepath": "src/components/date_picker/auto_refresh/refresh_interval.tsx"
   },
   {
-    "token": "euiDataGridPagination.detailedPaginationLabel",
-    "defString": "Pagination for preceding grid: {label}",
+    "token": "euiAutoRefresh.autoRefreshLabel",
+    "defString": "Auto refresh",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 51,
-        "column": 34,
-        "index": 1785
+        "line": 54,
+        "column": 26,
+        "index": 1846
       },
       "end": {
-        "line": 55,
+        "line": 57,
         "column": 3,
-        "index": 1930
+        "index": 1919
       }
     },
-    "filepath": "src/components/datagrid/pagination/data_grid_pagination.tsx"
+    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
   },
   {
-    "token": "euiDataGridPagination.paginationLabel",
-    "defString": "Pagination for preceding grid",
+    "token": "euiAutoRefresh.buttonLabelOff",
+    "defString": "Auto refresh is off",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 56,
-        "column": 26,
-        "index": 1958
+        "line": 129,
+        "column": 29,
+        "index": 3809
       },
       "end": {
-        "line": 59,
+        "line": 132,
         "column": 3,
-        "index": 2054
+        "index": 3887
       }
     },
-    "filepath": "src/components/datagrid/pagination/data_grid_pagination.tsx"
+    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
+  },
+  {
+    "token": "euiAutoRefresh.buttonLabelOn",
+    "defString": "Auto refresh is on and set to {prettyInterval}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 133,
+        "column": 28,
+        "index": 3917
+      },
+      "end": {
+        "line": 141,
+        "column": 3,
+        "index": 4151
+      }
+    },
+    "filepath": "src/components/date_picker/auto_refresh/auto_refresh.tsx"
   },
   {
     "token": "euiDataGridSchema.booleanSortTextAsc",
@@ -5418,6 +5436,42 @@
     "filepath": "src/components/datagrid/utils/data_grid_schema.tsx"
   },
   {
+    "token": "euiDataGridPagination.detailedPaginationLabel",
+    "defString": "Pagination for preceding grid: {label}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 51,
+        "column": 34,
+        "index": 1785
+      },
+      "end": {
+        "line": 55,
+        "column": 3,
+        "index": 1930
+      }
+    },
+    "filepath": "src/components/datagrid/pagination/data_grid_pagination.tsx"
+  },
+  {
+    "token": "euiDataGridPagination.paginationLabel",
+    "defString": "Pagination for preceding grid",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 56,
+        "column": 26,
+        "index": 1958
+      },
+      "end": {
+        "line": 59,
+        "column": 3,
+        "index": 2054
+      }
+    },
+    "filepath": "src/components/datagrid/pagination/data_grid_pagination.tsx"
+  },
+  {
     "token": "euiKeyboardShortcuts.title",
     "defString": "Keyboard shortcuts",
     "highlighting": "string",
@@ -5441,14 +5495,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 75,
+        "line": 76,
         "column": 20,
-        "index": 2576
+        "index": 2597
       },
       "end": {
-        "line": 78,
+        "line": 79,
         "column": 22,
-        "index": 2712
+        "index": 2733
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5459,14 +5513,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 82,
+        "line": 83,
         "column": 18,
-        "index": 2806
+        "index": 2827
       },
       "end": {
-        "line": 85,
+        "line": 86,
         "column": 20,
-        "index": 2950
+        "index": 2971
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5477,14 +5531,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 91,
+        "line": 92,
         "column": 20,
-        "index": 3072
+        "index": 3093
       },
       "end": {
-        "line": 94,
+        "line": 95,
         "column": 22,
-        "index": 3212
+        "index": 3233
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5495,14 +5549,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 98,
+        "line": 99,
         "column": 18,
-        "index": 3306
+        "index": 3327
       },
       "end": {
-        "line": 101,
+        "line": 102,
         "column": 20,
-        "index": 3454
+        "index": 3475
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5513,14 +5567,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 107,
+        "line": 108,
         "column": 20,
-        "index": 3576
+        "index": 3597
       },
       "end": {
-        "line": 110,
+        "line": 111,
         "column": 22,
-        "index": 3718
+        "index": 3739
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5531,14 +5585,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 114,
+        "line": 115,
         "column": 18,
-        "index": 3812
+        "index": 3833
       },
       "end": {
-        "line": 117,
+        "line": 118,
         "column": 20,
-        "index": 3962
+        "index": 3983
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5549,14 +5603,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 123,
+        "line": 124,
         "column": 20,
-        "index": 4084
+        "index": 4105
       },
       "end": {
-        "line": 126,
+        "line": 127,
         "column": 22,
-        "index": 4224
+        "index": 4245
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5567,14 +5621,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 130,
+        "line": 131,
         "column": 18,
-        "index": 4318
+        "index": 4339
       },
       "end": {
-        "line": 133,
+        "line": 134,
         "column": 20,
-        "index": 4466
+        "index": 4487
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5585,14 +5639,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 139,
+        "line": 140,
         "column": 20,
-        "index": 4588
+        "index": 4609
       },
       "end": {
-        "line": 142,
+        "line": 143,
         "column": 22,
-        "index": 4717
+        "index": 4738
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5603,14 +5657,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 146,
+        "line": 147,
         "column": 18,
-        "index": 4811
+        "index": 4832
       },
       "end": {
-        "line": 149,
+        "line": 150,
         "column": 20,
-        "index": 4977
+        "index": 4998
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5621,14 +5675,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 155,
+        "line": 156,
         "column": 20,
-        "index": 5099
+        "index": 5120
       },
       "end": {
-        "line": 158,
+        "line": 159,
         "column": 22,
-        "index": 5226
+        "index": 5247
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5639,14 +5693,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 162,
+        "line": 163,
         "column": 18,
-        "index": 5320
+        "index": 5341
       },
       "end": {
-        "line": 165,
+        "line": 166,
         "column": 20,
-        "index": 5484
+        "index": 5505
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5657,14 +5711,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 172,
+        "line": 173,
         "column": 22,
-        "index": 5631
+        "index": 5652
       },
       "end": {
-        "line": 175,
+        "line": 176,
         "column": 24,
-        "index": 5761
+        "index": 5782
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5675,14 +5729,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 178,
+        "line": 179,
         "column": 22,
-        "index": 5842
+        "index": 5863
       },
       "end": {
-        "line": 181,
+        "line": 182,
         "column": 24,
-        "index": 5977
+        "index": 5998
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5693,14 +5747,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 186,
+        "line": 187,
         "column": 18,
-        "index": 6095
+        "index": 6116
       },
       "end": {
-        "line": 189,
+        "line": 190,
         "column": 20,
-        "index": 6266
+        "index": 6287
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5711,14 +5765,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 196,
+        "line": 197,
         "column": 22,
-        "index": 6413
+        "index": 6434
       },
       "end": {
-        "line": 199,
+        "line": 200,
         "column": 24,
-        "index": 6543
+        "index": 6564
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5729,14 +5783,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 202,
+        "line": 203,
         "column": 22,
-        "index": 6624
+        "index": 6645
       },
       "end": {
-        "line": 205,
+        "line": 206,
         "column": 24,
-        "index": 6757
+        "index": 6778
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5747,14 +5801,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 210,
+        "line": 211,
         "column": 18,
-        "index": 6875
+        "index": 6896
       },
       "end": {
-        "line": 213,
+        "line": 214,
         "column": 20,
-        "index": 7044
+        "index": 7065
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5765,14 +5819,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 219,
+        "line": 220,
         "column": 20,
-        "index": 7166
+        "index": 7187
       },
       "end": {
-        "line": 222,
+        "line": 223,
         "column": 22,
-        "index": 7300
+        "index": 7321
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5783,14 +5837,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 226,
+        "line": 227,
         "column": 18,
-        "index": 7394
+        "index": 7415
       },
       "end": {
-        "line": 229,
+        "line": 230,
         "column": 20,
-        "index": 7560
+        "index": 7581
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5801,14 +5855,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 235,
+        "line": 236,
         "column": 20,
-        "index": 7682
+        "index": 7703
       },
       "end": {
-        "line": 238,
+        "line": 239,
         "column": 22,
-        "index": 7820
+        "index": 7841
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5819,14 +5873,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 242,
+        "line": 243,
         "column": 18,
-        "index": 7914
+        "index": 7935
       },
       "end": {
-        "line": 245,
+        "line": 246,
         "column": 20,
-        "index": 8079
+        "index": 8100
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5837,14 +5891,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 251,
+        "line": 252,
         "column": 20,
-        "index": 8201
+        "index": 8222
       },
       "end": {
-        "line": 254,
+        "line": 255,
         "column": 22,
-        "index": 8332
+        "index": 8353
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5855,14 +5909,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 258,
+        "line": 259,
         "column": 18,
-        "index": 8426
+        "index": 8447
       },
       "end": {
-        "line": 261,
+        "line": 262,
         "column": 20,
-        "index": 8581
+        "index": 8602
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5873,14 +5927,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 267,
+        "line": 268,
         "column": 20,
-        "index": 8703
+        "index": 8724
       },
       "end": {
-        "line": 270,
+        "line": 271,
         "column": 22,
-        "index": 8836
+        "index": 8857
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5891,14 +5945,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 274,
+        "line": 275,
         "column": 18,
-        "index": 8930
+        "index": 8951
       },
       "end": {
-        "line": 277,
+        "line": 278,
         "column": 20,
-        "index": 9087
+        "index": 9108
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5909,14 +5963,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 285,
+        "line": 286,
         "column": 24,
-        "index": 9286
+        "index": 9307
       },
       "end": {
-        "line": 288,
+        "line": 289,
         "column": 26,
-        "index": 9420
+        "index": 9441
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5927,14 +5981,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 290,
+        "line": 291,
         "column": 24,
-        "index": 9473
+        "index": 9494
       },
       "end": {
-        "line": 293,
+        "line": 294,
         "column": 26,
-        "index": 9609
+        "index": 9630
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5945,14 +5999,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 297,
+        "line": 298,
         "column": 22,
-        "index": 9715
+        "index": 9736
       },
       "end": {
-        "line": 300,
+        "line": 301,
         "column": 24,
-        "index": 9847
+        "index": 9868
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
@@ -5963,53 +6017,17 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 305,
+        "line": 306,
         "column": 18,
-        "index": 9965
+        "index": 9986
       },
       "end": {
-        "line": 308,
+        "line": 309,
         "column": 20,
-        "index": 10117
+        "index": 10138
       }
     },
     "filepath": "src/components/datagrid/controls/keyboard_shortcuts.tsx"
-  },
-  {
-    "token": "euiFullscreenSelector.fullscreenButton",
-    "defString": "Enter fullscreen",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 46,
-        "column": 53,
-        "index": 1444
-      },
-      "end": {
-        "line": 52,
-        "column": 3,
-        "index": 1618
-      }
-    },
-    "filepath": "src/components/datagrid/controls/fullscreen_selector.tsx"
-  },
-  {
-    "token": "euiFullscreenSelector.fullscreenButtonActive",
-    "defString": "Exit fullscreen",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 46,
-        "column": 53,
-        "index": 1444
-      },
-      "end": {
-        "line": 52,
-        "column": 3,
-        "index": 1618
-      }
-    },
-    "filepath": "src/components/datagrid/controls/fullscreen_selector.tsx"
   },
   {
     "token": "euiDisplaySelector.densityLabel",
@@ -6192,6 +6210,42 @@
     "filepath": "src/components/datagrid/controls/display_selector.tsx"
   },
   {
+    "token": "euiFullscreenSelector.fullscreenButton",
+    "defString": "Enter fullscreen",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 46,
+        "column": 53,
+        "index": 1444
+      },
+      "end": {
+        "line": 52,
+        "column": 3,
+        "index": 1618
+      }
+    },
+    "filepath": "src/components/datagrid/controls/fullscreen_selector.tsx"
+  },
+  {
+    "token": "euiFullscreenSelector.fullscreenButtonActive",
+    "defString": "Exit fullscreen",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 46,
+        "column": 53,
+        "index": 1444
+      },
+      "end": {
+        "line": 52,
+        "column": 3,
+        "index": 1618
+      }
+    },
+    "filepath": "src/components/datagrid/controls/fullscreen_selector.tsx"
+  },
+  {
     "token": "euiDataGridToolbarControl.badgeAriaLabel",
     "defString": "Active: {count}",
     "highlighting": "string",
@@ -6318,6 +6372,114 @@
     "filepath": "src/components/datagrid/controls/column_sorting_draggable.tsx"
   },
   {
+    "token": "euiColumnSelector.dragHandleAriaLabel",
+    "defString": "drag handle",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 164,
+        "column": 30,
+        "index": 5119
+      },
+      "end": {
+        "line": 167,
+        "column": 3,
+        "index": 5197
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
+    "token": "euiColumnSelector.button",
+    "defString": "Columns",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 203,
+        "column": 12,
+        "index": 6382
+      },
+      "end": {
+        "line": 203,
+        "column": 74,
+        "index": 6444
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
+    "token": "euiColumnSelector.search",
+    "defString": "Search",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 209,
+        "column": 12,
+        "index": 6590
+      },
+      "end": {
+        "line": 215,
+        "column": 13,
+        "index": 6802
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
+    "token": "euiColumnSelector.searchcolumns",
+    "defString": "Search columns",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 209,
+        "column": 12,
+        "index": 6590
+      },
+      "end": {
+        "line": 215,
+        "column": 13,
+        "index": 6802
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
+    "token": "euiColumnSelector.selectAll",
+    "defString": "Show all",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 344,
+        "column": 18,
+        "index": 12263
+      },
+      "end": {
+        "line": 347,
+        "column": 20,
+        "index": 12387
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
+    "token": "euiColumnSelector.hideAll",
+    "defString": "Hide all",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 357,
+        "column": 18,
+        "index": 12747
+      },
+      "end": {
+        "line": 360,
+        "column": 20,
+        "index": 12869
+      }
+    },
+    "filepath": "src/components/datagrid/controls/column_selector.tsx"
+  },
+  {
     "token": "euiColumnSorting.button",
     "defString": "Sort fields",
     "highlighting": "string",
@@ -6406,114 +6568,6 @@
       }
     },
     "filepath": "src/components/datagrid/controls/column_sorting.tsx"
-  },
-  {
-    "token": "euiColumnSelector.dragHandleAriaLabel",
-    "defString": "drag handle",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 164,
-        "column": 30,
-        "index": 5119
-      },
-      "end": {
-        "line": 167,
-        "column": 3,
-        "index": 5197
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
-  },
-  {
-    "token": "euiColumnSelector.button",
-    "defString": "Columns",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 203,
-        "column": 12,
-        "index": 6382
-      },
-      "end": {
-        "line": 203,
-        "column": 74,
-        "index": 6444
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
-  },
-  {
-    "token": "euiColumnSelector.search",
-    "defString": "Search",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 209,
-        "column": 12,
-        "index": 6590
-      },
-      "end": {
-        "line": 215,
-        "column": 13,
-        "index": 6802
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
-  },
-  {
-    "token": "euiColumnSelector.searchcolumns",
-    "defString": "Search columns",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 209,
-        "column": 12,
-        "index": 6590
-      },
-      "end": {
-        "line": 215,
-        "column": 13,
-        "index": 6802
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
-  },
-  {
-    "token": "euiColumnSelector.selectAll",
-    "defString": "Show all",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 340,
-        "column": 18,
-        "index": 12118
-      },
-      "end": {
-        "line": 343,
-        "column": 20,
-        "index": 12242
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
-  },
-  {
-    "token": "euiColumnSelector.hideAll",
-    "defString": "Hide all",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 353,
-        "column": 18,
-        "index": 12602
-      },
-      "end": {
-        "line": 356,
-        "column": 20,
-        "index": 12724
-      }
-    },
-    "filepath": "src/components/datagrid/controls/column_selector.tsx"
   },
   {
     "token": "euiComboBoxOptionsList.loadingOptions",
@@ -7074,6 +7128,24 @@
     "filepath": "src/components/date_picker/super_date_picker/quick_select_popover/quick_select_popover.tsx"
   },
   {
+    "token": "euiCommonlyUsedTimeRanges.legend",
+    "defString": "Commonly used",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 27,
+        "column": 16,
+        "index": 995
+      },
+      "end": {
+        "line": 27,
+        "column": 79,
+        "index": 1058
+      }
+    },
+    "filepath": "src/components/date_picker/super_date_picker/quick_select_popover/commonly_used_time_ranges.tsx"
+  },
+  {
     "token": "euiQuickSelect.quickSelectTitle",
     "defString": "Quick select",
     "highlighting": "string",
@@ -7218,22 +7290,112 @@
     "filepath": "src/components/date_picker/super_date_picker/quick_select_popover/quick_select.tsx"
   },
   {
-    "token": "euiCommonlyUsedTimeRanges.legend",
-    "defString": "Commonly used",
+    "token": "euiDataGridCell.focusTrapExitPrompt",
+    "defString": "Exited cell content.",
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 27,
-        "column": 16,
-        "index": 995
+        "line": 193,
+        "column": 10,
+        "index": 6845
       },
       "end": {
-        "line": 27,
-        "column": 79,
-        "index": 1058
+        "line": 197,
+        "column": 12,
+        "index": 7016
       }
     },
-    "filepath": "src/components/date_picker/super_date_picker/quick_select_popover/commonly_used_time_ranges.tsx"
+    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
+  },
+  {
+    "token": "euiDataGridCell.focusTrapEnterPrompt",
+    "defString": "Press the Enter key to interact with this cell's contents.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 200,
+        "column": 10,
+        "index": 7067
+      },
+      "end": {
+        "line": 204,
+        "column": 12,
+        "index": 7277
+      }
+    },
+    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
+  },
+  {
+    "token": "euiDataGridCell.focusTrapEnteredExitPrompt",
+    "defString": "Press the Escape key to exit the cell.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 209,
+        "column": 10,
+        "index": 7383
+      },
+      "end": {
+        "line": 213,
+        "column": 12,
+        "index": 7579
+      }
+    },
+    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
+  },
+  {
+    "token": "euiDataGridCellActions.expandButtonTitle",
+    "defString": "Click or hit enter to interact with cell content",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 50,
+        "column": 6,
+        "index": 1716
+      },
+      "end": {
+        "line": 54,
+        "column": 7,
+        "index": 1879
+      }
+    },
+    "filepath": "src/components/datagrid/body/cell/data_grid_cell_actions.tsx"
+  },
+  {
+    "token": "euiDataGridCell.position",
+    "defString": "{columnName}, column {columnIndex}, row {rowIndex}",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 750,
+        "column": 23,
+        "index": 23897
+      },
+      "end": {
+        "line": 754,
+        "column": 3,
+        "index": 24044
+      }
+    },
+    "filepath": "src/components/datagrid/body/cell/data_grid_cell.tsx"
+  },
+  {
+    "token": "euiDataGridCell.expansionEnterPrompt",
+    "defString": "Press the Enter key to expand this cell.",
+    "highlighting": "string",
+    "loc": {
+      "start": {
+        "line": 755,
+        "column": 25,
+        "index": 24071
+      },
+      "end": {
+        "line": 758,
+        "column": 3,
+        "index": 24177
+      }
+    },
+    "filepath": "src/components/datagrid/body/cell/data_grid_cell.tsx"
   },
   {
     "token": "euiDataGridHeaderCell.sortedByAscendingSingle",
@@ -7241,14 +7403,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 82,
+        "line": 83,
         "column": 16,
-        "index": 2683
+        "index": 2710
       },
       "end": {
-        "line": 86,
+        "line": 87,
         "column": 18,
-        "index": 2857
+        "index": 2884
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7259,14 +7421,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 90,
+        "line": 91,
         "column": 16,
-        "index": 2935
+        "index": 2962
       },
       "end": {
-        "line": 94,
+        "line": 95,
         "column": 18,
-        "index": 3111
+        "index": 3138
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7277,14 +7439,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 100,
+        "line": 101,
         "column": 16,
-        "index": 3257
+        "index": 3284
       },
       "end": {
-        "line": 105,
+        "line": 106,
         "column": 18,
-        "index": 3485
+        "index": 3512
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7295,14 +7457,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 109,
+        "line": 110,
         "column": 16,
-        "index": 3563
+        "index": 3590
       },
       "end": {
-        "line": 114,
+        "line": 115,
         "column": 18,
-        "index": 3793
+        "index": 3820
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7313,14 +7475,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 120,
+        "line": 121,
         "column": 16,
-        "index": 3922
+        "index": 3949
       },
       "end": {
-        "line": 125,
+        "line": 126,
         "column": 18,
-        "index": 4160
+        "index": 4187
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7331,14 +7493,14 @@
     "highlighting": "string",
     "loc": {
       "start": {
-        "line": 129,
+        "line": 130,
         "column": 16,
-        "index": 4238
+        "index": 4265
       },
       "end": {
-        "line": 134,
+        "line": 135,
         "column": 18,
-        "index": 4478
+        "index": 4505
       }
     },
     "filepath": "src/components/datagrid/body/header/column_sorting.tsx"
@@ -7522,113 +7684,5 @@
       }
     },
     "filepath": "src/components/datagrid/body/header/column_actions.tsx"
-  },
-  {
-    "token": "euiDataGridCell.focusTrapExitPrompt",
-    "defString": "Exited cell content.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 193,
-        "column": 10,
-        "index": 6845
-      },
-      "end": {
-        "line": 197,
-        "column": 12,
-        "index": 7016
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
-  },
-  {
-    "token": "euiDataGridCell.focusTrapEnterPrompt",
-    "defString": "Press the Enter key to interact with this cell's contents.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 200,
-        "column": 10,
-        "index": 7067
-      },
-      "end": {
-        "line": 204,
-        "column": 12,
-        "index": 7277
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
-  },
-  {
-    "token": "euiDataGridCell.focusTrapEnteredExitPrompt",
-    "defString": "Press the Escape key to exit the cell.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 209,
-        "column": 10,
-        "index": 7383
-      },
-      "end": {
-        "line": 213,
-        "column": 12,
-        "index": 7579
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/focus_utils.tsx"
-  },
-  {
-    "token": "euiDataGridCellActions.expandButtonTitle",
-    "defString": "Click or hit enter to interact with cell content",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 50,
-        "column": 6,
-        "index": 1716
-      },
-      "end": {
-        "line": 54,
-        "column": 7,
-        "index": 1879
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/data_grid_cell_actions.tsx"
-  },
-  {
-    "token": "euiDataGridCell.position",
-    "defString": "{columnName}, column {columnIndex}, row {rowIndex}",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 750,
-        "column": 23,
-        "index": 23897
-      },
-      "end": {
-        "line": 754,
-        "column": 3,
-        "index": 24044
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/data_grid_cell.tsx"
-  },
-  {
-    "token": "euiDataGridCell.expansionEnterPrompt",
-    "defString": "Press the Enter key to expand this cell.",
-    "highlighting": "string",
-    "loc": {
-      "start": {
-        "line": 755,
-        "column": 25,
-        "index": 24071
-      },
-      "end": {
-        "line": 758,
-        "column": 3,
-        "index": 24177
-      }
-    },
-    "filepath": "src/components/datagrid/body/cell/data_grid_cell.tsx"
   }
 ]
