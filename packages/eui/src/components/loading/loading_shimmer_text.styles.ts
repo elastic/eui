@@ -9,8 +9,7 @@
 import { css, keyframes } from '@emotion/react';
 
 import { UseEuiTheme } from '../../services';
-import { euiCanAnimate, euiCantAnimate } from '../../global_styling';
-import { highContrastModeStyles } from '../../global_styling/functions/high_contrast';
+import { euiCanAnimate } from '../../global_styling';
 
 const sweep = keyframes`
   from {
@@ -22,97 +21,45 @@ const sweep = keyframes`
   }
 `;
 
-const enter = keyframes`
-  from {
-    opacity: 0;
-    transform: translateY(var(--euiShimmerTextDistance));
-    filter: blur(var(--euiShimmerTextBlur));
-  }
-`;
-
-const exit = keyframes`
-  to {
-    opacity: 0;
-    transform: translateY(calc(var(--euiShimmerTextDistance) * -1));
-    filter: blur(var(--euiShimmerTextBlur));
-  }
-`;
-
-export const euiShimmeringTextStyles = (euiThemeContext: UseEuiTheme) => {
-  const { euiTheme } = euiThemeContext;
+export const euiShimmeringTextStyles = ({ euiTheme }: UseEuiTheme) => {
   const sweepDuration = `calc(${euiTheme.animation.extraSlow} * 3)`;
+  const highlight = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 70%)`;
+  const edge = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 35%)`;
 
   return {
     euiShimmeringText: css`
-      position: relative;
-      display: inline-block;
-      text-align: start;
-      font-weight: ${euiTheme.font.weight.regular};
-
-      --euiShimmerTextDistance: ${euiTheme.size.xs};
-      --euiShimmerTextBlur: ${euiTheme.size.xxs};
+      color: inherit;
     `,
-    sizer: css`
-      display: block;
-      visibility: hidden;
-      white-space: nowrap;
-    `,
-    line: css`
-      position: absolute;
-      inset-block-start: 0;
-      inset-inline-start: 0;
-      display: block;
-      text-align: start;
-      white-space: nowrap;
-      color: ${euiTheme.colors.textSubdued};
-    `,
-    // The band is a third of a gradient three times the line width.
+    // The band stays about 3ch wide at any font size. The text itself is the gradient.
     loading: css`
-      .euiShimmeringText__line::before {
-        content: attr(data-text);
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
+      ${euiCanAnimate} {
+        --euiShimmerSpread: calc(3ch + ${euiTheme.size.xxl});
+
         background-image: linear-gradient(
           90deg,
-          transparent 0%,
-          transparent 32%,
-          ${euiTheme.colors.textHeading} 50%,
-          transparent 68%,
-          transparent 100%
+          currentColor calc(50% - var(--euiShimmerSpread)),
+          ${edge} calc(50% - var(--euiShimmerSpread) * 0.5),
+          ${highlight} 50%,
+          ${edge} calc(50% + var(--euiShimmerSpread) * 0.5),
+          currentColor calc(50% + var(--euiShimmerSpread))
         );
-        background-size: 300% 100%;
         background-repeat: no-repeat;
+        background-size: calc(200% + var(--euiShimmerSpread) * 2) 100%;
         background-position: 100% 0;
         /* stylelint-disable-next-line property-no-vendor-prefix */
         -webkit-background-clip: text;
         background-clip: text;
-        color: transparent;
+        /* stylelint-disable-next-line property-no-vendor-prefix */
         -webkit-text-fill-color: transparent;
 
-        ${euiCanAnimate} {
-          animation: ${sweep} ${sweepDuration} linear infinite;
-        }
-
-        ${highContrastModeStyles(euiThemeContext, {
-          forced: 'content: none;',
-        })}
-      }
-    `,
-    enter: css`
-      ${euiCanAnimate} {
-        animation: ${enter} ${euiTheme.animation.slow}
-          ${euiTheme.animation.resistance} both;
-      }
-    `,
-    exit: css`
-      ${euiCanAnimate} {
-        animation: ${exit} ${euiTheme.animation.slow}
-          ${euiTheme.animation.resistance} both;
+        animation: ${sweep} ${sweepDuration} linear infinite;
       }
 
-      ${euiCantAnimate} {
-        display: none;
+      @media (forced-colors: active) {
+        background-image: none;
+        animation: none;
+        /* stylelint-disable-next-line property-no-vendor-prefix */
+        -webkit-text-fill-color: currentColor;
       }
     `,
   };

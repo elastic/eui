@@ -1,0 +1,11 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`EuiShimmeringText is rendered 1`] = `
+<span
+  aria-label="aria-label"
+  class="euiShimmeringText euiShimmeringText-isLoading testClass1 testClass2 emotion-euiShimmeringText-loading-EuiShimmeringText-euiTestCss"
+  data-test-subj="test subject string"
+>
+  2 tools running…
+</span>
+`;
