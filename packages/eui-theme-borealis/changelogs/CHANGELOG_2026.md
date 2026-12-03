@@ -1,3 +1,11 @@
+## [`v8.4.0`](https://github.com/elastic/eui/releases/v124.0.0)
+
+- Added visualization color tokens: ([#10004](https://github.com/elastic/eui/pull/10004))
+  - `euiTheme.colors.vis.euiColorVis10`
+  - `euiTheme.colors.vis.euiColorVis11`
+  - `euiTheme.colors.vis.euiColorVisText10`
+  - `euiTheme.colors.vis.euiColorVisText11`
+
 ## [`v8.3.0`](https://github.com/elastic/eui/releases/v123.6.0)
 
 - Updated the primitive `teal` color ramp to match new brand changes. ([#10331](https://github.com/elastic/eui/pull/10331))
