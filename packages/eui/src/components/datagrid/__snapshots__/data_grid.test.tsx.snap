@@ -25,6 +25,7 @@ exports[`EuiDataGrid pagination renders 1`] = `
             Rows per page: 6
           </span>
           <span
+            aria-hidden="true"
             color="inherit"
             data-euiicon-type="chevronSingleDown"
           />
@@ -627,6 +628,7 @@ exports[`EuiDataGrid rendering renders additional toolbar controls 1`] = `
                 class="euiButtonEmpty__content emotion-euiButtonDisplayContent"
               >
                 <span
+                  aria-hidden="true"
                   color="inherit"
                   data-euiicon-type="table"
                 />
@@ -1072,6 +1074,7 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
                 class="euiButtonEmpty__content emotion-euiButtonDisplayContent"
               >
                 <span
+                  aria-hidden="true"
                   color="inherit"
                   data-euiicon-type="table"
                 />
@@ -1205,15 +1208,22 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
                 style="width: 50px;"
                 tabindex="-1"
               >
+                <span
+                  aria-hidden="true"
+                  class="euiScreenReaderOnly"
+                  data-tabular-copy-marker="no-copy"
+                >
+                  ✄𐘗
+                </span>
                 <span>
                   leading heading
                 </span>
                 <span
                   aria-hidden="true"
                   class="euiScreenReaderOnly"
-                  data-tabular-copy-marker="tab"
+                  data-tabular-copy-marker="no-copy"
                 >
-                  ↦
+                  ✄𐘗
                 </span>
               </div>
               <div
@@ -1315,9 +1325,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
                 <span
                   aria-hidden="true"
                   class="euiScreenReaderOnly"
-                  data-tabular-copy-marker="tab"
+                  data-tabular-copy-marker="newline"
                 >
-                  ↦
+                  ↵
                 </span>
               </div>
               <div
@@ -1331,15 +1341,22 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
                 style="width: 50px;"
                 tabindex="-1"
               >
+                <span
+                  aria-hidden="true"
+                  class="euiScreenReaderOnly"
+                  data-tabular-copy-marker="no-copy"
+                >
+                  ✄𐘗
+                </span>
                 <span>
                   trailing heading
                 </span>
                 <span
                   aria-hidden="true"
                   class="euiScreenReaderOnly"
-                  data-tabular-copy-marker="newline"
+                  data-tabular-copy-marker="no-copy"
                 >
-                  ↵
+                  ✄𐘗
                 </span>
               </div>
             </div>
@@ -1355,6 +1372,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 0px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1364,9 +1388,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="no-copy"
               >
-                ↦
+                ✄𐘗
               </span>
             </div>
             <div
@@ -1416,9 +1440,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="newline"
               >
-                ↦
+                ↵
               </span>
             </div>
             <div
@@ -1433,6 +1457,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 250px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1442,9 +1473,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="newline"
+                data-tabular-copy-marker="no-copy"
               >
-                ↵
+                ✄𐘗
               </span>
             </div>
             <div
@@ -1459,6 +1490,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 0px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1468,9 +1506,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="no-copy"
               >
-                ↦
+                ✄𐘗
               </span>
             </div>
             <div
@@ -1520,9 +1558,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="newline"
               >
-                ↦
+                ↵
               </span>
             </div>
             <div
@@ -1537,6 +1575,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 250px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1546,9 +1591,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="newline"
+                data-tabular-copy-marker="no-copy"
               >
-                ↵
+                ✄𐘗
               </span>
             </div>
             <div
@@ -1563,6 +1608,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 0px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1572,9 +1624,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="no-copy"
               >
-                ↦
+                ✄𐘗
               </span>
             </div>
             <div
@@ -1624,9 +1676,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="tab"
+                data-tabular-copy-marker="newline"
               >
-                ↦
+                ↵
               </span>
             </div>
             <div
@@ -1641,6 +1693,13 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               style="position: absolute; left: 250px; top: 0px; height: 34px; width: 50px;"
               tabindex="-1"
             >
+              <span
+                aria-hidden="true"
+                class="euiScreenReaderOnly"
+                data-tabular-copy-marker="no-copy"
+              >
+                ✄𐘗
+              </span>
               <div
                 class="euiDataGridRowCell__content euiDataGridRowCell__content--defaultHeight emotion-euiDataGridRowCell__content-controlColumn-autoHeight"
                 data-datagrid-cellcontent="true"
@@ -1650,9 +1709,9 @@ exports[`EuiDataGrid rendering renders control columns 1`] = `
               <span
                 aria-hidden="true"
                 class="euiScreenReaderOnly"
-                data-tabular-copy-marker="newline"
+                data-tabular-copy-marker="no-copy"
               >
-                ↵
+                ✄𐘗
               </span>
             </div>
           </div>
@@ -1717,6 +1776,7 @@ exports[`EuiDataGrid rendering renders custom column headers 1`] = `
                 class="euiButtonEmpty__content emotion-euiButtonDisplayContent"
               >
                 <span
+                  aria-hidden="true"
                   color="inherit"
                   data-euiicon-type="table"
                 />
@@ -2160,6 +2220,7 @@ exports[`EuiDataGrid rendering renders with common and div attributes 1`] = `
                 class="euiButtonEmpty__content emotion-euiButtonDisplayContent"
               >
                 <span
+                  aria-hidden="true"
                   color="inherit"
                   data-euiicon-type="table"
                 />

@@ -44,7 +44,7 @@ on:
         description: Published @elastic/eui snapshot version
         type: string
 concurrency:
-  group: ${{ inputs.nightly && 'kibana-nightly' || format('prepare-kibana-{0}', github.run_id) }}
+  group: ${{ inputs.nightly && 'kibana-nightly' || format('prepare-kibana-{0}', inputs.source_pr_number && format('pr-{0}', inputs.source_pr_number) || github.run_id) }}
   cancel-in-progress: false
   queue: max
 permissions:
@@ -55,7 +55,7 @@ permissions:
 jobs:
   update:
     name: Prepare changes
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Verify dependencies input
         env:
@@ -82,6 +82,13 @@ jobs:
         with:
           node-version-file: .nvmrc
           package-manager-cache: false # Don't cache anything as it's a different repository
+      - name: Enable pnpm via corepack
+        # language=bash
+        run: |
+          set -euo pipefail
+          corepack enable
+          pnpm_ver="$(node -pe 'require("./package.json").engines.pnpm.replace(/^[^0-9]*/, "")')"
+          corepack prepare "pnpm@${pnpm_ver}" --activate
       - name: Fetch ephemeral GitHub token
         id: fetch_ephemeral_token
         uses: elastic/ci-gh-actions/fetch-github-token@v1.5.3
@@ -101,11 +108,15 @@ jobs:
         id: git_branch
         env:
           NIGHTLY: ${{ inputs.nightly }}
+          SOURCE_PR_NUMBER: ${{ inputs.source_pr_number }}
         # language=bash
         run: |
-          # Nightly runs reuse a fixed branch; all other runs remain unique.
+          # Nightly reuses a fixed branch. Regression runs reuse a branch keyed
+          # by the source PR number. Manual runs stay unique.
           if [[ "$NIGHTLY" == "true" ]]; then
             branch_name="nightly/update-dependencies"
+          elif [[ -n "${SOURCE_PR_NUMBER:-}" ]]; then
+            branch_name="update-dependencies/pr-${SOURCE_PR_NUMBER}"
           else
             branch_name="update-dependencies/$(date +%s)"
           fi
@@ -116,12 +127,13 @@ jobs:
         id: cherry_pick
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EUI_REF: ${{ inputs.eui_ref }}
         # language=bash
         run: |
           set -euo pipefail
 
-          content=$(gh api repos/elastic/eui/contents/packages/release-cli/kibana-prep-commits \
-            --jq '.content' | base64 -d)
+          content=$(gh api -X GET repos/elastic/eui/contents/packages/release-cli/kibana-prep-commits \
+            -f ref="$EUI_REF" --jq '.content' | base64 -d)
 
           # @previous first, then @next. Unsectioned URLs count as @next.
           prep_commits=$(awk '
@@ -142,34 +154,29 @@ jobs:
           notes=""
 
           while IFS= read -r url; do
-            pr_number=$(grep -oP '(?<=/pull/)\d+' <<< "$url")
-            sha=$(grep -oP '[0-9a-f]{40}$' <<< "$url")
+            pr_number=$(grep -oP '(?<=/pull/)\d+' <<< "$url" || true)
+            sha=$(grep -oP '[0-9a-f]{40}$' <<< "$url" || true)
 
-            if [[ -z "$pr_number" || -z "$sha" ]]; then
+            if [[ -z "$sha" ]]; then
               echo "::warning::Could not parse URL: $url"
               continue
             fi
 
-            echo "Cherry-picking $sha from PR #$pr_number"
-            if ! git fetch origin "pull/$pr_number/head"; then
-              echo "::warning::Skipping $sha: could not fetch PR #$pr_number"
-              continue
-            fi
-
-            if ! git cat-file -e "${sha}^{commit}" 2>/dev/null; then
-              echo "::warning::Skipping $sha: commit not on PR #$pr_number (force-pushed?)"
+            echo "Cherry-picking $sha"
+            if ! git fetch --depth=2 origin "$sha"; then
+              echo "::warning::Skipping $sha: could not fetch commit"
               continue
             fi
 
             # Incoming commit wins
             if git cherry-pick -X theirs "$sha"; then
               short_sha="${sha:0:8}"
-              notes+="- [\`$short_sha\`](https://github.com/elastic/kibana/pull/$pr_number/commits/$sha) from elastic/kibana#$pr_number"$'\n'
+              notes+="- [\`$short_sha\`]($url)${pr_number:+ from elastic/kibana#$pr_number}"$'\n'
             elif git diff --quiet && git diff --cached --quiet; then
               echo "Skipping $sha: already applied on this branch"
               git cherry-pick --skip
             else
-              echo "::error::Cherry-pick of $sha from PR #$pr_number failed"
+              echo "::error::Cherry-pick of $sha failed"
               echo "conflict_sha=$sha" >> "$GITHUB_OUTPUT"
               git cherry-pick --abort || true
               exit 1
@@ -241,19 +248,23 @@ jobs:
         # language=bash
         run: |
           set -euo pipefail
-          # Retry a few times; the npm registry can lag behind a snapshot publish.
-          for attempt in 1 2 3 4 5; do
-            if yarn kbn bootstrap; then
+          # pnpm freezes the lockfile on GHA. We just bumped package.json,
+          # so the lockfile must change.
+          # Retry and wait until snapshot versions are on npm.
+          max_attempts=90
+          for attempt in $(seq 1 "$max_attempts"); do
+            if pnpm install --no-frozen-lockfile; then
               break
             fi
-            if [[ "$attempt" -eq 5 ]]; then
+            if [[ "$attempt" -eq "$max_attempts" ]]; then
               exit 1
             fi
-            echo "bootstrap failed (attempt ${attempt}/5); retrying in 60s"
-            sleep 60
+            echo "install failed (attempt ${attempt}/${max_attempts}); retrying in 30s"
+            sleep 30
           done
-          node scripts/yarn_deduplicate
-          yarn kbn bootstrap --force-install
+          node scripts/deduplicate_dependencies
+          pnpm install --no-frozen-lockfile --lockfile-only
+          pnpm kbn bootstrap --force-install
       - name: Sync EUI i18n tokens
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -275,6 +286,7 @@ jobs:
           # Handles strings, interpolation, plurals, and token additions, changes,
           # or removals. Preserves Kibana comments and translator descriptions.
           # Unknown function forms fail instead of creating an incomplete mapping.
+          translations_dir=x-pack/platform/plugins/private/translations/translations
           sync_script="$RUNNER_TEMP/sync_kibana_i18n.mjs"
           gh api "repos/elastic/eui/contents/scripts/sync_kibana_i18n.mjs?ref=${EUI_WORKFLOW_REF}" \
             --header "Accept: application/vnd.github.raw" \
@@ -285,8 +297,9 @@ jobs:
             --mapping-file "$mapping_file"
 
           if ! git diff --quiet "$mapping_file"; then
-            node scripts/eslint --fix "$mapping_file"
+            node scripts/oxfmt "$mapping_file"
             node scripts/jest --config "$MAPPING_DIR/jest.config.js" --updateSnapshot
+            node scripts/i18n_check --fix
           fi
 
           # Catch missing snapshot tokens before committing.
@@ -294,20 +307,24 @@ jobs:
 
           git add "$mapping_file"
           git add "$MAPPING_DIR/src/__snapshots__"
+          git add "$translations_dir"
           git diff --cached --quiet || git commit -m "chore: sync EUI i18n tokens"
       - name: Commit changed files
         # language=bash
         run: |
-          git add package.json yarn.lock src/platform/packages/private/kbn-ui-shared-deps-npm/version_dependencies.txt
+          git add package.json pnpm-lock.yaml
           git commit -m "chore: update dependencies"
       - name: Push branch to elastic/eui-kibana
         env:
           GH_TOKEN: ${{ steps.fetch_ephemeral_token.outputs.token }}
           BRANCH_NAME: ${{ steps.git_branch.outputs.BRANCH_NAME }}
           NIGHTLY: ${{ inputs.nightly }}
+          SOURCE_PR_NUMBER: ${{ inputs.source_pr_number }}
         # language=bash
         run: |
-          if [[ "$NIGHTLY" == "true" ]]; then
+          # Reused branches are recreated from latest Kibana main, so the
+          # remote history is replaced.
+          if [[ "$NIGHTLY" == "true" || -n "${SOURCE_PR_NUMBER:-}" ]]; then
             git push -u --force fork "$BRANCH_NAME"
           else
             git push -u fork "$BRANCH_NAME"

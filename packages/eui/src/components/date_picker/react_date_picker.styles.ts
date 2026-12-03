@@ -113,7 +113,6 @@ export const euiReactDatePickerStyles = (euiThemeContext: UseEuiTheme) => {
       padding: ${paddingSize};
       font-size: ${euiFontSize(euiThemeContext, 'xs').fontSize};
       color: ${euiTheme.colors.textParagraph};
-      border-radius: ${euiTheme.border.radius.medium};
 
       &.react-datepicker--non-interactive {
         pointer-events: none;
@@ -149,7 +148,7 @@ export const euiReactDatePickerStyles = (euiThemeContext: UseEuiTheme) => {
       }
 
       .react-datepicker__navigation {
-        z-index: 1;
+        z-index: ${Number(euiTheme.levels.content) + 1};
         position: absolute;
         ${logicalCSS('top', paddingSize)}
 
@@ -237,14 +236,14 @@ const _monthYearDropdowns = (
 
     .react-datepicker__year-dropdown,
     .react-datepicker__month-dropdown {
-      z-index: 1;
+      z-index: ${Number(euiTheme.levels.content) + 1};
       position: absolute;
       ${euiYScroll(euiThemeContext, { height: 'auto' })}
       ${logicalCSS('max-height', '250px')}
       ${logicalCSS('width', '100%')}
       padding: ${euiTheme.size.xs};
       background-color: ${euiTheme.colors.emptyShade};
-      border-radius: ${euiTheme.border.radius.medium};
+      border-radius: ${euiTheme.border.radius.panel};
       ${euiShadowSmall(euiThemeContext, { borderAllInHighContrastMode: true })}
     }
 
@@ -265,7 +264,7 @@ const _monthYearDropdowns = (
       ${logicalCSS('margin-vertical', euiTheme.size.xs)}
       ${logicalCSS('padding-horizontal', euiTheme.size.s)}
       font-size: ${euiFontSize(euiThemeContext, 's').fontSize};
-      border-radius: ${euiTheme.border.radius.small};
+      border-radius: ${euiTheme.border.radius.control};
       cursor: pointer;
 
       &:hover {
@@ -320,7 +319,7 @@ const _dayCalendarStyles = (
 
     .react-datepicker__day {
       color: ${colors.day.inMonth};
-      border-radius: ${euiTheme.border.radius.small};
+      border-radius: ${euiTheme.border.radius.control};
 
       ${euiCanAnimate} {
         transition: transform ${animationSpeed} ease-in-out,
@@ -455,8 +454,8 @@ const _timeSelectStyles = (
     .react-datepicker__time-container {
       display: flex;
       ${logicalCSS('width', 'auto')}
-      background-color: ${euiTheme.colors.body};
-      border-radius: ${euiTheme.border.radius.medium};
+      background-color: ${euiTheme.colors.backgroundBaseSubdued};
+      border-radius: ${euiTheme.border.radius.control};
 
       &--focus {
         .react-datepicker__time-list-item--preselected {
@@ -497,7 +496,7 @@ const _timeSelectStyles = (
       font-size: ${euiFontSize(euiThemeContext, 'xs').fontSize};
       font-weight: ${euiTheme.font.weight.medium};
       white-space: nowrap;
-      border-radius: ${euiTheme.border.radius.small};
+      border-radius: ${euiTheme.border.radius.control};
 
       &:not(:disabled):hover {
         text-decoration: underline;

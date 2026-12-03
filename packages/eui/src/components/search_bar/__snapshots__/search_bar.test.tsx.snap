@@ -139,6 +139,7 @@ exports[`SearchBar render - provided query, filters 1`] = `
               type="button"
             >
               <span
+                aria-hidden="true"
                 class="euiFormControlLayoutClearButton__icon emotion-euiFormControlLayoutClearButton__icon-m"
                 data-euiicon-type="cross"
               />
@@ -161,7 +162,7 @@ exports[`SearchBar render - provided query, filters 1`] = `
       >
         <button
           aria-pressed="false"
-          class="euiButton euiFilterButton euiFilterButton-isToggle emotion-euiButtonDisplay-s-defaultMinWidth-base-text-euiFilterButton-toggle"
+          class="euiButton euiFilterButton euiFilterButton-isToggle emotion-euiButtonDisplay-s-base-text-euiFilterButton-toggle"
           id="filter-button_generated-id"
           type="button"
         >
@@ -201,6 +202,7 @@ exports[`SearchBar render - provided query, filters 1`] = `
                 Tag
               </span>
               <span
+                aria-hidden="true"
                 color="inherit"
                 data-euiicon-type="chevronSingleDown"
               />

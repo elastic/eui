@@ -18,6 +18,7 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
           class="euiButtonEmpty__content emotion-euiButtonDisplayContent"
         >
           <span
+            aria-hidden="true"
             color="inherit"
             data-euiicon-type="sortable"
           />
@@ -163,7 +164,7 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
                         >
                           <button
                             aria-pressed="true"
-                            class="euiButton emotion-euiButtonDisplay-s-fullWidth-defaultMinWidth-base-text"
+                            class="euiButton emotion-euiButtonDisplay-s-fullWidth-base-text"
                             data-test-subj="euiDataGridColumnSorting-sortColumn-columnA-asc"
                             id="columnAAsc"
                             type="button"
@@ -180,7 +181,7 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
                         >
                           <button
                             aria-pressed="false"
-                            class="euiButton emotion-euiButtonDisplay-s-fullWidth-defaultMinWidth-base-text"
+                            class="euiButton emotion-euiButtonDisplay-s-fullWidth-base-text"
                             data-test-subj="euiDataGridColumnSorting-sortColumn-columnA-desc"
                             id="columnADesc"
                             type="button"
@@ -207,6 +208,7 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
                   tabindex="0"
                 >
                   <span
+                    aria-hidden="true"
                     color="subdued"
                     data-euiicon-type="dragVertical"
                   />
@@ -245,6 +247,7 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
                         Pick fields to sort by
                       </span>
                       <span
+                        aria-hidden="true"
                         color="inherit"
                         data-euiicon-type="chevronSingleDown"
                       />

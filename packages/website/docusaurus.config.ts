@@ -20,6 +20,7 @@ const SSPL_LICENSE_URL =
 const baseUrl = process.env.DOCS_BASE_URL || '/';
 const googleTagManagerId = process.env.DOCS_GOOGLE_TAG_MANAGER_ID || undefined;
 const isDevelopment = process.env.NODE_ENV === 'development';
+const noIndex = process.env.PR_PREVIEW === 'true';
 
 let storybookBaseUrl: string = 'https://eui.elastic.co/storybook';
 
@@ -41,6 +42,9 @@ const config: Config = {
   // Set the /<baseUrl>/ pathname under which your site is served
   baseUrl,
 
+  // Keep PR preview deployments out of search indexes
+  noIndex,
+
   onBrokenLinks: 'throw',
   onBrokenMarkdownLinks: 'warn',
 
@@ -58,7 +62,7 @@ const config: Config = {
 
   // SWC ignores `babel.config.js`; keep Rspack but use Emotion's JSX runtime.
   future: {
-    experimental_faster: {
+    faster: {
       swcJsLoader: false,
       swcJsMinimizer: true,
       swcHtmlMinimizer: true,
@@ -189,15 +193,12 @@ const config: Config = {
           position: 'right',
           component: 'github',
         },
-        // Figma nav link disabled: community Figma file is outdated; will re-enable when updated.
-        /*
         {
-          href: 'https://www.figma.com/community/file/964536385682658129',
+          href: 'https://www.figma.com/community/file/1656321711577585144/elastic-ui-borealis',
           label: 'Figma',
           position: 'right',
           component: 'figma',
         },
-        */
       ],
     },
     footer: {

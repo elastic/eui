@@ -18,6 +18,7 @@ import classNames from 'classnames';
 import {
   getSecureRelForTarget,
   useEuiTheme,
+  useEuiMemoizedStyles,
   cloneElementWithCss,
 } from '../../services';
 import { useGeneratedHtmlId } from '../../services/accessibility';
@@ -34,7 +35,7 @@ import { EuiSpacer } from '../spacer';
 import { EuiCardSelect, EuiCardSelectProps } from './card_select';
 import {
   euiCardBetaBadgeStyles,
-  euiCardStyles,
+  euiCardStylesByPadding,
   euiCardTextStyles,
 } from './card.styles';
 
@@ -170,7 +171,7 @@ export const EuiCard: FunctionComponent<EuiCardProps> = ({
     !isDisabled && (onClick || href || (selectable && !selectable.isDisabled));
 
   const euiThemeContext = useEuiTheme();
-  const styles = euiCardStyles(euiThemeContext, paddingSize);
+  const styles = useEuiMemoizedStyles(euiCardStylesByPadding[paddingSize]);
   const cardStyles = [
     styles.card.euiCard,
     // Text alignment should always be left when horizontal
@@ -185,7 +186,7 @@ export const EuiCard: FunctionComponent<EuiCardProps> = ({
 
   const mainStyles = [styles.main.euiCard__main, styles.main.layout[layout]];
 
-  const textStyles = euiCardTextStyles(euiThemeContext);
+  const textStyles = useEuiMemoizedStyles(euiCardTextStyles);
   const textCSS = [
     textStyles.euiCard__text,
     // Text alignment should always be left when horizontal
@@ -407,7 +408,7 @@ export const EuiCard: FunctionComponent<EuiCardProps> = ({
       onClick={isClickable ? outerOnClick : undefined}
       color={isDisabled ? 'subdued' : display}
       hasShadow={isDisabled || display ? false : true}
-      hasBorder={display ? false : undefined}
+      hasBorder={false}
       paddingSize={paddingSize}
       {...rest}
     >

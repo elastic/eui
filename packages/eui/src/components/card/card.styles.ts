@@ -9,9 +9,9 @@
 import { css } from '@emotion/react';
 
 import {
+  EuiPaddingSize,
   euiPaddingSize,
   logicalCSS,
-  logicals,
   logicalTextAlignCSS,
 } from '../../global_styling';
 import { UseEuiTheme } from '../../services';
@@ -155,20 +155,22 @@ export const euiCardStyles = (
         /* Ensure the parent is only as tall as the image */
         ${logicalCSS('margin-bottom', `-${paddingAmount}`)}
 
-        /* Match border radius, minus border width */
+        /* Match border radius */
         ${logicalCSS(
           'border-top-left-radius',
-          `calc(${euiTheme.border.radius.medium} - ${euiTheme.border.width.thin})`
+          `calc(${euiTheme.border.radius.panel})`
         )}
-        ${logicals['border-top-right-radius']}: calc(${euiTheme.border.radius
-          .medium} - ${euiTheme.border.width.thin});
+        ${logicalCSS(
+          'border-top-right-radius',
+          `calc(${euiTheme.border.radius.panel})`
+        )};
 
         img {
           ${logicalCSS('width', '100%')}/* 4 */
         }
       `,
       transparent: css`
-        border-radius: ${euiTheme.border.radius.medium};
+        border-radius: ${euiTheme.border.radius.panel};
       `,
     },
 
@@ -196,6 +198,19 @@ export const euiCardStyles = (
       },
     },
   };
+};
+
+// Static per-size generators so `useEuiMemoizedStyles` can share them across instances
+export const euiCardStylesByPadding: Record<
+  EuiPaddingSize,
+  (euiThemeContext: UseEuiTheme) => ReturnType<typeof euiCardStyles>
+> = {
+  none: (euiThemeContext) => euiCardStyles(euiThemeContext, 'none'),
+  xs: (euiThemeContext) => euiCardStyles(euiThemeContext, 'xs'),
+  s: (euiThemeContext) => euiCardStyles(euiThemeContext, 's'),
+  m: (euiThemeContext) => euiCardStyles(euiThemeContext, 'm'),
+  l: (euiThemeContext) => euiCardStyles(euiThemeContext, 'l'),
+  xl: (euiThemeContext) => euiCardStyles(euiThemeContext, 'xl'),
 };
 
 export const euiCardTextStyles = (euiThemeContext: UseEuiTheme) => {
@@ -260,7 +275,7 @@ export const euiCardBetaBadgeStyles = (
       ${logicalCSS('left', '50%')}
       transform: translateX(-50%) translateY(-50%);
       /* Get above absolutely positioned image */
-      z-index: 3;
+      z-index: ${Number(euiTheme.levels.content) + 3};
       /* Extend beta badges to at least 30% of the container's width or 112px (whichever is smaller) */
       ${logicalCSS('min-width', `min(30%, ${euiTheme.base * 7}px)`)}
       ${logicalCSS('max-width', `calc(100% - (${padding} * 2))`)}

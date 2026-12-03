@@ -1,21 +1,75 @@
 [
   {
-    "version": "120.0.0",
+    "version": "124.0.0",
+    "changes": [
+      {
+        "token": "euiColorPicker.openButtonLabel",
+        "changeType": "added",
+        "value": "Open color selection dialog"
+      },
+      {
+        "token": "euiColorPicker.closeButtonLabel",
+        "changeType": "added",
+        "value": "Close color selection dialog"
+      }
+    ]
+  },
+  {
+    "version": "123.6.0",
+    "changes": [
+      {
+        "token": "euiExpression.invalid",
+        "changeType": "added",
+        "value": "Invalid expression"
+      }
+    ]
+  },
+  {
+    "version": "123.4.0",
+    "changes": [
+      {
+        "token": "euiFlyoutMenu.maximize",
+        "changeType": "added",
+        "value": "Maximize"
+      },
+      {
+        "token": "euiFlyoutMenu.restore",
+        "changeType": "added",
+        "value": "Restore"
+      }
+    ]
+  },
+  {
+    "version": "122.0.0",
+    "changes": [
+      {
+        "token": "euiSelectableListItem.checkedOption",
+        "changeType": "deleted"
+      },
+      {
+        "token": "euiKeyboardShortcuts.cmd",
+        "changeType": "added",
+        "value": "Cmd"
+      },
+      {
+        "token": "euiKeyboardShortcuts.copyTitle",
+        "changeType": "added",
+        "value": "C"
+      },
+      {
+        "token": "euiKeyboardShortcuts.copyDescription",
+        "changeType": "added",
+        "value": "Copy the focused cell value"
+      }
+    ]
+  },
+  {
+    "version": "121.0.0",
     "changes": [
       {
         "token": "euiTimeWindowButtons.label",
         "changeType": "added",
         "value": "Time window controls"
-      }
-    ]
-  },
-  {
-    "version": "120.0.0",
-    "changes": [
-      {
-        "token": "euiAvatarGroupSurplus.overflowLabel",
-        "changeType": "added",
-        "value": "{count} more"
       }
     ]
   },

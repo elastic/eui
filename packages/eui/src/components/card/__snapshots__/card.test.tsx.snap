@@ -82,7 +82,7 @@ exports[`EuiCard horizontal selectable 1`] = `
   <button
     aria-checked="false"
     aria-describedby="generated-idTitle generated-idDescription"
-    class="euiButton emotion-euiButtonDisplay-m-fullWidth-defaultMinWidth-base-text-euiCardSelect"
+    class="euiButton emotion-euiButtonDisplay-m-fullWidth-base-text-euiCardSelect"
     role="switch"
     type="button"
   >
@@ -867,6 +867,7 @@ exports[`EuiCard props icon 1`] = `
       class="euiCard__top emotion-euiCard__top-vertical"
     >
       <span
+        aria-hidden="true"
         class="myIconClass euiCard__icon emotion-euiCard__icon-vertical"
         data-euiicon-type="apmApp"
       />
@@ -1213,7 +1214,7 @@ exports[`EuiCard props selectable 1`] = `
   <button
     aria-checked="false"
     aria-describedby="generated-idTitle generated-idDescription"
-    class="euiButton emotion-euiButtonDisplay-m-fullWidth-defaultMinWidth-base-text-euiCardSelect"
+    class="euiButton emotion-euiButtonDisplay-m-fullWidth-base-text-euiCardSelect"
     role="switch"
     type="button"
   >

@@ -142,7 +142,7 @@ exports[`EuiDatePickerRange props disabled 1`] = `
   class="euiDatePickerRange emotion-euiDatePickerRange"
 >
   <div
-    class="euiFormControlLayout euiFormControlLayout-isDisabled euiFormControlLayoutDelimited emotion-euiFormControlLayout-group-delimited-disabled"
+    class="euiFormControlLayout euiFormControlLayout-isDisabled euiFormControlLayoutDelimited emotion-euiFormControlLayout-group-disabled-delimited-disabled"
   >
     <div
       class="euiFormControlLayout__childrenWrapper emotion-euiFormControlLayout__childrenWrapper-inGroup-delimited"
@@ -1393,6 +1393,7 @@ exports[`EuiDatePickerRange props isInvalid 1`] = `
         class="euiFormControlLayoutIcons emotion-euiFormControlLayoutIcons-static"
       >
         <span
+          aria-hidden="true"
           color="danger"
           data-euiicon-type="warning"
         />
@@ -1481,7 +1482,7 @@ exports[`EuiDatePickerRange props readOnly 1`] = `
   class="euiDatePickerRange emotion-euiDatePickerRange"
 >
   <div
-    class="euiFormControlLayout euiFormControlLayout-readOnly euiFormControlLayoutDelimited emotion-euiFormControlLayout-group-delimited-readOnly"
+    class="euiFormControlLayout euiFormControlLayout-readOnly euiFormControlLayoutDelimited emotion-euiFormControlLayout-group-disabled-delimited-readOnly"
   >
     <div
       class="euiFormControlLayout__childrenWrapper emotion-euiFormControlLayout__childrenWrapper-inGroup-delimited-readOnly"

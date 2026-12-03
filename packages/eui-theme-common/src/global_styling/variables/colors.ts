@@ -138,6 +138,7 @@ export type _EuiThemeTextColors = {
   subduedText: ColorModeSwitch;
   /**
    * Computed against `colors.textPrimary`
+   * @deprecated - use semantic text or component tokens instead
    */
   link: ColorModeSwitch;
 
@@ -188,6 +189,14 @@ export type _EuiThemeBackgroundColors = {
   backgroundBaseRisk: ColorModeSwitch;
   backgroundBaseDanger: ColorModeSwitch;
   backgroundBaseAssistance: ColorModeSwitch;
+  /**
+   * Intermediate layer between page layer and raised surfaces.
+   * Use sparingly. Prefer `backgroundBasePlain` or `backgroundBaseSubdued` for general UI.
+   */
+  backgroundBaseRecessed: ColorModeSwitch;
+  /**
+   * Secondary or inner surface (e.g. nested steps, secondary nav)
+   */
   backgroundBaseSubdued: ColorModeSwitch;
   backgroundBasePlain: ColorModeSwitch;
   backgroundBaseDisabled: ColorModeSwitch;
@@ -303,6 +312,8 @@ export type _EuiThemeVisColors = {
   euiColorVis7: string;
   euiColorVis8: string;
   euiColorVis9: string;
+  euiColorVis10: string;
+  euiColorVis11: string;
 
   /** @deprecated - temp token; used only during theme migration */
   euiColorVisBehindText0: string;
@@ -335,6 +346,8 @@ export type _EuiThemeVisColors = {
   euiColorVisText7: string;
   euiColorVisText8: string;
   euiColorVisText9: string;
+  euiColorVisText10: string;
+  euiColorVisText11: string;
 
   euiColorVisNeutral0: string;
   euiColorVisNeutral1: string;

@@ -22,13 +22,13 @@ export const euiModalStyles = (euiThemeContext: UseEuiTheme) => {
 
   return {
     euiModal: css`
-      ${euiShadowXLarge(euiThemeContext, { borderAllInHighContrastMode: true })}
+      ${euiShadowXLarge(euiThemeContext, { border: 'none' })}
       display: flex;
       flex-direction: column;
       max-block-size: 75vh; /* We overflow the modal body based off this */
       position: relative;
-      background-color: ${euiTheme.colors.emptyShade};
-      border-radius: ${euiTheme.border.radius.medium};
+      background-color: ${euiTheme.colors.backgroundBasePlain};
+      border-radius: ${euiTheme.border.radius.frame};
       border: ${euiTheme.border.width.thin} solid
         ${euiTheme.colors.borderBaseFloating};
       z-index: ${euiTheme.levels.modal};
@@ -81,9 +81,9 @@ export const euiModalStyles = (euiThemeContext: UseEuiTheme) => {
     `,
     euiModal__closeIcon: css`
       position: absolute;
-      inset-inline-end: ${euiTheme.size.xs};
-      inset-block-start: ${euiTheme.size.xs};
-      z-index: 3;
+      inset-inline-end: ${euiTheme.size.m};
+      inset-block-start: ${euiTheme.size.m};
+      z-index: ${Number(euiTheme.levels.content) + 3};
     `,
   };
 };

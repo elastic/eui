@@ -32,7 +32,6 @@ exports[`EuiSelectable custom options with data 1`] = `
             id="generated-id_listbox_option-0"
             role="option"
             style="position: absolute; left: 0px; top: 0px; height: 32px; width: 100%;"
-            title="Titan"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -41,6 +40,7 @@ exports[`EuiSelectable custom options with data 1`] = `
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -48,6 +48,7 @@ exports[`EuiSelectable custom options with data 1`] = `
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Titan"
               >
                 <span>
                   VI
@@ -66,7 +67,6 @@ exports[`EuiSelectable custom options with data 1`] = `
             id="generated-id_listbox_option-1"
             role="option"
             style="position: absolute; left: 0px; top: 32px; height: 32px; width: 100%;"
-            title="Enceladus"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -75,6 +75,7 @@ exports[`EuiSelectable custom options with data 1`] = `
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -82,6 +83,7 @@ exports[`EuiSelectable custom options with data 1`] = `
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Enceladus"
               >
                 <span>
                   II
@@ -100,7 +102,6 @@ exports[`EuiSelectable custom options with data 1`] = `
             id="generated-id_listbox_option-2"
             role="option"
             style="position: absolute; left: 0px; top: 64px; height: 32px; width: 100%;"
-            title="Pandora is one of Saturn's moons, named for a Titaness of Greek mythology"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -109,6 +110,7 @@ exports[`EuiSelectable custom options with data 1`] = `
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -116,6 +118,7 @@ exports[`EuiSelectable custom options with data 1`] = `
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Pandora is one of Saturn's moons, named for a Titaness of Greek mythology"
               >
                 <span>
                   XVII
@@ -180,7 +183,6 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
             id="generated-id_listbox_option-0"
             role="option"
             style="position: absolute; left: 0px; top: 0px; height: 32px; width: 100%;"
-            title="Titan"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -189,6 +191,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -196,6 +199,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Titan"
               >
                 Titan
               </span>
@@ -210,7 +214,6 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
             id="generated-id_listbox_option-1"
             role="option"
             style="position: absolute; left: 0px; top: 32px; height: 32px; width: 100%;"
-            title="Enceladus"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -219,6 +222,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -226,6 +230,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Enceladus"
               >
                 Enceladus
               </span>
@@ -240,7 +245,6 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
             id="generated-id_listbox_option-2"
             role="option"
             style="position: absolute; left: 0px; top: 64px; height: 32px; width: 100%;"
-            title="Pandora is one of Saturn's moons, named for a Titaness of Greek mythology"
           >
             <span
               class="euiListItemLayout__content euiSelectableListItem__content emotion-euiListItemLayout__content"
@@ -249,6 +253,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
                 class="euiCheckboxControl euiListItemLayout__checkbox emotion-euiCheckboxControl-unselected"
               >
                 <span
+                  aria-hidden="true"
                   class="emotion-euiCheckbox__icon-check"
                   data-euiicon-type="empty"
                   role="presentation"
@@ -256,6 +261,7 @@ exports[`EuiSelectable errorMessage prop does not render the message when not de
               </span>
               <span
                 class="euiListItemLayout__text euiSelectableListItem__text emotion-euiListItemLayout__text-truncate"
+                title="Pandora is one of Saturn's moons, named for a Titaness of Greek mythology"
               >
                 Pandora is one of Saturn's moons, named for a Titaness of Greek mythology
               </span>
@@ -419,6 +425,7 @@ exports[`EuiSelectable search value supports inheriting initialSearchValue from 
           type="button"
         >
           <span
+            aria-hidden="true"
             class="euiFormControlLayoutClearButton__icon emotion-euiFormControlLayoutClearButton__icon-m"
             data-euiicon-type="cross"
           />

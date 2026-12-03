@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import micromatch from 'micromatch';
+import picomatch from 'picomatch';
 import { TSESTree, TSESLint } from '@typescript-eslint/utils';
 
 type Option = {
@@ -17,12 +17,14 @@ type Option = {
 const DEFAULT_RESTRICTED_IMPORT_OPTIONS: Option[] = [
   {
     patterns: ['@elastic/eui/dist/eui_theme_*\\.json'],
-    message:
-      'For client-side, please use `useEuiTheme` instead.',
+    message: 'For client-side, please use `useEuiTheme` instead.',
   },
 ];
 
-export const NoRestrictedEuiImports: TSESLint.RuleModule<never, Readonly<Option>[]> = {
+export const NoRestrictedEuiImports: TSESLint.RuleModule<
+  never,
+  Readonly<Option>[]
+> = {
   create(context) {
     const userOptions = context.options || [];
     const options = [...DEFAULT_RESTRICTED_IMPORT_OPTIONS, ...userOptions];
@@ -30,7 +32,7 @@ export const NoRestrictedEuiImports: TSESLint.RuleModule<never, Readonly<Option>
     return {
       ImportDeclaration(node: TSESTree.ImportDeclaration) {
         options.forEach(({ patterns, message }: Option) => {
-          if (micromatch.isMatch(node.source.value, patterns)) {
+          if (picomatch.isMatch(node.source.value, patterns)) {
             context.report({
               loc: node.source.loc,
               // @ts-expect-error @typescript-eslint types expect `messageId` here but `message` is also allowed in eslint API

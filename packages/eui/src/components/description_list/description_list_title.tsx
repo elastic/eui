@@ -29,10 +29,13 @@ export const EuiDescriptionListTitle: FunctionComponent<
 
   const styles = useEuiMemoizedStyles(euiDescriptionListTitleStyles);
 
-  let conditionalStyles =
-    compressed && textStyle !== 'reverse'
-      ? [styles.fontStyles.compressed]
-      : [styles.fontStyles[textStyle]];
+  let conditionalStyles = compressed
+    ? [
+        textStyle !== 'reverse'
+          ? styles.fontStyles.compressed
+          : styles.fontStyles.reverse,
+      ]
+    : [styles.fontStyles[textStyle]];
 
   switch (type) {
     case 'inline':

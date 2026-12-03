@@ -111,7 +111,7 @@ export const CustomQuickSelectPanel: Story = {
   play: async ({ canvasElement, step }) => {
     const canvas = within(canvasElement);
     await step('show popover on click of the quick select button', async () => {
-      canvas.waitForAndClick('superDatePickerToggleQuickMenuButton');
+      await canvas.waitForAndClick('superDatePickerToggleQuickMenuButton');
       await canvas.waitForEuiPopoverVisible();
       expect(canvas.getByText('Custom quick select panel')).toBeVisible();
     });
@@ -234,6 +234,8 @@ export const CustomTimeZoneDisplay: Story = {
     start: '2025-01-01T00:00:00.000Z',
     timeZoneDisplayProps: {
       timeZone: 'America/Los_Angeles',
+      // Pin the offset reference date so the label doesn't change with DST
+      date: moment('2025-07-01T00:00:00.000Z'),
       customRender: ({ nameDisplay }) => (
         <>
           {nameDisplay}

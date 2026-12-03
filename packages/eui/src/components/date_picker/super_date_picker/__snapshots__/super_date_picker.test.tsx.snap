@@ -19,18 +19,20 @@ exports[`EuiSuperDatePicker props accepts data-test-subj and passes to EuiFormCo
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -77,6 +79,7 @@ exports[`EuiSuperDatePicker props accepts data-test-subj and passes to EuiFormCo
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -105,18 +108,20 @@ exports[`EuiSuperDatePicker props compressed is rendered 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-14f0j69-side-compressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-q8d7vj-side-compressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -163,6 +168,7 @@ exports[`EuiSuperDatePicker props compressed is rendered 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -181,19 +187,20 @@ exports[`EuiSuperDatePicker props isAutoRefreshOnly is rendered 1`] = `
     class="euiPopover euiInputPopover euiAutoRefresh emotion-euiPopover-block-EuiInputPopover"
   >
     <div
-      class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-readOnly emotion-euiFormControlLayout-group"
+      class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-readOnly emotion-euiFormControlLayout-group-disabled"
     >
       <div
         class="euiFormControlLayout__prepend emotion-euiFormControlLayout__side-readOnly"
       >
         <div
-          class="css-vmqubl-wrapper"
+          class="css-162bf1-wrapper"
         >
           <button
             aria-expanded="false"
-            class="euiFormPrepend euiFormControlLayout__prepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+            class="euiFormPrepend euiFormControlLayout__prepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
           >
             <span
+              aria-hidden="true"
               data-euiicon-type="refreshTime"
             />
             <span
@@ -231,19 +238,20 @@ exports[`EuiSuperDatePicker props isAutoRefreshOnly passes required props 1`] = 
     class="euiPopover euiInputPopover euiAutoRefresh emotion-euiPopover-block-EuiInputPopover"
   >
     <div
-      class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-isDisabled euiFormControlLayout-readOnly emotion-euiFormControlLayout-group"
+      class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-isDisabled euiFormControlLayout-readOnly emotion-euiFormControlLayout-group-disabled"
     >
       <div
         class="euiFormControlLayout__prepend emotion-euiFormControlLayout__side-disabled-readOnly"
       >
         <div
-          class="css-vmqubl-wrapper"
+          class="css-162bf1-wrapper"
         >
           <button
-            class="euiFormPrepend euiFormControlLayout__prepend css-rq5qm0-side-uncompressed-disabled"
+            class="euiFormPrepend euiFormControlLayout__prepend css-hhse4z-side-uncompressed-disabled"
             disabled=""
           >
             <span
+              aria-hidden="true"
               data-euiicon-type="refreshTime"
             />
             <span
@@ -297,7 +305,7 @@ exports[`EuiSuperDatePicker props isDisabled true 1`] = `
   class="euiSuperDatePicker emotion-euiSuperDatePicker-restricted"
 >
   <div
-    class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-isDisabled emotion-euiFormControlLayout-fullWidth-group-euiSuperDatePicker__formControlLayout-disabled"
+    class="euiFormControlLayout euiFormControlLayout--group euiFormControlLayout-isDisabled emotion-euiFormControlLayout-fullWidth-group-disabled-euiSuperDatePicker__formControlLayout-disabled"
   >
     <div
       class="euiFormControlLayout__prepend emotion-euiFormControlLayout__side-disabled"
@@ -310,18 +318,20 @@ exports[`EuiSuperDatePicker props isDisabled true 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-label="Date quick select"
-              class="euiFormPrepend css-rq5qm0-side-uncompressed-disabled"
+              class="euiFormPrepend css-hhse4z-side-uncompressed-disabled"
               data-test-subj="superDatePickerToggleQuickMenuButton"
               disabled=""
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -370,6 +380,7 @@ exports[`EuiSuperDatePicker props isDisabled true 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -398,18 +409,20 @@ exports[`EuiSuperDatePicker props isQuickSelectOnly is rendered 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -435,6 +448,7 @@ exports[`EuiSuperDatePicker props isQuickSelectOnly is rendered 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -463,18 +477,20 @@ exports[`EuiSuperDatePicker props showUpdateButton can be false 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -528,18 +544,20 @@ exports[`EuiSuperDatePicker props showUpdateButton can be iconOnly 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -585,6 +603,7 @@ exports[`EuiSuperDatePicker props showUpdateButton can be iconOnly 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -617,18 +636,20 @@ exports[`EuiSuperDatePicker props width can be auto 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -675,6 +696,7 @@ exports[`EuiSuperDatePicker props width can be auto 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -703,18 +725,20 @@ exports[`EuiSuperDatePicker props width can be full 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -761,6 +785,7 @@ exports[`EuiSuperDatePicker props width can be full 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -790,18 +815,20 @@ exports[`EuiSuperDatePicker renders 1`] = `
           id="generated-id_euiToolTipAnchor"
         >
           <div
-            class="css-vmqubl-wrapper"
+            class="css-162bf1-wrapper"
           >
             <button
               aria-expanded="false"
               aria-label="Date quick select"
-              class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+              class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
               data-test-subj="superDatePickerToggleQuickMenuButton"
             >
               <span
+                aria-hidden="true"
                 data-euiicon-type="calendar"
               />
               <span
+                aria-hidden="true"
                 data-euiicon-type="chevronSingleDown"
               />
             </button>
@@ -848,6 +875,7 @@ exports[`EuiSuperDatePicker renders 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />
@@ -880,18 +908,20 @@ exports[`EuiSuperDatePicker renders an EuiDatePickerRange 1`] = `
             id="generated-id_euiToolTipAnchor"
           >
             <div
-              class="css-vmqubl-wrapper"
+              class="css-162bf1-wrapper"
             >
               <button
                 aria-expanded="false"
                 aria-label="Date quick select"
-                class="euiFormPrepend css-a31npo-side-uncompressed-empty-primary-isInteractive"
+                class="euiFormPrepend css-1t6a8ry-side-uncompressed-empty-primary-isInteractive"
                 data-test-subj="superDatePickerToggleQuickMenuButton"
               >
                 <span
+                  aria-hidden="true"
                   data-euiicon-type="calendar"
                 />
                 <span
+                  aria-hidden="true"
                   data-euiicon-type="chevronSingleDown"
                 />
               </button>
@@ -963,6 +993,7 @@ exports[`EuiSuperDatePicker renders an EuiDatePickerRange 1`] = `
         class="emotion-euiButtonDisplayContent"
       >
         <span
+          aria-hidden="true"
           color="inherit"
           data-euiicon-type="refresh"
         />

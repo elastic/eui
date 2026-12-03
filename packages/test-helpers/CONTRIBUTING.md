@@ -58,7 +58,7 @@ Declare internal getters `protected` rather than `private` so that subclasses ca
 
 ## Adding a new Component Object
 
-1. **Selectors** — add `data-test-subj` constants to `src/components/<name>/selectors.ts`. Never inline test-subj strings anywhere else.
+1. **Selectors** — add `data-test-subj` constants to `src/components/<name>/selectors.ts` and add the object to the `selectors` map in `src/selectors.ts`, keyed by component (`comboBox`, `dataGrid`, ...). Never inline test-subj strings anywhere else.
 2. **Object** — add the class in `src/playwright/components/<name>/object.ts`, extending `BaseObject`. Import constants from `selectors.ts`. Keep the public surface minimal; implement detection logic inside public methods rather than exposing variant-specific methods.
 3. **Validation tests** — follow the spec file structure below.
 4. **Re-export** — export the new class from `src/index.ts`.
@@ -129,4 +129,4 @@ Repin Kibana to the official release before merging its PR — snapshots are mov
 
 These tests run in EUI's Buildkite CI on every PR, with flake detection when a component changes. See [Testing → EUI test helpers](../../wiki/contributing-to-eui/testing/eui-test-helpers.md) in the wiki.
 
-Flake detection correlates a component to its helper **by directory path**: a change under `packages/eui/src/components/<name>`, the helper's specs in `src/playwright/components/<name>`, or its selectors in `src/components/<name>` re-runs that helper's specs. `<name>` is the path relative to the components directory and may be nested (e.g. `form/super_select`), matching the EUI source layout. Keep that directory parity when adding a Component Object and no extra wiring is needed.
+Flake detection correlates a component to its helper **by directory path**: a change under `packages/eui/src/components/<name>`, the helper's specs in `src/playwright/components/<name>`, or its selectors in `src/components/<name>` re-runs that helper's specs. `<name>` is the path relative to the components directory and may be nested (e.g. `form/super_select`), matching the EUI source layout. Keep that directory parity when adding a Component Object and no extra wiring is needed. Registering it in `src/index.ts` and `src/selectors.ts` only adds lines, which does not rerun the other helpers. Changing an existing line there, or a file every helper depends on (`base_object.ts`, `storybook.ts`, the Playwright config), reruns the whole suite.

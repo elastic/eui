@@ -19,6 +19,7 @@ exports[`EuiRadioGroup props idSelected is rendered 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-selected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="dot"
       />
@@ -26,6 +27,7 @@ exports[`EuiRadioGroup props idSelected is rendered 1`] = `
         checked=""
         class="euiRadio__input emotion-euiRadio__input"
         id="1"
+        name="radiogroupname"
         type="radio"
         value=""
       />
@@ -44,12 +46,14 @@ exports[`EuiRadioGroup props idSelected is rendered 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
       <input
         class="euiRadio__input emotion-euiRadio__input"
         id="2"
+        name="radiogroupname"
         type="radio"
         value=""
       />
@@ -80,61 +84,7 @@ exports[`EuiRadioGroup props legend is rendered 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
-        class="emotion-euiRadio__icon"
-        data-euiicon-type="empty"
-      />
-      <input
-        class="euiRadio__input emotion-euiRadio__input"
-        id="1"
-        type="radio"
-        value=""
-      />
-    </div>
-    <label
-      class="euiRadio__label emotion-euiRadio__label"
-      for="1"
-    >
-      Option #1
-    </label>
-  </div>
-  <div
-    class="euiRadio euiRadioGroup__item emotion-euiRadio"
-  >
-    <div
-      class="euiRadio__circle emotion-euiRadio__circle-unselected"
-    >
-      <span
-        class="emotion-euiRadio__icon"
-        data-euiicon-type="empty"
-      />
-      <input
-        class="euiRadio__input emotion-euiRadio__input"
-        id="2"
-        type="radio"
-        value=""
-      />
-    </div>
-    <label
-      class="euiRadio__label emotion-euiRadio__label"
-      for="2"
-    >
-      Option #2
-    </label>
-  </div>
-</fieldset>
-`;
-
-exports[`EuiRadioGroup props name is propagated to radios 1`] = `
-<div
-  class="euiRadioGroup emotion-euiRadioGroup"
->
-  <div
-    class="euiRadio euiRadioGroup__item emotion-euiRadio"
-  >
-    <div
-      class="euiRadio__circle emotion-euiRadio__circle-unselected"
-    >
-      <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
@@ -160,6 +110,66 @@ exports[`EuiRadioGroup props name is propagated to radios 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
+        aria-hidden="true"
+        class="emotion-euiRadio__icon"
+        data-euiicon-type="empty"
+      />
+      <input
+        class="euiRadio__input emotion-euiRadio__input"
+        id="2"
+        name="radiogroupname"
+        type="radio"
+        value=""
+      />
+    </div>
+    <label
+      class="euiRadio__label emotion-euiRadio__label"
+      for="2"
+    >
+      Option #2
+    </label>
+  </div>
+</fieldset>
+`;
+
+exports[`EuiRadioGroup props name is propagated to radios 1`] = `
+<div
+  class="euiRadioGroup emotion-euiRadioGroup"
+>
+  <div
+    class="euiRadio euiRadioGroup__item emotion-euiRadio"
+  >
+    <div
+      class="euiRadio__circle emotion-euiRadio__circle-unselected"
+    >
+      <span
+        aria-hidden="true"
+        class="emotion-euiRadio__icon"
+        data-euiicon-type="empty"
+      />
+      <input
+        class="euiRadio__input emotion-euiRadio__input"
+        id="1"
+        name="radiogroupname"
+        type="radio"
+        value=""
+      />
+    </div>
+    <label
+      class="euiRadio__label emotion-euiRadio__label"
+      for="1"
+    >
+      Option #1
+    </label>
+  </div>
+  <div
+    class="euiRadio euiRadioGroup__item emotion-euiRadio"
+  >
+    <div
+      class="euiRadio__circle emotion-euiRadio__circle-unselected"
+    >
+      <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
@@ -192,12 +202,14 @@ exports[`EuiRadioGroup props options are rendered 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
       <input
         class="euiRadio__input emotion-euiRadio__input"
         id="1"
+        name="radiogroupname"
         type="radio"
         value=""
       />
@@ -216,6 +228,7 @@ exports[`EuiRadioGroup props options are rendered 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-disabled-unselected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
@@ -223,6 +236,7 @@ exports[`EuiRadioGroup props options are rendered 1`] = `
         class="euiRadio__input emotion-euiRadio__input"
         disabled=""
         id="2"
+        name="radiogroupname"
         type="radio"
         value=""
       />
@@ -248,6 +262,7 @@ exports[`EuiRadioGroup props value is propagated to radios 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />
@@ -273,6 +288,7 @@ exports[`EuiRadioGroup props value is propagated to radios 1`] = `
       class="euiRadio__circle emotion-euiRadio__circle-unselected"
     >
       <span
+        aria-hidden="true"
         class="emotion-euiRadio__icon"
         data-euiicon-type="empty"
       />

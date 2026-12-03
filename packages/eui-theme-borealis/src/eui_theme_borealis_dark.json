@@ -26,6 +26,10 @@
   "euiBorderColor": "#2B394F",
   "euiBorderRadius": "4px",
   "euiBorderRadiusSmall": "4px",
+  "euiBorderRadiusInline": "4px",
+  "euiBorderRadiusControl": "8px",
+  "euiBorderRadiusPanel": "12px",
+  "euiBorderRadiusFrame": "16px",
   "euiBorderThick": "2px solid #2B394F",
   "euiBorderThin": "1px solid #2B394F",
   "euiBorderEditable": "2px dotted #2B394F",
@@ -38,7 +42,7 @@
   "euiButtonTypes": {
     "primary": "#61A2FF",
     "accent": "#EE72A6",
-    "accentSecondary": "#16C5C0",
+    "accentSecondary": "#00BDA0",
     "neutral": "#63C8E3",
     "success": "#24C292",
     "warning": "#FACB3D",
@@ -59,8 +63,8 @@
   "euiFormControlCompressedHeight": "32px",
   "euiFormControlPadding": "12px",
   "euiFormControlCompressedPadding": "8px",
-  "euiFormControlBorderRadius": "4px",
-  "euiFormControlCompressedBorderRadius": "4px",
+  "euiFormControlBorderRadius": "8px",
+  "euiFormControlCompressedBorderRadius": "8px",
   "euiRadioSize": "16px",
   "euiCheckBoxSize": "16px",
   "euiCheckboxBorderRadius": "4px",
@@ -74,7 +78,7 @@
   "euiSwitchHeightMini": "10px",
   "euiSwitchWidthMini": "22px",
   "euiSwitchThumbSizeMini": "10px",
-  "euiFormBackgroundColor": "#0B1628",
+  "euiFormBackgroundColor": "#111C2C",
   "euiFormBackgroundDisabledColor": "#1D2A3E",
   "euiFormBackgroundReadOnlyColor": "#1D2A3E",
   "euiFormBorderOpaqueColor": "#5054af",
@@ -97,9 +101,9 @@
   },
   "euiFormControlLayoutGroupInputHeight": "38px",
   "euiFormControlLayoutGroupInputCompressedHeight": "30px",
-  "euiFormControlLayoutGroupInputCompressedBorderRadius": "2px",
-  "euiHeaderBackgroundColor": "#0B1628",
-  "euiHeaderDarkBackgroundColor": "#0B1628",
+  "euiFormControlLayoutGroupInputCompressedBorderRadius": "8px",
+  "euiHeaderBackgroundColor": "#111C2C",
+  "euiHeaderDarkBackgroundColor": "#111C2C",
   "euiHeaderBorderColor": "#2B394F",
   "euiHeaderBreadcrumbColor": "#0D2F5E",
   "euiHeaderHeight": "48px",
@@ -114,14 +118,14 @@
   },
   "euiPanelBorderRadiusModifiers": {
     "borderRadiusNone": 0,
-    "borderRadiusMedium": "4px"
+    "borderRadiusMedium": "12px"
   },
   "euiPanelBackgroundColorModifiers": {
     "transparent": "rgba(0, 0, 0, 0)",
-    "plain": "#0B1628",
-    "subdued": "#07101F",
+    "plain": "#111C2C",
+    "subdued": "#0B1628",
     "accent": "#351725",
-    "accentSecondary": "#03282B",
+    "accentSecondary": "#042A27",
     "primary": "#0A2342",
     "success": "#092A26",
     "warning": "#2C2721",
@@ -208,32 +212,38 @@
     "xxxs": {
       "font-size": "12px",
       "line-height": "1.1429rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     },
     "xxs": {
       "font-size": "14px",
       "line-height": "1.4286rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     },
     "xs": {
       "font-size": "16px",
       "line-height": "1.7143rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     },
     "s": {
       "font-size": "20px",
       "line-height": "1.7143rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     },
     "m": {
       "font-size": "24px",
       "line-height": "2rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     },
     "l": {
       "font-size": "30px",
       "line-height": "2.5714rem",
-      "font-weight": 600
+      "font-weight": 600,
+      "letter-spacing": "-0.2px"
     }
   },
   "euiZLevel0": 0,
@@ -257,12 +267,12 @@
   "euiZContent": 0,
   "euiPaletteColorBlind": {
     "euiColorVis0": {
-      "graphic": "#16C5C0",
-      "behindText": "#16C5C0"
+      "graphic": "#00BDA0",
+      "behindText": "#00BDA0"
     },
     "euiColorVis1": {
-      "graphic": "#A6EDEA",
-      "behindText": "#A6EDEA"
+      "graphic": "#93F0D9",
+      "behindText": "#93F0D9"
     },
     "euiColorVis2": {
       "graphic": "#61A2FF",
@@ -295,11 +305,19 @@
     "euiColorVis9": {
       "graphic": "#FCD883",
       "behindText": "#FCD883"
+    },
+    "euiColorVis10": {
+      "graphic": "#B386F9",
+      "behindText": "#B386F9"
+    },
+    "euiColorVis11": {
+      "graphic": "#E2D3FE",
+      "behindText": "#E2D3FE"
     }
   },
-  "euiPaletteColorBlindKeys": "'euiColorVis0', 'euiColorVis1', 'euiColorVis2', 'euiColorVis3', 'euiColorVis4', 'euiColorVis5', 'euiColorVis6', 'euiColorVis7', 'euiColorVis8', 'euiColorVis9'",
-  "euiColorVis0": "#16C5C0",
-  "euiColorVis1": "#A6EDEA",
+  "euiPaletteColorBlindKeys": "'euiColorVis0', 'euiColorVis1', 'euiColorVis2', 'euiColorVis3', 'euiColorVis4', 'euiColorVis5', 'euiColorVis6', 'euiColorVis7', 'euiColorVis8', 'euiColorVis9', 'euiColorVis10', 'euiColorVis11'",
+  "euiColorVis0": "#00BDA0",
+  "euiColorVis1": "#93F0D9",
   "euiColorVis2": "#61A2FF",
   "euiColorVis3": "#BFDBFF",
   "euiColorVis4": "#EE72A6",
@@ -308,8 +326,10 @@
   "euiColorVis7": "#FFC9C2",
   "euiColorVis8": "#EAAE01",
   "euiColorVis9": "#FCD883",
-  "euiColorVis0_behindText": "#16C5C0",
-  "euiColorVis1_behindText": "#A6EDEA",
+  "euiColorVis10": "#B386F9",
+  "euiColorVis11": "#E2D3FE",
+  "euiColorVis0_behindText": "#00BDA0",
+  "euiColorVis1_behindText": "#93F0D9",
   "euiColorVis2_behindText": "#61A2FF",
   "euiColorVis3_behindText": "#BFDBFF",
   "euiColorVis4_behindText": "#EE72A6",
@@ -318,8 +338,10 @@
   "euiColorVis7_behindText": "#FFC9C2",
   "euiColorVis8_behindText": "#EAAE01",
   "euiColorVis9_behindText": "#FCD883",
-  "euiColorVisText0": "#16C5C0",
-  "euiColorVisText1": "#A6EDEA",
+  "euiColorVis10_behindText": "#B386F9",
+  "euiColorVis11_behindText": "#E2D3FE",
+  "euiColorVisText0": "#00BDA0",
+  "euiColorVisText1": "#93F0D9",
   "euiColorVisText2": "#61A2FF",
   "euiColorVisText3": "#BFDBFF",
   "euiColorVisText4": "#EE72A6",
@@ -328,6 +350,8 @@
   "euiColorVisText7": "#FFC9C2",
   "euiColorVisText8": "#EAAE01",
   "euiColorVisText9": "#FCD883",
+  "euiColorVisText10": "#B386F9",
+  "euiColorVisText11": "#E2D3FE",
   "euiColorVisSuccess0": "#24C292",
   "euiColorVisSuccess1": "#AEE8D2",
   "euiColorVisWarning0": "#FCD883",
@@ -356,11 +380,11 @@
   "euiColorChartBand": "#243147",
   "euiColorPrimary": "#61A2FF",
   "euiColorAccent": "#EE72A6",
-  "euiColorAccentSecondary": "#16C5C0",
+  "euiColorAccentSecondary": "#00BDA0",
   "euiColorSuccess": "#24C292",
   "euiColorWarning": "#FACB3D",
   "euiColorDanger": "#F6726A",
-  "euiColorEmptyShade": "#0B1628",
+  "euiColorEmptyShade": "#111C2C",
   "euiColorLightestShade": "#172336",
   "euiColorLightShade": "#243147",
   "euiColorMediumShade": "#516381",
@@ -369,7 +393,7 @@
   "euiColorFullShade": "#FFFFFF",
   "euiPageBackgroundColor": "#07101F",
   "euiColorHighlight": "#1750BA",
-  "euiTextColor": "#CAD3E2",
+  "euiTextColor": "#B4C1D5",
   "euiTitleColor": "#E3E8F2",
   "euiTextSubduedColor": "#98A8C3",
   "euiColorDisabled": "#1D2A3E",
@@ -384,14 +408,14 @@
   "euiColorPlainDark": "#07101F",
   "euiColorTextPrimary": "#61A2FF",
   "euiColorTextAccent": "#EE72A6",
-  "euiColorTextAccentSecondary": "#16C5C0",
+  "euiColorTextAccentSecondary": "#00BDA0",
   "euiColorTextNeutral": "#37B8DC",
   "euiColorTextSuccess": "#24C292",
   "euiColorTextWarning": "#FCD883",
   "euiColorTextRisk": "#FF995E",
   "euiColorTextDanger": "#F6726A",
   "euiColorTextAssistance": "#C5A5FA",
-  "euiColorTextParagraph": "#CAD3E2",
+  "euiColorTextParagraph": "#B4C1D5",
   "euiColorTextHeading": "#E3E8F2",
   "euiColorTextSubdued": "#98A8C3",
   "euiColorTextDisabled": "#6A7FA0",
@@ -400,15 +424,16 @@
   "euiColorTextInk": "#07101F",
   "euiColorBackgroundBasePrimary": "#0A2342",
   "euiColorBackgroundBaseAccent": "#351725",
-  "euiColorBackgroundBaseAccentSecondary": "#03282B",
+  "euiColorBackgroundBaseAccentSecondary": "#042A27",
   "euiColorBackgroundBaseNeutral": "#002938",
   "euiColorBackgroundBaseSuccess": "#092A26",
   "euiColorBackgroundBaseWarning": "#2C2721",
   "euiColorBackgroundBaseRisk": "#361D18",
   "euiColorBackgroundBaseDanger": "#351721",
   "euiColorBackgroundBaseAssistance": "#2A1E3E",
-  "euiColorBackgroundBaseSubdued": "#07101F",
-  "euiColorBackgroundBasePlain": "#0B1628",
+  "euiColorBackgroundBaseRecessed": "#07101F",
+  "euiColorBackgroundBaseSubdued": "#0B1628",
+  "euiColorBackgroundBasePlain": "#111C2C",
   "euiColorBackgroundBaseDisabled": "#1D2A3E",
   "euiColorBackgroundBaseHighlighted": "#172336",
   "euiColorBackgroundBaseFormsPrepend": "#243147",
@@ -422,7 +447,7 @@
   "euiColorBackgroundBaseSkeletonMiddle": "rgba(255,255,255, 0.08)",
   "euiColorBackgroundLightPrimary": "#0D2F5E",
   "euiColorBackgroundLightAccent": "#481E32",
-  "euiColorBackgroundLightAccentSecondary": "#023436",
+  "euiColorBackgroundLightAccentSecondary": "#073732",
   "euiColorBackgroundLightNeutral": "#003447",
   "euiColorBackgroundLightSuccess": "#0D362B",
   "euiColorBackgroundLightWarning": "#3D3014",
@@ -432,7 +457,7 @@
   "euiColorBackgroundLightText": "#2B394F",
   "euiColorBackgroundFilledPrimary": "#61A2FF",
   "euiColorBackgroundFilledAccent": "#EE72A6",
-  "euiColorBackgroundFilledAccentSecondary": "#16C5C0",
+  "euiColorBackgroundFilledAccentSecondary": "#00BDA0",
   "euiColorBackgroundFilledNeutral": "#63C8E3",
   "euiColorBackgroundFilledSuccess": "#24C292",
   "euiColorBackgroundFilledWarning": "#FACB3D",
@@ -442,7 +467,7 @@
   "euiColorBackgroundFilledText": "#8E9FBC",
   "euiColorBorderBasePrimary": "#123778",
   "euiColorBorderBaseAccent": "#5E2140",
-  "euiColorBorderBaseAccentSecondary": "#044949",
+  "euiColorBorderBaseAccentSecondary": "#04453C",
   "euiColorBorderBaseNeutral": "#00425C",
   "euiColorBorderBaseSuccess": "#094837",
   "euiColorBorderBaseWarning": "#513910",
@@ -460,7 +485,7 @@
   "euiColorBorderInteractiveFormsHoverDanger": "#EE4C48",
   "euiColorBorderStrongPrimary": "#61A2FF",
   "euiColorBorderStrongAccent": "#EE72A6",
-  "euiColorBorderStrongAccentSecondary": "#16C5C0",
+  "euiColorBorderStrongAccentSecondary": "#00BDA0",
   "euiColorBorderStrongNeutral": "#37B8DC",
   "euiColorBorderStrongSuccess": "#24C292",
   "euiColorBorderStrongWarning": "#FACB3D",

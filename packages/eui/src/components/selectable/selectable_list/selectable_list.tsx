@@ -415,6 +415,7 @@ export class EuiSelectableList<T> extends Component<
       isGroupLabel,
       checked,
       disabled,
+      hasAriaDisabled,
       prepend,
       append,
       ref,
@@ -507,6 +508,7 @@ export class EuiSelectableList<T> extends Component<
         }
         checked={checked}
         disabled={disabled}
+        hasAriaDisabled={hasAriaDisabled}
         prepend={prepend}
         append={append}
         aria-posinset={this.state.ariaPosInSetMap[index]}
@@ -829,7 +831,8 @@ export class EuiSelectableList<T> extends Component<
     const { allowExclusions, options, visibleOptions = options } = this.props;
 
     this.props.setActiveOptionIndex(
-      visibleOptions.findIndex(({ label }) => label === option.label),
+      // Match by identity, not label, as options can share the same label
+      visibleOptions.indexOf(option),
       () => {
         if (option.checked === 'on' && allowExclusions) {
           this.onExcludeOption(option, event);

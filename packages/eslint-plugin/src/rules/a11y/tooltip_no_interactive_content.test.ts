@@ -95,6 +95,67 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
   ],
   invalid: [
     {
+      name: 'conditionally-interactive component with `onClick` in content',
+      code: dedent`
+        <EuiToolTip content={<EuiBadge onClick={onClick}>v2.0</EuiBadge>}>
+          <EuiButton>Hover me</EuiButton>
+        </EuiToolTip>
+      `,
+      errors: [{ messageId: 'noInteractiveContent' }],
+      languageOptions,
+    },
+    {
+      name: '`EuiBadge` icon button in content',
+      code: dedent`
+        <EuiToolTip
+          content={
+            <EuiBadge
+              iconType="cross"
+              iconOnClick={onRemove}
+              iconOnClickAriaLabel="Remove"
+            >
+              v2.0
+            </EuiBadge>
+          }
+        >
+          <EuiButton>Hover me</EuiButton>
+        </EuiToolTip>
+      `,
+      errors: [{ messageId: 'noInteractiveContent' }],
+      languageOptions,
+    },
+    {
+      name: '`EuiBetaBadge` tooltip trigger in content',
+      code: dedent`
+        <EuiToolTip content={<EuiBetaBadge label="Beta" tooltipContent="Info" />}>
+          <EuiButton>Hover me</EuiButton>
+        </EuiToolTip>
+      `,
+      errors: [{ messageId: 'noInteractiveContent' }],
+      languageOptions,
+    },
+    {
+      name: '`EuiListGroupItem` extra action in content',
+      code: dedent`
+        <EuiToolTip
+          content={
+            <EuiListGroupItem
+              label="Item"
+              extraAction={{
+                iconType: 'trash',
+                onClick: onDelete,
+                'aria-label': 'Delete',
+              }}
+            />
+          }
+        >
+          <EuiButton>Hover me</EuiButton>
+        </EuiToolTip>
+      `,
+      errors: [{ messageId: 'noInteractiveContent' }],
+      languageOptions,
+    },
+    {
       name: '`EuiLink` in content',
       code: dedent`
         <EuiToolTip content={<EuiLink href="/docs">Learn more</EuiLink>}>
@@ -105,7 +166,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiLink', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -120,7 +185,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiButton', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiButton',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -135,7 +204,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiFieldText', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiFieldText',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -150,7 +223,30 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'a', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'a',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
+        },
+      ],
+    },
+    {
+      name: 'native `<a href="">` in content',
+      code: dedent`
+        <EuiToolTip content={<a href="">link</a>}>
+          <EuiButton>Hover</EuiButton>
+        </EuiToolTip>
+      `,
+      languageOptions,
+      errors: [
+        {
+          messageId: 'noInteractiveContent',
+          data: {
+            elementName: 'a',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -165,7 +261,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'button', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'button',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -180,7 +280,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'input', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'input',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -195,7 +299,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'select', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'select',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -210,7 +318,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'textarea', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'textarea',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -223,7 +335,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiButton', componentName: 'EuiIconTip', propName: 'content' },
+          data: {
+            elementName: 'EuiButton',
+            componentName: 'EuiIconTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -238,7 +354,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiLink', componentName: 'EuiToolTip', propName: 'title' },
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'title',
+          },
         },
       ],
     },
@@ -253,7 +373,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiLink', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -268,7 +392,11 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiLink', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },
@@ -283,7 +411,31 @@ ruleTester.run('tooltip-no-interactive-content', TooltipNoInteractiveContent, {
       errors: [
         {
           messageId: 'noInteractiveContent',
-          data: { elementName: 'EuiLink', componentName: 'EuiToolTip', propName: 'content' },
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
+        },
+      ],
+    },
+    {
+      name: 'interactive element inside a local wrapper component in content',
+      code: dedent`
+        const Content = () => <span><EuiLink href="#">Link</EuiLink></span>;
+        <EuiToolTip content={<Content />}>
+          <EuiButton>Hover</EuiButton>
+        </EuiToolTip>
+      `,
+      languageOptions,
+      errors: [
+        {
+          messageId: 'noInteractiveContent',
+          data: {
+            elementName: 'EuiLink',
+            componentName: 'EuiToolTip',
+            propName: 'content',
+          },
         },
       ],
     },

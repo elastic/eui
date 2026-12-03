@@ -219,6 +219,7 @@ export const euiProgressStyles = (
     `,
     absolute: css`
       position: absolute;
+      z-index: ${Number(euiTheme.levels.content) + 1};
       ${nonStaticPositioning(isNative)}
       ${logicalCSS('border-top-left-radius', 'inherit')}
       ${logicalCSS('border-top-right-radius', 'inherit')}
@@ -355,6 +356,12 @@ export const euiProgressStyles = (
 /**
  * Data styles
  */
+// Static per-variant generators so `useEuiMemoizedStyles` can share them across instances
+export const euiProgressNativeStyles = (euiThemeContext: UseEuiTheme) =>
+  euiProgressStyles(euiThemeContext, true);
+export const euiProgressIndeterminateStyles = (euiThemeContext: UseEuiTheme) =>
+  euiProgressStyles(euiThemeContext, false);
+
 export const euiProgressDataStyles = (euiThemeContext: UseEuiTheme) => ({
   euiProgress__data: css`
     display: flex;

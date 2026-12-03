@@ -13,6 +13,7 @@ import { requiredProps } from '../../test';
 
 import { EuiFlyoutMenu } from './flyout_menu';
 import { EuiFlyoutMenuContext } from './flyout_menu_context';
+import type { EuiFlyoutMenuAction } from './flyout_menu/types';
 
 describe('EuiFlyoutMenu', () => {
   const onClose = jest.fn();
@@ -516,6 +517,53 @@ describe('EuiFlyoutMenu', () => {
       });
     });
 
+    describe('prop forwarding', () => {
+      it('forwards arbitrary button props to the underlying EuiButtonIcon', () => {
+        const { container, getByTestSubject } = renderWithContext(
+          <EuiFlyoutMenu
+            title="Test Title"
+            trailingActions={[
+              {
+                iconType: 'gear',
+                'aria-label': 'Settings',
+                'data-test-subj': 'settingsAction',
+                'data-telemetry-id': 'flyout-settings',
+                className: 'customActionClass',
+                id: 'settingsActionId',
+              },
+            ]}
+          />
+        );
+
+        const button = getByTestSubject('settingsAction');
+        expect(button).toHaveAttribute('data-telemetry-id', 'flyout-settings');
+        expect(button).toHaveClass('customActionClass');
+        expect(button).toBe(container.querySelector('#settingsActionId'));
+      });
+
+      it('keeps its own color and size when an action sets them', () => {
+        // These props are excluded from the type. A cast is required to test passing them.
+        const actionWithOwnedProps = {
+          iconType: 'gear',
+          'aria-label': 'Settings',
+          'data-test-subj': 'settingsAction',
+          color: 'danger',
+          size: 'm',
+        } as EuiFlyoutMenuAction;
+
+        const { getByTestSubject } = renderWithContext(
+          <EuiFlyoutMenu
+            title="Test Title"
+            trailingActions={[actionWithOwnedProps]}
+          />
+        );
+
+        expect(getByTestSubject('settingsAction').className).toContain(
+          'euiButtonIcon-xs-empty-text'
+        );
+      });
+    });
+
     it('falls back to the deprecated customActions alias when trailingActions is not supplied', () => {
       const deprecatedCustomActions = [
         { iconType: 'gear', onClick: jest.fn(), 'aria-label': 'Settings' },
@@ -705,6 +753,106 @@ describe('EuiFlyoutMenu', () => {
       expect(
         container.querySelectorAll('.euiFlyoutMenu__divider')
       ).toHaveLength(3);
+    });
+  });
+
+  describe('maximize button', () => {
+    const onToggleMaximize = jest.fn();
+
+    it('is not rendered by default', () => {
+      renderWithContext(
+        <EuiFlyoutMenu title="Test" canMaximize onToggleMaximize={jest.fn()} />
+      );
+
+      expect(
+        screen.queryByTestSubject('euiFlyoutMenuMaximizeButton')
+      ).not.toBeInTheDocument();
+    });
+
+    it('renders after the trailing actions when enabled', () => {
+      renderWithContext(
+        <EuiFlyoutMenu
+          title="Test"
+          trailingActions={[
+            { iconType: 'gear', 'aria-label': 'Settings', onClick: jest.fn() },
+          ]}
+          showMaximizeButton
+          canMaximize
+          onToggleMaximize={onToggleMaximize}
+        />
+      );
+
+      const labels = screen
+        .getAllByRole('button')
+        .map((button) => button.getAttribute('aria-label'));
+      expect(labels.indexOf('Maximize')).toBe(labels.indexOf('Settings') + 1);
+      expect(screen.getByTestSubject('euiFlyoutMenuMaximizeButton')).toBe(
+        screen.getByRole('button', { name: 'Maximize' })
+      );
+    });
+
+    it('swaps to the restore label when maximized', () => {
+      renderWithContext(
+        <EuiFlyoutMenu
+          title="Test"
+          showMaximizeButton
+          canMaximize
+          isMaximized
+          onToggleMaximize={onToggleMaximize}
+        />
+      );
+
+      expect(
+        screen.getByTestSubject('euiFlyoutMenuMaximizeButton')
+      ).toHaveAttribute('aria-label', 'Restore');
+    });
+
+    it('calls onToggleMaximize without calling onMaximizeChange', () => {
+      const onMaximizeChange = jest.fn();
+      renderWithContext(
+        <EuiFlyoutMenu
+          title="Test"
+          showMaximizeButton
+          onMaximizeChange={onMaximizeChange}
+          canMaximize
+          onToggleMaximize={onToggleMaximize}
+        />
+      );
+
+      fireEvent.click(screen.getByTestSubject('euiFlyoutMenuMaximizeButton'));
+
+      expect(onToggleMaximize).toHaveBeenCalledTimes(1);
+      expect(onMaximizeChange).not.toHaveBeenCalled();
+    });
+
+    it('renders the close divider when it is the only trailing item', () => {
+      const { container } = renderWithContext(
+        <EuiFlyoutMenu
+          title="Test"
+          showMaximizeButton
+          canMaximize
+          onToggleMaximize={onToggleMaximize}
+        />
+      );
+
+      expect(
+        container.querySelectorAll('.euiFlyoutMenu__divider')
+      ).toHaveLength(1);
+    });
+
+    it('is hidden when the flyout cannot maximize', () => {
+      renderWithContext(
+        <EuiFlyoutMenu
+          title="Test"
+          showMaximizeButton
+          canMaximize={false}
+          onToggleMaximize={onToggleMaximize}
+        />
+      );
+
+      expect(
+        screen.queryByTestSubject('euiFlyoutMenuMaximizeButton')
+      ).not.toBeInTheDocument();
     });
   });
 

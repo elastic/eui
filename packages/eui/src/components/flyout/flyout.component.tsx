@@ -21,6 +21,7 @@ import React, {
   ElementType,
   FunctionComponent,
   MutableRefObject,
+  Ref,
   JSX,
 } from 'react';
 import classnames from 'classnames';
@@ -33,10 +34,10 @@ import {
   useEuiTheme,
   useEuiMemoizedStyles,
   useGeneratedHtmlId,
-  useEuiThemeCSSVariables,
   focusTrapPubSub,
 } from '../../services';
 import { useIsInManagedFlyout, useFlyoutId, useFlyoutManager } from './manager';
+import { setFlyoutMaximized, setFlyoutRestoredWidth } from './manager/actions';
 import {
   LAYOUT_MODE_SIDE_BY_SIDE,
   LAYOUT_MODE_STACKED,
@@ -53,7 +54,11 @@ import { useResizeObserver } from '../observer/resize_observer';
 import { EuiScreenReaderOnly } from '../accessibility';
 
 import { EuiFlyoutCloseButton } from './_flyout_close_button';
-import { euiFlyoutStyles, composeFlyoutInlineStyles } from './flyout.styles';
+import {
+  euiFlyoutStyles,
+  composeFlyoutInlineStyles,
+  getMaximizedFlyoutStyles,
+} from './flyout.styles';
 import { usePropsWithComponentDefaults } from '../provider/component_defaults';
 import {
   _EuiFlyoutPaddingSize,
@@ -70,6 +75,7 @@ import {
   isEuiFlyoutSizeNamed,
 } from './const';
 import { useIsPushed } from './hooks';
+import { usePushedFlyoutReturnFocus } from './use_pushed_flyout_return_focus';
 import { EuiFlyoutMenu, EuiFlyoutMenuProps } from './flyout_menu';
 import { EuiFlyoutOverlay } from './_flyout_overlay';
 import { EuiFlyoutResizeButton } from './_flyout_resize_button';
@@ -81,9 +87,22 @@ import type {
 } from './types';
 import { useEuiFlyoutZIndex } from './use_flyout_z_index';
 import { EuiFlyoutParentProvider } from './flyout_parent_context';
+import {
+  type FlyoutWidthHold,
+  getFlyoutPixelWidth,
+  getIsManagedChildFlyout,
+  getIsManagedFlyoutMaximized,
+  resolveFlyoutWidth,
+  useEuiFlyoutMaximize,
+} from './use_flyout_maximize';
 import { useEuiFlyoutMenu } from './use_flyout_menu';
 
 interface _EuiFlyoutComponentProps {
+  /**
+   * Access the outer flyout content container. This is distinct from
+   * `EuiFlyoutBody`'s internal `scrollContainerRef`.
+   */
+  scrollContainerRef?: Ref<HTMLDivElement>;
   /**
    * A required callback function fired when the flyout is closed.
    *
@@ -189,7 +208,8 @@ interface _EuiFlyoutComponentProps {
    * Object of props passed to EuiFocusTrap.
    * `shards` specifies an array of elements that will be considered part of the flyout, preventing the flyout from being closed when clicked.
    * `closeOnMouseup` will delay the close callback, allowing time for external toggle buttons to handle close behavior.
-   * `returnFocus` defines the return focus behavior and provides the possibility to check the available target element or opt out of the behavior in favor of manually returning focus
+   * `returnFocus` defines the return focus behavior and provides the possibility to check the available target element or opt out of the behavior in favor of manually returning focus.
+   * It also applies to push flyouts, which return focus on close unless the user has moved focus out of the flyout.
    */
   focusTrapProps?: Pick<
     EuiFocusTrapProps,
@@ -238,7 +258,7 @@ interface _EuiFlyoutComponentProps {
   resizable?: boolean;
 
   /**
-   * Optional callback that fires when the flyout is resized.
+   * Optional callback that fires when the user resizes the flyout.
    */
   onResize?: (width: number) => void;
 
@@ -286,7 +306,75 @@ const resolveContainer = (
   return raw instanceof HTMLElement ? raw : null;
 };
 
+/**
+ * Per-target push-flyout offset bookkeeping, shared across every flyout React root (they all
+ * render from this one module). Keyed by the element the offset is applied to — a `container` or
+ * `document.body` — so flyouts targeting different elements never contend.
+ *
+ * Instead of a single owner per side, every currently-pushed flyout records its width as a
+ * contribution and the applied offset is derived from the set (the widest contribution). Closing,
+ * resizing, or backgrounding any one flyout just updates its own entry, so the result no longer
+ * depends on open/close order or on cross-root effect ordering. The target's base (pre-flyout)
+ * inline padding is captured when the first contribution arrives and restored when the last one
+ * leaves. See https://github.com/elastic/eui/issues/9788.
+ */
+interface EuiPushPaddingContribution {
+  width: number;
+  /** Managed flyouts also report the offset to their flyout manager. */
+  managed: boolean;
+}
+
+interface EuiPushPaddingSideState {
+  base: string;
+  /** Pushed width per flyout id. */
+  contributions: Map<string, EuiPushPaddingContribution>;
+}
+
+const euiPushPaddingRegistry = new WeakMap<
+  HTMLElement,
+  Record<'left' | 'right', EuiPushPaddingSideState>
+>();
+
+const euiSideStyleKey = (
+  side: 'left' | 'right'
+): 'paddingInlineStart' | 'paddingInlineEnd' =>
+  side === 'left' ? 'paddingInlineStart' : 'paddingInlineEnd';
+
+const euiSideCssVarKey = (side: 'left' | 'right') =>
+  side === 'left'
+    ? '--euiPushFlyoutOffsetInlineStart'
+    : '--euiPushFlyoutOffsetInlineEnd';
+
+const euiGetPushPaddingSideState = (
+  target: HTMLElement,
+  side: 'left' | 'right'
+) => {
+  let state = euiPushPaddingRegistry.get(target);
+  if (!state) {
+    state = {
+      left: { base: '', contributions: new Map() },
+      right: { base: '', contributions: new Map() },
+    };
+    euiPushPaddingRegistry.set(target, state);
+  }
+  return state[side];
+};
+
+const euiMaxContribution = (
+  contributions: Map<string, EuiPushPaddingContribution>,
+  filter: (contribution: EuiPushPaddingContribution) => boolean = () => true
+) =>
+  Math.max(
+    0,
+    ...Array.from(contributions.values(), (contribution) =>
+      filter(contribution) ? contribution.width : 0
+    )
+  );
+
 const defaultElement = 'div';
+
+// The share of the container a maximized main flyout keeps for its restored width.
+const MAXIMIZED_MAIN_RESTORE_RATIO = 0.1;
 
 type Props<T extends ElementType> = CommonProps & {
   /**
@@ -340,6 +428,9 @@ export const EuiFlyoutComponent = forwardRef(
       minWidth,
       onResize,
       onAnimationEnd,
+      onFocus: _onFocus,
+      onBlur: _onBlur,
+      scrollContainerRef,
       container: containerProp,
       ...rest
     } = usePropsWithComponentDefaults('EuiFlyout', props);
@@ -348,8 +439,6 @@ export const EuiFlyoutComponent = forwardRef(
 
     const hasAnimationDefault = type === 'overlay';
     const hasAnimation = _hasAnimation ?? hasAnimationDefault;
-
-    const { setGlobalCSSVariables } = useEuiThemeCSSVariables();
 
     const Element = as || defaultElement;
     const maskRef = useRef<HTMLDivElement>(null);
@@ -370,11 +459,6 @@ export const EuiFlyoutComponent = forwardRef(
       pushMinBreakpoint,
       containerWidth: containerReferenceWidth,
     });
-    // When no explicit container is provided, push padding targets
-    // document.body and global push-offset CSS vars are set. When a
-    // container is provided, only that element receives padding.
-    const shouldSetGlobalPushVars = container == null;
-
     if (
       'container' in props &&
       ('maskProps' in props || 'includeFixedHeadersInFocusTrap' in props) &&
@@ -426,12 +510,14 @@ export const EuiFlyoutComponent = forwardRef(
       currentSession?.mainFlyoutId === flyoutId ||
       currentSession?.childFlyoutId === flyoutId;
     const currentZIndexRef = useRef(managerState?.currentZIndex ?? 0);
+    const isChildLevel = getIsManagedChildFlyout(managerState, flyoutId);
 
     const { flyoutMenuId, flyoutMenuProps, shouldRenderMenu, ariaLabelledBy } =
       useEuiFlyoutMenu({
         flyoutMenuProps: _flyoutMenuProps,
         flyoutMenuDisplayMode,
         ariaLabelledBy: _ariaLabelledBy,
+        isChildFlyout: isChildLevel,
       });
 
     useEffect(() => {
@@ -463,9 +549,23 @@ export const EuiFlyoutComponent = forwardRef(
       }
     }, [isInManagedContext, flyoutId]);
 
-    // Derive flyout identity and sibling info from the single context read
+    // Derive flyout identity and sibling info from the session this flyout
+    // belongs to. Not the current (top-most) session: a newly opened main
+    // renders once before it registers its own session, and a backgrounded
+    // main is not in the current session at all. Reading the current session
+    // in those cases would treat the other session's main as this flyout's
+    // sibling and clamp the resizable width against it.
+    const ownSession = useMemo(
+      () =>
+        managerSessions?.find(
+          (session) =>
+            session.mainFlyoutId === flyoutId ||
+            session.childFlyoutId === flyoutId
+        ) ?? null,
+      [managerSessions, flyoutId]
+    );
     const flyoutIdentity = useMemo(() => {
-      if (!flyoutId || !currentSession) {
+      if (!flyoutId || !ownSession) {
         return {
           isMainFlyout: false,
           siblingFlyoutId: null as string | null,
@@ -474,16 +574,16 @@ export const EuiFlyoutComponent = forwardRef(
       }
 
       const siblingFlyoutId =
-        currentSession.mainFlyoutId === flyoutId
-          ? currentSession.childFlyoutId
-          : currentSession.mainFlyoutId;
+        ownSession.mainFlyoutId === flyoutId
+          ? ownSession.childFlyoutId
+          : ownSession.mainFlyoutId;
 
       return {
-        isMainFlyout: currentSession.mainFlyoutId === flyoutId,
+        isMainFlyout: ownSession.mainFlyoutId === flyoutId,
         siblingFlyoutId,
         hasValidSession: true,
       };
-    }, [flyoutId, currentSession]);
+    }, [flyoutId, ownSession]);
 
     // Destructure for easier use
     const { siblingFlyoutId, isMainFlyout } = flyoutIdentity;
@@ -494,10 +594,47 @@ export const EuiFlyoutComponent = forwardRef(
         null
       : null;
     const _siblingFlyoutWidth = siblingFlyout?.width;
-    const isSiblingFill = siblingFlyout?.size === 'fill';
-    const siblingFlyoutMinWidth = siblingFlyout?.minWidth;
     const siblingFlyoutWidth =
       layoutMode === LAYOUT_MODE_STACKED ? 0 : _siblingFlyoutWidth;
+
+    // The width a maximized main takes from a `fill` child doesn't count: the
+    // child sizes itself against the width the main restores to
+    let fillSiblingFlyoutWidth = siblingFlyoutWidth;
+    if (siblingFlyout?.maximized && layoutMode !== LAYOUT_MODE_STACKED) {
+      fillSiblingFlyoutWidth =
+        siblingFlyout.restoredWidth ?? siblingFlyoutWidth;
+    }
+
+    // Set during render, once the sibling's width is known
+    const maximizedPixelWidthRef = useRef(0);
+
+    // The child clamps against this flyout's stored width, so the flag and the
+    // width it paints must change in one store update. Restoring paints the
+    // `restoredWidth` the store already holds.
+    const setManagedMaximized = useCallback(
+      (id: string, maximized: boolean) => {
+        let width: number | undefined;
+        if (maximized) width = maximizedPixelWidthRef.current;
+        flyoutManagerRef.current?.dispatch(
+          setFlyoutMaximized(id, maximized, width)
+        );
+      },
+      []
+    );
+
+    const { isMaximized, canMaximize, toggleMaximize } = useEuiFlyoutMaximize({
+      enabled: !!_flyoutMenuProps?.showMaximizeButton,
+      flyoutId,
+      isInManagedContext,
+      isChildFlyout: isChildLevel,
+      maximized: getIsManagedFlyoutMaximized(
+        _flyoutMenuProps,
+        managerState,
+        flyoutId
+      ),
+      setMaximized: setManagedMaximized,
+      onMaximizeChange: _flyoutMenuProps?.onMaximizeChange,
+    });
 
     // Track the container's bounding rect for positioning the flyout.
     const [containerRect, setContainerRect] = useState<DOMRect | null>(null);
@@ -553,6 +690,38 @@ export const EuiFlyoutComponent = forwardRef(
           : containerReferenceWidth
         : managerRefWidth ?? containerReferenceWidth;
 
+    // The child of a maximized main sits against the container's far edge, so
+    // it resizes from the edge it shares with the main
+    const isBesideMaximizedMain =
+      !!siblingFlyout?.maximized && layoutMode === LAYOUT_MODE_SIDE_BY_SIDE;
+    let resizeSide = side;
+    if (isBesideMaximizedMain) {
+      resizeSide = side === 'left' ? 'right' : 'left';
+    }
+
+    // The width the resize clamp leaves for the sibling. Stacked flyouts don't
+    // share space. For fill siblings, clamp based on their minWidth rather
+    // than their current measured width. Fill siblings dynamically adjust via
+    // CSS (`calc(90% - mainWidth)`), so subtracting their current width from
+    // the max creates a circular dependency where the main flyout can never
+    // grow (max = 90% - (90% - main) = main). Using minWidth breaks this cycle
+    // while ensuring the fill sibling never collapses below its configured
+    // minimum. A maximized main makes room for its child the same way, but
+    // keeps a share of the container: its hidden restore width clamps beside
+    // the child, and the resize hook treats a width of 0 as unset.
+    let clampSiblingWidth = siblingFlyoutWidth ?? undefined;
+    if (layoutMode !== LAYOUT_MODE_STACKED && siblingFlyout?.maximized) {
+      clampSiblingWidth = Math.max(
+        siblingFlyout.minWidth ?? 0,
+        (effectiveReferenceWidth ?? 0) * MAXIMIZED_MAIN_RESTORE_RATIO
+      );
+    } else if (
+      layoutMode !== LAYOUT_MODE_STACKED &&
+      siblingFlyout?.size === 'fill'
+    ) {
+      clampSiblingWidth = siblingFlyout.minWidth;
+    }
+
     const {
       onMouseDown: onMouseDownResizableButton,
       onKeyDown: onKeyDownResizableButton,
@@ -562,41 +731,97 @@ export const EuiFlyoutComponent = forwardRef(
       enabled: resizable,
       minWidth,
       maxWidth: typeof maxWidth === 'number' ? maxWidth : undefined,
-      // For fill siblings, clamp based on their minWidth rather than their
-      // current measured width. Fill siblings dynamically adjust via CSS
-      // (`calc(90% - mainWidth)`), so subtracting their current width from
-      // the max creates a circular dependency where the main flyout can
-      // never grow (max = 90% - (90% - main) = main). Using minWidth
-      // breaks this cycle while ensuring the fill sibling never collapses
-      // below its configured minimum.
-      siblingFlyoutWidth: isSiblingFill
-        ? siblingFlyoutMinWidth
-        : siblingFlyoutWidth ?? undefined,
+      siblingFlyoutWidth: clampSiblingWidth,
       referenceWidth: effectiveReferenceWidth,
       onResize,
-      side,
+      side: resizeSide,
       size: _size,
+      isChildFlyout: flyoutIdentity.hasValidSession && !isMainFlyout,
     });
 
     // Publish the main flyout's resolved width as a CSS custom property on
     // the document element so that the child (fill) flyout can track it
     // synchronously during drag resize, avoiding the 1-frame lag that
     // results from the async ResizeObserver → manager-state pipeline.
+    // Only the active session's main publishes: a backgrounded main keeps its
+    // `isMainFlyout` role but must not leave its width behind for the new
+    // session's child to read.
+    // A maximized main doesn't publish: its dragged width isn't what it paints,
+    // so the child falls back to the stored width.
     useLayoutEffect(() => {
-      if (!isMainFlyout) return;
+      if (!isMainFlyout || !isActiveManagedFlyout || isMaximized) return;
 
       // Only set when we have a computed percentage (during active resize)
-      if (typeof size === 'string' && size.endsWith('%')) {
-        document.documentElement.style.setProperty(
-          '--euiFlyoutMainWidth',
-          size
-        );
-      }
+      if (typeof size !== 'string' || !size.endsWith('%')) return;
+
+      const { style } = document.documentElement;
+      style.setProperty('--euiFlyoutMainWidth', size);
 
       return () => {
-        document.documentElement.style.removeProperty('--euiFlyoutMainWidth');
+        // Flyouts in separate React roots can run this cleanup after another
+        // main has already published its own width; leave that value alone.
+        if (style.getPropertyValue('--euiFlyoutMainWidth') === size) {
+          style.removeProperty('--euiFlyoutMainWidth');
+        }
       };
-    }, [isMainFlyout, size]);
+    }, [isMainFlyout, isActiveManagedFlyout, isMaximized, size]);
+
+    const isManagedMain = isInManagedContext && !isChildLevel;
+    const fullWidth =
+      containerRect?.width ??
+      effectiveReferenceWidth ??
+      document.documentElement.clientWidth;
+    const maximizedPixelWidth = Math.max(
+      0,
+      fullWidth - (siblingFlyoutWidth || 0)
+    );
+    maximizedPixelWidthRef.current = maximizedPixelWidth;
+
+    const ownFlyout = managerState?.flyouts.find(
+      (f) => f.flyoutId === flyoutId
+    );
+    const storedRestoredWidth = ownFlyout?.restoredWidth;
+
+    // Turning `showMaximizeButton` off restores the flyout, but the store keeps
+    // its flag, which layout mode and the child still read
+    const isStoreMaximized = !!ownFlyout?.maximized;
+    useLayoutEffect(() => {
+      if (isManagedMain && isStoreMaximized && !isMaximized) {
+        setManagedMaximized(flyoutId, false);
+      }
+    }, [
+      isManagedMain,
+      isStoreMaximized,
+      isMaximized,
+      flyoutId,
+      setManagedMaximized,
+    ]);
+
+    // The store records the measured width on maximize, since CSS limits such
+    // as `maxWidth` or a named size's minimum can't be read back from `size`.
+    // A resizable flyout restores to the resize hook's width instead, which
+    // keeps clamping while maximized (e.g. beside a child that opens).
+    useLayoutEffect(() => {
+      if (!isMaximized || !isManagedMain || !resizable) return;
+      const restoredWidth = getFlyoutPixelWidth(
+        size,
+        fullWidth,
+        siblingFlyoutWidth || 0
+      );
+      if (restoredWidth === storedRestoredWidth) return;
+      flyoutManagerRef.current?.dispatch(
+        setFlyoutRestoredWidth(flyoutId, restoredWidth)
+      );
+    }, [
+      isMaximized,
+      isManagedMain,
+      resizable,
+      size,
+      fullWidth,
+      siblingFlyoutWidth,
+      storedRestoredWidth,
+      flyoutId,
+    ]);
 
     /**
      * Setting up the refs on the actual flyout element in order to
@@ -609,7 +834,31 @@ export const EuiFlyoutComponent = forwardRef(
       internalParentFlyoutRef,
       setFlyoutRef,
     ]);
+
+    // A maximized main paints `container - child` from the child's stored
+    // width. The resize observer only reports after paint, so a dragged child
+    // would overlap the main, or leave a gap, for a frame.
+    const ownStoredWidth = ownFlyout?.width;
+    useLayoutEffect(() => {
+      if (!isBesideMaximizedMain || !resizeRef) return;
+      // Unrounded, matching the resize observer
+      const paintedWidth = resizeRef.getBoundingClientRect().width;
+      if (paintedWidth && paintedWidth !== ownStoredWidth) {
+        flyoutManagerRef.current?.setFlyoutWidth(flyoutId, paintedWidth);
+      }
+    }, [
+      isBesideMaximizedMain,
+      resizeRef,
+      size,
+      containerRect,
+      ownStoredWidth,
+      flyoutId,
+    ]);
+
     const { width } = useResizeObserver(isPushed ? resizeRef : null, 'width');
+    // The measurement taken while maximized is the full container width; it
+    // must not become the push offset when the flyout is restored.
+    const pushWidthHoldRef = useRef<FlyoutWidthHold>({});
 
     /**
      * Effect for adding push padding so the flyout has room. Targets the
@@ -617,77 +866,91 @@ export const EuiFlyoutComponent = forwardRef(
      * Uses useLayoutEffect so padding is applied before child render.
      */
     useLayoutEffect(() => {
-      if (!isPushed) {
-        return;
-      }
-
       const paddingTarget = container ?? document.body;
-
-      const shouldApplyPadding = !isInManagedContext || isActiveManagedFlyout;
-
-      const paddingSide =
-        side === 'left' ? 'paddingInlineStart' : 'paddingInlineEnd';
-      const cssVarName = `--euiPushFlyoutOffset${
-        side === 'left' ? 'InlineStart' : 'InlineEnd'
-      }`;
       const managerSide = side === 'left' ? 'left' : 'right';
+      const styleKey = euiSideStyleKey(managerSide);
+      const state = euiGetPushPaddingSideState(paddingTarget, managerSide);
 
-      // Capture pre-existing inline padding so it can be restored on cleanup
-      const previousPadding = paddingTarget.style[paddingSide];
+      // Write the offset derived from all current contributions: the widest pushed flyout on
+      // this target.
+      const apply = () => {
+        const total = euiMaxContribution(state.contributions);
+        const isPushing = state.contributions.size > 0;
+        paddingTarget.style[styleKey] = isPushing ? `${total}px` : state.base;
+        // Without a `container` the offset is also exposed as a global CSS variable. It is
+        // written inline on `<html>` rather than through `EuiProvider`, because every React root
+        // has its own provider rendering its own `:root` block and the last one inserted would
+        // win regardless of which root's flyouts are still open.
+        if (container == null) {
+          const cssVar = euiSideCssVarKey(managerSide);
+          if (isPushing) {
+            document.documentElement.style.setProperty(cssVar, `${total}px`);
+          } else {
+            document.documentElement.style.removeProperty(cssVar);
+          }
+        }
+        // The manager only learns about managed flyouts, so it must not be told about a standalone
+        // flyout's width: nothing would ever reset it once that flyout closes.
+        if (isInManagedContext) {
+          flyoutManagerRef.current?.setPushPadding(
+            managerSide,
+            euiMaxContribution(state.contributions, (c) => c.managed)
+          );
+        }
+      };
+
+      const resolved = resolveFlyoutWidth(
+        pushWidthHoldRef.current,
+        isMaximized,
+        width
+      );
+      pushWidthHoldRef.current = resolved.hold;
 
       const paddingWidth =
         layoutMode === LAYOUT_MODE_STACKED &&
         isMainFlyout &&
         _siblingFlyoutWidth
           ? _siblingFlyoutWidth
-          : width;
+          : resolved.width ?? width;
 
-      if (shouldApplyPadding) {
-        paddingTarget.style[paddingSide] = `${paddingWidth}px`;
+      // A standalone flyout pushes whenever it is in push mode. A managed flyout only pushes while
+      // it is the active session's flyout; a backgrounded push flyout (e.g. under a new overlay
+      // session) withdraws its contribution so the page is not left pushed for it.
+      const shouldPush =
+        isPushed &&
+        !isMaximized &&
+        (!isInManagedContext || isActiveManagedFlyout);
 
-        if (shouldSetGlobalPushVars) {
-          setGlobalCSSVariables({
-            [cssVarName]: `${paddingWidth}px`,
-          });
-        }
-        if (isInManagedContext && flyoutManagerRef.current) {
-          flyoutManagerRef.current.setPushPadding(managerSide, paddingWidth);
-        }
-      } else {
-        paddingTarget.style[paddingSide] = previousPadding;
-        if (shouldSetGlobalPushVars) {
-          setGlobalCSSVariables({
-            [cssVarName]: null,
-          });
-        }
-        if (isInManagedContext && flyoutManagerRef.current) {
-          flyoutManagerRef.current.setPushPadding(managerSide, 0);
-        }
+      if (!shouldPush) {
+        return;
       }
 
+      if (state.contributions.size === 0) {
+        // First pushed flyout on this side: capture the app's own inline padding to restore later.
+        state.base = paddingTarget.style[styleKey];
+      }
+      state.contributions.set(flyoutId, {
+        width: paddingWidth,
+        managed: isInManagedContext,
+      });
+      apply();
+
       return () => {
-        paddingTarget.style[paddingSide] = previousPadding;
-        if (shouldSetGlobalPushVars) {
-          setGlobalCSSVariables({
-            [cssVarName]: null,
-          });
-        }
-        if (isInManagedContext && flyoutManagerRef.current) {
-          flyoutManagerRef.current.setPushPadding(managerSide, 0);
-        }
+        state.contributions.delete(flyoutId);
+        apply();
       };
     }, [
       isPushed,
+      isMaximized,
       isInManagedContext,
       isActiveManagedFlyout,
-      setGlobalCSSVariables,
       side,
       width,
       layoutMode,
       isMainFlyout,
       _siblingFlyoutWidth,
-      shouldSetGlobalPushVars,
       container,
+      flyoutId,
     ]);
 
     /**
@@ -770,7 +1033,7 @@ export const EuiFlyoutComponent = forwardRef(
         size,
         layoutMode,
         siblingFlyoutId,
-        siblingFlyoutWidth || null,
+        fillSiblingFlyoutWidth || null,
         maxWidth,
         flyoutZIndex
       );
@@ -843,12 +1106,17 @@ export const EuiFlyoutComponent = forwardRef(
           // In side-by-side mode, `siblingFlyoutWidth` is the main flyout's
           // pixel width; in stacked mode it's 0 (child sits on top).
           const siblingPx = siblingFlyoutWidth || 0;
-          if (side === 'left') {
+          if (isBesideMaximizedMain && side === 'left') {
+            containerPositionStyles.left = 'auto';
+            containerPositionStyles.right = containerRightOffset;
+          } else if (isBesideMaximizedMain) {
+            containerPositionStyles.left = containerRect.left;
+            containerPositionStyles.right = 'auto';
+          } else if (side === 'left') {
             containerPositionStyles.left = containerRect.left + siblingPx;
           } else {
             containerPositionStyles.right = containerRightOffset + siblingPx;
           }
-
           if (containerRelativeWidth !== undefined) {
             // Set `inlineSize` (logical property) so it properly overrides
             // `inlineSize` from composedStyles. We intentionally do NOT set
@@ -863,8 +1131,8 @@ export const EuiFlyoutComponent = forwardRef(
             const fillDeduction =
               size === 'fill' &&
               layoutMode === LAYOUT_MODE_SIDE_BY_SIDE &&
-              siblingFlyoutWidth
-                ? siblingFlyoutWidth
+              fillSiblingFlyoutWidth
+                ? fillSiblingFlyoutWidth
                 : 0;
             containerPositionStyles.inlineSize = Math.min(
               Math.max(0, containerRelativeWidth - fillDeduction),
@@ -900,18 +1168,32 @@ export const EuiFlyoutComponent = forwardRef(
         }
       }
 
-      return { ...style, ...composedStyles, ...containerPositionStyles };
+      const maximizedStyles = getMaximizedFlyoutStyles({
+        isMaximized,
+        containerWidth: containerRect?.width,
+        siblingFlyoutWidth,
+      });
+
+      return {
+        ...style,
+        ...composedStyles,
+        ...containerPositionStyles,
+        ...maximizedStyles,
+      };
     }, [
       style,
       size,
       layoutMode,
       siblingFlyoutId,
       siblingFlyoutWidth,
+      fillSiblingFlyoutWidth,
       maxWidth,
       flyoutZIndex,
       containerRect,
       side,
       isChildFlyout,
+      isMaximized,
+      isBesideMaximizedMain,
       euiTheme.breakpoint.m,
     ]);
 
@@ -922,8 +1204,11 @@ export const EuiFlyoutComponent = forwardRef(
       styles.paddingSizes[paddingSize],
       isEuiFlyoutSizeNamed(size) && styles[size],
       maxWidth === false && styles.noMaxWidth,
-      isPushed ? styles.push.push : styles.overlay.overlay,
-      isPushed ? styles.push[side] : styles.overlay[side],
+      // A maximized push flyout stops padding the page and swaps the push
+      // border for the overlay shadow. `isPushed` still drives Escape, the
+      // focus trap, and the mask.
+      isPushed && !isMaximized ? styles.push.push : styles.overlay.overlay,
+      isPushed && !isMaximized ? styles.push[side] : styles.overlay[side],
       !hasAnimation && styles.noAnimation,
       styles[side],
     ];
@@ -931,11 +1216,20 @@ export const EuiFlyoutComponent = forwardRef(
     const classes = classnames(
       'euiFlyout',
       isChildFlyout && hasChildBackground && 'euiFlyout--hasChildBackground',
+      isMaximized && 'euiFlyout--maximized',
       className
     );
 
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
+
+    const { onFocus, onBlur } = usePushedFlyoutReturnFocus({
+      isPushed,
+      returnFocus: _focusTrapProps?.returnFocus,
+      triggerRef: flyoutToggle,
+      onFocus: _onFocus,
+      onBlur: _onBlur,
+    });
 
     const isSideBySideChild =
       isChildFlyout && layoutMode === LAYOUT_MODE_SIDE_BY_SIDE;
@@ -949,9 +1243,7 @@ export const EuiFlyoutComponent = forwardRef(
       let selectors: string[] = [];
 
       if (includeSelectorInFocusTrap) {
-        selectors = Array.isArray(includeSelectorInFocusTrap)
-          ? includeSelectorInFocusTrap
-          : [includeSelectorInFocusTrap];
+        selectors = selectors.concat(includeSelectorInFocusTrap);
       }
 
       if (includeFixedHeadersInFocusTrap) {
@@ -971,45 +1263,49 @@ export const EuiFlyoutComponent = forwardRef(
       isSideBySideChild,
     ]);
 
-    /**
-     * Finds the shards to include in the focus trap by querying by `focusTrapSelectors`.
-     *
-     * @param shouldAutoFocus Whether to auto-focus the flyout wrapper when the focus trap is activated.
-     * This is necessary because when a flyout is toggled from within a shard, the focus trap's `autoFocus`
-     * feature doesn't work. This logic manually focuses the flyout as a workaround.
-     */
-    const findShards = useCallback(
-      (shouldAutoFocus: boolean = false) => {
-        if (focusTrapSelectors.length > 0) {
-          const shardsEls = focusTrapSelectors.flatMap((selector) =>
-            Array.from(document.querySelectorAll<HTMLElement>(selector))
-          );
+    const findShards = useCallback(() => {
+      if (focusTrapSelectors.length > 0) {
+        const shardsEls = focusTrapSelectors.flatMap((selector) =>
+          Array.from(document.querySelectorAll<HTMLElement>(selector))
+        );
 
-          setFocusTrapShards(Array.from(shardsEls));
-
-          if (shouldAutoFocus) {
-            shardsEls.forEach((shard) => {
-              if (shard.contains(flyoutToggle.current)) {
-                resizeRef?.focus();
-              }
-            });
-          }
-        } else {
-          // Clear existing shards if necessary, e.g. switching to `false`
-          setFocusTrapShards((shards) => (shards.length ? [] : shards));
-        }
-      },
-      [focusTrapSelectors, resizeRef]
-    );
+        setFocusTrapShards(shardsEls);
+      } else {
+        // Clear existing shards if necessary, e.g. switching to `false`
+        setFocusTrapShards((shards) => (shards.length ? [] : shards));
+      }
+    }, [focusTrapSelectors]);
 
     useEffect(() => {
-      // Auto-focus should only happen on initial flyout mount (or when the dependencies change)
-      // because it snaps focus to the flyout wrapper, which steals it from subsequently focused elements.
-      findShards(true);
+      findShards();
 
-      const unsubscribe = focusTrapPubSub.subscribe(() => findShards());
+      const unsubscribe = focusTrapPubSub.subscribe(findShards);
       return unsubscribe;
     }, [findShards]);
+
+    /**
+     * When a flyout is toggled from within a shard, focus is already inside
+     * the trap, so its `autoFocus` doesn't move focus to the flyout. The
+     * wrapper is focused here because the trap records its return focus
+     * target before calling `onActivation`; focusing it any earlier would make
+     * the wrapper that target.
+     *
+     * Only the first activation of a trap auto-focuses: the trap reactivates
+     * when a child flyout closes, and focus belongs on the child's trigger
+     * then. A pushed flyout has no active trap, and the trap is remounted when
+     * the flyout becomes an overlay again, so that counts as a first activation.
+     */
+    const hasActivatedFocusTrap = useRef(false);
+    if (isPushed) hasActivatedFocusTrap.current = false;
+    const onFocusTrapActivation = useCallback(() => {
+      if (hasActivatedFocusTrap.current) return;
+      hasActivatedFocusTrap.current = true;
+
+      const toggle = flyoutToggle.current;
+      if (focusTrapSelectors.some((selector) => toggle?.closest(selector))) {
+        internalParentFlyoutRef.current?.focus();
+      }
+    }, [focusTrapSelectors]);
 
     const focusTrapProps: EuiFlyoutComponentProps['focusTrapProps'] = useMemo(
       () => ({
@@ -1115,6 +1411,7 @@ export const EuiFlyoutComponent = forwardRef(
           scrollLock={shouldUseScrollLock}
           clickOutsideDisables={!ownFocus}
           onClickOutside={onClickOutside}
+          onActivation={onFocusTrapActivation}
           {...focusTrapProps}
         >
           <Element
@@ -1131,10 +1428,18 @@ export const EuiFlyoutComponent = forwardRef(
             aria-labelledby={ariaLabelledBy}
             data-autofocus={!isPushed || undefined}
             onAnimationEnd={onAnimationEnd}
+            onFocus={onFocus}
+            onBlur={onBlur}
           >
             {!isPushed && screenReaderDescription}
             {shouldRenderMenu ? (
-              <EuiFlyoutMenu {...flyoutMenuProps} titleId={flyoutMenuId} />
+              <EuiFlyoutMenu
+                {...flyoutMenuProps}
+                titleId={flyoutMenuId}
+                isMaximized={isMaximized}
+                canMaximize={canMaximize}
+                onToggleMaximize={toggleMaximize}
+              />
             ) : (
               !hideCloseButton && (
                 <EuiFlyoutCloseButton
@@ -1145,10 +1450,10 @@ export const EuiFlyoutComponent = forwardRef(
                 />
               )
             )}
-            {resizable && (
+            {resizable && !isMaximized && (
               <EuiFlyoutResizeButton
                 type={type}
-                side={side}
+                side={resizeSide}
                 ownFocus={ownFocus}
                 isPushed={isPushed}
                 onMouseDown={onMouseDownResizableButton}
@@ -1160,6 +1465,7 @@ export const EuiFlyoutComponent = forwardRef(
               className="euiFlyout__content"
               css={styles.content}
               data-test-subj="euiFlyoutContent"
+              ref={scrollContainerRef}
             >
               <EuiFlyoutParentProvider>{children}</EuiFlyoutParentProvider>
             </div>

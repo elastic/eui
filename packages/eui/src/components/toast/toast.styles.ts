@@ -14,7 +14,10 @@ import {
 } from '@elastic/eui-theme-common';
 
 import { euiTextBreakWord, logicalCSS } from '../../global_styling';
-import { preventForcedColors } from '../../global_styling/functions/high_contrast';
+import {
+  highContrastModeStyles,
+  preventForcedColors,
+} from '../../global_styling/functions/high_contrast';
 import { UseEuiTheme } from '../../services';
 import { euiTitle } from '../title/title.styles';
 import { euiPanelBorderStyles } from '../panel/panel.styles';
@@ -33,12 +36,15 @@ const euiToastAnimation = keyframes`
 `;
 
 export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
-  const { euiTheme } = euiThemeContext;
+  const { euiTheme, highContrastMode } = euiThemeContext;
 
+  const borderRadius = euiTheme.border.radius.panel;
+  const decorLevel = Number(euiTheme.levels.content) + 1;
   const highlightSize = mathWithUnits(
     [euiTheme.border.width.thin, euiTheme.border.width.thick],
-    (x, y) => x + y
+    (x, y) => (highContrastMode ? x * 2 + y : x + y)
   );
+  const highlightOffset = euiTheme.border.width.thin;
   const paddingTop = mathWithUnits(
     [euiTheme.size.base, highlightSize],
     (x, y) => x + y
@@ -48,13 +54,24 @@ export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
     (x, y) => x + y
   );
 
+  // Straight bar that doesn't follow the border radius of the toast.
+  const decorCommonStyles = `
+    content: '';
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    inline-size: 100%;
+    block-size: ${highlightSize};
+    pointer-events: none;
+  `;
+
   return {
     // Base
     euiToast: css`
       container-type: inline-size;
       container-name: ${CONTAINER_NAME};
       position: relative;
-      border-radius: ${euiTheme.border.radius.medium};
+      border-radius: ${borderRadius};
       ${euiShadowLarge(euiThemeContext, { borderAllInHighContrastMode: true })}
 
       ${logicalCSS('padding-top', paddingTop)}
@@ -68,35 +85,37 @@ export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
     `,
     decor: css`
       position: absolute;
+      inset: 0;
+      border-radius: ${borderRadius};
       overflow: hidden;
-      inset-block-start: 0;
-      inset-inline: 0;
-      ${logicalCSS('height', highlightSize)}
-      border-start-start-radius: ${euiTheme.border.radius.medium};
-      border-start-end-radius: ${euiTheme.border.radius.medium};
-      background-color: var(--euiToastTypeBackgroundColor);
-
+      pointer-events: none;
       ${preventForcedColors(euiThemeContext)}
 
+      ${highContrastModeStyles(euiThemeContext, {
+        preferred: `
+          --euiToastTypeBackgroundColor: ${euiTheme.colors.borderBasePlain};
+          /* Cover the high contrast border so the clip matches its outer radius */
+          inset-block-start: -${highlightOffset};
+          inset-inline-start: -${highlightOffset};
+          inset-inline-end: -${highlightOffset};
+        `,
+      })}
+
       &::before {
-        content: '';
-        position: absolute;
+        ${decorCommonStyles}
+        z-index: ${decorLevel};
+        background-color: var(--euiToastTypeBackgroundColor);
+      }
+
+      &::after {
+        ${decorCommonStyles}
         /* ensure highlight is on top of panel border */
-        z-index: ${euiTheme.levels.content};
-        inset-block-start: 0;
-        inset-inline: 0;
-        ${logicalCSS('height', '100%')}
-        border-radius: 1px;
-        border-end-start-radius: 0;
+        z-index: ${decorLevel + 1};
         background-color: var(--euiToastTypeColor);
-        pointer-events: none;
-        ${preventForcedColors(euiThemeContext)}
         transform-origin: left center;
 
         [dir='rtl'] & {
           transform-origin: right center;
-          border-end-start-radius: 1px;
-          border-end-end-radius: 0;
         }
       }
     `,
@@ -161,7 +180,7 @@ export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
     `,
 
     hasAnimation: css`
-      &::before {
+      &::after {
         ${euiCanAnimate} {
           animation: ${euiToastAnimation} var(--euiToastAnimationMs) linear
             forwards;

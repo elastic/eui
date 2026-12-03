@@ -7,6 +7,7 @@
  */
 
 import React, {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useMemo,
@@ -16,7 +17,11 @@ import React, {
 } from 'react';
 import { css } from '@emotion/react';
 import { flushSync } from 'react-dom';
-import { useCombinedRefs, useEuiMemoizedStyles } from '../../../services';
+import {
+  useCombinedRefs,
+  useEuiMemoizedStyles,
+  useLatest,
+} from '../../../services';
 import { useEuiI18n } from '../../i18n';
 import { useResizeObserver } from '../../observer/resize_observer';
 import {
@@ -42,7 +47,7 @@ import {
   useFlyoutId,
   useFlyoutPagination,
 } from './hooks';
-import { useIsFlyoutRegistered } from './selectors';
+import { isFlyoutInCurrentSession, useIsFlyoutRegistered } from './selectors';
 import { getFlyoutManagerStore } from './store';
 import type { EuiFlyoutLevel } from './types';
 import {
@@ -88,6 +93,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       level,
       size: sizeProp,
       minWidth,
+      resizable,
       historyKey,
       css: customCss,
       flyoutMenuProps: _flyoutMenuProps,
@@ -106,6 +112,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       closeFlyout,
       closeAllFlyouts,
       setFlyoutWidth,
+      setFlyoutResizable,
       goBack,
       historyItems: _historyItems,
       state: managerState,
@@ -117,8 +124,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       : null;
     const layoutMode = managerState?.layoutMode ?? LAYOUT_MODE_SIDE_BY_SIDE;
     const isActive =
-      currentSession?.mainFlyoutId === flyoutId ||
-      currentSession?.childFlyoutId === flyoutId;
+      !!managerState && isFlyoutInCurrentSession(managerState, flyoutId);
 
     // Derive parentFlyout and parentSize from single state read
     const parentFlyoutId = currentSession?.mainFlyoutId;
@@ -218,6 +224,29 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       flyoutExistsInManagerRef.current = flyoutExistsInManager;
     }, [flyoutExistsInManager]);
 
+    // Closing a main closes its whole history group via `closeAllFlyouts`, which always targets
+    // the *current* session. A main that has been backgrounded by a newer session (e.g. closed
+    // programmatically from another React root) must only remove its own session, otherwise it
+    // tears down the foreground session and leaves its own stale session behind.
+    const closeOwnFlyouts = useCallback(() => {
+      if (level !== LEVEL_MAIN) {
+        closeFlyout(flyoutId);
+        return;
+      }
+      const { sessions } = getFlyoutManagerStore().getState();
+      const ownSession = sessions.find(
+        (session) => session.mainFlyoutId === flyoutId
+      );
+      const isBackgroundedMain =
+        ownSession != null && ownSession !== sessions[sessions.length - 1];
+      isBackgroundedMain ? closeFlyout(flyoutId) : closeAllFlyouts();
+    }, [level, flyoutId, closeFlyout, closeAllFlyouts]);
+
+    // Toggling `resizable` must not re-register the flyout, because that closes
+    // its session, so registration reads it from a ref and the effect below
+    // keeps the manager up to date
+    const resizableRef = useLatest(resizable);
+
     // Register with flyout manager context when open, remove when closed
     // Using useLayoutEffect to run synchronously before DOM updates
     useLayoutEffect(() => {
@@ -228,7 +257,8 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
         size as string,
         level === LEVEL_MAIN ? historyKey : undefined,
         _flyoutMenuProps?.iconType,
-        typeof minWidth === 'number' ? minWidth : undefined
+        typeof minWidth === 'number' ? minWidth : undefined,
+        !!resizableRef.current
       );
 
       return () => {
@@ -239,7 +269,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
 
         if (stillInStore) {
           // Normal cleanup (deps changed or explicit close via isOpen=false)
-          level === LEVEL_MAIN ? closeAllFlyouts() : closeFlyout(flyoutId);
+          closeOwnFlyouts();
         } else if (wasRegisteredRef.current) {
           // Removed externally while mounted: forward the store-stamped reason
           // (e.g. `navigation-back` from goBack), defaulting to cascade.
@@ -259,9 +289,13 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       historyKey,
       _flyoutMenuProps?.iconType,
       addFlyout,
-      closeFlyout,
-      closeAllFlyouts,
+      closeOwnFlyouts,
+      resizableRef,
     ]);
+
+    useLayoutEffect(() => {
+      setFlyoutResizable(flyoutId, !!resizable);
+    }, [flyoutId, resizable, setFlyoutResizable]);
 
     // Detect when flyout has been removed from manager state (e.g., via Back button)
     // and trigger onClose callback to notify the parent component
@@ -318,7 +352,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       // and ensures cascade close logic runs before DOM cleanup begins
       // Using flushSync to force synchronous state update completion
       flushSync(() => {
-        level === LEVEL_MAIN ? closeAllFlyouts() : closeFlyout(flyoutId);
+        closeOwnFlyouts();
       });
 
       if (onCloseCallbackRef.current) {
@@ -327,7 +361,9 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       }
     };
 
-    // Update width in manager state when it changes
+    // Update width in manager state when it changes. Maximize and restore
+    // write the new width before paint (see `EuiFlyoutComponent`), so this
+    // only runs on measurements, never on the toggle itself.
     useEffect(() => {
       if (isActive && width) {
         setFlyoutWidth(flyoutId, width);
@@ -403,6 +439,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
               onClose,
               size,
               minWidth,
+              resizable,
               flyoutMenuProps,
               onAnimationEnd,
               [PROPERTY_FLYOUT]: true,

@@ -1,16 +1,19 @@
 # List Kibana prep commits to cherry-pick during the nightly Kibana integration run.
 # Add URLs under @next, one per line:
 # https://github.com/elastic/kibana/pull/NNNN/commits/COMMIT_SHA
+# or
+# https://github.com/elastic/kibana/commit/COMMIT_SHA
 #
 # On release, @next moves to @previous and @previous is cleared.
 # Nightly cherry-picks both sections, skipping commits that are missing or already applied.
 
 # @next
-https://github.com/elastic/kibana/pull/287310/commits/2abc1ab916e13cee4972b0bed08344c80456002a
-https://github.com/elastic/kibana/pull/287310/commits/e7d41fe9d83bf889bb68eeb61eca4cab4ad0bd42
-https://github.com/elastic/kibana/pull/288418/commits/8d4de5546332856a17cdb42154527b7f9e93f812
-https://github.com/elastic/kibana/pull/235177/commits/fe98fc4dea683a966f7c723432c28221e2ac8b3c
-https://github.com/elastic/kibana/pull/287310/commits/9cd54800d190fba79a50c2d52be514d1cf217c9a
-https://github.com/elastic/kibana/pull/287310/commits/11a47ae5c05b71b02635c3cb7e924c49d006620d
 
 # @previous
+https://github.com/elastic/kibana/pull/307129/commits/9c4d8f5309a7d6e4a195b3270787b9ad615c1f0e
+https://github.com/elastic/kibana/pull/305837/commits/d6a598afeb0674343ca32a3c6d91c42bb96452e3
+https://github.com/elastic/kibana/pull/305837/commits/7f38e874321f21d4dd5eca0655f50e89235c3145
+https://github.com/elastic/kibana/pull/307133/commits/c5b7dc7216d0b0121bb1ccd98a6e63441c0b8326
+https://github.com/elastic/kibana/pull/307133/commits/26bf7c0c14a958e848e6ca0209a13195ba7baa7d
+https://github.com/elastic/kibana/pull/307133/commits/798bddae801c6844f7ae4bdef5c815deead5b3d6
+https://github.com/elastic/kibana/pull/294438/commits/649c1a9757e3fff2bfda863d64f4089fbc402ba2
