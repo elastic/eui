@@ -6,13 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React, { ReactNode } from 'react';
+import React, { ReactNode, useEffect, useState } from 'react';
 import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { logicalCSS } from '../../global_styling';
 import { useEuiTheme } from '../../services';
 import { disableStorybookControls } from '../../../.storybook/utils';
+import { EuiAccordion } from '../accordion';
 import { EuiFlexGroup } from '../flex';
 import { EuiText } from '../text';
 
@@ -25,7 +26,7 @@ const meta: Meta<EuiShimmeringTextProps> = {
   title: 'Display/EuiShimmeringText',
   component: EuiShimmeringText,
   args: {
-    children: '2 tools running…',
+    children: 'I need to look up this thing, blah blah blah…',
     isLoading: true,
   },
 };
@@ -33,7 +34,79 @@ const meta: Meta<EuiShimmeringTextProps> = {
 export default meta;
 type Story = StoryObj<EuiShimmeringTextProps>;
 
-export const Playground: Story = {};
+const finishedSteps = [
+  'Searched the logs index for errors in the last hour',
+  'Found 42 matching documents across 3 services',
+];
+
+const ThinkingAccordion = ({
+  children,
+  isLoading = true,
+}: EuiShimmeringTextProps) => {
+  const [isOpen, setIsOpen] = useState(isLoading);
+
+  useEffect(() => {
+    setIsOpen(isLoading);
+  }, [isLoading]);
+
+  return (
+    <div
+      css={css`
+        ${logicalCSS('max-width', '360px')}
+      `}
+    >
+      <EuiAccordion
+        id="shimmeringTextThinking"
+        forceState={isOpen ? 'open' : 'closed'}
+        onToggle={setIsOpen}
+        buttonProps={{
+          css: css`
+            &:hover,
+            &:focus:not(:focus-visible) {
+              text-decoration: none;
+            }
+          `,
+        }}
+        arrowDisplay="right"
+        paddingSize="s"
+        buttonContent={
+          <EuiText size="s" component="span" color="subdued">
+            <EuiShimmeringText isLoading={isLoading}>
+              {isLoading ? 'Thinking' : 'Thought'}
+            </EuiShimmeringText>
+          </EuiText>
+        }
+      >
+        <EuiText size="s" color="subdued">
+          {finishedSteps.map((step) => (
+            <p key={step}>
+              <EuiShimmeringText isLoading={false}>{step}</EuiShimmeringText>
+            </p>
+          ))}
+          <p>
+            <EuiShimmeringText isLoading={isLoading}>
+              {children}
+            </EuiShimmeringText>
+          </p>
+        </EuiText>
+      </EuiAccordion>
+      {!isLoading && (
+        <EuiText size="s" color="subdued">
+          <p>yadda yadda yadda (tool call)</p>
+        </EuiText>
+      )}
+    </div>
+  );
+};
+
+/**
+ * Open while reasoning is still coming in: finished steps are plain and the
+ * current step shimmers. `isLoading` false collapses it to "Thought" and shows
+ * the finished line underneath. The arrow expands and collapses it either way.
+ */
+export const Playground: Story = {
+  render: (args) => <ThinkingAccordion {...args} />,
+};
 
 /**
  * Matches a collapsed timeline row: the row owns the color, `EuiText` owns the
