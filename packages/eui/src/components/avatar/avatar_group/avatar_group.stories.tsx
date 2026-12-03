@@ -54,12 +54,10 @@ export const Playground: Story = {
       <EuiTitle size="xs">
         <h3>Bordered panel</h3>
       </EuiTitle>
-      <EuiText>
+      <EuiText size="s">
         <p>
-          A bordered panel with an avatar group where the `disableExpand` prop
-          is set to `true`. That way we avoid the avatar group from expanding to
-          the width of the panel, and cause some layout issues and bad
-          experience.
+          In tight containers, set <code>disableExpand</code> so the group
+          doesn&apos;t spread past the panel edge on hover.
         </p>
       </EuiText>
       <EuiSpacer size="s" />
@@ -74,11 +72,10 @@ export const Playground: Story = {
       <EuiTitle size="xs">
         <h3>Page header</h3>
       </EuiTitle>
-      <EuiText>
+      <EuiText size="s">
         <p>
-          A page header where the avatar group is used to display assignees, and
-          the `disableExpand` prop is set to `false` due to floating space in
-          the header.
+          With free space around it, like next to a page title, the group can
+          expand on hover.
         </p>
       </EuiText>
       <EuiSpacer size="s" />

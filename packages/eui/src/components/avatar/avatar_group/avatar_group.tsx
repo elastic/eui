@@ -22,9 +22,10 @@ import { useEuiMemoizedStyles, useEuiTheme } from '../../../services';
 import { CommonProps } from '../../common';
 import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
 
+import { euiAvatarSizes } from '../avatar.styles';
+
 import { EuiAvatarGroupContext } from './avatar_group_context';
 import {
-  euiAvatarGroupAvatarSize,
   euiAvatarGroupOverlapAmount,
   euiAvatarGroupStyles,
 } from './avatar_group.styles';
@@ -79,7 +80,7 @@ export type EuiAvatarGroupProps = CommonProps &
      */
     total?: number;
     /**
-     * Hover/focus spreads the stack so each face (and its tooltip) is easy
+     * Hover spreads the stack so each face (and its tooltip) is easy
      * to reach. Pass `true` to keep the cluster collapsed; name tooltips
      * still show, and hover does not change stack order.
      * @default false
@@ -122,7 +123,7 @@ export const EuiAvatarGroup = forwardRef(
     const surplusCount = resolvedTotal - visibleAvatars.length;
     const itemCount = visibleAvatars.length + (surplusCount > 0 ? 1 : 0);
     const shouldExpandOnHover = !disableExpand;
-    const avatarSize = euiAvatarGroupAvatarSize(euiThemeContext, size);
+    const avatarSize = euiAvatarSizes(euiThemeContext)[size];
     const overlapAmount = euiAvatarGroupOverlapAmount(euiThemeContext, size);
 
     const classes = classNames(

@@ -15,29 +15,15 @@ import {
 } from '../../../global_styling';
 import { UseEuiTheme } from '../../../services';
 import type { EuiAvatarSize } from '../avatar';
-
-/**
- * Avatar diameters, kept in sync with `euiAvatarStyles`.
- */
-const avatarSizeTokens = ({ euiTheme }: UseEuiTheme) => ({
-  s: euiTheme.size.l,
-  m: euiTheme.size.xl,
-  l: euiTheme.size.xxl,
-  xl: euiTheme.size.xxxxl,
-});
+import { euiAvatarSizes } from '../avatar.styles';
 
 const OVERLAP_RATIO = 0.3;
-
-export const euiAvatarGroupAvatarSize = (
-  euiThemeContext: UseEuiTheme,
-  size: EuiAvatarSize
-) => avatarSizeTokens(euiThemeContext)[size];
 
 export const euiAvatarGroupOverlapAmount = (
   euiThemeContext: UseEuiTheme,
   size: EuiAvatarSize
 ) => {
-  const diameter = euiAvatarGroupAvatarSize(euiThemeContext, size);
+  const diameter = euiAvatarSizes(euiThemeContext)[size];
 
   return mathWithUnits(diameter, (x) => x * OVERLAP_RATIO);
 };
@@ -79,8 +65,7 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
       }
 
       /* Raise the stack above siblings while the absolute body is expanded */
-      &:hover,
-      &:focus-within {
+      &:hover {
         z-index: ${euiTheme.levels.content};
 
         --euiAvatarGroup-overlap: 0px;

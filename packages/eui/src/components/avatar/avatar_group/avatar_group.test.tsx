@@ -153,7 +153,7 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('surplus', () => {
-    it('caps the visible count at 99+', () => {
+    it('caps the visible count at +99', () => {
       const { getByTestSubject } = render(
         <EuiAvatarGroup legend="People" total={150}>
           <EuiAvatar name="Raphael" />
@@ -161,7 +161,10 @@ describe('EuiAvatarGroup', () => {
       );
 
       expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveTextContent(
-        '99+'
+        '+99'
+      );
+      expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveAccessibleName(
+        '149 more'
       );
     });
 

@@ -39,8 +39,7 @@ export const EuiAvatarGroupSurplus: FunctionComponent<
       count,
     }
   );
-  const displayCount =
-    count > MAX_SURPLUS_DISPLAY ? `${MAX_SURPLUS_DISPLAY}+` : `+${count}`;
+  const displayCount = `+${Math.min(count, MAX_SURPLUS_DISPLAY)}`;
 
   const cssStyles = [
     avatarStyles.euiAvatar,
