@@ -8,8 +8,10 @@ on:
     # to run at a different time of the hour."
     # Source: https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule
     - cron: '5 3 * * 1-5'
-  # This dispatcher does not check out PR code; downstream publishing is hardened separately.
-  pull_request_target:
+  # Intentional exception to zizmor's `dangerous-triggers`: this dispatcher does not check out PR code
+  # (downstream publishing is hardened separately) and only acts on the
+  # `ci:regression-integration-test-kibana` label. Adding a label requires write access to elastic/eui.
+  pull_request_target: # zizmor: ignore[dangerous-triggers] label-gated, requires write access
     types: [labeled]
   workflow_dispatch:
     inputs:
@@ -88,3 +90,30 @@ jobs:
 
           # This job has no checkout, so gh cannot infer the repository.
           gh workflow run release.yml --ref main --repo "$GITHUB_REPOSITORY" "${workflow_args[@]}"
+  notify_nightly_failure:
+    name: Notify Slack about an incomplete nightly
+    runs-on: ubuntu-slim
+    needs: [trigger_release]
+    if: ${{ always() && github.event_name == 'schedule' && (needs.trigger_release.result == 'failure' || needs.trigger_release.result == 'cancelled') }}
+    permissions:
+      contents: read # Check out the trusted Slack helper.
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RERUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/release.yml
+          JOB_RESULTS: ${{ join(needs.*.result, ' ') }}
+        # language=bash
+        run: |
+          OUTCOME=failed
+          if [[ " $JOB_RESULTS " == *" cancelled "* ]]; then
+            OUTCOME=cancelled
+          fi
+          OUTCOME="$OUTCOME" scripts/notify_nightly_failure.sh
