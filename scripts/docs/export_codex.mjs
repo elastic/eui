@@ -353,18 +353,10 @@ const assertSafeOutputPath = (baseDirectory, relativePath) => {
   return outputPath;
 };
 
+// With `check`, everything is validated and rendered but nothing is written.
+// Generated files are not committed, so there is nothing to compare against.
 const writeOrCheck = ({ outputPath, content, check }) => {
-  if (check) {
-    const existing = fs.existsSync(outputPath)
-      ? fs.readFileSync(outputPath, 'utf8')
-      : undefined;
-    if (existing !== content) {
-      throw new Error(
-        `${normalizePath(outputPath)} is stale; run docs:prototype:generate`
-      );
-    }
-    return;
-  }
+  if (check) return;
 
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, content);

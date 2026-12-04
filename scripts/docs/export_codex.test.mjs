@@ -238,7 +238,7 @@ test('rejects unknown stories and broken relative links', () => {
   );
 });
 
-test('generates disposable Codex and website output and detects staleness', () => {
+test('generates disposable Codex and website output; check writes nothing', () => {
   const fixtureRoot = createFixture();
   generatePrototype({ repoRoot: fixtureRoot });
 
@@ -273,15 +273,16 @@ test('generates disposable Codex and website output and detects staleness', () =
     llms,
     /- \[Button\]\(https:\/\/eui\.elastic\.co\/docs\/components\/button\.md\): Button guidance\./
   );
+
+  fs.rmSync(path.join(fixtureRoot, 'docs-codex'), { recursive: true });
+  fs.rmSync(path.join(fixtureRoot, 'packages/website/static'), {
+    recursive: true,
+  });
   assert.doesNotThrow(() =>
     generatePrototype({ repoRoot: fixtureRoot, check: true })
   );
-
-  fs.appendFileSync(codexPath, '\nstale');
-  assert.throws(
-    () => generatePrototype({ repoRoot: fixtureRoot, check: true }),
-    /is stale/
-  );
+  assert.equal(fs.existsSync(codexPath), false, 'check must not write files');
+  assert.equal(fs.existsSync(docsetPath), false, 'check must not write files');
 });
 
 test('renders API props as a Markdown table in the Codex output', () => {

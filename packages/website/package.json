@@ -5,8 +5,8 @@
   "scripts": {
     "docusaurus": "docusaurus",
     "build:workspaces": "yarn workspaces foreach -Rpi --topological-dev --from @elastic/eui-website --exclude @elastic/eui-website run build",
-    "start": "cross-env NODE_OPTIONS=--openssl-legacy-provider docusaurus start",
-    "build": "cross-env NODE_OPTIONS=--openssl-legacy-provider docusaurus build",
+    "start": "node ../../scripts/docs/export_codex.mjs && cross-env NODE_OPTIONS=--openssl-legacy-provider docusaurus start",
+    "build": "node ../../scripts/docs/export_codex.mjs && cross-env NODE_OPTIONS=--openssl-legacy-provider docusaurus build",
     "swizzle": "docusaurus swizzle",
     "deploy": "docusaurus deploy",
     "clear": "docusaurus clear",

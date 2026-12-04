@@ -1,9 +1,0 @@
-# Elastic UI (EUI)
-
-> EUI is the React component library for Elastic products. Each page below has a plain-Markdown twin with guidance and the full props tables.
-
-Coverage is partial: only components migrated to the single-source docs format are listed. For anything else, use https://eui.elastic.co/docs/.
-
-## Components
-
-- [Button](https://eui.elastic.co/docs/components/button.md): Choose the right button, establish action hierarchy, and provide accessible labels and states.
