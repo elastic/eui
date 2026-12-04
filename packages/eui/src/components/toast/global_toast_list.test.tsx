@@ -344,11 +344,27 @@ describe('EuiGlobalToastList', () => {
         expect(queryByTestSubject(badgeSelector)).not.toBeInTheDocument();
       });
 
+      it('is not rendered for a single toast', () => {
+        const { queryByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={[{ id: 'a', 'data-test-subj': 'toast-a' }]}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            showNotificationBadge
+          />
+        );
+
+        expect(queryByTestSubject(badgeSelector)).not.toBeInTheDocument();
+      });
+
       it('is removed from the DOM once all toasts are dismissed', () => {
         const dismissToast = jest.fn();
         const { queryByTestSubject, getByTestSubject, rerender } = render(
           <EuiGlobalToastList
-            toasts={[{ id: 'a', 'data-test-subj': 'toast-a' }]}
+            toasts={[
+              { id: 'a', 'data-test-subj': 'toast-a' },
+              { id: 'b', 'data-test-subj': 'toast-b' },
+            ]}
             dismissToast={dismissToast}
             toastLifeTimeMs={5}
             showNotificationBadge
@@ -377,6 +393,189 @@ describe('EuiGlobalToastList', () => {
         );
 
         expect(queryByTestSubject(badgeSelector)).not.toBeInTheDocument();
+      });
+    });
+
+    describe('stacked', () => {
+      const toasts: Toast[] = [
+        { id: 'a', title: 'A', 'data-test-subj': 'toast-a' },
+        { id: 'b', title: 'B', 'data-test-subj': 'toast-b' },
+        { id: 'c', title: 'C', 'data-test-subj': 'toast-c' },
+        { id: 'd', title: 'D', 'data-test-subj': 'toast-d' },
+      ];
+
+      const stackItem = (toast: HTMLElement) =>
+        toast.closest('[data-test-subj="euiGlobalToastListStackItem"]');
+
+      it('stacks the three newest toasts by default', () => {
+        const { getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+          />
+        );
+
+        expect(getByTestSubject('euiGlobalToastListStack')).toBeInTheDocument();
+        expect(stackItem(getByTestSubject('toast-a'))).toHaveAttribute(
+          'data-stack-hidden',
+          'true'
+        );
+        expect(stackItem(getByTestSubject('toast-d'))).toHaveAttribute(
+          'data-stack-front',
+          'true'
+        );
+      });
+
+      it('renders every toast when stacked is false', () => {
+        const { getByTestSubject, queryByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked={false}
+          />
+        );
+
+        expect(getByTestSubject('toast-a')).toBeInTheDocument();
+        expect(getByTestSubject('toast-d')).toBeInTheDocument();
+        expect(
+          queryByTestSubject('euiGlobalToastListStack')
+        ).not.toBeInTheDocument();
+      });
+
+      it('shows the three newest toasts and keeps the badge on the front one', () => {
+        const { getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked
+            showNotificationBadge
+          />
+        );
+
+        expect(stackItem(getByTestSubject('toast-a'))).toHaveAttribute(
+          'data-stack-hidden',
+          'true'
+        );
+        expect(stackItem(getByTestSubject('toast-b'))).not.toHaveAttribute(
+          'data-stack-hidden'
+        );
+        expect(stackItem(getByTestSubject('toast-b'))).toHaveAttribute(
+          'inert',
+          ''
+        );
+        expect(stackItem(getByTestSubject('toast-d'))).toHaveAttribute(
+          'data-stack-front',
+          'true'
+        );
+        expect(stackItem(getByTestSubject('toast-d'))).toContainElement(
+          getByTestSubject('euiGlobalToastListNotificationBadge')
+        );
+        expect(
+          getByTestSubject('euiGlobalToastListNotificationBadge')
+        ).toHaveTextContent('4');
+        expect(getByTestSubject('euiClearAllToastsButton')).toBeInTheDocument();
+      });
+
+      it('puts the front toast before older toasts in the tab order', () => {
+        const { getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked
+          />
+        );
+
+        const front = stackItem(getByTestSubject('toast-d'))!;
+        const older = stackItem(getByTestSubject('toast-a'))!;
+        const clearAll = getByTestSubject('euiClearAllToastsButton');
+
+        expect(
+          front.compareDocumentPosition(older) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy();
+        expect(
+          older.compareDocumentPosition(clearAll) &
+            Node.DOCUMENT_POSITION_FOLLOWING
+        ).toBeTruthy();
+      });
+
+      it('scrolls an older toast into view when it is focused', () => {
+        const { getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked
+          />
+        );
+
+        fireEvent.focus(
+          within(getByTestSubject('toast-d')).getByTestSubject(
+            'toastCloseButton'
+          )
+        );
+
+        const older = stackItem(getByTestSubject('toast-a'))!;
+        const scrollIntoView = jest.fn();
+        older.scrollIntoView = scrollIntoView;
+
+        fireEvent.focus(
+          within(getByTestSubject('toast-a')).getByTestSubject(
+            'toastCloseButton'
+          )
+        );
+
+        expect(scrollIntoView).toHaveBeenCalledWith({ block: 'nearest' });
+      });
+
+      it('expands every toast on hover so each one can be used', () => {
+        const { getByRole, getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked
+          />
+        );
+
+        fireEvent.mouseEnter(getByRole('log'));
+
+        expect(stackItem(getByTestSubject('toast-a'))).not.toHaveAttribute(
+          'data-stack-hidden'
+        );
+        expect(stackItem(getByTestSubject('toast-a'))).not.toHaveAttribute(
+          'inert'
+        );
+        expect(stackItem(getByTestSubject('toast-c'))).not.toHaveAttribute(
+          'inert'
+        );
+        expect(getByTestSubject('euiGlobalToastListStack')).toHaveAttribute(
+          'data-expanded',
+          'true'
+        );
+      });
+
+      it('collapses again when the pointer leaves', () => {
+        const { getByRole, getByTestSubject } = render(
+          <EuiGlobalToastList
+            toasts={toasts}
+            dismissToast={() => {}}
+            toastLifeTimeMs={5}
+            stacked
+          />
+        );
+
+        fireEvent.mouseEnter(getByRole('log'));
+        fireEvent.mouseLeave(getByRole('log'));
+
+        expect(stackItem(getByTestSubject('toast-a'))).toHaveAttribute(
+          'data-stack-hidden',
+          'true'
+        );
       });
     });
 
