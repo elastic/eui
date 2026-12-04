@@ -53,6 +53,19 @@ export const Playground: Story = {
       <EuiAvatarGroup {...args} size="s" legend={`${args.legend} (s)`} />
       <EuiSpacer size="xl" />
       <EuiTitle size="xs">
+        <h3>Large total</h3>
+      </EuiTitle>
+      <EuiSpacer size="s" />
+      <EuiAvatarGroup {...args} total={150} />
+      <EuiSpacer />
+      <EuiAvatarGroup
+        {...args}
+        total={150}
+        size="s"
+        legend={`${args.legend} (s)`}
+      />
+      <EuiSpacer size="xl" />
+      <EuiTitle size="xs">
         <h3>Bordered panel</h3>
       </EuiTitle>
       <EuiText size="s">

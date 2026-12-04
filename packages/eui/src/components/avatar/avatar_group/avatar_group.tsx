@@ -15,7 +15,6 @@ import React, {
   Ref,
   useMemo,
 } from 'react';
-import { css } from '@emotion/react';
 import classNames from 'classnames';
 
 import { useEuiMemoizedStyles, useEuiTheme } from '../../../services';
@@ -143,14 +142,15 @@ export const EuiAvatarGroup = forwardRef(
     );
     const cssStyles = [
       styles.euiAvatarGroup,
-      css`
-        --euiAvatarGroup-size: ${avatarSize};
-        --euiAvatarGroup-overlap: ${overlapAmount};
-        --euiAvatarGroup-count: ${itemCount};
-      `,
       styles.overlapped,
       shouldExpandOnHover && styles.expandOnHover,
     ];
+    const inlineStyles = {
+      '--euiAvatarGroup-size': avatarSize,
+      '--euiAvatarGroup-overlap': overlapAmount,
+      '--euiAvatarGroup-count': itemCount,
+      ...style,
+    } as CSSProperties;
 
     const contextValue = useMemo(() => ({ size, type }), [size, type]);
 
@@ -163,7 +163,7 @@ export const EuiAvatarGroup = forwardRef(
           {...rest}
           role="group"
           aria-label={legend}
-          style={style}
+          style={inlineStyles}
         >
           <div
             className="euiAvatarGroup__body"

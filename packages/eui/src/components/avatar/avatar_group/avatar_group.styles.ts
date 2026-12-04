@@ -66,7 +66,7 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
 
       /* Raise the stack above siblings while the absolute body is expanded */
       &:hover {
-        z-index: ${euiTheme.levels.content};
+        z-index: ${Number(euiTheme.levels.content) + 1};
 
         --euiAvatarGroup-overlap: 0px;
 
