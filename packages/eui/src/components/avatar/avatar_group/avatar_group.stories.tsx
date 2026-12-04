@@ -34,7 +34,7 @@ type Story = StoryObj<EuiAvatarGroupProps>;
 
 const overflowingAvatars = (
   <>
-    <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
+    <EuiAvatar name="April O'Neil" />
     <EuiAvatar name="Leonardo" />
     <EuiAvatar name="Michelangelo" initials="Mi" />
     <EuiAvatar name="Raphael" />
@@ -113,7 +113,7 @@ export const TwoAvatars: Story = {
     children: (
       <>
         <EuiAvatar name="Raphael" />
-        <EuiAvatar name="Donatello" imageUrl="https://picsum.photos/id/40/64" />
+        <EuiAvatar name="Donatello" />
       </>
     ),
   },
