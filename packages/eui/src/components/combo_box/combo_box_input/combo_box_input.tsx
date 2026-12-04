@@ -7,11 +7,14 @@
  */
 
 import React, {
-  Component,
   FocusEventHandler,
   KeyboardEventHandler,
   RefCallback,
   ReactNode,
+  useCallback,
+  useLayoutEffect,
+  useRef,
+  useState,
 } from 'react';
 import classNames from 'classnames';
 
@@ -20,7 +23,7 @@ import {
   htmlIdGenerator,
   keys,
   CanvasTextUtils,
-  RenderWithEuiStylesMemoizer,
+  useEuiMemoizedStyles,
 } from '../../../services';
 import { EuiScreenReaderOnly } from '../../accessibility';
 import {
@@ -73,78 +76,88 @@ export interface EuiComboBoxInputProps<T> extends CommonProps {
   'aria-describedby'?: string;
 }
 
-interface EuiComboBoxInputState {
-  inputWidth: number;
-  hasFocus: boolean;
-}
+export const EuiComboBoxInput = <T,>({
+  compressed,
+  focusedOptionId,
+  fullWidth,
+  hasSelectedOptions,
+  id,
+  inputRef,
+  isDisabled,
+  isListOpen,
+  noIcon,
+  onBlur,
+  onChange,
+  onClear,
+  onClick,
+  onFocus,
+  onCloseListClick,
+  onOpenListClick,
+  onRemoveOption,
+  placeholder,
+  rootId,
+  searchValue,
+  selectedOptions,
+  singleSelection,
+  value,
+  prepend,
+  append,
+  isLoading,
+  isInvalid,
+  autoFocus,
+  'aria-label': ariaLabel,
+  'aria-labelledby': ariaLabelledby,
+  'aria-describedby': ariaDescribedby,
+}: EuiComboBoxInputProps<T>) => {
+  const [inputWidth, setInputWidth] = useState(2);
+  const [hasFocus, setHasFocus] = useState(false);
 
-export class EuiComboBoxInput<T> extends Component<
-  EuiComboBoxInputProps<T>,
-  EuiComboBoxInputState
-> {
-  state: EuiComboBoxInputState = {
-    inputWidth: 2,
-    hasFocus: false,
-  };
+  const widthUtils = useRef<CanvasTextUtils>();
 
-  private widthUtils?: CanvasTextUtils;
+  const inputRefCallback = useCallback(
+    (el: HTMLInputElement) => {
+      widthUtils.current = new CanvasTextUtils({ container: el });
+      inputRef?.(el);
+    },
+    [inputRef]
+  );
 
-  inputRefCallback = (el: HTMLInputElement) => {
-    this.widthUtils = new CanvasTextUtils({ container: el });
-    this.props.inputRef?.(el);
-  };
+  const isSingleSelectionConfig =
+    singleSelection && typeof singleSelection === 'object';
+  const asPlainText = !!(
+    isSingleSelectionConfig && singleSelection.asPlainText
+  );
 
-  updateInputSize = (inputValue: string) => {
-    if (!this.widthUtils) return;
-    if (this.asPlainText) return;
+  const prevSearchValue = useRef(searchValue);
+  useLayoutEffect(() => {
+    if (prevSearchValue.current === searchValue) return;
+    prevSearchValue.current = searchValue;
 
-    this.widthUtils.setTextToCheck(inputValue);
+    if (!widthUtils.current) return;
+    if (asPlainText) return;
+
+    widthUtils.current.setTextToCheck(searchValue);
     // Canvas has minute subpixel differences in rendering compared to DOM
     // We'll buffer the input by ~2px just to ensure sufficient width
-    const inputWidth = Math.ceil(this.widthUtils.textWidth) + 2;
+    setInputWidth(Math.ceil(widthUtils.current.textWidth) + 2);
+  }, [searchValue, asPlainText]);
 
-    this.setState({ inputWidth });
+  const handleFocus: FocusEventHandler<HTMLInputElement> = (event) => {
+    onFocus(event);
+    setHasFocus(true);
   };
 
-  componentDidUpdate(prevProps: EuiComboBoxInputProps<T>) {
-    if (prevProps.searchValue !== this.props.searchValue) {
-      this.updateInputSize(this.props.searchValue);
-    }
-  }
-
-  onFocus: FocusEventHandler<HTMLInputElement> = (event) => {
-    this.props.onFocus(event);
-    this.setState({
-      hasFocus: true,
-    });
+  const handleBlur: FocusEventHandler<HTMLInputElement> = (event) => {
+    onBlur?.(event);
+    setHasFocus(false);
   };
 
-  onBlur: FocusEventHandler<HTMLInputElement> = (event) => {
-    if (this.props.onBlur) {
-      this.props.onBlur(event);
-    }
-    this.setState({
-      hasFocus: false,
-    });
-  };
-
-  onKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
-    const {
-      searchValue,
-      hasSelectedOptions,
-      selectedOptions,
-      onRemoveOption,
-      singleSelection,
-      isListOpen,
-      onOpenListClick,
-      onChange,
-    } = this.props;
-
+  const onKeyDown: KeyboardEventHandler<HTMLInputElement> = (event) => {
     const searchIsEmpty = !searchValue.length;
 
     if (event.key === keys.BACKSPACE) {
       // When backspacing in a plain text combobox, change normally and remove the selection
-      if (this.asPlainText) {
+      if (asPlainText) {
         onChange(event.currentTarget.value);
 
         if (hasSelectedOptions) {
@@ -162,30 +175,16 @@ export class EuiComboBoxInput<T> extends Component<
     }
   };
 
-  get asPlainText() {
-    const { singleSelection } = this.props;
-    const isSingleSelectionConfig =
-      singleSelection && typeof singleSelection === 'object';
+  const inputValue = asPlainText
+    ? searchValue || selectedOptions?.[0]?.label || ''
+    : searchValue;
 
-    return !!(isSingleSelectionConfig && singleSelection.asPlainText);
-  }
-
-  get searchValue() {
-    const { searchValue, selectedOptions } = this.props;
-    if (this.asPlainText) {
-      return searchValue || selectedOptions?.[0]?.label || '';
-    } else {
-      return searchValue;
-    }
-  }
-
-  renderPills = () => {
+  const renderPills = () => {
     // Don't render a pill for plain text comboboxes - use the input instead
-    if (this.asPlainText) return null;
+    if (asPlainText) return null;
     // Don't render the single pill selection while searching
-    if (this.props.singleSelection && this.props.searchValue) return null;
+    if (singleSelection && searchValue) return null;
 
-    const { selectedOptions, isDisabled, onRemoveOption } = this.props;
     if (!selectedOptions || !selectedOptions.length) return null;
 
     return selectedOptions.map((option) => {
@@ -202,9 +201,7 @@ export class EuiComboBoxInput<T> extends Component<
         ...rest
       } = option;
       const pillOnClose =
-        isDisabled || this.props.singleSelection || onClick
-          ? undefined
-          : onRemoveOption;
+        isDisabled || singleSelection || onClick ? undefined : onRemoveOption;
       return (
         <EuiComboBoxPill
           option={option}
@@ -221,200 +218,156 @@ export class EuiComboBoxInput<T> extends Component<
     });
   };
 
-  render() {
-    const {
-      compressed,
-      focusedOptionId,
-      fullWidth,
-      hasSelectedOptions,
-      id,
-      isDisabled,
-      isListOpen,
-      noIcon,
-      onChange,
-      onClear,
-      onClick,
-      onFocus,
-      onCloseListClick,
-      onOpenListClick,
-      placeholder,
-      rootId,
-      searchValue,
-      selectedOptions,
-      singleSelection,
-      value,
-      prepend,
-      append,
-      isLoading,
-      isInvalid,
-      autoFocus,
-      'aria-label': ariaLabel,
-      'aria-labelledby': ariaLabelledby,
-      'aria-describedby': ariaDescribedby,
-    } = this.props;
+  let removeOptionMessage: ReactNode;
+  let removeOptionMessageId;
 
-    let removeOptionMessage: ReactNode;
-    let removeOptionMessageId;
+  if (hasFocus) {
+    const readPlaceholder = placeholder ? `${placeholder}.` : '';
+    const removeOptionMessageContent =
+      `Combo box. Selected. ${searchValue ? `${searchValue}. Selected. ` : ''}${
+        selectedOptions && selectedOptions.length > 0
+          ? `${value}. Press Backspace to delete ${
+              selectedOptions[selectedOptions.length - 1].label
+            }. `
+          : ''
+      }Combo box input. ${readPlaceholder} Type some text or, to display a list of choices, press Down Arrow. ` +
+      'To exit the list of choices, press Escape.';
 
-    if (this.state.hasFocus) {
-      const readPlaceholder = placeholder ? `${placeholder}.` : '';
-      const removeOptionMessageContent =
-        `Combo box. Selected. ${
-          searchValue ? `${searchValue}. Selected. ` : ''
-        }${
-          selectedOptions && selectedOptions.length > 0
-            ? `${value}. Press Backspace to delete ${
-                selectedOptions[selectedOptions.length - 1].label
-              }. `
-            : ''
-        }Combo box input. ${readPlaceholder} Type some text or, to display a list of choices, press Down Arrow. ` +
-        'To exit the list of choices, press Escape.';
+    removeOptionMessageId = rootId('removeOptionMessage');
 
-      removeOptionMessageId = rootId('removeOptionMessage');
-
-      // aria-live="assertive" will read this message aloud immediately once it enters the DOM.
-      // We'll render to the DOM when the input gains focus and remove it when the input loses focus.
-      // We'll use aria-hidden to prevent default aria information from being read by the screen
-      // reader.
-      removeOptionMessage = (
-        <EuiScreenReaderOnly>
-          <span aria-live="polite" id={removeOptionMessageId}>
-            {removeOptionMessageContent}
-          </span>
-        </EuiScreenReaderOnly>
-      );
-    }
-
-    const isInGroup = singleSelection && (prepend || append);
-    const showPlaceholder =
-      placeholder && !selectedOptions?.length && !searchValue;
-
-    const clickProps: EuiFormControlLayoutIconsProps = {};
-    if (!isDisabled && onClear && hasSelectedOptions) {
-      clickProps.clear = {
-        'data-test-subj': 'comboBoxClearButton',
-        onClick: onClear,
-      };
-    }
-
-    let icon: EuiFormControlLayoutIconsProps['icon'];
-    if (!noIcon && !isDisabled) {
-      icon = {
-        'aria-label': isListOpen
-          ? 'Close list of options'
-          : 'Open list of options',
-        'data-test-subj': 'comboBoxToggleListButton',
-        disabled: isDisabled,
-        onClick: isListOpen && !isDisabled ? onCloseListClick : onOpenListClick,
-        side: 'right',
-        tabIndex: -1,
-        type: 'chevronSingleDown',
-      };
-    }
-
-    const wrapClasses = classNames('euiComboBox__inputWrap', {
-      'euiComboBox__inputWrap--plainText': this.asPlainText,
-    });
-
-    return (
-      <RenderWithEuiStylesMemoizer>
-        {(stylesMemoizer) => {
-          const styles = stylesMemoizer(euiComboBoxInputStyles);
-
-          const stateCss = isListOpen
-            ? styles.open
-            : isInvalid
-            ? styles.invalid
-            : undefined;
-
-          const cssStyles = [
-            styles.euiComboBoxInputWrapper,
-            !singleSelection && styles.multiSelect,
-            compressed ? styles.compressed : styles.uncompressed,
-            ...(this.asPlainText || showPlaceholder
-              ? [
-                  styles.plainText.plainText,
-                  compressed
-                    ? styles.plainText.compressed
-                    : styles.plainText.uncompressed,
-                ]
-              : []),
-            isDisabled ? styles.disabled : stateCss,
-            isInGroup && styles.inGroup,
-          ];
-          const formLayoutStyles = [
-            styles.formLayout.euiComboBox__formControlLayout,
-            !singleSelection && styles.formLayout.multiSelect,
-          ];
-
-          return (
-            <EuiFormControlLayout
-              icon={icon}
-              {...clickProps}
-              inputId={id}
-              isLoading={isLoading}
-              isInvalid={isInvalid}
-              isDisabled={isDisabled}
-              compressed={compressed}
-              fullWidth={fullWidth}
-              prepend={prepend}
-              append={append}
-              css={formLayoutStyles}
-            >
-              <div
-                css={cssStyles}
-                className={wrapClasses}
-                data-test-subj="comboBoxInput"
-                onClick={onClick}
-                tabIndex={-1} // becomes onBlur event's relatedTarget, otherwise relatedTarget is null when clicking on this div
-              >
-                {this.renderPills()}
-                <EuiComboBoxOptionAppendPrepend
-                  option={this.asPlainText ? selectedOptions?.[0] : undefined}
-                  classNamePrefix="euiComboBoxPlainTextSelection"
-                  marginSize="xxs"
-                >
-                  <input
-                    aria-activedescendant={focusedOptionId}
-                    aria-autocomplete="list"
-                    aria-controls={isListOpen ? rootId('listbox') : ''}
-                    aria-expanded={isListOpen}
-                    aria-label={ariaLabel}
-                    aria-labelledby={ariaLabelledby}
-                    aria-describedby={ariaDescribedby}
-                    aria-invalid={isInvalid}
-                    aria-haspopup="listbox"
-                    css={styles.euiComboBoxInput}
-                    className="euiComboBox__input"
-                    data-test-subj="comboBoxSearchInput"
-                    disabled={isDisabled}
-                    id={id}
-                    onBlur={this.onBlur}
-                    onChange={(event) => onChange(event.target.value)}
-                    onFocus={this.onFocus}
-                    onKeyDown={this.onKeyDown}
-                    ref={this.inputRefCallback}
-                    role="combobox"
-                    style={{
-                      inlineSize:
-                        this.asPlainText || showPlaceholder
-                          ? '100%'
-                          : this.state.inputWidth,
-                    }}
-                    placeholder={showPlaceholder ? placeholder : undefined}
-                    value={this.searchValue}
-                    autoFocus={autoFocus}
-                    autoComplete="off"
-                    // Force the menu to re-open on every input click - only necessary when plain text
-                    onClick={this.asPlainText ? (onFocus as any) : undefined} // Type shenanigans - event should be mostly the same
-                  />
-                </EuiComboBoxOptionAppendPrepend>
-                {removeOptionMessage}
-              </div>
-            </EuiFormControlLayout>
-          );
-        }}
-      </RenderWithEuiStylesMemoizer>
+    // aria-live="assertive" will read this message aloud immediately once it enters the DOM.
+    // We'll render to the DOM when the input gains focus and remove it when the input loses focus.
+    // We'll use aria-hidden to prevent default aria information from being read by the screen
+    // reader.
+    removeOptionMessage = (
+      <EuiScreenReaderOnly>
+        <span aria-live="polite" id={removeOptionMessageId}>
+          {removeOptionMessageContent}
+        </span>
+      </EuiScreenReaderOnly>
     );
   }
-}
+
+  const isInGroup = singleSelection && (prepend || append);
+  const showPlaceholder =
+    placeholder && !selectedOptions?.length && !searchValue;
+
+  const clickProps: EuiFormControlLayoutIconsProps = {};
+  if (!isDisabled && onClear && hasSelectedOptions) {
+    clickProps.clear = {
+      'data-test-subj': 'comboBoxClearButton',
+      onClick: onClear,
+    };
+  }
+
+  let icon: EuiFormControlLayoutIconsProps['icon'];
+  if (!noIcon && !isDisabled) {
+    icon = {
+      'aria-label': isListOpen
+        ? 'Close list of options'
+        : 'Open list of options',
+      'data-test-subj': 'comboBoxToggleListButton',
+      disabled: isDisabled,
+      onClick: isListOpen && !isDisabled ? onCloseListClick : onOpenListClick,
+      side: 'right',
+      tabIndex: -1,
+      type: 'chevronSingleDown',
+    };
+  }
+
+  const wrapClasses = classNames('euiComboBox__inputWrap', {
+    'euiComboBox__inputWrap--plainText': asPlainText,
+  });
+
+  const styles = useEuiMemoizedStyles(euiComboBoxInputStyles);
+
+  const stateCss = isListOpen
+    ? styles.open
+    : isInvalid
+    ? styles.invalid
+    : undefined;
+
+  const cssStyles = [
+    styles.euiComboBoxInputWrapper,
+    !singleSelection && styles.multiSelect,
+    compressed ? styles.compressed : styles.uncompressed,
+    ...(asPlainText || showPlaceholder
+      ? [
+          styles.plainText.plainText,
+          compressed
+            ? styles.plainText.compressed
+            : styles.plainText.uncompressed,
+        ]
+      : []),
+    isDisabled ? styles.disabled : stateCss,
+    isInGroup && styles.inGroup,
+  ];
+  const formLayoutStyles = [
+    styles.formLayout.euiComboBox__formControlLayout,
+    !singleSelection && styles.formLayout.multiSelect,
+  ];
+
+  return (
+    <EuiFormControlLayout
+      icon={icon}
+      {...clickProps}
+      inputId={id}
+      isLoading={isLoading}
+      isInvalid={isInvalid}
+      isDisabled={isDisabled}
+      compressed={compressed}
+      fullWidth={fullWidth}
+      prepend={prepend}
+      append={append}
+      css={formLayoutStyles}
+    >
+      <div
+        css={cssStyles}
+        className={wrapClasses}
+        data-test-subj="comboBoxInput"
+        onClick={onClick}
+        tabIndex={-1} // becomes onBlur event's relatedTarget, otherwise relatedTarget is null when clicking on this div
+      >
+        {renderPills()}
+        <EuiComboBoxOptionAppendPrepend
+          option={asPlainText ? selectedOptions?.[0] : undefined}
+          classNamePrefix="euiComboBoxPlainTextSelection"
+          marginSize="xxs"
+        >
+          <input
+            aria-activedescendant={focusedOptionId}
+            aria-autocomplete="list"
+            aria-controls={isListOpen ? rootId('listbox') : ''}
+            aria-expanded={isListOpen}
+            aria-label={ariaLabel}
+            aria-labelledby={ariaLabelledby}
+            aria-describedby={ariaDescribedby}
+            aria-invalid={isInvalid}
+            aria-haspopup="listbox"
+            css={styles.euiComboBoxInput}
+            className="euiComboBox__input"
+            data-test-subj="comboBoxSearchInput"
+            disabled={isDisabled}
+            id={id}
+            onBlur={handleBlur}
+            onChange={(event) => onChange(event.target.value)}
+            onFocus={handleFocus}
+            onKeyDown={onKeyDown}
+            ref={inputRefCallback}
+            role="combobox"
+            style={{
+              inlineSize: asPlainText || showPlaceholder ? '100%' : inputWidth,
+            }}
+            placeholder={showPlaceholder ? placeholder : undefined}
+            value={inputValue}
+            autoFocus={autoFocus}
+            autoComplete="off"
+            // Force the menu to re-open on every input click - only necessary when plain text
+            onClick={asPlainText ? (onFocus as any) : undefined} // Type shenanigans - event should be mostly the same
+          />
+        </EuiComboBoxOptionAppendPrepend>
+        {removeOptionMessage}
+      </div>
+    </EuiFormControlLayout>
+  );
+};
