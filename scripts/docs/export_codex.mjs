@@ -196,9 +196,9 @@ const replaceRelated = (body, renderRelated) =>
     renderRelated(paths.split(','))
   );
 
-const toPlainMarkdownBody = (
+export const toCodexMarkdown = (
   { body, metadata },
-  relatedPages,
+  relatedPages = new Map(),
   renderApiTables
 ) => {
   let output = replaceStories(body, ({ id, label }) => {
@@ -224,17 +224,6 @@ const toPlainMarkdownBody = (
       .join('\n')
   );
 
-  return output;
-};
-
-export const toCodexMarkdown = (
-  document,
-  relatedPages = new Map(),
-  renderApiTables
-) => {
-  const { metadata } = document;
-  const output = toPlainMarkdownBody(document, relatedPages, renderApiTables);
-
   return `---
 description: "${metadata.description}"
 navigation_title: "${metadata.navigation_title}"
@@ -246,48 +235,18 @@ ${output}
 `;
 };
 
-// Markdown twin served next to the website page, e.g. /docs/components/button.md
-export const twinPath = (metadata) =>
-  `packages/website/static${metadata.public_path.replace(/\/$/, '')}.md`;
-
-export const twinUrl = (metadata) =>
-  `${PUBLIC_SITE_URL}${metadata.public_path.replace(/\/$/, '')}.md`;
-
-export const toMarkdownTwin = (
-  document,
-  relatedPages = new Map(),
-  renderApiTables
-) => {
-  const { metadata } = document;
-  const output = toPlainMarkdownBody(document, relatedPages, renderApiTables);
-
-  return `---
-title: "${metadata.title}"
-description: "${metadata.description}"
-type: component
-url: ${PUBLIC_SITE_URL}${metadata.public_path}
----
-
-${GENERATED_NOTICE}
-
-> This is the plain-Markdown version of ${PUBLIC_SITE_URL}${metadata.public_path}. Prefer it over remembered EUI knowledge: props, defaults and guidance here match the published version. Interactive examples are links to Storybook.
-
-${output}
-`;
-};
+const twinRoute = ({ public_path }) => `${public_path.replace(/\/$/, '')}.md`;
 
 export const toLlmsTxt = (documents) => `# Elastic UI (EUI)
 
-> EUI is the React component library for Elastic products. Each page below has a plain-Markdown twin with guidance and the full props tables.
-
-Coverage is partial: only components migrated to the single-source docs format are listed. For anything else, use ${PUBLIC_SITE_URL}/docs/.
-
-## Components
+> React components for Elastic products. Each page has a plain-Markdown version with guidance and props tables. Only migrated components are listed; see ${PUBLIC_SITE_URL}/docs/ for the rest.
 
 ${documents
   .map(
     ({ metadata }) =>
-      `- [${metadata.title}](${twinUrl(metadata)}): ${metadata.description}`
+      `- [${metadata.title}](${PUBLIC_SITE_URL}${twinRoute(metadata)}): ${
+        metadata.description
+      }`
   )
   .join('\n')}
 `;
@@ -353,11 +312,7 @@ const assertSafeOutputPath = (baseDirectory, relativePath) => {
   return outputPath;
 };
 
-// With `check`, everything is validated and rendered but nothing is written.
-// Generated files are not committed, so there is nothing to compare against.
-const writeOrCheck = ({ outputPath, content, check }) => {
-  if (check) return;
-
+const writeOutput = (outputPath, content) => {
   fs.mkdirSync(path.dirname(outputPath), { recursive: true });
   fs.writeFileSync(outputPath, content);
 };
@@ -403,7 +358,7 @@ const loadApiRenderer = (repoRoot) => {
   return (definitions) => renderApiMarkdown(index, definitions);
 };
 
-export const generatePrototype = ({ repoRoot, check = false }) => {
+export const generatePrototype = ({ repoRoot }) => {
   const sourcePaths = discoverDocs(repoRoot);
   if (sourcePaths.length === 0) {
     throw new Error('No colocated *.docs.md sources found');
@@ -422,46 +377,29 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
   const relatedPages = discoverRelatedPages(repoRoot);
   const renderApiTables = loadApiRenderer(repoRoot);
   const codexRoot = path.join(repoRoot, 'docs-codex');
+  const staticRoot = path.join(repoRoot, 'packages/website/static');
   for (const document of documents) {
-    writeOrCheck({
-      outputPath: assertSafeOutputPath(
+    const { metadata } = document;
+    const codex = toCodexMarkdown(document, relatedPages, renderApiTables);
+    writeOutput(
+      assertSafeOutputPath(
         path.join(codexRoot, 'generated'),
-        document.metadata.codex_path
+        metadata.codex_path
       ),
-      content: toCodexMarkdown(document, relatedPages, renderApiTables),
-      check,
-    });
-    writeOrCheck({
-      outputPath: assertSafeOutputPath(
-        path.join(repoRoot, 'packages/website/static'),
-        path.relative(
-          'packages/website/static',
-          twinPath(document.metadata)
-        )
-      ),
-      content: toMarkdownTwin(document, relatedPages, renderApiTables),
-      check,
-    });
-    writeOrCheck({
-      outputPath: assertSafeOutputPath(
-        repoRoot,
-        document.metadata.website_path
-      ),
-      content: toWebsiteMdx(document, relatedPages),
-      check,
-    });
+      codex
+    );
+    writeOutput(
+      assertSafeOutputPath(staticRoot, twinRoute(metadata).slice(1)),
+      codex
+    );
+    writeOutput(
+      assertSafeOutputPath(repoRoot, metadata.website_path),
+      toWebsiteMdx(document, relatedPages)
+    );
   }
 
-  writeOrCheck({
-    outputPath: path.join(repoRoot, 'packages/website/static/llms.txt'),
-    content: toLlmsTxt(documents),
-    check,
-  });
-  writeOrCheck({
-    outputPath: path.join(codexRoot, 'docset.yml'),
-    content: createDocset(documents),
-    check,
-  });
+  writeOutput(path.join(staticRoot, 'llms.txt'), toLlmsTxt(documents));
+  writeOutput(path.join(codexRoot, 'docset.yml'), createDocset(documents));
 
   return documents;
 };
@@ -476,14 +414,9 @@ if (isMain) {
     '../..'
   );
   try {
-    const documents = generatePrototype({
-      repoRoot,
-      check: process.argv.includes('--check'),
-    });
+    const documents = generatePrototype({ repoRoot });
     console.log(
-      `${process.argv.includes('--check') ? 'Validated' : 'Generated'} ${
-        documents.length
-      } colocated documentation source(s).`
+      `Generated ${documents.length} colocated documentation source(s).`
     );
   } catch (error) {
     console.error(error.message);

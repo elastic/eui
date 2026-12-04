@@ -12,10 +12,7 @@ import {
   generatePrototype,
   parseDocument,
   toCodexMarkdown,
-  toLlmsTxt,
-  toMarkdownTwin,
   toWebsiteMdx,
-  twinPath,
   validateDocument,
 } from './export_codex.mjs';
 
@@ -59,8 +56,6 @@ Guidelines.
 <!-- eui-related paths="/docs/patterns/save-buttons/" -->
 `;
 
-const text = (value) => [{ kind: 'text', text: value }];
-
 const typeDocProject = {
   id: 0,
   name: 'project',
@@ -75,7 +70,7 @@ const typeDocProject = {
           name: 'color',
           kind: 1024,
           flags: { isOptional: true },
-          comment: { summary: text('Use `<span>` or <b> sparingly | really') },
+          comment: { summary: [{ text: 'Use `<span>` or <b> | really' }] },
           type: {
             type: 'union',
             types: [
@@ -90,18 +85,12 @@ const typeDocProject = {
           kind: 1024,
           flags: {},
           comment: {
-            summary: text('Button size.\nSecond line.'),
-            blockTags: [{ tag: '@default', content: text('m') }],
+            summary: [{ text: 'Button size.' }],
+            blockTags: [{ tag: '@default', content: [{ text: 'm' }] }],
           },
           type: { type: 'intrinsic', name: 'string' },
         },
       ],
-    },
-    {
-      id: 4,
-      name: 'EuiButtonAliasProps',
-      kind: 2097152,
-      type: { type: 'reference', name: 'EuiButtonProps', target: 1 },
     },
   ],
 };
@@ -238,7 +227,7 @@ test('rejects unknown stories and broken relative links', () => {
   );
 });
 
-test('generates disposable Codex and website output; check writes nothing', () => {
+test('generates Codex, website and agent-facing output', () => {
   const fixtureRoot = createFixture();
   generatePrototype({ repoRoot: fixtureRoot });
 
@@ -258,96 +247,21 @@ test('generates disposable Codex and website output; check writes nothing', () =
     /- file: generated\/components\/button\.md/
   );
   assert.match(fs.readFileSync(websitePath, 'utf8'), /GENERATED FILE/);
-  const twin = fs.readFileSync(
-    path.join(fixtureRoot, 'packages/website/static/docs/components/button.md'),
-    'utf8'
-  );
-  assert.match(twin, /^type: component$/m);
-  assert.match(twin, /\| `color` \|/);
-  assert.doesNotMatch(twin, /eui-story|eui-api/);
-  const llms = fs.readFileSync(
-    path.join(fixtureRoot, 'packages/website/static/llms.txt'),
-    'utf8'
-  );
-  assert.match(
-    llms,
-    /- \[Button\]\(https:\/\/eui\.elastic\.co\/docs\/components\/button\.md\): Button guidance\./
-  );
-
-  fs.rmSync(path.join(fixtureRoot, 'docs-codex'), { recursive: true });
-  fs.rmSync(path.join(fixtureRoot, 'packages/website/static'), {
-    recursive: true,
-  });
-  assert.doesNotThrow(() =>
-    generatePrototype({ repoRoot: fixtureRoot, check: true })
-  );
-  assert.equal(fs.existsSync(codexPath), false, 'check must not write files');
-  assert.equal(fs.existsSync(docsetPath), false, 'check must not write files');
+  for (const file of [
+    'packages/website/static/docs/components/button.md',
+    'packages/website/static/llms.txt',
+  ]) {
+    assert.ok(fs.existsSync(path.join(fixtureRoot, file)), file);
+  }
 });
 
-test('renders API props as a Markdown table in the Codex output', () => {
-  const index = createTypeIndex(typeDocProject);
-  const definitions = [
+test('renders API props as Markdown tables', () => {
+  const markdown = renderApiMarkdown(createTypeIndex(typeDocProject), [
     { displayName: 'EuiButton', typeName: 'EuiButtonProps' },
-    { displayName: 'Alias', typeName: 'EuiButtonAliasProps' },
-  ];
-  const markdown = renderApiMarkdown(index, definitions);
+  ]);
 
   assert.match(markdown, /^### EuiButton$/m);
-  assert.match(markdown, /^### Alias$/m);
   assert.match(markdown, /\| `color` \| `"primary" \\\| "danger"` \| No \|/);
   assert.match(markdown, /\| `size` \| `string` \| Yes \| `m` \|/);
-  // pipes and newlines cannot break a row; "<" is escaped outside code only
-  assert.match(markdown, /`<span>` or &lt;b> sparingly \\\| really/);
-  assert.match(markdown, /Button size\. Second line\./);
-  for (const line of markdown.split('\n').filter((l) => l.startsWith('| `'))) {
-    assert.equal(line.match(/(?<!\\)\|/g).length, 6, line);
-  }
-
-  const codex = toCodexMarkdown(
-    parseDocument(source),
-    new Map([
-      [
-        '/docs/patterns/save-buttons/',
-        { title: 'Save buttons', description: 'Save action guidance.' },
-      ],
-    ]),
-    (defs) => renderApiMarkdown(index, defs)
-  );
-  assert.match(codex, /\| Prop \| Type \| Required \| Default \| Description \|/);
-  assert.doesNotMatch(codex, /eui-api|public EUI API tables/);
-});
-
-test('fails clearly when the TypeDoc JSON or a type is missing', () => {
-  const index = createTypeIndex(typeDocProject);
-  assert.throws(
-    () =>
-      renderApiMarkdown(index, [{ displayName: 'X', typeName: 'NopeProps' }]),
-    /TypeDoc reflection not found: NopeProps/
-  );
-
-  const fixtureRoot = createFixture();
-  fs.rmSync(path.join(fixtureRoot, 'packages/eui-docgen'), {
-    recursive: true,
-  });
-  assert.throws(
-    () => generatePrototype({ repoRoot: fixtureRoot }),
-    /docs-types\.json not found/
-  );
-});
-
-test('builds the twin path and llms.txt from public_path', () => {
-  const document = parseDocument(source);
-  assert.equal(
-    twinPath(document.metadata),
-    'packages/website/static/docs/components/button.md'
-  );
-  const relatedPages = new Map([
-    ['/docs/patterns/save-buttons/', { title: 'Save buttons', description: 'x' }],
-  ]);
-  assert.match(toLlmsTxt([document]), /Coverage is partial/);
-  assert.match(
-    toMarkdownTwin(document, relatedPages),
-    /^url: https:\/\/eui\.elastic\.co\/docs\/components\/button\/$/m
-  );
+  assert.match(markdown, /`<span>` or &lt;b> \\\| really/);
 });

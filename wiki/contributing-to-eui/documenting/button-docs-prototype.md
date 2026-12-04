@@ -9,12 +9,11 @@ Run from the repository root:
 ```sh
 yarn docs:prototype:generate
 yarn docs:prototype:test
-yarn docs:prototype:check
 yarn workspace @elastic/eui-website typecheck
 yarn workspace @elastic/eui-website build
 ```
 
-`docs:prototype:generate` validates sources and story references, then writes the generated files. `docs:prototype:check` runs the same validation and rendering without writing, so it works as a CI gate. Generated files are not committed: they are git-ignored, and the website `start` and `build` scripts generate them first. Generation needs `packages/eui-docgen/dist/docs-types.json` (`yarn workspace @elastic/eui-docgen typedoc:docs`).
+`docs:prototype:generate` validates sources and story references, then writes the generated files. Generated files are not committed: they are git-ignored, and the website `start` and `build` scripts generate them first. Generation needs `packages/eui-docgen/dist/docs-types.json` (`yarn workspace @elastic/eui-docgen typedoc:docs`).
 
 ## Architecture
 
@@ -23,7 +22,7 @@ yarn workspace @elastic/eui-website build
 - `scripts/docs/export_codex.mjs` discovers `*.docs.md`, validates metadata, links, API markers, and story IDs, and produces both outputs.
 - The website output is the generated flat page `packages/website/docs/components/button.mdx`, served at `/docs/components/button/`. Story markers render the referenced Storybook canvas inline.
 - The Codex output is plain Markdown under `docs-codex/generated/` (git-ignored). Interactive markers become absolute public Storybook links and the API marker becomes a Markdown props table built from the TypeDoc JSON.
-- A Markdown twin of each page is written to `packages/website/static/docs/`, served at e.g. `/docs/components/button.md`, with a `/llms.txt` index (both git-ignored).
+- The same Markdown is also written to `packages/website/static/docs/` (served at e.g. `/docs/components/button.md`), with a `/llms.txt` index. Both are git-ignored.
 - `docs-codex/docset.yml` contains only the Button pilot. Generated files carry “do not edit” markers and can be deleted and regenerated.
 
 ## Limitations and tradeoffs
