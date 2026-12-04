@@ -1,5 +1,5 @@
 ---
-keywords: [EuiLoadingElastic, EuiLoadingLogo, EuiLoadingChart, EuiLoadingSpinner, EuiAgenticLoader]
+keywords: [EuiLoadingElastic, EuiLoadingLogo, EuiLoadingChart, EuiLoadingSpinner, EuiLoadingDots]
 ---
 
 # Loading
@@ -88,14 +88,14 @@ export default () => (
 );
 ```
 
-## Agentic
+## Dots
 
-**EuiAgenticLoader** marks agent work. It starts as a dot grid. `elastic` morphs into the Elastic logo. `default` swaps the grid with the content you pass, usually an avatar.
+**EuiLoadingDots** marks agent work. It starts as a dot grid. `elastic` morphs into the Elastic logo. `default` swaps the grid with the content you pass, usually an avatar.
 
 ```tsx interactive
 import React from 'react';
 import {
-  EuiAgenticLoader,
+  EuiLoadingDots,
   EuiAvatar,
   EuiFlexGroup,
   EuiFlexItem,
@@ -105,30 +105,30 @@ export default () => (
   <EuiFlexGroup direction="column" gutterSize="l">
     <EuiFlexGroup alignItems="center" gutterSize="l">
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader size="m" dotsDuration={3000} />
+        <EuiLoadingDots size="m" dotsDuration={3000} />
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader size="l" dotsDuration={3000} />
+        <EuiLoadingDots size="l" dotsDuration={3000} />
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader size="xl" dotsDuration={3000} />
+        <EuiLoadingDots size="xl" dotsDuration={3000} />
       </EuiFlexItem>
     </EuiFlexGroup>
     <EuiFlexGroup alignItems="center" gutterSize="l">
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader type="default" size="m" dotsDuration={3000}>
+        <EuiLoadingDots type="default" size="m" dotsDuration={3000}>
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
-        </EuiAgenticLoader>
+        </EuiLoadingDots>
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader type="default" size="l" dotsDuration={3000}>
+        <EuiLoadingDots type="default" size="l" dotsDuration={3000}>
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
-        </EuiAgenticLoader>
+        </EuiLoadingDots>
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiAgenticLoader type="default" size="xl" dotsDuration={3000}>
+        <EuiLoadingDots type="default" size="xl" dotsDuration={3000}>
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
-        </EuiAgenticLoader>
+        </EuiLoadingDots>
       </EuiFlexItem>
     </EuiFlexGroup>
   </EuiFlexGroup>
@@ -143,4 +143,4 @@ import docgen from '@elastic/eui-docgen/dist/components/loading';
 <PropTable definition={docgen.EuiLoadingLogo} />
 <PropTable definition={docgen.EuiLoadingSpinner} />
 <PropTable definition={docgen.EuiLoadingElastic} />
-<PropTable definition={docgen.EuiAgenticLoader} />
+<PropTable definition={docgen.EuiLoadingDots} />

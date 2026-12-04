@@ -13,19 +13,19 @@ import { EuiAvatar } from '../avatar';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 import {
-  EuiAgenticLoader,
-  EuiAgenticLoaderProps,
+  EuiLoadingDots,
+  EuiLoadingDotsProps,
   SIZES,
   TYPES,
-} from './agentic_loader';
+} from './loading_dots';
 
 const SettledAvatar = () => (
   <EuiAvatar name="NI" initials="NI" color="#8144CC" />
 );
 
-const meta: Meta<EuiAgenticLoaderProps> = {
-  title: 'Display/EuiAgenticLoader',
-  component: EuiAgenticLoader,
+const meta: Meta<EuiLoadingDotsProps> = {
+  title: 'Display/EuiLoadingDots',
+  component: EuiLoadingDots,
   argTypes: {
     type: {
       control: 'radio',
@@ -46,13 +46,13 @@ const meta: Meta<EuiAgenticLoaderProps> = {
 };
 
 export default meta;
-type Story = StoryObj<EuiAgenticLoaderProps>;
+type Story = StoryObj<EuiLoadingDotsProps>;
 
 export const Playground: Story = {
   render: (args) => (
-    <EuiAgenticLoader {...args}>
+    <EuiLoadingDots {...args}>
       <SettledAvatar />
-    </EuiAgenticLoader>
+    </EuiLoadingDots>
   ),
 };
 
@@ -61,9 +61,9 @@ export const Settled: Story = {
     isLoading: false,
   },
   render: (args) => (
-    <EuiAgenticLoader {...args}>
+    <EuiLoadingDots {...args}>
       <SettledAvatar />
-    </EuiAgenticLoader>
+    </EuiLoadingDots>
   ),
 };
 
@@ -73,16 +73,16 @@ export const Types: Story = {
       <EuiFlexGroup alignItems="center" gutterSize="xl">
         {SIZES.map((size) => (
           <EuiFlexItem grow={false} key={`elastic-${size}`}>
-            <EuiAgenticLoader {...args} type="elastic" size={size} />
+            <EuiLoadingDots {...args} type="elastic" size={size} />
           </EuiFlexItem>
         ))}
       </EuiFlexGroup>
       <EuiFlexGroup alignItems="center" gutterSize="xl">
         {SIZES.map((size) => (
           <EuiFlexItem grow={false} key={`default-${size}`}>
-            <EuiAgenticLoader {...args} type="default" size={size}>
+            <EuiLoadingDots {...args} type="default" size={size}>
               <SettledAvatar />
-            </EuiAgenticLoader>
+            </EuiLoadingDots>
           </EuiFlexItem>
         ))}
       </EuiFlexGroup>

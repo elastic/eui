@@ -15,8 +15,8 @@ export { EuiLoadingSpinner } from './loading_spinner';
 export type { EuiLoadingLogoProps } from './loading_logo';
 export { EuiLoadingLogo } from './loading_logo';
 export type {
-  EuiAgenticLoaderProps,
-  EuiAgenticLoaderSize,
-  EuiAgenticLoaderType,
-} from './agentic_loader';
-export { EuiAgenticLoader } from './agentic_loader';
+  EuiLoadingDotsProps,
+  EuiLoadingDotsSize,
+  EuiLoadingDotsType,
+} from './loading_dots';
+export { EuiLoadingDots } from './loading_dots';

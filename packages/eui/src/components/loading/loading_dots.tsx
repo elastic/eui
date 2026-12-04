@@ -22,27 +22,27 @@ import { CommonProps } from '../common';
 import { icon as EuiIconLogoElastic } from '../icon/assets/logo_elastic';
 
 import { useLoadingAriaLabel } from './_loading_strings';
-import { euiAgenticLoaderStyles } from './agentic_loader.styles';
+import { euiLoadingDotsStyles } from './loading_dots.styles';
 
 export const TYPES = ['elastic', 'default'] as const;
-export type EuiAgenticLoaderType = (typeof TYPES)[number];
+export type EuiLoadingDotsType = (typeof TYPES)[number];
 
 export const SIZES = ['m', 'l', 'xl'] as const;
-export type EuiAgenticLoaderSize = (typeof SIZES)[number];
+export type EuiLoadingDotsSize = (typeof SIZES)[number];
 
-type AgenticLoaderPhase = 'dots' | 'settled';
+type LoadingDotsPhase = 'dots' | 'settled';
 
-export type EuiAgenticLoaderProps = CommonProps &
+export type EuiLoadingDotsProps = CommonProps &
   Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
     /**
      * `elastic` morphs the dot grid into the Elastic logo.
      * `default` swaps the same grid with `children`.
      */
-    type?: EuiAgenticLoaderType;
+    type?: EuiLoadingDotsType;
     /**
      * `m` is 16px, `l` is 24px, and `xl` is 32px.
      */
-    size?: EuiAgenticLoaderSize;
+    size?: EuiLoadingDotsSize;
     /**
      * While loading, the indicator loops. It starts on the dot grid, morphs
      * to the settled mark, then returns to the dots.
@@ -77,7 +77,7 @@ const LOGO_PIECES = [
   { color: '#FEC514', center: [18.99, 9.26], cell: 6 },
 ] as const;
 
-type AgenticDotStyle = CSSProperties & {
+type LoadingDotStyle = CSSProperties & {
   '--pc'?: string;
   '--pk'?: number;
   '--dx'?: number;
@@ -86,16 +86,16 @@ type AgenticDotStyle = CSSProperties & {
   '--dout'?: string;
 };
 
-type AgenticDot = {
+type LoadingDot = {
   cell: number;
   cx: number;
   cy: number;
   isLeaf: boolean;
-  style: AgenticDotStyle;
+  style: LoadingDotStyle;
 };
 
-const buildDots = (): AgenticDot[] => {
-  const dots: AgenticDot[] = [];
+const buildDots = (): LoadingDot[] => {
+  const dots: LoadingDot[] = [];
 
   for (let cell = 0; cell < GRID_COLUMNS * GRID_COLUMNS; cell++) {
     if (CORNER_CELLS.has(cell)) {
@@ -134,12 +134,12 @@ const buildDots = (): AgenticDot[] => {
       cy,
       isLeaf: false,
       style: {
-        '--din': `calc(var(--agenticSpeedSlow) + ${distance.toFixed(
+        '--din': `calc(var(--loadingDotsSpeedSlow) + ${distance.toFixed(
           2
-        )} * var(--agenticSpeedExtraFast) / 20)`,
+        )} * var(--loadingDotsSpeedExtraFast) / 20)`,
         '--dout': `calc(${(44 - distance).toFixed(
           2
-        )} * var(--agenticSpeedExtraFast) / 22)`,
+        )} * var(--loadingDotsSpeedExtraFast) / 22)`,
       },
     });
   }
@@ -181,7 +181,7 @@ const mixAmount = (roll: number) =>
  * Same twinkle for both types. Elastic lights logo colors. Default lights gray.
  * Logo-piece dots start lit, then random dots blink one or two at a time.
  */
-const useDotTwinkle = (active: boolean, type: EuiAgenticLoaderType) => {
+const useDotTwinkle = (active: boolean, type: EuiLoadingDotsType) => {
   const { euiTheme } = useEuiTheme();
   const restColor = asHex(String(euiTheme.colors.borderBasePlain));
   const grayColor = asHex(String(euiTheme.colors.textSubdued));
@@ -288,14 +288,14 @@ const useDotTwinkle = (active: boolean, type: EuiAgenticLoaderType) => {
  * When loading ends during the grid, waits out the minimum grid time, then
  * morphs to the settled mark and stays there.
  */
-const useAgenticLoaderPhase = (
+const useLoadingDotsPhase = (
   isLoading: boolean,
   dotsDuration?: number
-): AgenticLoaderPhase => {
+): LoadingDotsPhase => {
   const { euiTheme } = useEuiTheme();
   const dotsHoldMs = dotsDuration ?? toMs(euiTheme.animation.slow, 350) * 4;
   const settledHoldMs = toMs(euiTheme.animation.slow, 350) * 4;
-  const [phase, setPhase] = useState<AgenticLoaderPhase>('dots');
+  const [phase, setPhase] = useState<LoadingDotsPhase>('dots');
   const phaseStartedAt = useRef(Date.now());
 
   useEffect(() => {
@@ -318,7 +318,7 @@ const useAgenticLoaderPhase = (
 
     const elapsed = Date.now() - phaseStartedAt.current;
     const hold = !isLoading || phase === 'dots' ? dotsHoldMs : settledHoldMs;
-    const nextPhase: AgenticLoaderPhase =
+    const nextPhase: LoadingDotsPhase =
       !isLoading || phase === 'dots' ? 'settled' : 'dots';
     const timeoutId = window.setTimeout(() => {
       setPhase(nextPhase);
@@ -337,7 +337,7 @@ const useAgenticLoaderPhase = (
  * The dot grid is the loading state. The Elastic logo, or `children` for
  * `type="default"`, is the settled state.
  */
-export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
+export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   type = 'elastic',
   size = 'm',
   isLoading = true,
@@ -347,19 +347,19 @@ export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
   'aria-label': ariaLabel,
   ...rest
 }) => {
-  const styles = useEuiMemoizedStyles(euiAgenticLoaderStyles);
-  const phase = useAgenticLoaderPhase(isLoading, dotsDuration);
+  const styles = useEuiMemoizedStyles(euiLoadingDotsStyles);
+  const phase = useLoadingDotsPhase(isLoading, dotsDuration);
   const lit = useDotTwinkle(phase === 'dots', type);
   const defaultLabel = useLoadingAriaLabel();
   const classes = classNames(
-    'euiAgenticLoader',
-    `euiAgenticLoader--${type}`,
+    'euiLoadingDots',
+    `euiLoadingDots--${type}`,
     className
   );
 
   const dots = (
     <svg
-      className="euiAgenticLoader__dots"
+      className="euiLoadingDots__dots"
       viewBox="0 0 32 32"
       width="100%"
       height="100%"
@@ -372,8 +372,8 @@ export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
         return (
           <circle
             key={dot.cell}
-            className={classNames('euiAgenticLoader__dot', {
-              'euiAgenticLoader__dot--leaf': type === 'elastic' && dot.isLeaf,
+            className={classNames('euiLoadingDots__dot', {
+              'euiLoadingDots__dot--leaf': type === 'elastic' && dot.isLeaf,
             })}
             cx={dot.cx}
             cy={dot.cy}
@@ -389,7 +389,7 @@ export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
   return (
     <span
       className={classes}
-      css={[styles.euiAgenticLoader, styles[size]]}
+      css={[styles.euiLoadingDots, styles[size]]}
       data-state={phase}
       role={isLoading ? 'progressbar' : undefined}
       aria-label={isLoading ? ariaLabel || defaultLabel : undefined}
@@ -399,7 +399,7 @@ export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
       {type === 'elastic' ? (
         <>
           <EuiIconLogoElastic
-            className="euiAgenticLoader__logo"
+            className="euiLoadingDots__logo"
             width="100%"
             height="100%"
             aria-hidden={true}
@@ -410,16 +410,16 @@ export const EuiAgenticLoader: FunctionComponent<EuiAgenticLoaderProps> = ({
       ) : (
         <>
           <span
-            className={classNames('euiAgenticLoader__layer', {
-              'euiAgenticLoader__layer--hidden': phase === 'dots',
+            className={classNames('euiLoadingDots__layer', {
+              'euiLoadingDots__layer--hidden': phase === 'dots',
             })}
             aria-hidden={isLoading || phase === 'dots' ? true : undefined}
           >
             {children}
           </span>
           <span
-            className={classNames('euiAgenticLoader__layer', {
-              'euiAgenticLoader__layer--hidden': phase === 'settled',
+            className={classNames('euiLoadingDots__layer', {
+              'euiLoadingDots__layer--hidden': phase === 'settled',
             })}
             aria-hidden={true}
           >
