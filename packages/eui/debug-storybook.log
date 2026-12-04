@@ -1,0 +1,24 @@
+[15:17:00.100] [INFO] storybook v10.6.3
+[15:17:00.168] [DEBUG] Getting package.json info for /Users/boris/Code/eui/packages/eui/package.json...
+[15:17:00.728] [INFO] Starting...
+[15:17:01.430] [DEBUG] Starting preview..
+[15:17:01.522] [DEBUG] Change detection enabled.
+[15:17:01.522] [DEBUG] Change detection: snapshotting Vite resolve config (restart required if vite.config.ts changes)
+[15:17:01.522] [DEBUG] Change detection: ignored 12 regex alias(es); related modules tracked as opaque-leaf.
+[15:17:01.522] [DEBUG] ChangeDetectionResolverFactory: skipped regex aliases [/^@storybook\/global$/, /^storybook\/test$/, /^storybook\/actions$/, /^storybook\/preview-api$/, /^storybook\/internal\/channels$/, /^storybook\/internal\/client-logger$/, /^storybook\/internal\/core-events$/, /^storybook\/internal\/preview-errors$/, /^storybook\/internal\/types$/, /^storybook\/internal\/preview-api$/, /^\/?@vite\/env/, /^\/?@vite\/client/]
+[15:17:01.526] [ERROR] [38;2;241;97;97mError: listen EADDRINUSE: address already in use 127.0.0.1:6006[39m
+    at Server.setupListenHandle [as _listen2] (node:net:2390:16)
+    at listenInCluster (node:net:2499:12)
+    at node:net:2728:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+[15:17:01.526] [WARN] Broken build, fix the error above.
+You may need to refresh the browser.
+[15:17:01.675] [DEBUG] ChangeDetectionResolverFactory: 'stylis' from '/Users/boris/Code/eui/packages/eui/src/services/emotion/prefixer.ts' unresolved ("." is not exported under the conditions ["storybook", "stories", "test", "module", "browser", "development|production"] from package /Users/boris/Code/eui/packages/eui/node_modules/stylis (see exports field in /Users/boris/Code/eui/packages/eui/node_modules/stylis/package.json))
+[15:17:01.675] [DEBUG] Could not resolve stylis from /Users/boris/Code/eui/packages/eui/src/services/emotion/prefixer.ts
+[15:17:02.370] [DEBUG] ChangeDetectionResolverFactory: 'pegjs-inline-precompile' from '/Users/boris/Code/eui/packages/eui/src/components/search_bar/query/default_syntax.ts' unresolved (Cannot find module 'pegjs-inline-precompile')
+[15:17:02.370] [DEBUG] Could not resolve pegjs-inline-precompile from /Users/boris/Code/eui/packages/eui/src/components/search_bar/query/default_syntax.ts
+[15:17:02.452] [DEBUG] ChangeDetectionResolverFactory: 'unist' from '/Users/boris/Code/eui/packages/eui/src/components/markdown_editor/markdown_types.ts' unresolved (Cannot find module 'unist')
+[15:17:02.452] [DEBUG] Could not resolve unist from /Users/boris/Code/eui/packages/eui/src/components/markdown_editor/markdown_types.ts
+[15:17:02.454] [DEBUG] ChangeDetectionResolverFactory: 'unist' from '/Users/boris/Code/eui/packages/eui/src/components/markdown_editor/plugins/remark/remark_intraword_underscore.ts' unresolved (Cannot find module 'unist')
+[15:17:02.454] [DEBUG] Could not resolve unist from /Users/boris/Code/eui/packages/eui/src/components/markdown_editor/plugins/remark/remark_intraword_underscore.ts
+[15:17:02.505] [DEBUG] Change detection graph built: 251 stories, 2096 deps tracked, 981ms
