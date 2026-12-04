@@ -10,12 +10,12 @@ import React from 'react';
 import { requiredProps } from '../../test/required_props';
 import { render } from '../../test/rtl';
 
-import { EuiShimmeringText } from './loading_shimmer_text';
+import { EuiLoadingText } from './loading_text';
 
-describe('EuiShimmeringText', () => {
+describe('EuiLoadingText', () => {
   test('is rendered', () => {
     const { container, getByText } = render(
-      <EuiShimmeringText {...requiredProps}>2 tools running…</EuiShimmeringText>
+      <EuiLoadingText {...requiredProps}>2 tools running…</EuiLoadingText>
     );
 
     const text = getByText('2 tools running…');
@@ -23,18 +23,18 @@ describe('EuiShimmeringText', () => {
     expect(text.tagName).toBe('SPAN');
     expect(text).not.toHaveAttribute('role');
     expect(text).not.toHaveAttribute('style');
-    expect(text).toHaveClass('euiShimmeringText-isLoading');
+    expect(text).toHaveClass('euiLoadingText-isLoading');
     expect(container.firstChild).toMatchSnapshot();
   });
 
   test('does not sweep when isLoading is false', () => {
     const { getByText } = render(
-      <EuiShimmeringText isLoading={false}>2 tools ran</EuiShimmeringText>
+      <EuiLoadingText isLoading={false}>2 tools ran</EuiLoadingText>
     );
 
     const text = getByText('2 tools ran');
 
-    expect(text).not.toHaveClass('euiShimmeringText-isLoading');
+    expect(text).not.toHaveClass('euiLoadingText-isLoading');
     expect(text).not.toHaveAttribute('style');
   });
 });

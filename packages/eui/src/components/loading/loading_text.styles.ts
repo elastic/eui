@@ -21,30 +21,30 @@ const sweep = keyframes`
   }
 `;
 
-export const euiShimmeringTextStyles = ({ euiTheme }: UseEuiTheme) => {
+export const euiLoadingTextStyles = ({ euiTheme }: UseEuiTheme) => {
   const sweepDuration = `calc(${euiTheme.animation.extraSlow} * 3)`;
   const highlight = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 70%)`;
   const edge = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 35%)`;
 
   return {
-    euiShimmeringText: css`
+    euiLoadingText: css`
       color: inherit;
     `,
     // The band stays about 3ch wide at any font size. The text itself is the gradient.
     loading: css`
       ${euiCanAnimate} {
-        --euiShimmerSpread: calc(3ch + ${euiTheme.size.xxl});
+        --euiLoadingTextSpread: calc(3ch + ${euiTheme.size.xxl});
 
         background-image: linear-gradient(
           90deg,
-          currentColor calc(50% - var(--euiShimmerSpread)),
-          ${edge} calc(50% - var(--euiShimmerSpread) * 0.5),
+          currentColor calc(50% - var(--euiLoadingTextSpread)),
+          ${edge} calc(50% - var(--euiLoadingTextSpread) * 0.5),
           ${highlight} 50%,
-          ${edge} calc(50% + var(--euiShimmerSpread) * 0.5),
-          currentColor calc(50% + var(--euiShimmerSpread))
+          ${edge} calc(50% + var(--euiLoadingTextSpread) * 0.5),
+          currentColor calc(50% + var(--euiLoadingTextSpread))
         );
         background-repeat: no-repeat;
-        background-size: calc(200% + var(--euiShimmerSpread) * 2) 100%;
+        background-size: calc(200% + var(--euiLoadingTextSpread) * 2) 100%;
         background-position: 100% 0;
         /* stylelint-disable-next-line property-no-vendor-prefix */
         -webkit-background-clip: text;

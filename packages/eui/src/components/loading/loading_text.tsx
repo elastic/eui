@@ -12,9 +12,9 @@ import classNames from 'classnames';
 import { useEuiMemoizedStyles } from '../../services';
 import { CommonProps } from '../common';
 
-import { euiShimmeringTextStyles } from './loading_shimmer_text.styles';
+import { euiLoadingTextStyles } from './loading_text.styles';
 
-export type EuiShimmeringTextProps = CommonProps &
+export type EuiLoadingTextProps = CommonProps &
   Omit<HTMLAttributes<HTMLSpanElement>, 'color'> & {
     /**
      * Text shown inside the sweep. Size, color, and wrapping come from the parent.
@@ -31,25 +31,25 @@ export type EuiShimmeringTextProps = CommonProps &
  * A text run with a highlight sweeping across it while something is still in progress.
  * The sweep uses the parent text color, and the text stays in normal flow.
  *
- * @see {@link https://eui.elastic.co/docs/components/display/loading/|EuiShimmeringText documentation}
+ * @see {@link https://eui.elastic.co/docs/components/display/loading/|EuiLoadingText documentation}
  */
-export const EuiShimmeringText: FunctionComponent<EuiShimmeringTextProps> = ({
+export const EuiLoadingText: FunctionComponent<EuiLoadingTextProps> = ({
   children,
   isLoading = true,
   className,
   ...rest
 }) => {
-  const styles = useEuiMemoizedStyles(euiShimmeringTextStyles);
+  const styles = useEuiMemoizedStyles(euiLoadingTextStyles);
   const classes = classNames(
-    'euiShimmeringText',
-    { 'euiShimmeringText-isLoading': isLoading },
+    'euiLoadingText',
+    { 'euiLoadingText-isLoading': isLoading },
     className
   );
 
   return (
     <span
       className={classes}
-      css={[styles.euiShimmeringText, isLoading && styles.loading]}
+      css={[styles.euiLoadingText, isLoading && styles.loading]}
       {...rest}
     >
       {children}

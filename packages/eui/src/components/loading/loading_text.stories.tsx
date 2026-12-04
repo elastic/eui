@@ -17,14 +17,11 @@ import { EuiAccordion } from '../accordion';
 import { EuiFlexGroup } from '../flex';
 import { EuiText } from '../text';
 
-import {
-  EuiShimmeringText,
-  EuiShimmeringTextProps,
-} from './loading_shimmer_text';
+import { EuiLoadingText, EuiLoadingTextProps } from './loading_text';
 
-const meta: Meta<EuiShimmeringTextProps> = {
-  title: 'Display/EuiShimmeringText',
-  component: EuiShimmeringText,
+const meta: Meta<EuiLoadingTextProps> = {
+  title: 'Display/EuiLoadingText',
+  component: EuiLoadingText,
   args: {
     children: 'I need to look up this thing, blah blah blah…',
     isLoading: true,
@@ -32,7 +29,7 @@ const meta: Meta<EuiShimmeringTextProps> = {
 };
 
 export default meta;
-type Story = StoryObj<EuiShimmeringTextProps>;
+type Story = StoryObj<EuiLoadingTextProps>;
 
 const finishedSteps = [
   'Searched the logs index for errors in the last hour',
@@ -42,7 +39,7 @@ const finishedSteps = [
 const ThinkingAccordion = ({
   children,
   isLoading = true,
-}: EuiShimmeringTextProps) => {
+}: EuiLoadingTextProps) => {
   const [isOpen, setIsOpen] = useState(isLoading);
 
   useEffect(() => {
@@ -56,7 +53,7 @@ const ThinkingAccordion = ({
       `}
     >
       <EuiAccordion
-        id="shimmeringTextThinking"
+        id="loadingTextThinking"
         forceState={isOpen ? 'open' : 'closed'}
         onToggle={setIsOpen}
         buttonProps={{
@@ -71,22 +68,20 @@ const ThinkingAccordion = ({
         paddingSize="s"
         buttonContent={
           <EuiText size="s" component="span" color="subdued">
-            <EuiShimmeringText isLoading={isLoading}>
+            <EuiLoadingText isLoading={isLoading}>
               {isLoading ? 'Thinking' : 'Thought'}
-            </EuiShimmeringText>
+            </EuiLoadingText>
           </EuiText>
         }
       >
         <EuiText size="s" color="subdued">
           {finishedSteps.map((step) => (
             <p key={step}>
-              <EuiShimmeringText isLoading={false}>{step}</EuiShimmeringText>
+              <EuiLoadingText isLoading={false}>{step}</EuiLoadingText>
             </p>
           ))}
           <p>
-            <EuiShimmeringText isLoading={isLoading}>
-              {children}
-            </EuiShimmeringText>
+            <EuiLoadingText isLoading={isLoading}>{children}</EuiLoadingText>
           </p>
         </EuiText>
       </EuiAccordion>
@@ -132,10 +127,10 @@ export const StatusLine: Story = {
   render: () => (
     <StatusRow>
       <p role="status">
-        <EuiShimmeringText>2 tools running…</EuiShimmeringText>
+        <EuiLoadingText>2 tools running…</EuiLoadingText>
       </p>
       <p role="status">
-        <EuiShimmeringText isLoading={false}>2 tools ran</EuiShimmeringText>
+        <EuiLoadingText isLoading={false}>2 tools ran</EuiLoadingText>
       </p>
     </StatusRow>
   ),
@@ -153,10 +148,10 @@ export const WrappingLine: Story = {
       `}
     >
       <EuiText size="s" color="subdued">
-        <EuiShimmeringText>
+        <EuiLoadingText>
           Reading the cluster settings and preparing a summary of the matching
           indices
-        </EuiShimmeringText>
+        </EuiLoadingText>
         <span> — failed</span>
       </EuiText>
     </div>
@@ -168,10 +163,10 @@ export const InheritedColor: Story = {
   render: () => (
     <EuiFlexGroup direction="column" gutterSize="m">
       <EuiText size="s" color="subdued">
-        <EuiShimmeringText>Indexing the latest documents</EuiShimmeringText>
+        <EuiLoadingText>Indexing the latest documents</EuiLoadingText>
       </EuiText>
       <EuiText size="s" color="danger">
-        <EuiShimmeringText>2 tools failed</EuiShimmeringText>
+        <EuiLoadingText>2 tools failed</EuiLoadingText>
       </EuiText>
     </EuiFlexGroup>
   ),
