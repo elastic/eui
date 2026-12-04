@@ -63,7 +63,7 @@ const CONTENT_DATA = [
   },
   {
     title: 'Button',
-    href: './docs/components/navigation/buttons/button',
+    href: './docs/components/button',
     svg: SvgButton,
     description:
       'Variety of buttons and button groups with different styles and colours',
