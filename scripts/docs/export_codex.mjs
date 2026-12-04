@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createTypeIndex, renderApiMarkdown } from './typedoc_props.mjs';
 
 const GENERATED_NOTICE = '<!-- GENERATED FILE. DO NOT EDIT. -->';
 const STORYBOOK_BASE_URL = 'https://eui.elastic.co/storybook';
@@ -197,7 +198,8 @@ const replaceRelated = (body, renderRelated) =>
 
 export const toCodexMarkdown = (
   { body, metadata },
-  relatedPages = new Map()
+  relatedPages = new Map(),
+  renderApiTables
 ) => {
   let output = replaceStories(body, ({ id, label }) => {
     const storyUrl = `${STORYBOOK_BASE_URL}/index.html?path=/story/${encodeURIComponent(
@@ -206,6 +208,7 @@ export const toCodexMarkdown = (
     return `**Interactive example:** [${label}](${storyUrl})`;
   });
   output = replaceApi(output, (definitions) => {
+    if (renderApiTables) return renderApiTables(definitions);
     const apiUrl = `${PUBLIC_SITE_URL}${metadata.public_path}#api`;
     return `API details for ${definitions
       .map(({ displayName }) => `\`${displayName.trim()}\``)
@@ -338,6 +341,19 @@ export const discoverRelatedPages = (repoRoot) => {
   return pages;
 };
 
+const TYPEDOC_JSON_PATH = 'packages/eui-docgen/dist/docs-types.json';
+
+const loadApiRenderer = (repoRoot) => {
+  const jsonPath = path.join(repoRoot, TYPEDOC_JSON_PATH);
+  if (!fs.existsSync(jsonPath)) {
+    throw new Error(
+      `${TYPEDOC_JSON_PATH} not found; run "yarn workspace @elastic/eui-docgen typedoc:docs" first`
+    );
+  }
+  const index = createTypeIndex(JSON.parse(fs.readFileSync(jsonPath, 'utf8')));
+  return (definitions) => renderApiMarkdown(index, definitions);
+};
+
 export const generatePrototype = ({ repoRoot, check = false }) => {
   const sourcePaths = discoverDocs(repoRoot);
   if (sourcePaths.length === 0) {
@@ -355,6 +371,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
   });
 
   const relatedPages = discoverRelatedPages(repoRoot);
+  const renderApiTables = loadApiRenderer(repoRoot);
   const codexRoot = path.join(repoRoot, 'docs-codex');
   for (const document of documents) {
     writeOrCheck({
@@ -362,7 +379,7 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
         path.join(codexRoot, 'generated'),
         document.metadata.codex_path
       ),
-      content: toCodexMarkdown(document, relatedPages),
+      content: toCodexMarkdown(document, relatedPages, renderApiTables),
       check,
     });
     writeOrCheck({

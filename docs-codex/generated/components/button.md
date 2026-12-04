@@ -67,7 +67,77 @@ Icon-only buttons require an `aria-label`. Add an `EuiToolTip` for sighted users
 
 ## API
 
-API details for `EuiButton`, `EuiButtonEmpty`, `EuiButtonIcon` are available in the [public EUI API tables](https://eui.elastic.co/docs/components/button/#api).
+### EuiButton
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `aria-label` | `string` | No |  |  |
+| `children` | `ReactNode` | No |  |  |
+| `className` | `string` | No |  |  |
+| `color` | `"text" \| "accentSecondary" \| "primary" \| "success" \| "warning" \| "danger" \| "neutral" \| "risk"` | No |  | Any of the named color palette options. Do not use the following colors for standalone buttons directly, they exist to serve other components:  - warning  - neutral  - risk POC: `accent` is no longer a button color option. |
+| `contentProps` | `CommonProps & EuiButtonDisplayContentType` | No |  | Object of props passed to the &lt;span/> wrapping the button's content |
+| `css` | `Interpolation<Theme>` | No |  |  |
+| `data-test-subj` | `string` | No |  |  |
+| `element` | `"button" \| "a" \| "span"` | No |  |  |
+| `fill` | `boolean` | No |  | Make button a solid color for prominence |
+| `fullWidth` | `boolean` | No |  | Extends the button to 100% width |
+| `hasAriaDisabled` | `boolean` | No |  | NOTE: Beta feature, may be changed or removed in the future Changes the native `disabled` attribute to `aria-disabled` to preserve focusability. This results in a semantically disabled button without the default browser handling of the disabled state. Use e.g. when a disabled button should have a tooltip. |
+| `iconSide` | `ButtonContentIconSide` | No |  | Can only be one side `left` or `right` |
+| `iconSize` | `"s" \| "m"` | No |  |  |
+| `iconType` | `IconType` | No |  | Any `type` accepted by EuiIcon |
+| `isDisabled` | `boolean` | No |  | Controls the disabled behavior via the native `disabled` attribute. |
+| `isLoading` | `boolean` | No |  | Force disables the button and changes the icon to a loading spinner |
+| `isSelected` | `boolean` | No |  | Applies the boolean state as the `aria-pressed` property to create a toggle button. *Only use when the readable text does not change between states.* |
+| `minWidth` | `false \| MinWidth<string \| number>` | No |  | Override the default minimum width |
+| `size` | `"s" \| "m"` | No |  | Use size `s` in confined spaces |
+| `style` | `CSSProperties` | No |  |  |
+| `textProps` | `false \| HTMLAttributes<HTMLSpanElement> & CommonProps & object` | No |  | Object of props passed to the `<span>` wrapping the content's text/children only (not icon) This span wrapper can be removed by passing `textProps={false}`. |
+| `type` | `"button" \| "submit" \| "reset"` | No |  |  |
+
+### EuiButtonEmpty
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `aria-label` | `string` | No |  |  |
+| `buttonRef` | `Ref<HTMLAnchorElement \| HTMLButtonElement>` | No |  |  |
+| `className` | `string` | No |  |  |
+| `color` | `"text" \| "accentSecondary" \| "primary" \| "success" \| "warning" \| "danger" \| "neutral" \| "risk"` | No |  | Any of the named color palette options. Do not use the following colors for standalone buttons directly, they exist to serve other components:  - warning  - neutral  - risk POC: `accent` is no longer a button color option. |
+| `contentProps` | `CommonProps & EuiButtonDisplayContentType` | No |  | Object of props passed to the `<span>` wrapping the button's content |
+| `css` | `Interpolation<Theme>` | No |  |  |
+| `data-test-subj` | `string` | No |  |  |
+| `flush` | `"right" \| "left" \| "both"` | No |  | Ensure the text of the button sits flush to the left, right, or both sides of its container |
+| `hasAriaDisabled` | `boolean` | No |  | NOTE: Beta feature, may be changed or removed in the future Changes the native `disabled` attribute to `aria-disabled` to preserve focusability. This results in a semantically disabled button without the default browser handling of the disabled state. Use e.g. when a disabled button should have a tooltip. |
+| `href` | `string` | No |  |  |
+| `iconSide` | `ButtonContentIconSide` | No |  | Can only be one side `left` or `right` |
+| `iconSize` | `"s" \| "m"` | No |  |  |
+| `iconType` | `IconType` | No |  | Any `type` accepted by EuiIcon |
+| `isDisabled` | `boolean` | No |  |  |
+| `isLoading` | `boolean` | No |  | Force disables the button and changes the icon to a loading spinner |
+| `isSelected` | `boolean` | No |  | Applies the boolean state as the `aria-pressed` property to create a toggle button. *Only use when the readable text does not change between states.* |
+| `rel` | `string` | No |  |  |
+| `size` | `"xs" \| "s" \| "m"` | No |  |  |
+| `target` | `string` | No |  |  |
+| `textProps` | `false \| HTMLAttributes<HTMLSpanElement> & CommonProps & object` | No |  | Object of props passed to the `<span>` wrapping the content's text/children only (not icon) This span wrapper can be removed by passing `textProps={false}`. |
+| `type` | `"button" \| "submit" \| "reset"` | No |  |  |
+
+### EuiButtonIcon
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `aria-label` | `string` | No |  |  |
+| `aria-labelledby` | `string` | No |  |  |
+| `className` | `string` | No |  |  |
+| `color` | `"text" \| "accentSecondary" \| "primary" \| "success" \| "warning" \| "danger" \| "neutral" \| "risk"` | No |  | Any of the named color palette options. Do not use the following colors for standalone buttons directly, they exist to serve other components:  - warning  - neutral  - risk POC: `accent` is no longer a button color option. |
+| `css` | `Interpolation<Theme>` | No |  |  |
+| `data-test-subj` | `string` | No |  |  |
+| `display` | `"base" \| "fill" \| "empty"` | No |  | Sets the display style for matching other EuiButton types. `base` is equivalent to a typical EuiButton `fill` is equivalent to a filled EuiButton `empty` (default) is equivalent to an EuiButtonEmpty |
+| `hasAriaDisabled` | `boolean` | No |  | NOTE: Beta feature, may be changed or removed in the future Changes the native `disabled` attribute to `aria-disabled` to preserve focusability. This results in a semantically disabled button without the default browser handling of the disabled state. Use e.g. when a disabled button should have a tooltip. |
+| `iconSize` | `"s" \| "m" \| "l" \| "xl" \| "xxl" \| "original"` | No |  | Size of the icon only. This will not affect the overall size of the button |
+| `iconType` | `IconType` | Yes |  |  |
+| `isDisabled` | `boolean` | No |  | Controls the disabled behavior via the native `disabled` attribute. |
+| `isLoading` | `boolean` | No |  | Disables the button and changes the icon to a loading spinner |
+| `isSelected` | `boolean` | No |  | Applies the boolean state as the `aria-pressed` property to create a toggle button. *Only use when the readable text does not change between states.* |
+| `size` | `"xs" \| "s" \| "m"` | No |  | Overall size of button. Matches the sizes of other EuiButtons |
 
 ## Related guidance
 

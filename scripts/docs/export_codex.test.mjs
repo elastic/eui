@@ -5,6 +5,7 @@ import path from 'node:path';
 import test from 'node:test';
 import { fileURLToPath } from 'node:url';
 
+import { createTypeIndex, renderApiMarkdown } from './typedoc_props.mjs';
 import {
   discoverDocs,
   discoverStoryIds,
@@ -55,6 +56,53 @@ Guidelines.
 <!-- eui-related paths="/docs/patterns/save-buttons/" -->
 `;
 
+const text = (value) => [{ kind: 'text', text: value }];
+
+const typeDocProject = {
+  id: 0,
+  name: 'project',
+  children: [
+    {
+      id: 1,
+      name: 'EuiButtonProps',
+      kind: 256,
+      children: [
+        {
+          id: 2,
+          name: 'color',
+          kind: 1024,
+          flags: { isOptional: true },
+          comment: { summary: text('Use `<span>` or <b> sparingly | really') },
+          type: {
+            type: 'union',
+            types: [
+              { type: 'literal', value: 'primary' },
+              { type: 'literal', value: 'danger' },
+            ],
+          },
+        },
+        {
+          id: 3,
+          name: 'size',
+          kind: 1024,
+          flags: {},
+          comment: {
+            summary: text('Button size.\nSecond line.'),
+            blockTags: [{ tag: '@default', content: text('m') }],
+          },
+          type: { type: 'intrinsic', name: 'string' },
+        },
+      ],
+    },
+    {
+      id: 4,
+      name: 'EuiButtonAliasProps',
+      kind: 2097152,
+      type: { type: 'reference', name: 'EuiButtonProps', target: 1 },
+    },
+  ],
+};
+
 const createFixture = () => {
   const fixtureRoot = fs.mkdtempSync(
     path.join(os.tmpdir(), 'eui-docs-prototype-')
@@ -71,6 +119,12 @@ const createFixture = () => {
 export default meta;
 export const Documentation: Story = {};
 `
+  );
+  const typeDocDirectory = path.join(fixtureRoot, 'packages/eui-docgen/dist');
+  fs.mkdirSync(typeDocDirectory, { recursive: true });
+  fs.writeFileSync(
+    path.join(typeDocDirectory, 'docs-types.json'),
+    JSON.stringify(typeDocProject)
   );
   const relatedDirectory = path.join(
     fixtureRoot,
@@ -209,5 +263,56 @@ test('generates disposable Codex and website output and detects staleness', () =
   assert.throws(
     () => generatePrototype({ repoRoot: fixtureRoot, check: true }),
     /is stale/
+  );
+});
+
+test('renders API props as a Markdown table in the Codex output', () => {
+  const index = createTypeIndex(typeDocProject);
+  const definitions = [
+    { displayName: 'EuiButton', typeName: 'EuiButtonProps' },
+    { displayName: 'Alias', typeName: 'EuiButtonAliasProps' },
+  ];
+  const markdown = renderApiMarkdown(index, definitions);
+
+  assert.match(markdown, /^### EuiButton$/m);
+  assert.match(markdown, /^### Alias$/m);
+  assert.match(markdown, /\| `color` \| `"primary" \\\| "danger"` \| No \|/);
+  assert.match(markdown, /\| `size` \| `string` \| Yes \| `m` \|/);
+  // pipes and newlines cannot break a row; "<" is escaped outside code only
+  assert.match(markdown, /`<span>` or &lt;b> sparingly \\\| really/);
+  assert.match(markdown, /Button size\. Second line\./);
+  for (const line of markdown.split('\n').filter((l) => l.startsWith('| `'))) {
+    assert.equal(line.match(/(?<!\\)\|/g).length, 6, line);
+  }
+
+  const codex = toCodexMarkdown(
+    parseDocument(source),
+    new Map([
+      [
+        '/docs/patterns/save-buttons/',
+        { title: 'Save buttons', description: 'Save action guidance.' },
+      ],
+    ]),
+    (defs) => renderApiMarkdown(index, defs)
+  );
+  assert.match(codex, /\| Prop \| Type \| Required \| Default \| Description \|/);
+  assert.doesNotMatch(codex, /eui-api|public EUI API tables/);
+});
+
+test('fails clearly when the TypeDoc JSON or a type is missing', () => {
+  const index = createTypeIndex(typeDocProject);
+  assert.throws(
+    () =>
+      renderApiMarkdown(index, [{ displayName: 'X', typeName: 'NopeProps' }]),
+    /TypeDoc reflection not found: NopeProps/
+  );
+
+  const fixtureRoot = createFixture();
+  fs.rmSync(path.join(fixtureRoot, 'packages/eui-docgen'), {
+    recursive: true,
+  });
+  assert.throws(
+    () => generatePrototype({ repoRoot: fixtureRoot }),
+    /docs-types\.json not found/
   );
 });
