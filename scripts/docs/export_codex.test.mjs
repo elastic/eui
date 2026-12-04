@@ -1,0 +1,267 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+import { fileURLToPath } from 'node:url';
+
+import { createTypeIndex, renderApiMarkdown } from './typedoc_props.mjs';
+import {
+  discoverDocs,
+  discoverStoryIds,
+  generatePrototype,
+  parseDocument,
+  toCodexMarkdown,
+  toWebsiteMdx,
+  validateDocument,
+} from './export_codex.mjs';
+
+const repoRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '../..'
+);
+
+const source = `---
+title: Button
+description: "Button guidance."
+navigation_title: "Button"
+public_path: /docs/components/button/
+codex_path: components/button.md
+website_path: packages/website/docs/components/button.mdx
+website_slug: /components/button
+---
+
+# Button
+
+Use a button.
+
+## Types
+
+<!-- eui-story id="navigation-euibutton--documentation" label="Button playground" controls="true" -->
+
+## Usage
+
+Usage.
+
+## Guidelines
+
+Guidelines.
+
+## API
+
+<!-- eui-api definitions="EuiButton:EuiButtonProps" -->
+
+## Related guidance
+
+<!-- eui-related paths="/docs/patterns/save-buttons/" -->
+`;
+
+const typeDocProject = {
+  id: 0,
+  name: 'project',
+  children: [
+    {
+      id: 1,
+      name: 'EuiButtonProps',
+      kind: 256,
+      children: [
+        {
+          id: 2,
+          name: 'color',
+          kind: 1024,
+          flags: { isOptional: true },
+          comment: { summary: [{ text: 'Use `<span>` or <b> | really' }] },
+          type: {
+            type: 'union',
+            types: [
+              { type: 'literal', value: 'primary' },
+              { type: 'literal', value: 'danger' },
+            ],
+          },
+        },
+        {
+          id: 3,
+          name: 'size',
+          kind: 1024,
+          flags: {},
+          comment: {
+            summary: [{ text: 'Button size.' }],
+            blockTags: [{ tag: '@default', content: [{ text: 'm' }] }],
+          },
+          type: { type: 'intrinsic', name: 'string' },
+        },
+      ],
+    },
+  ],
+};
+
+const createFixture = () => {
+  const fixtureRoot = fs.mkdtempSync(
+    path.join(os.tmpdir(), 'eui-docs-prototype-')
+  );
+  const componentDirectory = path.join(
+    fixtureRoot,
+    'packages/eui/src/components/button'
+  );
+  fs.mkdirSync(componentDirectory, { recursive: true });
+  fs.writeFileSync(path.join(componentDirectory, 'button.docs.md'), source);
+  fs.writeFileSync(
+    path.join(componentDirectory, 'button.stories.tsx'),
+    `const meta = { title: 'Navigation/EuiButton' };
+export default meta;
+export const Documentation: Story = {};
+`
+  );
+  const typeDocDirectory = path.join(fixtureRoot, 'packages/eui-docgen/dist');
+  fs.mkdirSync(typeDocDirectory, { recursive: true });
+  fs.writeFileSync(
+    path.join(typeDocDirectory, 'docs-types.json'),
+    JSON.stringify(typeDocProject)
+  );
+  const relatedDirectory = path.join(
+    fixtureRoot,
+    'packages/website/docs/patterns'
+  );
+  fs.mkdirSync(relatedDirectory, { recursive: true });
+  fs.writeFileSync(
+    path.join(relatedDirectory, 'save-buttons.mdx'),
+    `---
+title: Save buttons
+description: Save action guidance.
+---
+
+# Save buttons
+`
+  );
+  return fixtureRoot;
+};
+
+test('discovers colocated documentation sources only', () => {
+  const fixtureRoot = createFixture();
+  fs.writeFileSync(
+    path.join(fixtureRoot, 'packages/eui/src/components/button/notes.md'),
+    'not a source'
+  );
+
+  assert.deepEqual(
+    discoverDocs(fixtureRoot).map((filePath) => path.basename(filePath)),
+    ['button.docs.md']
+  );
+});
+
+test('validates the Button page against existing stable story IDs', () => {
+  const sourcePath = path.join(
+    repoRoot,
+    'packages/eui/src/components/button/button.docs.md'
+  );
+  const document = parseDocument(
+    fs.readFileSync(sourcePath, 'utf8'),
+    sourcePath
+  );
+  const storyIds = discoverStoryIds(repoRoot);
+
+  assert.ok(storyIds.has('navigation-euibutton--documentation'));
+  assert.ok(storyIds.has('navigation-euibuttonempty--documentation'));
+  assert.ok(storyIds.has('navigation-euibuttonicon--documentation'));
+  assert.doesNotThrow(() =>
+    validateDocument({ ...document, sourcePath, storyIds })
+  );
+});
+
+test('transforms stories and API references for each renderer', () => {
+  const document = parseDocument(source);
+  const relatedPages = new Map([
+    [
+      '/docs/patterns/save-buttons/',
+      { title: 'Save buttons', description: 'Save action guidance.' },
+    ],
+  ]);
+  const codex = toCodexMarkdown(document, relatedPages);
+  const website = toWebsiteMdx(document, relatedPages);
+
+  assert.match(
+    codex,
+    /https:\/\/eui\.elastic\.co\/storybook\/index\.html\?path=\/story\/navigation-euibutton--documentation/
+  );
+  assert.match(
+    codex,
+    /https:\/\/eui\.elastic\.co\/docs\/components\/button\/#api/
+  );
+  assert.doesNotMatch(codex, /eui-story|eui-api/);
+  assert.match(
+    website,
+    /<StorybookEmbed id="navigation-euibutton--documentation" label="Button playground" controls/
+  );
+  assert.match(
+    website,
+    /<TypeDocPropTable displayName="EuiButton" typeName="EuiButtonProps" \/>/
+  );
+  assert.match(website, /<RelatedGuidanceCards items=/);
+  assert.match(website, /^# Button$/m);
+  assert.match(website, /slug: "\/components\/button"/);
+});
+
+test('rejects unknown stories and broken relative links', () => {
+  const sourcePath = path.join(os.tmpdir(), 'button.docs.md');
+  const document = parseDocument(source);
+
+  assert.throws(
+    () =>
+      validateDocument({
+        ...document,
+        sourcePath,
+        storyIds: new Set(),
+      }),
+    /unknown Storybook story/
+  );
+
+  assert.throws(
+    () =>
+      validateDocument({
+        ...document,
+        body: `${document.body}\n[Missing](missing.md)`,
+        sourcePath,
+        storyIds: new Set(['navigation-euibutton--documentation']),
+      }),
+    /broken relative link/
+  );
+});
+
+test('generates Codex, website and agent-facing output', () => {
+  const fixtureRoot = createFixture();
+  generatePrototype({ repoRoot: fixtureRoot });
+
+  const codexPath = path.join(
+    fixtureRoot,
+    'docs-codex/generated/components/button.md'
+  );
+  const docsetPath = path.join(fixtureRoot, 'docs-codex/docset.yml');
+  const websitePath = path.join(
+    fixtureRoot,
+    'packages/website/docs/components/button.mdx'
+  );
+
+  assert.match(fs.readFileSync(codexPath, 'utf8'), /GENERATED FILE/);
+  assert.match(
+    fs.readFileSync(docsetPath, 'utf8'),
+    /- file: generated\/components\/button\.md/
+  );
+  assert.match(fs.readFileSync(websitePath, 'utf8'), /GENERATED FILE/);
+  for (const file of [
+    'packages/website/static/docs/components/button.md',
+    'packages/website/static/llms.txt',
+  ]) {
+    assert.ok(fs.existsSync(path.join(fixtureRoot, file)), file);
+  }
+});
+
+test('renders API props as Markdown tables', () => {
+  const markdown = renderApiMarkdown(createTypeIndex(typeDocProject), [
+    { displayName: 'EuiButton', typeName: 'EuiButtonProps' },
+  ]);
+
+  assert.match(markdown, /^### EuiButton$/m);
+  assert.match(markdown, /\| `color` \| `"primary" \\\| "danger"` \| No \|/);
+  assert.match(markdown, /\| `size` \| `string` \| Yes \| `m` \|/);
+  assert.match(markdown, /`<span>` or &lt;b> \\\| really/);
+});

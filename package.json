@@ -17,7 +17,9 @@
     "release": "node scripts/release",
     "release:prep": "bash scripts/release_prep.sh",
     "release:publish": "bash scripts/release_publish.sh",
-    "clean": "node scripts/clean.mjs"
+    "clean": "node scripts/clean.mjs",
+    "docs:prototype:generate": "node scripts/docs/export_codex.mjs",
+    "docs:prototype:test": "node --test scripts/docs/export_codex.test.mjs"
   },
   "repository": {
     "type": "git",

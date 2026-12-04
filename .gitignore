@@ -44,3 +44,9 @@ package.tgz
 
 # Release metadata directory
 .release
+
+# Generated from colocated *.docs.md by scripts/docs/export_codex.mjs
+/docs-codex/
+/packages/website/docs/components/button.mdx
+/packages/website/static/docs/
+/packages/website/static/llms.txt

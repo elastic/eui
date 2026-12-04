@@ -48,6 +48,24 @@ export const Playground: Story = {
 };
 disableStorybookControls(Playground, ['buttonRef']);
 
+export const Documentation: Story = {
+  ...Playground,
+  parameters: {
+    controls: {
+      include: [
+        'children',
+        'color',
+        'size',
+        'flush',
+        'iconType',
+        'iconSide',
+        'isDisabled',
+        'isLoading',
+      ],
+    },
+  },
+};
+
 /* VRT only */
 
 export const KitchenSink: Story = {
