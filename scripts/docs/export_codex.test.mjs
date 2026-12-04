@@ -12,7 +12,10 @@ import {
   generatePrototype,
   parseDocument,
   toCodexMarkdown,
+  toLlmsTxt,
+  toMarkdownTwin,
   toWebsiteMdx,
+  twinPath,
   validateDocument,
 } from './export_codex.mjs';
 
@@ -255,6 +258,21 @@ test('generates disposable Codex and website output and detects staleness', () =
     /- file: generated\/components\/button\.md/
   );
   assert.match(fs.readFileSync(websitePath, 'utf8'), /GENERATED FILE/);
+  const twin = fs.readFileSync(
+    path.join(fixtureRoot, 'packages/website/static/docs/components/button.md'),
+    'utf8'
+  );
+  assert.match(twin, /^type: component$/m);
+  assert.match(twin, /\| `color` \|/);
+  assert.doesNotMatch(twin, /eui-story|eui-api/);
+  const llms = fs.readFileSync(
+    path.join(fixtureRoot, 'packages/website/static/llms.txt'),
+    'utf8'
+  );
+  assert.match(
+    llms,
+    /- \[Button\]\(https:\/\/eui\.elastic\.co\/docs\/components\/button\.md\): Button guidance\./
+  );
   assert.doesNotThrow(() =>
     generatePrototype({ repoRoot: fixtureRoot, check: true })
   );
@@ -314,5 +332,21 @@ test('fails clearly when the TypeDoc JSON or a type is missing', () => {
   assert.throws(
     () => generatePrototype({ repoRoot: fixtureRoot }),
     /docs-types\.json not found/
+  );
+});
+
+test('builds the twin path and llms.txt from public_path', () => {
+  const document = parseDocument(source);
+  assert.equal(
+    twinPath(document.metadata),
+    'packages/website/static/docs/components/button.md'
+  );
+  const relatedPages = new Map([
+    ['/docs/patterns/save-buttons/', { title: 'Save buttons', description: 'x' }],
+  ]);
+  assert.match(toLlmsTxt([document]), /Coverage is partial/);
+  assert.match(
+    toMarkdownTwin(document, relatedPages),
+    /^url: https:\/\/eui\.elastic\.co\/docs\/components\/button\/$/m
   );
 });

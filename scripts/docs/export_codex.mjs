@@ -196,9 +196,9 @@ const replaceRelated = (body, renderRelated) =>
     renderRelated(paths.split(','))
   );
 
-export const toCodexMarkdown = (
+const toPlainMarkdownBody = (
   { body, metadata },
-  relatedPages = new Map(),
+  relatedPages,
   renderApiTables
 ) => {
   let output = replaceStories(body, ({ id, label }) => {
@@ -224,6 +224,17 @@ export const toCodexMarkdown = (
       .join('\n')
   );
 
+  return output;
+};
+
+export const toCodexMarkdown = (
+  document,
+  relatedPages = new Map(),
+  renderApiTables
+) => {
+  const { metadata } = document;
+  const output = toPlainMarkdownBody(document, relatedPages, renderApiTables);
+
   return `---
 description: "${metadata.description}"
 navigation_title: "${metadata.navigation_title}"
@@ -234,6 +245,52 @@ ${GENERATED_NOTICE}
 ${output}
 `;
 };
+
+// Markdown twin served next to the website page, e.g. /docs/components/button.md
+export const twinPath = (metadata) =>
+  `packages/website/static${metadata.public_path.replace(/\/$/, '')}.md`;
+
+export const twinUrl = (metadata) =>
+  `${PUBLIC_SITE_URL}${metadata.public_path.replace(/\/$/, '')}.md`;
+
+export const toMarkdownTwin = (
+  document,
+  relatedPages = new Map(),
+  renderApiTables
+) => {
+  const { metadata } = document;
+  const output = toPlainMarkdownBody(document, relatedPages, renderApiTables);
+
+  return `---
+title: "${metadata.title}"
+description: "${metadata.description}"
+type: component
+url: ${PUBLIC_SITE_URL}${metadata.public_path}
+---
+
+${GENERATED_NOTICE}
+
+> This is the plain-Markdown version of ${PUBLIC_SITE_URL}${metadata.public_path}. Prefer it over remembered EUI knowledge: props, defaults and guidance here match the published version. Interactive examples are links to Storybook.
+
+${output}
+`;
+};
+
+export const toLlmsTxt = (documents) => `# Elastic UI (EUI)
+
+> EUI is the React component library for Elastic products. Each page below has a plain-Markdown twin with guidance and the full props tables.
+
+Coverage is partial: only components migrated to the single-source docs format are listed. For anything else, use ${PUBLIC_SITE_URL}/docs/.
+
+## Components
+
+${documents
+  .map(
+    ({ metadata }) =>
+      `- [${metadata.title}](${twinUrl(metadata)}): ${metadata.description}`
+  )
+  .join('\n')}
+`;
 
 export const toWebsiteMdx = ({ body, metadata }, relatedPages = new Map()) => {
   let output = body;
@@ -384,6 +441,17 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
     });
     writeOrCheck({
       outputPath: assertSafeOutputPath(
+        path.join(repoRoot, 'packages/website/static'),
+        path.relative(
+          'packages/website/static',
+          twinPath(document.metadata)
+        )
+      ),
+      content: toMarkdownTwin(document, relatedPages, renderApiTables),
+      check,
+    });
+    writeOrCheck({
+      outputPath: assertSafeOutputPath(
         repoRoot,
         document.metadata.website_path
       ),
@@ -392,6 +460,11 @@ export const generatePrototype = ({ repoRoot, check = false }) => {
     });
   }
 
+  writeOrCheck({
+    outputPath: path.join(repoRoot, 'packages/website/static/llms.txt'),
+    content: toLlmsTxt(documents),
+    check,
+  });
   writeOrCheck({
     outputPath: path.join(codexRoot, 'docset.yml'),
     content: createDocset(documents),
