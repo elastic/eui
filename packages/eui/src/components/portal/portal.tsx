@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import {
+import React, {
   FunctionComponent,
   ReactNode,
   memo,
@@ -19,8 +19,8 @@ import {
 import { createPortal } from 'react-dom';
 
 import { EuiNestedThemeContext } from '../../services';
+import { EuiPortalBreakpointScope } from '../breakpoint_container/breakpoint_scope';
 import { usePropsWithComponentDefaults } from '../provider/component_defaults';
-
 const usePortalEffect =
   typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
@@ -115,7 +115,12 @@ export const EuiPortal: FunctionComponent<EuiPortalProps> = memo((_props) => {
     return null;
   }
 
-  return createPortal(children, portalNode);
+  return createPortal(
+    <EuiPortalBreakpointScope node={portalNode}>
+      {children}
+    </EuiPortalBreakpointScope>,
+    portalNode
+  );
 });
 
 EuiPortal.displayName = 'EuiPortal';
