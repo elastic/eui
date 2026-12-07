@@ -135,7 +135,7 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     });
   });
 
-  it('scopes children to the container, isolates memoized styles by mode, and ref-counts the body fallback', () => {
+  it('scopes children to the container, isolates memoized styles by mode, and injects the body fallback rule', () => {
     const { getByTestSubject, unmount } = render(
       <>
         <BreakpointProbe testId="outside" />
@@ -153,8 +153,10 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
       'data-eui-breakpoint-container'
     );
     expect(
-      document.head.querySelectorAll('[data-eui-breakpoint-body-fallback]')
-    ).toHaveLength(1);
+      Array.from(document.head.querySelectorAll('style'))
+        .map((el) => el.textContent)
+        .join('\n')
+    ).toContain('body{container:euiBreakpointContainer/inline-size;}');
 
     const outsideStyles =
       getByTestSubject('outside').getAttribute('data-styles')!;
@@ -192,8 +194,10 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
 
     unmount();
     expect(
-      document.head.querySelector('[data-eui-breakpoint-body-fallback]')
-    ).toBeNull();
+      Array.from(document.head.querySelectorAll('style'))
+        .map((el) => el.textContent)
+        .join('\n')
+    ).not.toContain('body{container:euiBreakpointContainer/inline-size;}');
   });
 
   it('scopes EuiBreakpointScope to the nearest ancestor container and re-measures window immediately when unscoped', () => {

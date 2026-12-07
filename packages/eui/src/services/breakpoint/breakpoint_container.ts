@@ -50,13 +50,8 @@ export const getEuiBreakpointContainer = (
  * `inline-size` container queries.
  */
 export const getContentInlineSize = (element: HTMLElement): number => {
-  const view = element.ownerDocument.defaultView;
-  if (!view) {
-    return element.clientWidth;
-  }
-
   const rect = element.getBoundingClientRect();
-  const computed = view.getComputedStyle(element);
+  const computed = element.ownerDocument.defaultView!.getComputedStyle(element);
   const borders =
     (parseFloat(computed.borderLeftWidth) || 0) +
     (parseFloat(computed.borderRightWidth) || 0);
@@ -110,39 +105,6 @@ export const observeInlineSize = (
     if (!elementListeners?.size) {
       listeners.delete(element);
       resizeObserver?.unobserve(element);
-    }
-  };
-};
-
-const bodyFallbackCounts = new WeakMap<
-  Document,
-  { count: number; styleElement: HTMLStyleElement }
->();
-
-/**
- * Reference-counts `body` as the fallback `euiBreakpointContainer` while any
- * `EuiBreakpointContainer` is mounted on `doc`, so styles computed above portals
- * (e.g. modals and flyouts) still match a container when portaled to `body`.
- */
-export const retainBodyBreakpointContainer = (doc: Document): (() => void) => {
-  let entry = bodyFallbackCounts.get(doc);
-  if (!entry) {
-    const styleElement = doc.createElement('style');
-    styleElement.setAttribute('data-eui-breakpoint-body-fallback', '');
-    styleElement.textContent = `body { container: ${EUI_BREAKPOINT_CONTAINER} / inline-size; }`;
-    doc.head.appendChild(styleElement);
-    entry = { count: 0, styleElement };
-    bodyFallbackCounts.set(doc, entry);
-  }
-  entry.count += 1;
-
-  return () => {
-    const current = bodyFallbackCounts.get(doc);
-    if (!current) return;
-    current.count -= 1;
-    if (current.count <= 0) {
-      current.styleElement.remove();
-      bodyFallbackCounts.delete(doc);
     }
   };
 };
