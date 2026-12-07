@@ -16,7 +16,9 @@ import {
   useCurrentEuiBreakpoint,
 } from '../../services/breakpoint';
 import { useEuiMemoizedStyles, UseEuiTheme } from '../../services/theme';
+import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
+import { useIsPushed } from '../flyout/hooks';
 import { _EuiPageBottomBar as EuiPageBottomBar } from '../page_template/bottom_bar/page_bottom_bar';
 import { EuiPortal } from '../portal';
 import { EuiBreakpointContainer } from './breakpoint_container';
@@ -135,6 +137,8 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     });
   });
 
+  shouldRenderCustomStyles(<EuiBreakpointContainer />);
+
   it('scopes children to the container, isolates memoized styles by mode, and injects the body fallback rule', () => {
     const { getByTestSubject, unmount } = render(
       <>
@@ -232,6 +236,32 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     expect(getByTestSubject('scoped').getAttribute('data-styles')).toContain(
       '@media only screen and (max-width: 767px)'
     );
+
+    const { getByTestSubject: getNestedViewport } = render(
+      <EuiBreakpointContainer data-test-subj="outer-for-null-scope">
+        <EuiBreakpointScope element={null}>
+          <BreakpointProbe testId="nested-null-scope" />
+        </EuiBreakpointScope>
+      </EuiBreakpointContainer>
+    );
+    mockElementWidth(getNestedViewport('outer-for-null-scope'), 640);
+    act(() => {
+      resizeCallbacks.forEach((cb) =>
+        cb(
+          [
+            {
+              target: getNestedViewport('outer-for-null-scope'),
+              contentBoxSize: [{ inlineSize: 640, blockSize: 400 }],
+            } as unknown as ResizeObserverEntry,
+          ],
+          {} as ResizeObserver
+        )
+      );
+    });
+    expect(getNestedViewport('nested-null-scope').textContent).toBe('xl');
+    expect(
+      getNestedViewport('nested-null-scope').getAttribute('data-styles')
+    ).toContain('@media only screen and (max-width: 767px)');
 
     hostContainer.remove();
     outsideTarget.remove();
@@ -339,5 +369,39 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
 
     targetContainer.remove();
     window.requestAnimationFrame = originalRaf;
+  });
+
+  it('keeps unscoped push flyouts on the viewport breakpoint inside a narrow container', () => {
+    const PushProbe = () => (
+      <span data-test-subj="push-probe">
+        {String(useIsPushed({ type: 'push' }))}
+      </span>
+    );
+
+    const { getByTestSubject } = render(
+      <EuiBreakpointContainer data-test-subj="narrow-app">
+        <BreakpointProbe testId="narrow-app-probe" />
+        <PushProbe />
+      </EuiBreakpointContainer>
+    );
+
+    const containerEl = getByTestSubject('narrow-app');
+    mockElementWidth(containerEl, 640);
+    act(() => {
+      resizeCallbacks.forEach((cb) =>
+        cb(
+          [
+            {
+              target: containerEl,
+              contentBoxSize: [{ inlineSize: 640, blockSize: 400 }],
+            } as unknown as ResizeObserverEntry,
+          ],
+          {} as ResizeObserver
+        )
+      );
+    });
+
+    expect(getByTestSubject('narrow-app-probe').textContent).toBe('s');
+    expect(getByTestSubject('push-probe').textContent).toBe('true');
   });
 });

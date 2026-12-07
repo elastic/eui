@@ -157,3 +157,94 @@ so that the calculation can be done on the right element.
   };
 ```
 </Demo>
+
+## Breakpoint containers <EuiBetaBadge size="s" label="Beta" color="accent" /> {#breakpoint-containers}
+
+`euiContainerQuery` lets an individual component query its own parent box. When an application shell has persistent sidebars, navigation panels, or push flyouts that narrow the main content region, wrapping that region in **EuiBreakpointContainer** switches EUI's responsive components (`EuiFlexGroup`, `EuiPageTemplate`, `EuiShowFor`), CSS breakpoint mixins (`euiBreakpoint`, `euiMinBreakpoint`, `euiMaxBreakpoint`), and JS breakpoint hooks (`useCurrentEuiBreakpoint`, `useIsWithinBreakpoints`) to measure the container width instead of the browser window.
+
+Elements outside **EuiBreakpointContainer** continue to resolve against the viewport (`@media` and `window.innerWidth`). Portals rendered via **EuiPortal** automatically re-scope to their target DOM node (`document.body` by default, or a nearer **EuiBreakpointContainer** when inserted inside one).
+
+:::note Inline-size containment
+**EuiBreakpointContainer** sets `container: euiBreakpointContainer / inline-size`, so its width must come from its parent layout (such as a block wrapper, grid track, or flex item) rather than shrinking to fit its children.
+:::
+
+<Demo isSourceOpen>
+  ```tsx
+  import React from 'react';
+  import {
+    EuiBreakpointContainer,
+    EuiFlexGroup,
+    EuiFlexItem,
+    EuiPanel,
+    EuiResizableContainer,
+    EuiSpacer,
+    EuiText,
+    useCurrentEuiBreakpoint,
+  } from '@elastic/eui';
+
+  const ContainerContent = () => {
+    const breakpoint = useCurrentEuiBreakpoint();
+    return (
+      <>
+        <EuiText size="s">
+          <p>
+            Active container breakpoint: <strong>{breakpoint}</strong>
+          </p>
+        </EuiText>
+        <EuiSpacer size="s" />
+        <EuiFlexGroup>
+          <EuiFlexItem>
+            <EuiPanel hasBorder>Stacks below m (768px)</EuiPanel>
+          </EuiFlexItem>
+          <EuiFlexItem>
+            <EuiPanel hasBorder>Second column</EuiPanel>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </>
+    );
+  };
+
+  export default () => (
+    <EuiResizableContainer style={{ minHeight: 220 }}>
+      {(EuiResizablePanel, EuiResizableButton) => (
+        <>
+          <EuiResizablePanel initialSize={70} minSize="280px">
+            <EuiBreakpointContainer>
+              <ContainerContent />
+            </EuiBreakpointContainer>
+          </EuiResizablePanel>
+          <EuiResizableButton />
+          <EuiResizablePanel initialSize={30} minSize="180px" color="subdued">
+            <EuiText size="s">
+              <p>Drag the divider to narrow the breakpoint container.</p>
+            </EuiText>
+          </EuiResizablePanel>
+        </>
+      )}
+    </EuiResizableContainer>
+  );
+  ```
+</Demo>
+
+### Nested React roots {#nested-react-roots}
+
+React context does not cross separate `createRoot` or `ReactDOM.render` calls. If an application mounts nested React roots inside an ancestor **EuiBreakpointContainer**, wrap the nested root's provider children with **EuiBreakpointScope** and pass the DOM element where that root is mounted:
+
+```tsx
+<EuiProvider>
+  <EuiBreakpointScope element={mountElement}>
+    <NestedApplication />
+  </EuiBreakpointScope>
+</EuiProvider>
+```
+
+`EuiBreakpointScope` resolves `element.closest('[data-eui-breakpoint-container]')` synchronously during render. Roots mounted inside a container follow that container, while roots mounted outside stay in viewport mode.
+
+## Props
+
+import breakpointContainerDocgen from '@elastic/eui-docgen/dist/components/breakpoint_container/breakpoint_container';
+import breakpointScopeDocgen from '@elastic/eui-docgen/dist/components/breakpoint_container/breakpoint_scope';
+
+<PropTable definition={breakpointContainerDocgen.EuiBreakpointContainer} />
+
+<PropTable definition={breakpointScopeDocgen.EuiBreakpointScope} />

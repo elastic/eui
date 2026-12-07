@@ -39,6 +39,9 @@ type CurrentEuiBreakpoint = _EuiThemeBreakpoint | undefined;
 export const CurrentEuiBreakpointContext =
   createContext<CurrentEuiBreakpoint>(undefined);
 
+export const ViewportEuiBreakpointContext =
+  createContext<CurrentEuiBreakpoint>(undefined);
+
 /**
  * Returns the current breakpoint based on window width.
  * Typically only called by the top-level `EuiProvider` (to reduce the number
@@ -46,7 +49,14 @@ export const CurrentEuiBreakpointContext =
  * nested `EuiThemeProvider` defines a `modify.breakpoint` override
  */
 export const CurrentEuiBreakpointProvider: FunctionComponent<
-  PropsWithChildren<{ reuseParentOnViewport?: boolean }>
+  PropsWithChildren<{
+    /**
+     * When this provider has no container and a parent breakpoint is available,
+     * reuse that breakpoint instead of adding a window resize listener.
+     * @default false
+     */
+    reuseParentOnViewport?: boolean;
+  }>
 > = ({ children, reuseParentOnViewport = false }) => {
   // Obtain the breakpoints map from the EUI theme
   const {
@@ -54,6 +64,7 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
   } = useEuiTheme();
   const container = useContext(EuiBreakpointContainerContext);
   const parentBreakpoint = useContext(CurrentEuiBreakpointContext);
+  const parentViewportBreakpoint = useContext(ViewportEuiBreakpointContext);
   const shouldReuseParent =
     reuseParentOnViewport &&
     container === null &&
@@ -111,9 +122,14 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
   const currentBreakpoint = shouldReuseParent
     ? parentBreakpoint
     : measuredBreakpoint;
+  const viewportBreakpoint = container
+    ? parentViewportBreakpoint
+    : currentBreakpoint;
   return (
-    <CurrentEuiBreakpointContext.Provider value={currentBreakpoint}>
-      {children}
-    </CurrentEuiBreakpointContext.Provider>
+    <ViewportEuiBreakpointContext.Provider value={viewportBreakpoint}>
+      <CurrentEuiBreakpointContext.Provider value={currentBreakpoint}>
+        {children}
+      </CurrentEuiBreakpointContext.Provider>
+    </ViewportEuiBreakpointContext.Provider>
   );
 };

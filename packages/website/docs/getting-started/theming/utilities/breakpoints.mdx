@@ -17,6 +17,10 @@ The sizing options correlate with the keys in `euiTheme.breakpoint`. The named b
 'xs': 0, // to 574
 ```
 
+:::tip Container-scoped breakpoints
+By default, EUI breakpoints measure the browser window. Wrap a layout region in [`EuiBreakpointContainer`](../../../utilities/container-queries.mdx#breakpoint-containers) (Beta) to resolve EUI breakpoint mixins, hooks, and responsive components (`EuiShowFor`, `EuiHideFor`, `EuiFlexGroup`) against that container's width instead. Note that the static `.eui-showFor--*` and `.eui-hideFor--*` utility classes below always use `@media` viewport queries.
+:::
+
 ## Show for
 
 The **EuiShowFor** wrapping utility component will not render its children **unless** the window width matches the range of one of the named breakpoints provided to the `sizes` prop.
