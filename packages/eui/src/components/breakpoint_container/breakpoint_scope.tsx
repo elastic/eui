@@ -36,6 +36,9 @@ const BreakpointScopeProviders: FunctionComponent<
   </EuiBreakpointContainerEnabledContext.Provider>
 );
 
+/**
+ * @beta
+ */
 export type EuiBreakpointScopeProps = PropsWithChildren<{
   /**
    * DOM element used to resolve the nearest ancestor `EuiBreakpointContainer`.
@@ -49,17 +52,22 @@ export type EuiBreakpointScopeProps = PropsWithChildren<{
  * Attaches a React subtree (such as a separate React root) to the nearest
  * ancestor `EuiBreakpointContainer` of `element` without rendering an extra DOM
  * node.
+ *
+ * @see {@link https://eui.elastic.co/docs/utilities/container-queries/#nested-react-roots|EuiBreakpointScope documentation}
+ * @beta
  */
 export const EuiBreakpointScope: FunctionComponent<EuiBreakpointScopeProps> = ({
   element,
   children,
 }) => {
+  const parentContainer = useContext(EuiBreakpointContainerContext);
   const container = element ? getEuiBreakpointContainer(element) : null;
 
   return (
     <BreakpointScopeProviders
       enabled={container !== null}
       container={container}
+      reuseParentOnViewport={parentContainer === null}
     >
       {children}
     </BreakpointScopeProviders>

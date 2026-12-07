@@ -105,6 +105,10 @@ export const observeInlineSize = (
     if (!elementListeners?.size) {
       listeners.delete(element);
       resizeObserver?.unobserve(element);
+      if (!listeners.size) {
+        resizeObserver?.disconnect();
+        resizeObserver = undefined;
+      }
     }
   };
 };

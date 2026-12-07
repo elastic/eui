@@ -41,6 +41,8 @@ export interface UseEuiTheme<T extends {} = {}> {
   /**
    * Whether EUI breakpoint mixins query the nearest `EuiBreakpointContainer`
    * instead of the viewport.
+   *
+   * @beta
    */
   breakpointContainer?: boolean;
 }

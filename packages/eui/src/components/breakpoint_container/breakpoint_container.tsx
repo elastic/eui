@@ -40,6 +40,9 @@ const bodyFallbackStyles = {
   body: { container: `${EUI_BREAKPOINT_CONTAINER} / inline-size` },
 };
 
+/**
+ * @beta
+ */
 export type EuiBreakpointContainerProps<
   TComponent extends ElementType = 'div'
 > = PropsWithChildren &
@@ -96,6 +99,13 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
   );
 };
 
+/**
+ * Makes an element an `euiBreakpointContainer` inline-size container and scopes
+ * descendant EUI CSS breakpoint mixins and JS breakpoint hooks to its width.
+ *
+ * @see {@link https://eui.elastic.co/docs/utilities/container-queries/#breakpoint-containers|EuiBreakpointContainer documentation}
+ * @beta
+ */
 export const EuiBreakpointContainer = forwardRef(
   EuiBreakpointContainerInternal
 ) as (<
