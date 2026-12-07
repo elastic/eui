@@ -24,6 +24,8 @@ import {
   EuiTitle,
 } from "@elastic/eui";
 
+const journeyKey = Symbol("journey");
+
 export default () => {
   const [isOpenFlyoutA, setIsOpenFlyoutA] = useState(false);
   const [isOpenFlyoutB, setIsOpenFlyoutB] = useState(false);
@@ -36,6 +38,7 @@ export default () => {
       {isOpenFlyoutA && (
         <EuiFlyout
           session="start"
+          historyKey={journeyKey}
           size="s"
           aria-labelledby="welcomeHeading"
           flyoutMenuProps={{ title: 'Flyout A' }}
@@ -62,6 +65,7 @@ export default () => {
       {isOpenFlyoutB && (
         <EuiFlyout
           session="start"
+          historyKey={journeyKey}
           size="m"
           aria-labelledby="flyoutBHeading"
           flyoutMenuProps={{ title: 'Flyout B' }}
@@ -76,7 +80,7 @@ export default () => {
           </EuiFlyoutHeader>
           <EuiFlyoutBody>
             <EuiText>
-              This is <strong>Flyout B</strong>. This flyout is also rendered with the <EuiCode>{'session="start"'}</EuiCode> prop added which creates a <strong>second flyout session</strong> and marks this flyout as main in that session.
+              This is <strong>Flyout B</strong>. This flyout is also rendered with the <EuiCode>{'session="start"'}</EuiCode> prop added which creates a <strong>second flyout session</strong> and marks this flyout as main in that session. Both flyouts pass the same <EuiCode>historyKey</EuiCode>, so their sessions share a history.
               <br /><br />
               <strong>Flyout A</strong> exists but is currently hidden since this one took precedence. You can jump back to it by clicking the <i>Back</i> button above if you'd like.
             </EuiText>
