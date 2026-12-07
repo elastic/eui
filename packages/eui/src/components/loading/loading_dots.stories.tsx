@@ -6,10 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiAvatar } from '../avatar';
+import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 import {
@@ -27,6 +28,11 @@ const meta: Meta<EuiLoadingDotsProps> = {
   title: 'Display/EuiLoadingDots',
   component: EuiLoadingDots,
   argTypes: {
+    'aria-label': {
+      control: 'text',
+      description:
+        'Accessible name while loading. Also used to announce completion and to name the settled logo, use this to say what is loading.',
+    },
     type: {
       control: 'radio',
       options: [...TYPES],
@@ -67,7 +73,47 @@ export const Settled: Story = {
   ),
 };
 
-export const Types: Story = {
+/**
+ * For testing with a screen reader. Toggling to finished should announce
+ * "Elastic agent finished" and "Loading finished" once each loader settles.
+ */
+export const IsLoading: Story = {
+  parameters: {
+    // for manual testing only (e.g. screen readers)
+    vrt: { skip: true },
+  },
+  render: function Render(args) {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+      <EuiFlexGroup direction="column" gutterSize="l" alignItems="flexStart">
+        <EuiFlexItem grow={false}>
+          <EuiButton onClick={() => setIsLoading((current) => !current)}>
+            {isLoading ? 'Finish loading' : 'Start loading'}
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexGroup alignItems="center" gutterSize="xl">
+          <EuiFlexItem grow={false}>
+            <EuiLoadingDots
+              {...args}
+              type="elastic"
+              aria-label="Elastic agent"
+              isLoading={isLoading}
+            />
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiLoadingDots {...args} type="default" isLoading={isLoading}>
+              <EuiAvatar name="Agent" initials="AG" color="#8144CC" />
+            </EuiLoadingDots>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiFlexGroup>
+    );
+  },
+};
+
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
   render: (args) => (
     <EuiFlexGroup direction="column" gutterSize="xl">
       <EuiFlexGroup alignItems="center" gutterSize="xl">

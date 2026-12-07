@@ -105,34 +105,100 @@ export default () => (
   <EuiFlexGroup direction="column" gutterSize="l">
     <EuiFlexGroup alignItems="center" gutterSize="l">
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots size="m" dotsDuration={3000} />
+        <EuiLoadingDots size="m" aria-label="Agent" dotsDuration={3000} />
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots size="l" dotsDuration={3000} />
+        <EuiLoadingDots size="l" aria-label="Agent" dotsDuration={3000} />
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots size="xl" dotsDuration={3000} />
+        <EuiLoadingDots size="xl" aria-label="Agent" dotsDuration={3000} />
       </EuiFlexItem>
     </EuiFlexGroup>
     <EuiFlexGroup alignItems="center" gutterSize="l">
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots type="default" size="m" dotsDuration={3000}>
+        <EuiLoadingDots
+          type="default"
+          size="m"
+          aria-label="Agent"
+          dotsDuration={3000}
+        >
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
         </EuiLoadingDots>
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots type="default" size="l" dotsDuration={3000}>
+        <EuiLoadingDots
+          type="default"
+          size="l"
+          aria-label="Agent"
+          dotsDuration={3000}
+        >
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
         </EuiLoadingDots>
       </EuiFlexItem>
       <EuiFlexItem grow={false}>
-        <EuiLoadingDots type="default" size="xl" dotsDuration={3000}>
+        <EuiLoadingDots
+          type="default"
+          size="xl"
+          aria-label="Agent"
+          dotsDuration={3000}
+        >
           <EuiAvatar name="Cat" imageUrl="https://picsum.photos/id/40/64" />
         </EuiLoadingDots>
       </EuiFlexItem>
     </EuiFlexGroup>
   </EuiFlexGroup>
 );
+```
+
+### Loading state
+
+While `isLoading` is true, the loader loops between the dot grid and its settled mark. When `isLoading` becomes false, it finishes the current phase and stays on the logo (`type="elastic"`) or the `children` (`type="default"`). `dotsDuration` sets how long the grid stays up on each loop which also determines the longest wait before the loader settles.
+
+:::accessibility Accessibility behavior
+
+- While loading, the loader is a `progressbar`. Its name is the `aria-label`, which defaults to "Loading". Set `aria-label` to say what is loading, for example "Agent".
+- When `isLoading` becomes false, screen readers announce "{`aria-label`} finished". Nothing is announced if the loader mounts already finished.
+- Once settled, the loader is no longer a `progressbar`. The `children` of `type="default"` are exposed like any other content, so give them an accessible name. The `elastic` logo is only exposed when you set `aria-label`.
+- With `prefers-reduced-motion: reduce`, the dots don't animate and the loader settles as soon as loading ends.
+
+:::
+
+```tsx interactive
+import React, { useState } from 'react';
+import {
+  EuiLoadingDots,
+  EuiAvatar,
+  EuiButton,
+  EuiFlexGroup,
+  EuiFlexItem,
+} from '@elastic/eui';
+
+export default () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  return (
+    <EuiFlexGroup alignItems="center" gutterSize="l">
+      <EuiFlexItem grow={false}>
+        <EuiButton onClick={() => setIsLoading((current) => !current)}>
+          {isLoading ? 'Finish loading' : 'Start loading'}
+        </EuiButton>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLoadingDots size="l" aria-label="Elastic agent" isLoading={isLoading} />
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLoadingDots
+          type="default"
+          size="l"
+          aria-label="Agent"
+          isLoading={isLoading}
+        >
+          <EuiAvatar name="Agent" />
+        </EuiLoadingDots>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  );
+};
 ```
 
 ## Props
