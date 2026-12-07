@@ -454,7 +454,7 @@ export const EuiFlyoutComponent = forwardRef(
       ? containerDimensions.width || container.clientWidth
       : undefined;
 
-    const isPushed = useIsPushed({
+    const computedIsPushed = useIsPushed({
       type,
       pushMinBreakpoint,
       containerWidth: containerReferenceWidth,
@@ -509,6 +509,28 @@ export const EuiFlyoutComponent = forwardRef(
     const isActiveManagedFlyout =
       currentSession?.mainFlyoutId === flyoutId ||
       currentSession?.childFlyoutId === flyoutId;
+
+    // Switching between push (rendered in place) and overlay (rendered in a
+    // portal) remounts the flyout's content. A flyout in a backgrounded session
+    // is off-screen, so it keeps the mode it had while active, and its content
+    // keeps its state, such as the open state of a main flyout it opened.
+    // Checked against the sessions because an unmanaged flyout nested in a
+    // managed one also sees `isInManagedContext`.
+    const isInBackgroundedSession =
+      !isActiveManagedFlyout &&
+      !!managerSessions?.some(
+        (session) =>
+          session.mainFlyoutId === flyoutId ||
+          session.childFlyoutId === flyoutId
+      );
+    const activeIsPushedRef = useRef(computedIsPushed);
+    if (!isInBackgroundedSession) {
+      activeIsPushedRef.current = computedIsPushed;
+    }
+    const isPushed = isInBackgroundedSession
+      ? activeIsPushedRef.current
+      : computedIsPushed;
+
     const currentZIndexRef = useRef(managerState?.currentZIndex ?? 0);
     const isChildLevel = getIsManagedChildFlyout(managerState, flyoutId);
 

@@ -167,5 +167,42 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
         expect(sessionMainIds()).toContain('outer');
       }
     );
+
+    // A nested main flyout puts the outer flyout's session in the background,
+    // so the outer flyout keeps push mode and its content isn't remounted.
+    it.each([
+      { name: 'shares its history group', nestedProps: {} },
+      {
+        name: 'has its own history group',
+        nestedProps: { historyKey: undefined },
+      },
+    ] as Array<{ name: string; nestedProps: NestedProps }>)(
+      'keeps a nested main flyout open when it $name',
+      async ({ nestedProps }) => {
+        const { container, getByTestSubject } = await openNestedThenNarrow(
+          nestedProps
+        );
+
+        // Pushed flyouts render in place. Overlay flyouts render in a portal.
+        expect(container.contains(getByTestSubject('outer'))).toBe(true);
+        expect(getByTestSubject('nested')).toBeInTheDocument();
+        expect(sessionMainIds()).toEqual(['outer', 'nested']);
+      }
+    );
+
+    it('switches the outer flyout to the current mode when it is active again', async () => {
+      const { container, getByTestSubject, queryByTestSubject } =
+        await openNestedThenNarrow();
+
+      // Below the breakpoint the nested flyout is an overlay, so Esc closes it.
+      await interact(async () => {
+        await userEvent.keyboard('{Escape}');
+      });
+      await flushCrossRoot();
+
+      expect(queryByTestSubject('nested')).not.toBeInTheDocument();
+      expect(sessionMainIds()).toEqual(['outer']);
+      expect(container.contains(getByTestSubject('outer'))).toBe(false);
+    });
   });
 });
