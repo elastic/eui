@@ -11,6 +11,7 @@ import React, { FunctionComponent, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { findElementBySelectorOrRef } from '../../../services';
 import { EuiBottomBar, EuiBottomBarProps } from '../../bottom_bar';
+import { EuiPortalBreakpointScope } from '../../breakpoint_container/breakpoint_scope';
 import { EuiPageSection, EuiPageSectionProps } from '../../page/page_section';
 import { _EuiPageRestrictWidth } from '../../page/_restrict_width';
 
@@ -69,6 +70,11 @@ export const _EuiPageBottomBar: FunctionComponent<_EuiPageBottomBarProps> = ({
   );
 
   return hasValidAnchor && parentNode.current
-    ? createPortal(bar, parentNode.current)
+    ? createPortal(
+        <EuiPortalBreakpointScope node={parentNode.current}>
+          {bar}
+        </EuiPortalBreakpointScope>,
+        parentNode.current
+      )
     : bar;
 };

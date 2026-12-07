@@ -15,6 +15,7 @@ import {
   COLOR_MODES_STANDARD,
 } from '@elastic/eui-theme-common';
 
+import { EuiBreakpointContainerEnabledContext } from '../breakpoint/breakpoint_container';
 import {
   EuiThemeContext,
   EuiModificationsContext,
@@ -37,6 +38,11 @@ export interface UseEuiTheme<T extends {} = {}> {
   colorMode: EuiThemeColorModeStandard;
   highContrastMode: EuiThemeHighContrastMode;
   modifications: EuiThemeModifications<T>;
+  /**
+   * Whether EUI breakpoint mixins query the nearest `EuiBreakpointContainer`
+   * instead of the viewport.
+   */
+  breakpointContainer?: boolean;
 }
 
 export const useEuiTheme = <T extends {} = {}>(): UseEuiTheme<T> => {
@@ -44,6 +50,7 @@ export const useEuiTheme = <T extends {} = {}>(): UseEuiTheme<T> => {
   const colorMode = useContext(EuiColorModeContext);
   const highContrastMode = useContext(EuiHighContrastModeContext);
   const modifications = useContext(EuiModificationsContext);
+  const breakpointContainer = useContext(EuiBreakpointContainerEnabledContext);
 
   const isFallback = theme === defaultComputedTheme;
   if (isFallback) {
@@ -56,8 +63,9 @@ export const useEuiTheme = <T extends {} = {}>(): UseEuiTheme<T> => {
       colorMode,
       highContrastMode,
       modifications: modifications as EuiThemeModifications<T>,
+      breakpointContainer,
     }),
-    [theme, colorMode, highContrastMode, modifications]
+    [theme, colorMode, highContrastMode, modifications, breakpointContainer]
   );
 
   return assembledTheme;

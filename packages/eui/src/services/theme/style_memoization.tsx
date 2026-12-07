@@ -23,24 +23,32 @@ import { emitEuiProviderWarning } from './warning';
 
 type StylesMap = Record<string, any>; // Typically an object of serialized css`` styles, but can have any amount of nesting, so it's not worth it to try and strictly type this
 type MemoizedStylesMap = WeakMap<Function, StylesMap>;
+type ModeMemoizedStylesMaps = {
+  viewport: MemoizedStylesMap;
+  container: MemoizedStylesMap;
+};
 
-export const EuiThemeMemoizedStylesContext = createContext<MemoizedStylesMap>(
-  new WeakMap()
-);
+const createModeMemoizedStylesMaps = (): ModeMemoizedStylesMaps => ({
+  viewport: new WeakMap(),
+  container: new WeakMap(),
+});
+
+export const EuiThemeMemoizedStylesContext =
+  createContext<ModeMemoizedStylesMaps>(createModeMemoizedStylesMaps());
 
 export const EuiThemeMemoizedStylesProvider: FunctionComponent<
   PropsWithChildren
 > = ({ children }) => {
   // Note: we *should not* use `useMemo` instead of `useState` here, as useMemo is not guaranteed
   // and its cache can get thrown away by React (https://react.dev/reference/react/useMemo#caveats)
-  const [componentStyles, rerenderStyles] = useState<MemoizedStylesMap>(
-    new WeakMap()
+  const [componentStyles, rerenderStyles] = useState<ModeMemoizedStylesMaps>(
+    createModeMemoizedStylesMaps
   );
 
-  // On theme update, wipe the map, which causes the below hook to recompute all styles
+  // On theme update, wipe the maps, which causes the below hook to recompute all styles
   const { euiTheme } = useEuiTheme();
   useUpdateEffect(() => {
-    rerenderStyles(new WeakMap());
+    rerenderStyles(createModeMemoizedStylesMaps());
   }, [euiTheme]);
 
   return (
@@ -57,7 +65,7 @@ export const EuiThemeMemoizedStylesProvider: FunctionComponent<
  */
 const getMemoizedStyles = (
   stylesGenerator: Function,
-  stylesMap: MemoizedStylesMap,
+  stylesMaps: ModeMemoizedStylesMaps,
   euiThemeContext: UseEuiTheme
 ) => {
   if (!stylesGenerator.name) {
@@ -65,6 +73,9 @@ const getMemoizedStyles = (
       'Styles are memoized per function. Your style functions must be statically defined in order to not create a new map entry every rerender.'
     );
   }
+  const stylesMap = euiThemeContext.breakpointContainer
+    ? stylesMaps.container
+    : stylesMaps.viewport;
   const existingStyles = stylesMap.get(stylesGenerator);
   if (existingStyles) {
     return existingStyles;

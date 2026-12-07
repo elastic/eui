@@ -14,6 +14,7 @@ export {
   EuiColorModeContext,
   EuiHighContrastModeContext,
 } from './context';
+export { EuiEmotionThemeProvider } from './emotion';
 export type { UseEuiTheme, WithEuiThemeProps } from './hooks';
 export {
   useEuiTheme,
