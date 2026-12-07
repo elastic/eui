@@ -14,7 +14,7 @@ import {
   EuiBreakpointContainerEnabledContext,
   getEuiBreakpointContainer,
 } from '../../services/breakpoint';
-import { EuiEmotionThemeProvider } from '../../services/theme';
+import { EuiEmotionThemeProvider } from '../../services/theme/emotion';
 
 const BreakpointScopeProviders: FunctionComponent<
   PropsWithChildren<{

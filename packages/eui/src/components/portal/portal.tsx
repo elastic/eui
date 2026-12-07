@@ -21,6 +21,7 @@ import { createPortal } from 'react-dom';
 import { EuiNestedThemeContext } from '../../services';
 import { EuiPortalBreakpointScope } from '../breakpoint_container/breakpoint_scope';
 import { usePropsWithComponentDefaults } from '../provider/component_defaults';
+
 const usePortalEffect =
   typeof document === 'undefined' ? useEffect : useLayoutEffect;
 

@@ -16,11 +16,10 @@ import React, {
   ReactElement,
   Ref,
   useContext,
-  useEffect,
-  useLayoutEffect,
   useMemo,
   useState,
 } from 'react';
+import { Global } from '@emotion/react';
 import classNames from 'classnames';
 
 import { euiContainerCSS } from '../../global_styling/mixins/_container_query';
@@ -28,19 +27,18 @@ import {
   EUI_BREAKPOINT_CONTAINER,
   EUI_BREAKPOINT_CONTAINER_ATTRIBUTE,
   EuiBreakpointContainerContext,
-  retainBodyBreakpointContainer,
 } from '../../services/breakpoint';
 import { useCombinedRefs } from '../../services';
 import { CommonProps } from '../common';
 import { BreakpointScopeProviders } from './breakpoint_scope';
 
-const useIsomorphicLayoutEffect =
-  typeof document === 'undefined' ? useEffect : useLayoutEffect;
-
 const breakpointContainerCSS = euiContainerCSS(
   'inline-size',
   EUI_BREAKPOINT_CONTAINER
 );
+const bodyFallbackStyles = {
+  body: { container: `${EUI_BREAKPOINT_CONTAINER} / inline-size` },
+};
 
 export type EuiBreakpointContainerProps<
   TComponent extends ElementType = 'div'
@@ -76,14 +74,6 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
   );
   const combinedRef = useCombinedRefs(refs);
 
-  useIsomorphicLayoutEffect(() => {
-    const doc = containerElement?.ownerDocument;
-    if (!doc) {
-      return;
-    }
-    return retainBodyBreakpointContainer(doc);
-  }, [containerElement]);
-
   const classes = classNames('euiBreakpointContainer', className);
   const Component = component as FunctionComponent<CommonProps & typeof rest>;
 
@@ -95,6 +85,7 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
       className={classes}
       css={breakpointContainerCSS}
     >
+      <Global styles={bodyFallbackStyles} />
       <BreakpointScopeProviders
         enabled={true}
         container={containerElement ?? parentContainer}
