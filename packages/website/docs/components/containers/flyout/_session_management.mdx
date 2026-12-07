@@ -450,6 +450,28 @@ the style of the flyout background to shaded ([`colors.backgroundBaseSubdued`](.
 
 On smaller screens, child flyouts stack above the parent.
 
+##### Main flyouts inside another flyout
+
+A push flyout renders in place in the DOM. If you render a push main flyout (`session="start"`), or a push `session="never"` flyout, inside another flyout's children, it is positioned against the outer flyout instead of the window. It appears in the wrong place, and it moves off-screen with the outer flyout when the outer session goes to the background.
+
+Wrap the nested flyout in [EuiPortal](../../../utilities/portal.mdx) so it renders at the end of `document.body`:
+
+```tsx
+<EuiFlyout session="start" type="push" flyoutMenuProps={{ title: 'Alert overview' }} onClose={closeOverview}>
+  <EuiFlyoutBody>
+    {isDetailOpen && (
+      <EuiPortal>
+        <EuiFlyout session="start" type="push" flyoutMenuProps={{ title: 'Alert detail' }} onClose={closeDetail}>
+          <EuiFlyoutBody>…</EuiFlyoutBody>
+        </EuiFlyout>
+      </EuiPortal>
+    )}
+  </EuiFlyoutBody>
+</EuiFlyout>
+```
+
+A push flyout in a container narrower than `pushMinBreakpoint` renders as an overlay, so the problem only shows on wider screens. Overlay flyouts and child flyouts always render in a portal and don't need the wrapper.
+
 #### Accessibility
 
 Parent and child flyouts are treated as a single modal unit for accessibility.
