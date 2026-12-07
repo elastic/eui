@@ -12,17 +12,21 @@ import React, {
   HTMLAttributes,
   ReactNode,
   useEffect,
+  useMemo,
   useRef,
   useState,
 } from 'react';
 import classNames from 'classnames';
 
-import { useEuiMemoizedStyles, useEuiTheme } from '../../services';
+import { useEuiMemoizedStyles, useEuiTheme, UseEuiTheme } from '../../services';
+import { EuiLiveAnnouncer } from '../accessibility';
 import { CommonProps } from '../common';
+import { useEuiI18n } from '../i18n';
+import { useWindowMediaMatcher } from '../provider/system_defaults/match_media_hook';
 import { icon as EuiIconLogoElastic } from '../icon/assets/logo_elastic';
 
 import { useLoadingAriaLabel } from './_loading_strings';
-import { euiLoadingDotsStyles } from './loading_dots.styles';
+import { euiLoadingDotsStyles, VIEW_BOX_SIZE } from './loading_dots.styles';
 
 export const TYPES = ['elastic', 'default'] as const;
 export type EuiLoadingDotsType = (typeof TYPES)[number];
@@ -33,7 +37,7 @@ export type EuiLoadingDotsSize = (typeof SIZES)[number];
 type LoadingDotsPhase = 'dots' | 'settled';
 
 export type EuiLoadingDotsProps = CommonProps &
-  Omit<HTMLAttributes<HTMLSpanElement>, 'children'> & {
+  Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     /**
      * `elastic` morphs the dot grid into the Elastic logo.
      * `default` swaps the same grid with `children`.
@@ -47,10 +51,12 @@ export type EuiLoadingDotsProps = CommonProps &
      * While loading, the indicator loops. It starts on the dot grid, morphs
      * to the settled mark, then returns to the dots.
      * When loading ends, it finishes from the dots and stays on the settled mark.
+     * Screen readers are told when it finishes.
      */
     isLoading?: boolean;
     /**
-     * How long the dot grid stays up on each loop, in milliseconds.
+     * How long the dot grid stays up on each loop, in milliseconds. It is also
+     * the longest wait before the loader settles once loading ends.
      * Defaults to `slow` × 4.
      */
     dotsDuration?: number;
@@ -58,8 +64,20 @@ export type EuiLoadingDotsProps = CommonProps &
      * Settled content for `type="default"`, usually an avatar.
      * It is sized to the loader, so the avatar and the dot grid match.
      * `type="elastic"` settles on the Elastic logo and ignores `children`.
+     *
+     * While loading, `children` are hidden from assistive technology. Once
+     * settled, the loader is no longer a `progressbar` and `children` are
+     * exposed like any other content.
      */
     children?: ReactNode;
+    /**
+     * Accessible name of the `progressbar` while loading. It is also used to
+     * announce completion ("Agent finished") and, for `type="elastic"`, to
+     * name the settled logo. Without it, the settled logo is hidden.
+     * Use it to identify what is loading or who it belongs to.
+     * @default Loading
+     */
+    'aria-label'?: string;
   };
 
 const GRID_COLUMNS = 4;
@@ -67,7 +85,8 @@ const GRID_STEP = 10;
 const DOT_RADIUS = 2.5;
 const CORNER_CELLS = new Set([0, 3, 12, 15]);
 
-// Same colors and order as the paths in `logoElastic`. Centers are in its 32 viewBox.
+// Same colors and order as the paths in `logoElastic`. Centers are in its viewBox.
+// The icon is generated, so keep them in sync manually.
 const LOGO_PIECES = [
   { color: '#0B64DD', center: [25.49, 16.77], cell: 11 },
   { color: '#9ADC30', center: [23.88, 24.86], cell: 10 },
@@ -78,23 +97,57 @@ const LOGO_PIECES = [
 ] as const;
 
 type LoadingDotStyle = CSSProperties & {
-  '--pc'?: string;
-  '--pk'?: number;
-  '--dx'?: number;
-  '--dy'?: number;
-  '--din'?: string;
-  '--dout'?: string;
+  // Logo dots only: color and index of the logo piece the dot becomes, and
+  // the offset from the dot to the center of that piece
+  '--euiLoadingDotsLogoColor'?: string;
+  '--euiLoadingDotsLogoIndex'?: number;
+  '--euiLoadingDotsLogoOffsetX'?: number;
+  '--euiLoadingDotsLogoOffsetY'?: number;
+  // Twinkle: color, duration and (negative) delay
+  '--euiLoadingDotsTwinkleColor'?: string;
+  '--euiLoadingDotsTwinkleDuration'?: string;
+  '--euiLoadingDotsTwinkleDelay'?: string;
 };
 
 type LoadingDot = {
   cell: number;
+  isCenter: boolean;
   cx: number;
   cy: number;
   isLeaf: boolean;
   style: LoadingDotStyle;
 };
 
-const buildDots = (): LoadingDot[] => {
+// Deterministic 0–1 value per cell, so the twinkle looks random but renders
+// the same on every mount (SSR, snapshots and visual tests stay stable).
+// Classic fract(sin(n * a) * b) hash. The constants have no special meaning,
+// any large non-round pair works.
+const seeded = (n: number) => {
+  const x = Math.sin(n * 12.9898) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+type Animation = UseEuiTheme['euiTheme']['animation'];
+
+// By default the grid shows for ~1.4s per loop and the animation restarts each
+// time, so the opening blips are what you see. The delay seed (254) is picked
+// so inside and outside dots alternate there.
+const getTwinkleStyle = (
+  cell: number,
+  color: string,
+  animation: Animation
+): LoadingDotStyle => ({
+  '--euiLoadingDotsTwinkleColor': color,
+  '--euiLoadingDotsTwinkleDuration': `calc(${animation.extraSlow} * ${(
+    2.4 +
+    seeded(cell) * 5.2
+  ).toFixed(2)})`,
+  '--euiLoadingDotsTwinkleDelay': `calc(${animation.extraSlow} * -${(
+    seeded(cell + 254) * 8
+  ).toFixed(2)})`,
+});
+
+const buildDots = (animation: Animation): LoadingDot[] => {
   const dots: LoadingDot[] = [];
 
   for (let cell = 0; cell < GRID_COLUMNS * GRID_COLUMNS; cell++) {
@@ -106,6 +159,7 @@ const buildDots = (): LoadingDot[] => {
     const row = Math.floor(cell / GRID_COLUMNS);
     const cx = 1 + GRID_STEP * column;
     const cy = 1 + GRID_STEP * row;
+    const isCenter = column > 0 && column < 3 && row > 0 && row < 3;
     const pieceIndex = LOGO_PIECES.findIndex((piece) => piece.cell === cell);
 
     if (pieceIndex >= 0) {
@@ -113,221 +167,91 @@ const buildDots = (): LoadingDot[] => {
 
       dots.push({
         cell,
+        isCenter,
         cx,
         cy,
         isLeaf: true,
         style: {
-          '--pc': piece.color,
-          '--pk': pieceIndex,
-          '--dx': Number((piece.center[0] - cx).toFixed(2)),
-          '--dy': Number((piece.center[1] - cy).toFixed(2)),
+          '--euiLoadingDotsLogoColor': piece.color,
+          '--euiLoadingDotsLogoIndex': pieceIndex,
+          '--euiLoadingDotsLogoOffsetX': Number(
+            (piece.center[0] - cx).toFixed(2)
+          ),
+          '--euiLoadingDotsLogoOffsetY': Number(
+            (piece.center[1] - cy).toFixed(2)
+          ),
+          ...getTwinkleStyle(cell, piece.color, animation),
         },
       });
       continue;
     }
 
-    const distance = Math.hypot(20 * column - 30, 20 * row - 30);
-
     dots.push({
       cell,
+      isCenter,
       cx,
       cy,
       isLeaf: false,
-      style: {
-        '--din': `calc(var(--loadingDotsSpeedSlow) + ${distance.toFixed(
-          2
-        )} * var(--loadingDotsSpeedExtraFast) / 20)`,
-        '--dout': `calc(${(44 - distance).toFixed(
-          2
-        )} * var(--loadingDotsSpeedExtraFast) / 22)`,
-      },
+      style: getTwinkleStyle(
+        cell,
+        LOGO_PIECES[Math.floor(seeded(cell + 60) * LOGO_PIECES.length)].color,
+        animation
+      ),
     });
   }
 
   return dots;
 };
 
-const DOTS = buildDots();
-
 const toMs = (duration: string | number | undefined, fallback: number) => {
   const value = parseFloat(String(duration));
   return Number.isFinite(value) ? value : fallback;
 };
 
-const asHex = (color: string) =>
-  /^#[0-9a-f]{6}$/i.test(color) ? color : '#D3DAE6';
-
-const mixColors = (from: string, to: string, amount: number) => {
-  const channels = (hex: string) => {
-    const value = parseInt(hex.slice(1), 16);
-    return [(value >> 16) & 255, (value >> 8) & 255, value & 255];
-  };
-  const start = channels(from);
-  const end = channels(to);
-
-  return `#${start
-    .map((channel, index) =>
-      Math.round(channel + (end[index] - channel) * amount)
-        .toString(16)
-        .padStart(2, '0')
-    )
-    .join('')}`;
-};
-
-const mixAmount = (roll: number) =>
-  roll < 0.35 ? 1 : roll < 0.75 ? 0.72 : 0.45;
-
-/**
- * Same twinkle for both types. Elastic lights logo colors. Default lights gray.
- * Logo-piece dots start lit, then random dots blink one or two at a time.
- */
-const useDotTwinkle = (active: boolean, type: EuiLoadingDotsType) => {
-  const { euiTheme } = useEuiTheme();
-  const restColor = asHex(String(euiTheme.colors.borderBasePlain));
-  const grayColor = asHex(String(euiTheme.colors.textSubdued));
-  const extraFast = toMs(euiTheme.animation.extraFast, 90);
-  const fast = toMs(euiTheme.animation.fast, 150);
-  const normal = toMs(euiTheme.animation.normal, 250);
-  const slow = toMs(euiTheme.animation.slow, 350);
-  const extraSlow = toMs(euiTheme.animation.extraSlow, 500);
-  const [lit, setLit] = useState<Record<number, string>>({});
-
-  useEffect(() => {
-    if (!active) {
-      setLit({});
-      return;
-    }
-
-    const slowDown = window.matchMedia('(prefers-reduced-motion: reduce)')
-      .matches
-      ? 1.6
-      : 1;
-    const timers: number[] = [];
-    const later = (fn: () => void, ms: number) => {
-      timers.push(window.setTimeout(fn, ms));
-    };
-    const current: Record<number, string> = {};
-    const recent: number[] = [];
-    const commit = () => setLit({ ...current });
-    const release = (cell: number) => {
-      delete current[cell];
-      commit();
-    };
-    const pickColor = () => {
-      const roll = Math.random();
-      const target =
-        type === 'elastic'
-          ? LOGO_PIECES[Math.floor(Math.random() * LOGO_PIECES.length)].color
-          : grayColor;
-
-      return mixColors(restColor, target, mixAmount(roll));
-    };
-
-    LOGO_PIECES.forEach(({ cell, color }) => {
-      current[cell] = type === 'elastic' ? color : grayColor;
-      later(() => release(cell), normal * 5);
-    });
-    commit();
-
-    const tick = () => {
-      const roll = Math.random();
-      const picks = roll < 0.12 ? 0 : roll < 0.82 ? 1 : 2;
-
-      for (let pick = 0; pick < picks; pick++) {
-        const free: number[] = [];
-
-        for (let cell = 0; cell < GRID_COLUMNS * GRID_COLUMNS; cell++) {
-          if (
-            !CORNER_CELLS.has(cell) &&
-            current[cell] == null &&
-            !recent.includes(cell)
-          ) {
-            free.push(cell);
-          }
-        }
-
-        if (!free.length) {
-          break;
-        }
-
-        const cell = free[Math.floor(Math.random() * free.length)];
-        current[cell] = pickColor();
-        recent.push(cell);
-        if (recent.length > 8) {
-          recent.shift();
-        }
-        later(() => release(cell), slow + Math.random() * fast);
-      }
-
-      commit();
-      later(tick, extraFast * slowDown * (0.7 + Math.random() * 0.6));
-    };
-
-    later(tick, extraSlow + normal + extraFast);
-
-    return () => {
-      timers.forEach((timerId) => window.clearTimeout(timerId));
-    };
-  }, [
-    active,
-    extraFast,
-    extraSlow,
-    fast,
-    grayColor,
-    normal,
-    restColor,
-    slow,
-    type,
-  ]);
-
-  return lit;
-};
-
 /**
  * Starts on the dot grid. While loading, loops grid → settled mark → grid.
- * When loading ends during the grid, waits out the minimum grid time, then
- * morphs to the settled mark and stays there.
+ * When loading ends, the current phase still runs out its hold time, then it
+ * settles on the mark and stays there.
  */
 const useLoadingDotsPhase = (
   isLoading: boolean,
   dotsDuration?: number
 ): LoadingDotsPhase => {
   const { euiTheme } = useEuiTheme();
-  const dotsHoldMs = dotsDuration ?? toMs(euiTheme.animation.slow, 350) * 4;
   const settledHoldMs = toMs(euiTheme.animation.slow, 350) * 4;
+  const dotsHoldMs = dotsDuration ?? settledHoldMs;
+  const reducedMotion = useWindowMediaMatcher(
+    '(prefers-reduced-motion: reduce)'
+  );
+  // Always starts on `dots` so the first client render matches the server HTML
   const [phase, setPhase] = useState<LoadingDotsPhase>('dots');
-  const phaseStartedAt = useRef(Date.now());
+
+  // Read at timeout time, so the timer isn't restarted when `isLoading` flips
+  const isLoadingRef = useRef(isLoading);
+  isLoadingRef.current = isLoading;
 
   useEffect(() => {
-    phaseStartedAt.current = Date.now();
-  }, [phase]);
-
-  useEffect(() => {
-    const reducedMotion = window.matchMedia(
-      '(prefers-reduced-motion: reduce)'
-    ).matches;
-
     if (reducedMotion) {
       setPhase(isLoading ? 'dots' : 'settled');
-      return;
+    } else if (isLoading) {
+      // (Re)starting while settled goes straight back to the dot grid
+      setPhase((current) => (current === 'settled' ? 'dots' : current));
     }
+  }, [isLoading, reducedMotion]);
 
-    if (!isLoading && phase === 'settled') {
-      return;
-    }
+  useEffect(() => {
+    if (reducedMotion) return;
 
-    const elapsed = Date.now() - phaseStartedAt.current;
-    const hold = !isLoading || phase === 'dots' ? dotsHoldMs : settledHoldMs;
-    const nextPhase: LoadingDotsPhase =
-      !isLoading || phase === 'dots' ? 'settled' : 'dots';
-    const timeoutId = window.setTimeout(() => {
-      setPhase(nextPhase);
-    }, Math.max(0, hold - elapsed));
+    const timeoutId = window.setTimeout(
+      () =>
+        setPhase((current) =>
+          current === 'dots' || !isLoadingRef.current ? 'settled' : 'dots'
+        ),
+      phase === 'dots' ? dotsHoldMs : settledHoldMs
+    );
 
-    return () => {
-      window.clearTimeout(timeoutId);
-    };
-  }, [dotsHoldMs, isLoading, phase, settledHoldMs]);
+    return () => window.clearTimeout(timeoutId);
+  }, [reducedMotion, phase, dotsHoldMs, settledHoldMs]);
 
   return phase;
 };
@@ -347,10 +271,55 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   'aria-label': ariaLabel,
   ...rest
 }) => {
-  const styles = useEuiMemoizedStyles(euiLoadingDotsStyles);
+  const { euiTheme } = useEuiTheme();
+  const dotList = useMemo(
+    () => buildDots(euiTheme.animation),
+    [euiTheme.animation]
+  );
   const phase = useLoadingDotsPhase(isLoading, dotsDuration);
-  const lit = useDotTwinkle(phase === 'dots', type);
   const defaultLabel = useLoadingAriaLabel();
+  const finishedLabel = useEuiI18n(
+    'euiLoadingDots.finished',
+    '{label} finished',
+    { label: ariaLabel || defaultLabel }
+  );
+  const styles = useEuiMemoizedStyles(euiLoadingDotsStyles);
+
+  // once settled the element isn't a progressbar anymore
+  const isDotPhase = phase === 'dots';
+  const isSettled = !isLoading && !isDotPhase;
+  const isLogoType = type === 'elastic';
+
+  // Announced when loading ends, never when it mounts already finished
+  const hasLoadedRef = useRef(isLoading);
+  if (isLoading) hasLoadedRef.current = true;
+  const announcement = !isLoading && hasLoadedRef.current ? finishedLabel : '';
+
+  const progressbarProps = !isSettled && {
+    role: 'progressbar',
+    'aria-label': ariaLabel || defaultLabel,
+  };
+
+  // The settled logo is only exposed when it has a name
+  const logoProps =
+    isSettled && ariaLabel
+      ? { role: 'img', 'aria-label': ariaLabel }
+      : { 'aria-hidden': true };
+  const cssStyles = [styles.euiLoadingDots, styles[size]];
+  const getDotCssStyles = (dot: LoadingDot) => [
+    styles.dot.dot,
+    isLogoType ? styles.dot.elastic : styles.dot.default,
+    isLogoType && dot.isLeaf && styles.dot.leaf,
+    dot.isCenter && styles.dot.center,
+  ];
+  const contentCssStyles = [
+    styles.layer.layer,
+    isDotPhase && styles.layer.hidden,
+  ];
+  const dotLayerCssStyles = [
+    styles.layer.layer,
+    !isDotPhase && styles.layer.hidden,
+  ];
   const classes = classNames(
     'euiLoadingDots',
     `euiLoadingDots--${type}`,
@@ -360,73 +329,60 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   const dots = (
     <svg
       className="euiLoadingDots__dots"
-      viewBox="0 0 32 32"
+      viewBox={`0 0 ${VIEW_BOX_SIZE} ${VIEW_BOX_SIZE}`}
       width="100%"
       height="100%"
       aria-hidden={true}
       focusable="false"
     >
-      {DOTS.map((dot) => {
-        const color = lit[dot.cell];
-
-        return (
-          <circle
-            key={dot.cell}
-            className={classNames('euiLoadingDots__dot', {
-              'euiLoadingDots__dot--leaf': type === 'elastic' && dot.isLeaf,
-            })}
-            cx={dot.cx}
-            cy={dot.cy}
-            r={DOT_RADIUS}
-            data-lit={color ? true : undefined}
-            style={color ? { ...dot.style, fill: color } : dot.style}
-          />
-        );
-      })}
+      {dotList.map((dot) => (
+        <circle
+          key={dot.cell}
+          className="euiLoadingDots__dot"
+          css={getDotCssStyles(dot)}
+          cx={dot.cx}
+          cy={dot.cy}
+          r={DOT_RADIUS}
+          style={dot.style}
+        />
+      ))}
     </svg>
   );
 
   return (
-    <span
-      className={classes}
-      css={[styles.euiLoadingDots, styles[size]]}
-      data-state={phase}
-      role={isLoading ? 'progressbar' : undefined}
-      aria-label={isLoading ? ariaLabel || defaultLabel : undefined}
-      aria-hidden={type === 'elastic' && !isLoading ? true : undefined}
-      {...rest}
-    >
-      {type === 'elastic' ? (
-        <>
-          <EuiIconLogoElastic
-            className="euiLoadingDots__logo"
-            width="100%"
-            height="100%"
-            aria-hidden={true}
-            focusable={false}
-          />
-          {dots}
-        </>
-      ) : (
-        <>
-          <span
-            className={classNames('euiLoadingDots__layer', {
-              'euiLoadingDots__layer--hidden': phase === 'dots',
-            })}
-            aria-hidden={isLoading || phase === 'dots' ? true : undefined}
-          >
-            {children}
-          </span>
-          <span
-            className={classNames('euiLoadingDots__layer', {
-              'euiLoadingDots__layer--hidden': phase === 'settled',
-            })}
-            aria-hidden={true}
-          >
+    <div className={classes} css={cssStyles} data-state={phase} {...rest}>
+      <span className="euiLoadingDots__progress" {...progressbarProps}>
+        {isLogoType ? (
+          <>
+            <EuiIconLogoElastic
+              className="euiLoadingDots__logo"
+              width="100%"
+              height="100%"
+              focusable={false}
+              {...logoProps}
+            />
             {dots}
-          </span>
-        </>
-      )}
-    </span>
+          </>
+        ) : (
+          <>
+            <span
+              className="euiLoadingDots__content"
+              css={contentCssStyles}
+              aria-hidden={isSettled ? undefined : true}
+            >
+              {children}
+            </span>
+            <span
+              className="euiLoadingDots__dots"
+              css={dotLayerCssStyles}
+              aria-hidden={true}
+            >
+              {dots}
+            </span>
+          </>
+        )}
+      </span>
+      <EuiLiveAnnouncer>{announcement}</EuiLiveAnnouncer>
+    </div>
   );
 };

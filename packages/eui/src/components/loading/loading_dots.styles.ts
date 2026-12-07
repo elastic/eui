@@ -6,31 +6,96 @@
  * Side Public License, v 1.
  */
 
-import { css } from '@emotion/react';
+import { css, keyframes } from '@emotion/react';
 
-import { euiCanAnimate, logicalSizeCSS } from '../../global_styling';
 import { UseEuiTheme } from '../../services';
+import {
+  euiCanAnimate,
+  logicalSizeCSS,
+  mathWithUnits,
+} from '../../global_styling';
+import { highContrastModeStyles } from '../../global_styling/functions/high_contrast';
+
+// Each dot blips once per loop, with its own color, duration and offset
+// Only runs on the dot grid.
+const twinkle = keyframes`
+  0%,
+  68%,
+  100% {
+    fill: var(--euiLoadingDotsColor);
+    stroke: var(--euiLoadingDotsStroke, transparent);
+  }
+
+  76%,
+  84% {
+    fill: var(--euiLoadingDotsTwinkleFill);
+    stroke: transparent;
+  }
+`;
+
+// Same blip twice per cycle, for the 4 middle dots (`isCenter`), so the middle
+// of the grid doesn't sit unlit for too long.
+const twinkleTwice = keyframes`
+  0%,
+  18%,
+  50%,
+  68%,
+  100% {
+    fill: var(--euiLoadingDotsColor);
+    stroke: var(--euiLoadingDotsStroke, transparent);
+  }
+
+  26%,
+  34%,
+  76%,
+  84% {
+    fill: var(--euiLoadingDotsTwinkleFill);
+    stroke: transparent;
+  }
+`;
+
+// Size of the SVG viewBox, matching the Elastic logo icon.
+export const VIEW_BOX_SIZE = 32;
 
 const sizeStyle = (size: string) => css`
   ${logicalSizeCSS(size)}
-  --loadingDotsSize: ${size};
-  --loadingDotsScale: ${parseFloat(size) / 32};
+  --euiLoadingDotsSize: ${size};
+  --euiLoadingDotsScale: ${parseFloat(size) / VIEW_BOX_SIZE};
+
+  /* Avatar font size relative to loader size */
+  .euiAvatar {
+    font-size: ${mathWithUnits(size, (x) => x * 0.42)};
+  }
 `;
 
-export const euiLoadingDotsStyles = ({ euiTheme }: UseEuiTheme) => {
+export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
+  const { euiTheme, colorMode } = euiThemeContext;
   const { animation } = euiTheme;
+
+  const delayOut = `calc(${animation.extraFast} / 2)`;
+  const highContrastStyles = highContrastModeStyles(euiThemeContext, {
+    preferred: `
+      --euiLoadingDotsColor: transparent;
+      --euiLoadingDotsStroke: ${euiTheme.colors.textDisabled};
+      --euiLoadingDotsTwinkleFill: ${
+        colorMode === 'DARK'
+          ? euiTheme.colors.textGhost
+          : euiTheme.colors.textInk
+      };
+
+      .euiLoadingDots[data-state='dots'] & {
+        stroke: var(--euiLoadingDotsStroke);
+        stroke-width: 1px;
+        vector-effect: non-scaling-stroke;
+        /* Short fade */
+        animation-timing-function: ${animation.resistance};
+      }
+    `,
+  });
 
   return {
     euiLoadingDots: css`
-      --loadingDotsDotRest: ${euiTheme.colors.borderBasePlain};
-      --loadingDotsDotOff: ${euiTheme.colors.borderBasePlain};
-      --loadingDotsSpeedExtraFast: ${animation.extraFast};
-      --loadingDotsSpeedFast: ${animation.fast};
-      --loadingDotsSpeedNormal: ${animation.normal};
-      --loadingDotsSpeedSlow: ${animation.slow};
-      --loadingDotsSpeedExtraSlow: ${animation.extraSlow};
-      --loadingDotsEaseResistance: ${animation.resistance};
-      --loadingDotsEaseBounce: ${animation.bounce};
+      --euiLoadingDotsColor: ${euiTheme.colors.borderBasePlain};
 
       position: relative;
       display: inline-block;
@@ -38,18 +103,14 @@ export const euiLoadingDotsStyles = ({ euiTheme }: UseEuiTheme) => {
       vertical-align: middle;
       line-height: 0;
 
+      .euiLoadingDots__progress,
       .euiLoadingDots__logo,
-      .euiLoadingDots__dots,
-      .euiLoadingDots__layer {
+      .euiLoadingDots__dots {
         position: absolute;
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
         pointer-events: none;
-      }
-
-      .euiLoadingDots__logo {
-        overflow: visible;
       }
 
       .euiLoadingDots__logo path {
@@ -59,10 +120,9 @@ export const euiLoadingDotsStyles = ({ euiTheme }: UseEuiTheme) => {
         opacity: 1;
 
         ${euiCanAnimate} {
-          transition: scale var(--loadingDotsSpeedSlow)
-              var(--loadingDotsEaseBounce) var(--loadingDotsSpeedSlow),
-            opacity var(--loadingDotsSpeedExtraFast) linear
-              var(--loadingDotsSpeedSlow);
+          transition: scale ${animation.slow} ${animation.bounce}
+              ${animation.slow},
+            opacity ${animation.extraFast} linear ${animation.slow};
         }
       }
 
@@ -94,111 +154,113 @@ export const euiLoadingDotsStyles = ({ euiTheme }: UseEuiTheme) => {
         }
 
         ${euiCanAnimate} {
-          transition: scale var(--loadingDotsSpeedNormal)
-              var(--loadingDotsEaseResistance),
-            opacity var(--loadingDotsSpeedExtraFast) linear
-              var(--loadingDotsSpeedFast);
+          transition: scale ${animation.normal} ${animation.resistance},
+            opacity ${animation.extraFast} linear ${animation.fast};
         }
       }
 
+      .euiLoadingDots__logo,
       .euiLoadingDots__dots {
         overflow: visible;
       }
+    `,
+    dot: {
+      dot: css`
+        fill: var(--euiLoadingDotsColor);
 
-      &.euiLoadingDots--elastic .euiLoadingDots__dot {
-        fill: var(--loadingDotsDotRest);
+        .euiLoadingDots[data-state='dots'] & {
+          ${euiCanAnimate} {
+            animation: ${twinkle} var(--euiLoadingDotsTwinkleDuration) linear
+              var(--euiLoadingDotsTwinkleDelay) infinite;
+          }
+        }
+      `,
+      center: css`
+        .euiLoadingDots[data-state='dots'] & {
+          ${euiCanAnimate} {
+            animation-name: ${twinkleTwice};
+          }
+        }
+      `,
+      default: css`
+        --euiLoadingDotsTwinkleFill: ${euiTheme.colors.textSubdued};
+
+        ${highContrastStyles}
+      `,
+      elastic: css`
+        --euiLoadingDotsTwinkleFill: var(--euiLoadingDotsTwinkleColor);
+
+        ${highContrastStyles}
         transform-box: fill-box;
         transform-origin: center;
         scale: 0;
         opacity: 0;
 
         ${euiCanAnimate} {
-          transition: scale var(--loadingDotsSpeedFast)
-              var(--loadingDotsEaseResistance) var(--dout, 0ms),
-            opacity var(--loadingDotsSpeedFast) linear
-              calc(var(--dout, 0ms) + var(--loadingDotsSpeedExtraFast)),
-            fill var(--loadingDotsSpeedNormal) linear;
+          transition: scale ${animation.fast} ${animation.resistance}
+              ${delayOut},
+            opacity ${animation.fast} linear
+              calc(${delayOut} + ${animation.extraFast}),
+            fill ${animation.normal} linear;
         }
-      }
 
-      &.euiLoadingDots--elastic .euiLoadingDots__dot--leaf {
-        fill: var(--pc);
+        .euiLoadingDots[data-state='dots'] & {
+          scale: 1;
+          opacity: 1;
+
+          ${euiCanAnimate} {
+            transition: scale ${animation.normal} ${animation.bounce}
+                ${animation.slow},
+              opacity ${animation.extraFast} linear ${animation.slow},
+              fill ${animation.slow} ${animation.resistance};
+          }
+        }
+      `,
+      leaf: css`
+        fill: var(--euiLoadingDotsLogoColor);
         scale: 0.6;
-        translate: calc(var(--dx) * var(--loadingDotsScale) * 1px)
-          calc(var(--dy) * var(--loadingDotsScale) * 1px);
+        translate: calc(
+            var(--euiLoadingDotsLogoOffsetX) * var(--euiLoadingDotsScale) * 1px
+          )
+          calc(
+            var(--euiLoadingDotsLogoOffsetY) * var(--euiLoadingDotsScale) * 1px
+          );
 
         ${euiCanAnimate} {
-          transition: translate var(--loadingDotsSpeedNormal)
-              var(--loadingDotsEaseResistance) var(--loadingDotsSpeedExtraFast),
-            scale var(--loadingDotsSpeedFast) var(--loadingDotsEaseResistance)
-              var(--loadingDotsSpeedExtraSlow),
-            opacity var(--loadingDotsSpeedExtraFast) linear
-              var(--loadingDotsSpeedExtraSlow),
-            fill var(--loadingDotsSpeedNormal) linear;
+          transition: translate ${animation.normal} ${animation.resistance}
+              ${animation.extraFast},
+            scale ${animation.fast} ${animation.resistance}
+              ${animation.extraSlow},
+            opacity ${animation.extraFast} linear ${animation.extraSlow},
+            fill ${animation.normal} linear;
         }
-      }
 
-      &.euiLoadingDots--elastic[data-state='dots'] .euiLoadingDots__dot {
-        scale: 1;
-        opacity: 1;
+        .euiLoadingDots[data-state='dots'] & {
+          fill: var(--euiLoadingDotsColor);
+          scale: 1;
+          translate: 0 0;
 
-        ${euiCanAnimate} {
-          transition: scale var(--loadingDotsSpeedNormal)
-              var(--loadingDotsEaseBounce) var(--din, 0ms),
-            opacity var(--loadingDotsSpeedExtraFast) linear var(--din, 0ms),
-            fill var(--loadingDotsSpeedSlow) var(--loadingDotsEaseResistance);
+          ${euiCanAnimate} {
+            transition: translate ${animation.slow} ${animation.resistance}
+                calc(
+                  ${animation.normal} + var(--euiLoadingDotsLogoIndex) *
+                    ${animation.extraFast} / 6
+                ),
+              scale ${animation.fast} ${animation.resistance}
+                ${animation.extraFast},
+              opacity ${animation.extraFast} linear ${animation.fast},
+              fill ${animation.slow} ${animation.resistance};
+          }
         }
-      }
-
-      &.euiLoadingDots--elastic[data-state='dots'] .euiLoadingDots__dot--leaf {
-        fill: var(--loadingDotsDotRest);
-        scale: 1;
-        translate: 0 0;
-
-        ${euiCanAnimate} {
-          transition: translate var(--loadingDotsSpeedSlow)
-              var(--loadingDotsEaseResistance)
-              calc(
-                var(--loadingDotsSpeedNormal) + var(--pk) *
-                  var(--loadingDotsSpeedExtraFast) / 6
-              ),
-            scale var(--loadingDotsSpeedFast) var(--loadingDotsEaseResistance)
-              var(--loadingDotsSpeedExtraFast),
-            opacity var(--loadingDotsSpeedExtraFast) linear
-              var(--loadingDotsSpeedFast),
-            fill var(--loadingDotsSpeedSlow) var(--loadingDotsEaseResistance);
-        }
-      }
-
-      /* A lit dot eases to its inline fill quickly, then fades back on release. */
-      &.euiLoadingDots--elastic[data-state='dots']
-        .euiLoadingDots__dot[data-lit='true'] {
-        ${euiCanAnimate} {
-          transition: scale var(--loadingDotsSpeedNormal)
-              var(--loadingDotsEaseBounce) var(--din, 0ms),
-            opacity var(--loadingDotsSpeedExtraFast) linear var(--din, 0ms),
-            fill var(--loadingDotsSpeedFast) var(--loadingDotsEaseResistance);
-        }
-      }
-
-      &.euiLoadingDots--elastic[data-state='dots']
-        .euiLoadingDots__dot--leaf[data-lit='true'] {
-        ${euiCanAnimate} {
-          transition: translate var(--loadingDotsSpeedSlow)
-              var(--loadingDotsEaseResistance)
-              calc(
-                var(--loadingDotsSpeedNormal) + var(--pk) *
-                  var(--loadingDotsSpeedExtraFast) / 6
-              ),
-            scale var(--loadingDotsSpeedFast) var(--loadingDotsEaseResistance)
-              var(--loadingDotsSpeedExtraFast),
-            opacity var(--loadingDotsSpeedExtraFast) linear
-              var(--loadingDotsSpeedFast),
-            fill var(--loadingDotsSpeedFast) var(--loadingDotsEaseResistance);
-        }
-      }
-
-      .euiLoadingDots__layer {
+      `,
+    },
+    layer: {
+      layer: css`
+        position: absolute;
+        inset: 0;
+        inline-size: 100%;
+        block-size: 100%;
+        pointer-events: none;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -207,48 +269,23 @@ export const euiLoadingDotsStyles = ({ euiTheme }: UseEuiTheme) => {
         transform: scale(1);
 
         ${euiCanAnimate} {
-          transition: opacity var(--loadingDotsSpeedNormal)
-              var(--loadingDotsEaseBounce),
-            filter var(--loadingDotsSpeedNormal) var(--loadingDotsEaseBounce),
-            transform var(--loadingDotsSpeedNormal) var(--loadingDotsEaseBounce);
+          transition: opacity ${animation.normal} ${animation.bounce},
+            filter ${animation.normal} ${animation.bounce},
+            transform ${animation.normal} ${animation.bounce};
         }
-      }
 
-      .euiLoadingDots__layer > *,
-      .euiLoadingDots__layer .euiAvatar {
-        inline-size: var(--loadingDotsSize);
-        block-size: var(--loadingDotsSize);
-      }
-
-      .euiLoadingDots__layer .euiAvatar {
-        /* Same ratio as the motion reference, so initials fit the circle. */
-        font-size: calc(var(--loadingDotsSize) * 0.42);
-      }
-
-      .euiLoadingDots__layer--hidden {
+        > *,
+        .euiAvatar {
+          inline-size: var(--euiLoadingDotsSize);
+          block-size: var(--euiLoadingDotsSize);
+        }
+      `,
+      hidden: css`
         opacity: 0;
-        filter: blur(2px);
+        filter: blur(${euiTheme.size.xxs});
         transform: scale(0.6);
-      }
-
-      &.euiLoadingDots--default .euiLoadingDots__dot {
-        fill: var(--loadingDotsDotOff);
-        transform-box: fill-box;
-        transform-origin: center;
-
-        ${euiCanAnimate} {
-          transition: fill var(--loadingDotsSpeedSlow)
-            var(--loadingDotsEaseResistance);
-        }
-      }
-
-      &.euiLoadingDots--default .euiLoadingDots__dot[data-lit='true'] {
-        ${euiCanAnimate} {
-          transition: fill var(--loadingDotsSpeedFast)
-            var(--loadingDotsEaseResistance);
-        }
-      }
-    `,
+      `,
+    },
     m: sizeStyle(euiTheme.size.base),
     l: sizeStyle(euiTheme.size.l),
     xl: sizeStyle(euiTheme.size.xl),
