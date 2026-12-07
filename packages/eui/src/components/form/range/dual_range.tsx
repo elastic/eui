@@ -6,20 +6,30 @@
  * Side Public License, v 1.
  */
 
-import React, { Component } from 'react';
+import React, {
+  useCallback,
+  useRef,
+  useState,
+  type ChangeEvent,
+  type FocusEvent,
+  type FunctionComponent,
+  type KeyboardEvent,
+  type MouseEvent,
+} from 'react';
 import classNames from 'classnames';
 
 import {
   keys,
-  htmlIdGenerator,
-  withEuiTheme,
-  WithEuiThemeProps,
+  useEuiMemoizedStyles,
+  useEuiTheme,
+  useGeneratedHtmlId,
+  useLatest,
 } from '../../../services';
 import { isWithinRange } from '../../../services/number';
 import { logicalStyles } from '../../../global_styling';
 import { EuiInputPopover } from '../../popover';
 import { EuiFormControlLayoutDelimited } from '../form_control_layout';
-import { FormContext, FormContextValue } from '../eui_form_context';
+import { useFormContext } from '../eui_form_context';
 
 import { EuiRangeDraggable } from './range_draggable';
 import { EuiRangeHighlight } from './range_highlight';
@@ -39,85 +49,102 @@ import { EuiI18n } from '../../i18n';
 
 type ValueMember = _SingleRangeValue['value'];
 
-export class EuiDualRangeClass extends Component<
-  EuiDualRangeProps & WithEuiThemeProps
-> {
-  static contextType = FormContext;
+type ChangeSourceEvent =
+  | ChangeEvent<HTMLInputElement>
+  | MouseEvent<HTMLButtonElement>
+  | KeyboardEvent<HTMLInputElement>
+  | KeyboardEvent<HTMLDivElement>;
 
-  static defaultProps = {
-    min: 0,
-    max: 100,
-    step: 1,
-    compressed: false,
-    isLoading: false,
-    showLabels: false,
-    showInput: false,
-    showRange: true,
-    showTicks: false,
-    levels: [],
+export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
+  min = 0,
+  max = 100,
+  step = 1,
+  compressed = false,
+  isLoading = false,
+  showLabels = false,
+  showInput = false,
+  showRange = true,
+  showTicks = false,
+  levels = [],
+  className,
+  css: customCss,
+  disabled,
+  fullWidth: _fullWidth,
+  readOnly,
+  id: propsId,
+  name,
+  tickInterval,
+  ticks,
+  onBlur,
+  onChange,
+  onFocus,
+  value,
+  isInvalid,
+  append,
+  prepend,
+  minInputProps,
+  maxInputProps,
+  inputPopoverProps,
+  isDraggable,
+  ...rest
+}) => {
+  const theme = useEuiTheme();
+  const rangeStyles = useEuiMemoizedStyles(euiRangeStyles);
+  const { defaultFullWidth } = useFormContext();
+  const generatedId = useGeneratedHtmlId();
+  const onBlurRef = useLatest(onBlur);
+
+  const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+  const [rangeWidth, setRangeWidth] = useState(0);
+  const preventPopoverClose = useRef(false);
+  const dragPosition = useRef({ left: 0, accumulated: 0 });
+
+  const id = propsId || generatedId;
+  const fullWidth = _fullWidth ?? defaultFullWidth;
+  const isInPopover = showInput === 'inputWithPopover';
+
+  const lowerValue = value ? value[0] : min;
+  const upperValue = value ? value[1] : max;
+  const lowerValueIsValid = isWithinRange(min, upperValue, lowerValue);
+  const upperValueIsValid = isWithinRange(lowerValue, max, upperValue);
+  const isValid = lowerValueIsValid && upperValueIsValid;
+
+  const _handleOnChange = (
+    lower: ValueMember,
+    upper: ValueMember,
+    e?: ChangeSourceEvent
+  ) => {
+    const isValid =
+      isWithinRange(min, upper, lower) && isWithinRange(lower, max, upper);
+    onChange([lower, upper], isValid, e);
   };
 
-  state = {
-    id: this.props.id || htmlIdGenerator()(),
-    isPopoverOpen: false,
-    rangeWidth: 0,
-  };
-
-  get isInPopover() {
-    return this.props.showInput === 'inputWithPopover';
-  }
-  preventPopoverClose = false;
-
-  private leftPosition = 0;
-  private dragAcc = 0;
-
-  get lowerValue() {
-    return this.props.value ? this.props.value[0] : this.props.min;
-  }
-  get upperValue() {
-    return this.props.value ? this.props.value[1] : this.props.max;
-  }
-  get lowerValueIsValid() {
-    return isWithinRange(this.props.min, this.upperValue, this.lowerValue);
-  }
-  get upperValueIsValid() {
-    return isWithinRange(this.lowerValue, this.props.max, this.upperValue);
-  }
-  get isValid() {
-    return this.lowerValueIsValid && this.upperValueIsValid;
-  }
-
-  _determineInvalidThumbMovement = (
+  const _determineInvalidThumbMovement = (
     newVal: ValueMember,
     lower: ValueMember,
     upper: ValueMember,
-    e:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.MouseEvent<HTMLButtonElement>
-      | React.KeyboardEvent<HTMLInputElement>
+    e: ChangeSourceEvent
   ) => {
     // If the values are invalid, find whether the new value is in the upper
     // or lower half and move the appropriate handle to the new value,
     // while the other handle gets moved to the opposite bound (if invalid)
-    const min = this.props.min;
-    const max = this.props.max;
     const lowerHalf = Math.abs(max - min) / 2 + min;
     const newValIsLow = isWithinRange(min, lowerHalf, newVal);
     if (newValIsLow) {
       lower = newVal;
-      upper = !this.upperValueIsValid ? max : upper;
+      upper = !upperValueIsValid ? max : upper;
     } else {
-      lower = !this.lowerValueIsValid ? min : lower;
+      lower = !lowerValueIsValid ? min : lower;
       upper = newVal;
     }
-    this._handleOnChange(lower, upper, e);
+    _handleOnChange(lower, upper, e);
   };
 
-  _determineValidThumbMovement = (
+  const _determineValidThumbMovement = (
     newVal: ValueMember,
     lower: ValueMember,
     upper: ValueMember,
-    e: React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLButtonElement>
+    e: ChangeEvent<HTMLInputElement> | MouseEvent<HTMLButtonElement>
   ) => {
     // Lower thumb targeted or right-moving swap has occurred
     if (
@@ -130,65 +157,29 @@ export class EuiDualRangeClass extends Component<
     else {
       upper = newVal;
     }
-    this._handleOnChange(lower, upper, e);
+    _handleOnChange(lower, upper, e);
   };
 
-  _determineThumbMovement = (
-    newVal: number,
-    e: React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLButtonElement>
+  const handleSliderChange = (
+    e: ChangeEvent<HTMLInputElement> | MouseEvent<HTMLButtonElement>
   ) => {
+    const newVal = Number(e.currentTarget.value);
     // Determine thumb movement based on slider interaction
-    if (!this.isValid) {
+    if (!isValid) {
       // Non-standard positioning follows
-      this._determineInvalidThumbMovement(
-        newVal,
-        this.lowerValue,
-        this.upperValue,
-        e
-      );
+      _determineInvalidThumbMovement(newVal, lowerValue, upperValue, e);
     } else {
       // Standard positioning based on click event proximity to thumb locations
-      this._determineValidThumbMovement(
-        newVal,
-        this.lowerValue,
-        this.upperValue,
-        e
-      );
+      _determineValidThumbMovement(newVal, lowerValue, upperValue, e);
     }
   };
 
-  _handleOnChange = (
-    lower: ValueMember,
-    upper: ValueMember,
-    e?:
-      | React.ChangeEvent<HTMLInputElement>
-      | React.MouseEvent<HTMLButtonElement>
-      | React.KeyboardEvent<HTMLInputElement>
-      | React.KeyboardEvent<HTMLDivElement>
-  ) => {
-    const isValid =
-      isWithinRange(this.props.min, upper, lower) &&
-      isWithinRange(lower, this.props.max, upper);
-    this.props.onChange([lower, upper], isValid, e);
-  };
-
-  handleSliderChange = (
-    e: React.ChangeEvent<HTMLInputElement> | React.MouseEvent<HTMLButtonElement>
-  ) => {
-    this._determineThumbMovement(Number(e.currentTarget.value), e);
-  };
-
-  _resetToRangeEnds = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const _resetToRangeEnds = (e: KeyboardEvent<HTMLInputElement>) => {
     // Arbitrary decision to pass `min` instead of `max`. Result is the same.
-    this._determineInvalidThumbMovement(
-      this.props.min,
-      this.lowerValue,
-      this.upperValue,
-      e
-    );
+    _determineInvalidThumbMovement(min, lowerValue, upperValue, e);
   };
 
-  _isDirectionalKeyPress = (event: React.KeyboardEvent<HTMLInputElement>) => {
+  const _isDirectionalKeyPress = (event: KeyboardEvent<HTMLInputElement>) => {
     return (
       [
         keys.ARROW_UP,
@@ -199,588 +190,521 @@ export class EuiDualRangeClass extends Component<
     );
   };
 
-  handleInputKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+  const handleInputKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     // Relevant only when initial values are both `''` and `showInput` is set
-    if (this._isDirectionalKeyPress(e) && !this.isValid) {
+    if (_isDirectionalKeyPress(e) && !isValid) {
       e.preventDefault();
-      this._resetToRangeEnds(e);
+      _resetToRangeEnds(e);
     }
   };
 
-  handleLowerInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    this._handleOnChange(e.target.value, this.upperValue, e);
+  const handleLowerInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    _handleOnChange(e.target.value, upperValue, e);
   };
 
-  handleUpperInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    this._handleOnChange(this.lowerValue, e.target.value, e);
+  const handleUpperInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    _handleOnChange(lowerValue, e.target.value, e);
   };
 
-  _handleKeyDown = (
+  const _handleKeyDown = (
     value: ValueMember,
-    event:
-      | React.KeyboardEvent<HTMLInputElement>
-      | React.KeyboardEvent<HTMLDivElement>
+    event: KeyboardEvent<HTMLInputElement> | KeyboardEvent<HTMLDivElement>
   ) => {
     let newVal = Number(value);
     let stepRemainder = 0;
-    const step = this.props.step || 1;
-    const min = this.props.min;
+    const stepSize = step || 1;
     switch (event.key) {
       case keys.ARROW_UP:
       case keys.ARROW_RIGHT:
         event.preventDefault();
-        newVal += step;
-        stepRemainder = (newVal - min) % step;
-        if (step !== 1 && stepRemainder > 0) {
+        newVal += stepSize;
+        stepRemainder = (newVal - min) % stepSize;
+        if (stepSize !== 1 && stepRemainder > 0) {
           newVal = newVal - stepRemainder;
         }
         break;
       case keys.ARROW_DOWN:
       case keys.ARROW_LEFT:
         event.preventDefault();
-        newVal -= step;
-        stepRemainder = (newVal - min) % step;
-        if (step !== 1 && stepRemainder > 0) {
-          newVal = newVal + (step - stepRemainder);
+        newVal -= stepSize;
+        stepRemainder = (newVal - min) % stepSize;
+        if (stepSize !== 1 && stepRemainder > 0) {
+          newVal = newVal + (stepSize - stepRemainder);
         }
         break;
     }
     return newVal;
   };
 
-  handleLowerKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    let lower = this.lowerValue;
+  const handleLowerKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    let lower = lowerValue;
     switch (event.key) {
       case keys.TAB:
         return;
       default:
-        if (!this.lowerValueIsValid) {
+        if (!lowerValueIsValid) {
           // Relevant only when initial value is `''` and `showInput` is not set
           event.preventDefault();
-          this._resetToRangeEnds(event);
+          _resetToRangeEnds(event);
           return;
         }
-        lower = this._handleKeyDown(lower, event);
+        lower = _handleKeyDown(lower, event);
     }
-    if (lower >= Number(this.upperValue) || lower < this.props.min) return;
-    this._handleOnChange(lower, this.upperValue, event);
+    if (lower >= Number(upperValue) || lower < min) return;
+    _handleOnChange(lower, upperValue, event);
   };
 
-  handleUpperKeyDown = (event: React.KeyboardEvent<HTMLInputElement>) => {
-    let upper = this.upperValue;
+  const handleUpperKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    let upper = upperValue;
     switch (event.key) {
       case keys.TAB:
         return;
       default:
-        if (!this.upperValueIsValid) {
+        if (!upperValueIsValid) {
           // Relevant only when initial value is `''` and `showInput` is not set
           event.preventDefault();
-          this._resetToRangeEnds(event);
+          _resetToRangeEnds(event);
           return;
         }
-        upper = this._handleKeyDown(upper, event);
+        upper = _handleKeyDown(upper, event);
     }
-    if (upper <= Number(this.lowerValue) || upper > this.props.max) return;
-    this._handleOnChange(this.lowerValue, upper, event);
+    if (upper <= Number(lowerValue) || upper > max) return;
+    _handleOnChange(lowerValue, upper, event);
   };
 
-  handleDraggableKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
-    let lower = this.lowerValue;
-    let upper = this.upperValue;
+  const handleDraggableKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    let lower = lowerValue;
+    let upper = upperValue;
     switch (event.key) {
       case keys.TAB:
         return;
       default:
-        lower = this._handleKeyDown(lower, event);
-        upper = this._handleKeyDown(upper, event);
+        lower = _handleKeyDown(lower, event);
+        upper = _handleKeyDown(upper, event);
     }
-    if (lower >= Number(this.upperValue) || lower < this.props.min) return;
-    if (upper <= Number(this.lowerValue) || upper > this.props.max) return;
-    this._handleOnChange(lower, upper, event);
+    if (lower >= Number(upperValue) || lower < min) return;
+    if (upper <= Number(lowerValue) || upper > max) return;
+    _handleOnChange(lower, upper, event);
   };
 
-  calculateThumbPositionStyle = (value: number, width?: number) => {
-    const trackWidth =
-      this.isInPopover && !!width ? width : this.state.rangeWidth;
+  const calculateThumbPositionStyle = (value: number, width?: number) => {
+    const trackWidth = isInPopover && !!width ? width : rangeWidth;
 
-    const position = calculateThumbPosition(
-      value,
-      this.props.min,
-      this.props.max,
-      trackWidth
-    );
+    const position = calculateThumbPosition(value, min, max, trackWidth);
     return { left: `${position}%` };
   };
 
-  onThumbFocus = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (this.props.onFocus) {
-      this.props.onFocus(e);
-    }
+  const onThumbFocus = (e: FocusEvent<HTMLDivElement>) => {
+    onFocus?.(e);
   };
 
-  onThumbBlur = (e: React.FocusEvent<HTMLDivElement>) => {
-    if (this.props.onBlur) {
-      this.props.onBlur(e);
-    }
+  const onThumbBlur = (e: FocusEvent<HTMLDivElement>) => {
+    onBlur?.(e);
   };
 
-  onInputFocus = (e: React.FocusEvent<HTMLInputElement>) => {
-    if (this.props.onFocus) {
-      this.props.onFocus(e);
-    }
-    this.preventPopoverClose = true;
-    this.setState({
-      isPopoverOpen: true,
-    });
+  const onInputFocus = (e: FocusEvent<HTMLInputElement>) => {
+    onFocus?.(e);
+    preventPopoverClose.current = true;
+    setIsPopoverOpen(true);
   };
 
-  onInputBlur = (e: React.FocusEvent<HTMLInputElement>) =>
+  const onInputBlur = (e: FocusEvent<HTMLInputElement>) =>
     setTimeout(() => {
       // Safari does not recognize any focus-related eventing for input[type=range]
       // making it impossible to capture its state using active/focus/relatedTarget
       // Instead, a prevention flag is set on mousedown, with a waiting period here.
       // Mousedown is viable because in the popover case, it is inaccessible via keyboard (intentionally)
-      if (this.preventPopoverClose) {
-        this.preventPopoverClose = false;
+      if (preventPopoverClose.current) {
+        preventPopoverClose.current = false;
         return;
       }
-      if (this.props.onBlur) {
-        this.props.onBlur(e);
-      }
-      this.closePopover();
+      onBlurRef.current?.(e);
+      closePopover();
     }, 200);
 
-  closePopover = () => {
-    this.preventPopoverClose = false;
-    this.setState({
-      isPopoverOpen: false,
-    });
+  const closePopover = () => {
+    preventPopoverClose.current = false;
+    setIsPopoverOpen(false);
   };
 
-  setRangeWidth = ({ width }: { width: number }) => {
-    this.setState({ rangeWidth: width });
+  const handleRangeResize = ({ width }: { width: number }) => {
+    setRangeWidth(width);
   };
 
-  getNearestStep = (value: number) => {
-    const min = this.props.min;
-    const max = this.props.max;
-    const steps = (this.props.max - this.props.min) / this.props.step!;
+  const getNearestStep = (value: number) => {
+    const steps = (max - min) / step;
     const approx = Math.round(((value - min) * steps) / (max - min)) / steps;
     const bound = Math.min(Math.max(approx, 0), 1);
     const nearest = bound * (max - min) + min;
     return (Number(nearest.toPrecision(10)) * 100) / 100;
   };
 
-  handleDrag = (x: number, isFirstInteraction?: boolean) => {
+  const handleDrag = (x: number, isFirstInteraction?: boolean) => {
+    const drag = dragPosition.current;
     if (isFirstInteraction) {
-      this.leftPosition = x;
-      this.dragAcc = 0;
+      drag.left = x;
+      drag.accumulated = 0;
     }
-    const min = this.props.min;
-    const max = this.props.max;
-    const lowerValue = Number(this.lowerValue);
-    const upperValue = Number(this.upperValue);
-    const delta = this.leftPosition - x;
-    this.leftPosition = x;
-    this.dragAcc = this.dragAcc + delta;
-    const percentageOfArea = this.dragAcc / this.state.rangeWidth;
+    const lower = Number(lowerValue);
+    const upper = Number(upperValue);
+    const delta = drag.left - x;
+    drag.left = x;
+    drag.accumulated = drag.accumulated + delta;
+    const percentageOfArea = drag.accumulated / rangeWidth;
     const percentageOfRange = percentageOfArea * (max - min);
-    const newLower = this.getNearestStep(lowerValue - percentageOfRange);
-    const newUpper = this.getNearestStep(upperValue - percentageOfRange);
+    const newLower = getNearestStep(lower - percentageOfRange);
+    const newUpper = getNearestStep(upper - percentageOfRange);
 
-    const noMovement = newLower === lowerValue;
-    const isMin = min === lowerValue && min === newLower;
-    const isMax = max === upperValue && max === newUpper;
+    const noMovement = newLower === lower;
+    const isMin = min === lower && min === newLower;
+    const isMax = max === upper && max === newUpper;
     const isOutOfRange = newLower < min || newUpper > max;
 
     if (noMovement || isMin || isMax || isOutOfRange) return;
-    this._handleOnChange(newLower, newUpper);
-    this.dragAcc = 0;
+    _handleOnChange(newLower, newUpper);
+    drag.accumulated = 0;
   };
 
-  render() {
-    const { defaultFullWidth } = this.context as FormContextValue;
-    const {
-      className,
-      css: customCss,
-      compressed,
-      disabled,
-      fullWidth = defaultFullWidth,
-      isLoading,
-      readOnly,
-      id: propsId,
-      max: maxProps,
-      min: minProps,
-      name,
-      step,
-      showLabels,
-      showInput,
-      showTicks,
-      tickInterval,
-      ticks,
-      levels,
-      onBlur,
-      onChange,
-      onFocus,
-      showRange,
-      value,
-      isInvalid,
-      append,
-      prepend,
-      minInputProps,
-      maxInputProps,
-      inputPopoverProps,
-      isDraggable,
-      theme,
-      ...rest
-    } = this.props;
-    const min = minProps!;
-    const max = maxProps!;
+  // `useMouseMove` keeps the handler it got on mousedown for the whole drag.
+  // Call the latest `handleDrag` so each move sees the current props and width.
+  const latestHandleDrag = useLatest(handleDrag);
+  const onDrag = useCallback(
+    (x: number, isFirstInteraction?: boolean) =>
+      latestHandleDrag.current?.(x, isFirstInteraction),
+    [latestHandleDrag]
+  );
 
-    const { id } = this.state;
+  const showInputOnly = isInPopover;
+  const canShowDropdown = showInputOnly && !readOnly && !disabled;
 
-    const showInputOnly = this.isInPopover;
-    const canShowDropdown = showInputOnly && !readOnly && !disabled;
+  const minInput = !!showInput ? (
+    <EuiRangeInput
+      // Overridable props
+      aria-describedby={rest['aria-describedby']}
+      aria-label={rest['aria-label']}
+      disabled={disabled}
+      isInvalid={isInvalid}
+      name={`${name}-minValue`}
+      value={lowerValue}
+      readOnly={readOnly}
+      {...minInputProps}
+      // Non-overridable props
+      side="min"
+      min={min}
+      max={upperValue === '' ? max : Number(upperValue)}
+      step={step}
+      compressed={compressed}
+      autoSize={!showInputOnly}
+      fullWidth={!!showInputOnly && fullWidth}
+      controlOnly={showInputOnly}
+      onChange={(event) => {
+        handleLowerInputChange(event);
+        minInputProps?.onChange?.(event);
+      }}
+      onKeyDown={(event) => {
+        handleInputKeyDown(event);
+        minInputProps?.onKeyDown?.(event);
+      }}
+      onFocus={(event) => {
+        if (canShowDropdown) {
+          onInputFocus(event);
+        } else {
+          onFocus?.(event);
+        }
 
-    const rangeStyles = euiRangeStyles(theme);
+        minInputProps?.onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        if (canShowDropdown) {
+          onInputBlur(event);
+        } else {
+          onBlur?.(event);
+        }
 
-    const minInput = !!showInput ? (
-      <EuiRangeInput
-        // Overridable props
-        aria-describedby={this.props['aria-describedby']}
-        aria-label={this.props['aria-label']}
-        disabled={disabled}
-        isInvalid={isInvalid}
-        name={`${name}-minValue`}
-        value={this.lowerValue}
-        readOnly={readOnly}
-        {...minInputProps}
-        // Non-overridable props
-        side="min"
-        min={min}
-        max={this.upperValue === '' ? max : Number(this.upperValue)}
-        step={step}
+        minInputProps?.onBlur?.(event);
+      }}
+      onMouseDown={(event) => {
+        if (showInputOnly) {
+          preventPopoverClose.current = true;
+        }
+
+        minInputProps?.onMouseDown?.(event);
+      }}
+    />
+  ) : undefined;
+
+  const maxInput = !!showInput ? (
+    <EuiRangeInput
+      // Overridable props
+      aria-describedby={rest['aria-describedby']}
+      aria-label={rest['aria-label']}
+      disabled={disabled}
+      isInvalid={isInvalid}
+      name={`${name}-maxValue`}
+      value={upperValue}
+      readOnly={readOnly}
+      {...maxInputProps}
+      // Non-overridable props
+      side="max"
+      min={lowerValue === '' ? min : Number(lowerValue)}
+      max={max}
+      step={step}
+      compressed={compressed}
+      autoSize={!showInputOnly}
+      fullWidth={!!showInputOnly && fullWidth}
+      controlOnly={showInputOnly}
+      onChange={(event) => {
+        handleUpperInputChange(event);
+        maxInputProps?.onChange?.(event);
+      }}
+      onKeyDown={(event) => {
+        handleInputKeyDown(event);
+        maxInputProps?.onKeyDown?.(event);
+      }}
+      onFocus={(event) => {
+        if (canShowDropdown) {
+          onInputFocus(event);
+        } else {
+          onFocus?.(event);
+        }
+
+        maxInputProps?.onFocus?.(event);
+      }}
+      onBlur={(event) => {
+        if (canShowDropdown) {
+          onInputBlur(event);
+        } else {
+          onBlur?.(event);
+        }
+
+        maxInputProps?.onBlur?.(event);
+      }}
+      onMouseDown={(event) => {
+        if (showInputOnly) {
+          preventPopoverClose.current = true;
+        }
+
+        maxInputProps?.onMouseDown?.(event);
+      }}
+    />
+  ) : undefined;
+
+  const classes = classNames('euiDualRange', className);
+  const dualRangeStyles = euiDualRangeStyles();
+  const cssStyles = [dualRangeStyles.euiDualRange, customCss];
+
+  const leftThumbPosition = rangeWidth
+    ? calculateThumbPositionStyle(Number(lowerValue) || min, rangeWidth)
+    : { left: '0' };
+  const rightThumbPosition = rangeWidth
+    ? calculateThumbPositionStyle(Number(upperValue) || max, rangeWidth)
+    : { left: '0' };
+  const leftThumbColor = levels && getLevelColor(levels, Number(lowerValue));
+  const rightThumbColor = levels && getLevelColor(levels, Number(upperValue));
+  const leftThumbStyles = leftThumbColor
+    ? {
+        ...leftThumbPosition,
+        '--euiRangeThumbColor': euiRangeLevelColor(leftThumbColor, theme),
+      }
+    : leftThumbPosition;
+  const rightThumbStyles = rightThumbColor
+    ? {
+        ...rightThumbPosition,
+        '--euiRangeThumbColor': euiRangeLevelColor(rightThumbColor, theme),
+      }
+    : rightThumbPosition;
+
+  const dualSliderScreenReaderInstructions = (
+    <EuiI18n
+      token="euiDualRange.sliderScreenReaderInstructions"
+      default="You are in a custom range slider. Use the Up and Down arrow keys to change the minimum value. Press Tab to interact with the maximum value."
+    />
+  );
+
+  const theRange = (
+    <EuiRangeWrapper
+      css={cssStyles}
+      className={classes}
+      fullWidth={fullWidth}
+      compressed={compressed}
+    >
+      {showInput && !showInputOnly && (
+        <>
+          {minInput}
+          <div
+            className={
+              showTicks || ticks
+                ? 'euiRange__slimHorizontalSpacer'
+                : 'euiRange__horizontalSpacer'
+            }
+            css={
+              showTicks || ticks
+                ? rangeStyles.euiRange__slimHorizontalSpacer
+                : rangeStyles.euiRange__horizontalSpacer
+            }
+          />
+        </>
+      )}
+      {showLabels && (
+        <EuiRangeLabel side="min" disabled={disabled}>
+          {min}
+        </EuiRangeLabel>
+      )}
+      <EuiRangeTrack
+        trackWidth={rangeWidth}
         compressed={compressed}
-        autoSize={!showInputOnly}
-        fullWidth={!!showInputOnly && fullWidth}
-        controlOnly={showInputOnly}
-        onChange={(event) => {
-          this.handleLowerInputChange(event);
-          minInputProps?.onChange?.(event);
-        }}
-        onKeyDown={(event) => {
-          this.handleInputKeyDown(event);
-          minInputProps?.onKeyDown?.(event);
-        }}
-        onFocus={(event) => {
-          if (canShowDropdown) {
-            this.onInputFocus(event);
-          } else {
-            onFocus?.(event);
-          }
-
-          minInputProps?.onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          if (canShowDropdown) {
-            this.onInputBlur(event);
-          } else {
-            onBlur?.(event);
-          }
-
-          minInputProps?.onBlur?.(event);
-        }}
-        onMouseDown={(event) => {
-          if (showInputOnly) {
-            this.preventPopoverClose = true;
-          }
-
-          minInputProps?.onMouseDown?.(event);
-        }}
-      />
-    ) : undefined;
-
-    const maxInput = !!showInput ? (
-      <EuiRangeInput
-        // Overridable props
-        aria-describedby={this.props['aria-describedby']}
-        aria-label={this.props['aria-label']}
         disabled={disabled}
-        isInvalid={isInvalid}
-        name={`${name}-maxValue`}
-        value={this.upperValue}
-        readOnly={readOnly}
-        {...maxInputProps}
-        // Non-overridable props
-        side="max"
-        min={this.lowerValue === '' ? min : Number(this.lowerValue)}
         max={max}
+        min={min}
         step={step}
-        compressed={compressed}
-        autoSize={!showInputOnly}
-        fullWidth={!!showInputOnly && fullWidth}
-        controlOnly={showInputOnly}
-        onChange={(event) => {
-          this.handleUpperInputChange(event);
-          maxInputProps?.onChange?.(event);
-        }}
-        onKeyDown={(event) => {
-          this.handleInputKeyDown(event);
-          maxInputProps?.onKeyDown?.(event);
-        }}
-        onFocus={(event) => {
-          if (canShowDropdown) {
-            this.onInputFocus(event);
-          } else {
-            onFocus?.(event);
-          }
-
-          maxInputProps?.onFocus?.(event);
-        }}
-        onBlur={(event) => {
-          if (canShowDropdown) {
-            this.onInputBlur(event);
-          } else {
-            onBlur?.(event);
-          }
-
-          maxInputProps?.onBlur?.(event);
-        }}
-        onMouseDown={(event) => {
-          if (showInputOnly) {
-            this.preventPopoverClose = true;
-          }
-
-          maxInputProps?.onMouseDown?.(event);
-        }}
-      />
-    ) : undefined;
-
-    const classes = classNames('euiDualRange', className);
-    const dualRangeStyles = euiDualRangeStyles();
-    const cssStyles = [dualRangeStyles.euiDualRange, customCss];
-
-    const leftThumbPosition = this.state.rangeWidth
-      ? this.calculateThumbPositionStyle(
-          Number(this.lowerValue) || min,
-          this.state.rangeWidth
-        )
-      : { left: '0' };
-    const rightThumbPosition = this.state.rangeWidth
-      ? this.calculateThumbPositionStyle(
-          Number(this.upperValue) || max,
-          this.state.rangeWidth
-        )
-      : { left: '0' };
-    const leftThumbColor =
-      levels && getLevelColor(levels, Number(this.lowerValue));
-    const rightThumbColor =
-      levels && getLevelColor(levels, Number(this.upperValue));
-    const leftThumbStyles = leftThumbColor
-      ? {
-          ...leftThumbPosition,
-          '--euiRangeThumbColor': euiRangeLevelColor(leftThumbColor, theme),
-        }
-      : leftThumbPosition;
-    const rightThumbStyles = rightThumbColor
-      ? {
-          ...rightThumbPosition,
-          '--euiRangeThumbColor': euiRangeLevelColor(rightThumbColor, theme),
-        }
-      : rightThumbPosition;
-
-    const dualSliderScreenReaderInstructions = (
-      <EuiI18n
-        token="euiDualRange.sliderScreenReaderInstructions"
-        default="You are in a custom range slider. Use the Up and Down arrow keys to change the minimum value. Press Tab to interact with the maximum value."
-      />
-    );
-
-    const theRange = (
-      <EuiRangeWrapper
-        css={cssStyles}
-        className={classes}
-        fullWidth={fullWidth}
-        compressed={compressed}
+        showTicks={showTicks}
+        tickInterval={tickInterval}
+        ticks={ticks}
+        levels={levels}
+        onChange={handleSliderChange}
+        value={value}
+        aria-hidden={showInput === true}
+        showRange={showRange}
       >
-        {showInput && !showInputOnly && (
-          <>
-            {minInput}
-            <div
-              className={
-                showTicks || ticks
-                  ? 'euiRange__slimHorizontalSpacer'
-                  : 'euiRange__horizontalSpacer'
-              }
-              css={
-                showTicks || ticks
-                  ? rangeStyles.euiRange__slimHorizontalSpacer
-                  : rangeStyles.euiRange__horizontalSpacer
-              }
-            />
-          </>
-        )}
-        {showLabels && (
-          <EuiRangeLabel side="min" disabled={disabled}>
-            {min}
-          </EuiRangeLabel>
-        )}
-        <EuiRangeTrack
-          trackWidth={this.state.rangeWidth}
-          compressed={compressed}
-          disabled={disabled}
-          max={max}
+        <EuiRangeSlider
+          className="euiDualRange__slider"
+          css={dualRangeStyles.euiDualRange__slider}
+          id={id}
+          name={name}
           min={min}
+          max={max}
           step={step}
+          disabled={disabled}
+          onChange={handleSliderChange}
           showTicks={showTicks}
-          tickInterval={tickInterval}
-          ticks={ticks}
-          levels={levels}
-          onChange={this.handleSliderChange}
-          value={value}
-          aria-hidden={showInput === true}
+          aria-hidden={true}
+          tabIndex={-1}
           showRange={showRange}
-        >
-          <EuiRangeSlider
-            className="euiDualRange__slider"
-            css={dualRangeStyles.euiDualRange__slider}
-            id={id}
-            name={name}
+          onFocus={onFocus}
+          onBlur={onBlur}
+          {...rest}
+          onResize={handleRangeResize}
+        />
+
+        {isDraggable && isValid && (
+          <EuiRangeDraggable
             min={min}
             max={max}
-            step={step}
+            value={[lowerValue, upperValue]}
             disabled={disabled}
-            onChange={this.handleSliderChange}
+            lowerPosition={leftThumbPosition.left}
+            upperPosition={rightThumbPosition.left}
             showTicks={showTicks}
-            aria-hidden={true}
-            tabIndex={-1}
-            showRange={showRange}
-            onFocus={onFocus}
-            onBlur={onBlur}
-            {...rest}
-            onResize={this.setRangeWidth}
-          />
-
-          {isDraggable && this.isValid && (
-            <EuiRangeDraggable
-              min={min}
-              max={max}
-              value={[this.lowerValue, this.upperValue]}
-              disabled={disabled}
-              lowerPosition={leftThumbPosition.left}
-              upperPosition={rightThumbPosition.left}
-              showTicks={showTicks}
-              onChange={this.handleDrag}
-              onFocus={this.onThumbFocus}
-              onBlur={this.onThumbBlur}
-              onKeyDown={this.handleDraggableKeyDown}
-              aria-describedby={
-                showInputOnly ? undefined : this.props['aria-describedby']
-              }
-              aria-label={showInputOnly ? undefined : this.props['aria-label']}
-            />
-          )}
-
-          <EuiRangeThumb
-            min={min}
-            max={Number(this.upperValue)}
-            value={this.lowerValue}
-            disabled={disabled}
-            showTicks={showTicks}
-            showInput={!!showInput}
-            onKeyDown={this.handleLowerKeyDown}
-            onFocus={this.onThumbFocus}
-            onBlur={this.onThumbBlur}
-            style={logicalStyles(leftThumbStyles)}
+            onChange={onDrag}
+            onFocus={onThumbFocus}
+            onBlur={onThumbBlur}
+            onKeyDown={handleDraggableKeyDown}
             aria-describedby={
-              showInputOnly ? undefined : this.props['aria-describedby']
+              showInputOnly ? undefined : rest['aria-describedby']
             }
-            aria-label={showInputOnly ? undefined : this.props['aria-label']}
+            aria-label={showInputOnly ? undefined : rest['aria-label']}
           />
+        )}
 
-          <EuiRangeThumb
-            min={Number(this.lowerValue)}
-            max={max}
-            value={this.upperValue}
-            disabled={disabled}
+        <EuiRangeThumb
+          min={min}
+          max={Number(upperValue)}
+          value={lowerValue}
+          disabled={disabled}
+          showTicks={showTicks}
+          showInput={!!showInput}
+          onKeyDown={handleLowerKeyDown}
+          onFocus={onThumbFocus}
+          onBlur={onThumbBlur}
+          style={logicalStyles(leftThumbStyles)}
+          aria-describedby={
+            showInputOnly ? undefined : rest['aria-describedby']
+          }
+          aria-label={showInputOnly ? undefined : rest['aria-label']}
+        />
+
+        <EuiRangeThumb
+          min={Number(lowerValue)}
+          max={max}
+          value={upperValue}
+          disabled={disabled}
+          showTicks={showTicks}
+          showInput={!!showInput}
+          onKeyDown={handleUpperKeyDown}
+          onFocus={onThumbFocus}
+          onBlur={onThumbBlur}
+          style={logicalStyles(rightThumbStyles)}
+          aria-describedby={
+            showInputOnly ? undefined : rest['aria-describedby']
+          }
+          aria-label={showInputOnly ? undefined : rest['aria-label']}
+        />
+
+        {showRange && isValid && (
+          <EuiRangeHighlight
             showTicks={showTicks}
-            showInput={!!showInput}
-            onKeyDown={this.handleUpperKeyDown}
-            onFocus={this.onThumbFocus}
-            onBlur={this.onThumbBlur}
-            style={logicalStyles(rightThumbStyles)}
-            aria-describedby={
-              showInputOnly ? undefined : this.props['aria-describedby']
+            min={Number(min)}
+            max={Number(max)}
+            lowerValue={Number(lowerValue)}
+            upperValue={Number(upperValue)}
+            levels={levels}
+            trackWidth={rangeWidth}
+          />
+        )}
+      </EuiRangeTrack>
+      {showLabels && <EuiRangeLabel disabled={disabled}>{max}</EuiRangeLabel>}
+      {showInput && !showInputOnly && (
+        <>
+          <div
+            className={
+              showTicks || ticks
+                ? 'euiRange__slimHorizontalSpacer'
+                : 'euiRange__horizontalSpacer'
             }
-            aria-label={showInputOnly ? undefined : this.props['aria-label']}
+            css={
+              showTicks || ticks
+                ? rangeStyles.euiRange__slimHorizontalSpacer
+                : rangeStyles.euiRange__horizontalSpacer
+            }
           />
+          {maxInput}
+        </>
+      )}
+    </EuiRangeWrapper>
+  );
 
-          {showRange && this.isValid && (
-            <EuiRangeHighlight
-              showTicks={showTicks}
-              min={Number(min)}
-              max={Number(max)}
-              lowerValue={Number(this.lowerValue)}
-              upperValue={Number(this.upperValue)}
-              levels={levels}
-              trackWidth={this.state.rangeWidth}
-            />
-          )}
-        </EuiRangeTrack>
-        {showLabels && <EuiRangeLabel disabled={disabled}>{max}</EuiRangeLabel>}
-        {showInput && !showInputOnly && (
-          <>
-            <div
-              className={
-                showTicks || ticks
-                  ? 'euiRange__slimHorizontalSpacer'
-                  : 'euiRange__horizontalSpacer'
-              }
-              css={
-                showTicks || ticks
-                  ? rangeStyles.euiRange__slimHorizontalSpacer
-                  : rangeStyles.euiRange__horizontalSpacer
-              }
-            />
-            {maxInput}
-          </>
-        )}
-      </EuiRangeWrapper>
-    );
+  const thePopover = showInputOnly ? (
+    <EuiInputPopover
+      {...inputPopoverProps}
+      className={classNames(
+        'euiDualRange__popover',
+        inputPopoverProps?.className
+      )}
+      input={
+        <EuiFormControlLayoutDelimited
+          startControl={minInput!}
+          endControl={maxInput!}
+          isDisabled={disabled}
+          fullWidth={fullWidth}
+          compressed={compressed}
+          readOnly={readOnly}
+          append={append}
+          prepend={prepend}
+          isLoading={isLoading}
+          isInvalid={isInvalid}
+        />
+      }
+      fullWidth={fullWidth}
+      isOpen={isPopoverOpen}
+      closePopover={closePopover}
+      disableFocusTrap={true}
+      popoverScreenReaderText={dualSliderScreenReaderInstructions}
+    >
+      {theRange}
+    </EuiInputPopover>
+  ) : undefined;
 
-    const thePopover = showInputOnly ? (
-      <EuiInputPopover
-        {...inputPopoverProps}
-        className={classNames(
-          'euiDualRange__popover',
-          inputPopoverProps?.className
-        )}
-        input={
-          <EuiFormControlLayoutDelimited
-            startControl={minInput!}
-            endControl={maxInput!}
-            isDisabled={disabled}
-            fullWidth={fullWidth}
-            compressed={compressed}
-            readOnly={readOnly}
-            append={append}
-            prepend={prepend}
-            isLoading={isLoading}
-            isInvalid={isInvalid}
-          />
-        }
-        fullWidth={fullWidth}
-        isOpen={this.state.isPopoverOpen}
-        closePopover={this.closePopover}
-        disableFocusTrap={true}
-        popoverScreenReaderText={dualSliderScreenReaderInstructions}
-      >
-        {theRange}
-      </EuiInputPopover>
-    ) : undefined;
+  return thePopover || theRange;
+};
 
-    return thePopover || theRange;
-  }
-}
-
-export const EuiDualRange = withEuiTheme<EuiDualRangeProps>(EuiDualRangeClass);
+EuiDualRange.displayName = 'EuiDualRange';

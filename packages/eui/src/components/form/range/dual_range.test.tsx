@@ -6,8 +6,8 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
-import { fireEvent } from '@testing-library/react';
+import React, { useState } from 'react';
+import { act, fireEvent } from '@testing-library/react';
 import { requiredProps } from '../../../test';
 import { shouldRenderCustomStyles } from '../../../test/internal';
 import { render, screen } from '../../../test/rtl';
@@ -15,6 +15,29 @@ import { render, screen } from '../../../test/rtl';
 import { EuiForm } from '../form';
 import type { EuiDualRangeProps } from './types';
 import { EuiDualRange } from './dual_range';
+
+// jsdom has no layout, so the slider never reports a width. Tests that need
+// one (drag math) set `mockRangeWidth`; at 0 the slider behaves as before.
+let mockRangeWidth = 0;
+jest.mock('../../observer/resize_observer', () => {
+  const actual = jest.requireActual('../../observer/resize_observer');
+  const { useEffect } = jest.requireActual('react');
+  return {
+    ...actual,
+    EuiResizeObserver: ({
+      onResize,
+      children,
+    }: {
+      onResize: (size: { width: number; height: number }) => void;
+      children: (ref: () => void) => React.ReactElement;
+    }) => {
+      useEffect(() => {
+        if (mockRangeWidth) onResize({ width: mockRangeWidth, height: 16 });
+      }, [onResize]);
+      return children(() => {});
+    },
+  };
+});
 
 const props = {
   min: 0,
@@ -351,6 +374,278 @@ describe('EuiDualRange', () => {
         );
 
         expect(container.firstChild).toMatchSnapshot();
+      });
+    });
+  });
+
+  describe('behavior', () => {
+    // Keeps `value` in state so each interaction sees the previous one's result,
+    // as in a real controlled usage.
+    const ControlledDualRange = ({
+      initialValue,
+      onChange,
+      ...rest
+    }: Omit<EuiDualRangeProps, 'value' | 'onChange'> & {
+      initialValue: EuiDualRangeProps['value'];
+      onChange?: EuiDualRangeProps['onChange'];
+    }) => {
+      const [value, setValue] = useState(initialValue);
+      return (
+        <EuiDualRange
+          {...rest}
+          value={value}
+          onChange={(newValue, isValid, event) => {
+            setValue(newValue);
+            onChange?.(newValue, isValid, event);
+          }}
+        />
+      );
+    };
+
+    const getThumbs = () => {
+      const [lower, upper] = screen
+        .getAllByRole('slider')
+        .filter((element) => element.className.includes('euiRangeThumb'));
+      return { lower, upper };
+    };
+
+    describe('keyboard', () => {
+      it('moves the lower and upper thumbs by one step', () => {
+        const onChange = jest.fn();
+        render(
+          <ControlledDualRange
+            min={0}
+            max={100}
+            initialValue={[10, 20]}
+            onChange={onChange}
+          />
+        );
+        const { lower, upper } = getThumbs();
+
+        fireEvent.keyDown(lower, { key: 'ArrowRight' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [11, 20],
+          true,
+          expect.anything()
+        );
+
+        fireEvent.keyDown(lower, { key: 'ArrowDown' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [10, 20],
+          true,
+          expect.anything()
+        );
+
+        fireEvent.keyDown(upper, { key: 'ArrowUp' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [10, 21],
+          true,
+          expect.anything()
+        );
+
+        fireEvent.keyDown(upper, { key: 'ArrowLeft' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [10, 20],
+          true,
+          expect.anything()
+        );
+      });
+
+      it('moves by `step`', () => {
+        const onChange = jest.fn();
+        render(
+          <ControlledDualRange
+            min={0}
+            max={100}
+            step={5}
+            initialValue={[10, 20]}
+            onChange={onChange}
+          />
+        );
+
+        fireEvent.keyDown(getThumbs().lower, { key: 'ArrowRight' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [15, 20],
+          true,
+          expect.anything()
+        );
+      });
+
+      it('does not move a thumb past `min`, `max` or the other thumb', () => {
+        const onChange = jest.fn();
+        render(
+          <ControlledDualRange
+            min={0}
+            max={1}
+            initialValue={[0, 1]}
+            onChange={onChange}
+          />
+        );
+        const { lower, upper } = getThumbs();
+
+        fireEvent.keyDown(lower, { key: 'ArrowLeft' });
+        fireEvent.keyDown(lower, { key: 'ArrowRight' });
+        fireEvent.keyDown(upper, { key: 'ArrowLeft' });
+        fireEvent.keyDown(upper, { key: 'ArrowRight' });
+
+        expect(onChange).not.toHaveBeenCalled();
+      });
+
+      it('moves both values with the draggable bar', () => {
+        const onChange = jest.fn();
+        render(
+          <ControlledDualRange
+            min={0}
+            max={100}
+            isDraggable
+            initialValue={[10, 20]}
+            onChange={onChange}
+          />
+        );
+        const draggable = screen
+          .getAllByRole('slider')
+          .find((element) => element.className.includes('euiRangeDraggable'))!;
+
+        fireEvent.keyDown(draggable, { key: 'ArrowRight' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [11, 21],
+          true,
+          expect.anything()
+        );
+
+        fireEvent.keyDown(draggable, { key: 'ArrowLeft' });
+        fireEvent.keyDown(draggable, { key: 'ArrowLeft' });
+        expect(onChange).toHaveBeenLastCalledWith(
+          [9, 19],
+          true,
+          expect.anything()
+        );
+      });
+
+      it('resets empty values to the range ends on an arrow key', () => {
+        const onChange = jest.fn();
+        render(
+          <EuiDualRange
+            min={0}
+            max={100}
+            value={['', '']}
+            onChange={onChange}
+          />
+        );
+
+        fireEvent.keyDown(getThumbs().lower, { key: 'ArrowRight' });
+
+        expect(onChange).toHaveBeenCalledWith(
+          [0, 100],
+          true,
+          expect.anything()
+        );
+      });
+    });
+
+    describe('dragging', () => {
+      beforeEach(() => {
+        jest.useFakeTimers();
+        // 100px for a 0–100 range, so 1px moves the range by 1
+        mockRangeWidth = 100;
+      });
+
+      afterEach(() => {
+        mockRangeWidth = 0;
+        jest.useRealTimers();
+      });
+
+      it('moves the range on every mouse move of a drag', () => {
+        const onChange = jest.fn();
+        render(
+          <ControlledDualRange
+            min={0}
+            max={100}
+            isDraggable
+            initialValue={[10, 20]}
+            onChange={onChange}
+          />
+        );
+        const draggable = screen
+          .getAllByRole('slider')
+          .find((element) => element.className.includes('euiRangeDraggable'))!;
+
+        // jsdom derives `pageX` from `clientX`
+        fireEvent.mouseDown(draggable.firstElementChild!, { clientX: 50 });
+        // Mouse moves are throttled to one per 50ms
+        const moveMouseTo = (clientX: number) => {
+          act(() => jest.advanceTimersByTime(60));
+          fireEvent.mouseMove(document, { clientX });
+        };
+        moveMouseTo(55);
+        moveMouseTo(60);
+        moveMouseTo(70);
+        fireEvent.mouseUp(document);
+
+        expect(onChange.mock.calls.map(([value]) => value)).toEqual([
+          [15, 25],
+          [20, 30],
+          [30, 40],
+        ]);
+        const { lower, upper } = getThumbs();
+        expect(lower).toHaveAttribute('aria-valuenow', '30');
+        expect(upper).toHaveAttribute('aria-valuenow', '40');
+      });
+    });
+
+    describe('input popover', () => {
+      beforeEach(() => {
+        jest.useFakeTimers();
+        jest
+          .spyOn(window, 'requestAnimationFrame')
+          .mockImplementation((cb: FrameRequestCallback) => {
+            cb(0);
+            return 0;
+          });
+      });
+
+      afterEach(() => {
+        jest.restoreAllMocks();
+        jest.useRealTimers();
+      });
+
+      const renderWithPopover = (onBlur = jest.fn()) =>
+        render(
+          <EuiDualRange
+            {...props}
+            showInput="inputWithPopover"
+            minInputProps={{ 'aria-label': 'Min value' }}
+            maxInputProps={{ 'aria-label': 'Max value' }}
+            onBlur={onBlur}
+          />
+        );
+
+      it('opens on input focus and closes on Escape', () => {
+        renderWithPopover();
+        const minInput = screen.getByRole('spinbutton', { name: 'Min value' });
+
+        act(() => minInput.focus());
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
+
+        fireEvent.keyDown(minInput, { key: 'Escape' });
+        act(() => jest.runAllTimers());
+        expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      });
+
+      it('stays open when the input loses focus right after gaining it', () => {
+        // Focus moving from the input into the popover (e.g. to the slider)
+        // must not close it. Safari sends no focus events for range inputs,
+        // so the component waits 200ms before deciding.
+        const onBlur = jest.fn();
+        renderWithPopover(onBlur);
+        const minInput = screen.getByRole('spinbutton', { name: 'Min value' });
+
+        act(() => minInput.focus());
+        act(() => minInput.blur());
+        act(() => jest.advanceTimersByTime(200));
+
+        expect(onBlur).not.toHaveBeenCalled();
+        expect(screen.getByRole('dialog')).toBeInTheDocument();
       });
     });
   });
