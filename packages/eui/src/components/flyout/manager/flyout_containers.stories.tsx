@@ -15,6 +15,7 @@ import { EuiButton } from '../../button';
 import { EuiDescriptionList } from '../../description_list';
 import { EuiComponentDefaultsProvider } from '../../provider';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiPortal } from '../../portal';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 import { EuiFlyout, FLYOUT_TYPES } from '../flyout';
@@ -68,6 +69,69 @@ interface FlyoutChildStoryArgs extends EuiFlyoutChildActualProps {
 const breakpointSizes: EuiBreakpointSize[] = ['xs', 's', 'm', 'l', 'xl'];
 
 const playgroundActions = actions('log');
+
+const APP_HISTORY_KEY = Symbol('flyout-container-demo');
+
+/**
+ * Renders a main flyout (`session="start"`) in the app flyout's history group,
+ * from inside the app flyout's content.
+ */
+const NestedSessionFlyout: React.FC<{
+  pushMinBreakpoint?: EuiBreakpointSize;
+  isOpen: boolean;
+  setIsOpen: (isOpen: boolean) => void;
+}> = ({ pushMinBreakpoint, isOpen, setIsOpen }) => {
+  return (
+    <>
+      <EuiButton
+        onClick={() => {
+          setIsOpen(true);
+          playgroundActions.log('Nested session flyout opened');
+        }}
+      >
+        Open nested session flyout
+      </EuiButton>
+      {isOpen && (
+        // A push main flyout inside another flyout needs a portal to be
+        // positioned against the window.
+        <EuiPortal>
+          <EuiFlyout
+            session="start"
+            historyKey={APP_HISTORY_KEY}
+            id="flyout-container-demo-nested-session"
+            type="push"
+            pushMinBreakpoint={pushMinBreakpoint}
+            size="s"
+            ownFocus={false}
+            aria-label="Nested session flyout"
+            onClose={(_, meta) => {
+              setIsOpen(false);
+              playgroundActions.log(
+                `Nested session flyout closed (reason: ${
+                  meta?.reason ?? 'n/a'
+                })`
+              );
+            }}
+          >
+            <EuiFlyoutHeader>
+              <EuiText>
+                <h2>Nested session flyout</h2>
+              </EuiText>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              <EuiText>
+                <p>
+                  It is rendered from the app flyout&apos;s content, and it
+                  shares the app flyout&apos;s <code>historyKey</code>.
+                </p>
+              </EuiText>
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        </EuiPortal>
+      )}
+    </>
+  );
+};
 
 const meta: Meta<FlyoutChildStoryArgs> = {
   title: 'Layout/EuiFlyout/Flyout Manager',
@@ -215,6 +279,11 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
   // App flyout state (container-scoped, push type, with child)
   const [isAppFlyoutOpen, setIsAppFlyoutOpen] = useState(false);
   const [isChildOpen, setIsChildOpen] = useState(false);
+  // Kept outside the app flyout: crossing `pushMinBreakpoint` switches the app
+  // flyout between rendering in place (push) and in a portal (overlay), which
+  // remounts its content. State held in that content would be reset and the
+  // nested flyout would close.
+  const [isNestedOpen, setIsNestedOpen] = useState(false);
 
   // Global flyout state (body-scoped, overlay type, ownFocus)
   const [isGlobalFlyoutOpen, setIsGlobalFlyoutOpen] = useState(false);
@@ -226,6 +295,7 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
   const closeAppFlyout = (_: unknown, meta?: EuiFlyoutCloseMeta) => {
     setIsAppFlyoutOpen(false);
     setIsChildOpen(false);
+    setIsNestedOpen(false);
     playgroundActions.log(
       `App flyout closed (reason: ${meta?.reason ?? 'n/a'})`
     );
@@ -387,6 +457,7 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
   const renderAppFlyoutMain = () => (
     <EuiFlyout
       session="start"
+      historyKey={APP_HISTORY_KEY}
       id="flyout-container-demo-app"
       size={mainSize}
       type={mainFlyoutType}
@@ -457,6 +528,21 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
           <EuiButton onClick={closeChild}>Close child flyout</EuiButton>
         )}
         {isChildOpen && renderAppFlyoutChild()}
+        <EuiSpacer />
+
+        <EuiText size="s">
+          <h3>Nested session flyout</h3>
+          <p>
+            The nested flyout is a main flyout in the app flyout&apos;s history
+            group. The actions log shows the reason for any close.
+          </p>
+        </EuiText>
+        <EuiSpacer size="s" />
+        <NestedSessionFlyout
+          pushMinBreakpoint={pushMinBreakpoint}
+          isOpen={isNestedOpen}
+          setIsOpen={setIsNestedOpen}
+        />
       </EuiFlyoutBody>
       {showFooter && (
         <EuiFlyoutFooter>
@@ -745,5 +831,11 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
 
 export const FlyoutContainerDemo: Story = {
   name: 'Container Demo',
+  args: {
+    mainFlyoutType: 'push',
+    // The default `xs` is 0px, which no container can be narrower than
+    pushMinBreakpoint: 's',
+    mainMinWidth: 300,
+  },
   render: (args) => <ContainerDemoComponent {...args} />,
 };
