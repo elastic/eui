@@ -30,7 +30,11 @@ import {
 } from '../flyout.component';
 import { EuiFlyoutMenuProps } from '../flyout_menu';
 import { EuiFlyoutMenuContext } from '../flyout_menu_context';
-import type { EuiFlyoutCloseEvent, EuiFlyoutCloseMeta } from '../types';
+import type {
+  EuiFlyoutCloseEvent,
+  EuiFlyoutCloseMeta,
+  EuiFlyoutCloseReason,
+} from '../types';
 import { useFlyoutActivityStage } from './activity_stage';
 import {
   LAYOUT_MODE_SIDE_BY_SIDE,
@@ -224,23 +228,34 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       flyoutExistsInManagerRef.current = flyoutExistsInManager;
     }, [flyoutExistsInManager]);
 
-    // Closing a main closes its whole history group via `closeAllFlyouts`, which always targets
-    // the *current* session. A main that has been backgrounded by a newer session (e.g. closed
-    // programmatically from another React root) must only remove its own session, otherwise it
-    // tears down the foreground session and leaves its own stale session behind.
-    const closeOwnFlyouts = useCallback(() => {
-      if (level !== LEVEL_MAIN) {
-        closeFlyout(flyoutId);
-        return;
-      }
-      const { sessions } = getFlyoutManagerStore().getState();
-      const ownSession = sessions.find(
-        (session) => session.mainFlyoutId === flyoutId
-      );
-      const isBackgroundedMain =
-        ownSession != null && ownSession !== sessions[sessions.length - 1];
-      isBackgroundedMain ? closeFlyout(flyoutId) : closeAllFlyouts();
-    }, [level, flyoutId, closeFlyout, closeAllFlyouts]);
+    // Only the close button closes a main's whole history group. Any other close,
+    // including the unmount cleanup that a remount or re-registration runs,
+    // removes only this flyout's session.
+    //
+    // `closeAllFlyouts` always targets the *current* session. A main that has been backgrounded
+    // by a newer session (e.g. closed programmatically from another React root) must only remove
+    // its own session, otherwise it tears down the foreground session and leaves its own stale
+    // session behind.
+    const closeOwnFlyouts = useCallback(
+      (reason?: EuiFlyoutCloseReason) => {
+        if (level !== LEVEL_MAIN || reason !== 'close-button') {
+          closeFlyout(flyoutId);
+          return;
+        }
+        const { sessions } = getFlyoutManagerStore().getState();
+        const ownSession = sessions.find(
+          (session) => session.mainFlyoutId === flyoutId
+        );
+        const isBackgroundedMain =
+          ownSession != null && ownSession !== sessions[sessions.length - 1];
+        if (isBackgroundedMain) {
+          closeFlyout(flyoutId);
+        } else {
+          closeAllFlyouts();
+        }
+      },
+      [level, flyoutId, closeFlyout, closeAllFlyouts]
+    );
 
     // Toggling `resizable` must not re-register the flyout, because that closes
     // its session, so registration reads it from a ref and the effect below
@@ -352,7 +367,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       // and ensures cascade close logic runs before DOM cleanup begins
       // Using flushSync to force synchronous state update completion
       flushSync(() => {
-        closeOwnFlyouts();
+        closeOwnFlyouts(meta?.reason);
       });
 
       if (onCloseCallbackRef.current) {
