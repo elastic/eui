@@ -135,8 +135,24 @@ const EuiSuperSelectInner = <T = string,>(
     itemNodes.current[index] = node;
   };
 
+  const listboxRef = useRef<HTMLDivElement>(null);
+
   const focusItemAt = useCallback((index: number) => {
-    itemNodes.current[index]?.focus();
+    const item = itemNodes.current[index];
+    if (!item) return;
+
+    item.focus({ preventScroll: true });
+
+    const listbox = listboxRef.current;
+    if (!listbox) return;
+
+    const itemRect = item.getBoundingClientRect();
+    const listboxRect = listbox.getBoundingClientRect();
+    if (itemRect.top < listboxRect.top) {
+      listbox.scrollTop -= listboxRect.top - itemRect.top;
+    } else if (itemRect.bottom > listboxRect.bottom) {
+      listbox.scrollTop += itemRect.bottom - listboxRect.bottom;
+    }
   }, []);
 
   const openPopover = useCallback(() => {
@@ -180,7 +196,7 @@ const EuiSuperSelectInner = <T = string,>(
 
     // Refocus back to the toggling control button on popover close
     requestAnimationFrame(() => {
-      controlButtonRef.current?.focus();
+      controlButtonRef.current?.focus({ preventScroll: true });
     });
 
     if (onBlur) {
@@ -363,6 +379,7 @@ const EuiSuperSelectInner = <T = string,>(
       <EuiI18n token="euiSuperSelect.ariaLabel" default="Select listbox">
         {(ariaLabel: string) => (
           <div
+            ref={listboxRef}
             aria-label={ariaLabel}
             aria-describedby={describedById}
             css={styles.euiSuperSelect__listbox}
