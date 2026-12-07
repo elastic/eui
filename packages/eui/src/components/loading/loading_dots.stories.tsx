@@ -49,6 +49,15 @@ const meta: Meta<EuiLoadingDotsProps> = {
     isLoading: true,
     dotsDuration: 3000,
   },
+  decorators: [
+    // The dots overflow the loader box, so the padding keeps
+    // VRT screenshots from clipping them
+    (Story) => (
+      <div style={{ padding: 8 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };
 
 export default meta;
@@ -92,7 +101,7 @@ export const IsLoading: Story = {
             {isLoading ? 'Finish loading' : 'Start loading'}
           </EuiButton>
         </EuiFlexItem>
-        <EuiFlexGroup alignItems="center" gutterSize="xl">
+        <EuiFlexGroup alignItems="center" gutterSize="xl" responsive={false}>
           <EuiFlexItem grow={false}>
             <EuiLoadingDots
               {...args}
@@ -112,18 +121,22 @@ export const IsLoading: Story = {
   },
 };
 
+/**
+ * VRT only.
+ */
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   render: (args) => (
     <EuiFlexGroup direction="column" gutterSize="xl">
-      <EuiFlexGroup alignItems="center" gutterSize="xl">
+      <EuiFlexGroup alignItems="center" gutterSize="xl" responsive={false}>
         {SIZES.map((size) => (
           <EuiFlexItem grow={false} key={`elastic-${size}`}>
             <EuiLoadingDots {...args} type="elastic" size={size} />
           </EuiFlexItem>
         ))}
       </EuiFlexGroup>
-      <EuiFlexGroup alignItems="center" gutterSize="xl">
+      <EuiFlexGroup alignItems="center" gutterSize="xl" responsive={false}>
         {SIZES.map((size) => (
           <EuiFlexItem grow={false} key={`default-${size}`}>
             <EuiLoadingDots {...args} type="default" size={size}>
@@ -133,5 +146,47 @@ export const KitchenSink: Story = {
         ))}
       </EuiFlexGroup>
     </EuiFlexGroup>
+  ),
+};
+
+export const KitchenSinkHighContrast: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+};
+
+/**
+ * VRT runs with reduced motion, so the animation never shows. This
+ * story forces every dot to its color, to cover the per-dot colors and sizes.
+ * It is not a real frame of the animation.
+ */
+export const DotColors: Story = {
+  tags: ['vrt-only'],
+  render: (args) => (
+    <>
+      <style>{`
+        #story-wrapper .euiLoadingDots__dot {
+          fill: var(--euiLoadingDotsTwinkleFill) !important;
+        }
+      `}</style>
+      <EuiFlexGroup direction="column" gutterSize="xl">
+        {TYPES.map((type) => (
+          <EuiFlexGroup
+            alignItems="center"
+            gutterSize="xl"
+            responsive={false}
+            key={type}
+          >
+            {SIZES.map((size) => (
+              <EuiFlexItem grow={false} key={`${type}-${size}`}>
+                <EuiLoadingDots {...args} type={type} size={size}>
+                  <SettledAvatar />
+                </EuiLoadingDots>
+              </EuiFlexItem>
+            ))}
+          </EuiFlexGroup>
+        ))}
+      </EuiFlexGroup>
+    </>
   ),
 };
