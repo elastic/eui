@@ -59,6 +59,12 @@ export type EuiLoadingDotsProps = CommonProps &
      */
     isLoading?: boolean;
     /**
+     * Shows only the animated dot grid, colored by `type`.
+     * `children`, `dotsDuration` and `isLoading` have no effect.
+     * @default false
+     */
+    isIndeterminate?: boolean;
+    /**
      * How long the dot grid stays up on each loop, in milliseconds. It is also
      * the longest wait before the loader settles once loading ends.
      * Defaults to `slow` × 4.
@@ -228,9 +234,12 @@ const toMs = (duration: string | number | undefined, fallback: number) => {
  * While loading, loops grid → settled mark → grid.
  * When loading ends, the current phase still runs out its hold time, then it
  * settles on the mark and stays there.
+ * With reduced motion it does not loop, and the phase follows `isLoading` at
+ * once. With `isIndeterminate` it stays on the dot grid.
  */
 const useLoadingDotsPhase = (
   isLoading: boolean,
+  isIndeterminate: boolean,
   dotsDuration?: number
 ): LoadingDotsPhase => {
   const { euiTheme } = useEuiTheme();
@@ -250,16 +259,18 @@ const useLoadingDotsPhase = (
   isLoadingRef.current = isLoading;
 
   useEffect(() => {
+    if (isIndeterminate) return;
+
     if (reducedMotion) {
       setPhase(isLoading ? 'dots' : 'settled');
     } else if (isLoading) {
       // (Re)starting while settled goes straight back to the dot grid
       setPhase((current) => (current === 'settled' ? 'dots' : current));
     }
-  }, [isLoading, reducedMotion]);
+  }, [isLoading, isIndeterminate, reducedMotion]);
 
   useEffect(() => {
-    if (reducedMotion) return;
+    if (isIndeterminate || reducedMotion) return;
 
     const timeoutId = window.setTimeout(
       () =>
@@ -270,9 +281,9 @@ const useLoadingDotsPhase = (
     );
 
     return () => window.clearTimeout(timeoutId);
-  }, [reducedMotion, phase, dotsHoldMs, settledHoldMs]);
+  }, [isIndeterminate, reducedMotion, phase, dotsHoldMs, settledHoldMs]);
 
-  return phase;
+  return isIndeterminate ? 'dots' : phase;
 };
 
 /**
@@ -284,6 +295,7 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   type = 'elastic',
   size = 'm',
   isLoading = true,
+  isIndeterminate = false,
   dotsDuration,
   className,
   children,
@@ -295,13 +307,8 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
     () => buildDots(euiTheme.animation),
     [euiTheme.animation]
   );
-  const phase = useLoadingDotsPhase(isLoading, dotsDuration);
+  const phase = useLoadingDotsPhase(isLoading, isIndeterminate, dotsDuration);
   const defaultLabel = useLoadingAriaLabel();
-  const finishedLabel = useEuiI18n(
-    'euiLoadingDots.finished',
-    '{label} finished',
-    { label: ariaLabel || defaultLabel }
-  );
   const styles = useEuiMemoizedStyles(euiLoadingDotsStyles);
 
   // once settled the element isn't a progressbar anymore
@@ -309,14 +316,10 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   const isSettled = !isLoading && !isDotPhase;
   const isLogoType = type === 'elastic';
 
-  // Announced when loading ends, never when it mounts already finished
-  const hasLoadedRef = useRef(isLoading);
-  if (isLoading) hasLoadedRef.current = true;
-  const announcement = !isLoading && hasLoadedRef.current ? finishedLabel : '';
-
+  const label = ariaLabel || defaultLabel;
   const progressbarProps = !isSettled && {
     role: 'progressbar',
-    'aria-label': ariaLabel || defaultLabel,
+    'aria-label': label,
   };
 
   // The settled logo is only exposed when it has a name
@@ -371,7 +374,9 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   return (
     <div className={classes} css={cssStyles} data-state={phase} {...rest}>
       <span className="euiLoadingDots__progress" {...progressbarProps}>
-        {isLogoType ? (
+        {isIndeterminate ? (
+          dots
+        ) : isLogoType ? (
           <>
             <EuiIconLogoElastic
               className="euiLoadingDots__logo"
@@ -401,9 +406,31 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
           </>
         )}
       </span>
-      {/* A short clear delay, so a repeated message is only dropped when loading
-          lasts less than this long */}
-      <EuiLiveAnnouncer clearAfterMs={1000}>{announcement}</EuiLiveAnnouncer>
+      {!isIndeterminate && (
+        <LoadingDotsAnnouncer isLoading={isLoading} label={label} />
+      )}
     </div>
+  );
+};
+
+const LoadingDotsAnnouncer: FunctionComponent<{
+  isLoading: boolean;
+  label: string;
+}> = ({ isLoading, label }) => {
+  const finishedLabel = useEuiI18n(
+    'euiLoadingDots.finished',
+    '{label} finished',
+    { label }
+  );
+
+  // Announced when loading ends, never when it mounts already finished
+  const hasLoadedRef = useRef(isLoading);
+  if (isLoading) hasLoadedRef.current = true;
+  const announcement = !isLoading && hasLoadedRef.current ? finishedLabel : '';
+
+  // A short clear delay, so a repeated message is only dropped when loading
+  // lasts less than this long
+  return (
+    <EuiLiveAnnouncer clearAfterMs={1000}>{announcement}</EuiLiveAnnouncer>
   );
 };

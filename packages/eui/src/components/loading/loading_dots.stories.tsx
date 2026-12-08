@@ -65,12 +65,15 @@ const meta: Meta<EuiLoadingDotsProps> = {
       control: 'radio',
       options: [...SIZES],
     },
+    isLoading: { control: 'boolean' },
+    isIndeterminate: { control: 'boolean' },
     children: { control: false },
   },
   args: {
     type: 'elastic',
     size: 'l',
     isLoading: true,
+    isIndeterminate: false,
     dotsDuration: 3000,
   },
   decorators: [

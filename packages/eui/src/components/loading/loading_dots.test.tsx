@@ -273,5 +273,35 @@ describe('EuiLoadingDots', () => {
       rerender(<EuiLoadingDots dotsDuration={1000} isLoading={false} />);
       expect(phase(container)).toBe('settled');
     });
+
+    describe('isIndeterminate', () => {
+      test('stays on the dots and does not morph', () => {
+        const { container, rerender } = render(
+          <EuiLoadingDots isIndeterminate />
+        );
+
+        advance(10 * SETTLED_HOLD);
+        expect(phase(container)).toBe('dots');
+
+        rerender(<EuiLoadingDots isIndeterminate />);
+        rerender(<EuiLoadingDots isIndeterminate isLoading={false} />);
+        advance(10 * SETTLED_HOLD);
+        expect(phase(container)).toBe('dots');
+      });
+
+      test('does not apply isLoading', () => {
+        // Without `isIndeterminate`, this mounts settled and is not a progressbar
+        const { getByRole, container } = render(
+          <EuiLoadingDots
+            isIndeterminate
+            isLoading={false}
+            aria-label="Agent"
+          />
+        );
+
+        expect(phase(container)).toBe('dots');
+        expect(getByRole('progressbar')).toHaveAccessibleName('Agent');
+      });
+    });
   });
 });
