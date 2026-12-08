@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { act, waitFor } from '@testing-library/react';
+import { act } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
@@ -60,19 +60,28 @@ describe('EuiLoadingDots', () => {
   });
 
   describe('pointer events', () => {
+    beforeEach(() => jest.useFakeTimers());
+    afterEach(() => {
+      // Lets `EuiLiveAnnouncer` finish mounting before the test unmounts it
+      act(() => void jest.runOnlyPendingTimers());
+      jest.useRealTimers();
+    });
+
+    const setup = () =>
+      userEvent.setup({ advanceTimers: jest.advanceTimersByTime });
+
     test('the content can be clicked once it is visible', async () => {
-      const user = userEvent.setup();
+      const user = setup();
       const onClick = jest.fn();
       const { container, getByRole } = render(
         <EuiLoadingDots type="default" isLoading={false} dotsDuration={50}>
           <button onClick={onClick}>Action</button>
         </EuiLoadingDots>
       );
-      await waitFor(() =>
-        expect(container.firstElementChild).toHaveAttribute(
-          'data-state',
-          'settled'
-        )
+      act(() => void jest.advanceTimersByTime(100));
+      expect(container.firstElementChild).toHaveAttribute(
+        'data-state',
+        'settled'
       );
 
       await user.click(getByRole('button'));
@@ -81,7 +90,7 @@ describe('EuiLoadingDots', () => {
     });
 
     test('the content cannot be clicked while it is hidden', async () => {
-      const user = userEvent.setup();
+      const user = setup();
       const onClick = jest.fn();
       const { getByRole } = render(
         <EuiLoadingDots type="default" isLoading={false} dotsDuration={60_000}>
@@ -93,7 +102,6 @@ describe('EuiLoadingDots', () => {
       await expect(
         user.click(getByRole('button', { hidden: true }))
       ).rejects.toThrow(/pointer-events/);
-
       expect(onClick).not.toHaveBeenCalled();
     });
   });
