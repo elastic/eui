@@ -31,6 +31,26 @@ describe('EuiLiveAnnouncer', () => {
     jest.clearAllTimers();
   });
 
+  it('does not update its state after it is unmounted', async () => {
+    // Real timers, and no `act`, so a late state update would log a warning
+    jest.useRealTimers();
+    const consoleError = jest.spyOn(console, 'error').mockImplementation();
+
+    try {
+      const { unmount } = render(
+        <EuiLiveAnnouncer>{content}</EuiLiveAnnouncer>
+      );
+
+      unmount();
+      await new Promise((resolve) => setTimeout(resolve, 100));
+
+      expect(consoleError).not.toHaveBeenCalled();
+    } finally {
+      consoleError.mockRestore();
+      jest.useFakeTimers();
+    }
+  });
+
   it('renders screen reader content when active', () => {
     const { container } = renderComponent(
       <EuiLiveAnnouncer isActive={true}>{content}</EuiLiveAnnouncer>

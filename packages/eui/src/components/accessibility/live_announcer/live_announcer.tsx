@@ -42,14 +42,19 @@ export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
   const [isMounted, setMounted] = useState(false);
 
   useEffect(() => {
+    let timeout: NodeJS.Timeout | undefined;
+
     if (!isMounted) {
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         // set isMounted with a small delay to trigger an render update after first render
         setMounted(true);
       }, 50);
     }
 
     return () => {
+      if (timeout) {
+        clearTimeout(timeout);
+      }
       setMounted(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
