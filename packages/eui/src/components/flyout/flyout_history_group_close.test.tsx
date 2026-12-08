@@ -10,29 +10,17 @@ import React, { useState } from 'react';
 import { act } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 
+import {
+  flushCrossRoot,
+  sessionMainIds,
+} from '../../test/internal/flyout_manager';
 import { render, within } from '../../test/rtl';
 import { EuiPortal } from '../portal';
 import { EuiFlyout } from './flyout';
 import { EuiFlyoutManager } from './manager';
-import {
-  _resetFlyoutManagerStore,
-  getFlyoutManagerStore,
-} from './manager/store';
+import { _resetFlyoutManagerStore } from './manager/store';
 
 const HISTORY_KEY = Symbol('history-group-close-test');
-
-const flushCrossRoot = async () => {
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-};
-
-const interact = (action: () => Promise<void>) => act(action);
-
-const sessionMainIds = () =>
-  getFlyoutManagerStore()
-    .getState()
-    .sessions.map((session) => session.mainFlyoutId);
 
 type NestedProps = Partial<React.ComponentProps<typeof EuiFlyout>>;
 
@@ -98,9 +86,7 @@ describe('closing a main flyout that shares a history group', () => {
     );
     await flushCrossRoot();
 
-    await interact(() =>
-      userEvent.click(result.getByTestSubject('openNested'))
-    );
+    await act(() => userEvent.click(result.getByTestSubject('openNested')));
     await flushCrossRoot();
     expect(sessionMainIds()).toEqual(['outer', 'nested']);
     return result;
@@ -110,7 +96,7 @@ describe('closing a main flyout that shares a history group', () => {
     const { getByTestSubject, queryByTestSubject } =
       await renderWithNestedOpen();
 
-    await interact(() =>
+    await act(() =>
       userEvent.click(
         within(getByTestSubject('nested')).getByTestSubject(
           'euiFlyoutCloseButton'
@@ -161,7 +147,7 @@ describe('closing a main flyout that shares a history group', () => {
       const { getByTestSubject, queryByTestSubject } =
         await renderWithNestedOpen(nestedProps);
 
-      await interact(action);
+      await act(action);
       await flushCrossRoot();
 
       expect(onOuterClose).not.toHaveBeenCalled();

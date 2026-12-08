@@ -10,14 +10,15 @@ import React, { useState } from 'react';
 import { act } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 
+import {
+  flushCrossRoot,
+  sessionMainIds,
+} from '../../test/internal/flyout_manager';
 import { render } from '../../test/rtl';
 import { EuiPortal } from '../portal';
 import { EuiFlyout } from './flyout';
 import { EuiFlyoutManager } from './manager';
-import {
-  _resetFlyoutManagerStore,
-  getFlyoutManagerStore,
-} from './manager/store';
+import { _resetFlyoutManagerStore } from './manager/store';
 
 const CONTAINER_ID = 'switch-test-container';
 const WIDE = 1200;
@@ -34,19 +35,6 @@ jest.mock('../observer/resize_observer', () => ({
     height: 0,
   }),
 }));
-
-const flushCrossRoot = async () => {
-  await act(async () => {
-    await new Promise((resolve) => setTimeout(resolve, 0));
-  });
-};
-
-const interact = (action: () => Promise<void>) => act(action);
-
-const sessionMainIds = () =>
-  getFlyoutManagerStore()
-    .getState()
-    .sessions.map((session) => session.mainFlyoutId);
 
 describe('EuiFlyout crossing pushMinBreakpoint', () => {
   let containerEl: HTMLDivElement;
@@ -129,9 +117,7 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
       const result = render(tree(nestedProps));
       await flushCrossRoot();
 
-      await interact(() =>
-        userEvent.click(result.getByTestSubject('openNested'))
-      );
+      await act(() => userEvent.click(result.getByTestSubject('openNested')));
       await flushCrossRoot();
 
       mockContainerWidth = NARROW;
@@ -198,7 +184,7 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
         await openNestedThenNarrow({ onClose: () => {} });
 
       // Below the breakpoint the nested flyout is an overlay, so Esc closes it.
-      await interact(async () => {
+      await act(async () => {
         await userEvent.keyboard('{Escape}');
       });
       await flushCrossRoot();
