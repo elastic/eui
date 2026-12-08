@@ -228,14 +228,9 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       flyoutExistsInManagerRef.current = flyoutExistsInManager;
     }, [flyoutExistsInManager]);
 
-    // Only the close button closes a main's whole history group. Any other close,
-    // including the unmount cleanup that a remount or re-registration runs,
-    // removes only this flyout's session.
-    //
-    // `closeAllFlyouts` always targets the *current* session. A main that has been backgrounded
-    // by a newer session (e.g. closed programmatically from another React root) must only remove
-    // its own session, otherwise it tears down the foreground session and leaves its own stale
-    // session behind.
+    // A main flyout's close button closes its whole history group. Every other
+    // close removes only this flyout's session. `closeAllFlyouts` targets the
+    // current session, so a backgrounded main removes only its own session.
     const closeOwnFlyouts = useCallback(
       (reason?: EuiFlyoutCloseReason) => {
         if (level !== LEVEL_MAIN || reason !== 'close-button') {
