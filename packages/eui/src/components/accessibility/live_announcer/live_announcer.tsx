@@ -28,6 +28,14 @@ export type EuiLiveAnnouncerProps = Omit<
    * @default 2000
    */
   clearAfterMs?: number | false;
+  /**
+   * The element to render the live region with.
+   * Use `span` when the announcer is placed inside inline content, such as a
+   * paragraph where a `div` is not valid HTML.
+   *
+   * @default div
+   */
+  component?: 'div' | 'span';
 };
 
 export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
@@ -36,6 +44,7 @@ export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
   isActive = true,
   role = 'status',
   'aria-live': ariaLive = 'polite',
+  component: Component = 'div',
   ...rest
 }) => {
   const [content, setContent] = useState<ReactNode>('');
@@ -82,14 +91,14 @@ export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
 
   return (
     <EuiScreenReaderOnly>
-      <div
+      <Component
         role={role}
         aria-live={isActive ? ariaLive : 'off'}
         aria-atomic="true"
         {...rest}
       >
         {isMounted && content}
-      </div>
+      </Component>
     </EuiScreenReaderOnly>
   );
 };

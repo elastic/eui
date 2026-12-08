@@ -106,6 +106,16 @@ describe('EuiLiveAnnouncer', () => {
     expect(region).toHaveAttribute('aria-live', 'off');
   });
 
+  it('renders a `div` by default and a `span` with `component="span"`', () => {
+    const { rerender } = renderComponent(
+      <EuiLiveAnnouncer>{content}</EuiLiveAnnouncer>
+    );
+    expect(screen.getByRole('status').tagName).toBe('DIV');
+
+    rerender(<EuiLiveAnnouncer component="span">{content}</EuiLiveAnnouncer>);
+    expect(screen.getByRole('status').tagName).toBe('SPAN');
+  });
+
   it('sets custom `role` and `aria-live`', () => {
     renderComponent(
       <EuiLiveAnnouncer role="alert" aria-live="assertive">
