@@ -31,23 +31,33 @@ describe('EuiLiveAnnouncer', () => {
     jest.clearAllTimers();
   });
 
-  it('does not update its state after it is unmounted', async () => {
-    // Real timers, and no `act`, so a late state update would log a warning
-    jest.useRealTimers();
-    const consoleError = jest.spyOn(console, 'error').mockImplementation();
+  it('clears its timers when it is unmounted', () => {
+    const setTimeoutSpy = jest.spyOn(window, 'setTimeout');
+    const clearTimeoutSpy = jest.spyOn(window, 'clearTimeout');
 
     try {
       const { unmount } = render(
         <EuiLiveAnnouncer>{content}</EuiLiveAnnouncer>
       );
+      // The delays of the announcer's own timers: the mount delay and the clear
+      // delay. React 17 also schedules timers of its own.
+      const timerIds = setTimeoutSpy.mock.calls
+        .map(([, delay], index) => ({
+          delay,
+          id: setTimeoutSpy.mock.results[index].value,
+        }))
+        .filter(({ delay }) => delay === 50 || delay === 2000)
+        .map(({ id }) => id);
+      expect(timerIds).toHaveLength(2);
 
       unmount();
-      await new Promise((resolve) => setTimeout(resolve, 100));
 
-      expect(consoleError).not.toHaveBeenCalled();
+      timerIds.forEach((id) => {
+        expect(clearTimeoutSpy).toHaveBeenCalledWith(id);
+      });
     } finally {
-      consoleError.mockRestore();
-      jest.useFakeTimers();
+      setTimeoutSpy.mockRestore();
+      clearTimeoutSpy.mockRestore();
     }
   });
 
