@@ -183,7 +183,8 @@ interface _EuiFlyoutComponentProps {
    */
   side?: _EuiFlyoutSide;
   /**
-   * Named breakpoint (`xs` through `xl`) for customizing the minimum window width to enable the `push` type
+   * Named breakpoint (`xs` through `xl`) for customizing the minimum window width to enable the `push` type.
+   * When a `container` is set, the container's width is compared with the breakpoint instead of the window's.
    * @default l
    */
   pushMinBreakpoint?: EuiBreakpointSize;
