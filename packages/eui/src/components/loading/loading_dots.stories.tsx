@@ -53,7 +53,7 @@ const meta: Meta<EuiLoadingDotsProps> = {
     // The dots overflow the loader box, so the padding keeps
     // VRT screenshots from clipping them
     (Story) => (
-      <div style={{ padding: 8 }}>
+      <div style={{ padding: 8, width: 'fit-content' }}>
         <Story />
       </div>
     ),
