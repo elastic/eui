@@ -11,6 +11,7 @@ import { css, keyframes } from '@emotion/react';
 import { UseEuiTheme } from '../../services';
 import {
   euiCanAnimate,
+  euiCantAnimate,
   logicalSizeCSS,
   mathWithUnits,
 } from '../../global_styling';
@@ -96,6 +97,11 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
   return {
     euiLoadingDots: css`
       --euiLoadingDotsColor: ${euiTheme.colors.borderBasePlain};
+
+      /* Increase dot color contrast as no twinkle is visible */
+      ${euiCantAnimate} {
+        --euiLoadingDotsColor: ${euiTheme.colors.textSubdued};
+      }
 
       position: relative;
       display: inline-block;

@@ -7,11 +7,13 @@
  */
 
 import React, { useState } from 'react';
-import type { Meta, StoryObj } from '@storybook/react-vite';
+import type { Decorator, Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiAvatar } from '../avatar';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { useEuiTheme } from '../../services';
+import { VRT_VARIANT_ATTRIBUTE } from '../../../.storybook/vrt';
 
 import {
   EuiLoadingDots,
@@ -23,6 +25,28 @@ import {
 const SettledAvatar = () => (
   <EuiAvatar name="NI" initials="NI" color="#8144CC" />
 );
+
+// VRT runs with reduced motion, which adjusts the dot colors.
+// This decorator ensures regular colors in VRT unless defined otherwise. It only
+// applies under the VRT runner, so toggling reduced motion by hand still works.
+const ReducedMotionDecorator: Decorator = (Story, { parameters }) => {
+  const { euiTheme } = useEuiTheme();
+
+  if (parameters.showReducedMotionColor) {
+    return <Story />;
+  }
+
+  return (
+    <>
+      <style>{`
+        html[${VRT_VARIANT_ATTRIBUTE}] #story-wrapper .euiLoadingDots {
+          --euiLoadingDotsColor: ${euiTheme.colors.borderBasePlain};
+        }
+      `}</style>
+      <Story />
+    </>
+  );
+};
 
 const meta: Meta<EuiLoadingDotsProps> = {
   title: 'Display/EuiLoadingDots',
@@ -57,6 +81,7 @@ const meta: Meta<EuiLoadingDotsProps> = {
         <Story />
       </div>
     ),
+    ReducedMotionDecorator,
   ],
 };
 
@@ -153,6 +178,16 @@ export const KitchenSinkHighContrast: Story = {
   ...KitchenSink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+/**
+ * VRT runs with reduced motion, so the dot grid is static.
+ * The resting dots will render using their reduced motion color styles.
+ */
+export const ReducedMotion: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  parameters: { showReducedMotionColor: true },
 };
 
 /**
