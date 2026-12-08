@@ -75,7 +75,7 @@ import {
   isEuiFlyoutSizeNamed,
 } from './const';
 import { useIsPushed } from './hooks';
-import { usePushedFlyoutReturnFocus } from './use_pushed_flyout_return_focus';
+import { useFlyoutReturnFocus } from './use_flyout_return_focus';
 import { EuiFlyoutMenu, EuiFlyoutMenuProps } from './flyout_menu';
 import { EuiFlyoutOverlay } from './_flyout_overlay';
 import { EuiFlyoutResizeButton } from './_flyout_resize_button';
@@ -1254,8 +1254,9 @@ export const EuiFlyoutComponent = forwardRef(
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
 
-    const { onFocus, onBlur } = usePushedFlyoutReturnFocus({
-      isPushed,
+    const { onFocus, onBlur, trapReturnFocus } = useFlyoutReturnFocus({
+      isFocusTrapDisabled: !isOverlayActive,
+      isInBackgroundedSession,
       returnFocus: _focusTrapProps?.returnFocus,
       triggerRef: flyoutToggle,
       onFocus: _onFocus,
@@ -1444,6 +1445,7 @@ export const EuiFlyoutComponent = forwardRef(
           onClickOutside={onClickOutside}
           onActivation={onFocusTrapActivation}
           {...focusTrapProps}
+          returnFocus={trapReturnFocus}
         >
           <Element
             className={classes}

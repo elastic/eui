@@ -16,7 +16,7 @@ import { css } from '@emotion/react';
 import { EuiButton } from '../button';
 import { EuiCollapsibleNav, EuiCollapsibleNavGroup } from '../collapsible_nav';
 import { EuiFlexGroup } from '../flex';
-import { EuiFlyout } from './flyout';
+import { EuiFlyout, EuiFlyoutProps } from './flyout';
 import { EuiFlyoutBody } from './flyout_body';
 import { EuiFlyoutFooter } from './flyout_footer';
 import { EuiFlyoutHeader } from './flyout_header';
@@ -535,6 +535,160 @@ describe('EuiFlyout', () => {
         cy.get('[data-test-subj="closeHistoryGroup"]').click();
         cy.get('[data-test-subj="firstFlyout"]').should('not.exist');
         cy.focused().should('have.attr', 'data-test-subj', 'firstTrigger');
+      });
+
+      describe('overlay sessions in one history group', () => {
+        const overlayHistoryKey = Symbol('overlayHistory');
+
+        const OverlaySessionHistory = ({
+          firstProps,
+          secondProps,
+        }: {
+          firstProps?: Partial<EuiFlyoutProps>;
+          secondProps?: Partial<EuiFlyoutProps>;
+        }) => {
+          const [isFirstOpen, setIsFirstOpen] = useState(false);
+          const [isSecondOpen, setIsSecondOpen] = useState(false);
+
+          return (
+            <EuiFlyoutManager>
+              <EuiButton
+                onClick={() => setIsFirstOpen(true)}
+                isDisabled={isFirstOpen}
+                data-test-subj="firstTrigger"
+              >
+                Open first
+              </EuiButton>
+              <button data-test-subj="pageButton">Page button</button>
+              {isFirstOpen && (
+                <EuiFlyout
+                  session="start"
+                  historyKey={overlayHistoryKey}
+                  aria-label="First flyout"
+                  size="s"
+                  onClose={() => setIsFirstOpen(false)}
+                  data-test-subj="firstFlyout"
+                  {...firstProps}
+                >
+                  <EuiFlyoutBody>
+                    <button
+                      data-test-subj="secondTrigger"
+                      onClick={() => setIsSecondOpen(true)}
+                    >
+                      Open second
+                    </button>
+                  </EuiFlyoutBody>
+                </EuiFlyout>
+              )}
+              {isSecondOpen && (
+                <EuiFlyout
+                  session="start"
+                  historyKey={overlayHistoryKey}
+                  aria-label="Second flyout"
+                  size="m"
+                  onClose={() => setIsSecondOpen(false)}
+                  data-test-subj="secondFlyout"
+                  {...secondProps}
+                >
+                  <EuiFlyoutBody>
+                    <button data-test-subj="secondButton">Second</button>
+                  </EuiFlyoutBody>
+                </EuiFlyout>
+              )}
+            </EuiFlyoutManager>
+          );
+        };
+
+        const openBothOverlays = (
+          props: Parameters<typeof OverlaySessionHistory>[0] = {}
+        ) => {
+          cy.viewport(1000, 700);
+          cy.mount(<OverlaySessionHistory {...props} />);
+          cy.get('[data-test-subj="firstTrigger"]').focus();
+          cy.realPress('Enter');
+          cy.get('[data-test-subj="secondTrigger"]').click();
+          cy.get('[data-test-subj="secondFlyout"]').should('exist');
+        };
+
+        it('returns focus to the page trigger when the close button closes the group', () => {
+          openBothOverlays();
+
+          cy.get('[data-test-subj="secondFlyout"]')
+            .find('[data-test-subj="euiFlyoutCloseButton"]')
+            .click();
+          cy.get('[data-test-subj="firstFlyout"]').should('not.exist');
+          cy.focused().should('have.attr', 'data-test-subj', 'firstTrigger');
+        });
+
+        it('returns focus to the page trigger when closing the first flyout after navigating back', () => {
+          openBothOverlays();
+
+          cy.get('[data-test-subj="secondFlyout"]')
+            .find('[data-test-subj="euiFlyoutMenuBackButton"]')
+            .click();
+          cy.get('[data-test-subj="secondFlyout"]').should('not.exist');
+          cy.focused().should('have.attr', 'data-test-subj', 'secondTrigger');
+
+          cy.get('[data-test-subj="firstFlyout"]')
+            .find('[data-test-subj="euiFlyoutCloseButton"]')
+            .click();
+          cy.get('[data-test-subj="firstFlyout"]').should('not.exist');
+          cy.focused().should('have.attr', 'data-test-subj', 'firstTrigger');
+        });
+
+        it('calls a `returnFocus` callback once when closing the first flyout after navigating back', () => {
+          const returnFocus = cy.stub().returns(false);
+          openBothOverlays({ firstProps: { focusTrapProps: { returnFocus } } });
+
+          cy.get('[data-test-subj="secondFlyout"]')
+            .find('[data-test-subj="euiFlyoutMenuBackButton"]')
+            .click();
+          cy.get('[data-test-subj="secondFlyout"]').should('not.exist');
+          cy.get('[data-test-subj="firstFlyout"]')
+            .find('[data-test-subj="euiFlyoutCloseButton"]')
+            .click();
+          cy.get('[data-test-subj="firstFlyout"]').should('not.exist');
+          cy.wait(100);
+          cy.wrap(returnFocus).should('have.been.calledOnce');
+        });
+
+        it('does not pull focus into the backgrounded flyout when a push flyout is on top', () => {
+          openBothOverlays({
+            secondProps: { type: 'push', pushMinBreakpoint: 'xs' },
+          });
+
+          cy.get('[data-test-subj="pageButton"]').realClick();
+          cy.focused().should('have.attr', 'data-test-subj', 'pageButton');
+          cy.get('[data-test-subj="secondButton"]').realClick();
+          cy.focused().should('have.attr', 'data-test-subj', 'secondButton');
+        });
+
+        it('does not pull focus into the backgrounded flyout after a click outside an `ownFocus={false}` flyout', () => {
+          openBothOverlays({ secondProps: { ownFocus: false } });
+
+          cy.get('[data-test-subj="pageButton"]').realClick();
+          cy.focused().should('have.attr', 'data-test-subj', 'pageButton');
+        });
+
+        it('returns focus to the page trigger after the backgrounded flyout crosses `pushMinBreakpoint` and back', () => {
+          openBothOverlays({
+            firstProps: { type: 'push', pushMinBreakpoint: 'xl' },
+          });
+
+          cy.viewport(1400, 700);
+          cy.get('[data-test-subj="secondFlyout"]').should('exist');
+          cy.viewport(1000, 700);
+          cy.get('[data-test-subj="secondFlyout"]')
+            .find('[data-test-subj="euiFlyoutMenuBackButton"]')
+            .click();
+          cy.get('[data-test-subj="secondFlyout"]').should('not.exist');
+
+          cy.get('[data-test-subj="firstFlyout"]')
+            .find('[data-test-subj="euiFlyoutCloseButton"]')
+            .click();
+          cy.get('[data-test-subj="firstFlyout"]').should('not.exist');
+          cy.focused().should('have.attr', 'data-test-subj', 'firstTrigger');
+        });
       });
 
       it('does not return focus into an inactive session', () => {
