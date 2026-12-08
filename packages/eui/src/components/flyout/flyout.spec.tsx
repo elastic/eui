@@ -352,6 +352,23 @@ describe('EuiFlyout', () => {
         cy.get('[data-test-subj="flyoutSpec"]').should('not.exist');
         cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
       });
+
+      it('returns focus to the trigger after switching from push to overlay while open', () => {
+        cy.viewport(1400, 800);
+        cy.mount(<Flyout hasTrigger type="push" pushMinBreakpoint="l" />);
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('exist');
+        cy.get('.euiOverlayMask').should('not.exist');
+        cy.get('[data-test-subj="itemA"]').click();
+        cy.viewport(800, 600);
+        cy.get('.euiOverlayMask').should('exist');
+
+        cy.get('[data-test-subj="itemA"]').click();
+        cy.get('[data-test-subj="euiFlyoutCloseButton"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('not.exist');
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
+      });
     });
 
     describe('managed flyouts', () => {
