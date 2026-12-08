@@ -129,23 +129,34 @@ const seeded = (n: number) => {
 
 type Animation = UseEuiTheme['euiTheme']['animation'];
 
-// By default the grid shows for ~1.4s per loop and the animation restarts each
-// time, so the opening blips are what you see. The delay seed (254) is picked
-// so inside and outside dots alternate there.
+// Every dot gets its own twinkle length and starting point, so the dots don't
+// blink in step. Both are multiples of the theme's `extraSlow` animation token.
 const getTwinkleStyle = (
   cell: number,
   color: string,
   animation: Animation
-): LoadingDotStyle => ({
-  '--euiLoadingDotsTwinkleColor': color,
-  '--euiLoadingDotsTwinkleDuration': `calc(${animation.extraSlow} * ${(
-    2.4 +
-    seeded(cell) * 5.2
-  ).toFixed(2)})`,
-  '--euiLoadingDotsTwinkleDelay': `calc(${animation.extraSlow} * -${(
-    seeded(cell + 254) * 8
-  ).toFixed(2)})`,
-});
+): LoadingDotStyle => {
+  const { extraSlow } = animation;
+  const MIN_LENGTH = 1.9;
+  const MAX_LENGTH = 6.1;
+  const MAX_START = 8;
+  // Makes the first blips in the grid phase alternate between inside and
+  // outside dots
+  const START_SEED = 136;
+
+  const length = (
+    MIN_LENGTH +
+    seeded(cell) * (MAX_LENGTH - MIN_LENGTH)
+  ).toFixed(2);
+  const start = (seeded(cell + START_SEED) * MAX_START).toFixed(2);
+
+  return {
+    '--euiLoadingDotsTwinkleColor': color,
+    '--euiLoadingDotsTwinkleDuration': `calc(${extraSlow} * ${length})`,
+    // A negative delay starts the animation part way through
+    '--euiLoadingDotsTwinkleDelay': `calc(${extraSlow} * -${start})`,
+  };
+};
 
 const buildDots = (animation: Animation): LoadingDot[] => {
   const dots: LoadingDot[] = [];

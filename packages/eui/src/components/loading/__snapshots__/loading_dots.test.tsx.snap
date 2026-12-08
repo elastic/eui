@@ -72,84 +72,84 @@ exports[`EuiLoadingDots is rendered 1`] = `
         cx="11"
         cy="1"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.19); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.71);"
+        style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.77); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.46);"
       />
       <circle
         class="euiLoadingDots__dot css-u5ekds-dot-elastic"
         cx="21"
         cy="1"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.70); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.89);"
+        style="--euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.14); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.60);"
       />
       <circle
         class="euiLoadingDots__dot css-ke4l7h-dot-elastic-leaf"
         cx="1"
         cy="11"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #1BA9F5; --euiLoadingDotsLogoIndex: 2; --euiLoadingDotsLogoOffsetX: 5.43; --euiLoadingDotsLogoOffsetY: 4.25; --euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.34); --euiLoadingDotsTwinkleDelay: calc(500ms * -1.50);"
+        style="--euiLoadingDotsLogoColor: #1BA9F5; --euiLoadingDotsLogoIndex: 2; --euiLoadingDotsLogoOffsetX: 5.43; --euiLoadingDotsLogoOffsetY: 4.25; --euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.47); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.52);"
       />
       <circle
         class="euiLoadingDots__dot css-1vtct3s-dot-elastic-leaf-center"
         cx="11"
         cy="11"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #F04E98; --euiLoadingDotsLogoIndex: 3; --euiLoadingDotsLogoOffsetX: -2.86; --euiLoadingDotsLogoOffsetY: -3.84; --euiLoadingDotsTwinkleColor: #F04E98; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.76); --euiLoadingDotsTwinkleDelay: calc(500ms * -2.63);"
+        style="--euiLoadingDotsLogoColor: #F04E98; --euiLoadingDotsLogoIndex: 3; --euiLoadingDotsLogoOffsetX: -2.86; --euiLoadingDotsLogoOffsetY: -3.84; --euiLoadingDotsTwinkleColor: #F04E98; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.80); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.19);"
       />
       <circle
         class="euiLoadingDots__dot css-1vtct3s-dot-elastic-leaf-center"
         cx="21"
         cy="11"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #FEC514; --euiLoadingDotsLogoIndex: 5; --euiLoadingDotsLogoOffsetX: -2.01; --euiLoadingDotsLogoOffsetY: -1.74; --euiLoadingDotsTwinkleColor: #FEC514; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.66); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.92);"
+        style="--euiLoadingDotsLogoColor: #FEC514; --euiLoadingDotsLogoIndex: 5; --euiLoadingDotsLogoOffsetX: -2.01; --euiLoadingDotsLogoOffsetY: -1.74; --euiLoadingDotsTwinkleColor: #FEC514; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.53); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.16);"
       />
       <circle
         class="euiLoadingDots__dot css-u5ekds-dot-elastic"
         cx="31"
         cy="11"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.26); --euiLoadingDotsTwinkleDelay: calc(500ms * -0.24);"
+        style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.60); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.93);"
       />
       <circle
         class="euiLoadingDots__dot css-u5ekds-dot-elastic"
         cx="1"
         cy="21"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.11); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.81);"
+        style="--euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.28); --euiLoadingDotsTwinkleDelay: calc(500ms * -0.66);"
       />
       <circle
         class="euiLoadingDots__dot css-1vtct3s-dot-elastic-leaf-center"
         cx="11"
         cy="21"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #02BCB7; --euiLoadingDotsLogoIndex: 4; --euiLoadingDotsLogoOffsetX: 2.02; --euiLoadingDotsLogoOffsetY: 1.91; --euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.21); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.79);"
+        style="--euiLoadingDotsLogoColor: #02BCB7; --euiLoadingDotsLogoIndex: 4; --euiLoadingDotsLogoOffsetX: 2.02; --euiLoadingDotsLogoOffsetY: 1.91; --euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.17); --euiLoadingDotsTwinkleDelay: calc(500ms * -5.78);"
       />
       <circle
         class="euiLoadingDots__dot css-1vtct3s-dot-elastic-leaf-center"
         cx="21"
         cy="21"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #9ADC30; --euiLoadingDotsLogoIndex: 1; --euiLoadingDotsLogoOffsetX: 2.88; --euiLoadingDotsLogoOffsetY: 3.86; --euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.45); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.36);"
+        style="--euiLoadingDotsLogoColor: #9ADC30; --euiLoadingDotsLogoIndex: 1; --euiLoadingDotsLogoOffsetX: 2.88; --euiLoadingDotsLogoOffsetY: 3.86; --euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.98); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.67);"
       />
       <circle
         class="euiLoadingDots__dot css-ke4l7h-dot-elastic-leaf"
         cx="31"
         cy="21"
         r="2.5"
-        style="--euiLoadingDotsLogoColor: #0B64DD; --euiLoadingDotsLogoIndex: 0; --euiLoadingDotsLogoOffsetX: -5.51; --euiLoadingDotsLogoOffsetY: -4.23; --euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.67); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.91);"
+        style="--euiLoadingDotsLogoColor: #0B64DD; --euiLoadingDotsLogoIndex: 0; --euiLoadingDotsLogoOffsetX: -5.51; --euiLoadingDotsLogoOffsetY: -4.23; --euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.35); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.43);"
       />
       <circle
         class="euiLoadingDots__dot css-u5ekds-dot-elastic"
         cx="11"
         cy="31"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.57); --euiLoadingDotsTwinkleDelay: calc(500ms * -2.03);"
+        style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.08); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.85);"
       />
       <circle
         class="euiLoadingDots__dot css-u5ekds-dot-elastic"
         cx="21"
         cy="31"
         r="2.5"
-        style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.64); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.93);"
+        style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.33); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.24);"
       />
     </svg>
   </span>
@@ -212,84 +212,84 @@ exports[`EuiLoadingDots type="default" is rendered 1`] = `
           cx="11"
           cy="1"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.19); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.71);"
+          style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.77); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.46);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="21"
           cy="1"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.70); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.89);"
+          style="--euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.14); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.60);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="1"
           cy="11"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #1BA9F5; --euiLoadingDotsLogoIndex: 2; --euiLoadingDotsLogoOffsetX: 5.43; --euiLoadingDotsLogoOffsetY: 4.25; --euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.34); --euiLoadingDotsTwinkleDelay: calc(500ms * -1.50);"
+          style="--euiLoadingDotsLogoColor: #1BA9F5; --euiLoadingDotsLogoIndex: 2; --euiLoadingDotsLogoOffsetX: 5.43; --euiLoadingDotsLogoOffsetY: 4.25; --euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.47); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.52);"
         />
         <circle
           class="euiLoadingDots__dot css-jq71pv-dot-default-center"
           cx="11"
           cy="11"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #F04E98; --euiLoadingDotsLogoIndex: 3; --euiLoadingDotsLogoOffsetX: -2.86; --euiLoadingDotsLogoOffsetY: -3.84; --euiLoadingDotsTwinkleColor: #F04E98; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.76); --euiLoadingDotsTwinkleDelay: calc(500ms * -2.63);"
+          style="--euiLoadingDotsLogoColor: #F04E98; --euiLoadingDotsLogoIndex: 3; --euiLoadingDotsLogoOffsetX: -2.86; --euiLoadingDotsLogoOffsetY: -3.84; --euiLoadingDotsTwinkleColor: #F04E98; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.80); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.19);"
         />
         <circle
           class="euiLoadingDots__dot css-jq71pv-dot-default-center"
           cx="21"
           cy="11"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #FEC514; --euiLoadingDotsLogoIndex: 5; --euiLoadingDotsLogoOffsetX: -2.01; --euiLoadingDotsLogoOffsetY: -1.74; --euiLoadingDotsTwinkleColor: #FEC514; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.66); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.92);"
+          style="--euiLoadingDotsLogoColor: #FEC514; --euiLoadingDotsLogoIndex: 5; --euiLoadingDotsLogoOffsetX: -2.01; --euiLoadingDotsLogoOffsetY: -1.74; --euiLoadingDotsTwinkleColor: #FEC514; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.53); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.16);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="31"
           cy="11"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.26); --euiLoadingDotsTwinkleDelay: calc(500ms * -0.24);"
+          style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 2.60); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.93);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="1"
           cy="21"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.11); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.81);"
+          style="--euiLoadingDotsTwinkleColor: #1BA9F5; --euiLoadingDotsTwinkleDuration: calc(500ms * 3.28); --euiLoadingDotsTwinkleDelay: calc(500ms * -0.66);"
         />
         <circle
           class="euiLoadingDots__dot css-jq71pv-dot-default-center"
           cx="11"
           cy="21"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #02BCB7; --euiLoadingDotsLogoIndex: 4; --euiLoadingDotsLogoOffsetX: 2.02; --euiLoadingDotsLogoOffsetY: 1.91; --euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.21); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.79);"
+          style="--euiLoadingDotsLogoColor: #02BCB7; --euiLoadingDotsLogoIndex: 4; --euiLoadingDotsLogoOffsetX: 2.02; --euiLoadingDotsLogoOffsetY: 1.91; --euiLoadingDotsTwinkleColor: #02BCB7; --euiLoadingDotsTwinkleDuration: calc(500ms * 4.17); --euiLoadingDotsTwinkleDelay: calc(500ms * -5.78);"
         />
         <circle
           class="euiLoadingDots__dot css-jq71pv-dot-default-center"
           cx="21"
           cy="21"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #9ADC30; --euiLoadingDotsLogoIndex: 1; --euiLoadingDotsLogoOffsetX: 2.88; --euiLoadingDotsLogoOffsetY: 3.86; --euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.45); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.36);"
+          style="--euiLoadingDotsLogoColor: #9ADC30; --euiLoadingDotsLogoIndex: 1; --euiLoadingDotsLogoOffsetX: 2.88; --euiLoadingDotsLogoOffsetY: 3.86; --euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.98); --euiLoadingDotsTwinkleDelay: calc(500ms * -6.67);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="31"
           cy="21"
           r="2.5"
-          style="--euiLoadingDotsLogoColor: #0B64DD; --euiLoadingDotsLogoIndex: 0; --euiLoadingDotsLogoOffsetX: -5.51; --euiLoadingDotsLogoOffsetY: -4.23; --euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.67); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.91);"
+          style="--euiLoadingDotsLogoColor: #0B64DD; --euiLoadingDotsLogoIndex: 0; --euiLoadingDotsLogoOffsetX: -5.51; --euiLoadingDotsLogoOffsetY: -4.23; --euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.35); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.43);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="11"
           cy="31"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 7.57); --euiLoadingDotsTwinkleDelay: calc(500ms * -2.03);"
+          style="--euiLoadingDotsTwinkleColor: #0B64DD; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.08); --euiLoadingDotsTwinkleDelay: calc(500ms * -3.85);"
         />
         <circle
           class="euiLoadingDots__dot css-fopm2l-dot-default"
           cx="21"
           cy="31"
           r="2.5"
-          style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 6.64); --euiLoadingDotsTwinkleDelay: calc(500ms * -4.93);"
+          style="--euiLoadingDotsTwinkleColor: #9ADC30; --euiLoadingDotsTwinkleDuration: calc(500ms * 5.33); --euiLoadingDotsTwinkleDelay: calc(500ms * -7.24);"
         />
       </svg>
     </span>
