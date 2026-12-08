@@ -110,7 +110,6 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
-        pointer-events: none;
       }
 
       .euiLoadingDots__logo path {
@@ -159,9 +158,12 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         }
       }
 
+      /* Decorative. The progress wrapper must not set pointer-events, 
+      because the content layer inherits it */
       .euiLoadingDots__logo,
       .euiLoadingDots__dots {
         overflow: visible;
+        pointer-events: none;
       }
     `,
     dot: {
@@ -260,7 +262,6 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
-        pointer-events: none;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -281,6 +282,7 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         }
       `,
       hidden: css`
+        pointer-events: none;
         opacity: 0;
         filter: blur(${euiTheme.size.xxs});
         transform: scale(0.6);

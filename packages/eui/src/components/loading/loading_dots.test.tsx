@@ -7,7 +7,8 @@
  */
 
 import React from 'react';
-import { act } from '@testing-library/react';
+import { act, waitFor } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
 import { requiredProps } from '../../test/required_props';
@@ -55,6 +56,45 @@ describe('EuiLoadingDots', () => {
       const color = dot.style.getPropertyValue('--euiLoadingDotsLogoColor');
 
       expect(color).toBe(logoFills[index]);
+    });
+  });
+
+  describe('pointer events', () => {
+    test('the content can be clicked once it is visible', async () => {
+      const user = userEvent.setup();
+      const onClick = jest.fn();
+      const { container, getByRole } = render(
+        <EuiLoadingDots type="default" isLoading={false} dotsDuration={50}>
+          <button onClick={onClick}>Action</button>
+        </EuiLoadingDots>
+      );
+      await waitFor(() =>
+        expect(container.firstElementChild).toHaveAttribute(
+          'data-state',
+          'settled'
+        )
+      );
+
+      await user.click(getByRole('button'));
+
+      expect(onClick).toHaveBeenCalledTimes(1);
+    });
+
+    test('the content cannot be clicked while it is hidden', async () => {
+      const user = userEvent.setup();
+      const onClick = jest.fn();
+      const { getByRole } = render(
+        <EuiLoadingDots type="default" isLoading={false} dotsDuration={60_000}>
+          <button onClick={onClick}>Action</button>
+        </EuiLoadingDots>
+      );
+
+      // still on the dot grid, so the content is hidden
+      await expect(
+        user.click(getByRole('button', { hidden: true }))
+      ).rejects.toThrow(/pointer-events/);
+
+      expect(onClick).not.toHaveBeenCalled();
     });
   });
 

@@ -175,7 +175,7 @@ exports[`EuiLoadingDots type="default" is rendered 1`] = `
   >
     <span
       aria-hidden="true"
-      class="euiLoadingDots__content css-t3d0vi-layer-hidden"
+      class="euiLoadingDots__content css-1fr257o-layer-hidden"
     >
       <span
         class="euiToolTipAnchor  emotion-euiToolTipAnchor-inlineBlock-user"
@@ -197,7 +197,7 @@ exports[`EuiLoadingDots type="default" is rendered 1`] = `
     </span>
     <span
       aria-hidden="true"
-      class="euiLoadingDots__dots css-1k4fflc-layer"
+      class="euiLoadingDots__dots css-1mfa909-layer"
     >
       <svg
         aria-hidden="true"
