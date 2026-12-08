@@ -393,7 +393,9 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
           </>
         )}
       </span>
-      <EuiLiveAnnouncer>{announcement}</EuiLiveAnnouncer>
+      {/* A short clear delay, so a repeated message is only dropped when loading
+          lasts less than this long */}
+      <EuiLiveAnnouncer clearAfterMs={1000}>{announcement}</EuiLiveAnnouncer>
     </div>
   );
 };

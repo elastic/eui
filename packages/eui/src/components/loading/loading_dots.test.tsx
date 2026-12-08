@@ -172,8 +172,8 @@ describe('EuiLoadingDots', () => {
       advance(100);
       expect(liveText(container)).toBe('Agent finished');
 
-      // `EuiLiveAnnouncer` clears the message after it has been read
-      advance(3000);
+      // `EuiLiveAnnouncer` clears the message after 1 s
+      advance(1100);
       expect(liveText(container)).toBe('');
 
       rerender(<EuiLoadingDots aria-label="Agent" isLoading />);
