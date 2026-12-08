@@ -74,11 +74,10 @@ describe('EuiLoadingDots', () => {
       const user = setup();
       const onClick = jest.fn();
       const { container, getByRole } = render(
-        <EuiLoadingDots type="default" isLoading={false} dotsDuration={50}>
+        <EuiLoadingDots type="default" isLoading={false}>
           <button onClick={onClick}>Action</button>
         </EuiLoadingDots>
       );
-      act(() => void jest.advanceTimersByTime(100));
       expect(container.firstElementChild).toHaveAttribute(
         'data-state',
         'settled'
@@ -93,12 +92,12 @@ describe('EuiLoadingDots', () => {
       const user = setup();
       const onClick = jest.fn();
       const { getByRole } = render(
-        <EuiLoadingDots type="default" isLoading={false} dotsDuration={60_000}>
+        <EuiLoadingDots type="default" dotsDuration={60_000}>
           <button onClick={onClick}>Action</button>
         </EuiLoadingDots>
       );
 
-      // still on the dot grid, so the content is hidden
+      // loading and still on the dot grid, so the content is hidden
       await expect(
         user.click(getByRole('button', { hidden: true }))
       ).rejects.toThrow(/pointer-events/);
@@ -239,11 +238,23 @@ describe('EuiLoadingDots', () => {
       expect(phase(container)).toBe('settled');
     });
 
+    test('starts settled when isLoading=false', () => {
+      const { container, queryByRole } = render(
+        <EuiLoadingDots isLoading={false} dotsDuration={1000} />
+      );
+
+      // No morph: the settled mark is shown on the first render
+      expect(phase(container)).toBe('settled');
+      expect(queryByRole('progressbar')).toBeNull();
+
+      advance(10 * SETTLED_HOLD);
+      expect(phase(container)).toBe('settled');
+    });
+
     test('goes back to the dots when loading restarts', () => {
       const { container, rerender } = render(
         <EuiLoadingDots isLoading={false} dotsDuration={1000} />
       );
-      advance(1000);
       expect(phase(container)).toBe('settled');
 
       rerender(<EuiLoadingDots isLoading dotsDuration={1000} />);

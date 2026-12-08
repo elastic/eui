@@ -41,17 +41,21 @@ export type EuiLoadingDotsProps = CommonProps &
     /**
      * `elastic` morphs the dot grid into the Elastic logo.
      * `default` swaps the same grid with `children`.
+     * @default elastic
      */
     type?: EuiLoadingDotsType;
     /**
      * `m` is 16px, `l` is 24px, and `xl` is 32px.
+     * @default m
      */
     size?: EuiLoadingDotsSize;
     /**
      * While loading, the indicator loops. It starts on the dot grid, morphs
      * to the settled mark, then returns to the dots.
      * When loading ends, it finishes from the dots and stays on the settled mark.
+     * When it mounts with `isLoading` false, it shows the settled mark right away.
      * Screen readers are told when it finishes.
+     * @default true
      */
     isLoading?: boolean;
     /**
@@ -220,7 +224,8 @@ const toMs = (duration: string | number | undefined, fallback: number) => {
 };
 
 /**
- * Starts on the dot grid. While loading, loops grid → settled mark → grid.
+ * Starts on the dot grid while loading, and on the settled mark otherwise.
+ * While loading, loops grid → settled mark → grid.
  * When loading ends, the current phase still runs out its hold time, then it
  * settles on the mark and stays there.
  */
@@ -234,8 +239,11 @@ const useLoadingDotsPhase = (
   const reducedMotion = useWindowMediaMatcher(
     '(prefers-reduced-motion: reduce)'
   );
-  // Always starts on `dots` so the first client render matches the server HTML
-  const [phase, setPhase] = useState<LoadingDotsPhase>('dots');
+  // Starts from the prop, so a finished loader doesn't play the dots. The
+  // server and the client both know it, so the first render matches.
+  const [phase, setPhase] = useState<LoadingDotsPhase>(
+    isLoading ? 'dots' : 'settled'
+  );
 
   // Read at timeout time, so the timer isn't restarted when `isLoading` flips
   const isLoadingRef = useRef(isLoading);
