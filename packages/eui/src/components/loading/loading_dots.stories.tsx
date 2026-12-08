@@ -29,22 +29,20 @@ const SettledAvatar = () => (
 // VRT runs with reduced motion, which adjusts the dot colors.
 // This decorator ensures regular colors in VRT unless defined otherwise. It only
 // applies under the VRT runner, so toggling reduced motion by hand still works.
-const ReducedMotionDecorator: Decorator = (Story, { parameters }) => {
+const StoryDecorator: Decorator = (Story, { parameters }) => {
   const { euiTheme } = useEuiTheme();
 
-  if (parameters.showReducedMotionColor) {
-    return <Story />;
-  }
-
   return (
-    <>
-      <style>{`
-        html[${VRT_VARIANT_ATTRIBUTE}] #story-wrapper .euiLoadingDots {
-          --euiLoadingDotsColor: ${euiTheme.colors.borderBasePlain};
-        }
-      `}</style>
+    <div style={{ padding: 8, width: 'fit-content' }}>
       <Story />
-    </>
+      {!parameters.showReducedMotionColor && (
+        <style>{`
+          html[${VRT_VARIANT_ATTRIBUTE}] #story-wrapper .euiLoadingDots {
+            --euiLoadingDotsColor: ${euiTheme.colors.borderBasePlain};
+          }
+        `}</style>
+      )}
+    </div>
   );
 };
 
@@ -76,16 +74,7 @@ const meta: Meta<EuiLoadingDotsProps> = {
     isIndeterminate: false,
     dotsDuration: 3000,
   },
-  decorators: [
-    // The dots overflow the loader box, so the padding keeps
-    // VRT screenshots from clipping them
-    (Story) => (
-      <div style={{ padding: 8, width: 'fit-content' }}>
-        <Story />
-      </div>
-    ),
-    ReducedMotionDecorator,
-  ],
+  decorators: [StoryDecorator],
 };
 
 export default meta;
