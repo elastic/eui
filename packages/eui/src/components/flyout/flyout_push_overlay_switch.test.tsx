@@ -191,8 +191,11 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
     );
 
     it('switches the outer flyout to the current mode when it is active again', async () => {
+      // The outer flyout switches mode as soon as the nested session is gone,
+      // which remounts the component that owns the nested flyout's open state
+      // before `onClose` runs. Setting that state would warn on React 17.
       const { container, getByTestSubject, queryByTestSubject } =
-        await openNestedThenNarrow();
+        await openNestedThenNarrow({ onClose: () => {} });
 
       // Below the breakpoint the nested flyout is an overlay, so Esc closes it.
       await interact(async () => {
