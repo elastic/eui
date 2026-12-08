@@ -15,7 +15,7 @@ import React, {
 } from 'react';
 import classnames from 'classnames';
 
-import { useEuiTheme, useCombinedRefs } from '../../services';
+import { useEuiMemoizedStyles, useCombinedRefs } from '../../services';
 import {
   EuiButtonColor,
   EuiButton,
@@ -163,8 +163,7 @@ export const EuiConfirmModal: FunctionComponent<EuiConfirmModalProps> = ({
 
   const classes = classnames('euiModal--confirmation', className);
 
-  const euiTheme = useEuiTheme();
-  const styles = euiModalStyles(euiTheme);
+  const styles = useEuiMemoizedStyles(euiModalStyles);
   const cssStyles = [styles.confirmation];
 
   let modalTitle;

@@ -38,6 +38,8 @@
     "@elastic/eui-release-cli": "link:packages/release-cli"
   },
   "resolutions": {
+    "tar@npm:^7.5.3": "^8.1.0",
+    "tar@npm:^7.5.7": "^8.1.0",
     "prismjs": "1.30.0",
     "react": "^18",
     "@types/react": "^18",
@@ -55,5 +57,5 @@
     "infima@npm:0.2.0-alpha.43": "patch:infima@npm%3A0.2.0-alpha.43#~/.yarn/patches/infima-npm-0.2.0-alpha.43-8d3b77b44d.patch",
     "infima@npm:0.2.0-alpha.44": "patch:infima@npm%3A0.2.0-alpha.44#~/.yarn/patches/infima-npm-0.2.0-alpha.44-145834fad0.patch"
   },
-  "packageManager": "yarn@4.6.0"
+  "packageManager": "yarn@4.19.0"
 }

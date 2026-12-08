@@ -671,6 +671,27 @@ describe('EuiComboBox', () => {
         });
       });
 
+      describe('screen reader instructions', () => {
+        it('renders only while the search input has focus', () => {
+          const { getByTestSubject, getByText, queryByText } = render(
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={[options[2]]}
+            />
+          );
+          const input = getByTestSubject('comboBoxSearchInput');
+          const instructions = /Press Backspace to delete Mimas/;
+          expect(queryByText(instructions)).not.toBeInTheDocument();
+
+          fireEvent.focus(input);
+          expect(getByText(instructions)).toBeInTheDocument();
+
+          fireEvent.blur(input);
+          expect(queryByText(instructions)).not.toBeInTheDocument();
+        });
+      });
+
       describe('sortMatchesBy', () => {
         const sortMatchesByOptions = [
           { label: 'Something is Disabled' },
