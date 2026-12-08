@@ -113,18 +113,29 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
       </EuiFlyoutManager>
     );
 
-    const openNestedThenNarrow = async (nestedProps: NestedProps = {}) => {
+    const openNestedThenResize = async (
+      from: number,
+      to: number,
+      nestedProps: NestedProps = {}
+    ) => {
+      mockContainerWidth = from;
       const result = render(tree(nestedProps));
       await flushCrossRoot();
 
       await act(() => userEvent.click(result.getByTestSubject('openNested')));
       await flushCrossRoot();
 
-      mockContainerWidth = NARROW;
+      mockContainerWidth = to;
       result.rerender(tree(nestedProps));
       await flushCrossRoot();
       return result;
     };
+
+    const openNestedThenNarrow = (nestedProps: NestedProps = {}) =>
+      openNestedThenResize(WIDE, NARROW, nestedProps);
+
+    const openNestedThenWiden = (nestedProps: NestedProps = {}) =>
+      openNestedThenResize(NARROW, WIDE, nestedProps);
 
     beforeEach(() => onOuterClose.mockClear());
 
@@ -192,6 +203,38 @@ describe('EuiFlyout crossing pushMinBreakpoint', () => {
       expect(queryByTestSubject('nested')).not.toBeInTheDocument();
       expect(sessionMainIds()).toEqual(['outer']);
       expect(container.contains(getByTestSubject('outer'))).toBe(false);
+      expect(onOuterClose).not.toHaveBeenCalled();
+    });
+
+    describe('a backgrounded outer flyout', () => {
+      it('does not close on Escape while the nested flyout is an overlay', async () => {
+        await openNestedThenResize(NARROW, NARROW, { onClose: () => {} });
+
+        await act(async () => {
+          await userEvent.keyboard('{Escape}');
+        });
+        await flushCrossRoot();
+
+        expect(onOuterClose).not.toHaveBeenCalled();
+      });
+
+      // The outer flyout keeps rendering in a portal while it is in the
+      // background, but it is a push flyout now, so it ignores Escape.
+      it('does not close on Escape after the container grows to the push width', async () => {
+        const { container, getByTestSubject } = await openNestedThenWiden({
+          onClose: () => {},
+        });
+
+        expect(container.contains(getByTestSubject('outer'))).toBe(false);
+
+        await act(async () => {
+          await userEvent.keyboard('{Escape}');
+        });
+        await flushCrossRoot();
+
+        expect(onOuterClose).not.toHaveBeenCalled();
+        expect(sessionMainIds()).toEqual(['outer', 'nested']);
+      });
     });
   });
 });

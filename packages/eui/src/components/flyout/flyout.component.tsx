@@ -455,7 +455,7 @@ export const EuiFlyoutComponent = forwardRef(
       ? containerDimensions.width || container.clientWidth
       : undefined;
 
-    const computedIsPushed = useIsPushed({
+    const isPushed = useIsPushed({
       type,
       pushMinBreakpoint,
       containerWidth: containerReferenceWidth,
@@ -511,10 +511,6 @@ export const EuiFlyoutComponent = forwardRef(
       currentSession?.mainFlyoutId === flyoutId ||
       currentSession?.childFlyoutId === flyoutId;
 
-    // Switching between push (rendered in place) and overlay (rendered in a
-    // portal) remounts the flyout's content. A flyout in a backgrounded session
-    // is off-screen, so it keeps the mode it had while active, and its content
-    // keeps its state, such as the open state of a main flyout it opened.
     // Checked against the sessions because an unmanaged flyout nested in a
     // managed one also sees `isInManagedContext`.
     const isInBackgroundedSession =
@@ -524,13 +520,21 @@ export const EuiFlyoutComponent = forwardRef(
           session.mainFlyoutId === flyoutId ||
           session.childFlyoutId === flyoutId
       );
-    const activeIsPushedRef = useRef(computedIsPushed);
+
+    // Switching between rendering in place (push) and in a portal (overlay)
+    // remounts the flyout's content. A flyout in a backgrounded session is
+    // off-screen, so it keeps the placement it had while active, and its content
+    // keeps its state, such as the open state of a main flyout it opened. Only
+    // placement is held: the mask, focus trap and Escape key follow the
+    // `isPushed` mode and are off for any backgrounded session.
+    const activeIsPushedRef = useRef(isPushed);
     if (!isInBackgroundedSession) {
-      activeIsPushedRef.current = computedIsPushed;
+      activeIsPushedRef.current = isPushed;
     }
-    const isPushed = isInBackgroundedSession
+    const isRenderedInPlace = isInBackgroundedSession
       ? activeIsPushedRef.current
-      : computedIsPushed;
+      : isPushed;
+    const isOverlayActive = !isPushed && !isInBackgroundedSession;
 
     const currentZIndexRef = useRef(managerState?.currentZIndex ?? 0);
     const isChildLevel = getIsManagedChildFlyout(managerState, flyoutId);
@@ -1024,12 +1028,16 @@ export const EuiFlyoutComponent = forwardRef(
      */
     const onKeyDown = useCallback(
       (event: KeyboardEvent) => {
-        if (!isPushed && event.key === keys.ESCAPE && shouldCloseOnEscape) {
+        if (
+          isOverlayActive &&
+          event.key === keys.ESCAPE &&
+          shouldCloseOnEscape
+        ) {
           event.preventDefault();
           handleClose(event, 'escape');
         }
       },
-      [handleClose, isPushed, shouldCloseOnEscape]
+      [handleClose, isOverlayActive, shouldCloseOnEscape]
     );
 
     let managedFlyoutIndex = currentZIndexRef.current;
@@ -1341,7 +1349,7 @@ export const EuiFlyoutComponent = forwardRef(
     /*
      * Provide meaningful screen reader instructions/details
      */
-    const hasOverlayMask = ownFocus && !isPushed;
+    const hasOverlayMask = ownFocus && isOverlayActive;
     const descriptionId = useGeneratedHtmlId();
     const ariaDescribedBy = classnames(descriptionId, _ariaDescribedBy);
 
@@ -1418,7 +1426,7 @@ export const EuiFlyoutComponent = forwardRef(
     return (
       <EuiFlyoutOverlay
         hasOverlayMask={hasOverlayMask}
-        isPushed={isPushed}
+        isRenderedInPlace={isRenderedInPlace}
         maskZIndex={maskZIndex}
         headerZindexLocation={effectiveHeaderZindexLocation}
         containerRect={containerRect}
@@ -1430,7 +1438,7 @@ export const EuiFlyoutComponent = forwardRef(
       >
         <EuiWindowEvent event="keydown" handler={onKeyDown} />
         <EuiFocusTrap
-          disabled={isPushed}
+          disabled={!isOverlayActive}
           scrollLock={shouldUseScrollLock}
           clickOutsideDisables={!ownFocus}
           onClickOutside={onClickOutside}
