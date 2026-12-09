@@ -25,7 +25,7 @@ import React, {
   useState,
 } from 'react';
 import classNames from 'classnames';
-import { focusable, type FocusableElement } from 'tabbable';
+import { focusable, isFocusable, type FocusableElement } from 'tabbable';
 
 import { CommonProps, NoArgCallback } from '../common';
 import { FocusTarget, EuiFocusTrap, EuiFocusTrapProps } from '../focus_trap';
@@ -224,6 +224,10 @@ export type EuiPopoverRef = {
   positionPopoverFluid: () => void;
 };
 
+// Superset of the elements `tabbable` treats as focus candidates
+const FOCUSABLE_CANDIDATE_SELECTOR =
+  'input, select, textarea, a[href], button, [tabindex], audio[controls], video[controls], [contenteditable], summary, details';
+
 /**
  * @see {@link https://eui.elastic.co/docs/components/containers/popover/|EuiPopover documentation}
  */
@@ -294,6 +298,15 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const getFocusableToggleButton = useCallback(() => {
       if (buttonRef.current) {
         try {
+          // Fast path: check the first likely candidate before falling back
+          // to `focusable()`, which scans the whole subtree and is slow in jsdom
+          const firstCandidate = buttonRef.current.querySelector<HTMLElement>(
+            FOCUSABLE_CANDIDATE_SELECTOR
+          );
+          if (firstCandidate && isFocusable(firstCandidate)) {
+            return firstCandidate;
+          }
+
           const focusableItems = focusable(buttonRef.current);
           if (focusableItems.length) {
             return focusableItems[0];

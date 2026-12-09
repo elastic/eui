@@ -822,6 +822,32 @@ describe('EuiPopover', () => {
       expect(input).not.toHaveAttribute('aria-controls');
     });
 
+    it('uses the first focusable element, skipping non-focusable candidates', () => {
+      const trigger = (
+        <div>
+          <button disabled data-test-subj="disabledButton" />
+          <button data-test-subj="enabledButton" />
+        </div>
+      );
+
+      const { getByTestSubject } = render(
+        <EuiPopover
+          {...requiredProps}
+          button={trigger}
+          isOpen={false}
+          closePopover={() => {}}
+        />
+      );
+
+      expect(getByTestSubject('disabledButton')).not.toHaveAttribute(
+        'aria-expanded'
+      );
+      expect(getByTestSubject('enabledButton')).toHaveAttribute(
+        'aria-expanded',
+        'false'
+      );
+    });
+
     it('updates ARIA attributes to reflect the open state', async () => {
       const buttonTrigger = <button data-test-subj="buttonTrigger" />;
 
