@@ -14,5 +14,11 @@ export type { EuiLoadingSpinnerProps } from './loading_spinner';
 export { EuiLoadingSpinner } from './loading_spinner';
 export type { EuiLoadingLogoProps } from './loading_logo';
 export { EuiLoadingLogo } from './loading_logo';
+export type {
+  EuiLoadingDotsProps,
+  EuiLoadingDotsSize,
+  EuiLoadingDotsType,
+} from './loading_dots';
+export { EuiLoadingDots } from './loading_dots';
 export type { EuiLoadingTextProps } from './loading_text';
 export { EuiLoadingText } from './loading_text';
