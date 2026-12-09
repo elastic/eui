@@ -142,8 +142,7 @@ interface _EuiFlyoutComponentProps {
    * `true` keeps the named `size`'s built-in cap. To keep it, pass the theme
    * breakpoint for the size: `euiTheme.breakpoint.m` for `m` (the default
    * size), `euiTheme.breakpoint.l` for `l`, or `euiTheme.breakpoint.s` for
-   * `s`, which is slightly wider than the current cap. `fill` has no cap to
-   * keep.
+   * `s`. `fill` has no cap to keep.
    *
    * It is ignored or only partly applied when:
    * - The flyout is `resizable` and the value is a string or boolean. Only
