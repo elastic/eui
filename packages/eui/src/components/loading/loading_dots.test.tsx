@@ -226,7 +226,6 @@ describe('EuiLoadingDots', () => {
         <EuiLoadingDots isLoading={false} dotsDuration={1000} />
       );
 
-      // No morph: the settled mark is shown on the first render
       expect(phase(container)).toBe('settled');
       expect(queryByRole('progressbar')).toBeNull();
 

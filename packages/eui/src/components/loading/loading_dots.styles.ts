@@ -17,8 +17,6 @@ import {
 } from '../../global_styling';
 import { highContrastModeStyles } from '../../global_styling/functions/high_contrast';
 
-// Each dot blips once per loop, with its own color, duration and offset
-// Only runs on the dot grid.
 const twinkle = keyframes`
   0%,
   68%,
@@ -63,7 +61,6 @@ const sizeStyle = (size: string) => css`
   --euiLoadingDotsSize: ${size};
   --euiLoadingDotsScale: ${parseFloat(size) / VIEW_BOX_SIZE};
 
-  /* Avatar font size relative to loader size */
   .euiAvatar {
     font-size: ${mathWithUnits(size, (x) => x * 0.42)};
   }
@@ -88,7 +85,6 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         stroke: var(--euiLoadingDotsStroke);
         stroke-width: 1px;
         vector-effect: non-scaling-stroke;
-        /* Short fade */
         animation-timing-function: ${animation.resistance};
       }
     `,
@@ -164,7 +160,7 @@ export const euiLoadingDotsStyles = (euiThemeContext: UseEuiTheme) => {
         }
       }
 
-      /* Decorative. The progress wrapper must not set pointer-events, 
+      /* Decorative. The progress wrapper must not set pointer-events,
       because the content layer inherits it */
       .euiLoadingDots__logo,
       .euiLoadingDots__dots {

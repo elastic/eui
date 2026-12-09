@@ -113,7 +113,6 @@ type LoadingDotStyle = CSSProperties & {
   '--euiLoadingDotsLogoIndex'?: number;
   '--euiLoadingDotsLogoOffsetX'?: number;
   '--euiLoadingDotsLogoOffsetY'?: number;
-  // Twinkle: color, duration and (negative) delay
   '--euiLoadingDotsTwinkleColor'?: string;
   '--euiLoadingDotsTwinkleDuration'?: string;
   '--euiLoadingDotsTwinkleDelay'?: string;
@@ -163,7 +162,6 @@ const getTwinkleStyle = (
   return {
     '--euiLoadingDotsTwinkleColor': color,
     '--euiLoadingDotsTwinkleDuration': `calc(${extraSlow} * ${length})`,
-    // A negative delay starts the animation part way through
     '--euiLoadingDotsTwinkleDelay': `calc(${extraSlow} * -${start})`,
   };
 };
@@ -230,12 +228,10 @@ const toMs = (duration: string | number | undefined, fallback: number) => {
 };
 
 /**
- * Starts on the dot grid while loading, and on the settled mark otherwise.
- * While loading, loops grid → settled mark → grid.
- * When loading ends, the current phase still runs out its hold time, then it
- * settles on the mark and stays there.
- * With reduced motion it does not loop, and the phase follows `isLoading` at
- * once. With `isIndeterminate` it stays on the dot grid.
+ * While loading, loops grid → settled mark → grid. When loading ends, the
+ * current phase runs out its hold time, then it settles on the mark.
+ * With reduced motion it does not loop, and with `isIndeterminate` it stays
+ * on the dot grid.
  */
 const useLoadingDotsPhase = (
   isLoading: boolean,
@@ -264,7 +260,6 @@ const useLoadingDotsPhase = (
     if (reducedMotion) {
       setPhase(isLoading ? 'dots' : 'settled');
     } else if (isLoading) {
-      // (Re)starting while settled goes straight back to the dot grid
       setPhase((current) => (current === 'settled' ? 'dots' : current));
     }
   }, [isLoading, isIndeterminate, reducedMotion]);
@@ -311,7 +306,6 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   const defaultLabel = useLoadingAriaLabel();
   const styles = useEuiMemoizedStyles(euiLoadingDotsStyles);
 
-  // once settled the element isn't a progressbar anymore
   const isDotPhase = phase === 'dots';
   const isSettled = !isLoading && !isDotPhase;
   const isLogoType = type === 'elastic';
@@ -322,7 +316,6 @@ export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
     'aria-label': label,
   };
 
-  // The settled logo is only exposed when it has a name
   const logoProps =
     isSettled && ariaLabel
       ? { role: 'img', 'aria-label': ariaLabel }
