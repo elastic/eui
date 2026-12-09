@@ -118,8 +118,8 @@ interface _EuiFlyoutComponentProps {
    */
   size?: EuiFlyoutSize | CSSProperties['width'];
   /**
-   * Sets the minimum width of the panel.
-   * Especially useful when set with `resizable = true`.
+   * Sets the minimum width in px that a user can resize the flyout to.
+   * Only applies when `resizable = true`, where it defaults to `200`.
    */
   minWidth?: number;
   /**
