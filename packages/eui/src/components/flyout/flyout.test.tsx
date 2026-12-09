@@ -663,17 +663,10 @@ describe('EuiFlyout', () => {
       warn.mockRestore();
     });
 
-    test('warns about `maxWidth={true}` and names the size cap', () => {
-      render(<EuiFlyout onClose={() => {}} size="m" maxWidth={true} />);
+    test('warns about `maxWidth={true}`', () => {
+      render(<EuiFlyout onClose={() => {}} maxWidth={true} />);
       expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining('`maxWidth={euiTheme.breakpoint.m}`')
-      );
-    });
-
-    test('warns about `maxWidth={true}` on `fill` without a number', () => {
-      render(<EuiFlyout onClose={() => {}} size="fill" maxWidth={true} />);
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining('Remove the prop.')
+        expect.stringContaining('boolean `maxWidth` is deprecated')
       );
     });
 

@@ -418,21 +418,6 @@ type Props<T extends ElementType> = CommonProps & {
 export type EuiFlyoutComponentProps<T extends ElementType = 'div' | 'nav'> =
   Props<T> & Omit<ComponentPropsWithRef<T>, keyof Props<T>>;
 
-const NAMED_SIZE_CAP_TOKENS: Record<string, string> = {
-  s: 'euiTheme.breakpoint.s',
-  m: 'euiTheme.breakpoint.m',
-  l: 'euiTheme.breakpoint.l',
-};
-
-const getBooleanMaxWidthReplacement = (maxWidth: boolean, size: unknown) => {
-  const token =
-    typeof size === 'string' ? NAMED_SIZE_CAP_TOKENS[size] : undefined;
-  if (maxWidth && token) {
-    return `To keep the size's current cap, pass \`maxWidth={${token}}\` with \`euiTheme\` from \`useEuiTheme()\`.`;
-  }
-  return 'Remove the prop.';
-};
-
 export const EuiFlyoutComponent = forwardRef(
   <T extends ElementType = 'div' | 'nav'>(
     props: EuiFlyoutComponentProps<T>,
@@ -1074,9 +1059,8 @@ export const EuiFlyoutComponent = forwardRef(
       if (process.env.NODE_ENV !== 'development') return;
 
       if (typeof maxWidthProp === 'boolean') {
-        const replacement = getBooleanMaxWidthReplacement(maxWidthProp, _size);
         console.warn(
-          `EuiFlyout: boolean \`maxWidth\` is deprecated. ${replacement}`
+          'EuiFlyout: boolean `maxWidth` is deprecated. Remove `false`. For `true`, pass a numeric width.'
         );
       }
       if (resizable && typeof maxWidthProp === 'string') {
@@ -1084,7 +1068,7 @@ export const EuiFlyoutComponent = forwardRef(
           'EuiFlyout: a resizable flyout only limits resizing with a numeric `maxWidth`. Pass a number in pixels.'
         );
       }
-    }, [maxWidthProp, resizable, _size]);
+    }, [maxWidthProp, resizable]);
 
     /**
      * Inline styles position the flyout inside the reference container's
