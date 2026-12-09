@@ -648,6 +648,80 @@ describe('EuiFlyout', () => {
     });
   });
 
+  describe('development warnings', () => {
+    let originalNodeEnv: string | undefined;
+    let warn: jest.SpyInstance;
+
+    beforeEach(() => {
+      originalNodeEnv = process.env.NODE_ENV;
+      process.env.NODE_ENV = 'development';
+      warn = jest.spyOn(console, 'warn').mockImplementation(() => {});
+    });
+
+    afterEach(() => {
+      process.env.NODE_ENV = originalNodeEnv;
+      warn.mockRestore();
+    });
+
+    test('warns about `maxWidth={true}` and names the size cap', () => {
+      render(<EuiFlyout onClose={() => {}} size="m" maxWidth={true} />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('`maxWidth={768}`')
+      );
+    });
+
+    test('warns about `maxWidth={true}` on `fill` without a number', () => {
+      render(<EuiFlyout onClose={() => {}} size="fill" maxWidth={true} />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('Remove the prop.')
+      );
+    });
+
+    test('warns about `maxWidth={false}`', () => {
+      render(<EuiFlyout onClose={() => {}} maxWidth={false} />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('boolean `maxWidth` is deprecated')
+      );
+    });
+
+    test('does not warn when `maxWidth` is unset or numeric', () => {
+      render(<EuiFlyout onClose={() => {}} />);
+      render(<EuiFlyout onClose={() => {}} maxWidth={800} />);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test('warns about a string `maxWidth` on a resizable flyout', () => {
+      render(<EuiFlyout onClose={() => {}} resizable maxWidth="50vw" />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('numeric `maxWidth`')
+      );
+    });
+
+    test('does not warn about a string `maxWidth` on a non-resizable flyout', () => {
+      render(<EuiFlyout onClose={() => {}} maxWidth="50vw" />);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test('warns about `minWidth` on a non-resizable flyout', () => {
+      render(<EuiFlyout onClose={() => {}} minWidth={300} />);
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringContaining('`minWidth` only applies to resizable')
+      );
+    });
+
+    test('does not warn about `minWidth` on a resizable or `fill` flyout', () => {
+      render(<EuiFlyout onClose={() => {}} resizable minWidth={300} />);
+      render(<EuiFlyout onClose={() => {}} size="fill" minWidth={300} />);
+      expect(warn).not.toHaveBeenCalled();
+    });
+
+    test('does not warn outside development', () => {
+      process.env.NODE_ENV = 'production';
+      render(<EuiFlyout onClose={() => {}} minWidth={300} maxWidth={true} />);
+      expect(warn).not.toHaveBeenCalled();
+    });
+  });
+
   describe('component defaults', () => {
     test('includeSelectorInFocusTrap', () => {
       const { queryByText } = render(
