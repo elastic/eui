@@ -6,13 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React, { ReactNode, useEffect, useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { logicalCSS } from '../../global_styling';
-import { useEuiTheme } from '../../services';
-import { disableStorybookControls } from '../../../.storybook/utils';
 import { EuiAccordion } from '../accordion';
 import { EuiFlexGroup } from '../flex';
 import { EuiText } from '../text';
@@ -22,8 +20,13 @@ import { EuiLoadingText, EuiLoadingTextProps } from './loading_text';
 const meta: Meta<EuiLoadingTextProps> = {
   title: 'Display/EuiLoadingText',
   component: EuiLoadingText,
+  argTypes: {
+    // Inherited from the HTML attributes. It isn't valid on a plain span or p.
+    'aria-label': { table: { disable: true } },
+    isLoading: { control: 'boolean' },
+  },
   args: {
-    children: 'I need to look up this thing, blah blah blah…',
+    children: 'I need to look this up, checking…',
     isLoading: true,
   },
 };
@@ -32,8 +35,8 @@ export default meta;
 type Story = StoryObj<EuiLoadingTextProps>;
 
 const finishedSteps = [
-  'Searched the logs index for errors in the last hour',
-  'Found 42 matching documents across 3 services',
+  'Searched the logs index for errors in the last hour.',
+  'Found 42 matching documents across 3 services.',
 ];
 
 const ThinkingAccordion = ({
@@ -69,106 +72,78 @@ const ThinkingAccordion = ({
         buttonContent={
           <EuiText size="s" component="span" color="subdued">
             <EuiLoadingText isLoading={isLoading}>
-              {isLoading ? 'Thinking' : 'Thought'}
+              {isLoading ? 'Thinking' : 'Done thinking'}
             </EuiLoadingText>
           </EuiText>
         }
       >
         <EuiText size="s" color="subdued">
           {finishedSteps.map((step) => (
-            <p key={step}>
-              <EuiLoadingText isLoading={false}>{step}</EuiLoadingText>
-            </p>
+            <EuiLoadingText key={step} component="p" isLoading={false}>
+              {step}
+            </EuiLoadingText>
           ))}
-          <p>
-            <EuiLoadingText isLoading={isLoading}>{children}</EuiLoadingText>
-          </p>
+          <EuiLoadingText component="p" isLoading={isLoading}>
+            {children}
+          </EuiLoadingText>
         </EuiText>
       </EuiAccordion>
       {!isLoading && (
         <EuiText size="s" color="subdued">
-          <p>yadda yadda yadda (tool call)</p>
+          <p>This is additional content</p>
         </EuiText>
       )}
     </div>
   );
 };
 
+export const Playground: Story = {};
+
 /**
  * Open while reasoning is still coming in: finished steps are plain and the
  * current step shimmers. `isLoading` false collapses it to "Thought" and shows
  * the finished line underneath. The arrow expands and collapses it either way.
  */
-export const Playground: Story = {
+export const WithAccordion: Story = {
   render: (args) => <ThinkingAccordion {...args} />,
 };
 
 /**
- * Matches a collapsed timeline row: the row owns the color, `EuiText` owns the
- * size, and the paragraph owns the live region.
- */
-const StatusRow = ({ children }: { children: ReactNode }) => {
-  const { euiTheme } = useEuiTheme();
-
-  return (
-    <div
-      css={css`
-        color: ${euiTheme.colors.textDisabled};
-      `}
-    >
-      <EuiText size="s" color="inherit">
-        {children}
-      </EuiText>
-    </div>
-  );
-};
-
-export const StatusLine: Story = {
-  render: () => (
-    <StatusRow>
-      <p role="status">
-        <EuiLoadingText>2 tools running…</EuiLoadingText>
-      </p>
-      <p role="status">
-        <EuiLoadingText isLoading={false}>2 tools ran</EuiLoadingText>
-      </p>
-    </StatusRow>
-  ),
-};
-disableStorybookControls(StatusLine, ['children', 'isLoading']);
-
-/**
  * The shimmer stays inline, so a long line wraps and a sibling can follow it.
  */
-export const WrappingLine: Story = {
-  render: () => (
+export const MultiLine: Story = {
+  parameters: {
+    controls: { exclude: ['children'] },
+  },
+  render: (args) => (
     <div
       css={css`
         ${logicalCSS('max-width', '280px')}
       `}
     >
       <EuiText size="s" color="subdued">
-        <EuiLoadingText>
+        <EuiLoadingText {...args}>
           Reading the cluster settings and preparing a summary of the matching
           indices
         </EuiLoadingText>
-        <span> — failed</span>
+        <span> - failed</span>
       </EuiText>
     </div>
   ),
 };
-disableStorybookControls(WrappingLine, ['children', 'isLoading']);
 
 export const InheritedColor: Story = {
-  render: () => (
+  parameters: {
+    controls: { exclude: ['children'] },
+  },
+  render: (args) => (
     <EuiFlexGroup direction="column" gutterSize="m">
       <EuiText size="s" color="subdued">
-        <EuiLoadingText>Indexing the latest documents</EuiLoadingText>
+        <EuiLoadingText {...args}>Indexing the latest documents</EuiLoadingText>
       </EuiText>
       <EuiText size="s" color="danger">
-        <EuiLoadingText>2 tools failed</EuiLoadingText>
+        <EuiLoadingText {...args}>2 tools failed</EuiLoadingText>
       </EuiText>
     </EuiFlexGroup>
   ),
 };
-disableStorybookControls(InheritedColor, ['children', 'isLoading']);
