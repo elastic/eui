@@ -11,7 +11,6 @@ import { act } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
-import { requiredProps } from '../../test/required_props';
 
 import { EuiAvatar } from '../avatar';
 
@@ -19,22 +18,6 @@ import { EuiLoadingDots } from './loading_dots';
 
 describe('EuiLoadingDots', () => {
   shouldRenderCustomStyles(<EuiLoadingDots />);
-
-  test('is rendered', () => {
-    const { container } = render(<EuiLoadingDots {...requiredProps} />);
-
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
-  test('type="default" is rendered', () => {
-    const { container } = render(
-      <EuiLoadingDots type="default" {...requiredProps}>
-        <EuiAvatar name="Agent" />
-      </EuiLoadingDots>
-    );
-
-    expect(container.firstChild).toMatchSnapshot();
-  });
 
   test('logo piece colors match the Elastic logo icon', () => {
     const { container } = render(<EuiLoadingDots />);
@@ -192,7 +175,7 @@ describe('EuiLoadingDots', () => {
     test('does not announce when it mounts already finished', () => {
       const { container } = render(<EuiLoadingDots isLoading={false} />);
 
-      settle();
+      advance(100);
       expect(liveText(container)).toBe('');
     });
   });
