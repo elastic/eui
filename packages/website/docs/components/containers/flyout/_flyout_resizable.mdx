@@ -2,9 +2,9 @@ Set the `resizable={true}` prop to render a flyout that users can drag with thei
 
 Alternatively, you can also use the `EuiFlyoutResizable` component which is a thin wrapper around `EuiFlyout` that sets the `resizable` prop for you. When writing new code, we recommend using the regular `EuiFlyout` component with `resizable={true}` added.
 
-We strongly recommend setting reasonable numerical `minWidth` and `maxWidth` props based on the flyout content and page content that you _can_ predict.
+We strongly recommend setting reasonable numerical `minWidth` and `maxWidth` props based on the flyout content and page content that you _can_ predict. `maxWidth` also caps the width of a non-resizable flyout, such as a named `size` that grows with the window. `minWidth` only applies to resizable flyouts.
 
-`minWidth` and `maxWidth` limit how far users can drag the flyout. `minWidth` only applies to resizable flyouts. Only a numeric `maxWidth` limits dragging. A string `maxWidth` still sets the CSS `max-width`, but the drag limit ignores it.
+`minWidth` and `maxWidth` limit how far users can drag the flyout. Only a numeric `maxWidth` limits dragging. A string `maxWidth` still sets the CSS `max-width`, but the drag limit ignores it.
 
 A named `size` (`s`, `m`, `l`) brings its own CSS minimum and maximum width. They apply until the user first resizes the flyout. After that, the flyout has an explicit width and the named size's limits no longer apply, so `minWidth` and `maxWidth` are the only limits. Set `minWidth` explicitly if the flyout must not get narrower than its named size's minimum.
 
