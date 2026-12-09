@@ -60,6 +60,8 @@ const ThinkingAccordion = ({
         forceState={isOpen ? 'open' : 'closed'}
         onToggle={setIsOpen}
         buttonProps={{
+          // The loading text's live region would otherwise become part of the name
+          'aria-label': isLoading ? 'Thinking' : 'Done thinking',
           css: css`
             &:hover,
             &:focus:not(:focus-visible) {

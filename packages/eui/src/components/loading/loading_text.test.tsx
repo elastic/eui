@@ -28,15 +28,30 @@ describe('EuiLoadingText', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  test('does not sweep when isLoading is false', () => {
+  test('only sweeps while isLoading is true', () => {
+    const canAnimate = {
+      media: 'screen and (prefers-reduced-motion: no-preference)',
+    };
     const { getByText } = render(
-      <EuiLoadingText isLoading={false}>2 tools ran</EuiLoadingText>
+      <>
+        <EuiLoadingText>2 tools running</EuiLoadingText>
+        <EuiLoadingText isLoading={false}>2 tools ran</EuiLoadingText>
+      </>
     );
 
-    const text = getByText('2 tools ran');
+    expect(getByText('2 tools running')).toHaveStyleRule(
+      'animation',
+      expect.stringContaining('infinite'),
+      canAnimate
+    );
 
-    expect(text).not.toHaveClass('euiLoadingText-isLoading');
-    expect(text).not.toHaveAttribute('style');
+    const finished = getByText('2 tools ran');
+    expect(finished).not.toHaveClass('euiLoadingText-isLoading');
+    expect(finished).not.toHaveStyleRule(
+      'animation',
+      expect.anything(),
+      canAnimate
+    );
   });
 
   describe('component', () => {
@@ -175,7 +190,7 @@ describe('EuiLoadingText', () => {
         <EuiLoadingText isLoading={false}>Read files</EuiLoadingText>
       );
 
-      advance(3000);
+      advance(100);
       expect(liveText(container)).toBe('');
     });
   });
