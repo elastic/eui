@@ -9,7 +9,11 @@
 import { css, keyframes } from '@emotion/react';
 
 import { UseEuiTheme } from '../../services';
-import { euiCanAnimate } from '../../global_styling';
+import {
+  euiCanAnimate,
+  highContrastModeStyles,
+  preventForcedColors,
+} from '../../global_styling';
 
 const sweep = keyframes`
   from {
@@ -21,28 +25,36 @@ const sweep = keyframes`
   }
 `;
 
-export const euiLoadingTextStyles = ({ euiTheme }: UseEuiTheme) => {
+export const euiLoadingTextStyles = (euiThemeContext: UseEuiTheme) => {
+  const { euiTheme } = euiThemeContext;
   const sweepDuration = `calc(${euiTheme.animation.extraSlow} * 3)`;
-  const highlight = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 70%)`;
-  const edge = `color-mix(in oklab, currentColor, ${euiTheme.colors.textGhost} 35%)`;
+  const gradient = (text: string, background: string) => `linear-gradient(
+    90deg,
+    ${text} calc(50% - var(--euiLoadingTextSpread)),
+    color-mix(in oklab, ${text}, ${background} 35%) calc(50% - var(--euiLoadingTextSpread) * 0.5),
+    color-mix(in oklab, ${text}, ${background} 70%) 50%,
+    color-mix(in oklab, ${text}, ${background} 35%) calc(50% + var(--euiLoadingTextSpread) * 0.5),
+    ${text} calc(50% + var(--euiLoadingTextSpread))
+  )`;
 
   return {
     euiLoadingText: css`
       color: inherit;
+    `,
+    // Keeps a `p` or `div` as wide as its text, so the sweep crosses the text
+    // and not the empty space after it
+    fitContent: css`
+      inline-size: fit-content;
     `,
     // The band stays about 3ch wide at any font size. The text itself is the gradient.
     loading: css`
       ${euiCanAnimate} {
         --euiLoadingTextSpread: calc(3ch + ${euiTheme.size.xxl});
 
-        background-image: linear-gradient(
-          90deg,
-          currentColor calc(50% - var(--euiLoadingTextSpread)),
-          ${edge} calc(50% - var(--euiLoadingTextSpread) * 0.5),
-          ${highlight} 50%,
-          ${edge} calc(50% + var(--euiLoadingTextSpread) * 0.5),
-          currentColor calc(50% + var(--euiLoadingTextSpread))
-        );
+        background-image: ${gradient(
+          'currentColor',
+          euiTheme.colors.textGhost
+        )};
         background-repeat: no-repeat;
         background-size: calc(200% + var(--euiLoadingTextSpread) * 2) 100%;
         background-position: 100% 0;
@@ -53,13 +65,19 @@ export const euiLoadingTextStyles = ({ euiTheme }: UseEuiTheme) => {
         -webkit-text-fill-color: transparent;
 
         animation: ${sweep} ${sweepDuration} linear infinite;
-      }
 
-      @media (forced-colors: active) {
-        background-image: none;
-        animation: none;
-        /* stylelint-disable-next-line property-no-vendor-prefix */
-        -webkit-text-fill-color: currentColor;
+        [dir='rtl'] & {
+          animation-direction: reverse;
+        }
+
+        /* Forced colors removes the gradient unless this opts out. Only system
+        colors CanvasText and Canvas are used, so the sweep follows the forced-colors palette. */
+        ${highContrastModeStyles(euiThemeContext, {
+          forced: `
+            ${preventForcedColors(euiThemeContext)}
+            background-image: ${gradient('CanvasText', 'Canvas')};
+          `,
+        })}
       }
     `,
   };
