@@ -20,9 +20,16 @@ import { isFlyoutInCurrentSession } from './manager/selectors';
 import { getFlyoutManagerStore } from './manager/store';
 
 type ReturnFocus = NonNullable<EuiFocusTrapProps['returnFocus']>;
+type HowToReturnFocus = boolean | FocusOptions;
+
+const resolveReturnFocus = (
+  returnFocus: ReturnFocus,
+  trigger: Element
+): HowToReturnFocus =>
+  typeof returnFocus === 'function' ? returnFocus(trigger) : returnFocus;
 
 /**
- * Focus returns scheduled by pushed flyouts that just unmounted, keyed by
+ * Focus returns scheduled by flyouts that just unmounted, keyed by
  * timeout. A flyout mounting before they run (e.g. one remounted by a changed
  * `key`) cancels them, so focus isn't pulled away from a flyout that is open.
  */
@@ -69,9 +76,10 @@ const isUsableTrigger = (element: Element | null): element is Element =>
   !!element && element.isConnected && element !== document.body;
 
 /** Step 3: apply `returnFocus` the way `react-focus-lock` does. */
-const returnFocusToTrigger = (trigger: Element, returnFocus: ReturnFocus) => {
-  const howToReturnFocus =
-    typeof returnFocus === 'function' ? returnFocus(trigger) : returnFocus;
+const returnFocusToTrigger = (
+  trigger: Element,
+  howToReturnFocus: HowToReturnFocus
+) => {
   if (
     !howToReturnFocus ||
     !(trigger instanceof HTMLElement) ||
@@ -86,8 +94,11 @@ const returnFocusToTrigger = (trigger: Element, returnFocus: ReturnFocus) => {
   );
 };
 
-export interface UsePushedFlyoutReturnFocusParams {
-  isPushed: boolean;
+export interface UseFlyoutReturnFocusParams {
+  /** Whether the flyout's `EuiFocusTrap` is disabled. */
+  isFocusTrapDisabled: boolean;
+  /** Whether the flyout is in a managed session that isn't active. */
+  isInBackgroundedSession: boolean;
   returnFocus: EuiFocusTrapProps['returnFocus'];
   /** The element that was focused when the flyout mounted. */
   triggerRef: MutableRefObject<Element | null>;
@@ -96,11 +107,13 @@ export interface UsePushedFlyoutReturnFocusParams {
 }
 
 /**
- * Returns focus to the trigger element when a pushed flyout unmounts.
- *
- * Pushed flyouts disable their `EuiFocusTrap`, so nothing else returns focus
- * for them. Overlay flyouts are skipped because their active trap already
- * does. Focus is returned only when:
+ * Returns focus to the trigger element when a flyout unmounts after its
+ * `EuiFocusTrap` was disabled at any point, as for pushed flyouts and flyouts
+ * in a backgrounded session. A disabled trap doesn't return focus when it
+ * unmounts, and a trap enabled again may have saved the wrong element, such as
+ * `<body>` when the trigger was disabled. Flyouts whose trap was always active
+ * are skipped because the trap already returns focus. Focus is returned only
+ * when:
  * - the flyout owned focus, or focus was on `<body>` or in another flyout,
  *   when it unmounted, and
  * - after everything closing with it has unmounted, focus is on `<body>` or
@@ -109,18 +122,39 @@ export interface UsePushedFlyoutReturnFocusParams {
  *   inactive managed session.
  *
  * Returns `onFocus` and `onBlur` handlers for the flyout element, composed
- * with the ones passed in.
+ * with the ones passed in, and `trapReturnFocus` for the trap's `returnFocus`.
  */
-export const usePushedFlyoutReturnFocus = ({
-  isPushed,
+export const useFlyoutReturnFocus = ({
+  isFocusTrapDisabled,
+  isInBackgroundedSession,
   returnFocus = true,
   triggerRef,
   onFocus: _onFocus,
   onBlur: _onBlur,
-}: UsePushedFlyoutReturnFocusParams) => {
-  const latest = useRef({ isPushed, returnFocus });
-  latest.current.isPushed = isPushed;
+}: UseFlyoutReturnFocusParams) => {
+  const latest = useRef({
+    hasFocusTrapBeenDisabled: false,
+    isFocusTrapDisabled,
+    isInBackgroundedSession,
+    returnFocus,
+  });
+  latest.current.hasFocusTrapBeenDisabled ||= isFocusTrapDisabled;
+  latest.current.isFocusTrapDisabled = isFocusTrapDisabled;
+  latest.current.isInBackgroundedSession = isInBackgroundedSession;
   latest.current.returnFocus = returnFocus;
+
+  // react-focus-lock returns focus with the props a trap had before it was
+  // disabled, so this reads the current values from `latest`. A trap that
+  // declines to return focus keeps its saved trigger and reuses it when
+  // enabled again, so a backgrounded flyout leaves focus where it is and
+  // still returns it to its trigger later.
+  const trapDecisionRef = useRef<HowToReturnFocus>();
+  const trapReturnFocus = useCallback((returnTo: Element) => {
+    const { isInBackgroundedSession, returnFocus } = latest.current;
+    if (isInBackgroundedSession) return false;
+    trapDecisionRef.current = resolveReturnFocus(returnFocus, returnTo);
+    return trapDecisionRef.current;
+  }, []);
 
   // React focus events bubble through portals, so this also covers focus in
   // content the flyout renders elsewhere in the DOM, such as popovers and
@@ -161,9 +195,10 @@ export const usePushedFlyoutReturnFocus = ({
   // where the user left it.
   useLayoutEffect(
     () => () => {
-      const { isPushed, returnFocus } = latest.current;
+      const { hasFocusTrapBeenDisabled, isFocusTrapDisabled, returnFocus } =
+        latest.current;
       const trigger = triggerRef.current;
-      if (!isPushed || !returnFocus || !trigger) return;
+      if (!hasFocusTrapBeenDisabled || !returnFocus || !trigger) return;
       if (!mayReturnFocusOnUnmount(isFocusOwnedRef.current)) return;
 
       // Wait for sibling flyouts in the same history group, portalled
@@ -171,12 +206,21 @@ export const usePushedFlyoutReturnFocus = ({
       // themselves before releasing it.
       const timeout = setTimeout(() => {
         pendingReturnFocus.delete(timeout);
-        if (isFocusStranded()) returnFocusToTrigger(trigger, returnFocus);
+        if (!isFocusStranded()) return;
+        // An active trap asks `returnFocus` as it unmounts, so its answer is
+        // reused and a `returnFocus` callback runs once per close.
+        const trapDecision = isFocusTrapDisabled
+          ? undefined
+          : trapDecisionRef.current;
+        returnFocusToTrigger(
+          trigger,
+          trapDecision ?? resolveReturnFocus(returnFocus, trigger)
+        );
       });
       pendingReturnFocus.set(timeout, trigger);
     },
     [triggerRef]
   );
 
-  return { onFocus, onBlur };
+  return { onFocus, onBlur, trapReturnFocus };
 };
