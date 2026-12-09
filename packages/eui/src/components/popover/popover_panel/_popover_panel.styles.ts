@@ -9,7 +9,7 @@
 import { css, keyframes } from '@emotion/react';
 import {
   euiShadow,
-  euiShadowFlat,
+  euiShadowXSmall,
   euiShadowMedium,
 } from '@elastic/eui-theme-common';
 
@@ -94,7 +94,7 @@ export const euiPopoverPanelStyles = (euiThemeContext: UseEuiTheme) => {
     isAttached: {
       isAttached: css``,
       top: css`
-        ${hasShadow ? euiShadowFlat(euiThemeContext) : ''}
+        ${hasShadow ? euiShadowXSmall(euiThemeContext) : ''}
       `,
       bottom: css`
         ${hasShadow ? euiShadow(euiThemeContext, 'm') : ''}

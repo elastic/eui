@@ -1,3 +1,155 @@
+## [`v124.0.0`](https://github.com/elastic/eui/releases/v124.0.0)
+
+- Added `confirmButtonProps` and `cancelButtonProps` to `EuiConfirmModal` to support passing additional props to the confirm and cancel buttons ([#10402](https://github.com/elastic/eui/pull/10402))
+- Added `extended` option to `euiPaletteColorBlind`, `useEuiPaletteColorBlind`, `euiPaletteColorBlindBehindText` and `useEuiPaletteColorBlindBehindText` to append two new visualization colors (`euiColorVis10`, `euiColorVis11`), extending the palette from 10 to 12 colors. ([#10004](https://github.com/elastic/eui/pull/10004))
+
+**Bug fixes**
+
+- Fixed the `EuiColorPicker` dropdown chevron interaction and cursor ([#10349](https://github.com/elastic/eui/pull/10349))
+- Fixed virtualized `EuiCodeBlock` remounting all rows on every re-render, which caused flickering and lost text selection when content updates ([#10390](https://github.com/elastic/eui/pull/10390))
+- Fixed virtualized `EuiCodeBlock` losing its scrollable height when a `style` prop is passed ([#10390](https://github.com/elastic/eui/pull/10390))
+- Fixed mismatched font sizes in compressed row and column `EuiDescriptionList` layouts ([#10302](https://github.com/elastic/eui/pull/10302))
+- Fixed `DataGrid` keyboard shortcut descriptions to match the text size of labels in the popover's compressed `EuiDescriptionList`. ([#10302](https://github.com/elastic/eui/pull/10302))
+
+**Breaking changes**
+
+- Virtualized `EuiCodeBlock` now ignores `height`, `minHeight`, `maxHeight`, `blockSize`, `minBlockSize`, `maxBlockSize` and `all` passed in `style`, as `react-window` controls the list's block size ([#10390](https://github.com/elastic/eui/pull/10390))
+
+**Accessibility**
+
+- Fixed `EuiFilterButton` and `EuiSearchBar` field value selection filters announcing a closed popover as expanded when filters are active; `aria-expanded` on collapsible `EuiFilterButton`s now only follows `isSelected` ([#10338](https://github.com/elastic/eui/pull/10338))
+
+## [`v123.6.0`](https://github.com/elastic/eui/releases/v123.6.0)
+
+- Updated color token values: ([#10331](https://github.com/elastic/eui/pull/10331))
+  - `accentSecondary`
+  - `textAccentSecondary`
+  - `backgroundBaseAccentSecondary`
+  - `backgroundLightAccentSecondary`
+  - `backgroundFilledAccentSecondary`
+  - `borderBaseAccentSecondary`
+  - `borderStrongAccentSecondary`
+  - `vis.euiColorVis0`
+  - `vis.euiColorVis1`
+  - `vis.euiColorVisBehindText0`
+  - `vis.euiColorVisBehindText1`
+  - `vis.euiColorVisText0`
+  - `vis.euiColorVisText1`
+- Updated internal stacking layers in `EuiBreadcrumbs`, `EuiButtonGroup`, `EuiCard`, `EuiColorPicker`, `EuiDataGrid`, `EuiDatePicker`, `EuiFilterGroup`, `EuiFlyout`, `EuiFormControlLayout`, `EuiLoadingLogo`, `EuiModal`, `EuiPopover`, `EuiResizableContainer` and `EuiTour` to derive their `z-index` from `euiTheme.levels.content`, so they follow a customized `levels.content`. With the default theme the rendered values are unchanged. ([#10278](https://github.com/elastic/eui/pull/10278))
+- Updated `EuiBottomBar` to use `euiShadowXSmall` instead of `euiShadowFlat` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated `EuiPopoverPanel` to use `euiShadowXSmall` instead of `euiShadowFlat` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated `EuiResizableCollapseButton` to use `euiShadowHover` instead of `euiSlightShadowHover` ([#10267](https://github.com/elastic/eui/pull/10267))
+- Updated the deprecated `useEuiShadowFlat` and `useEuiSlightShadowHover` hooks to use `euiShadowXSmall` and `euiShadowHover` ([#10267](https://github.com/elastic/eui/pull/10267))
+
+**Accessibility**
+
+- Hid decorative icons from screen readers in `EuiCheckbox`, `EuiRadio`, `EuiSwitch`, `EuiFormControlLayout`, `EuiButton`, `EuiButtonEmpty`, `EuiBadge`, `EuiContextMenuItem`, `EuiDataGrid`, `EuiTable`, `EuiEmptyPrompt`, `EuiHealth`, `EuiImage`, `EuiLoadingElastic`, `EuiLoadingLogo` and the `EuiMarkdownFormat` tooltip ([#10329](https://github.com/elastic/eui/pull/10329))
+- Added an accessible "Invalid expression" label to the `EuiExpression` invalid icon ([#10329](https://github.com/elastic/eui/pull/10329))
+- Fixed decorative icons being exposed to screen readers in `EuiHeaderLinks`, `EuiHeaderSectionItemButton`, `EuiSideNav` and `EuiTreeView` by adding `aria-hidden` ([#10328](https://github.com/elastic/eui/pull/10328))
+- Fixed collapsible `EuiSideNav` items not exposing their expanded state to screen readers ([#10328](https://github.com/elastic/eui/pull/10328))
+
+## [`v123.5.0`](https://github.com/elastic/eui/releases/v123.5.0)
+
+- Updated `EuiFormRow` to vertically align `label` and `labelAppend` to the bottom of the label wrapper when they have different heights ([#10293](https://github.com/elastic/eui/pull/10293))
+- Updated the `productNightshift` icon glyph. ([#10300](https://github.com/elastic/eui/pull/10300))
+- Added `logoMono` prop to the `EuiHeaderLogo` component to render a monochromatic Elastic logo version. ([#10291](https://github.com/elastic/eui/pull/10291))
+- Added `logoElasticMono` icon. ([#10291](https://github.com/elastic/eui/pull/10291))
+- Updated the `moon` icon glyph. ([#10279](https://github.com/elastic/eui/pull/10279))
+- Added the `primary` color option to `EuiNotificationBadge` and made it the default badge color for `EuiFilterButton`. ([#10237](https://github.com/elastic/eui/pull/10237))
+
+**Bug fixes**
+
+- Fixed `EuiSelectable` moving focus to the first option with a matching `label` when clicking an option that shares its label with other options ([#10303](https://github.com/elastic/eui/pull/10303))
+- Increased the spacing between the `EuiModal` close button and the corner of the modal ([#10292](https://github.com/elastic/eui/pull/10292))
+- Added spacing to `EuiModalBody` when it's the first element in a modal (no `EuiModalHeader`, or an `EuiConfirmModal` without a `title`) so its content doesn't overlap the close button ([#10292](https://github.com/elastic/eui/pull/10292))
+- Fixed `EuiFlyout` not returning focus to its trigger when the trigger is inside a focus trap shard, such as a fixed `EuiHeader` or the main flyout of a side-by-side child flyout ([#10283](https://github.com/elastic/eui/pull/10283))
+- Fixed `EuiFlyout` mutating the `includeSelectorInFocusTrap` array passed by consumers ([#10283](https://github.com/elastic/eui/pull/10283))
+
+**Accessibility**
+
+- Fixed `EuiMarkdownFormat` tooltip anchors not being keyboard focusable ([#10148](https://github.com/elastic/eui/pull/10148))
+
+## [`v123.4.0`](https://github.com/elastic/eui/releases/v123.4.0)
+
+- Added the `productNightshift` icon. ([#10256](https://github.com/elastic/eui/pull/10256))
+- Added `showMaximizeButton` and `onMaximizeChange` to `EuiFlyout`'s `flyoutMenuProps`, for a menu button that maximizes the flyout to the full width of its container ([#10242](https://github.com/elastic/eui/pull/10242))
+- Added `setFlyoutMaximized` to the flyout manager store returned by `getFlyoutManagerStore`, to maximize or restore a main flyout that sets `flyoutMenuProps.showMaximizeButton` ([#10242](https://github.com/elastic/eui/pull/10242))
+- Moved `colorPalette` and the `euiPalette*` functions to `@elastic/eui-theme-common`, making them individually importable without loading `@elastic/eui`. They are re-exported from `@elastic/eui`. `@elastic/eui-theme-borealis` now initializes the global vis color store on import, and `EuiVisColorStore.getInstance()` throws a descriptive error when accessed before any theme package initialized it. ([#10247](https://github.com/elastic/eui/pull/10247))
+
+**Bug fixes**
+
+- Fixed `EuiAvatar` cutting custom `initials` and single-word `name` initials in the middle of a character. Initials are now counted and truncated by grapheme, so two emoji with skin tone modifiers, or a letter followed by an emoji, render correctly ([#10272](https://github.com/elastic/eui/pull/10272))
+- Fixed underline spacing for `EuiLink` and links within `EuiText` at small font sizes ([#10248](https://github.com/elastic/eui/pull/10248))
+- Fixed resizable main flyouts in the flyout system switching to stacked layout mode when a child flyout opens or the container narrows after the main flyout was resized wider. The main flyout now shrinks to the largest width that fits beside the child, and returns to the width the user dragged it to once there is room again. ([#10250](https://github.com/elastic/eui/pull/10250))
+- Fixed `EuiFlyout` with `type="push"` not returning focus to the trigger element when it closes ([#10235](https://github.com/elastic/eui/pull/10235))
+
+**Accessibility**
+
+- Fixed `EuiRange` announcing its value twice to screen readers when `showValue` is set ([#10271](https://github.com/elastic/eui/pull/10271))
+
+**Dependency updates**
+
+- Updated `lodash` to v4.18.1 ([#10265](https://github.com/elastic/eui/pull/10265))
+
+## [`v123.3.0`](https://github.com/elastic/eui/releases/v123.3.0)
+
+- Updated the `addToChat` glyph icon. ([#10221](https://github.com/elastic/eui/pull/10221))
+- Added `productAlertZero` icon. ([#10217](https://github.com/elastic/eui/pull/10217))
+
+**Bug fixes**
+
+- Fixed `EuiCallOut` and `EuiBanner` `announceOnMount` duplicating nested content in the live region. ([#10240](https://github.com/elastic/eui/pull/10240))
+- Fixed `EuiProvider`/`EuiThemeProvider` rendering an intermediate state in which `useEuiTheme()` returned an updated `colorMode` alongside a theme still computed from the previous one ([#10233](https://github.com/elastic/eui/pull/10233))
+- Fixed `EuiToken` and `EuiSelectableTemplateSitewide` rendering the default visualization colors on first render when the theme overrides them, such as under `modify.colors` or high contrast mode ([#10233](https://github.com/elastic/eui/pull/10233))
+
+## [`v123.2.0`](https://github.com/elastic/eui/releases/v123.2.0)
+
+- Updated `EuiFlyoutMenu` height to 49px to align with Kibana compact AppHeader ([#10211](https://github.com/elastic/eui/pull/10211))
+- Added new icon: `ruler`. ([#10194](https://github.com/elastic/eui/pull/10194))
+- Updated `productAgent` icon glyph ([#10179](https://github.com/elastic/eui/pull/10179))
+- Updated `EuiToast`'s highlight to a straight bar instead of a curved one ([#10197](https://github.com/elastic/eui/pull/10197))
+
+**Bug fixes**
+
+- Fixed clickable `EuiBadge` to show the pointer cursor over its icon and padding, not only over its text ([#10205](https://github.com/elastic/eui/pull/10205))
+- Fixed disabled clickable `EuiBadge` to show the `not-allowed` cursor ([#10205](https://github.com/elastic/eui/pull/10205))
+- Fixed resizable `EuiFlyout` with a numeric `size` scaling proportionally on container or window resize; it now keeps its pixel width and is only clamped while there is not enough room ([#10199](https://github.com/elastic/eui/pull/10199))
+- Fixed resizable `EuiFlyout` calling `onResize` for width changes not made by the user, such as container or sibling clamps, or clicking the resize handle without dragging ([#10199](https://github.com/elastic/eui/pull/10199))
+
+## [`v123.1.0`](https://github.com/elastic/eui/releases/v123.1.0)
+
+- Removed the left color highlight from `EuiCallOut` ([#10109](https://github.com/elastic/eui/pull/10109))
+- Updated Flyout menu height to 50px ([#10103](https://github.com/elastic/eui/pull/10103))
+- Added new icons: `chartMix`, `chartWaffle`, `clipboardWarning`, `clockUp`, `emergencyLight`, `productCanvas`, `productElasticAgent`, `productFleet`, `productLens`, `puzzlePiece`, `shield` ([#10111](https://github.com/elastic/eui/pull/10111))
+- Added `hasAriaDisabled` prop on `EuiSelectableListItem` and `type EuiSelectableOption` ([#10090](https://github.com/elastic/eui/pull/10090))
+- Added refs for `EuiFlyoutHeader`, `EuiFlyoutFooter`, and the outer `EuiFlyout` scroll container. ([#10105](https://github.com/elastic/eui/pull/10105))
+- Corrected `EuiFlyoutHeaderProps`, `EuiFlyoutFooterProps`, and `EuiFlyoutBodyProps` to describe component props instead of component types. ([#10105](https://github.com/elastic/eui/pull/10105))
+- Updated `EuiFormRow`'s `labelAppend` to render string content with an extra-small, subdued text style. ([#10067](https://github.com/elastic/eui/pull/10067))
+
+**Bug fixes**
+
+- Fixed a bug on `EuiSelectable` with `searchable={true}` that could result in an infinite loop if all search results are disabled ([#10090](https://github.com/elastic/eui/pull/10090))
+- Fixed `EuiSuperSelect` omitting the currently selected value from its accessible name when an `aria-label` or `aria-labelledby` was passed. External labels are now combined with the selected value instead of overriding it ([#10039](https://github.com/elastic/eui/pull/10039))
+
+## [`v123.0.0`](https://github.com/elastic/eui/releases/v123.0.0)
+
+- Added `toolTipProps` to `EuiTextTruncate` to control where the full text tooltip opens, e.g. its `position` ([#10086](https://github.com/elastic/eui/pull/10086))
+- Added export for `EuiButtonPropsForButton` and `EuiButtonPropsForAnchor` types ([#10064](https://github.com/elastic/eui/pull/10064))
+
+**Bug fixes**
+
+- Fixed an issue where `EuiDataGrid` cell tooltips repeatedly opened and closed in Firefox when the grid was scrolled to the very bottom at fractional display scaling (e.g., 125%). ([#10084](https://github.com/elastic/eui/pull/10084))
+- Fixed `EuiFlyout` opening a new `session="start"` flyout at the wrong width while another session was still open. The new flyout was clamped against the previous session's main flyout as if the two were siblings, so it opened narrower than its `size` and alternated between widths on every other open. The backgrounded flyout could also call `onResize` with a width the user never chose. ([#10075](https://github.com/elastic/eui/pull/10075))
+- Fixed a backgrounded main flyout keeping the global `--euiFlyoutMainWidth` CSS variable set, which could size the active session's `fill` child from the hidden flyout's width. Only the active session's main flyout publishes it now, and a closing or backgrounded flyout no longer clears a value another flyout has just published. ([#10075](https://github.com/elastic/eui/pull/10075))
+- Fixed `EuiFlyout` leaving stale or missing push padding when multiple `type="push"` flyouts share a padding target (a `container` or `document.body`). The applied offset is now derived from all currently pushed flyouts, so it no longer depends on the order in which they open, close or resize. ([#10063](https://github.com/elastic/eui/pull/10063))
+- Fixed `EuiFlyoutMenu` actions ignoring `data-test-subj` and other `data-*` attributes. ([#10038](https://github.com/elastic/eui/pull/10038))
+- Fixed `EuiFlyout` tearing down the foreground session when a managed main flyout is closed while backgrounded by a newer session; the backgrounded main now closes only its own session ([#10062](https://github.com/elastic/eui/pull/10062))
+- Fixed `EuiDescribedFormGroup` rendering its `role="group"` wrapper without an accessible name. The group is now named by its `title`, unless an `aria-label` or `aria-labelledby` is passed ([#10060](https://github.com/elastic/eui/pull/10060))
+
+**Breaking changes**
+
+- Updated `EuiFlyoutMenuAction` to accept any `EuiButtonIcon` prop and arbitrary `data-*` attributes. The menu bar controls `color`, `size`, `display`, `iconSize`, and `isSelected` props. ([#10038](https://github.com/elastic/eui/pull/10038))
+
 ## [`v122.1.0`](https://github.com/elastic/eui/releases/v122.1.0)
 
 - Updated `EuiLink`: ([#9989](https://github.com/elastic/eui/pull/9989))

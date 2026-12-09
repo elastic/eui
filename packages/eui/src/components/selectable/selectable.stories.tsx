@@ -139,7 +139,7 @@ export const SingleSelection: Story = {
 export const WithTooltip: Story = {
   parameters: {
     controls: {
-      include: ['options', 'singleSelection', 'searchable'],
+      include: ['options', 'singleSelection', 'searchable', 'onChange'],
     },
     vrt: { selector: VRT_SELECTORS.portal },
   },
@@ -163,6 +163,35 @@ export const WithTooltip: Story = {
   }),
 };
 
+export const DisabledWithTooltip: Story = {
+  parameters: {
+    controls: {
+      include: ['options', 'singleSelection', 'searchable', 'onChange'],
+    },
+    vrt: { selector: VRT_SELECTORS.portal },
+  },
+  args: {
+    searchable: true,
+    options: options.map((option, idx) => ({
+      ...option,
+      checked: idx === 1 ? 'on' : option.checked,
+      hasAriaDisabled: option.disabled,
+      ...toolTipProps,
+      value: idx,
+    })),
+  },
+  render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
+  play: playDecorator(async ({ bodyElement }) => {
+    const body = within(bodyElement);
+    const options = body.getAllByRole('option');
+    const tooltipTarget = (options[1].firstElementChild ??
+      options[1]) as HTMLElement;
+
+    await userEvent.hover(tooltipTarget, { pointerEventsCheck: 0 });
+    await body.findByRole('tooltip');
+  }),
+};
+
 export const WithSearchAndGroups: Story = {
   args: {
     searchable: true,
@@ -177,7 +206,7 @@ export const WithSearchAndGroups: Story = {
       {
         label: 'Group 2',
         isGroupLabel: true,
-        prepend: <EuiIcon type="warning" />,
+        prepend: <EuiIcon type="warning" aria-hidden={true} />,
         append: (
           <EuiFlexItem css={{ alignItems: 'flex-end' }}>
             <EuiLink>append</EuiLink>

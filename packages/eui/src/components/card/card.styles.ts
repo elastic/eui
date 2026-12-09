@@ -9,6 +9,7 @@
 import { css } from '@emotion/react';
 
 import {
+  EuiPaddingSize,
   euiPaddingSize,
   logicalCSS,
   logicalTextAlignCSS,
@@ -199,6 +200,19 @@ export const euiCardStyles = (
   };
 };
 
+// Static per-size generators so `useEuiMemoizedStyles` can share them across instances
+export const euiCardStylesByPadding: Record<
+  EuiPaddingSize,
+  (euiThemeContext: UseEuiTheme) => ReturnType<typeof euiCardStyles>
+> = {
+  none: (euiThemeContext) => euiCardStyles(euiThemeContext, 'none'),
+  xs: (euiThemeContext) => euiCardStyles(euiThemeContext, 'xs'),
+  s: (euiThemeContext) => euiCardStyles(euiThemeContext, 's'),
+  m: (euiThemeContext) => euiCardStyles(euiThemeContext, 'm'),
+  l: (euiThemeContext) => euiCardStyles(euiThemeContext, 'l'),
+  xl: (euiThemeContext) => euiCardStyles(euiThemeContext, 'xl'),
+};
+
 export const euiCardTextStyles = (euiThemeContext: UseEuiTheme) => {
   const { euiTheme } = euiThemeContext;
   return {
@@ -261,7 +275,7 @@ export const euiCardBetaBadgeStyles = (
       ${logicalCSS('left', '50%')}
       transform: translateX(-50%) translateY(-50%);
       /* Get above absolutely positioned image */
-      z-index: 3;
+      z-index: ${Number(euiTheme.levels.content) + 3};
       /* Extend beta badges to at least 30% of the container's width or 112px (whichever is smaller) */
       ${logicalCSS('min-width', `min(30%, ${euiTheme.base * 7}px)`)}
       ${logicalCSS('max-width', `calc(100% - (${padding} * 2))`)}

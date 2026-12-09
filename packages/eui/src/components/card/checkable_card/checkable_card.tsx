@@ -24,7 +24,7 @@ import {
 } from '../../form';
 import { EuiSplitPanel } from '../../panel';
 import { _EuiSplitPanelOuterProps } from '../../panel/split_panel';
-import { useEuiTheme } from '../../../services';
+import { useEuiMemoizedStyles } from '../../../services';
 import { euiCheckableCardStyles } from './checkable_card.styles';
 
 interface EuiCheckableCardBaseProps {
@@ -61,14 +61,14 @@ export const EuiCheckableCard: FunctionComponent<EuiCheckableCardProps> = ({
   checkableType = 'radio',
   label,
   labelProps,
+  name,
   checked,
   disabled,
   hasShadow,
   hasBorder = true,
   ...rest
 }) => {
-  const euiThemeContext = useEuiTheme();
-  const styles = euiCheckableCardStyles(euiThemeContext);
+  const styles = useEuiMemoizedStyles(euiCheckableCardStyles);
   const baseStyles = [
     styles.euiCheckableCard,
     checked && !disabled && styles.isChecked,
@@ -100,6 +100,7 @@ export const EuiCheckableCard: FunctionComponent<EuiCheckableCardProps> = ({
   if (checkableType === 'radio') {
     checkableElement = (
       <EuiRadio
+        name={name}
         checked={checked}
         disabled={disabled}
         {...(rest as EuiRadioProps)}
@@ -109,6 +110,7 @@ export const EuiCheckableCard: FunctionComponent<EuiCheckableCardProps> = ({
     checkableElement = (
       <EuiCheckbox
         inputRef={inputEl}
+        name={name}
         checked={checked}
         disabled={disabled}
         {...rest}
