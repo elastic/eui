@@ -108,8 +108,9 @@ const getUpcomingEuiVersion = async (
   if (!euiWorkspace) return undefined;
 
   const workspaceDir = path.join(rootWorkspaceDir, euiWorkspace.location);
-  const { changelogMap, hasChanges } =
-    await collateChangelogFiles(workspaceDir);
+  const { changelogMap, hasChanges } = await collateChangelogFiles(
+    workspaceDir
+  );
   if (!hasChanges) return undefined;
 
   return getUpcomingVersion(
@@ -149,7 +150,9 @@ export const stepUpdateVersions = async (
 
     if (options.type === 'snapshot') {
       const newVersion = getUpcomingSnapshotVersion(currentVersion, snapshotId);
-      await updateWorkspaceVersion(workspace.name, newVersion);
+      await updateWorkspaceVersion(workspace.name, newVersion, {
+        force: true,
+      });
 
       logger.info(
         `[${workspace.name}] Updating version ${currentVersion} -> ${newVersion}`
@@ -219,8 +222,9 @@ export const stepUpdateVersions = async (
 
     // @next -> @previous, @previous cleared. Nightly still cherry-picks both
     // until the following release, covering the Kibana upgrade merge window.
-    const kibanaPrepCommitsPath =
-      await rotateKibanaPrepCommits(rootWorkspaceDir);
+    const kibanaPrepCommitsPath = await rotateKibanaPrepCommits(
+      rootWorkspaceDir
+    );
     if (kibanaPrepCommitsPath) {
       filesToCommit.push(kibanaPrepCommitsPath);
     }
