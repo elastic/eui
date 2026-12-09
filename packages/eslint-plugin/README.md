@@ -48,6 +48,15 @@ operands of `&&`, `||`, and `??`, in:
 
 See the full table of icon replacements here: https://github.com/elastic/eui/issues/9561
 
+### `@elastic/eui/no-deprecated-flyout-max-width`
+
+Disallows boolean values for the `maxWidth` prop of `EuiFlyout` and `EuiFlyoutResizable`. Resizing only reads a numeric `maxWidth`, and both boolean values are redundant or have an exact numeric equivalent.
+
+- `maxWidth={false}` is the default. The rule removes the prop.
+- `maxWidth={true}` keeps the built-in cap of the flyout's size. When `size` is a static `"s"`, `"m"` or `"l"`, or is unset, the rule replaces it with the cap: `403`, `768` or `992`. When `size` is a static `"fill"` or a custom width, `true` has no effect and the rule removes the prop.
+
+The rule only reports a static `true` or `false`. It reports without a fix when `size` is dynamic or the element has a spread attribute, because the spread can set `size` or `maxWidth`. It skips dynamic values such as `maxWidth={isMobile ? false : 1180}`.
+
 ### `@elastic/eui/no-removed-icons`
 
 Disallows icon names that were removed from EUI. `EuiIcon` treats an unknown
