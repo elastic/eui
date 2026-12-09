@@ -20,3 +20,5 @@ export type {
   EuiLoadingDotsType,
 } from './loading_dots';
 export { EuiLoadingDots } from './loading_dots';
+export type { EuiLoadingTextProps } from './loading_text';
+export { EuiLoadingText } from './loading_text';

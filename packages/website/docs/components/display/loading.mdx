@@ -1,5 +1,5 @@
 ---
-keywords: [EuiLoadingElastic, EuiLoadingLogo, EuiLoadingChart, EuiLoadingSpinner, EuiLoadingDots]
+keywords: [EuiLoadingElastic, EuiLoadingLogo, EuiLoadingChart, EuiLoadingSpinner, EuiLoadingDots, EuiLoadingText]
 ---
 
 # Loading
@@ -207,6 +207,43 @@ export default () => {
 };
 ```
 
+## Text
+
+**EuiLoadingText** sweeps a highlight across a line of text while something is still in progress, for example a step an agent is working on. It takes the size and color of its parent, and stays in normal text flow.
+
+:::accessibility Accessibility recommendation
+Screen readers hear the text when loading starts and when it changes, and that loading has finished. Use `announcementLabel` to say what is loading when several loading texts are on the page. Set `disableScreenReaderOutput` only if the announcements are handled elsewhere.
+
+The announcement is rendered next to the text. Inside a button or label, it becomes part of the accessible name for a moment, so set `disableScreenReaderOutput` or give the control its own `aria-label`.
+:::
+
+```tsx interactive
+import React, { useState } from 'react';
+import { EuiLoadingText, EuiSpacer, EuiSwitch, EuiText } from '@elastic/eui';
+
+export default () => {
+  const [isLoading, setIsLoading] = useState(true);
+
+  return (
+    <>
+      <EuiSwitch
+        label="Is loading"
+        checked={isLoading}
+        onChange={() => setIsLoading(!isLoading)}
+      />
+      <EuiSpacer />
+      <EuiText size="s" color="subdued">
+        <EuiLoadingText isLoading={isLoading}>
+          {isLoading
+            ? 'Reading the cluster settings…'
+            : 'Read the cluster settings'}
+        </EuiLoadingText>
+      </EuiText>
+    </>
+  );
+};
+```
+
 ## Props
 
 import docgen from '@elastic/eui-docgen/dist/components/loading';
@@ -216,3 +253,4 @@ import docgen from '@elastic/eui-docgen/dist/components/loading';
 <PropTable definition={docgen.EuiLoadingSpinner} />
 <PropTable definition={docgen.EuiLoadingElastic} />
 <PropTable definition={docgen.EuiLoadingDots} />
+<PropTable definition={docgen.EuiLoadingText} />
