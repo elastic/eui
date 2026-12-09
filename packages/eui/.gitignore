@@ -15,6 +15,7 @@ node_modules
 
 # Build-related files
 /storybook-static
+/debug-storybook.log
 /coverage
 /reports
 /.nyc_output
