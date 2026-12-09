@@ -122,6 +122,17 @@ describe('EuiLoadingText', () => {
       expect(liveText(container)).toBe('Loading finished');
     });
 
+    test('announces that loading ended when the text is removed', () => {
+      const { container, rerender } = render(
+        <EuiLoadingText>Reading files</EuiLoadingText>
+      );
+      advance(100);
+
+      rerender(<EuiLoadingText isLoading={false} />);
+      advance(100);
+      expect(liveText(container)).toBe('Loading finished');
+    });
+
     test('announcementLabel names every announcement', () => {
       const { container, rerender } = render(
         <EuiLoadingText announcementLabel="Search agent">

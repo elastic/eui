@@ -98,9 +98,6 @@ export const EuiLoadingText: FunctionComponent<EuiLoadingTextProps> = ({
     { label }
   );
 
-  // The announcement uses the rendered text, so `children` can be any node.
-  // It starts with the label, and then only the text when it changes.
-  // When loading ends it says so, and never announces it when it mounts as finished.
   const textRef = useRef<HTMLElement>(null);
   const previous = useRef<{ isLoading: boolean; text: string } | undefined>(
     undefined
@@ -112,7 +109,13 @@ export const EuiLoadingText: FunctionComponent<EuiLoadingTextProps> = ({
 
     const text = textRef.current?.textContent ?? '';
     const before = previous.current;
-    if (!text) return;
+    if (!text) {
+      if (!isLoading && before?.isLoading) {
+        previous.current = { isLoading, text };
+        setAnnouncement(finishedLabel);
+      }
+      return;
+    }
     previous.current = { isLoading, text };
 
     if (isLoading) {
