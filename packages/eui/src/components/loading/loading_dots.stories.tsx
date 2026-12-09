@@ -26,9 +26,9 @@ const SettledAvatar = () => (
   <EuiAvatar name="NI" initials="NI" color="#8144CC" />
 );
 
-// VRT runs with reduced motion, which adjusts the dot colors.
-// This decorator ensures regular colors in VRT unless defined otherwise. It only
-// applies under the VRT runner, so toggling reduced motion by hand still works.
+// VRT emulates reduced motion, which switches the resting dots to a
+// higher-contrast color which. To ensure VRT matches the default render,
+// this wrapper pins the regular color for the stories, unless a story opts out.
 const StoryDecorator: Decorator = (Story, { parameters }) => {
   const { euiTheme } = useEuiTheme();
 
