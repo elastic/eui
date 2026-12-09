@@ -11,6 +11,7 @@ export { EuiComboBoxObject } from './playwright/components/combo_box/object';
 export { EuiDataGridObject } from './playwright/components/datagrid/object';
 export { EuiSuperSelectObject } from './playwright/components/form/super_select/object';
 export { EuiGlobalToastListObject } from './playwright/components/toast/object';
+export { EuiLinkObject } from './playwright/components/link/object';
 export { EuiSelectableObject } from './playwright/components/selectable/object';
 export { EuiSideNavObject } from './playwright/components/side_nav/object';
 export { EuiDraggableObject } from './playwright/components/drag_and_drop/object';
@@ -35,9 +36,25 @@ export { EuiPaginationObject } from './playwright/components/pagination/object';
 export { EuiBasicTableObject } from './playwright/components/basic_table/object';
 export { EuiCallOutObject } from './playwright/components/call_out/object';
 export { EuiCardObject } from './playwright/components/card/object';
+export { EuiButtonObject } from './playwright/components/button/object';
+export { EuiButtonEmptyObject } from './playwright/components/button/button_empty/object';
 export { EuiButtonGroupObject } from './playwright/components/button/button_group/object';
+export { EuiButtonIconObject } from './playwright/components/button/button_icon/object';
+export { EuiEmptyPromptObject } from './playwright/components/empty_prompt/object';
 export { EuiColorPickerObject } from './playwright/components/color_picker/object';
 export { EuiTreeViewObject } from './playwright/components/tree_view/object';
 export { EuiToolTipObject } from './playwright/components/tool_tip/object';
+export { EuiTextAreaObject } from './playwright/components/form/text_area/object';
+export { EuiFieldNumberObject } from './playwright/components/form/field_number/object';
+export { EuiFieldPasswordObject } from './playwright/components/form/field_password/object';
+export { EuiRadioGroupObject } from './playwright/components/form/radio/object';
+export { EuiFilePickerObject } from './playwright/components/form/file_picker/object';
+export {
+  EuiStepsObject,
+  type EuiStepsStatus,
+} from './playwright/components/steps/object';
+export { EuiBadgeObject } from './playwright/components/badge/object';
+export { EuiNotificationBadgeObject } from './playwright/components/badge/notification_badge/object';
+export { EuiHealthObject } from './playwright/components/health/object';
 
 export { selectors } from './selectors';

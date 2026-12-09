@@ -159,6 +159,7 @@ exports[`EuiButton props iconSide left is rendered 1`] = `
     class="emotion-euiButtonDisplayContent"
   >
     <span
+      aria-hidden="true"
       color="inherit"
       data-euiicon-type="user"
     />
@@ -185,9 +186,32 @@ exports[`EuiButton props iconSide right is rendered 1`] = `
       Content
     </span>
     <span
+      aria-hidden="true"
       color="inherit"
       data-euiicon-type="user"
     />
+  </span>
+</button>
+`;
+
+exports[`EuiButton props iconSize compacts to size s when xs button with explicit m iconSize 1`] = `
+<button
+  class="euiButton emotion-euiButtonDisplay-xs-base-primary"
+  type="button"
+>
+  <span
+    class="emotion-euiButtonDisplayContent"
+  >
+    <span
+      aria-hidden="true"
+      color="inherit"
+      data-euiicon-type="user"
+    />
+    <span
+      class="eui-textTruncate css-1shwb46-xs"
+    >
+      Content
+    </span>
   </span>
 </button>
 `;
@@ -201,6 +225,7 @@ exports[`EuiButton props iconSize m is rendered 1`] = `
     class="emotion-euiButtonDisplayContent"
   >
     <span
+      aria-hidden="true"
       color="inherit"
       data-euiicon-type="user"
     />
@@ -222,6 +247,7 @@ exports[`EuiButton props iconSize s is rendered 1`] = `
     class="emotion-euiButtonDisplayContent"
   >
     <span
+      aria-hidden="true"
       color="inherit"
       data-euiicon-type="user"
     />
@@ -243,6 +269,7 @@ exports[`EuiButton props iconType is rendered 1`] = `
     class="emotion-euiButtonDisplayContent"
   >
     <span
+      aria-hidden="true"
       color="inherit"
       data-euiicon-type="user"
     />
@@ -355,6 +382,17 @@ exports[`EuiButton props size m is rendered 1`] = `
 exports[`EuiButton props size s is rendered 1`] = `
 <button
   class="euiButton emotion-euiButtonDisplay-s-base-primary"
+  type="button"
+>
+  <span
+    class="emotion-euiButtonDisplayContent"
+  />
+</button>
+`;
+
+exports[`EuiButton props size xs is rendered 1`] = `
+<button
+  class="euiButton emotion-euiButtonDisplay-xs-base-primary"
   type="button"
 >
   <span

@@ -31,6 +31,36 @@ describe('EuiLiveAnnouncer', () => {
     jest.clearAllTimers();
   });
 
+  it('clears its timers when it is unmounted', () => {
+    const setTimeoutSpy = jest.spyOn(window, 'setTimeout');
+    const clearTimeoutSpy = jest.spyOn(window, 'clearTimeout');
+
+    try {
+      const { unmount } = render(
+        <EuiLiveAnnouncer>{content}</EuiLiveAnnouncer>
+      );
+      // The delays of the announcer's own timers: the mount delay and the clear
+      // delay. React 17 also schedules timers of its own.
+      const timerIds = setTimeoutSpy.mock.calls
+        .map(([, delay], index) => ({
+          delay,
+          id: setTimeoutSpy.mock.results[index].value,
+        }))
+        .filter(({ delay }) => delay === 50 || delay === 2000)
+        .map(({ id }) => id);
+      expect(timerIds).toHaveLength(2);
+
+      unmount();
+
+      timerIds.forEach((id) => {
+        expect(clearTimeoutSpy).toHaveBeenCalledWith(id);
+      });
+    } finally {
+      setTimeoutSpy.mockRestore();
+      clearTimeoutSpy.mockRestore();
+    }
+  });
+
   it('renders screen reader content when active', () => {
     const { container } = renderComponent(
       <EuiLiveAnnouncer isActive={true}>{content}</EuiLiveAnnouncer>
@@ -84,6 +114,16 @@ describe('EuiLiveAnnouncer', () => {
     );
     const region = screen.getByRole('status');
     expect(region).toHaveAttribute('aria-live', 'off');
+  });
+
+  it('renders a `div` by default and a `span` with `component="span"`', () => {
+    const { rerender } = renderComponent(
+      <EuiLiveAnnouncer>{content}</EuiLiveAnnouncer>
+    );
+    expect(screen.getByRole('status').tagName).toBe('DIV');
+
+    rerender(<EuiLiveAnnouncer component="span">{content}</EuiLiveAnnouncer>);
+    expect(screen.getByRole('status').tagName).toBe('SPAN');
   });
 
   it('sets custom `role` and `aria-live`', () => {

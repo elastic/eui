@@ -20,10 +20,14 @@ import { EuiFlyout, EuiFlyoutBody } from '../../flyout';
 const meta: Meta<EuiLiveAnnouncerProps> = {
   title: 'Utilities/EuiLiveAnnouncer',
   component: EuiLiveAnnouncer,
+  argTypes: {
+    component: { control: 'radio', options: ['div', 'span'] },
+  },
   args: {
     // Component defaults
     role: 'status',
     isActive: true,
+    component: 'div',
   },
   parameters: {
     vrt: {
@@ -34,7 +38,11 @@ const meta: Meta<EuiLiveAnnouncerProps> = {
 };
 
 export default meta;
-type Story = StoryObj<EuiLiveAnnouncerProps>;
+// Workaround: Storybook reads a props type with `component` as meta object
+// and the story args become `{}` which results in TS errors if args are destructured.
+// We omit `component` from the story args and manually define it as control.
+type StoryArgs = Omit<EuiLiveAnnouncerProps, 'component'>;
+type Story = StoryObj<StoryArgs>;
 
 export const Playground: Story = {
   parameters: {
