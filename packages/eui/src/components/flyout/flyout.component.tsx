@@ -1085,12 +1085,7 @@ export const EuiFlyoutComponent = forwardRef(
           'EuiFlyout: a resizable flyout only limits resizing with a numeric `maxWidth`. Pass a number in pixels.'
         );
       }
-      if (!resizable && minWidth !== undefined && _size !== 'fill') {
-        console.warn(
-          'EuiFlyout: `minWidth` only applies to resizable flyouts. Set `resizable` or remove `minWidth`.'
-        );
-      }
-    }, [maxWidthProp, resizable, minWidth, _size]);
+    }, [maxWidthProp, resizable, _size]);
 
     /**
      * Inline styles position the flyout inside the reference container's

@@ -702,22 +702,9 @@ describe('EuiFlyout', () => {
       expect(warn).not.toHaveBeenCalled();
     });
 
-    test('warns about `minWidth` on a non-resizable flyout', () => {
-      render(<EuiFlyout onClose={() => {}} minWidth={300} />);
-      expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining('`minWidth` only applies to resizable')
-      );
-    });
-
-    test('does not warn about `minWidth` on a resizable or `fill` flyout', () => {
-      render(<EuiFlyout onClose={() => {}} resizable minWidth={300} />);
-      render(<EuiFlyout onClose={() => {}} size="fill" minWidth={300} />);
-      expect(warn).not.toHaveBeenCalled();
-    });
-
     test('does not warn outside development', () => {
       process.env.NODE_ENV = 'production';
-      render(<EuiFlyout onClose={() => {}} minWidth={300} maxWidth={true} />);
+      render(<EuiFlyout onClose={() => {}} maxWidth={true} />);
       expect(warn).not.toHaveBeenCalled();
     });
   });
