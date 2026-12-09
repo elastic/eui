@@ -139,8 +139,11 @@ interface _EuiFlyoutComponentProps {
    * Leave it unset to not restrict the width.
    *
    * Boolean values are deprecated. `false` is the same as leaving it unset.
-   * `true` keeps the named `size`'s built-in cap: pass `403` for `s`, `768`
-   * for `m` or `992` for `l`. `fill` has no cap to keep.
+   * `true` keeps the named `size`'s built-in cap. To keep it, pass the theme
+   * breakpoint for the size: `euiTheme.breakpoint.m` for `m` (the default
+   * size), `euiTheme.breakpoint.l` for `l`, or `euiTheme.breakpoint.s` for
+   * `s`, which is slightly wider than the current cap. `fill` has no cap to
+   * keep.
    *
    * It is ignored or only partly applied when:
    * - The flyout is `resizable` and the value is a string or boolean. Only
@@ -416,19 +419,17 @@ type Props<T extends ElementType> = CommonProps & {
 export type EuiFlyoutComponentProps<T extends ElementType = 'div' | 'nav'> =
   Props<T> & Omit<ComponentPropsWithRef<T>, keyof Props<T>>;
 
-const getBooleanMaxWidthReplacement = (
-  maxWidth: boolean,
-  size: unknown,
-  breakpoint: { s: number; m: number; l: number }
-) => {
-  const namedCaps: Record<string, number> = {
-    s: Math.round(breakpoint.s * 0.7),
-    m: breakpoint.m,
-    l: breakpoint.l,
-  };
-  const cap = typeof size === 'string' ? namedCaps[size] : undefined;
-  if (maxWidth && cap) {
-    return `Pass \`maxWidth={${cap}}\` to keep the size's current cap.`;
+const NAMED_SIZE_CAP_TOKENS: Record<string, string> = {
+  s: 'euiTheme.breakpoint.s',
+  m: 'euiTheme.breakpoint.m',
+  l: 'euiTheme.breakpoint.l',
+};
+
+const getBooleanMaxWidthReplacement = (maxWidth: boolean, size: unknown) => {
+  const token =
+    typeof size === 'string' ? NAMED_SIZE_CAP_TOKENS[size] : undefined;
+  if (maxWidth && token) {
+    return `To keep the size's current cap, pass \`maxWidth={${token}}\` with \`euiTheme\` from \`useEuiTheme()\`.`;
   }
   return 'Remove the prop.';
 };
@@ -1074,11 +1075,7 @@ export const EuiFlyoutComponent = forwardRef(
       if (process.env.NODE_ENV !== 'development') return;
 
       if (typeof maxWidthProp === 'boolean') {
-        const replacement = getBooleanMaxWidthReplacement(
-          maxWidthProp,
-          _size,
-          euiTheme.breakpoint
-        );
+        const replacement = getBooleanMaxWidthReplacement(maxWidthProp, _size);
         console.warn(
           `EuiFlyout: boolean \`maxWidth\` is deprecated. ${replacement}`
         );
@@ -1093,7 +1090,7 @@ export const EuiFlyoutComponent = forwardRef(
           'EuiFlyout: `minWidth` only applies to resizable flyouts. Set `resizable` or remove `minWidth`.'
         );
       }
-    }, [maxWidthProp, resizable, minWidth, _size, euiTheme.breakpoint]);
+    }, [maxWidthProp, resizable, minWidth, _size]);
 
     /**
      * Inline styles position the flyout inside the reference container's

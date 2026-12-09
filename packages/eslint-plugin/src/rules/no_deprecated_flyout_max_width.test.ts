@@ -96,7 +96,7 @@ ruleTester.run('no-deprecated-flyout-max-width', NoDeprecatedFlyoutMaxWidth, {
         module.export = () => <EuiFlyout size="s" maxWidth={true} />
       `,
       output: dedent`
-        module.export = () => <EuiFlyout size="s" maxWidth={403} />
+        module.export = () => <EuiFlyout size="s" maxWidth={575} />
       `,
       errors: [{ messageId: 'deprecatedTrue' }],
       languageOptions,

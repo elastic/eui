@@ -22,11 +22,14 @@ const FLYOUT_COMPONENTS: ReadonlySet<string> = new Set([
 
 const DEFAULT_SIZE = 'm';
 
-// The built-in max-width of each named flyout size, from `composeFlyoutSizing`
-const NAMED_SIZE_CAPS: Readonly<Record<string, number>> = {
-  s: 403,
-  m: 768,
-  l: 992,
+// The built-in max-width of each named flyout size, from `composeFlyoutSizing`.
+// `value` is what the autofix writes, and `token` is the theme value it equals.
+const NAMED_SIZE_CAPS: Readonly<
+  Record<string, { value: number; token: string }>
+> = {
+  s: { value: 575, token: 'euiTheme.breakpoint.s' },
+  m: { value: 768, token: 'euiTheme.breakpoint.m' },
+  l: { value: 992, token: 'euiTheme.breakpoint.l' },
 };
 
 const findAttribute = (
@@ -120,11 +123,11 @@ export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
           return;
         }
 
-        const replacement = `maxWidth={${cap}}`;
+        const replacement = `maxWidth={${cap.value}}`;
         context.report({
           node: attr,
           messageId: 'deprecatedTrue',
-          data: { size, replacement },
+          data: { size, token: cap.token, value: String(cap.value) },
           fix: canFix ? (fixer) => fixer.replaceText(attr, replacement) : null,
         });
       },
@@ -141,11 +144,11 @@ export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
       deprecatedFalse:
         'Boolean `maxWidth` is deprecated. `maxWidth={false}` is the default, so remove the prop.',
       deprecatedTrue:
-        'Boolean `maxWidth` is deprecated. To keep the cap of `size="{{size}}"`, use `{{replacement}}`.',
+        'Boolean `maxWidth` is deprecated. To keep the cap of `size="{{size}}"`, pass `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()`. The autofix uses its current value, {{value}}.',
       deprecatedTrueNoEffect:
         'Boolean `maxWidth` is deprecated. `maxWidth={true}` has no effect on `size="{{size}}"`, so remove the prop.',
       deprecatedTrueDynamicSize:
-        'Boolean `maxWidth` is deprecated. To keep the cap of the flyout size, pass the number for that size: 403 for `s`, 768 for `m`, 992 for `l`. A `fill` size or a custom width has no cap, so remove the prop.',
+        'Boolean `maxWidth` is deprecated. To keep the cap of the flyout size, pass the matching theme breakpoint from `useEuiTheme()`: `euiTheme.breakpoint.m` for `m`, `euiTheme.breakpoint.l` for `l`, `euiTheme.breakpoint.s` for `s`. A `fill` size or a custom width has no cap, so remove the prop.',
     },
   },
   defaultOptions: [],

@@ -666,7 +666,7 @@ describe('EuiFlyout', () => {
     test('warns about `maxWidth={true}` and names the size cap', () => {
       render(<EuiFlyout onClose={() => {}} size="m" maxWidth={true} />);
       expect(warn).toHaveBeenCalledWith(
-        expect.stringContaining('`maxWidth={768}`')
+        expect.stringContaining('`maxWidth={euiTheme.breakpoint.m}`')
       );
     });
 
