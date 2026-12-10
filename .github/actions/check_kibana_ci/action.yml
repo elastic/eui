@@ -1,0 +1,37 @@
+name: Check Kibana CI
+description: Polls the required checks of the Kibana PR for a while. Sets `failed` when a check failed. Needs the repository checked out.
+inputs:
+  pr_url:
+    description: URL of the Kibana PR
+    required: true
+  minutes:
+    description: How long to poll. Keep it under the lifetime of the Kibana token (1 hour).
+    default: '50'
+outputs:
+  pending:
+    description: '"true" when the checks were still pending after the time ran out'
+    value: ${{ steps.check.outputs.pending }}
+  failed:
+    description: '"true" when a required check failed'
+    value: ${{ steps.check.outputs.failed }}
+  buildkite_url:
+    description: Link to the Buildkite build
+    value: ${{ steps.check.outputs.buildkite_url }}
+runs:
+  using: composite
+  steps:
+    - name: Fetch GitHub token
+      id: ephemeral_token
+      uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
+      with:
+        vault-instance: ci-prod
+        vault-role: token-policy-6becee3e5a43
+    - name: Check status
+      id: check
+      shell: bash
+      env:
+        GH_TOKEN: ${{ steps.ephemeral_token.outputs.token }}
+        PR_URL: ${{ inputs.pr_url }}
+        MINUTES: ${{ inputs.minutes }}
+      # language=bash
+      run: scripts/check_pr_status.sh "$PR_URL" "$MINUTES"
