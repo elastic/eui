@@ -1316,20 +1316,13 @@ export const EuiFlyoutComponent = forwardRef(
       return unsubscribe;
     }, [findShards]);
 
-    // A navigation landmark, such as a docked `EuiCollapsibleNav`, is already
-    // page structure. A named pushed flyout is a complementary landmark: it
-    // sits beside the page, which stays usable, so it is not a dialog.
+    // `nav` flyouts, such as a docked `EuiCollapsibleNav`, are already
+    // landmarks. A landmark role needs an accessible name.
     const isPushedLandmark =
       isPushed && Element !== 'nav' && !!(ariaLabelledBy || rest['aria-label']);
 
-    /**
-     * A pushed flyout has no active focus trap, whose autofocus moves focus
-     * into an overlay flyout. Focus goes to the flyout the same way, which
-     * announces the landmark's name. It is deferred a tick because the trap of
-     * the overlay it replaces returns focus to the trigger as it unmounts.
-     * Focus already inside the flyout, e.g. on an autofocused element, is left
-     * alone.
-     */
+    // Deferred a tick so it runs after the focus trap of a flyout that was an
+    // overlay returns focus to the trigger on unmount.
     const isInBackgroundedSessionRef = useRef(isInBackgroundedSession);
     isInBackgroundedSessionRef.current = isInBackgroundedSession;
     useEffect(() => {
