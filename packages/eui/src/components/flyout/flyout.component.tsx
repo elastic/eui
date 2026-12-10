@@ -1324,13 +1324,24 @@ export const EuiFlyoutComponent = forwardRef(
 
     const isInBackgroundedSessionRef = useRef(isInBackgroundedSession);
     isInBackgroundedSessionRef.current = isInBackgroundedSession;
+    const isPushedLandmarkRef = useRef(isPushedLandmark);
+    isPushedLandmarkRef.current = isPushedLandmark;
+    const isFirstPushFocusRunRef = useRef(true);
     useEffect(() => {
-      if (!isPushedLandmark || isInBackgroundedSessionRef.current) return;
+      const isFirstRun = isFirstPushFocusRunRef.current;
+      isFirstPushFocusRunRef.current = false;
+      if (!isPushed || !isPushedLandmarkRef.current) return;
+      if (isInBackgroundedSessionRef.current) return;
+
       const flyoutEl = internalParentFlyoutRef.current;
-      if (flyoutEl && !flyoutEl.contains(document.activeElement)) {
-        flyoutEl.focus();
-      }
-    }, [isPushedLandmark]);
+      const active = document.activeElement;
+      if (!flyoutEl || flyoutEl.contains(active)) return;
+
+      // After a switch from overlay, focus on the page was put there by the
+      // user, for example by clicking outside an `ownFocus={false}` flyout.
+      const isFocusStranded = !active || active === document.body;
+      if (isFirstRun || isFocusStranded) flyoutEl.focus();
+    }, [isPushed]);
 
     /**
      * When a flyout is toggled from within a shard, focus is already inside

@@ -526,6 +526,39 @@ describe('EuiFlyout', () => {
         await waitFor(() => expect(getByTestSubject('flyout')).toHaveFocus());
       });
 
+      it('does not take focus when it gets an accessible name while open', async () => {
+        const { getByTestSubject, rerender } = render(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+          />
+        );
+        await act(async () => {
+          await new Promise((resolve) => setTimeout(resolve));
+        });
+
+        rerender(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+            aria-label="Details"
+          />
+        );
+        await act(async () => {
+          await new Promise((resolve) => setTimeout(resolve));
+        });
+
+        expect(getByTestSubject('flyout')).toHaveAttribute(
+          'role',
+          'complementary'
+        );
+        expect(getByTestSubject('flyout')).not.toHaveFocus();
+      });
+
       it('has no landmark role or focus on open without an accessible name', async () => {
         const { getByTestSubject } = render(
           <EuiFlyout
@@ -1355,6 +1388,31 @@ describe('EuiFlyout', () => {
       await flushReturnFocus();
 
       expect(returnFocus).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not take focus from the page when an `ownFocus={false}` overlay becomes a push flyout', async () => {
+      const props: Partial<EuiFlyoutProps> = {
+        ownFocus: false,
+        'aria-label': 'Details',
+      };
+      const { getByTestSubject, rerender } = render(
+        <FlyoutWithTrigger isOpen={false} />
+      );
+      getByTestSubject('trigger').focus();
+
+      rerender(<FlyoutWithTrigger isOpen type="overlay" {...props} />);
+      const elsewhere = getByTestSubject('elsewhere');
+      fireEvent.mouseDown(elsewhere);
+      await flushReturnFocus();
+      elsewhere.focus();
+      rerender(<FlyoutWithTrigger isOpen type="push" {...props} />);
+      await flushReturnFocus();
+
+      expect(getByTestSubject('flyout')).toHaveAttribute(
+        'role',
+        'complementary'
+      );
+      expect(elsewhere).toHaveFocus();
     });
 
     it('does not move focus that the user moved out of the flyout', async () => {
