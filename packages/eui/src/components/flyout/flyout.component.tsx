@@ -1251,6 +1251,11 @@ export const EuiFlyoutComponent = forwardRef(
       className
     );
 
+    // `nav` flyouts, such as a docked `EuiCollapsibleNav`, are already
+    // landmarks. A landmark role needs an accessible name.
+    const isPushedLandmark =
+      isPushed && Element !== 'nav' && !!(ariaLabelledBy || rest['aria-label']);
+
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
 
@@ -1258,6 +1263,7 @@ export const EuiFlyoutComponent = forwardRef(
       useFlyoutReturnFocus({
         isFocusTrapDisabled: !isOverlayActive,
         isInBackgroundedSession,
+        isFocusKeptInFlyout: isPushedLandmark,
         returnFocus: _focusTrapProps?.returnFocus,
         triggerRef: flyoutToggle,
         onFocus: _onFocus,
@@ -1316,24 +1322,14 @@ export const EuiFlyoutComponent = forwardRef(
       return unsubscribe;
     }, [findShards]);
 
-    // `nav` flyouts, such as a docked `EuiCollapsibleNav`, are already
-    // landmarks. A landmark role needs an accessible name.
-    const isPushedLandmark =
-      isPushed && Element !== 'nav' && !!(ariaLabelledBy || rest['aria-label']);
-
-    // Deferred a tick so it runs after the focus trap of a flyout that was an
-    // overlay returns focus to the trigger on unmount.
     const isInBackgroundedSessionRef = useRef(isInBackgroundedSession);
     isInBackgroundedSessionRef.current = isInBackgroundedSession;
     useEffect(() => {
       if (!isPushedLandmark || isInBackgroundedSessionRef.current) return;
-      const timeout = setTimeout(() => {
-        const flyoutEl = internalParentFlyoutRef.current;
-        if (flyoutEl && !flyoutEl.contains(document.activeElement)) {
-          flyoutEl.focus();
-        }
-      });
-      return () => clearTimeout(timeout);
+      const flyoutEl = internalParentFlyoutRef.current;
+      if (flyoutEl && !flyoutEl.contains(document.activeElement)) {
+        flyoutEl.focus();
+      }
     }, [isPushedLandmark]);
 
     /**

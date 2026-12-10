@@ -99,6 +99,12 @@ export interface UseFlyoutReturnFocusParams {
   isFocusTrapDisabled: boolean;
   /** Whether the flyout is in a managed session that isn't active. */
   isInBackgroundedSession: boolean;
+  /**
+   * Whether the flyout moves focus into itself when its trap is replaced
+   * while it stays mounted, as when an overlay becomes a push flyout. The
+   * trap then doesn't return focus to the trigger.
+   */
+  isFocusKeptInFlyout: boolean;
   returnFocus: EuiFocusTrapProps['returnFocus'];
   /** The element that was focused when the flyout mounted. */
   triggerRef: MutableRefObject<Element | null>;
@@ -127,6 +133,7 @@ export interface UseFlyoutReturnFocusParams {
 export const useFlyoutReturnFocus = ({
   isFocusTrapDisabled,
   isInBackgroundedSession,
+  isFocusKeptInFlyout,
   returnFocus = true,
   triggerRef,
   onFocus: _onFocus,
@@ -136,11 +143,17 @@ export const useFlyoutReturnFocus = ({
     hasFocusTrapBeenDisabled: false,
     isFocusTrapDisabledByClick: false,
     isUnmounting: false,
+    isFocusKeptInFlyout,
     isFocusTrapDisabled,
     isInBackgroundedSession,
     returnFocus,
   });
+  // The trap resets its own click-disabled state when it is enabled again.
+  if (latest.current.isFocusTrapDisabled && !isFocusTrapDisabled) {
+    latest.current.isFocusTrapDisabledByClick = false;
+  }
   latest.current.hasFocusTrapBeenDisabled ||= isFocusTrapDisabled;
+  latest.current.isFocusKeptInFlyout = isFocusKeptInFlyout;
   latest.current.isFocusTrapDisabled = isFocusTrapDisabled;
   latest.current.isInBackgroundedSession = isInBackgroundedSession;
   latest.current.returnFocus = returnFocus;
@@ -159,12 +172,16 @@ export const useFlyoutReturnFocus = ({
     latest.current.isFocusTrapDisabledByClick = true;
   }, []);
   const trapReturnFocus = useCallback((returnTo: Element) => {
-    const { isInBackgroundedSession, isUnmounting, returnFocus } =
-      latest.current;
-    // A trap asked while the flyout stays mounted is being replaced or
-    // disabled, as when an overlay becomes a push flyout. Focus belongs
-    // in the flyout then, not on the trigger.
-    if (isInBackgroundedSession || !isUnmounting) return false;
+    const {
+      isFocusKeptInFlyout,
+      isInBackgroundedSession,
+      isUnmounting,
+      returnFocus,
+    } = latest.current;
+    if (isInBackgroundedSession) return false;
+    // A trap asked while the flyout stays mounted is being replaced, as when
+    // an overlay becomes a push flyout that takes focus itself.
+    if (isFocusKeptInFlyout && !isUnmounting) return false;
     trapDecisionRef.current = resolveReturnFocus(returnFocus, returnTo);
     return trapDecisionRef.current;
   }, []);
