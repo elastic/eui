@@ -142,6 +142,7 @@ export interface FlyoutManagerApi {
   setFlyoutWidth: (flyoutId: string, width: number) => void;
   setFlyoutMaximized: (flyoutId: string, maximized: boolean) => void;
   setFlyoutResizable: (flyoutId: string, resizable: boolean) => void;
+  setTitle: (flyoutId: string, title: string, iconType?: IconType) => void;
   setPagination: (
     flyoutId: string,
     pagination: EuiFlyoutMenuPagination | undefined

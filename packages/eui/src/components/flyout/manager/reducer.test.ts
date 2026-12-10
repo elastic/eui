@@ -25,6 +25,7 @@ import {
   setFlyoutMaximized,
   setFlyoutRestoredWidth,
   setFlyoutResizable,
+  setTitle,
   setPagination,
   setLayoutMode,
   setActivityStage,
@@ -878,6 +879,103 @@ describe('flyoutManagerReducer', () => {
       expect(
         flyoutManagerReducer(state, setFlyoutResizable('main-1', false))
       ).toBe(state);
+    });
+  });
+
+  describe('ACTION_SET_TITLE', () => {
+    const key = Symbol('group');
+
+    it('updates the title and icon of a main flyout session', () => {
+      let state = apply(
+        initialState,
+        addFlyout('main-1', 'Loading', LEVEL_MAIN, undefined, key)
+      );
+
+      state = flyoutManagerReducer(state, setTitle('main-1', 'Loaded', 'user'));
+
+      expect(state.sessions[0].title).toBe('Loaded');
+      expect(state.sessions[0].iconType).toBe('user');
+      expect(state.flyouts.map((f) => f.flyoutId)).toEqual(['main-1']);
+    });
+
+    it('updates the title of a backgrounded main flyout without reordering sessions', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Loading', LEVEL_MAIN, undefined, key),
+        addFlyout('main-2', 'Second', LEVEL_MAIN, undefined, key),
+        setTitle('main-1', 'Loaded')
+      );
+
+      expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+        'main-1',
+        'main-2',
+      ]);
+      expect(state.sessions[0].title).toBe('Loaded');
+    });
+
+    it('keeps the child and its history when the main title changes', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Loading', LEVEL_MAIN, undefined, key),
+        addFlyout('child-1', 'Child 1', LEVEL_CHILD),
+        addFlyout('child-2', 'Child 2', LEVEL_CHILD),
+        setTitle('main-1', 'Loaded')
+      );
+
+      expect(state.sessions[0].childFlyoutId).toBe('child-2');
+      expect(state.sessions[0].childHistory.map((e) => e.flyoutId)).toEqual([
+        'child-1',
+      ]);
+    });
+
+    it('updates the current child title and icon', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Main', LEVEL_MAIN, undefined, key),
+        addFlyout('child-1', 'Loading', LEVEL_CHILD),
+        setTitle('child-1', 'Loaded', 'user')
+      );
+
+      expect(state.sessions[0].title).toBe('Main');
+      expect(state.sessions[0].childTitle).toBe('Loaded');
+      expect(state.sessions[0].childIconType).toBe('user');
+    });
+
+    it('updates a child history entry in an earlier session', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Main 1', LEVEL_MAIN, undefined, key),
+        addFlyout('child-1a', 'Loading', LEVEL_CHILD),
+        addFlyout('child-1b', 'Child 1b', LEVEL_CHILD),
+        addFlyout('main-2', 'Main 2', LEVEL_MAIN, undefined, key),
+        setTitle('child-1a', 'Loaded')
+      );
+
+      expect(state.sessions[0].childHistory).toEqual([
+        { flyoutId: 'child-1a', title: 'Loaded', iconType: undefined },
+      ]);
+    });
+
+    it('returns the same state when nothing changes', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Main', LEVEL_MAIN, undefined, key, 'user')
+      );
+
+      expect(
+        flyoutManagerReducer(state, setTitle('main-1', 'Main', 'user'))
+      ).toBe(state);
+    });
+
+    it('returns the same state for an unknown flyout', () => {
+      const state = apply(
+        initialState,
+        addFlyout('main-1', 'Main', LEVEL_MAIN, undefined, key)
+      );
+
+      expect(flyoutManagerReducer(state, setTitle('missing', 'Title'))).toBe(
+        state
+      );
     });
   });
 

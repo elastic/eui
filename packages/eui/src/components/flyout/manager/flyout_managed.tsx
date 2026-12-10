@@ -117,6 +117,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       closeAllFlyouts,
       setFlyoutWidth,
       setFlyoutResizable,
+      setTitle,
       goBack,
       historyItems: _historyItems,
       state: managerState,
@@ -257,16 +258,20 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     // keeps the manager up to date
     const resizableRef = useLatest(resizable);
 
+    // The same applies to the title and icon, which `setTitle` keeps up to date
+    const titleRef = useLatest(title);
+    const iconTypeRef = useLatest(_flyoutMenuProps?.iconType);
+
     // Register with flyout manager context when open, remove when closed
     // Using useLayoutEffect to run synchronously before DOM updates
     useLayoutEffect(() => {
       addFlyout(
         flyoutId,
-        title!,
+        titleRef.current!,
         level,
         size as string,
         level === LEVEL_MAIN ? historyKey : undefined,
-        _flyoutMenuProps?.iconType,
+        iconTypeRef.current ?? undefined,
         typeof minWidth === 'number' ? minWidth : undefined,
         !!resizableRef.current
       );
@@ -292,16 +297,20 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       };
     }, [
       flyoutId,
-      title,
       level,
       size,
       minWidth,
       historyKey,
-      _flyoutMenuProps?.iconType,
       addFlyout,
       closeOwnFlyouts,
       resizableRef,
+      titleRef,
+      iconTypeRef,
     ]);
+
+    useLayoutEffect(() => {
+      setTitle(flyoutId, title!, _flyoutMenuProps?.iconType);
+    }, [flyoutId, title, _flyoutMenuProps?.iconType, setTitle]);
 
     useLayoutEffect(() => {
       setFlyoutResizable(flyoutId, !!resizable);

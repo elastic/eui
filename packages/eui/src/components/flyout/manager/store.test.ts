@@ -669,6 +669,35 @@ describe('Flyout Manager Store', () => {
         'main-1',
       ]);
     });
+
+    it('updates history items and notifies once when setTitle changes a title', () => {
+      const store = getFlyoutManagerStore();
+      store.addFlyout('main-1', 'Loading', LEVEL_MAIN, undefined, key);
+      store.addFlyout('main-2', 'Main 2', LEVEL_MAIN, undefined, key);
+      expect(store.historyItems[0].title).toBe('Loading');
+
+      const listener = jest.fn();
+      store.subscribe(listener);
+
+      store.setTitle('main-1', 'Loaded');
+
+      expect(listener).toHaveBeenCalledTimes(1);
+      expect(store.historyItems[0].title).toBe('Loaded');
+      expect(store.getState().sessions).toHaveLength(2);
+    });
+
+    it('does not notify when setTitle does not change anything', () => {
+      const store = getFlyoutManagerStore();
+      store.addFlyout('main-1', 'Main 1', LEVEL_MAIN, undefined, key);
+
+      const listener = jest.fn();
+      store.subscribe(listener);
+
+      store.setTitle('main-1', 'Main 1');
+      store.setTitle('missing', 'Title');
+
+      expect(listener).not.toHaveBeenCalled();
+    });
   });
 
   describe('cross-root state sharing', () => {

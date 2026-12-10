@@ -23,6 +23,7 @@ import {
   setFlyoutWidth as setFlyoutWidthAction,
   setFlyoutMaximized as setFlyoutMaximizedAction,
   setFlyoutResizable as setFlyoutResizableAction,
+  setTitle as setTitleAction,
   setPagination as setPaginationAction,
   setPushPadding as setPushPaddingAction,
   goBack as goBackAction,
@@ -79,6 +80,11 @@ export interface FlyoutManagerStore {
    */
   setFlyoutMaximized: (flyoutId: string, maximized: boolean) => void;
   setFlyoutResizable: (flyoutId: string, resizable: boolean) => void;
+  /**
+   * Updates the title and icon of a registered flyout without re-registering
+   * it. Both values are replaced, so omitting `iconType` removes the current icon.
+   */
+  setTitle: (flyoutId: string, title: string, iconType?: IconType) => void;
   setPagination: (
     flyoutId: string,
     pagination: EuiFlyoutMenuPagination | undefined
@@ -294,6 +300,8 @@ function createStore(
       dispatch(setFlyoutMaximizedAction(flyoutId, maximized)),
     setFlyoutResizable: (flyoutId, resizable) =>
       dispatch(setFlyoutResizableAction(flyoutId, resizable)),
+    setTitle: (flyoutId, title, iconType) =>
+      dispatch(setTitleAction(flyoutId, title, iconType)),
     setPagination: (flyoutId, pagination) =>
       dispatch(setPaginationAction(flyoutId, pagination)),
     setPushPadding: (side, width) =>

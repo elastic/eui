@@ -16,6 +16,7 @@ import {
   ACTION_SET_MAXIMIZED,
   ACTION_SET_RESTORED_WIDTH,
   ACTION_SET_RESIZABLE,
+  ACTION_SET_TITLE,
   ACTION_SET_PAGINATION,
   ACTION_SET_ACTIVITY_STAGE,
   ACTION_GO_BACK,
@@ -633,6 +634,56 @@ export function flyoutManagerReducer(
         flyout.flyoutId === flyoutId ? { ...flyout, resizable } : flyout
       );
       return { ...state, flyouts: updatedFlyouts };
+    }
+
+    // Update the title and icon of a registered flyout in place. A main flyout
+    // updates its session; a child updates the session's current child and any
+    // matching history entry. No-op if nothing changes.
+    case ACTION_SET_TITLE: {
+      const { flyoutId, title, iconType } = action;
+      let changed = false;
+
+      const updatedSessions = state.sessions.map((session) => {
+        let updated = session;
+
+        if (
+          session.mainFlyoutId === flyoutId &&
+          (session.title !== title || session.iconType !== iconType)
+        ) {
+          updated = { ...updated, title, iconType };
+        }
+
+        if (
+          session.childFlyoutId === flyoutId &&
+          (session.childTitle !== title || session.childIconType !== iconType)
+        ) {
+          updated = { ...updated, childTitle: title, childIconType: iconType };
+        }
+
+        const history = session.childHistory ?? [];
+        const needsHistoryUpdate = history.some(
+          (entry) =>
+            entry.flyoutId === flyoutId &&
+            (entry.title !== title || entry.iconType !== iconType)
+        );
+        if (needsHistoryUpdate) {
+          updated = {
+            ...updated,
+            childHistory: history.map((entry) =>
+              entry.flyoutId === flyoutId
+                ? { ...entry, title, iconType }
+                : entry
+            ),
+          };
+        }
+
+        if (updated !== session) {
+          changed = true;
+        }
+        return updated;
+      });
+
+      return changed ? { ...state, sessions: updatedSessions } : state;
     }
 
     // Update a flyout's menu pagination. No-op if unchanged or missing.

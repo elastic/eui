@@ -37,6 +37,8 @@ export const ACTION_SET_MAXIMIZED = `${PREFIX}/setMaximized` as const;
 export const ACTION_SET_RESTORED_WIDTH = `${PREFIX}/setRestoredWidth` as const;
 /** Dispatched when a flyout's `resizable` prop changes. */
 export const ACTION_SET_RESIZABLE = `${PREFIX}/setResizable` as const;
+/** Dispatched to update a registered flyout's title and icon. */
+export const ACTION_SET_TITLE = `${PREFIX}/setTitle` as const;
 /** Dispatched to set a flyout's menu pagination. */
 export const ACTION_SET_PAGINATION = `${PREFIX}/setPagination` as const;
 /** Dispatched to switch layout mode between `side-by-side` and `stacked`. */
@@ -128,6 +130,14 @@ export interface SetResizableAction extends BaseAction {
   resizable: boolean;
 }
 
+/** Update the title and icon of a registered flyout without re-registering it. */
+export interface SetTitleAction extends BaseAction {
+  type: typeof ACTION_SET_TITLE;
+  flyoutId: string;
+  title: string;
+  iconType?: IconType;
+}
+
 /** Set the manager pagination value for a flyout. */
 export interface SetPaginationAction extends BaseAction {
   type: typeof ACTION_SET_PAGINATION;
@@ -200,6 +210,7 @@ export type Action =
   | SetMaximizedAction
   | SetRestoredWidthAction
   | SetResizableAction
+  | SetTitleAction
   | SetPaginationAction
   | SetLayoutModeAction
   | SetActivityStageAction
@@ -286,6 +297,21 @@ export const setFlyoutResizable = (
   type: ACTION_SET_RESIZABLE,
   flyoutId,
   resizable,
+});
+
+/**
+ * Update the title and icon shown for a flyout in the menu and history. Both
+ * values are replaced, so omitting `iconType` removes the current icon.
+ */
+export const setTitle = (
+  flyoutId: string,
+  title: string,
+  iconType?: IconType
+): SetTitleAction => ({
+  type: ACTION_SET_TITLE,
+  flyoutId,
+  title,
+  iconType,
 });
 
 /**
