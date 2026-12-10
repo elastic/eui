@@ -1316,6 +1316,33 @@ export const EuiFlyoutComponent = forwardRef(
       return unsubscribe;
     }, [findShards]);
 
+    // A navigation landmark, such as a docked `EuiCollapsibleNav`, is already
+    // page structure. A named pushed flyout is a complementary landmark: it
+    // sits beside the page, which stays usable, so it is not a dialog.
+    const isPushedLandmark =
+      isPushed && Element !== 'nav' && !!(ariaLabelledBy || rest['aria-label']);
+
+    /**
+     * A pushed flyout has no active focus trap, whose autofocus moves focus
+     * into an overlay flyout. Focus goes to the flyout the same way, which
+     * announces the landmark's name. It is deferred a tick because the trap of
+     * the overlay it replaces returns focus to the trigger as it unmounts.
+     * Focus already inside the flyout, e.g. on an autofocused element, is left
+     * alone.
+     */
+    const isInBackgroundedSessionRef = useRef(isInBackgroundedSession);
+    isInBackgroundedSessionRef.current = isInBackgroundedSession;
+    useEffect(() => {
+      if (!isPushedLandmark || isInBackgroundedSessionRef.current) return;
+      const timeout = setTimeout(() => {
+        const flyoutEl = internalParentFlyoutRef.current;
+        if (flyoutEl && !flyoutEl.contains(document.activeElement)) {
+          flyoutEl.focus();
+        }
+      });
+      return () => clearTimeout(timeout);
+    }, [isPushedLandmark]);
+
     /**
      * When a flyout is toggled from within a shard, focus is already inside
      * the trap, so its `autoFocus` doesn't move focus to the flyout. The
@@ -1462,9 +1489,17 @@ export const EuiFlyoutComponent = forwardRef(
             ref={setRef}
             id={id}
             {...(rest as ComponentPropsWithRef<T>)}
-            role={announcesAsModal ? 'dialog' : rest.role}
+            role={
+              announcesAsModal
+                ? 'dialog'
+                : rest.role ?? (isPushedLandmark ? 'complementary' : undefined)
+            }
             aria-modal={announcesAsModal ? true : undefined}
-            tabIndex={!isPushed ? 0 : rest.tabIndex}
+            tabIndex={
+              !isPushed
+                ? 0
+                : rest.tabIndex ?? (isPushedLandmark ? -1 : undefined)
+            }
             aria-describedby={!isPushed ? ariaDescribedBy : _ariaDescribedBy}
             aria-labelledby={ariaLabelledBy}
             data-autofocus={!isPushed || undefined}

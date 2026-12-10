@@ -370,6 +370,39 @@ describe('EuiFlyout', () => {
         cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
       });
 
+      it('keeps focus in the flyout after switching from overlay to push', () => {
+        cy.viewport(800, 600);
+        cy.mount(
+          <Flyout
+            hasTrigger
+            type="push"
+            pushMinBreakpoint="l"
+            aria-label="Flyout"
+          />
+        );
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('.euiOverlayMask').should('exist');
+        cy.viewport(1400, 800);
+        cy.get('.euiOverlayMask').should('not.exist');
+        cy.get('[data-test-subj="flyoutSpec"]').should('be.focused');
+      });
+
+      it('focuses a flyout opened as push', () => {
+        cy.viewport(1400, 800);
+        cy.mount(
+          <Flyout
+            hasTrigger
+            type="push"
+            pushMinBreakpoint="l"
+            aria-label="Flyout"
+          />
+        );
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('be.focused');
+      });
+
       it('returns focus to the trigger after an outside click with ownFocus={false}', () => {
         cy.mount(
           <>

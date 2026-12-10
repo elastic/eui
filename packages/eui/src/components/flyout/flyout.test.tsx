@@ -8,7 +8,7 @@
 
 import React from 'react';
 import { createPortal } from 'react-dom';
-import { act, fireEvent } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import { render } from '../../test/rtl';
 import { requiredProps } from '../../test';
 import { shouldRenderCustomStyles } from '../../test/internal';
@@ -489,6 +489,77 @@ describe('EuiFlyout', () => {
         );
 
         expect(getByTestSubject('flyout')).toMatchSnapshot();
+      });
+
+      it('is a complementary landmark that takes focus on open', async () => {
+        const { getByTestSubject } = render(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+            aria-labelledby="pushTitle"
+          >
+            <h2 id="pushTitle">Details</h2>
+          </EuiFlyout>
+        );
+        const flyout = getByTestSubject('flyout');
+
+        expect(flyout).toHaveAttribute('role', 'complementary');
+        expect(flyout).not.toHaveAttribute('aria-modal');
+        expect(flyout).toHaveAttribute('tabindex', '-1');
+        expect(flyout).toHaveAccessibleName('Details');
+        await waitFor(() => expect(flyout).toHaveFocus());
+      });
+
+      it('focuses a flyout named with aria-label', async () => {
+        const { getByTestSubject } = render(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+            aria-label="Details"
+          />
+        );
+
+        await waitFor(() => expect(getByTestSubject('flyout')).toHaveFocus());
+      });
+
+      it('has no landmark role or focus on open without an accessible name', async () => {
+        const { getByTestSubject } = render(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+          />
+        );
+
+        await act(async () => {
+          await new Promise((resolve) => setTimeout(resolve));
+        });
+        expect(getByTestSubject('flyout')).not.toHaveAttribute('role');
+        expect(getByTestSubject('flyout')).not.toHaveFocus();
+      });
+
+      it('does not take focus when focus is already inside', async () => {
+        const { getByTestSubject } = render(
+          <EuiFlyout
+            data-test-subj="flyout"
+            onClose={() => {}}
+            type="push"
+            pushMinBreakpoint="xs"
+            aria-label="Details"
+          >
+            <input data-test-subj="input" autoFocus />
+          </EuiFlyout>
+        );
+
+        await act(async () => {
+          await new Promise((resolve) => setTimeout(resolve));
+        });
+        expect(getByTestSubject('input')).toHaveFocus();
       });
 
       it('renders without animations by default', () => {

@@ -135,6 +135,7 @@ export const useFlyoutReturnFocus = ({
   const latest = useRef({
     hasFocusTrapBeenDisabled: false,
     isFocusTrapDisabledByClick: false,
+    isUnmounting: false,
     isFocusTrapDisabled,
     isInBackgroundedSession,
     returnFocus,
@@ -158,8 +159,12 @@ export const useFlyoutReturnFocus = ({
     latest.current.isFocusTrapDisabledByClick = true;
   }, []);
   const trapReturnFocus = useCallback((returnTo: Element) => {
-    const { isInBackgroundedSession, returnFocus } = latest.current;
-    if (isInBackgroundedSession) return false;
+    const { isInBackgroundedSession, isUnmounting, returnFocus } =
+      latest.current;
+    // A trap asked while the flyout stays mounted is being replaced or
+    // disabled, as when an overlay becomes a push flyout. Focus belongs
+    // in the flyout then, not on the trigger.
+    if (isInBackgroundedSession || !isUnmounting) return false;
     trapDecisionRef.current = resolveReturnFocus(returnFocus, returnTo);
     return trapDecisionRef.current;
   }, []);
@@ -201,8 +206,11 @@ export const useFlyoutReturnFocus = ({
 
   // Layout cleanup runs before the DOM is removed, while focus still shows
   // where the user left it.
-  useLayoutEffect(
-    () => () => {
+  useLayoutEffect(() => {
+    // Strict mode runs the cleanup and this setup again without unmounting.
+    latest.current.isUnmounting = false;
+    return () => {
+      latest.current.isUnmounting = true;
       const {
         hasFocusTrapBeenDisabled,
         isFocusTrapDisabled,
@@ -231,9 +239,8 @@ export const useFlyoutReturnFocus = ({
         );
       });
       pendingReturnFocus.set(timeout, trigger);
-    },
-    [triggerRef]
-  );
+    };
+  }, [triggerRef]);
 
   return { onFocus, onBlur, trapReturnFocus, onFocusTrapDisabledByClick };
 };
