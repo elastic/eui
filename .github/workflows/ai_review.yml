@@ -14,6 +14,7 @@ concurrency:
 jobs:
   author:
     name: Check PR author
+    if: ${{ github.event.pull_request.user.type != 'Bot' }}
     permissions:
       id-token: write # Required for OIDC (Vault ephemeral token)
     uses: $/.github/workflows/check_pr_author.yml

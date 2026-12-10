@@ -75,7 +75,7 @@ import {
   isEuiFlyoutSizeNamed,
 } from './const';
 import { useIsPushed } from './hooks';
-import { usePushedFlyoutReturnFocus } from './use_pushed_flyout_return_focus';
+import { useFlyoutReturnFocus } from './use_flyout_return_focus';
 import { EuiFlyoutMenu, EuiFlyoutMenuProps } from './flyout_menu';
 import { EuiFlyoutOverlay } from './_flyout_overlay';
 import { EuiFlyoutResizeButton } from './_flyout_resize_button';
@@ -208,7 +208,8 @@ interface _EuiFlyoutComponentProps {
    */
   side?: _EuiFlyoutSide;
   /**
-   * Named breakpoint (`xs` through `xl`) for customizing the minimum window width to enable the `push` type
+   * Named breakpoint (`xs` through `xl`) for customizing the minimum window width to enable the `push` type.
+   * When a `container` is set, the container's width is compared with the breakpoint instead of the window's.
    * @default l
    */
   pushMinBreakpoint?: EuiBreakpointSize;
@@ -540,6 +541,32 @@ export const EuiFlyoutComponent = forwardRef(
     const isActiveManagedFlyout =
       currentSession?.mainFlyoutId === flyoutId ||
       currentSession?.childFlyoutId === flyoutId;
+
+    // Checked against the sessions because an unmanaged flyout nested in a
+    // managed one also sees `isInManagedContext`.
+    const isInBackgroundedSession =
+      !isActiveManagedFlyout &&
+      !!managerSessions?.some(
+        (session) =>
+          session.mainFlyoutId === flyoutId ||
+          session.childFlyoutId === flyoutId
+      );
+
+    // Switching between rendering in place (push) and in a portal (overlay)
+    // remounts the flyout's content. A flyout in a backgrounded session is
+    // off-screen, so it keeps the placement it had while active, and its content
+    // keeps its state, such as the open state of a main flyout it opened. Only
+    // placement is held: the mask, focus trap and Escape key follow the
+    // `isPushed` mode and are off for any backgrounded session.
+    const activeIsPushedRef = useRef(isPushed);
+    if (!isInBackgroundedSession) {
+      activeIsPushedRef.current = isPushed;
+    }
+    const isRenderedInPlace = isInBackgroundedSession
+      ? activeIsPushedRef.current
+      : isPushed;
+    const isOverlayActive = !isPushed && !isInBackgroundedSession;
+
     const currentZIndexRef = useRef(managerState?.currentZIndex ?? 0);
     const isChildLevel = getIsManagedChildFlyout(managerState, flyoutId);
 
@@ -1032,12 +1059,16 @@ export const EuiFlyoutComponent = forwardRef(
      */
     const onKeyDown = useCallback(
       (event: KeyboardEvent) => {
-        if (!isPushed && event.key === keys.ESCAPE && shouldCloseOnEscape) {
+        if (
+          isOverlayActive &&
+          event.key === keys.ESCAPE &&
+          shouldCloseOnEscape
+        ) {
           event.preventDefault();
           handleClose(event, 'escape');
         }
       },
-      [handleClose, isPushed, shouldCloseOnEscape]
+      [handleClose, isOverlayActive, shouldCloseOnEscape]
     );
 
     let managedFlyoutIndex = currentZIndexRef.current;
@@ -1270,8 +1301,9 @@ export const EuiFlyoutComponent = forwardRef(
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
 
-    const { onFocus, onBlur } = usePushedFlyoutReturnFocus({
-      isPushed,
+    const { onFocus, onBlur, trapReturnFocus } = useFlyoutReturnFocus({
+      isFocusTrapDisabled: !isOverlayActive,
+      isInBackgroundedSession,
       returnFocus: _focusTrapProps?.returnFocus,
       triggerRef: flyoutToggle,
       onFocus: _onFocus,
@@ -1365,7 +1397,7 @@ export const EuiFlyoutComponent = forwardRef(
     /*
      * Provide meaningful screen reader instructions/details
      */
-    const hasOverlayMask = ownFocus && !isPushed;
+    const hasOverlayMask = ownFocus && isOverlayActive;
     const descriptionId = useGeneratedHtmlId();
     const ariaDescribedBy = classnames(descriptionId, _ariaDescribedBy);
 
@@ -1442,7 +1474,7 @@ export const EuiFlyoutComponent = forwardRef(
     return (
       <EuiFlyoutOverlay
         hasOverlayMask={hasOverlayMask}
-        isPushed={isPushed}
+        isRenderedInPlace={isRenderedInPlace}
         maskZIndex={maskZIndex}
         headerZindexLocation={effectiveHeaderZindexLocation}
         containerRect={containerRect}
@@ -1454,12 +1486,13 @@ export const EuiFlyoutComponent = forwardRef(
       >
         <EuiWindowEvent event="keydown" handler={onKeyDown} />
         <EuiFocusTrap
-          disabled={isPushed}
+          disabled={!isOverlayActive}
           scrollLock={shouldUseScrollLock}
           clickOutsideDisables={!ownFocus}
           onClickOutside={onClickOutside}
           onActivation={onFocusTrapActivation}
           {...focusTrapProps}
+          returnFocus={trapReturnFocus}
         >
           <Element
             className={classes}
