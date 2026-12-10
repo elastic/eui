@@ -134,6 +134,7 @@ export const useFlyoutReturnFocus = ({
 }: UseFlyoutReturnFocusParams) => {
   const latest = useRef({
     hasFocusTrapBeenDisabled: false,
+    isFocusTrapDisabledByClick: false,
     isFocusTrapDisabled,
     isInBackgroundedSession,
     returnFocus,
@@ -149,6 +150,13 @@ export const useFlyoutReturnFocus = ({
   // enabled again, so a backgrounded flyout leaves focus where it is and
   // still returns it to its trigger later.
   const trapDecisionRef = useRef<HowToReturnFocus>();
+  // `EuiFocusTrap` disables itself on an outside click when
+  // `clickOutsideDisables` is set. That state isn't visible from outside the
+  // trap, so the flyout reports it here.
+  const onFocusTrapDisabledByClick = useCallback(() => {
+    latest.current.hasFocusTrapBeenDisabled = true;
+    latest.current.isFocusTrapDisabledByClick = true;
+  }, []);
   const trapReturnFocus = useCallback((returnTo: Element) => {
     const { isInBackgroundedSession, returnFocus } = latest.current;
     if (isInBackgroundedSession) return false;
@@ -195,8 +203,12 @@ export const useFlyoutReturnFocus = ({
   // where the user left it.
   useLayoutEffect(
     () => () => {
-      const { hasFocusTrapBeenDisabled, isFocusTrapDisabled, returnFocus } =
-        latest.current;
+      const {
+        hasFocusTrapBeenDisabled,
+        isFocusTrapDisabled,
+        isFocusTrapDisabledByClick,
+        returnFocus,
+      } = latest.current;
       const trigger = triggerRef.current;
       if (!hasFocusTrapBeenDisabled || !returnFocus || !trigger) return;
       if (!mayReturnFocusOnUnmount(isFocusOwnedRef.current)) return;
@@ -209,9 +221,10 @@ export const useFlyoutReturnFocus = ({
         if (!isFocusStranded()) return;
         // An active trap asks `returnFocus` as it unmounts, so its answer is
         // reused and a `returnFocus` callback runs once per close.
-        const trapDecision = isFocusTrapDisabled
-          ? undefined
-          : trapDecisionRef.current;
+        const trapDecision =
+          isFocusTrapDisabled || isFocusTrapDisabledByClick
+            ? undefined
+            : trapDecisionRef.current;
         returnFocusToTrigger(
           trigger,
           trapDecision ?? resolveReturnFocus(returnFocus, trigger)
@@ -222,5 +235,5 @@ export const useFlyoutReturnFocus = ({
     [triggerRef]
   );
 
-  return { onFocus, onBlur, trapReturnFocus };
+  return { onFocus, onBlur, trapReturnFocus, onFocusTrapDisabledByClick };
 };

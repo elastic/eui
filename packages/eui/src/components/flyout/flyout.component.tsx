@@ -1254,14 +1254,15 @@ export const EuiFlyoutComponent = forwardRef(
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
 
-    const { onFocus, onBlur, trapReturnFocus } = useFlyoutReturnFocus({
-      isFocusTrapDisabled: !isOverlayActive,
-      isInBackgroundedSession,
-      returnFocus: _focusTrapProps?.returnFocus,
-      triggerRef: flyoutToggle,
-      onFocus: _onFocus,
-      onBlur: _onBlur,
-    });
+    const { onFocus, onBlur, trapReturnFocus, onFocusTrapDisabledByClick } =
+      useFlyoutReturnFocus({
+        isFocusTrapDisabled: !isOverlayActive,
+        isInBackgroundedSession,
+        returnFocus: _focusTrapProps?.returnFocus,
+        triggerRef: flyoutToggle,
+        onFocus: _onFocus,
+        onBlur: _onBlur,
+      });
 
     const isSideBySideChild =
       isChildFlyout && layoutMode === LAYOUT_MODE_SIDE_BY_SIDE;
@@ -1395,6 +1396,7 @@ export const EuiFlyoutComponent = forwardRef(
      */
     const onClickOutside = useCallback(
       (event: MouseEvent | TouchEvent) => {
+        if (!ownFocus) onFocusTrapDisabledByClick();
         // Do not close the flyout for any external click
         if (outsideClickCloses === false) return undefined;
         if (hasOverlayMask) {
@@ -1409,7 +1411,13 @@ export const EuiFlyoutComponent = forwardRef(
         // Otherwise if ownFocus is false and outsideClickCloses is undefined, outside clicks should not close the flyout
         return undefined;
       },
-      [handleClose, hasOverlayMask, outsideClickCloses]
+      [
+        handleClose,
+        hasOverlayMask,
+        outsideClickCloses,
+        ownFocus,
+        onFocusTrapDisabledByClick,
+      ]
     );
 
     const maskCombinedRefs = useCombinedRefs([maskProps?.maskRef, maskRef]);
