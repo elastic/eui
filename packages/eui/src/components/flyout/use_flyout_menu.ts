@@ -77,13 +77,14 @@ export const useEuiFlyoutMenu = ({
     return false;
   }, [hasMenu, flyoutMenuDisplayMode, menuHasContent]);
 
-  // If the flyout menu is to be rendered, ensure the flyout has aria-labelledby referencing the menu's titleId
+  // If the flyout menu renders a title, ensure the flyout has aria-labelledby referencing the menu's titleId
+  const hasTitle = !!flyoutMenuProps.title;
   const ariaLabelledBy = useMemo(() => {
-    if (flyoutMenuId && shouldRenderMenu) {
+    if (flyoutMenuId && shouldRenderMenu && hasTitle) {
       return classnames(flyoutMenuId, _ariaLabelledBy);
     }
     return _ariaLabelledBy;
-  }, [flyoutMenuId, _ariaLabelledBy, shouldRenderMenu]);
+  }, [flyoutMenuId, _ariaLabelledBy, shouldRenderMenu, hasTitle]);
 
   return {
     flyoutMenuId,
