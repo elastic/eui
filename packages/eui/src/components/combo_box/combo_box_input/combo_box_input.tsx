@@ -243,6 +243,7 @@ export const EuiComboBoxInput = <T,>({
     const current = latest.current;
     let nextVisibleCount: number | undefined;
     let nextReservedSpace: number | undefined;
+    let isFocusedPillHidden = false;
 
     if (current.isCollapsed) {
       const pills = Array.from(wrap.children).filter((el) =>
@@ -287,6 +288,10 @@ export const EuiComboBoxInput = <T,>({
         });
         nextVisibleCount = result.count;
         nextReservedSpace = result.reservedSpace;
+        // Hidden pills get `visibility: hidden`, which would drop the focus
+        isFocusedPillHidden = pills
+          .slice(result.count)
+          .some((pill) => pill.contains(document.activeElement));
       }
     }
 
@@ -301,7 +306,9 @@ export const EuiComboBoxInput = <T,>({
       ?.contains(document.activeElement);
     // when no options are hidden, the badge is removed and we should move the focus
     const shouldMoveFocus =
-      shouldClosePopover || (isBadgeFocused && !hasHiddenOptions);
+      shouldClosePopover ||
+      (isBadgeFocused && !hasHiddenOptions) ||
+      isFocusedPillHidden;
 
     if (
       nextVisibleCount !== current.visibleCount ||
