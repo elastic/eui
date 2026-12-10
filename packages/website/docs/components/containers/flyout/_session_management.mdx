@@ -24,6 +24,8 @@ import {
   EuiTitle,
 } from "@elastic/eui";
 
+const journeyKey = Symbol("journey");
+
 export default () => {
   const [isOpenFlyoutA, setIsOpenFlyoutA] = useState(false);
   const [isOpenFlyoutB, setIsOpenFlyoutB] = useState(false);
@@ -36,6 +38,7 @@ export default () => {
       {isOpenFlyoutA && (
         <EuiFlyout
           session="start"
+          historyKey={journeyKey}
           size="s"
           aria-labelledby="welcomeHeading"
           flyoutMenuProps={{ title: 'Flyout A' }}
@@ -62,6 +65,7 @@ export default () => {
       {isOpenFlyoutB && (
         <EuiFlyout
           session="start"
+          historyKey={journeyKey}
           size="m"
           aria-labelledby="flyoutBHeading"
           flyoutMenuProps={{ title: 'Flyout B' }}
@@ -76,7 +80,7 @@ export default () => {
           </EuiFlyoutHeader>
           <EuiFlyoutBody>
             <EuiText>
-              This is <strong>Flyout B</strong>. This flyout is also rendered with the <EuiCode>{'session="start"'}</EuiCode> prop added which creates a <strong>second flyout session</strong> and marks this flyout as main in that session.
+              This is <strong>Flyout B</strong>. This flyout is also rendered with the <EuiCode>{'session="start"'}</EuiCode> prop added which creates a <strong>second flyout session</strong> and marks this flyout as main in that session. Both flyouts pass the same <EuiCode>historyKey</EuiCode>, so their sessions share a history.
               <br /><br />
               <strong>Flyout A</strong> exists but is currently hidden since this one took precedence. You can jump back to it by clicking the <i>Back</i> button above if you'd like.
             </EuiText>
@@ -386,6 +390,8 @@ Closing a managed flyout (via the × button or `ACTION_CLOSE_ALL`) will close al
 flyouts in the **same history group** and leave flyouts belonging to other groups
 untouched.
 
+Any other way a main flyout closes, such as pressing Esc, clicking outside it, or unmounting it, closes only its own session. The topmost remaining session becomes active, even if it belongs to a different history group.
+
 ##### Controlling session participation
 
 To prevent a flyout from being a part of the session management system:
@@ -445,6 +451,28 @@ Child flyouts accept an optional `hasChildBackground` boolean prop that lets you
 the style of the flyout background to shaded ([`colors.backgroundBaseSubdued`](../../../getting-started/theming/tokens/colors/index.mdx#:~:text=colors.backgroundBaseSubdued)).
 
 On smaller screens, child flyouts stack above the parent.
+
+##### Main flyouts inside another flyout
+
+A push flyout renders in place in the DOM. If you render a push main flyout (`session="start"`), or a push `session="never"` flyout, inside another flyout's children, it is positioned against the outer flyout instead of the window. It appears in the wrong place, and it moves off-screen with the outer flyout when the outer session goes to the background.
+
+Wrap the nested flyout in [EuiPortal](../../../utilities/portal.mdx) so it renders at the end of `document.body`:
+
+```tsx
+<EuiFlyout session="start" type="push" flyoutMenuProps={{ title: 'Alert overview' }} onClose={closeOverview}>
+  <EuiFlyoutBody>
+    {isDetailOpen && (
+      <EuiPortal>
+        <EuiFlyout session="start" type="push" flyoutMenuProps={{ title: 'Alert detail' }} onClose={closeDetail}>
+          <EuiFlyoutBody>…</EuiFlyoutBody>
+        </EuiFlyout>
+      </EuiPortal>
+    )}
+  </EuiFlyoutBody>
+</EuiFlyout>
+```
+
+A push flyout in a container narrower than `pushMinBreakpoint` renders as an overlay, so the problem only shows on wider screens. Overlay flyouts and child flyouts always render in a portal and don't need the wrapper.
 
 #### Accessibility
 

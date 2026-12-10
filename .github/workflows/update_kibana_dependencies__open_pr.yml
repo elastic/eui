@@ -54,7 +54,7 @@ jobs:
       contents: read # Read the snapshot; no Vault token or write access here.
     steps:
       - name: Checkout EUI snapshot
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.eui_ref }}
           persist-credentials: false
@@ -82,13 +82,13 @@ jobs:
     steps:
       - name: Download nightly changelog text
         if: ${{ inputs.nightly }}
-        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: kibana-changelog
           path: ${{ runner.temp }}/kibana-changelog
       - name: Fetch GitHub token
         id: ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-6becee3e5a43
@@ -240,14 +240,14 @@ jobs:
     steps:
       - name: Checkout trusted comment action
         if: ${{ inputs.source_pr_number }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       # Token cannot be reused in this job because it's short-lived
       - name: Fetch GitHub token
         id: ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-6becee3e5a43
@@ -273,8 +273,8 @@ jobs:
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
@@ -287,13 +287,13 @@ jobs:
             **Branch:** `${{ inputs.pr_head }}`
             **Kibana PR:** ${{ needs.open_pr.outputs.pr_url }}
   check_ci_status_1:
-    name: Check CI status - attempt 1/2
+    name: Check CI status - attempt 1/3
     if: >-
       !cancelled() &&
       needs.open_pr.result == 'success' &&
       needs.post_open_pr.result == 'success'
     runs-on: ubuntu-slim
-    environment: delayed-2h
+    environment: delayed-40m
     needs: [open_pr, post_open_pr]
     permissions:
       contents: read # Check out the trusted CI status helper.
@@ -303,14 +303,14 @@ jobs:
       buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       # Token cannot be reused in this job because it's short-lived
       - name: Fetch GitHub token
         id: ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-6becee3e5a43
@@ -322,9 +322,9 @@ jobs:
         # language=bash
         run: scripts/check_pr_status.sh "$PR_URL" retry
   check_ci_status_2:
-    name: Check CI status - attempt 2/2
+    name: Check CI status - attempt 2/3
     runs-on: ubuntu-slim
-    environment: delayed-2h
+    environment: delayed-40m
     needs: [open_pr, check_ci_status_1]
     if: >-
       !cancelled() &&
@@ -335,17 +335,53 @@ jobs:
       contents: read # Check out the trusted CI status helper.
       id-token: write # Fetch the short-lived token used to read Kibana checks.
     outputs:
+      pending: ${{ steps.check_status.outputs.pending }}
       buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
       # Token cannot be reused in this job because it's short-lived
       - name: Fetch GitHub token
         id: ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
+        with:
+          vault-instance: ci-prod
+          vault-role: token-policy-6becee3e5a43
+      - name: Check status
+        id: check_status
+        env:
+          GH_TOKEN: ${{ steps.ephemeral_token.outputs.token }}
+          PR_URL: ${{ needs.open_pr.outputs.pr_url }}
+        # language=bash
+        run: scripts/check_pr_status.sh "$PR_URL" retry
+  check_ci_status_3:
+    name: Check CI status - attempt 3/3
+    runs-on: ubuntu-slim
+    environment: delayed-40m
+    needs: [open_pr, check_ci_status_2]
+    if: >-
+      !cancelled() &&
+      needs.open_pr.result == 'success' &&
+      needs.check_ci_status_2.result == 'success' &&
+      needs.check_ci_status_2.outputs.pending == 'true'
+    permissions:
+      contents: read # Check out the trusted CI status helper.
+      id-token: write # Fetch the short-lived token used to read Kibana checks.
+    outputs:
+      buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      # Token cannot be reused in this job because it's short-lived
+      - name: Fetch GitHub token
+        id: ephemeral_token
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-6becee3e5a43
@@ -358,23 +394,25 @@ jobs:
         run: scripts/check_pr_status.sh "$PR_URL" fail
   report_status:
     name: Report CI status
+    runs-on: ubuntu-slim
     permissions:
       contents: read # Check out the trusted comment action.
       pull-requests: write # Update the source EUI PR status comment.
-    runs-on: ubuntu-slim
-    needs: [open_pr, check_ci_status_1, check_ci_status_2]
+    needs: [open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3]
     if: |
       !cancelled() &&
       (inputs.source_pr_number || inputs.nightly) &&
       (
         (needs.check_ci_status_1.result == 'success' && needs.check_ci_status_2.result == 'skipped') ||
         (needs.check_ci_status_1.result == 'failure' && needs.check_ci_status_2.result == 'skipped') ||
-        (needs.check_ci_status_2.result != 'skipped')
+        (needs.check_ci_status_2.result == 'success' && needs.check_ci_status_3.result == 'skipped') ||
+        (needs.check_ci_status_2.result == 'failure' && needs.check_ci_status_3.result == 'skipped') ||
+        (needs.check_ci_status_3.result != 'skipped')
       )
     steps:
       - name: Checkout trusted comment action
         if: ${{ inputs.source_pr_number }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -385,13 +423,23 @@ jobs:
           PR_HEAD: ${{ inputs.pr_head }}
           CHECK_1_RESULT: ${{ needs.check_ci_status_1.result }}
           CHECK_2_RESULT: ${{ needs.check_ci_status_2.result }}
+          CHECK_3_RESULT: ${{ needs.check_ci_status_3.result }}
           NIGHTLY: ${{ inputs.nightly }}
           EUI_REF: ${{ inputs.eui_ref }}
           EUI_LAST_RELEASE: ${{ inputs.eui_last_release }}
-          BUILDKITE_URL: ${{ needs.check_ci_status_2.result != 'skipped' && needs.check_ci_status_2.outputs.buildkite_url || needs.check_ci_status_1.outputs.buildkite_url }}
+          BUILDKITE_URL: ${{ needs.check_ci_status_3.result != 'skipped' && needs.check_ci_status_3.outputs.buildkite_url || needs.check_ci_status_2.result != 'skipped' && needs.check_ci_status_2.outputs.buildkite_url || needs.check_ci_status_1.outputs.buildkite_url }}
         # language=bash
         run: |
-          if [[ "$CHECK_2_RESULT" == "skipped" && "$CHECK_1_RESULT" != "success" ]] || [[ "$CHECK_2_RESULT" != "success" && "$CHECK_2_RESULT" != "skipped" ]]; then
+          # The result of the last attempt that ran decides the status
+          if [[ "$CHECK_3_RESULT" != "skipped" ]]; then
+            final_result="$CHECK_3_RESULT"
+          elif [[ "$CHECK_2_RESULT" != "skipped" ]]; then
+            final_result="$CHECK_2_RESULT"
+          else
+            final_result="$CHECK_1_RESULT"
+          fi
+
+          if [[ "$final_result" != "success" ]]; then
             status=':broken_heart: Kibana CI failed'
             details='Please check Kibana CI logs for details.'
           else
@@ -422,24 +470,41 @@ jobs:
             fi
 
             compare_url="https://github.com/elastic/eui/compare/$EUI_LAST_RELEASE...$EUI_REF"
-            slack_text="$slack_status"$'\n'"<$KIBANA_PR_URL|Kibana PR>"
-            if [[ -n "$BUILDKITE_URL" ]]; then
-              slack_text+=" · <$BUILDKITE_URL|Buildkite>"
-            else
-              slack_text+=' · Buildkite link unavailable'
-            fi
-            slack_text+=" · <$compare_url|EUI main diff>"
+            rerun_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/workflows/update_kibana_dependencies.yml"
 
-            {
-              echo 'slack_text<<SLACK_DELIMITER'
-              echo "$slack_text"
-              echo 'SLACK_DELIMITER'
-            } >> "$GITHUB_OUTPUT"
+            # Block Kit message: a status line and link buttons.
+            # Link buttons open a URL, so no Slack interactivity is needed.
+            slack_payload="$(
+              jq -nc \
+                --arg status "$slack_status" \
+                --arg kibana_pr_url "$KIBANA_PR_URL" \
+                --arg buildkite_url "$BUILDKITE_URL" \
+                --arg compare_url "$compare_url" \
+                --arg rerun_url "$rerun_url" \
+                '
+                def button($text; $url): { type: "button", text: { type: "plain_text", text: $text }, url: $url };
+                {
+                  text: $status,
+                  blocks: [
+                    { type: "section", text: { type: "mrkdwn", text: $status } },
+                    {
+                      type: "actions",
+                      elements: (
+                        [ button("Kibana PR"; $kibana_pr_url) ]
+                        + (if $buildkite_url != "" then [ button("Buildkite"; $buildkite_url) ] else [] end)
+                        + [ button("EUI main diff"; $compare_url), button("Run new nightly"; $rerun_url) ]
+                      )
+                    }
+                  ]
+                }'
+            )"
+
+            echo "slack_payload=$slack_payload" >> "$GITHUB_OUTPUT"
           fi
       - name: Add a comment
         if: ${{ inputs.source_pr_number }}
-        # The action comes from the trusted workflow checkout above.
-        uses: ./.github/actions/pr_bot_comment
+        # Resolved from this repository at the workflow commit, not from the workspace.
+        uses: $/.github/actions/pr_bot_comment
         with:
           gh_token: ${{ github.token }}
           pr_number: ${{ inputs.source_pr_number }}
@@ -450,7 +515,7 @@ jobs:
         if: ${{ inputs.nightly }}
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
-          SLACK_TEXT: ${{ steps.compose_comment_body.outputs.slack_text }}
+          SLACK_PAYLOAD: ${{ steps.compose_comment_body.outputs.slack_payload }}
         # language=bash
         run: |
           set -euo pipefail
@@ -458,5 +523,41 @@ jobs:
             echo "::error::KIBANA_NIGHTLY_SLACK_WEBHOOK is not set"
             exit 1
           fi
-          payload="$(jq -n --arg text "$SLACK_TEXT" '{ text: $text }')"
-          curl -fsSL -X POST -H 'Content-type: application/json' --data "$payload" "$SLACK_WEBHOOK_URL"
+          curl -fsSL -X POST -H 'Content-type: application/json' --data "$SLACK_PAYLOAD" "$SLACK_WEBHOOK_URL"
+  notify_nightly_failure:
+    name: Notify Slack about an incomplete nightly
+    runs-on: ubuntu-slim
+    needs: [changelog, open_pr, post_open_pr, check_ci_status_1, check_ci_status_2, check_ci_status_3, report_status]
+    # A red Kibana CI result is reported by `report_status`, so only problems around it are handled here
+    if: |
+      always() && inputs.nightly && (
+        needs.changelog.result == 'failure' || needs.changelog.result == 'cancelled' ||
+        needs.open_pr.result == 'failure' || needs.open_pr.result == 'cancelled' ||
+        needs.post_open_pr.result == 'failure' || needs.post_open_pr.result == 'cancelled' ||
+        needs.check_ci_status_1.result == 'cancelled' ||
+        needs.check_ci_status_2.result == 'cancelled' ||
+        needs.check_ci_status_3.result == 'cancelled' ||
+        needs.report_status.result == 'failure' || needs.report_status.result == 'cancelled'
+      )
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RERUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/update_kibana_dependencies.yml
+          JOB_RESULTS: ${{ join(needs.*.result, ' ') }}
+        # language=bash
+        run: |
+          OUTCOME=failed
+          if [[ " $JOB_RESULTS " == *" cancelled "* ]]; then
+            OUTCOME=cancelled
+          fi
+          OUTCOME="$OUTCOME" scripts/notify_nightly_failure.sh
