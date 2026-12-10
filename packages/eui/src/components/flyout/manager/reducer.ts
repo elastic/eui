@@ -397,22 +397,40 @@ export function flyoutManagerReducer(
         );
 
         if (sessionToRemove) {
-          // Remove all flyouts associated with this session (main + current child + child history)
-          const flyoutsToRemove = new Set([action.flyoutId]);
-          if (sessionToRemove.childFlyoutId) {
-            flyoutsToRemove.add(sessionToRemove.childFlyoutId);
-          }
-          (sessionToRemove.childHistory ?? []).forEach((entry) =>
-            flyoutsToRemove.add(entry.flyoutId)
+          const sessionToRemoveIndex = state.sessions.indexOf(sessionToRemove);
+          const sessionsToRemove = state.sessions.filter(
+            (session, index) =>
+              session === sessionToRemove ||
+              (action.includeNewerSessions &&
+                index > sessionToRemoveIndex &&
+                session.historyKey === sessionToRemove.historyKey)
           );
+
+          // Remove all flyouts associated with the sessions (main + current child + child history)
+          const flyoutsToRemove = new Set<string>();
+          sessionsToRemove.forEach((session) => {
+            addSessionFlyoutsToRemove(session, flyoutsToRemove);
+          });
 
           const newFlyouts = state.flyouts.filter(
             (f) => !flyoutsToRemove.has(f.flyoutId)
           );
 
-          const newSessions = state.sessions.filter(
-            (session) => session.mainFlyoutId !== action.flyoutId
+          let newSessions = state.sessions.filter(
+            (session) => !sessionsToRemove.includes(session)
           );
+
+          // Removing the current session hands focus to the group's remaining
+          // sessions, not to whichever unrelated session sits just below.
+          const removesCurrentSession = sessionsToRemove.includes(
+            state.sessions[state.sessions.length - 1]
+          );
+          if (action.includeNewerSessions && removesCurrentSession) {
+            newSessions = moveHistoryGroupToTop(
+              newSessions,
+              sessionToRemove.historyKey
+            );
+          }
 
           let newCurrentZIndex = state.currentZIndex;
           if (newSessions.length === 0 && state.unmanagedFlyouts.length === 0) {

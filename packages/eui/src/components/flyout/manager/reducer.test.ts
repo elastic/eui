@@ -370,6 +370,110 @@ describe('flyoutManagerReducer', () => {
         'child-2',
       ]);
     });
+
+    describe('includeNewerSessions', () => {
+      const keyA = Symbol('a');
+      const keyB = Symbol('b');
+
+      const buildState = () =>
+        apply(
+          initialState,
+          addFlyout('a-1', 'A1', LEVEL_MAIN, undefined, keyA),
+          addFlyout('b-1', 'B1', LEVEL_MAIN, undefined, keyB),
+          addFlyout('a-2', 'A2', LEVEL_MAIN, undefined, keyA),
+          addFlyout('a-2-child', 'A2 child', LEVEL_CHILD),
+          addFlyout('a-3', 'A3', LEVEL_MAIN, undefined, keyA)
+        );
+
+      it('removes the session and the newer sessions in the same history group in one update', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          closeFlyout('a-2', { includeNewerSessions: true })
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId).sort()).toEqual([
+          'a-1',
+          'b-1',
+        ]);
+        expect(state.flyouts.map((f) => f.flyoutId)).toEqual(['a-1', 'b-1']);
+      });
+
+      it('makes the remaining session of the target group current when it removes the current session', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          closeFlyout('a-2', { includeNewerSessions: true })
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+          'b-1',
+          'a-1',
+        ]);
+      });
+
+      it('leaves the current session in place when it is not removed', () => {
+        const state = apply(
+          initialState,
+          addFlyout('a-1', 'A1', LEVEL_MAIN, undefined, keyA),
+          addFlyout('a-2', 'A2', LEVEL_MAIN, undefined, keyA),
+          addFlyout('b-1', 'B1', LEVEL_MAIN, undefined, keyB),
+          addFlyout('c-1', 'C1', LEVEL_MAIN, undefined, Symbol('c')),
+          closeFlyout('a-1', { includeNewerSessions: true })
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+          'b-1',
+          'c-1',
+        ]);
+      });
+
+      it('keeps sessions in other history groups that are newer', () => {
+        const state = apply(
+          initialState,
+          addFlyout('a-1', 'A1', LEVEL_MAIN, undefined, keyA),
+          addFlyout('a-2', 'A2', LEVEL_MAIN, undefined, keyA),
+          addFlyout('b-1', 'B1', LEVEL_MAIN, undefined, keyB),
+          closeFlyout('a-1', { includeNewerSessions: true })
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual(['b-1']);
+      });
+
+      it('removes only the session without the option', () => {
+        const state = flyoutManagerReducer(buildState(), closeFlyout('a-2'));
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+          'a-1',
+          'b-1',
+          'a-3',
+        ]);
+      });
+
+      it('removes only the session when no newer session shares its group', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          closeFlyout('a-3', { includeNewerSessions: true })
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+          'b-1',
+          'a-1',
+          'a-2',
+        ]);
+      });
+
+      it('is ignored for a child flyout', () => {
+        const withOption = flyoutManagerReducer(
+          buildState(),
+          closeFlyout('a-2-child', { includeNewerSessions: true })
+        );
+        const withoutOption = flyoutManagerReducer(
+          buildState(),
+          closeFlyout('a-2-child')
+        );
+
+        expect(withOption).toEqual(withoutOption);
+      });
+    });
   });
 
   describe('ACTION_CLOSE_ALL', () => {

@@ -133,7 +133,10 @@ export interface FlyoutManagerApi {
     minWidth?: number,
     resizable?: boolean
   ) => void;
-  closeFlyout: (flyoutId: string) => void;
+  closeFlyout: (
+    flyoutId: string,
+    options?: { includeNewerSessions?: boolean }
+  ) => void;
   closeAllFlyouts: () => void;
   setActiveFlyout: (flyoutId: string | null) => void;
   setFlyoutWidth: (flyoutId: string, width: number) => void;

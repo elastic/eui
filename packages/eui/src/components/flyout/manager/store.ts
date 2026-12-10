@@ -61,7 +61,14 @@ export interface FlyoutManagerStore {
     minWidth?: number,
     resizable?: boolean
   ) => void;
-  closeFlyout: (flyoutId: string) => void;
+  /**
+   * Removes a flyout. For a main flyout, `includeNewerSessions` also removes
+   * the sessions opened after it in the same history group, in one update.
+   */
+  closeFlyout: (
+    flyoutId: string,
+    options?: { includeNewerSessions?: boolean }
+  ) => void;
   closeAllFlyouts: () => void;
   setActiveFlyout: (flyoutId: string | null) => void;
   setFlyoutWidth: (flyoutId: string, width: number) => void;
@@ -277,7 +284,8 @@ function createStore(
           resizable
         )
       ),
-    closeFlyout: (flyoutId) => dispatch(closeFlyoutAction(flyoutId)),
+    closeFlyout: (flyoutId, options) =>
+      dispatch(closeFlyoutAction(flyoutId, options)),
     closeAllFlyouts: () => dispatch(closeAllFlyoutsAction()),
     setActiveFlyout: (flyoutId) => dispatch(setActiveFlyoutAction(flyoutId)),
     setFlyoutWidth: (flyoutId, width) =>

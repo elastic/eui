@@ -652,6 +652,23 @@ describe('Flyout Manager Store', () => {
 
       expect(listener).not.toHaveBeenCalled();
     });
+
+    it('notifies subscribers once when closeFlyout removes a session with its newer sessions', () => {
+      const store = getFlyoutManagerStore();
+      store.addFlyout('main-1', 'Main 1', LEVEL_MAIN, undefined, key);
+      store.addFlyout('main-2', 'Main 2', LEVEL_MAIN, undefined, key);
+      store.addFlyout('main-3', 'Main 3', LEVEL_MAIN, undefined, key);
+
+      const listener = jest.fn();
+      store.subscribe(listener);
+
+      store.closeFlyout('main-2', { includeNewerSessions: true });
+
+      expect(listener).toHaveBeenCalledTimes(1);
+      expect(store.getState().sessions.map((s) => s.mainFlyoutId)).toEqual([
+        'main-1',
+      ]);
+    });
   });
 
   describe('cross-root state sharing', () => {

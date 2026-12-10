@@ -80,6 +80,11 @@ export interface AddFlyoutAction extends BaseAction {
 export interface CloseFlyoutAction extends BaseAction {
   type: typeof ACTION_CLOSE;
   flyoutId: string;
+  /**
+   * When closing a main flyout, also remove the sessions opened after it in
+   * the same history group. Ignored for child flyouts.
+   */
+  includeNewerSessions?: boolean;
 }
 
 /** Remove all flyouts from manager state. */
@@ -236,10 +241,18 @@ export const addFlyout = (
   resizable,
 });
 
-/** Unregister a flyout and update the session accordingly. */
-export const closeFlyout = (flyoutId: string): CloseFlyoutAction => ({
+/**
+ * Unregister a flyout and update the session accordingly. With
+ * `includeNewerSessions`, closing a main flyout also removes the sessions
+ * opened after it in the same history group.
+ */
+export const closeFlyout = (
+  flyoutId: string,
+  options?: { includeNewerSessions?: boolean }
+): CloseFlyoutAction => ({
   type: ACTION_CLOSE,
   flyoutId,
+  ...(options?.includeNewerSessions ? { includeNewerSessions: true } : {}),
 });
 
 /** Unregister all flyouts. */
