@@ -54,3 +54,22 @@ export const EuiComboBoxOptionAppendPrepend = <T,>({
 
 // Fix vertical alignment of EuiIcons in prepend/append nodes
 const centerIcons = { '.euiIcon': { display: 'block' } };
+
+/**
+ * Calls the callback when web fonts finish loading. That changes the width of
+ * text that was measured before, without anything being resized.
+ * `cleanup` stops listening.
+ */
+export const onFontsLoaded = (
+  callback: () => void
+): { cleanup: () => void } => {
+  // No FontFaceSet during SSR or in jsdom: nothing to wait for
+  if (typeof document === 'undefined' || !document.fonts) {
+    return { cleanup: () => {} };
+  }
+
+  const { fonts } = document;
+  fonts.addEventListener('loadingdone', callback);
+
+  return { cleanup: () => fonts.removeEventListener('loadingdone', callback) };
+};
