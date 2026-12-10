@@ -340,21 +340,25 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     }, [flyoutExistsInManager, flyoutId]);
 
     // Monitor current session changes and fire onActive callback when this flyout becomes active
+    // Depends on the IDs, not the session object, because updates such as a
+    // new title replace the session without changing which flyout is active.
+    const currentMainFlyoutId = currentSession?.mainFlyoutId;
+    const currentChildFlyoutId = currentSession?.childFlyoutId;
     useEffect(() => {
-      if (!onActiveCallbackRef.current || !currentSession) {
+      if (!onActiveCallbackRef.current || !currentMainFlyoutId) {
         return;
       }
 
       // Make sure callback is only fired for the flyout that changed
       const mainChanged =
-        level === LEVEL_MAIN && currentSession.mainFlyoutId === flyoutId;
+        level === LEVEL_MAIN && currentMainFlyoutId === flyoutId;
       const childChanged =
-        level === LEVEL_CHILD && currentSession.childFlyoutId === flyoutId;
+        level === LEVEL_CHILD && currentChildFlyoutId === flyoutId;
 
       if (mainChanged || childChanged) {
         onActiveCallbackRef.current();
       }
-    }, [currentSession, flyoutId, level]);
+    }, [currentMainFlyoutId, currentChildFlyoutId, flyoutId, level]);
 
     // Track width changes for flyouts
     const { width } = useResizeObserver(isActive ? flyoutRef : null, 'width');

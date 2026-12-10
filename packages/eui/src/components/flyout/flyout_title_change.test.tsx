@@ -101,4 +101,37 @@ describe('changing the title of an open managed flyout', () => {
     expect(onOuterClose).not.toHaveBeenCalled();
     expect(onNestedClose).not.toHaveBeenCalled();
   });
+
+  it('does not call onActive again for the flyout whose title changed', async () => {
+    const onActive = jest.fn();
+    const TitleOnlyHarness = () => {
+      const [title, setTitle] = useState('Loading');
+      return (
+        <EuiFlyoutManager>
+          <button data-test-subj="rename" onClick={() => setTitle('Loaded')}>
+            Rename
+          </button>
+          <EuiFlyout
+            id="solo"
+            type="push"
+            pushMinBreakpoint="xs"
+            session="start"
+            onClose={() => {}}
+            onActive={onActive}
+            flyoutMenuProps={{ title }}
+          />
+        </EuiFlyoutManager>
+      );
+    };
+
+    const { getByTestSubject } = render(<TitleOnlyHarness />);
+    await flushCrossRoot();
+    expect(onActive).toHaveBeenCalledTimes(1);
+
+    await act(() => userEvent.click(getByTestSubject('rename')));
+    await flushCrossRoot();
+
+    expect(getFlyoutManagerStore().getState().sessions[0].title).toBe('Loaded');
+    expect(onActive).toHaveBeenCalledTimes(1);
+  });
 });
