@@ -54,7 +54,7 @@ jobs:
       contents: read # Read the snapshot; no Vault token or write access here.
     steps:
       - name: Checkout EUI snapshot
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ inputs.eui_ref }}
           persist-credentials: false
@@ -240,7 +240,7 @@ jobs:
     steps:
       - name: Checkout trusted comment action
         if: ${{ inputs.source_pr_number }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -303,7 +303,7 @@ jobs:
       buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -339,7 +339,7 @@ jobs:
       buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -374,7 +374,7 @@ jobs:
       buildkite_url: ${{ steps.check_status.outputs.buildkite_url }}
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -412,7 +412,7 @@ jobs:
     steps:
       - name: Checkout trusted comment action
         if: ${{ inputs.source_pr_number }}
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
@@ -543,7 +543,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
