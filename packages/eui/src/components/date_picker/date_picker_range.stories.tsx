@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import moment from 'moment';
 
@@ -72,6 +72,8 @@ export const Clear: Story = {
     const [endDate, setEndDate] = useState<moment.Moment | null>(
       moment('01/07/1970')
     );
+    // `setFocus` exists on the react-datepicker instance but isn't typed
+    const startDateRef = useRef<{ setFocus: () => void } | null>(null);
 
     return (
       <EuiDatePickerRange
@@ -80,6 +82,8 @@ export const Clear: Story = {
           startDate || endDate
             ? {
                 onClick: () => {
+                  // The button unmounts once both dates are empty
+                  startDateRef.current?.setFocus();
                   setStartDate(null);
                   setEndDate(null);
                 },
@@ -88,6 +92,7 @@ export const Clear: Story = {
         }
         startDateControl={
           <EuiDatePicker
+            inputRef={startDateRef as any}
             selected={startDate}
             onChange={setStartDate}
             startDate={startDate}
