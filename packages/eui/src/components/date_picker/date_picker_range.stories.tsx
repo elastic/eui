@@ -76,12 +76,16 @@ export const Clear: Story = {
     return (
       <EuiDatePickerRange
         {...rest}
-        clear={{
-          onClick: () => {
-            setStartDate(null);
-            setEndDate(null);
-          },
-        }}
+        clear={
+          startDate || endDate
+            ? {
+                onClick: () => {
+                  setStartDate(null);
+                  setEndDate(null);
+                },
+              }
+            : undefined
+        }
         startDateControl={
           <EuiDatePicker
             selected={startDate}

@@ -159,6 +159,19 @@ describe('EuiDatePickerRange', () => {
 
         expect(queryByLabelText('Clear input')).not.toBeInTheDocument();
       });
+
+      it('is not rendered when readOnly', () => {
+        const { queryByLabelText } = render(
+          <EuiDatePickerRange
+            startDateControl={<EuiDatePicker />}
+            endDateControl={<EuiDatePicker />}
+            clear={{ onClick: jest.fn() }}
+            readOnly
+          />
+        );
+
+        expect(queryByLabelText('Clear input')).not.toBeInTheDocument();
+      });
     });
 
     describe('inline', () => {
