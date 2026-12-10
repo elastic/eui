@@ -80,8 +80,11 @@ declare global {
       /**
        * Waits for an element's position to remain stable for a few consecutive checks.
        * This is useful for ensuring that repositioning logic has completed after an event like a scroll.
+       * Pass `includeSize` to also wait for the element's width and height to stop changing.
        */
-      waitForPositionToSettle(): Chainable<JQuery<HTMLElement>>;
+      waitForPositionToSettle(options?: {
+        includeSize?: boolean;
+      }): Chainable<JQuery<HTMLElement>>;
     }
     interface Chainer<Subject> {
       (chainer: 'be.euiDisabled'): Chainable<Subject>;

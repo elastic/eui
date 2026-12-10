@@ -150,7 +150,9 @@ export const stepUpdateVersions = async (
 
     if (options.type === 'snapshot') {
       const newVersion = getUpcomingSnapshotVersion(currentVersion, snapshotId);
-      await updateWorkspaceVersion(workspace.name, newVersion);
+      await updateWorkspaceVersion(workspace.name, newVersion, {
+        force: true,
+      });
 
       logger.info(
         `[${workspace.name}] Updating version ${currentVersion} -> ${newVersion}`

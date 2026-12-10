@@ -171,29 +171,6 @@ export const useUnconstrainedHeight = ({
   ]);
 };
 
-/**
- * Returns the width available to the cells of the virtualize container,
- * rounded down to a whole pixel.
- *
- * `clientWidth` is rounded to the nearest pixel, so it can be up to half a
- * pixel wider than the real content box. Columns sized from it would
- * overflow, show a horizontal scroll bar, and (in a container whose height
- * is near the content height) toggle the vertical scroll bar endlessly.
- *
- * @param contentBoxWidth the fractional content-box width reported by a ResizeObserver
- */
-export const getVirtualizeContainerContentWidth = (
-  contentBoxWidth: number,
-  clientWidth: number
-) =>
-  // Before the first ResizeObserver callback, fall back to the rounded width
-  contentBoxWidth ? Math.floor(contentBoxWidth) : clientWidth;
-
-/**
- * Observes the fractional content-box width of an element. The content box
- * excludes scroll bars, so it also changes when a scroll bar appears or
- * disappears, and it ignores CSS transforms.
- */
 const useContentBoxWidth = (element: HTMLElement | null) => {
   const [contentBoxWidth, setContentBoxWidth] = useState(0);
 
@@ -213,27 +190,24 @@ const useContentBoxWidth = (element: HTMLElement | null) => {
 
 /**
  * Returns the size of the cell container minus the scroll bar width.
- * @param virtualizeContainer the scrolling element of the virtualized grid
- * @param gridWidth the width of the wrapper element, used as a fallback
  */
 export const useVirtualizeContainerWidth = (
   virtualizeContainer: HTMLDivElement | null,
   gridWidth: number
 ) => {
-  useResizeObserver(virtualizeContainer);
   const contentBoxWidth = useContentBoxWidth(virtualizeContainer);
 
   // re-render data grid on size changes
   const forceRender = useForceRender();
   useUpdateEffect(forceRender, [gridWidth, forceRender]);
 
-  const contentWidth = virtualizeContainer
-    ? getVirtualizeContainerContentWidth(
-        contentBoxWidth,
-        virtualizeContainer.clientWidth
-      )
-    : 0;
+  // `clientWidth` rounds to the nearest pixel, so columns sized from it can
+  // overflow the real content box. Round the fractional width down instead.
+  const contentWidth = !virtualizeContainer
+    ? 0
+    : contentBoxWidth
+    ? Math.floor(contentBoxWidth)
+    : virtualizeContainer.clientWidth;
 
-  // If the virtualization container can't be measured yet, fall back to the width of the wrapper element
   return contentWidth || gridWidth;
 };

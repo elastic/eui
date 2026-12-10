@@ -346,8 +346,8 @@ export const euiDataGridStyles = (euiThemeContext: UseEuiTheme) => {
       euiDataGrid__focusWrap: css`
         ${logicalCSS('height', '100%')}
       `,
-      // Lets an auto-width grid shrink inside flex parents. A fixed `width` is
-      // set on the inner grid, so a shrunk wrapper would let it spill over siblings
+      // A fixed `width` is set on the inner grid, so only flexible-width grids
+      // can let the wrapper shrink without spilling over siblings
       autoWidth: css`
         ${logicalCSS('min-width', '0')}
       `,
