@@ -1334,6 +1334,29 @@ describe('EuiFlyout', () => {
       expect(trigger).toHaveFocus();
     });
 
+    it('calls `focusTrapProps.returnFocus` once on close after an outside click and a switch to push and back to overlay', async () => {
+      const returnFocus = jest.fn(() => false);
+      const props: Partial<EuiFlyoutProps> = {
+        ownFocus: false,
+        focusTrapProps: { returnFocus },
+      };
+      const { getByTestSubject, rerender } = render(
+        <FlyoutWithTrigger isOpen={false} />
+      );
+      const trigger = getByTestSubject('trigger');
+      trigger.focus();
+
+      rerender(<FlyoutWithTrigger isOpen type="overlay" {...props} />);
+      fireEvent.mouseDown(getByTestSubject('elsewhere'));
+      rerender(<FlyoutWithTrigger isOpen type="push" {...props} />);
+      rerender(<FlyoutWithTrigger isOpen type="overlay" {...props} />);
+      returnFocus.mockClear();
+      rerender(<FlyoutWithTrigger isOpen={false} {...props} />);
+      await flushReturnFocus();
+
+      expect(returnFocus).toHaveBeenCalledTimes(1);
+    });
+
     it('does not move focus that the user moved out of the flyout', async () => {
       const { getByTestSubject, rerender } = openFromTrigger();
 
