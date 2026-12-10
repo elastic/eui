@@ -22,8 +22,13 @@ const FLYOUT_COMPONENTS: ReadonlySet<string> = new Set([
 
 const DEFAULT_SIZE = 'm';
 
-// The built-in max-width of each named flyout size, from `composeFlyoutSizing`.
 // `value` is what the autofix writes, and `token` is the theme value it equals.
+// Each value is the current value of its token, so the literal can later become
+// the token with no change in width. `m` and `l` are also the exact CSS caps from
+// `composeFlyoutSizing`. The CSS cap of `s` is 403px (`breakpoint.s * 0.7`),
+// which has no theme token. The `s` entry uses `breakpoint.s` (575px) so that the
+// message, the autofix and the token all agree, and so that `s` is not the one
+// size whose migration needs a computed number. It is 172px wider than the old cap.
 const NAMED_SIZE_CAPS: Readonly<
   Record<string, { value: number; token: string }>
 > = {
@@ -76,6 +81,21 @@ const getStaticSize = (
   return undefined;
 };
 
+/**
+ * `true` when the flyout is resizable or might be: `EuiFlyoutResizable`, or a
+ * `resizable` prop that is not a static `false`.
+ */
+const isResizable = (
+  elementName: string,
+  attributes: TSESTree.JSXOpeningElement['attributes']
+): boolean => {
+  if (elementName === 'EuiFlyoutResizable') return true;
+
+  const attr = findAttribute(attributes, 'resizable');
+  if (!attr) return false;
+  return getBooleanValue(attr) !== false;
+};
+
 export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
   create(context) {
     return {
@@ -123,6 +143,20 @@ export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
           return;
         }
 
+        // On a resizable flyout, `true` keeps the initial width within the
+        // size's cap but never limited dragging. Both replacements change
+        // behavior (a number adds a drag limit, removing the prop drops the
+        // initial cap), so the consumer picks one.
+        if (isResizable(elementName, node.attributes)) {
+          context.report({
+            node: attr,
+            messageId: 'deprecatedTrueResizable',
+            data: { size, token: cap.token, value: String(cap.value) },
+            fix: null,
+          });
+          return;
+        }
+
         const replacement = `maxWidth={${cap.value}}`;
         context.report({
           node: attr,
@@ -145,6 +179,8 @@ export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
         'Boolean `maxWidth` is deprecated. `maxWidth={false}` is the default, so remove the prop.',
       deprecatedTrue:
         'Boolean `maxWidth` is deprecated. To keep the cap of `size="{{size}}"`, pass `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()`. The autofix uses its current value, {{value}}.',
+      deprecatedTrueResizable:
+        'Boolean `maxWidth` is deprecated. On a resizable flyout, `maxWidth={true}` keeps the initial width within the cap of `size="{{size}}"`, but it does not limit dragging. Decide which you want: pass `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()` to keep the initial cap and also stop users from dragging wider than {{value}}px, or remove the prop to leave the width uncapped.',
       deprecatedTrueNoEffect:
         'Boolean `maxWidth` is deprecated. `maxWidth={true}` has no effect on `size="{{size}}"`, so remove the prop.',
       deprecatedTrueDynamicSize:
