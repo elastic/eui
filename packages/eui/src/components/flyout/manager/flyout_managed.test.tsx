@@ -18,7 +18,7 @@ jest.mock('react-dom', () => {
 });
 
 import React from 'react';
-import { act } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import * as ReactDOM from 'react-dom';
 
@@ -68,7 +68,12 @@ jest.mock('../flyout.component', () => {
         ...domProps,
         'data-test-subj': 'managed-flyout',
         'data-is-open': isOpen,
-        onClick: () => props.onClose && props.onClose({} as any),
+        onClick: () =>
+          props.onClose && props.onClose({} as any, { reason: 'close-button' }),
+        onKeyDown: (event: KeyboardEvent) =>
+          event.key === 'Escape' &&
+          props.onClose &&
+          props.onClose({} as any, { reason: 'escape' }),
       });
     }),
   };
@@ -155,10 +160,10 @@ describe('EuiManagedFlyout', () => {
     expect(el).toHaveAttribute(PROPERTY_LEVEL, LEVEL_MAIN);
   });
 
-  it('calls closeAllFlyouts during cleanup when main flyout unmounts', async () => {
+  it('calls closeAllFlyouts when the close button closes a main flyout', async () => {
     const onClose = jest.fn();
 
-    const { getByTestSubject, unmount } = renderInProvider(
+    const { getByTestSubject } = renderInProvider(
       <EuiManagedFlyout id="close-me" level={LEVEL_MAIN} onClose={onClose} />
     );
 
@@ -166,16 +171,27 @@ describe('EuiManagedFlyout', () => {
       await userEvent.click(getByTestSubject('managed-flyout'));
     });
 
-    // The onClose should be called when the flyout is clicked
-    expect(onClose).toHaveBeenCalled();
-
-    // The closeAllFlyouts should be called when the component unmounts (cleanup)
-    act(() => {
-      unmount();
+    expect(onClose).toHaveBeenCalledWith(expect.anything(), {
+      reason: 'close-button',
     });
-
     expect(mockCloseAllFlyouts).toHaveBeenCalled();
     expect(mockCloseFlyout).not.toHaveBeenCalled();
+  });
+
+  it('calls closeFlyout when a main flyout closes for any other reason', () => {
+    const onClose = jest.fn();
+
+    const { getByTestSubject } = renderInProvider(
+      <EuiManagedFlyout id="close-me" level={LEVEL_MAIN} onClose={onClose} />
+    );
+
+    fireEvent.keyDown(getByTestSubject('managed-flyout'), { key: 'Escape' });
+
+    expect(onClose).toHaveBeenCalledWith(expect.anything(), {
+      reason: 'escape',
+    });
+    expect(mockCloseFlyout).toHaveBeenCalledWith('close-me');
+    expect(mockCloseAllFlyouts).not.toHaveBeenCalled();
   });
 
   it('calls closeFlyout during cleanup when child flyout unmounts', async () => {
@@ -314,7 +330,7 @@ describe('EuiManagedFlyout', () => {
       };
       const leadingActions = [
         {
-          iconType: 'documents',
+          iconType: 'document',
           onClick: jest.fn(),
           'aria-label': 'View surrounding documents',
         },

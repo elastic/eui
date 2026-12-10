@@ -1,0 +1,16 @@
+# Keeps the actions pinned to commit SHAs up to date
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directories:
+      - /
+      - /.github/actions/*
+    schedule:
+      interval: weekly
+    # Give newly published action versions a few days to be yanked or flagged before we pick them up
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+    labels:
+      - dependencies
