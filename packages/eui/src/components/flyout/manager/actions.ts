@@ -84,7 +84,8 @@ export interface CloseFlyoutAction extends BaseAction {
   flyoutId: string;
   /**
    * When closing a main flyout, also remove the sessions opened after it in
-   * the same history group. Ignored for child flyouts.
+   * the same history group. Sessions in other groups are kept. Ignored for
+   * child flyouts.
    */
   includeNewerSessions?: boolean;
 }
@@ -167,7 +168,11 @@ export interface GoBackAction extends BaseAction {
 export interface GoToFlyoutAction extends BaseAction {
   type: typeof ACTION_GO_TO_FLYOUT;
   flyoutId: string;
-  /** When 'child', find the flyout in the childHistory of any session in the current history group and pop to it. When 'main' or omitted, find session by mainFlyoutId. */
+  /**
+   * When 'child', find the flyout among the children of any session in the current history group
+   * and go to it: the session becomes current, and pops to the child when it is in its childHistory.
+   * When 'main' or omitted, find session by mainFlyoutId.
+   */
   level?: EuiFlyoutLevel;
 }
 

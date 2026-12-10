@@ -81,7 +81,11 @@ const moveHistoryGroupToTop = (
   return [...otherSessions, ...groupSessions];
 };
 
-/** Removes the sessions after the target session and makes it current. */
+/**
+ * Makes the target session current. When it is in the current history group,
+ * only the group's newer sessions are removed and the group moves to the top.
+ * When it is in another group, every newer session is removed.
+ */
 const goToMainFlyout = (
   state: EuiFlyoutManagerState,
   flyoutId: string
@@ -407,7 +411,6 @@ export function flyoutManagerReducer(
                 session.historyKey === sessionToRemove.historyKey)
           );
 
-          // Remove all flyouts associated with the sessions (main + current child + child history)
           const flyoutsToRemove = new Set<string>();
           sessionsToRemove.forEach((session) => {
             addSessionFlyoutsToRemove(session, flyoutsToRemove);
@@ -771,7 +774,8 @@ export function flyoutManagerReducer(
       return { ...state, sessions: newSessions, flyouts: newFlyouts };
     }
 
-    // Navigate to a specific flyout (by main session, or by child in the history of a session in the current group)
+    // Navigate to a specific flyout: a main session, or a child of any session
+    // in the current group (its current child or one in its `childHistory`)
     case ACTION_GO_TO_FLYOUT: {
       const { flyoutId, level } = action;
 

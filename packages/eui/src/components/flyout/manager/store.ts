@@ -65,6 +65,7 @@ export interface FlyoutManagerStore {
   /**
    * Removes a flyout. For a main flyout, `includeNewerSessions` also removes
    * the sessions opened after it in the same history group, in one update.
+   * Sessions in other history groups are kept.
    */
   closeFlyout: (
     flyoutId: string,
@@ -83,6 +84,8 @@ export interface FlyoutManagerStore {
   /**
    * Updates the title and icon of a registered flyout without re-registering
    * it. Both values are replaced, so omitting `iconType` removes the current icon.
+   * A managed flyout sets these from its own props, so a call for it is
+   * overwritten the next time its title or icon prop changes.
    */
   setTitle: (flyoutId: string, title: string, iconType?: IconType) => void;
   setPagination: (
