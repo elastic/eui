@@ -1302,6 +1302,38 @@ describe('EuiFlyout', () => {
       expect(trigger).toHaveFocus();
     });
 
+    it('returns focus to a trigger that was disabled while the flyout was open', async () => {
+      const DisablesTrigger = ({ isOpen }: { isOpen: boolean }) => (
+        <>
+          <button data-test-subj="trigger" disabled={isOpen}>
+            Trigger
+          </button>
+          {isOpen && (
+            <EuiFlyout
+              data-test-subj="flyout"
+              type="push"
+              pushMinBreakpoint="xs"
+              aria-label="Flyout"
+              onClose={() => {}}
+            />
+          )}
+        </>
+      );
+      const { getByTestSubject, rerender } = render(
+        <DisablesTrigger isOpen={false} />
+      );
+      const trigger = getByTestSubject('trigger');
+      trigger.focus();
+      rerender(<DisablesTrigger isOpen={true} />);
+      await flushReturnFocus();
+      expect(getByTestSubject('flyout')).toHaveFocus();
+
+      rerender(<DisablesTrigger isOpen={false} />);
+      await flushReturnFocus();
+
+      expect(trigger).toHaveFocus();
+    });
+
     it('does not move focus that the user moved out of the flyout', async () => {
       const { getByTestSubject, rerender } = openFromTrigger();
 
