@@ -152,7 +152,7 @@ export interface GoBackAction extends BaseAction {
 export interface GoToFlyoutAction extends BaseAction {
   type: typeof ACTION_GO_TO_FLYOUT;
   flyoutId: string;
-  /** When 'child', find flyout in current session's childHistory and pop to it. When 'main' or omitted, find session by mainFlyoutId. */
+  /** When 'child', find the flyout in the childHistory of any session in the current history group and pop to it. When 'main' or omitted, find session by mainFlyoutId. */
   level?: EuiFlyoutLevel;
 }
 

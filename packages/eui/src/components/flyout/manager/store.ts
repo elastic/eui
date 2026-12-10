@@ -201,7 +201,6 @@ function createStore(
           title: entry.title,
           iconType: entry.iconType,
           onClick: () => {
-            dispatchFn(goToFlyoutAction(mainFlyoutId, 'main'));
             dispatchFn(goToFlyoutAction(entry.flyoutId, 'child'));
           },
         });

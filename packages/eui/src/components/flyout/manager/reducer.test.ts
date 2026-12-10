@@ -14,6 +14,8 @@
  */
 
 import { flyoutManagerReducer, initialState } from './reducer';
+import type { Action } from './actions';
+import type { EuiFlyoutManagerState } from './types';
 import {
   addFlyout,
   closeFlyout,
@@ -44,6 +46,12 @@ import {
   STAGE_RETURNING,
   STAGE_CLOSING,
 } from './const';
+
+const apply = (
+  state: EuiFlyoutManagerState,
+  ...actions: Action[]
+): EuiFlyoutManagerState =>
+  actions.reduce((acc, action) => flyoutManagerReducer(acc, action), state);
 
 describe('flyoutManagerReducer', () => {
   describe('initial state', () => {
@@ -1261,6 +1269,122 @@ describe('flyoutManagerReducer', () => {
         'main-1',
         'child-1',
       ]); // child-2, child-3 removed
+    });
+
+    describe('child of an earlier session in the current history group', () => {
+      const key = Symbol('group');
+
+      const buildState = () =>
+        apply(
+          initialState,
+          addFlyout('main-1', 'Main 1', LEVEL_MAIN, undefined, key),
+          addFlyout('child-1a', 'Child 1a', LEVEL_CHILD),
+          addFlyout('child-1b', 'Child 1b', LEVEL_CHILD),
+          addFlyout('child-1c', 'Child 1c', LEVEL_CHILD),
+          addFlyout('main-2', 'Main 2', LEVEL_MAIN, undefined, key),
+          addFlyout('child-2a', 'Child 2a', LEVEL_CHILD),
+          addFlyout('main-3', 'Main 3', LEVEL_MAIN, undefined, key)
+        );
+
+      it('makes the earlier session current and pops to the child in one update', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          goToFlyout('child-1a', 'child')
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual(['main-1']);
+        expect(state.sessions[0].childFlyoutId).toBe('child-1a');
+        expect(state.sessions[0].childTitle).toBe('Child 1a');
+        expect(state.sessions[0].childHistory).toEqual([]);
+        expect(state.flyouts.map((f) => f.flyoutId)).toEqual([
+          'main-1',
+          'child-1a',
+        ]);
+      });
+
+      it('goes to the current child of an earlier session', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          goToFlyout('child-1c', 'child')
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual(['main-1']);
+        expect(state.sessions[0].childFlyoutId).toBe('child-1c');
+        expect(state.sessions[0].childHistory.map((e) => e.flyoutId)).toEqual([
+          'child-1a',
+          'child-1b',
+        ]);
+        expect(state.flyouts.map((f) => f.flyoutId)).toEqual([
+          'main-1',
+          'child-1a',
+          'child-1b',
+          'child-1c',
+        ]);
+      });
+
+      it('does nothing when the child is already the current child of the current session', () => {
+        const state = apply(
+          initialState,
+          addFlyout('main-1', 'Main 1', LEVEL_MAIN, undefined, key),
+          addFlyout('child-1a', 'Child 1a', LEVEL_CHILD)
+        );
+
+        expect(
+          flyoutManagerReducer(state, goToFlyout('child-1a', 'child'))
+        ).toBe(state);
+      });
+
+      it('keeps the newer children of the target session out of the result', () => {
+        const state = flyoutManagerReducer(
+          buildState(),
+          goToFlyout('child-1b', 'child')
+        );
+
+        expect(state.sessions[0].childFlyoutId).toBe('child-1b');
+        expect(state.sessions[0].childHistory.map((e) => e.flyoutId)).toEqual([
+          'child-1a',
+        ]);
+        expect(state.flyouts.map((f) => f.flyoutId)).toEqual([
+          'main-1',
+          'child-1a',
+          'child-1b',
+        ]);
+      });
+
+      it('keeps sessions from other history groups', () => {
+        const otherKey = Symbol('other');
+        const state = apply(
+          buildState(),
+          addFlyout('other-1', 'Other', LEVEL_MAIN, undefined, otherKey),
+          addFlyout('main-4', 'Main 4', LEVEL_MAIN, undefined, key),
+          goToFlyout('child-1a', 'child')
+        );
+
+        expect(state.sessions.map((s) => s.mainFlyoutId)).toEqual([
+          'other-1',
+          'main-1',
+        ]);
+      });
+
+      it('does nothing when the child is not in the history of any session in the group', () => {
+        const state = buildState();
+
+        expect(
+          flyoutManagerReducer(state, goToFlyout('missing', 'child'))
+        ).toBe(state);
+      });
+
+      it('does nothing when the child belongs to a session in another history group', () => {
+        const otherKey = Symbol('other');
+        const state = apply(
+          buildState(),
+          addFlyout('other-1', 'Other', LEVEL_MAIN, undefined, otherKey)
+        );
+
+        expect(
+          flyoutManagerReducer(state, goToFlyout('child-1a', 'child'))
+        ).toBe(state);
+      });
     });
   });
 
