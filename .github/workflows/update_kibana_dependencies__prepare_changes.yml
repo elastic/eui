@@ -74,7 +74,7 @@ jobs:
             echo "$num_deps dependencies to update"
           fi
       - name: Checkout the upstream elastic/kibana repository
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: elastic/kibana
           fetch-depth: 1
@@ -93,7 +93,7 @@ jobs:
           corepack prepare "pnpm@${pnpm_ver}" --activate
       - name: Fetch ephemeral GitHub token
         id: fetch_ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@2feb1c6f5086cf8e06f61ef35e275abed3456f7b # v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-4fabc48bd03f
@@ -383,7 +383,7 @@ jobs:
       contents: read
     steps:
       - name: Checkout trusted workflow code
-        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           ref: ${{ github.workflow_sha }}
           persist-credentials: false
