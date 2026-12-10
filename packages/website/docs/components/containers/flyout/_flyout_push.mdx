@@ -4,7 +4,7 @@ Another way to allow for continued interactions of the page content while a flyo
 
 Push flyouts do not use a focus trap, do not close on Escape keypress, do not inherit a [dialog role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role), and do not include any of the default screen reader guidance that overlay flyouts contain out-of-the-box. The page next to them stays usable.
 
-A push flyout with an accessible name, from `aria-label`, `aria-labelledby` or a `flyoutMenuProps.title`, has `role="complementary"` and takes focus when it opens. Without a name it gets no role and does not take focus. Flyouts rendered as `nav` keep their role.
+A push flyout with an accessible name, from `aria-label`, `aria-labelledby`, or a `flyoutMenuProps.title` when the menu renders (set `flyoutMenuDisplayMode="always"` for a title-only menu), has `role="complementary"` and takes focus when it opens. Without a name it gets no role and does not take focus. Flyouts rendered as `nav` keep their role.
 
 A push flyout updated in place does not move focus again, and it keeps the trigger it had when it mounted. Remount it with a `key`, or manage focus yourself, to follow a new item.
 
