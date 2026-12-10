@@ -283,6 +283,14 @@ describe('EuiManagedFlyout', () => {
     );
   });
 
+  it('does not update the title of a child flyout that has none', () => {
+    renderInProvider(
+      <EuiManagedFlyout id="child" level={LEVEL_CHILD} onClose={() => {}} />
+    );
+
+    expect(mockFlyoutManager.setTitle).not.toHaveBeenCalled();
+  });
+
   it('registers child flyout and sets data-level child', () => {
     const { getByTestSubject } = renderInProvider(
       <EuiManagedFlyout level={LEVEL_CHILD} onClose={() => {}} />

@@ -309,7 +309,11 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     ]);
 
     useLayoutEffect(() => {
-      setTitle(flyoutId, title!, _flyoutMenuProps?.iconType);
+      // A child flyout may have no title, and history entries require one
+      if (title === undefined) {
+        return;
+      }
+      setTitle(flyoutId, title, _flyoutMenuProps?.iconType);
     }, [flyoutId, title, _flyoutMenuProps?.iconType, setTitle]);
 
     useLayoutEffect(() => {
