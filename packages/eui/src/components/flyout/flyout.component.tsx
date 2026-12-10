@@ -125,8 +125,10 @@ interface _EuiFlyoutComponentProps {
    * - The flyout is not `resizable`. The one exception is a `size="fill"`
    *   flyout, where a resizable sibling reads it to decide how much room to
    *   leave.
-   * - The flyout has a named `size` and the user has not resized yet. The
-   *   named size's own CSS minimum applies until the first resize.
+   *
+   * A named `size` applies its own CSS minimum width only until a resizable
+   * flyout measures its width on mount. After that, `minWidth` is the only
+   * minimum.
    *
    * It wins over the available space. If the container or a sibling flyout
    * leaves less room than `minWidth`, the flyout stays at `minWidth`.
@@ -280,9 +282,11 @@ interface _EuiFlyoutComponentProps {
   /**
    * Whether the flyout should be resizable.
    *
-   * A named `size` (`s`, `m`, `l`) applies its own CSS min and max width until
-   * the user first resizes. After that the flyout has an explicit width and
-   * only `minWidth` and a numeric `maxWidth` limit it.
+   * A named `size` (`s`, `m`, `l`) sets the initial width, within its own CSS
+   * min and max width. Once mounted, the flyout measures that width and keeps
+   * it as an explicit width, so the named size's CSS limits stop applying
+   * before the user resizes. Only `minWidth` and a numeric `maxWidth` limit it
+   * from then on.
    * @default false
    */
   resizable?: boolean;
