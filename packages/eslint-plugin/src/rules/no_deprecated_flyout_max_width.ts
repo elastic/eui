@@ -178,13 +178,13 @@ export const NoDeprecatedFlyoutMaxWidth = ESLintUtils.RuleCreator.withoutDocs({
       deprecatedFalse:
         'Boolean `maxWidth` is deprecated. `maxWidth={false}` is the default, so remove the prop.',
       deprecatedTrue:
-        'Boolean `maxWidth` is deprecated. To keep the cap of `size="{{size}}"`, pass `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()`. The autofix uses its current value, {{value}}.',
+        'Boolean `maxWidth` is deprecated. Pass a numeric width, such as `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()`. The autofix uses its current value, {{value}}.',
       deprecatedTrueResizable:
         'Boolean `maxWidth` is deprecated. On a resizable flyout, `maxWidth={true}` keeps the initial width within the cap of `size="{{size}}"`, but it does not limit dragging. Decide which you want: pass `maxWidth={{{token}}}` with `euiTheme` from `useEuiTheme()` to keep the initial cap and also stop users from dragging wider than {{value}}px, or remove the prop to leave the width uncapped.',
       deprecatedTrueNoEffect:
         'Boolean `maxWidth` is deprecated. `maxWidth={true}` has no effect on `size="{{size}}"`, so remove the prop.',
       deprecatedTrueDynamicSize:
-        'Boolean `maxWidth` is deprecated. To keep the cap of the flyout size, pass the matching theme breakpoint from `useEuiTheme()`: `euiTheme.breakpoint.m` for `m`, `euiTheme.breakpoint.l` for `l`, `euiTheme.breakpoint.s` for `s`. A `fill` size or a custom width has no cap, so remove the prop.',
+        'Boolean `maxWidth` is deprecated. Pass a numeric width, such as `euiTheme.breakpoint.m` with `euiTheme` from `useEuiTheme()`. For a `fill` size or a custom width, `true` has no cap, so remove the prop.',
     },
   },
   defaultOptions: [],

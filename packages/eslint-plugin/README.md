@@ -50,7 +50,7 @@ See the full table of icon replacements here: https://github.com/elastic/eui/iss
 
 ### `@elastic/eui/no-deprecated-flyout-max-width`
 
-Disallows boolean values for the `maxWidth` prop of `EuiFlyout` and `EuiFlyoutResizable`. Resizing only reads a numeric `maxWidth`, and both boolean values are redundant or have an exact numeric equivalent.
+Disallows boolean values for the `maxWidth` prop of `EuiFlyout` and `EuiFlyoutResizable`. Resizing only reads a numeric `maxWidth`, so the rule replaces boolean values with a number or removes them.
 
 - `maxWidth={false}` is the default. The rule removes the prop.
 - `maxWidth={true}` keeps the built-in cap of the flyout's size. When `size` is a static `"s"`, `"m"` or `"l"`, or is unset, the rule reports the theme breakpoint to pass, such as `euiTheme.breakpoint.m`, and the autofix writes its current value: `575`, `768` or `992`. For `s`, that is 172px wider than the current cap of 403px, because 403px has no theme token. A fixer can't add a `useEuiTheme()` call, so switch the literal to the token afterward. When `size` is a static `"fill"` or a custom width, `true` has no effect and the rule removes the prop.
