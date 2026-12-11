@@ -8,7 +8,7 @@ docs_path: callout
 
 `EuiCallOut` displays important messages directly related to content on the page. Use `color` to convey meaning: information, success, warning or danger.
 
-<!-- eui-story id="display-euicallout--documentation" label="EuiCallOut" height="154" -->
+<!-- eui-story id="display-euicallout--documentation" label="EuiCallOut" height="180" -->
 
 ## Usage
 
