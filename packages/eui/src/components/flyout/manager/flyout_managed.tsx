@@ -346,6 +346,8 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     // Monitor current session changes and fire onActive callback when this flyout becomes active
     // Depends on the IDs, not the session object, because updates such as a
     // new title replace the session without changing which flyout is active.
+    // A main flyout depends on the child ID too, so it fires again when its
+    // child opens, changes or closes.
     const currentMainFlyoutId = currentSession?.mainFlyoutId;
     const currentChildFlyoutId = currentSession?.childFlyoutId;
     useEffect(() => {
