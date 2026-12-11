@@ -43,10 +43,7 @@ const component_colors: _EuiThemeComponentColors = {
     ([backgroundLightText]) => backgroundLightText,
     ['colors.backgroundLightText']
   ),
-  breadcrumbsApplicationColor: computed(
-    ([textSubdued]) => textSubdued,
-    ['colors.textSubdued']
-  ),
+  breadcrumbsApplicationColor: SEMANTIC_COLORS.shade95,
 
   bottomBarBackground: SEMANTIC_COLORS.plainDark,
 
@@ -352,6 +349,8 @@ export const components: _EuiThemeComponents = {
   LIGHT: component_colors,
   DARK: {
     ...component_colors,
+
+    breadcrumbsApplicationColor: SEMANTIC_COLORS.shade55,
 
     buttonGroupFocusColor: SEMANTIC_COLORS.plainLight,
 
