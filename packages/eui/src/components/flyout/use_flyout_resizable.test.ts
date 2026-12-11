@@ -62,6 +62,27 @@ describe('useEuiFlyoutResizable', () => {
     expect(result.current.size).toBe('50vw');
   });
 
+  it('should replace a named size with the measured width on mount, before any user resize', async () => {
+    const { result } = renderHook(() =>
+      useEuiFlyoutResizable({
+        ...mockProps,
+        enabled: true,
+        size: 'm',
+      })
+    );
+
+    expect(result.current.size).toBe('m');
+
+    act(() => {
+      result.current.setFlyoutRef(createMockElement(600));
+    });
+
+    await waitFor(() => {
+      expect(result.current.size).toBe('50%');
+    });
+    expect(mockProps.onResize).not.toHaveBeenCalled();
+  });
+
   it('should return original size instead of measured width when disabled', async () => {
     const { result, rerender } = renderHook(
       (props) => useEuiFlyoutResizable(props),

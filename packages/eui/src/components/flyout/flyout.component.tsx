@@ -118,16 +118,40 @@ interface _EuiFlyoutComponentProps {
    */
   size?: EuiFlyoutSize | CSSProperties['width'];
   /**
-   * Sets the minimum width of the panel.
-   * Especially useful when set with `resizable = true`.
+   * Sets the minimum width in px that a user can resize the flyout to.
+   * It is not applied as CSS `min-width`.
+   *
+   * It is ignored or only partly applied when:
+   * - The flyout is not `resizable`. The one exception is a `size="fill"`
+   *   flyout, where a resizable sibling reads it to decide how much room to
+   *   leave.
+   *
+   * A named `size` applies its own CSS minimum width only until a resizable
+   * flyout measures its width on mount. After that, `minWidth` is the only
+   * minimum.
+   *
+   * It wins over the available space. If the container or a sibling flyout
+   * leaves less room than `minWidth`, the flyout stays at `minWidth`.
    */
   minWidth?: number;
   /**
-   * Sets the max-width of the panel,
-   * set to `true` to use the default size,
-   * set to `false` to not restrict the width,
-   * set to a number for a custom width in px,
-   * set to a string for a custom width in custom measurement.
+   * Sets the max-width of the panel.
+   * Set to a number for a custom width in px.
+   * Set to a string for a custom width in any CSS unit.
+   * Leave it unset to not restrict the width.
+   *
+   * Boolean values are deprecated. `false` is the same as leaving it unset.
+   * For `true`, pass a numeric width, such as `euiTheme.breakpoint.m`.
+   *
+   * It is ignored or only partly applied when:
+   * - The flyout is `resizable` and the value is a string or boolean. Only
+   *   the CSS `max-width` applies. The drag limit ignores it, so users can
+   *   drag the flyout wider than the CSS allows.
+   * - The flyout is maximized.
+   * - The flyout is not `resizable`, has a named `size`, and the value is
+   *   smaller than that size's CSS minimum width. The minimum wins.
+   * - The value is `true` and `size` is not a named size. There is no
+   *   built-in cap to keep.
    * @default false
    */
   maxWidth?: boolean | number | string;
@@ -254,12 +278,20 @@ interface _EuiFlyoutComponentProps {
 
   /**
    * Whether the flyout should be resizable.
+   *
+   * A named `size` (`s`, `m`, `l`) sets the initial width, within its own CSS
+   * min and max width. Once mounted, the flyout measures that width and keeps
+   * it as an explicit width, so the named size's CSS limits stop applying
+   * before the user resizes. Only `minWidth` and a numeric `maxWidth` limit it
+   * from then on.
    * @default false
    */
   resizable?: boolean;
 
   /**
    * Optional callback that fires when the user resizes the flyout.
+   * Only applies when `resizable = true`. It is not called for width changes
+   * from `size`, the container or a sibling flyout.
    */
   onResize?: (width: number) => void;
 
@@ -1053,6 +1085,22 @@ export const EuiFlyoutComponent = forwardRef(
     });
 
     const { euiTheme } = useEuiTheme();
+
+    const maxWidthProp = props.maxWidth;
+    useEffect(() => {
+      if (process.env.NODE_ENV !== 'development') return;
+
+      if (typeof maxWidthProp === 'boolean') {
+        console.warn(
+          'EuiFlyout: boolean `maxWidth` is deprecated. Remove `false`. For `true`, pass a numeric width.'
+        );
+      }
+      if (resizable && typeof maxWidthProp === 'string') {
+        console.warn(
+          'EuiFlyout: a resizable flyout only limits resizing with a numeric `maxWidth`. Pass a number in pixels.'
+        );
+      }
+    }, [maxWidthProp, resizable]);
 
     /**
      * Inline styles position the flyout inside the reference container's
