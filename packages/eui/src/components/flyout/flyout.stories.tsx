@@ -172,6 +172,7 @@ export const PushFlyouts: Story = {
     type: 'push',
     hasAnimation: false,
     pushMinBreakpoint: 'xs',
+    'aria-label': 'Push flyout',
   },
   render: ({ ...args }) => {
     const fillerText = (

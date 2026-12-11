@@ -369,6 +369,73 @@ describe('EuiFlyout', () => {
         cy.get('[data-test-subj="flyoutSpec"]').should('not.exist');
         cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
       });
+
+      it('returns focus to the trigger after switching from overlay to push without an accessible name', () => {
+        cy.viewport(800, 600);
+        cy.mount(<Flyout hasTrigger type="push" pushMinBreakpoint="l" />);
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('.euiOverlayMask').should('exist');
+        cy.viewport(1400, 800);
+        cy.get('.euiOverlayMask').should('not.exist');
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
+      });
+
+      it('keeps focus in the flyout after switching from overlay to push', () => {
+        cy.viewport(800, 600);
+        cy.mount(
+          <Flyout
+            hasTrigger
+            type="push"
+            pushMinBreakpoint="l"
+            aria-label="Flyout"
+          />
+        );
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('.euiOverlayMask').should('exist');
+        cy.viewport(1400, 800);
+        cy.get('.euiOverlayMask').should('not.exist');
+        cy.get('[data-test-subj="flyoutSpec"]').should('be.focused');
+      });
+
+      it('focuses a flyout opened as push', () => {
+        cy.viewport(1400, 800);
+        cy.mount(
+          <Flyout
+            hasTrigger
+            type="push"
+            pushMinBreakpoint="l"
+            aria-label="Flyout"
+          />
+        );
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('be.focused');
+      });
+
+      it('returns focus to the trigger after an outside click with ownFocus={false}', () => {
+        cy.mount(
+          <>
+            <Flyout
+              hasTrigger
+              type="overlay"
+              ownFocus={false}
+              outsideClickCloses={false}
+            />
+            <p data-test-subj="outsideContent">Page content</p>
+          </>
+        );
+
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('exist');
+        cy.get('[data-test-subj="outsideContent"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('exist');
+
+        cy.get('[data-test-subj="euiFlyoutCloseButton"]').click();
+        cy.get('[data-test-subj="flyoutSpec"]').should('not.exist');
+        cy.get('[data-test-subj="flyoutSpecTrigger"]').should('be.focused');
+      });
     });
 
     describe('managed flyouts', () => {
