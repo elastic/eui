@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiLoadingElastic, EuiLoadingElasticProps } from './loading_elastic';
@@ -22,3 +23,8 @@ export default meta;
 type Story = StoryObj<EuiLoadingElasticProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiLoadingElasticProps) => <EuiLoadingElastic size="xl" />,
+  parameters: { vrt: { skip: true } },
+};

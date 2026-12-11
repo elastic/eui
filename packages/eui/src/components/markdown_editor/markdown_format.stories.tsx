@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -67,6 +68,15 @@ export const Playground: Story = {
   args: {
     children: initialContent,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: Record<string, unknown>) => (
+    <EuiMarkdownFormat>
+      {'## Hello world!\n\nSome **bold** text and an emoji :smile:'}
+    </EuiMarkdownFormat>
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const KitchenSink: Story = {

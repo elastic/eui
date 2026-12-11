@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -98,4 +99,16 @@ export const Inline: Story = {
     listItems,
     type: 'inline',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiDescriptionListProps) => (
+    <EuiDescriptionList
+      listItems={[
+        { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
+        { title: 'Release date', description: '2002' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

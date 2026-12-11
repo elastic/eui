@@ -206,6 +206,24 @@ export const RestrictedDaySelect: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiDatePickerProps) => (
+    <StatefulDatePicker aria-label="Date" />
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `const [selected, setSelected] = useState(moment());
+
+<EuiDatePicker
+  aria-label="Date"
+  selected={selected}
+  onChange={(date) => date && setSelected(date)}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 export const HighContrast: Story = {
   tags: ['vrt-only'],
   globals: { highContrastMode: true },

@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
@@ -66,4 +67,23 @@ export const Playground: Story = {
     onCancel,
     onConfirm,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiConfirmModal
+      aria-labelledby="confirmModalTitleId"
+      title="Discard dashboard changes?"
+      titleProps={{ id: 'confirmModalTitleId' }}
+      onCancel={() => {}}
+      onConfirm={() => {}}
+      cancelButtonText="Keep editing"
+      confirmButtonText="Discard changes"
+      buttonColor="danger"
+      defaultFocusedButton="confirm"
+    >
+      <p>You will lose all unsaved changes made to this dashboard.</p>
+    </EuiConfirmModal>
+  ),
+  parameters: { vrt: { skip: true } },
 };

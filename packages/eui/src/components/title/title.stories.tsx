@@ -39,3 +39,12 @@ export const Playground: Story = {
     children: <h2>Lorem ipsum dolor sit</h2>,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiTitleProps) => (
+    <EuiTitle size="m">
+      <h2>Section title</h2>
+    </EuiTitle>
+  ),
+  parameters: { vrt: { skip: true } },
+};

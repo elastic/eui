@@ -137,6 +137,13 @@ export const IsLoading: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiLoadingDotsProps) => (
+    <EuiLoadingDots aria-label="Agent" size="l" />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 /**
  * VRT only.
  */

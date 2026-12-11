@@ -1,0 +1,258 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+import { snippetForStory } from './story_snippets.mjs';
+
+const SITE_URL = 'https://eui.elastic.co';
+const NOTICE = '<!-- GENERATED FILE. DO NOT EDIT. -->';
+const DOCSET = `project: 'Elastic UI'
+registry: internal
+toc:
+  - folder: components
+`;
+const DOCGEN_ROOT = 'packages/eui-docgen/dist/components';
+
+const STORY_MARKER = /<!--\s*eui-story\s+([^>]+?)\s*-->/g;
+const API_MARKER = /<!--\s*eui-api\s+definitions="([^"]+)"\s*-->/g;
+
+const attributes = (source) =>
+  Object.fromEntries(
+    [...source.matchAll(/([a-z_]+)="([^"]+)"/g)].map(([, key, value]) => [
+      key,
+      value,
+    ])
+  );
+
+const fence = (code) => `\`\`\`tsx\n${code}\n\`\`\``;
+
+export const discoverDocs = (repoRoot) => {
+  const root = path.join(repoRoot, 'packages/eui/src/components');
+  return fs
+    .readdirSync(root, { recursive: true })
+    .filter((file) => file.endsWith('.docs.md'))
+    .map((file) => path.join(root, file))
+    .sort();
+};
+
+const field = (frontmatter, key) =>
+  frontmatter.match(new RegExp(`^${key}:\\s*['"]?(.*?)['"]?$`, 'm'))?.[1];
+
+export const parseDocument = (content, sourcePath) => {
+  const [, frontmatter = '', body = ''] =
+    content.match(/^---\n([\s\S]*?)\n---\n([\s\S]*)$/) ?? [];
+  const title = field(frontmatter, 'title');
+  const description = field(frontmatter, 'description');
+  const docsPath = field(frontmatter, 'docs_path');
+  if (!title || !description || !docsPath) {
+    throw new Error(
+      `${sourcePath}: frontmatter needs title, description and docs_path`
+    );
+  }
+
+  const slug = path.basename(docsPath);
+  return {
+    body: body.trim(),
+    metadata: { title, description, docsPath, slug },
+  };
+};
+
+export const extractStoryReferences = (body) =>
+  [...body.matchAll(STORY_MARKER)].map(([, source]) => {
+    const reference = attributes(source);
+    if (!reference.id || !reference.label) {
+      throw new Error('Story references require "id" and "label"');
+    }
+    return reference;
+  });
+
+const parseDefinitions = (definitions) =>
+  definitions.split(',').map((definition) => {
+    const [displayName, file] = definition.split(':');
+    return { displayName: displayName.trim(), file: file.trim() };
+  });
+
+const cell = (value) =>
+  value
+    .replace(/\|/g, '\\|')
+    .replace(/\r?\n+/g, ' ')
+    .trim();
+const code = (value) => `\`${cell(value.replace(/`/g, "'"))}\``;
+
+export const renderApiMarkdown = (components) =>
+  components
+    .map(
+      ({ displayName, props }) => `### ${displayName}
+
+| Prop | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+${Object.values(props)
+  .map(
+    ({ name, type, isRequired, defaultValue, description }) =>
+      `| ${code(name)} | ${code(type?.raw ?? type?.name ?? 'unknown')} | ${
+        isRequired ? 'Yes' : 'No'
+      } | ${defaultValue ? code(defaultValue) : ''} | ${cell(description)} |`
+  )
+  .join('\n')}`
+    )
+    .join('\n\n');
+
+export const toMarkdown = ({ body, metadata }, snippets, renderApi) => `---
+description: "${metadata.description}"
+navigation_title: "${metadata.title}"
+---
+
+${NOTICE}
+
+${body
+  .replace(STORY_MARKER, (_, source) => {
+    const { id, label } = attributes(source);
+    const storyUrl = `${SITE_URL}/storybook/index.html?path=/story/${encodeURIComponent(
+      id
+    )}`;
+    return `${fence(snippets[id])}\n\n[${label} in Storybook](${storyUrl})`;
+  })
+  .replace(API_MARKER, (_, definitions) =>
+    renderApi(parseDefinitions(definitions))
+  )
+  .replaceAll('](/docs/', `](${SITE_URL}/docs/`)}
+`;
+
+export const toWebsiteMdx = ({ body, metadata }, snippets) => {
+  const imports = [];
+  const page = body
+    .replace(STORY_MARKER, (_, source) => {
+      const { id, label, height = 120 } = attributes(source);
+      return `<StoryPreview id="${id}" label="${label}" height={${height}} snippet={${JSON.stringify(
+        snippets[id]
+      )}} />`;
+    })
+    .replace(API_MARKER, (_, definitions) =>
+      parseDefinitions(definitions)
+        .map(({ displayName, file }) => {
+          const name = `docgen${imports.length}`;
+          imports.push(
+            `import ${name} from '@elastic/eui-docgen/dist/components/${file}.json';`
+          );
+          return `<PropTable definition={${name}.${displayName}} />`;
+        })
+        .join('\n')
+    );
+
+  return `---
+title: "${metadata.title}"
+description: "${metadata.description}"
+---
+
+${NOTICE}
+
+import { StoryPreview } from '@site/src/components';
+${imports.join('\n')}
+
+${page}
+`;
+};
+
+export const toLlmsTxt = (documents) => `# Elastic UI (EUI)
+
+> React components for Elastic products. Each page has a plain-Markdown version with guidance and props tables. Only migrated components are listed; see ${SITE_URL}/docs/ for the rest.
+
+${documents
+  .map(
+    ({ metadata }) =>
+      `- [${metadata.title}](${SITE_URL}/docs/components/${metadata.slug}.md): ${metadata.description}`
+  )
+  .join('\n')}
+`;
+
+const readJson = (repoRoot, relativePath, hint) => {
+  const jsonPath = path.join(repoRoot, relativePath);
+  if (!fs.existsSync(jsonPath)) {
+    throw new Error(`${relativePath} not found; ${hint}`);
+  }
+  return JSON.parse(fs.readFileSync(jsonPath, 'utf8'));
+};
+
+const write = (file, content) => {
+  fs.mkdirSync(path.dirname(file), { recursive: true });
+  fs.writeFileSync(file, content);
+};
+
+export const generatePrototype = ({ repoRoot }) => {
+  const componentsRoot = path.join(repoRoot, 'packages/eui/src/components');
+  const renderApi = (definitions) =>
+    renderApiMarkdown(
+      definitions.map(({ displayName, file }) => ({
+        displayName,
+        props: readJson(
+          repoRoot,
+          `${DOCGEN_ROOT}/${file}.json`,
+          'run "yarn workspace @elastic/eui-docgen build" first'
+        )[displayName].props,
+      }))
+    );
+
+  const documents = discoverDocs(repoRoot).map((sourcePath) => {
+    const document = parseDocument(
+      fs.readFileSync(sourcePath, 'utf8'),
+      sourcePath
+    );
+    const snippets = Object.fromEntries(
+      extractStoryReferences(document.body).map(({ id }) => [
+        id,
+        snippetForStory(componentsRoot, id),
+      ])
+    );
+    return { ...document, snippets };
+  });
+
+  const website = path.join(repoRoot, 'packages/website');
+  const ignoreFile = path.join(website, 'docs/components/.gitignore');
+  if (fs.existsSync(ignoreFile)) {
+    for (const line of fs.readFileSync(ignoreFile, 'utf8').split('\n')) {
+      if (line.endsWith('.mdx')) {
+        fs.rmSync(path.join(path.dirname(ignoreFile), line), { force: true });
+      }
+    }
+  }
+  fs.rmSync(path.join(website, 'static/docs/components'), {
+    recursive: true,
+    force: true,
+  });
+
+  for (const document of documents) {
+    const { slug, docsPath } = document.metadata;
+    const { snippets } = document;
+    write(
+      path.join(website, `static/docs/components/${slug}.md`),
+      toMarkdown(document, snippets, renderApi)
+    );
+    write(
+      path.join(website, `docs/components/${docsPath}.mdx`),
+      toWebsiteMdx(document, snippets)
+    );
+  }
+
+  write(
+    path.join(website, 'docs/components/.gitignore'),
+    `# GENERATED FILE. DO NOT EDIT.
+/.gitignore
+${documents.map(({ metadata }) => `/${metadata.docsPath}.mdx`).join('\n')}
+`
+  );
+  write(path.join(website, 'static/llms.txt'), toLlmsTxt(documents));
+  write(path.join(website, 'static/docs/docset.yml'), DOCSET);
+
+  return documents;
+};
+
+if (process.argv[1] === fileURLToPath(import.meta.url)) {
+  try {
+    const repoRoot = path.resolve(path.dirname(process.argv[1]), '../..');
+    const { length } = generatePrototype({ repoRoot });
+    console.log(`Generated ${length} documentation page(s).`);
+  } catch (error) {
+    console.error(error.message);
+    process.exitCode = 1;
+  }
+}

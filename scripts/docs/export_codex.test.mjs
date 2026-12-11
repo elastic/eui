@@ -1,0 +1,197 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import test from 'node:test';
+
+import {
+  discoverDocs,
+  generatePrototype,
+  parseDocument,
+  renderApiMarkdown,
+  toMarkdown,
+  toWebsiteMdx,
+} from './export_codex.mjs';
+
+const snippets = {
+  'navigation-euibutton--documentation':
+    '<EuiButton fill>Save changes</EuiButton>',
+};
+
+const docgen = {
+  EuiButton: {
+    props: {
+      color: {
+        name: 'color',
+        description: 'Use `<span>` or <b> | really',
+        isRequired: false,
+        type: { name: 'enum', raw: '"primary" | "danger"' },
+      },
+      size: {
+        name: 'size',
+        description: 'Button size.',
+        isRequired: true,
+        defaultValue: 'm',
+        type: { name: 'string' },
+      },
+    },
+  },
+};
+
+const source = `---
+title: Button
+description: "Button guidance."
+docs_path: navigation/buttons/button
+---
+
+# Button
+
+<!-- eui-story id="navigation-euibutton--documentation" label="Button" -->
+
+## Usage
+
+Usage.
+
+## API
+
+<!-- eui-api definitions="EuiButton:button/button" -->
+
+## Related guidance
+
+- [Save buttons](/docs/patterns/save-buttons/)
+`;
+
+const parse = (content = source) => parseDocument(content, 'button.docs.md');
+const renderApi = () => '### EuiButton';
+
+const createFixture = () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'eui-docs-'));
+  const write = (file, content) => {
+    fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+    fs.writeFileSync(path.join(root, file), content);
+  };
+  write('packages/eui/src/components/button/button.docs.md', source);
+  write('packages/eui/src/components/button/notes.md', 'not a source');
+  write(
+    'packages/eui/src/components/button/button.stories.tsx',
+    `const meta = { title: 'Navigation/EuiButton' };
+export default meta;
+export const Documentation = {
+  render: (_args) => <EuiButton fill>Save changes</EuiButton>,
+};
+`
+  );
+  write(
+    'packages/eui-docgen/dist/components/button/button.json',
+    JSON.stringify(docgen)
+  );
+  return root;
+};
+
+test('discovers only colocated *.docs.md sources', () => {
+  assert.deepEqual(
+    discoverDocs(createFixture()).map((file) => path.basename(file)),
+    ['button.docs.md']
+  );
+});
+
+test('uses the last part of docs_path as the slug and requires the frontmatter', () => {
+  assert.equal(parse().metadata.slug, 'button');
+  assert.throws(
+    () => parseDocument('---\ntitle: Button\n---\n# Button', 'button.docs.md'),
+    /needs title, description and docs_path/
+  );
+});
+
+test('writes the Markdown with snippets and absolute links', () => {
+  const codex = toMarkdown(parse(), snippets, renderApi);
+
+  assert.match(codex, /```tsx\n<EuiButton fill>Save changes<\/EuiButton>\n```/);
+  assert.match(
+    codex,
+    /\[Button in Storybook\]\(https:\/\/eui\.elastic\.co\/storybook\/index\.html\?path=\/story\/navigation-euibutton--documentation\)/
+  );
+  assert.match(
+    codex,
+    /\]\(https:\/\/eui\.elastic\.co\/docs\/patterns\/save-buttons\/\)/
+  );
+  assert.match(codex, /^### EuiButton$/m);
+  assert.doesNotMatch(codex, /eui-story|eui-api/);
+});
+
+test('writes the website page with a story preview and a props table', () => {
+  const website = toWebsiteMdx(parse(), snippets);
+
+  assert.match(
+    website,
+    /<StoryPreview id="navigation-euibutton--documentation" label="Button" height=\{120\} snippet=\{"<EuiButton fill>Save changes<\/EuiButton>"\} \/>/
+  );
+  assert.match(
+    website,
+    /import docgen0 from '@elastic\/eui-docgen\/dist\/components\/button\/button\.json';/
+  );
+  assert.match(website, /<PropTable definition=\{docgen0\.EuiButton\} \/>/);
+  assert.doesNotMatch(website, /slug:/);
+});
+
+test('lets a story reference set the preview height', () => {
+  const document = parse(
+    source.replace('label="Button"', 'label="Button" height="320"')
+  );
+
+  assert.match(toWebsiteMdx(document, snippets), /height=\{320\}/);
+});
+
+test('rejects a story that does not exist', () => {
+  const root = createFixture();
+  fs.writeFileSync(
+    path.join(root, 'packages/eui/src/components/button/button.docs.md'),
+    source.replace('euibutton--documentation', 'euibutton--missing')
+  );
+
+  assert.throws(() => generatePrototype({ repoRoot: root }), /not found/);
+});
+
+test('generates the Codex, website and agent-facing files', () => {
+  const root = createFixture();
+  generatePrototype({ repoRoot: root });
+
+  for (const file of [
+    'packages/website/static/docs/docset.yml',
+    'packages/website/docs/components/navigation/buttons/button.mdx',
+    'packages/website/static/docs/components/button.md',
+    'packages/website/static/llms.txt',
+  ]) {
+    assert.ok(fs.existsSync(path.join(root, file)), file);
+  }
+  assert.match(
+    fs.readFileSync(
+      path.join(root, 'packages/website/docs/components/.gitignore'),
+      'utf8'
+    ),
+    /^\/\.gitignore\n\/navigation\/buttons\/button\.mdx$/m
+  );
+});
+
+test('renders API props as Markdown tables', () => {
+  const markdown = renderApiMarkdown([
+    { displayName: 'EuiButton', props: docgen.EuiButton.props },
+  ]);
+
+  assert.match(markdown, /^### EuiButton$/m);
+  assert.match(markdown, /\| `color` \| `"primary" \\\| "danger"` \| No \|/);
+  assert.match(markdown, /\| `size` \| `string` \| Yes \| `m` \|/);
+  assert.match(markdown, /`<span>` or <b> \\\| really/);
+});
+
+test('removes the pages it generated last time', () => {
+  const root = createFixture();
+  generatePrototype({ repoRoot: root });
+
+  const components = path.join(root, 'packages/website/docs/components');
+  fs.writeFileSync(path.join(components, 'old.mdx'), 'stale');
+  fs.appendFileSync(path.join(components, '.gitignore'), '/old.mdx\n');
+  generatePrototype({ repoRoot: root });
+
+  assert.ok(!fs.existsSync(path.join(components, 'old.mdx')));
+});

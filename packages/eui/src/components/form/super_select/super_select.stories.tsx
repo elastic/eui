@@ -124,6 +124,36 @@ const StatefulPlayground = ({
   );
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const options = [
+  { value: 'option-1', inputDisplay: 'Option 1' },
+  { value: 'option-2', inputDisplay: 'Option 2' },
+  { value: 'option-3', inputDisplay: 'Option 3' },
+];
+const [value, setValue] = useState('option-1');
+
+<EuiSuperSelect
+  options={options}
+  valueOfSelected={value}
+  onChange={setValue}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiSuperSelectProps) => (
+    <StatefulPlayground
+      valueOfSelected="option-1"
+      options={[
+        { value: 'option-1', inputDisplay: 'Option 1' },
+        { value: 'option-2', inputDisplay: 'Option 2' },
+        { value: 'option-3', inputDisplay: 'Option 3' },
+      ]}
+    />
+  ),
+};
+
 /* VRT */
 
 export const Open: Story = {

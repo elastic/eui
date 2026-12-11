@@ -30,6 +30,11 @@ type Story = StoryObj<EuiIconProps>;
 
 export const Playground: Story = {};
 
+export const Documentation: Story = {
+  render: (_args: EuiIconProps) => <EuiIcon type="grid" title="Grid" />,
+  parameters: { vrt: { skip: true } },
+};
+
 export const AllIcons: Story = {
   tags: ['vrt-only'],
   parameters: {

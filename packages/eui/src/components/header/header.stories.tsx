@@ -56,6 +56,28 @@ type Story = StoryObj<EuiHeaderProps>;
 
 export const Playground: Story = {};
 
+export const Documentation: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+          breadcrumbs: [{ text: 'Management', href: '#' }, { text: 'Users' }],
+        },
+        {
+          items: [
+            <EuiHeaderLinks>
+              <EuiHeaderLink>Docs</EuiHeaderLink>
+              <EuiHeaderLink>Support</EuiHeaderLink>
+            </EuiHeaderLinks>,
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const Sections: Story = {
   args: {
     position: 'fixed',
@@ -81,7 +103,7 @@ export const Sections: Story = {
           <EuiHeaderLinks aria-label="App navigation dark theme example">
             <EuiHeaderLink isActive>Docs</EuiHeaderLink>
             <EuiHeaderLink>Code</EuiHeaderLink>
-            <EuiHeaderLink iconType="help"> Help</EuiHeaderLink>
+            <EuiHeaderLink iconType="question"> Help</EuiHeaderLink>
           </EuiHeaderLinks>,
           <EuiHeaderSectionItemButton aria-label="Account menu">
             <EuiAvatar name="John Username" size="s" />

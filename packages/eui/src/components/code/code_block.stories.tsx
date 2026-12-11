@@ -52,6 +52,24 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiCodeBlockProps) => (
+    <EuiCodeBlock language="html" isCopyable lineNumbers>
+      {htmlCode}
+    </EuiCodeBlock>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `<EuiCodeBlock language="html" isCopyable lineNumbers>
+  {\`<p>
+  <!-- Hello world -->
+</p>\`}
+</EuiCodeBlock>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 export const StartValue: Story = {
   args: {
     children: htmlCode,

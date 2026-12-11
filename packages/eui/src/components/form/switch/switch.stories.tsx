@@ -56,6 +56,28 @@ const StatefulSwitch = ({ checked, onChange, ...rest }: EuiSwitchProps) => {
   return <EuiSwitch checked={_checked} onChange={handleOnChange} {...rest} />;
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [checked, setChecked] = useState(false);
+
+<EuiSwitch
+  label="Malware protection"
+  checked={checked}
+  onChange={(e) => setChecked(e.target.checked)}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiSwitchProps) => (
+    <StatefulSwitch
+      checked={false}
+      label="Malware protection"
+      onChange={() => {}}
+    />
+  ),
+};
+
 // adding a specific story for VRT permutation testing, excluded
 // from the sidebar via the added tag (filtering is set up in the manager.ts file)
 export const KitchenSink: Story = {

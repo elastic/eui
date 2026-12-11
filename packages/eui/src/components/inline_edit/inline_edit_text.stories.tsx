@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiInlineEditText, EuiInlineEditTextProps } from './inline_edit_text';
@@ -35,4 +36,14 @@ export const EditMode: Story = {
     inputAriaLabel: 'Edit text inline',
     startWithEditOpen: true,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiInlineEditTextProps) => (
+    <EuiInlineEditText
+      inputAriaLabel="Edit text inline"
+      defaultValue="Hello World!"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

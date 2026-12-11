@@ -123,6 +123,19 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiFormControlLayoutProps) => (
+    <EuiFormControlLayout icon="magnify" clear={{ onClick: () => {} }}>
+      <EuiFieldText
+        type="search"
+        controlOnly
+        aria-label="Use aria labels when no actual label is in use"
+      />
+    </EuiFormControlLayout>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const IconShape: Story = {
   parameters: {
     controls: {

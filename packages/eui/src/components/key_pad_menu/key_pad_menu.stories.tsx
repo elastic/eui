@@ -96,6 +96,26 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiKeyPadMenuProps) => (
+    <EuiKeyPadMenu>
+      <EuiKeyPadMenuItem label="Dashboard">
+        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+      <EuiKeyPadMenuItem label="Canvas">
+        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+      <EuiKeyPadMenuItem label="Lens" isSelected>
+        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+      <EuiKeyPadMenuItem label="Graph">
+        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+    </EuiKeyPadMenu>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const CheckableSingle: Story = {
   args: {
     children: [

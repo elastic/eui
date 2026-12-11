@@ -72,6 +72,18 @@ const FilterButtonPopover = ({ label = 'Composers' }: { label?: string }) => {
   );
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiFilterGroupProps) => (
+    <EuiFilterGroup>
+      <EuiFilterButton isToggle isSelected hasActiveFilters>
+        Open
+      </EuiFilterButton>
+      <EuiFilterButton isToggle>Closed</EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithPopover: Story = {
   render: ({ ...args }) => (
     <EuiFilterGroup {...args}>

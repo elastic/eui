@@ -84,3 +84,23 @@ export const Playground: Story = {
     initialSelectedTab: tabs[0],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiTabbedContentProps) => (
+    <EuiTabbedContent
+      tabs={[
+        {
+          id: 'cobalt',
+          name: 'Cobalt',
+          content: <EuiText>Cobalt content</EuiText>,
+        },
+        {
+          id: 'dextrose',
+          name: 'Dextrose',
+          content: <EuiText>Dextrose content</EuiText>,
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

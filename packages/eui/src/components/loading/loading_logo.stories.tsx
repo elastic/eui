@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiLoadingLogo, EuiLoadingLogoProps } from './loading_logo';
@@ -26,3 +27,10 @@ export default meta;
 type Story = StoryObj<EuiLoadingLogoProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiLoadingLogoProps) => (
+    <EuiLoadingLogo logo="logoObservability" size="l" />
+  ),
+  parameters: { vrt: { skip: true } },
+};

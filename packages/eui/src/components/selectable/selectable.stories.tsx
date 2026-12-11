@@ -114,6 +114,44 @@ export const Playground: Story = {
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [options, setOptions] = useState([
+  { label: 'Titan' },
+  { label: 'Mimas', checked: 'on' },
+  { label: 'Dione' },
+]);
+
+<EuiSelectable
+  aria-label="Choose moons"
+  searchable
+  options={options}
+  onChange={setOptions}
+>
+  {(list, search) => (
+    <>
+      {search}
+      {list}
+    </>
+  )}
+</EuiSelectable>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiSelectableProps) => (
+    <StatefulSelectable
+      aria-label="Choose moons"
+      searchable
+      options={[
+        { label: 'Titan' },
+        { label: 'Mimas', checked: 'on' },
+        { label: 'Dione' },
+      ]}
+    />
+  ),
+};
+
 export const WithSearch: Story = {
   args: {
     options,

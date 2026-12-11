@@ -47,6 +47,24 @@ export const Playground: Story = {
   render: (args) => <StatefulColorPicker {...args} />,
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [color, setColor, errors] = useColorPickerState('#D36086');
+
+<EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+  <EuiColorPicker onChange={setColor} color={color} isInvalid={!!errors} />
+</EuiFormRow>`,
+    },
+    vrt: { skip: true },
+  },
+  render: () => (
+    <EuiFormRow label="Pick a color">
+      <StatefulColorPicker color="#D36086" onChange={() => {}} />
+    </EuiFormRow>
+  ),
+};
+
 export const InFormRow: Story = {
   name: 'In FormRow',
   parameters: {

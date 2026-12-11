@@ -55,6 +55,11 @@ export const Playground: Story = {
 };
 disableStorybookControls(Playground, ['buttonRef']);
 
+export const Documentation: Story = {
+  render: (_args: EuiButtonProps) => <EuiButton fill>Save changes</EuiButton>,
+  parameters: { vrt: { skip: true } },
+};
+
 /* VRT only */
 
 export const KitchenSink: Story = {

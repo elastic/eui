@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
@@ -44,4 +45,17 @@ export const Playground: Story = {
     ],
     onPinClick: () => {},
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Pinned item', pinned: true },
+        { id: '2', label: 'Unpinned item', pinned: false },
+      ]}
+      onPinClick={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

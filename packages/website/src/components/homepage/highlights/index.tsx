@@ -36,21 +36,21 @@ const CONTENT_DATA = [
   },
   {
     title: 'Spacer',
-    href: './docs/components/layout/spacer/',
+    href: './docs/components/spacer',
     svg: SvgSpacer,
     description:
       'Component with strictly defined height to organise content blocks',
   },
   {
     title: 'Text',
-    href: './docs/components/display/text',
+    href: './docs/components/text',
     svg: SvgText,
     description:
       'Simple HTML text like paragraphs or lists, wrapped in a single component',
   },
   {
     title: 'Title',
-    href: './docs/components/display/title',
+    href: './docs/components/title',
     svg: SvgTitle,
     description:
       'Component for styling the page, section, and content headings',
@@ -63,39 +63,39 @@ const CONTENT_DATA = [
   },
   {
     title: 'Button',
-    href: './docs/components/navigation/buttons/button',
+    href: './docs/components/button',
     svg: SvgButton,
     description:
       'Variety of buttons and button groups with different styles and colours',
   },
   {
     title: 'Link',
-    href: './docs/components/navigation/link',
+    href: './docs/components/link',
     svg: SvgLink,
     description: 'Component designed to display nicely within a block of text',
   },
   {
     title: 'Tooltip',
-    href: './docs/components/display/tooltip',
+    href: './docs/components/tooltip',
     svg: SvgTooltip,
     description:
       'Contextual information hint with flexible positioning and behavior',
   },
   {
     title: 'Panel',
-    href: './docs/components/containers/panel',
+    href: './docs/components/panel',
     svg: SvgPanel,
     description: 'Layout helper, commonly used as a base for other components',
   },
   {
     title: 'Callout',
-    href: './docs/components/display/callout',
+    href: './docs/components/callout',
     svg: SvgCallout,
     description: 'Important message directly related to content on the page',
   },
   {
     title: 'Card',
-    href: './docs/components/containers/card',
+    href: './docs/components/card',
     svg: SvgCard,
     description:
       'Vertical or horizontal cards, containing any custom components needed',

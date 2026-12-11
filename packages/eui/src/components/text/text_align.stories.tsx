@@ -48,3 +48,12 @@ export const CloneElement: Story = {
     cloneElement: true,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiTextAlignProps) => (
+    <EuiTextAlign textAlign="center">
+      <p>Center aligned paragraph.</p>
+    </EuiTextAlign>
+  ),
+  parameters: { vrt: { skip: true } },
+};

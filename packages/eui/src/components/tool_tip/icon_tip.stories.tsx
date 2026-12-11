@@ -83,3 +83,14 @@ export const Playground: Story = {
     }
   }),
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiIconTipProps) => (
+    <EuiIconTip
+      aria-label="Source maps help"
+      content="Source maps map minified code to the original source"
+      position="right"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

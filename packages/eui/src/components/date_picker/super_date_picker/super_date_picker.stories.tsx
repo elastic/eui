@@ -90,6 +90,18 @@ enableFunctionToggleControls(Playground, [
   'onRefreshChange',
 ]);
 
+export const Documentation: Story = {
+  render: (_args: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      start="now-15m"
+      end="now"
+      onTimeChange={() => {}}
+      onRefreshChange={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const CustomQuickSelectPanel: Story = {
   parameters: {
     controls: {

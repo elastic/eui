@@ -44,3 +44,8 @@ export default meta;
 type Story = StoryObj<EuiSpacerProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiSpacerProps) => <EuiSpacer size="l" />,
+  parameters: { vrt: { skip: true } },
+};

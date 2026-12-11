@@ -38,3 +38,16 @@ export const Playground: Story = {
     ),
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFacetGroupProps) => (
+    <EuiFacetGroup style={{ maxWidth: 200 }}>
+      <EuiFacetButton quantity={6}>Simple, no icon</EuiFacetButton>
+      <EuiFacetButton quantity={6} isSelected>
+        Simple, selected
+      </EuiFacetButton>
+      <EuiFacetButton quantity={60}>Another facet</EuiFacetButton>
+    </EuiFacetGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

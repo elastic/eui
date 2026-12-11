@@ -48,6 +48,17 @@ export const Playground: Story = {
   ),
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiPageProps) => (
+    <EuiPage paddingSize="m">
+      <EuiPageBody>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const RestrictWidth: Story = {
   parameters: { controls: { include: ['restrictWidth'] } },
   args: {

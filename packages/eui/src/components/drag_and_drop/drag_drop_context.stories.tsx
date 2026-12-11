@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj, ReactRenderer } from '@storybook/react-vite';
 import type { StoryContext } from 'storybook/internal/csf';
 import { expect, fireEvent, waitFor } from 'storybook/test';
@@ -25,6 +25,7 @@ import { EuiTitle } from '../title';
 import { EuiDroppable } from './droppable';
 import { EuiDraggable } from './draggable';
 import { EuiDragDropContext } from './drag_drop_context';
+import { euiDragDropReorder } from './services';
 
 const meta: Meta<DragDropContextProps> = {
   title: 'Display/EuiDragDropContext',
@@ -70,6 +71,69 @@ export const Playground: Story = {
         </EuiDraggable>
       </EuiDroppable>
     ),
+  },
+};
+
+const DocumentationExample = () => {
+  const [list, setList] = useState([
+    { id: 'item-1', content: 'Item 1' },
+    { id: 'item-2', content: 'Item 2' },
+    { id: 'item-3', content: 'Item 3' },
+  ]);
+
+  const onDragEnd: DragDropContextProps['onDragEnd'] = ({
+    source,
+    destination,
+  }) => {
+    if (source && destination) {
+      setList(euiDragDropReorder(list, source.index, destination.index));
+    }
+  };
+
+  return (
+    <EuiDragDropContext onDragEnd={onDragEnd}>
+      <EuiDroppable droppableId="droppable-area" spacing="m" withPanel>
+        {list.map(({ id, content }, index) => (
+          <EuiDraggable key={id} index={index} draggableId={id} spacing="m">
+            {(_, state) => (
+              <EuiPanel hasShadow={state.isDragging}>{content}</EuiPanel>
+            )}
+          </EuiDraggable>
+        ))}
+      </EuiDroppable>
+    </EuiDragDropContext>
+  );
+};
+
+export const Documentation: Story = {
+  render: (_args: DragDropContextProps) => <DocumentationExample />,
+  parameters: {
+    codeSnippet: {
+      snippet: `const [list, setList] = useState([
+  { id: 'item-1', content: 'Item 1' },
+  { id: 'item-2', content: 'Item 2' },
+  { id: 'item-3', content: 'Item 3' },
+]);
+
+const onDragEnd = ({ source, destination }) => {
+  if (source && destination) {
+    setList(euiDragDropReorder(list, source.index, destination.index));
+  }
+};
+
+<EuiDragDropContext onDragEnd={onDragEnd}>
+  <EuiDroppable droppableId="droppable-area" spacing="m" withPanel>
+    {list.map(({ id, content }, index) => (
+      <EuiDraggable key={id} index={index} draggableId={id} spacing="m">
+        {(_, state) => (
+          <EuiPanel hasShadow={state.isDragging}>{content}</EuiPanel>
+        )}
+      </EuiDraggable>
+    ))}
+  </EuiDroppable>
+</EuiDragDropContext>`,
+    },
+    vrt: { skip: true },
   },
 };
 

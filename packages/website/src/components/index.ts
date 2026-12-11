@@ -9,4 +9,5 @@
 export * from './example';
 export * from './display_toggles';
 export * from './display/icons';
+export * from './story_preview';
 export * from './storybook_link';

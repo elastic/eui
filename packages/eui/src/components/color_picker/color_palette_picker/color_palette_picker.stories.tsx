@@ -145,3 +145,40 @@ export const AppendedTitles: Story = {
     });
   },
 };
+
+export const Documentation: Story = {
+  render: function Render(_args: EuiColorPalettePickerProps<string>) {
+    const [value, setValue] = useState('palette1');
+
+    return (
+      <EuiColorPalettePicker
+        palettes={getInitialPalettes()}
+        onChange={setValue}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: {
+    codeSnippet: {
+      snippet: `<EuiColorPalettePicker
+  palettes={[
+    {
+      value: 'palette1',
+      title: 'EUI color blind',
+      palette: euiPaletteColorBlind(),
+      type: 'fixed',
+    },
+    {
+      value: 'palette2',
+      title: 'EUI palette for status',
+      palette: euiPaletteForStatus(10),
+      type: 'gradient',
+    },
+  ]}
+  onChange={setValue}
+  valueOfSelected={value}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+};

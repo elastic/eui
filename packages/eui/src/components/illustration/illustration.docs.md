@@ -1,0 +1,30 @@
+---
+title: Illustration
+description: 'Renders theme-aware SVG illustrations from the eui-illustrations package.'
+docs_path: illustration
+---
+
+# Illustration
+
+`EuiIllustration` renders an illustration asset. Each asset has a `light` and a `dark` variant, and the component inlines the one that matches the color mode.
+
+<!-- eui-story id="display-euiillustration--documentation" label="EuiIllustration" height="268" -->
+
+## Usage
+
+- Pass an asset from `@elastic/eui-illustrations` to `type`.
+- `@elastic/eui-illustrations` is versioned and published separately from `@elastic/eui`. The catalog can change without an EUI release.
+- By default the SVG fills its container width. Set `fullWidth={false}` to keep its intrinsic width.
+
+## Guidelines
+
+- `alt` defaults to the illustration `title`. Set a more specific `alt` when the illustration conveys meaning.
+- Set `alt=""` for decorative illustrations. They are hidden from assistive technology.
+
+## API
+
+<!-- eui-api definitions="EuiIllustration:illustration/illustration" -->
+
+## Related guidance
+
+- [Empty prompt](/docs/components/empty-prompt/)

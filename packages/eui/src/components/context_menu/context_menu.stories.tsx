@@ -259,3 +259,87 @@ export const InScrollablePopover: Story = {
     );
   },
 };
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+const closePopover = () => setIsPopoverOpen(false);
+
+const panels = [
+  {
+    id: 0,
+    title: 'Actions',
+    items: [
+      { name: 'Edit', icon: 'pencil', onClick: closePopover },
+      { name: 'Share', icon: 'share', panel: 1 },
+    ],
+  },
+  {
+    id: 1,
+    title: 'Share',
+    items: [
+      { name: 'Copy link', icon: 'copy', onClick: closePopover },
+      { name: 'Embed code', icon: 'document', onClick: closePopover },
+    ],
+  },
+];
+
+<EuiPopover
+  aria-label="Actions"
+  button={
+    <EuiButton onClick={() => setIsPopoverOpen(!isPopoverOpen)}>
+      Actions
+    </EuiButton>
+  }
+  isOpen={isPopoverOpen}
+  closePopover={closePopover}
+  panelPaddingSize="none"
+  anchorPosition="downLeft"
+>
+  <EuiContextMenu initialPanelId={0} panels={panels} />
+</EuiPopover>`,
+    },
+    vrt: { skip: true },
+  },
+  render: function Render(_args: EuiContextMenuProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const closePopover = () => setIsPopoverOpen(false);
+
+    const panels: EuiContextMenuProps['panels'] = [
+      {
+        id: 0,
+        title: 'Actions',
+        items: [
+          { name: 'Edit', icon: 'pencil', onClick: closePopover },
+          { name: 'Share', icon: 'share', panel: 1 },
+        ],
+      },
+      {
+        id: 1,
+        title: 'Share',
+        items: [
+          { name: 'Copy link', icon: 'copy', onClick: closePopover },
+          { name: 'Embed code', icon: 'document', onClick: closePopover },
+        ],
+      },
+    ];
+
+    return (
+      <EuiPopover
+        aria-label="Actions"
+        button={
+          <EuiButton onClick={() => setIsPopoverOpen(!isPopoverOpen)}>
+            Actions
+          </EuiButton>
+        }
+        isOpen={isPopoverOpen}
+        closePopover={closePopover}
+        panelPaddingSize="none"
+        anchorPosition="downLeft"
+      >
+        <EuiContextMenu initialPanelId={0} panels={panels} />
+      </EuiPopover>
+    );
+  },
+};
