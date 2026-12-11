@@ -10,20 +10,21 @@ docs_path: button
 
 <!-- eui-story id="navigation-euibutton--documentation" label="EuiButton" height="68" -->
 
-## Usage
+## Choosing a button
 
-- Set `isLoading` while the action runs. Keep the width and block repeat submits.
-- Disabled buttons can't be focused. Explain unavailable actions in nearby text. Use `hasAriaDisabled` only when the button must stay focusable.
-- To navigate, use `EuiLink`. Don't use a button for navigation.
+Pick `EuiButton` by how prominent the action is. Use `fill` for the single most important action in a region, such as one per form, modal or section. In a left-to-right group, put it last. Danger styling is for actions that can lose data.
 
-## Guidelines
+To navigate, use `EuiLink`. A button runs an action.
 
-- Use one filled button per form, modal or section.
-- Put the primary action last in a left-to-right group.
-- Use danger styling only for actions that can lose data.
-- Start labels with a specific verb: "Save changes", "Delete connector".
-- Keep labels short. Don't repeat an adjacent heading or icon.
-- Use full-width buttons only when the layout needs it, usually on narrow screens.
+## Labels
+
+Start with a specific verb: "Save changes", "Delete connector". Keep it short and don't repeat an adjacent heading or icon.
+
+## Loading and disabled states
+
+While the action runs, set `isLoading`. The button keeps its width and blocks repeat submits.
+
+A disabled button can't be focused, so users can't discover why it is unavailable. Explain it in nearby text. If the button must stay focusable, use `hasAriaDisabled`.
 
 ## API
 
