@@ -22,6 +22,11 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
   const { euiTheme } = euiThemeContext;
   const euiToastWidth = euiTheme.base * 27.5; // 440px -> results in 360px toast width
 
+  // 500ms * 2. Height, lift, and fade share one curve so the pile fans open together.
+  const stackHoverTransition = `calc(${euiTheme.animation.extraSlow} * 2) ${euiTheme.animation.resistance}`;
+  // 250ms * 3. Cards drop into a gap after a close. Hover keeps the slower curve.
+  const stackSettleTransition = `calc(${euiTheme.animation.normal} * 3) ${euiTheme.animation.resistance}`;
+
   const showNotificationBadge = keyframes`
     from { opacity: 0; }
     to { opacity: 1; }
@@ -77,12 +82,70 @@ export const euiGlobalToastListStyles = (euiThemeContext: UseEuiTheme) => {
     content: css`
       position: relative;
     `,
+    /**
+     * Toasts share this box and are anchored to its bottom edge.
+     * Hover grows the box with the same timing as each toast's fan-out.
+     */
+    stack: css`
+      position: relative;
+
+      &:not(:last-child) {
+        ${logicalCSS('margin-bottom', euiTheme.size.base)}
+      }
+
+      ${euiCanAnimate} {
+        transition: height ${stackHoverTransition};
+      }
+    `,
+    stackItem: {
+      /**
+       * Stays overflow visible. The flat list gives the shadow room in its
+       * padding; this shell must not become a second clipping box.
+       */
+      item: css`
+        position: absolute;
+        transform-origin: bottom center;
+        overflow: visible;
+        ${logicalCSS('bottom', 0)}
+        ${logicalCSS('left', 0)}
+        ${logicalCSS('right', 0)}
+
+        ${euiCanAnimate} {
+          transition: transform ${stackHoverTransition},
+            height ${stackHoverTransition}, opacity ${stackHoverTransition};
+        }
+      `,
+      /* translateY only. Height and opacity stay on the hover timing. */
+      settle: css`
+        ${euiCanAnimate} {
+          transition: transform ${stackSettleTransition},
+            height ${stackHoverTransition}, opacity ${stackHoverTransition};
+        }
+      `,
+      /**
+       * Crops a taller card to the stack slot. The xs shadow is drawn on this
+       * box: an element's own box-shadow is not clipped by its overflow, while
+       * the toast's shadow would be, because the toast is inside the crop.
+       */
+      clip: css`
+        ${logicalCSS('height', '100%')}
+        border-radius: ${euiTheme.border.radius.panel};
+        overflow: hidden;
+        box-shadow: ${euiTheme.shadows.xs.down};
+      `,
+      measure: css`
+        ${logicalCSS('height', 'auto')}
+      `,
+    },
     notificationBadge: {
       notificationBadge: css`
         position: absolute;
         inset-block-start: -${euiTheme.size.s};
         inset-inline-start: -${euiTheme.size.s};
-        z-index: ${Number(euiTheme.levels.content) + 1};
+        /* Above the toast highlight bar, which is levels.content + 2.
+           Named levels jump from content (0) to flyout (1000); this offset
+           only competes inside the toast shell. */
+        z-index: ${Number(euiTheme.levels.content) + 3};
 
         ${euiCanAnimate} {
           /* initial fade-in animation on mount; uses \`animation.normal\` to sync it with the toast animation */
@@ -153,6 +216,13 @@ export const euiGlobalToastListItemStyles = ({ euiTheme }: UseEuiTheme) => {
       &:last-child {
         ${logicalCSS('margin-bottom', 0)}
       }
+    `,
+    // Grouped toasts fan out with the stack. They do not play their own entrance,
+    // and list-item margins must not shift the absolute position.
+    noEntrance: css`
+      animation: none;
+      ${logicalCSS('margin-vertical', 0)}
+      ${logicalCSS('margin-horizontal', 0)}
     `,
     // States
     dismissed: css`
