@@ -51,7 +51,7 @@ const CONTENT_DATA = {
     {
       title: 'Icons',
       description: 'A wide variety of icons to enhance your designs',
-      href: './docs/components/display/icons/',
+      href: './docs/components/icon',
       icon: 'package',
     },
   ],

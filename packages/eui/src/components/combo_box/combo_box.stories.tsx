@@ -88,6 +88,34 @@ export const Playground: Story = {
   render: (args) => <StatefulComboBox {...args} />,
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const options = [
+  { label: 'Apple' },
+  { label: 'Banana' },
+  { label: 'Cherry' },
+];
+const [selectedOptions, setSelectedOptions] = useState([]);
+
+<EuiComboBox
+  aria-label="Choose fruits"
+  options={options}
+  selectedOptions={selectedOptions}
+  onChange={setSelectedOptions}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: () => (
+    <StatefulComboBox
+      aria-label="Choose fruits"
+      options={[{ label: 'Apple' }, { label: 'Banana' }, { label: 'Cherry' }]}
+      selectedOptions={[]}
+    />
+  ),
+};
+
 export const MultipleInstances: Story = {
   tags: ['vrt-only'],
   parameters: { vrt: { skip: true } },

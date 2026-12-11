@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../../.storybook/utils';
@@ -32,4 +33,11 @@ export const Playground: Story = {
   args: {
     children: 'form label',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiFormLabelProps) => (
+    <EuiFormLabel htmlFor="docs-input">Label text</EuiFormLabel>
+  ),
+  parameters: { vrt: { skip: true } },
 };

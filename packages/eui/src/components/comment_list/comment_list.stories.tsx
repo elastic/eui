@@ -198,3 +198,28 @@ I also found something suspicious: Update.exe`}
     ],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiCommentListProps) => (
+    <EuiCommentList
+      aria-label="Comment list example"
+      comments={[
+        {
+          username: 'janed',
+          timelineAvatarAriaLabel: 'Jane Doe',
+          event: 'added a comment',
+          timestamp: 'on Jan 1, 2020',
+          children: 'Phishing emails have been on the rise since February',
+        },
+        {
+          username: 'system',
+          timelineAvatar: 'dot',
+          timelineAvatarAriaLabel: 'System',
+          event: 'pushed incident X0Z235',
+          timestamp: 'on Jan 3, 2020',
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -57,6 +57,16 @@ export const IconShape: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiTextAreaProps) => (
+    <EuiTextArea
+      placeholder="Placeholder text"
+      aria-label="Use aria labels when no actual label is in use"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const Layers: Story = {
   tags: ['vrt-only'],
   render: (args) => (

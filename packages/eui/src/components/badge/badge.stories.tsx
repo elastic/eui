@@ -50,6 +50,13 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiBadgeProps) => (
+    <EuiBadge color="success">Healthy</EuiBadge>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const CustomColors: Story = {
   parameters: {
     controls: {

@@ -174,3 +174,27 @@ export const WithBoxTestSubj: Story = {
     },
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      box={{ placeholder: 'Search, for example: is:active owner:dewey' }}
+      filters={[
+        {
+          type: 'is',
+          field: 'active',
+          name: 'Active',
+          negatedName: 'Inactive',
+        },
+        {
+          type: 'field_value_toggle',
+          name: 'Mine',
+          field: 'owner',
+          value: 'dewey',
+        },
+      ]}
+      onChange={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

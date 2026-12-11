@@ -72,3 +72,15 @@ export const Playground: Story = {
     );
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiCardProps) => (
+    <EuiCard
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+      title="Elastic"
+      description="Example of a card's description. Stick to one or two sentences."
+      onClick={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

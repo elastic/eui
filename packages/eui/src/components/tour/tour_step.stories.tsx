@@ -14,7 +14,7 @@ import {
   enableFunctionToggleControls,
 } from '../../../.storybook/utils';
 import { EuiFlexGroup } from '../flex';
-import { EuiButtonIcon } from '../button';
+import { EuiButton, EuiButtonIcon } from '../button';
 import { EuiTourStep, EuiTourStepProps } from './tour_step';
 
 const meta: Meta<EuiTourStepProps> = {
@@ -66,4 +66,22 @@ export const Playground: Story = {
     stepsTotal: 3,
     children: <EuiButtonIcon iconType="question" />,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiTourStepProps) => (
+    <EuiTourStep
+      title="Welcome!"
+      subtitle="Product tour"
+      content="Tour step content"
+      isStepOpen
+      onFinish={() => {}}
+      step={1}
+      stepsTotal={3}
+      anchorPosition="downLeft"
+    >
+      <EuiButton>Target element</EuiButton>
+    </EuiTourStep>
+  ),
+  parameters: { vrt: { skip: true } },
 };

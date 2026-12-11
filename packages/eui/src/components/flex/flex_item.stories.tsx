@@ -45,3 +45,14 @@ export const Playground: Story = {
     </EuiFlexGroup>
   ),
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFlexItemProps) => (
+    <EuiFlexGroup>
+      <EuiFlexItem grow={false}>Does not grow</EuiFlexItem>
+      <EuiFlexItem grow={2}>Grows twice as much</EuiFlexItem>
+      <EuiFlexItem>Grows</EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -112,3 +112,46 @@ export const Playground: Story = {
     ],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiTreeViewProps) => {
+    const items = [
+      {
+        label: 'Item One',
+        id: 'item_one',
+        icon: <EuiIcon type="folder" aria-hidden={true} />,
+        iconWhenExpanded: <EuiIcon type="folderOpen" aria-hidden={true} />,
+        isExpanded: true,
+        children: [
+          {
+            label: 'Item A',
+            id: 'item_a',
+            icon: <EuiIcon type="document" aria-hidden={true} />,
+          },
+          {
+            label: 'Item B',
+            id: 'item_b',
+            icon: <EuiIcon type="chevronSingleRight" aria-hidden={true} />,
+            iconWhenExpanded: (
+              <EuiIcon type="chevronSingleDown" aria-hidden={true} />
+            ),
+            children: [
+              {
+                label: 'A Cloud',
+                id: 'item_cloud',
+                icon: <EuiToken iconType="tokenConstant" />,
+              },
+            ],
+          },
+        ],
+      },
+      {
+        label: 'Item Two',
+        id: 'item_two',
+      },
+    ];
+
+    return <EuiTreeView items={items} aria-label="Sample folder tree" />;
+  },
+  parameters: { vrt: { skip: true } },
+};

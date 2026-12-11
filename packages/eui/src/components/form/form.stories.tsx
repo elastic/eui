@@ -62,3 +62,14 @@ export const Error: Story = {
     ],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFormProps) => (
+    <EuiForm component="form">
+      <EuiFormRow label="Name" helpText="Your full name.">
+        <EuiFieldText name="name" />
+      </EuiFormRow>
+    </EuiForm>
+  ),
+  parameters: { vrt: { skip: true } },
+};

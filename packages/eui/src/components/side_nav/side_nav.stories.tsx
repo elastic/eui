@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   disableStorybookControls,
@@ -140,6 +140,56 @@ export const Playground: Story = {
     headingProps: { size: 'xs', element: 'h2', screenReaderOnly: false },
     items: sharedSideNavItems,
     mobileTitle: 'Mobile navigation header',
+  },
+};
+
+const DocumentationSideNav = () => {
+  const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+  return (
+    <EuiSideNav
+      heading="Elastic"
+      toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      isOpenOnMobile={isOpenOnMobile}
+      items={[
+        { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
+        {
+          id: 'data',
+          name: 'Data',
+          items: [
+            { id: 'indices', name: 'Indices', onClick: () => {} },
+            { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
+          ],
+        },
+      ]}
+    />
+  );
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiSideNavProps) => <DocumentationSideNav />,
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+<EuiSideNav
+  heading="Elastic"
+  toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+  isOpenOnMobile={isOpenOnMobile}
+  items={[
+    { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
+    {
+      id: 'data',
+      name: 'Data',
+      items: [
+        { id: 'indices', name: 'Indices', onClick: () => {} },
+        { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
+      ],
+    },
+  ]}
+/>`,
+    },
+    vrt: { skip: true },
   },
 };
 

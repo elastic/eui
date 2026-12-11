@@ -59,6 +59,19 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiSplitButtonProps) => (
+    <EuiSplitButton>
+      <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
+      <EuiSplitButton.ActionSecondary
+        iconType="chevronSingleDown"
+        aria-label="More save options"
+      />
+    </EuiSplitButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const SingleSecondaryAction: Story = {
   args: {
     children: [

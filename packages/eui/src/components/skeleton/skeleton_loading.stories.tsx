@@ -60,3 +60,20 @@ export const Playground: Story = {
     loadedContent: <span>Content was loaded</span>,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiSkeletonLoadingProps) => (
+    <EuiSkeletonLoading
+      isLoading
+      contentAriaLabel="Article"
+      loadingContent={
+        <>
+          <EuiSkeletonTitle size="l" />
+          <EuiSkeletonText lines={3} />
+        </>
+      }
+      loadedContent={<span>Content was loaded</span>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -105,6 +105,43 @@ export const RestrictedSelection: Story = {
   render: (args) => <StatefulPlayground {...args} />,
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiDatePickerRangeProps) => (
+    <StatefulPlayground
+      startDateControl={<EuiDatePicker aria-label="Start date" />}
+      endDateControl={<EuiDatePicker aria-label="End date" />}
+    />
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `const [startDate, setStartDate] = useState(moment());
+const [endDate, setEndDate] = useState(moment().add(11, 'd'));
+
+<EuiDatePickerRange
+  startDateControl={
+    <EuiDatePicker
+      aria-label="Start date"
+      selected={startDate}
+      onChange={(date) => date && setStartDate(date)}
+      startDate={startDate}
+      endDate={endDate}
+    />
+  }
+  endDateControl={
+    <EuiDatePicker
+      aria-label="End date"
+      selected={endDate}
+      onChange={(date) => date && setEndDate(date)}
+      startDate={startDate}
+      endDate={endDate}
+    />
+  }
+/>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 /**
  * VRT only stories
  */

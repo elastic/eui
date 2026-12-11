@@ -141,3 +141,33 @@ export const VRT: Story = {
     vrt: { selector: VRT_SELECTORS.portal },
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiSelectableTemplateSitewideProps) => (
+    <EuiSelectableTemplateSitewide
+      options={[
+        {
+          label: 'Welcome dashboards',
+          icon: { type: 'logoKibana' },
+          meta: [
+            {
+              text: 'Dashboard',
+              type: 'application',
+              highlightSearchString: true,
+            },
+          ],
+        },
+        {
+          label: 'Dev tools',
+          meta: [
+            {
+              text: 'Management application',
+              type: 'application',
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

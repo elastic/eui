@@ -66,6 +66,24 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiModalProps) => (
+    <EuiModal aria-labelledby="modalTitleId" onClose={() => {}}>
+      <EuiModalHeader>
+        <EuiModalHeaderTitle id="modalTitleId">
+          Save dashboard
+        </EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>Name your dashboard so you can find it later.</EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton fill>Save</EuiButton>
+      </EuiModalFooter>
+    </EuiModal>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const ToggleExample: Story = {
   args: {
     children: (

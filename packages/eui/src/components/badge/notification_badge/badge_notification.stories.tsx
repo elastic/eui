@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -30,4 +31,11 @@ export const Playground: Story = {
   args: {
     children: '5',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiNotificationBadgeProps) => (
+    <EuiNotificationBadge>5</EuiNotificationBadge>
+  ),
+  parameters: { vrt: { skip: true } },
 };

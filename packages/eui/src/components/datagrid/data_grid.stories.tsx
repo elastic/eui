@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useRef, useEffect } from 'react';
+import React, { useRef, useEffect, useState } from 'react';
 import { css } from '@emotion/react';
 import type { Meta, StoryObj, ReactRenderer } from '@storybook/react-vite';
 import type { StoryContext } from 'storybook/internal/csf';
@@ -63,6 +63,55 @@ enableFunctionToggleControls<EuiDataGridProps>(Playground, [
   'onColumnResize',
   'onFullScreenChange',
 ]);
+
+const documentationColumns = [{ id: 'name' }, { id: 'email' }];
+const documentationData: Array<Record<string, string>> = [
+  { name: 'Ada Lovelace', email: 'ada@example.com' },
+  { name: 'Grace Hopper', email: 'grace@example.com' },
+];
+
+const DocumentationGrid = () => {
+  const [visibleColumns, setVisibleColumns] = useState(
+    documentationColumns.map(({ id }) => id)
+  );
+
+  return (
+    <EuiDataGrid
+      aria-label="Users"
+      columns={documentationColumns}
+      columnVisibility={{ visibleColumns, setVisibleColumns }}
+      rowCount={documentationData.length}
+      renderCellValue={({ rowIndex, columnId }) =>
+        documentationData[rowIndex][columnId]
+      }
+    />
+  );
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const columns = [{ id: 'name' }, { id: 'email' }];
+const data = [
+  { name: 'Ada Lovelace', email: 'ada@example.com' },
+  { name: 'Grace Hopper', email: 'grace@example.com' },
+];
+const [visibleColumns, setVisibleColumns] = useState(
+  columns.map(({ id }) => id)
+);
+
+<EuiDataGrid
+  aria-label="Users"
+  columns={columns}
+  columnVisibility={{ visibleColumns, setVisibleColumns }}
+  rowCount={data.length}
+  renderCellValue={({ rowIndex, columnId }) => data[rowIndex][columnId]}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: () => <DocumentationGrid />,
+};
 
 export const Virtualization: Story = {
   parameters: {

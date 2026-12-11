@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -15,7 +16,7 @@ import {
 } from '../../../../.storybook/utils';
 
 import { FLUSH_TYPES } from '../../button/button_empty/button_empty';
-import { REFRESH_UNIT_OPTIONS } from '../types';
+import { OnRefreshChangeProps, REFRESH_UNIT_OPTIONS } from '../types';
 
 import {
   EuiAutoRefreshButton,
@@ -69,3 +70,41 @@ export default meta;
 type Story = StoryObj<EuiAutoRefreshButtonProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiAutoRefreshButtonProps) => <StatefulAutoRefreshButton />,
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isPaused, setIsPaused] = useState(true);
+const [refreshInterval, setRefreshInterval] = useState(3000);
+
+<EuiAutoRefreshButton
+  isPaused={isPaused}
+  refreshInterval={refreshInterval}
+  onRefreshChange={(props) => {
+    setIsPaused(props.isPaused);
+    setRefreshInterval(props.refreshInterval);
+  }}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
+const StatefulAutoRefreshButton = () => {
+  const [isPaused, setIsPaused] = useState(true);
+  const [refreshInterval, setRefreshInterval] = useState(3000);
+
+  const onRefreshChange = (props: OnRefreshChangeProps) => {
+    setIsPaused(props.isPaused);
+    setRefreshInterval(props.refreshInterval);
+  };
+
+  return (
+    <EuiAutoRefreshButton
+      isPaused={isPaused}
+      refreshInterval={refreshInterval}
+      onRefreshChange={onRefreshChange}
+    />
+  );
+};

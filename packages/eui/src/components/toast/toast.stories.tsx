@@ -138,6 +138,18 @@ export const WithAnimation: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiToastProps) => (
+    <EuiToast
+      title="Report created"
+      color="success"
+      text="Your export has finished processing."
+      onClose={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   parameters: {

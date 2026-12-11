@@ -6,11 +6,13 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepInterface } from './step';
 import { EuiSteps, EuiStepsProps } from './steps';
+import { EuiText } from '../text';
 
 const steps: EuiStepInterface[] = [
   {
@@ -76,6 +78,32 @@ export const Playground: Story = {
   args: {
     steps,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiStepsProps) => (
+    <EuiSteps
+      steps={[
+        {
+          title: 'Step 1',
+          children: (
+            <EuiText>
+              <p>Do this first</p>
+            </EuiText>
+          ),
+        },
+        {
+          title: 'Step 2',
+          children: (
+            <EuiText>
+              <p>Then this</p>
+            </EuiText>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const UnorderedSteps: Story = {

@@ -99,3 +99,13 @@ export const AutoFill: Story = {
     name: 'autofill-test',
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFieldText
+      placeholder="Placeholder text"
+      aria-label="Use aria labels when no actual label is in use"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

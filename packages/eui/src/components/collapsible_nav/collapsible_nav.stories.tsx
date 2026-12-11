@@ -99,6 +99,38 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiCollapsibleNavProps) => (
+    <StatefulCollapsibleNav>
+      <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+        <EuiText size="s">
+          <p>Nav content</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+    </StatefulCollapsibleNav>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+
+<EuiCollapsibleNav
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  button={
+    <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+  }
+>
+  <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+    <EuiText size="s">
+      <p>Nav content</p>
+    </EuiText>
+  </EuiCollapsibleNavGroup>
+</EuiCollapsibleNav>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 /**
  * Docs fullscreen examples
  */

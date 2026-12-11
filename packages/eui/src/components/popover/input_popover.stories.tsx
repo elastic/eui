@@ -196,3 +196,47 @@ export const InteractiveChildren: Story = {
     );
   }),
 };
+
+const DocumentationInputPopover = (_args: EuiInputPopoverProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <EuiInputPopover
+      isOpen={isOpen}
+      closePopover={() => setIsOpen(false)}
+      input={
+        <EuiFieldText
+          aria-label="Focus to open the popover"
+          placeholder="Focus me"
+          onFocus={() => setIsOpen(true)}
+        />
+      }
+    >
+      Popover content
+    </EuiInputPopover>
+  );
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+
+<EuiInputPopover
+  isOpen={isOpen}
+  closePopover={() => setIsOpen(false)}
+  input={
+    <EuiFieldText
+      aria-label="Focus to open the popover"
+      placeholder="Focus me"
+      onFocus={() => setIsOpen(true)}
+    />
+  }
+>
+  Popover content
+</EuiInputPopover>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (args) => <DocumentationInputPopover {...args} />,
+};

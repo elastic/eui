@@ -12,6 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiButtonIcon } from '../button';
 
 import { EuiComment, EuiCommentProps } from './comment';
+import { EuiCommentList } from './comment_list';
 
 /**
  * Shared comment story utils/arg types
@@ -76,4 +77,20 @@ export const Playground: Story = {
     actions: 'Example action',
     children: 'A user message or any custom component',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiCommentProps) => (
+    <EuiCommentList aria-label="Comment example">
+      <EuiComment
+        username="janed"
+        timelineAvatarAriaLabel="Jane Doe"
+        event="added a comment"
+        timestamp="on Jan 1, 2020"
+      >
+        Phishing emails have been on the rise since February
+      </EuiComment>
+    </EuiCommentList>
+  ),
+  parameters: { vrt: { skip: true } },
 };

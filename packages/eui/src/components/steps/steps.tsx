@@ -64,7 +64,7 @@ function renderSteps(
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/steps/|EuiSteps documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps/|EuiSteps documentation}
  */
 export const EuiSteps: FunctionComponent<EuiStepsProps> = ({
   className,

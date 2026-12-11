@@ -110,3 +110,14 @@ export const KitchenSink: Story = {
     ],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiListGroupProps) => (
+    <EuiListGroup bordered>
+      <EuiListGroupItem label="First item" onClick={() => {}} />
+      <EuiListGroupItem label="Active item" onClick={() => {}} isActive />
+      <EuiListGroupItem label="Disabled item" onClick={() => {}} isDisabled />
+    </EuiListGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

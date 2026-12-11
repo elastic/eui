@@ -36,7 +36,13 @@ type Story = StoryObj<EuiButtonIconProps>;
 export const Playground: Story = {
   args: {
     iconType: 'faceHappy',
+    'aria-label': 'Example icon button',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args) => <EuiButtonIcon iconType="gear" aria-label="Settings" />,
+  parameters: { vrt: { skip: true } },
 };
 
 /* VRT only */

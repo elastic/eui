@@ -35,3 +35,14 @@ export const Playground: Story = {
     ),
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiBadgeGroupProps) => (
+    <EuiBadgeGroup gutterSize="s">
+      <EuiBadge>Production</EuiBadge>
+      <EuiBadge color="primary">Logs</EuiBadge>
+      <EuiBadge color="success">Healthy</EuiBadge>
+    </EuiBadgeGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -101,3 +101,18 @@ export const Playground: Story = {
     breadcrumbs,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiPageHeaderProps) => (
+    <EuiPageHeader
+      pageTitle="Page title"
+      description="Describes the current page."
+      bottomBorder
+      rightSideItems={[
+        <EuiButton fill>Add something</EuiButton>,
+        <EuiButton>Do something</EuiButton>,
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

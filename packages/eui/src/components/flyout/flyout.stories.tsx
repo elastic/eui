@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiButton, EuiCallOut, EuiSpacer, EuiText, EuiTitle } from '../index';
+import { useGeneratedHtmlId } from '../../services';
 
 import {
   EuiFlyout,
@@ -126,6 +127,56 @@ export const Playground: Story = {
     ),
   },
   render: ({ ...args }) => <StatefulFlyout {...args} />,
+};
+
+const DocumentationFlyout = () => {
+  const [isOpen, setIsOpen] = useState(false);
+  const titleId = useGeneratedHtmlId({ prefix: 'documentationFlyoutTitle' });
+
+  return (
+    <>
+      <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+      {isOpen && (
+        <EuiFlyout onClose={() => setIsOpen(false)} aria-labelledby={titleId}>
+          <EuiFlyoutHeader hasBorder>
+            <EuiTitle size="m">
+              <h2 id={titleId}>Flyout title</h2>
+            </EuiTitle>
+          </EuiFlyoutHeader>
+          <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+          <EuiFlyoutFooter>
+            <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+          </EuiFlyoutFooter>
+        </EuiFlyout>
+      )}
+    </>
+  );
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+const titleId = useGeneratedHtmlId();
+
+<EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+{isOpen && (
+  <EuiFlyout onClose={() => setIsOpen(false)} aria-labelledby={titleId}>
+    <EuiFlyoutHeader hasBorder>
+      <EuiTitle size="m">
+        <h2 id={titleId}>Flyout title</h2>
+      </EuiTitle>
+    </EuiFlyoutHeader>
+    <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+    <EuiFlyoutFooter>
+      <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+    </EuiFlyoutFooter>
+  </EuiFlyout>
+)}`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiFlyoutProps) => <DocumentationFlyout />,
 };
 
 export const WithBanner: Story = {

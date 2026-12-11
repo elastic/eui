@@ -69,6 +69,22 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiIllustrationProps) => (
+    <div css={css({ maxWidth: 240 })}>
+      <EuiIllustration type={illustrations.dashboard} />
+    </div>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `import { dashboard } from '@elastic/eui-illustrations';
+
+<EuiIllustration type={dashboard} />`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 const EUI_EMPTY_PROMPT_SNIPPET = `
 import { dashboard } from '@elastic/eui-illustrations';
 

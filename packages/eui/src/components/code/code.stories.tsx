@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiCode, EuiCodeProps } from './code';
@@ -26,4 +27,11 @@ export const Playground: Story = {
   args: {
     children: '<!-- Hello world -->',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiCodeProps) => (
+    <EuiCode language="html">{'<div>Hello</div>'}</EuiCode>
+  ),
+  parameters: { vrt: { skip: true } },
 };

@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
@@ -76,6 +77,20 @@ export const Playground: Story = {
   args: {
     steps,
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiStepsHorizontalProps) => (
+    <EuiStepsHorizontal
+      steps={[
+        { title: 'Completed step 1', status: 'complete', onClick: () => {} },
+        { title: 'Selected step 2', status: 'current', onClick: () => {} },
+        { title: 'Incomplete step 3', onClick: () => {} },
+        { title: 'Disabled step 4', status: 'disabled', onClick: () => {} },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const UnorderedSteps: Story = {

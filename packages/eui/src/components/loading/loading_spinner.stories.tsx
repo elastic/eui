@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiLoadingSpinner, EuiLoadingSpinnerProps } from './loading_spinner';
@@ -27,4 +28,9 @@ export const CustomColor: Story = {
   args: {
     color: { border: 'pink', highlight: 'purple' },
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiLoadingSpinnerProps) => <EuiLoadingSpinner size="l" />,
+  parameters: { vrt: { skip: true } },
 };

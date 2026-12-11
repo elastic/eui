@@ -321,7 +321,7 @@ function hasPagination<T extends object>(
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/tables/basic/|EuiBasicTable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/basic-table/|EuiBasicTable documentation}
  */
 export class EuiBasicTable<T extends object = any> extends Component<
   EuiBasicTableProps<T>,

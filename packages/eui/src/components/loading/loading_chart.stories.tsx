@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiLoadingChart, EuiLoadingChartProps } from './loading_chart';
@@ -22,3 +23,8 @@ export default meta;
 type Story = StoryObj<EuiLoadingChartProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiLoadingChartProps) => <EuiLoadingChart size="l" />,
+  parameters: { vrt: { skip: true } },
+};

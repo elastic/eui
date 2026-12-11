@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -43,6 +44,52 @@ export const Playground: Story = {
       display: 'visible',
     },
   },
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [idToSelectedMap, setIdToSelectedMap] = useState({
+  logs: true,
+});
+
+<EuiCheckboxGroup
+  legend={{ children: 'Data to ship' }}
+  options={[
+    { id: 'logs', label: 'Logs' },
+    { id: 'metrics', label: 'Metrics' },
+    { id: 'traces', label: 'Traces' },
+  ]}
+  idToSelectedMap={idToSelectedMap}
+  onChange={(id) =>
+    setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
+  }
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiCheckboxGroupProps) => <DocumentationCheckboxGroup />,
+};
+
+const DocumentationCheckboxGroup = () => {
+  const [idToSelectedMap, setIdToSelectedMap] = useState<
+    Record<string, boolean>
+  >({ logs: true });
+
+  return (
+    <EuiCheckboxGroup
+      legend={{ children: 'Data to ship' }}
+      options={[
+        { id: 'logs', label: 'Logs' },
+        { id: 'metrics', label: 'Metrics' },
+        { id: 'traces', label: 'Traces' },
+      ]}
+      idToSelectedMap={idToSelectedMap}
+      onChange={(id) =>
+        setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
+      }
+    />
+  );
 };
 
 export const HighContrast: Story = {

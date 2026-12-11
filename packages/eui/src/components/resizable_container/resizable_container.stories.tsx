@@ -213,3 +213,52 @@ export const CollapsiblePanels: Story = {
     style: { height: '50vh' },
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiResizableContainerProps) => (
+    <EuiResizableContainer style={{ height: '200px' }}>
+      {(EuiResizablePanel, EuiResizableButton) => (
+        <>
+          <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+            <EuiText>
+              <p>First panel</p>
+            </EuiText>
+          </EuiResizablePanel>
+
+          <EuiResizableButton />
+
+          <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+            <EuiText>
+              <p>Second panel</p>
+            </EuiText>
+          </EuiResizablePanel>
+        </>
+      )}
+    </EuiResizableContainer>
+  ),
+  parameters: {
+    codeSnippet: {
+      skip: false,
+      snippet: `<EuiResizableContainer style={{ height: '200px' }}>
+  {(EuiResizablePanel, EuiResizableButton) => (
+    <>
+      <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+        <EuiText>
+          <p>First panel</p>
+        </EuiText>
+      </EuiResizablePanel>
+
+      <EuiResizableButton />
+
+      <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+        <EuiText>
+          <p>Second panel</p>
+        </EuiText>
+      </EuiResizablePanel>
+    </>
+  )}
+</EuiResizableContainer>`,
+    },
+    vrt: { skip: true },
+  },
+};

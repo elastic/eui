@@ -62,3 +62,14 @@ type Story = StoryObj<EuiFieldSearchProps>;
 export const Playground: Story = {
   args: {},
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFieldSearchProps) => (
+    <EuiFieldSearch
+      placeholder="Search this"
+      isClearable
+      aria-label="Use aria labels when no actual label is in use"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

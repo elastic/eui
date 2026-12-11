@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -68,5 +69,53 @@ export const Playground: Story = {
   args: {
     pageCount: 3,
     responsive: ['xs', 's'],
+  },
+};
+
+const StatefulTablePagination = () => {
+  const totalEntries = 1250;
+  const [activePage, setActivePage] = useState(0);
+  const [itemsPerPage, setItemsPerPage] = useState(10);
+  const pageCount = itemsPerPage ? Math.ceil(totalEntries / itemsPerPage) : 1;
+
+  return (
+    <EuiTablePagination
+      aria-label="Table pagination example"
+      pageCount={pageCount}
+      activePage={activePage}
+      onChangePage={setActivePage}
+      itemsPerPage={itemsPerPage}
+      itemsPerPageOptions={[10, 20, 0]}
+      onChangeItemsPerPage={(pageSize) => {
+        setItemsPerPage(pageSize);
+        setActivePage(0);
+      }}
+    />
+  );
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiTablePaginationProps) => <StatefulTablePagination />,
+  parameters: {
+    codeSnippet: {
+      snippet: `const totalEntries = 1250;
+const [activePage, setActivePage] = useState(0);
+const [itemsPerPage, setItemsPerPage] = useState(10);
+const pageCount = itemsPerPage ? Math.ceil(totalEntries / itemsPerPage) : 1;
+
+<EuiTablePagination
+  aria-label="Table pagination example"
+  pageCount={pageCount}
+  activePage={activePage}
+  onChangePage={setActivePage}
+  itemsPerPage={itemsPerPage}
+  itemsPerPageOptions={[10, 20, 0]}
+  onChangeItemsPerPage={(pageSize) => {
+    setItemsPerPage(pageSize);
+    setActivePage(0);
+  }}
+/>`,
+    },
+    vrt: { skip: true },
   },
 };

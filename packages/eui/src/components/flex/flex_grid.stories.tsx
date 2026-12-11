@@ -48,3 +48,17 @@ export const Playground: Story = {
     children: [flexItem, flexItem, flexItem],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFlexGridProps) => (
+    <EuiFlexGrid columns={3}>
+      <EuiFlexItem>One</EuiFlexItem>
+      <EuiFlexItem>Two</EuiFlexItem>
+      <EuiFlexItem>Three</EuiFlexItem>
+      <EuiFlexItem>Four</EuiFlexItem>
+      <EuiFlexItem>Five</EuiFlexItem>
+      <EuiFlexItem>Six</EuiFlexItem>
+    </EuiFlexGrid>
+  ),
+  parameters: { vrt: { skip: true } },
+};

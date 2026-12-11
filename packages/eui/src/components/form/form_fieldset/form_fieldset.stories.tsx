@@ -41,3 +41,14 @@ export const Playground: Story = {
     ),
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFormFieldsetProps) => (
+    <EuiFormFieldset legend={{ children: 'Enable these objects' }}>
+      <EuiSwitch label="Object 1" onChange={() => {}} checked={false} />
+      <EuiSpacer size="s" />
+      <EuiSwitch label="Object 2" onChange={() => {}} checked={true} />
+    </EuiFormFieldset>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -43,6 +43,15 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiAccordionProps) => (
+    <EuiAccordion id="accordion-docs" buttonContent="Click to toggle">
+      Accordion content
+    </EuiAccordion>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const NestedAccordion: Story = {
   render: (args) => (
     <EuiAccordion {...args} buttonContent="Parent accordion" initialIsOpen>

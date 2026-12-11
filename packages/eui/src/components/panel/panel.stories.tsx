@@ -56,6 +56,15 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel paddingSize="m" hasBorder>
+      Panel content
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 /* Verifying that borders are applied in correct order */
 export const OverlappingPanels: Story = {
   tags: ['vrt-only'],

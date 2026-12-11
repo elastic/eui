@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiStat, EuiStatProps } from './stat';
@@ -35,4 +36,11 @@ export const Playground: Story = {
     title: '999,999',
     description: 'description',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiStatProps) => (
+    <EuiStat title="7,600 mm" description="Total people" />
+  ),
+  parameters: { vrt: { skip: true } },
 };

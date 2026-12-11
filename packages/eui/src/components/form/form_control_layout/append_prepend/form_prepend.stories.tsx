@@ -110,3 +110,14 @@ export const ForcedTruncation: Story = {
     );
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFormPrependProps) => (
+    <EuiFieldText
+      id="docs-prepend"
+      placeholder="Text field"
+      prepend={<EuiFormPrepend label="Prepend" />}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

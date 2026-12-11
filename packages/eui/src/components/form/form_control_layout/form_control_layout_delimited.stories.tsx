@@ -133,6 +133,28 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiFormControlLayoutDelimitedProps) => (
+    <EuiFormControlLayoutDelimited
+      startControl={
+        <EuiFieldNumber
+          controlOnly
+          placeholder="0"
+          aria-label="Minimum value"
+        />
+      }
+      endControl={
+        <EuiFieldNumber
+          controlOnly
+          placeholder="100"
+          aria-label="Maximum value"
+        />
+      }
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   render: function Render() {

@@ -35,3 +35,10 @@ type Story = StoryObj<EuiHorizontalRuleProps>;
 
 export const Playground: Story = {};
 hideStorybookControls(Playground, ['aria-label']);
+
+export const Documentation: Story = {
+  render: (_args: EuiHorizontalRuleProps) => (
+    <EuiHorizontalRule size="half" margin="l" />
+  ),
+  parameters: { vrt: { skip: true } },
+};

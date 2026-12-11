@@ -69,6 +69,40 @@ const StatefulRadioGroup = ({
   );
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [idSelected, setIdSelected] = useState('logs');
+
+<EuiRadioGroup
+  name="data-type"
+  legend={{ children: 'Data to ship' }}
+  options={[
+    { id: 'logs', label: 'Logs' },
+    { id: 'metrics', label: 'Metrics' },
+    { id: 'traces', label: 'Traces' },
+  ]}
+  idSelected={idSelected}
+  onChange={setIdSelected}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiRadioGroupProps) => (
+    <StatefulRadioGroup
+      name="data-type"
+      legend={{ children: 'Data to ship' }}
+      options={[
+        { id: 'logs', label: 'Logs' },
+        { id: 'metrics', label: 'Metrics' },
+        { id: 'traces', label: 'Traces' },
+      ]}
+      idSelected="logs"
+      onChange={() => {}}
+    />
+  ),
+};
+
 export const HighContrast: Story = {
   ...Playground,
   tags: ['vrt-only'],

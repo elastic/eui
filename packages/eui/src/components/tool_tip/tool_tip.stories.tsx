@@ -67,6 +67,15 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiToolTipProps) => (
+    <EuiToolTip content="Tooltip text" title="Optional title" position="top">
+      <EuiButton>Hover me</EuiButton>
+    </EuiToolTip>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const Disabled: Story = {
   render: () => (
     <EuiFlexGroup alignItems="center" gutterSize="m">

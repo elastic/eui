@@ -130,3 +130,45 @@ const StatefulPopover = ({
     </EuiFlexGroup>
   );
 };
+
+const DocumentationWrappingPopover = (_args: EuiWrappingPopoverProps) => {
+  const [anchor, setAnchor] = useState<HTMLElement | null>(null);
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <EuiButton buttonRef={setAnchor} onClick={() => setIsOpen(!isOpen)}>
+        Open
+      </EuiButton>
+      {anchor && (
+        <EuiWrappingPopover
+          button={anchor}
+          isOpen={isOpen}
+          closePopover={() => setIsOpen(false)}
+          aria-label="Example popover"
+        >
+          Popover content
+        </EuiWrappingPopover>
+      )}
+    </>
+  );
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `// \`anchor\` is any existing DOM element
+const [isOpen, setIsOpen] = useState(false);
+
+<EuiWrappingPopover
+  button={anchor}
+  isOpen={isOpen}
+  closePopover={() => setIsOpen(false)}
+>
+  Popover content
+</EuiWrappingPopover>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (args) => <DocumentationWrappingPopover {...args} />,
+};

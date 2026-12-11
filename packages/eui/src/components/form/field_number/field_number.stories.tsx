@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   disableStorybookControls,
@@ -89,3 +90,13 @@ moveStorybookControlsToCategory(IconShape, [
   'prepend',
   'append',
 ]);
+
+export const Documentation: Story = {
+  render: (_args: EuiFieldNumberProps) => (
+    <EuiFieldNumber
+      placeholder="Placeholder text"
+      aria-label="Use aria labels when no actual label is in use"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

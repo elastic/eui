@@ -60,7 +60,7 @@ export interface EuiFacetButtonProps
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/facet/|EuiFacetButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/facet-button/|EuiFacetButton documentation}
  */
 export const EuiFacetButton: FunctionComponent<EuiFacetButtonProps> = ({
   children,

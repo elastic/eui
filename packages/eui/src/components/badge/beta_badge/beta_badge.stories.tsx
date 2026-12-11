@@ -44,6 +44,16 @@ export const Playground: Story = {
   ),
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiBetaBadgeProps) => (
+    <EuiBetaBadge
+      label="Beta"
+      tooltipContent="This functionality is still under development and not ready for production usage."
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const TitleAlignment: Story = {
   tags: ['vrt-only'],
   args: {

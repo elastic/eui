@@ -12,6 +12,8 @@ import { disableStorybookControls } from '../../../../.storybook/utils';
 
 import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { EuiSpacer } from '../../spacer';
+import { EuiButton } from '../button';
+import { EuiButtonEmpty } from '../button_empty';
 import {
   EuiButtonGroup,
   EuiButtonGroupProps,
@@ -121,6 +123,16 @@ export const MultiSelection: Story = {
     idToSelectedMap: { button1: true },
   },
   render: ({ ...args }) => <StatefulEuiButtonGroupMulti {...args} />,
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiButtonGroupProps) => (
+    <EuiButtonGroup legend="Document actions">
+      <EuiButton fill>Save</EuiButton>
+      <EuiButtonEmpty color="text">Cancel</EuiButtonEmpty>
+    </EuiButtonGroup>
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const WithTooltips: Story = {

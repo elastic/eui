@@ -314,7 +314,7 @@ function getInitialSorting<T extends object>(
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/tables/in-memory/|EuiInMemoryTable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/in-memory-table/|EuiInMemoryTable documentation}
  */
 export class EuiInMemoryTable<T extends object = object> extends Component<
   EuiInMemoryTableProps<T>,

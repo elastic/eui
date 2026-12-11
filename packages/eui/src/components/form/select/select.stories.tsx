@@ -75,3 +75,17 @@ export const Playground: Story = {
     ],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiSelectProps) => (
+    <EuiSelect
+      aria-label="Choose an option"
+      options={[
+        { value: 'option_one', text: 'Option one' },
+        { value: 'option_two', text: 'Option two' },
+        { value: 'option_three', text: 'Option three' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

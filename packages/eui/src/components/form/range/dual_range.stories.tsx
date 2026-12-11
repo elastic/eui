@@ -110,6 +110,34 @@ moveStorybookControlsToCategory(
   'Ticks'
 );
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [value, setValue] = useState([25, 75]);
+
+<EuiDualRange
+  min={0}
+  max={100}
+  value={value}
+  onChange={setValue}
+  showLabels
+  aria-label="Choose a range"
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: () => (
+    <StatefulPlayground
+      min={0}
+      max={100}
+      value={[25, 75]}
+      onChange={() => {}}
+      showLabels
+      aria-label="Choose a range"
+    />
+  ),
+};
+
 export const Ticks: Story = {
   parameters: {
     controls: {

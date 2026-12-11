@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -37,4 +38,20 @@ export const Playground: Story = {
   args: {
     children: faker.lorem.sentences(3),
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiTextProps) => (
+    <EuiText>
+      <h2>Heading</h2>
+      <p>
+        A paragraph with a <a href="#">link</a> and <code>inline code</code>.
+      </p>
+      <ul>
+        <li>List item one</li>
+        <li>List item two</li>
+      </ul>
+    </EuiText>
+  ),
+  parameters: { vrt: { skip: true } },
 };
