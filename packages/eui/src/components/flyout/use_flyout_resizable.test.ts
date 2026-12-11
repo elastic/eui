@@ -147,6 +147,84 @@ describe('useEuiFlyoutResizable', () => {
   });
 
   describe('resize clamping', () => {
+    describe('default minimum width', () => {
+      // For a flyout on the right side, the right arrow narrows it
+      const pressShrinkKey = (
+        result: { current: { onKeyDown: (e: KeyboardEvent) => void } },
+        times: number
+      ) => {
+        for (let i = 0; i < times; i++) {
+          act(() => {
+            result.current.onKeyDown({
+              key: 'ArrowRight',
+              preventDefault: () => {},
+            } as unknown as KeyboardEvent);
+          });
+        }
+      };
+
+      it('stops user resizing at 200px when `minWidth` is not set', async () => {
+        const onResize = jest.fn();
+        const { result } = renderHook(() =>
+          useEuiFlyoutResizable({
+            ...mockProps,
+            enabled: true,
+            minWidth: undefined,
+            maxWidth: undefined,
+            onResize,
+            referenceWidth: 1200,
+            size: 300,
+          })
+        );
+        await waitFor(() => {
+          expect(result.current.size).toBe(`${(300 / 1200) * 100}%`);
+        });
+
+        // Each step is 10px, so 30 steps reach 300 - 300 = 0 without a floor
+        pressShrinkKey(result, 30);
+
+        expect(result.current.size).toBe(`${(200 / 1200) * 100}%`);
+        expect(onResize).toHaveBeenLastCalledWith(200);
+      });
+
+      it('uses an explicit `minWidth` instead of the default', async () => {
+        const { result } = renderHook(() =>
+          useEuiFlyoutResizable({
+            ...mockProps,
+            enabled: true,
+            minWidth: 50,
+            maxWidth: undefined,
+            referenceWidth: 1200,
+            size: 300,
+          })
+        );
+        await waitFor(() => {
+          expect(result.current.size).toBe(`${(300 / 1200) * 100}%`);
+        });
+
+        pressShrinkKey(result, 30);
+
+        expect(result.current.size).toBe(`${(50 / 1200) * 100}%`);
+      });
+
+      it('does not apply the default to the width set by `size`', async () => {
+        const { result } = renderHook(() =>
+          useEuiFlyoutResizable({
+            ...mockProps,
+            enabled: true,
+            minWidth: undefined,
+            maxWidth: undefined,
+            referenceWidth: 1200,
+            size: 100,
+          })
+        );
+
+        await waitFor(() => {
+          expect(result.current.size).toBe(`${(100 / 1200) * 100}%`);
+        });
+      });
+    });
+
     it('should clamp solo flyout at 90% of referenceWidth', async () => {
       // referenceWidth = 1200, 90% = 1080
       const { result } = renderHook(() =>
