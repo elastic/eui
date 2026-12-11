@@ -118,9 +118,48 @@ ${body
   .replaceAll('](/docs/', `](${SITE_URL}/docs/`)}
 `;
 
-export const toWebsiteMdx = ({ body, metadata }, snippets) => {
+/** The description of a hand-written page: its frontmatter or first paragraph. */
+export const describePage = (docsRoot, route) => {
+  const base = path.join(docsRoot, route.replace(/^\/docs\//, ''));
+  const file = [`${base}.mdx`, path.join(base, 'index.mdx')].find((f) =>
+    fs.existsSync(f)
+  );
+  if (!file) return '';
+  const content = fs.readFileSync(file, 'utf8');
+  const fromFrontmatter = content.match(/^description:\s*['"]?(.*?)['"]?$/m);
+  if (fromFrontmatter) return fromFrontmatter[1];
+  const paragraph = content
+    .replace(/^---\n[\s\S]*?\n---\n/, '')
+    .split('\n\n')
+    .map((block) => block.trim())
+    .find((block) => /^[A-Z][^\n]*[.:]$/.test(block));
+  return (
+    paragraph
+      ?.replace(/\s*\n\s*/g, ' ')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1') ?? ''
+  );
+};
+
+const RELATED_SECTION = /^## Related guidance\n+((?:- .*\n?)+)/m;
+
+/** Turns the related guidance list into cards. `describe(href)` gives a card its text. */
+const renderRelatedCards = (list, describe) => {
+  const items = [...list.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)].map(
+    ([, label, href]) => ({ label, href, description: describe(href) })
+  );
+  return `## Related guidance\n\n<OverviewLinkCards items={${JSON.stringify(
+    items
+  )}} />\n`;
+};
+
+export const toWebsiteMdx = (
+  { body, metadata },
+  snippets,
+  describe = () => ''
+) => {
   const imports = [];
   const page = body
+    .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
     .replace(STORY_MARKER, (_, source) => {
       const { id, label, height = 120 } = attributes(source);
       return `<StoryPreview id="${id}" label="${label}" height={${height}} snippet={${JSON.stringify(
@@ -147,6 +186,7 @@ description: "${metadata.description}"
 ${NOTICE}
 
 import { StoryPreview } from '@site/src/components';
+import { OverviewLinkCards } from '@site/docs/components/_overview_link_cards';
 ${imports.join('\n')}
 
 ${page}
@@ -220,6 +260,19 @@ export const generatePrototype = ({ repoRoot }) => {
     force: true,
   });
 
+  const descriptions = new Map(
+    documents.map(({ metadata }) => [
+      `/docs/components/${metadata.docsPath}`,
+      metadata.description,
+    ])
+  );
+  const describe = (href) => {
+    const route = href.replace(/[#?].*$/, '').replace(/\/$/, '');
+    return (
+      descriptions.get(route) ?? describePage(path.join(website, 'docs'), route)
+    );
+  };
+
   for (const document of documents) {
     const { slug, docsPath } = document.metadata;
     const { snippets } = document;
@@ -229,7 +282,7 @@ export const generatePrototype = ({ repoRoot }) => {
     );
     write(
       path.join(website, `docs/components/${docsPath}.mdx`),
-      toWebsiteMdx(document, snippets)
+      toWebsiteMdx(document, snippets, describe)
     );
   }
 
