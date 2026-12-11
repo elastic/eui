@@ -32,4 +32,4 @@ docs_path: radio
 
 - [Radio group](/docs/components/radio-group/)
 - [Switch](/docs/components/switch/)
-- [Selection component comparison](/docs/components/forms/selection/overview/)
+- [Selection component comparison](/docs/patterns/selection-controls/)

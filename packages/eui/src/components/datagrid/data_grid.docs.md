@@ -38,4 +38,4 @@ docs_path: data-grid
 
 ## Related guidance
 
-- [Tables](/docs/components/tables/)
+- [Tables](/docs/components/basic-table/)

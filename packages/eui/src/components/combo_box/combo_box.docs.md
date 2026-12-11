@@ -37,4 +37,4 @@ docs_path: combo-box
 
 ## Related guidance
 
-- [Component comparison](/docs/components/forms/selection/overview/)
+- [Component comparison](/docs/patterns/selection-controls/)

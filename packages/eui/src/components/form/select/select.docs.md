@@ -30,5 +30,5 @@ docs_path: select
 
 ## Related guidance
 
-- [Component comparison](/docs/components/forms/selection/overview/)
+- [Component comparison](/docs/patterns/selection-controls/)
 - [Radio and radio group](/docs/components/radio-group/)

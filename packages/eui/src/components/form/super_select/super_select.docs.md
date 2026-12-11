@@ -31,6 +31,6 @@ docs_path: super-select
 
 ## Related guidance
 
-- [Component comparison](/docs/components/forms/selection/overview/)
+- [Component comparison](/docs/patterns/selection-controls/)
 - [Select](/docs/components/select/)
 - [Form row](/docs/components/form-row/)

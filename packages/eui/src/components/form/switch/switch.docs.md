@@ -31,5 +31,5 @@ docs_path: switch
 
 ## Related guidance
 
-- [Component comparison](/docs/components/forms/selection/overview/)
+- [Component comparison](/docs/patterns/selection-controls/)
 - [Form row](/docs/components/form-row/)
