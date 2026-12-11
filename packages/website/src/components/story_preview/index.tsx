@@ -3,14 +3,13 @@ import { css } from '@emotion/react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
   EuiCodeBlock,
+  EuiButtonGroup,
   EuiFieldNumber,
   EuiFieldText,
-  EuiFlexGroup,
-  EuiFlexItem,
-  EuiFormRow,
   EuiLoadingSpinner,
   EuiSelect,
   EuiSwitch,
+  EuiText,
   euiCanAnimate,
   useEuiMemoizedStyles,
   useEuiTheme,
@@ -24,6 +23,8 @@ type Props = {
   height: number;
   /** Names of the story's args to show as controls. They need an `argTypes` entry in the story. */
   controls?: string[];
+  /** Docgen of the component, the source of the controls' descriptions */
+  definition?: { props?: Record<string, { description?: string }> };
   /** Snippet taken from the story source, shown until Storybook sends its own */
   snippet: string;
 };
@@ -70,9 +71,36 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
       pointer-events: none;
     `,
     controls: css`
-      padding: ${euiTheme.size.m};
       border-block-start: ${euiTheme.border.thin};
-      background-color: ${euiTheme.colors.backgroundBaseSubdued};
+      background-color: ${euiTheme.colors.backgroundBasePlain};
+
+      table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: ${euiTheme.size.m};
+      }
+      th,
+      td {
+        padding: ${euiTheme.size.s} ${euiTheme.size.m};
+        text-align: start;
+        vertical-align: middle;
+        border: 0;
+        border-block-end: ${euiTheme.border.thin};
+      }
+      tr:last-child td {
+        border-block-end: 0;
+      }
+      th {
+        color: ${euiTheme.colors.textSubdued};
+        font-weight: ${euiTheme.font.weight.medium};
+      }
+      td:first-of-type {
+        white-space: nowrap;
+      }
+      td:last-of-type {
+        white-space: nowrap;
+        inline-size: 1%;
+      }
     `,
     code: css`
       border-block-start: ${euiTheme.border.thin};
@@ -152,6 +180,7 @@ export const StoryPreview = ({
   height,
   snippet,
   controls = [],
+  definition,
 }: Props) => {
   const { siteConfig } = useDocusaurusContext();
   const { colorMode } = useEuiTheme();
@@ -255,21 +284,6 @@ export const StoryPreview = ({
           </div>
         )}
       </div>
-      {controlList.length > 0 && (
-        <EuiFlexGroup
-          css={styles.controls}
-          gutterSize="m"
-          alignItems="flexEnd"
-          wrap
-          responsive={false}
-        >
-          {controlList.map((control) => (
-            <EuiFlexItem grow={false} key={control.name}>
-              <ControlField control={control} onChange={updateArg} />
-            </EuiFlexItem>
-          ))}
-        </EuiFlexGroup>
-      )}
       <div css={styles.code}>
         <EuiCodeBlock
           language="tsx"
@@ -280,9 +294,43 @@ export const StoryPreview = ({
           {runtimeSnippet ?? snippet}
         </EuiCodeBlock>
       </div>
+      {controlList.length > 0 && (
+        <div css={styles.controls}>
+          <table>
+            <thead>
+              <tr>
+                <th>Prop</th>
+                <th>Description</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {controlList.map((control) => (
+                <tr key={control.name}>
+                  <td>
+                    <EuiText size="s" component="span">
+                      <code>{control.name}</code>
+                    </EuiText>
+                  </td>
+                  <td>
+                    <EuiText size="s" color="subdued">
+                      {definition?.props?.[control.name]?.description}
+                    </EuiText>
+                  </td>
+                  <td>
+                    <ControlField control={control} onChange={updateArg} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
     </div>
   );
 };
+
+const SEGMENTED_MAX_OPTIONS = 4;
 
 const ControlField = ({
   control,
@@ -297,6 +345,7 @@ const ControlField = ({
     return (
       <EuiSwitch
         compressed
+        showLabel={false}
         label={name}
         checked={value === true}
         onChange={(event) => onChange(name, event.target.checked)}
@@ -304,28 +353,47 @@ const ControlField = ({
     );
   }
 
+  if (type === 'select' && options.length <= SEGMENTED_MAX_OPTIONS) {
+    return (
+      <EuiButtonGroup
+        legend={name}
+        buttonSize="compressed"
+        options={options.map((option) => ({ id: option, label: option }))}
+        idSelected={String(value ?? '')}
+        onChange={(id) => onChange(name, id)}
+      />
+    );
+  }
+
+  if (type === 'select') {
+    return (
+      <EuiSelect
+        compressed
+        aria-label={name}
+        options={options.map((option) => ({ value: option, text: option }))}
+        value={String(value ?? '')}
+        onChange={(event) => onChange(name, event.target.value)}
+      />
+    );
+  }
+
+  if (type === 'number') {
+    return (
+      <EuiFieldNumber
+        compressed
+        aria-label={name}
+        value={typeof value === 'number' ? value : ''}
+        onChange={(event) => onChange(name, Number(event.target.value))}
+      />
+    );
+  }
+
   return (
-    <EuiFormRow label={name} display="rowCompressed">
-      {type === 'select' ? (
-        <EuiSelect
-          compressed
-          options={options.map((option) => ({ value: option, text: option }))}
-          value={String(value ?? '')}
-          onChange={(event) => onChange(name, event.target.value)}
-        />
-      ) : type === 'number' ? (
-        <EuiFieldNumber
-          compressed
-          value={typeof value === 'number' ? value : ''}
-          onChange={(event) => onChange(name, Number(event.target.value))}
-        />
-      ) : (
-        <EuiFieldText
-          compressed
-          value={String(value ?? '')}
-          onChange={(event) => onChange(name, event.target.value)}
-        />
-      )}
-    </EuiFormRow>
+    <EuiFieldText
+      compressed
+      aria-label={name}
+      value={String(value ?? '')}
+      onChange={(event) => onChange(name, event.target.value)}
+    />
   );
 };
