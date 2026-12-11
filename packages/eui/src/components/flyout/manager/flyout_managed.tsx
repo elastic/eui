@@ -117,6 +117,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       closeAllFlyouts,
       setFlyoutWidth,
       setFlyoutResizable,
+      setTitle,
       goBack,
       historyItems: _historyItems,
       state: managerState,
@@ -257,16 +258,20 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     // keeps the manager up to date
     const resizableRef = useLatest(resizable);
 
+    // The same applies to the title and icon, which `setTitle` keeps up to date
+    const titleRef = useLatest(title);
+    const iconTypeRef = useLatest(_flyoutMenuProps?.iconType);
+
     // Register with flyout manager context when open, remove when closed
     // Using useLayoutEffect to run synchronously before DOM updates
     useLayoutEffect(() => {
       addFlyout(
         flyoutId,
-        title!,
+        titleRef.current!,
         level,
         size as string,
         level === LEVEL_MAIN ? historyKey : undefined,
-        _flyoutMenuProps?.iconType,
+        iconTypeRef.current ?? undefined,
         typeof minWidth === 'number' ? minWidth : undefined,
         !!resizableRef.current
       );
@@ -292,16 +297,24 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       };
     }, [
       flyoutId,
-      title,
       level,
       size,
       minWidth,
       historyKey,
-      _flyoutMenuProps?.iconType,
       addFlyout,
       closeOwnFlyouts,
       resizableRef,
+      titleRef,
+      iconTypeRef,
     ]);
+
+    useLayoutEffect(() => {
+      // A child flyout may have no title, and history entries require one
+      if (title === undefined) {
+        return;
+      }
+      setTitle(flyoutId, title, _flyoutMenuProps?.iconType);
+    }, [flyoutId, title, _flyoutMenuProps?.iconType, setTitle]);
 
     useLayoutEffect(() => {
       setFlyoutResizable(flyoutId, !!resizable);
@@ -331,21 +344,27 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     }, [flyoutExistsInManager, flyoutId]);
 
     // Monitor current session changes and fire onActive callback when this flyout becomes active
+    // Depends on the IDs, not the session object, because updates such as a
+    // new title replace the session without changing which flyout is active.
+    // A main flyout depends on the child ID too, so it fires again when its
+    // child opens, changes or closes.
+    const currentMainFlyoutId = currentSession?.mainFlyoutId;
+    const currentChildFlyoutId = currentSession?.childFlyoutId;
     useEffect(() => {
-      if (!onActiveCallbackRef.current || !currentSession) {
+      if (!onActiveCallbackRef.current || !currentMainFlyoutId) {
         return;
       }
 
       // Make sure callback is only fired for the flyout that changed
       const mainChanged =
-        level === LEVEL_MAIN && currentSession.mainFlyoutId === flyoutId;
+        level === LEVEL_MAIN && currentMainFlyoutId === flyoutId;
       const childChanged =
-        level === LEVEL_CHILD && currentSession.childFlyoutId === flyoutId;
+        level === LEVEL_CHILD && currentChildFlyoutId === flyoutId;
 
       if (mainChanged || childChanged) {
         onActiveCallbackRef.current();
       }
-    }, [currentSession, flyoutId, level]);
+    }, [currentMainFlyoutId, currentChildFlyoutId, flyoutId, level]);
 
     // Track width changes for flyouts
     const { width } = useResizeObserver(isActive ? flyoutRef : null, 'width');
