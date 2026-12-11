@@ -48,14 +48,16 @@ concurrency:
   cancel-in-progress: false
   queue: max
 permissions:
-  id-token: write # Required for OIDC (Vault ephemeral token)
   contents: read
-  actions: write # Required to dispatch the open-PR workflow
 
 jobs:
   update:
     name: Prepare changes
     runs-on: ubuntu-24.04
+    permissions:
+      id-token: write # Required for OIDC (Vault ephemeral token)
+      contents: read
+      actions: write # Required to dispatch the open-PR workflow
     steps:
       - name: Verify dependencies input
         env:
@@ -72,13 +74,13 @@ jobs:
             echo "$num_deps dependencies to update"
           fi
       - name: Checkout the upstream elastic/kibana repository
-        uses: actions/checkout@v6
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: elastic/kibana
           fetch-depth: 1
           persist-credentials: false # We use different credentials for other git operations
       - name: Setup Node
-        uses: actions/setup-node@v6
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false # Don't cache anything as it's a different repository
@@ -91,7 +93,7 @@ jobs:
           corepack prepare "pnpm@${pnpm_ver}" --activate
       - name: Fetch ephemeral GitHub token
         id: fetch_ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@v1.5.3
+        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
         with:
           vault-instance: ci-prod
           vault-role: token-policy-4fabc48bd03f
@@ -372,3 +374,30 @@ jobs:
             echo "* Changes are prepared and pushed: https://github.com/elastic/eui-kibana/tree/$BRANCH_NAME"
             echo "* Pull request creation workflow triggered: $workflow_url"
           } >> "$GITHUB_STEP_SUMMARY"
+  notify_nightly_failure:
+    name: Notify Slack about an incomplete nightly
+    runs-on: ubuntu-slim
+    needs: [update]
+    if: ${{ always() && inputs.nightly && (needs.update.result == 'failure' || needs.update.result == 'cancelled') }}
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout trusted workflow code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.workflow_sha }}
+          persist-credentials: false
+      - name: Notify Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
+          WORKFLOW_NAME: ${{ github.workflow }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RERUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/workflows/update_kibana_dependencies.yml
+          JOB_RESULTS: ${{ join(needs.*.result, ' ') }}
+        # language=bash
+        run: |
+          OUTCOME=failed
+          if [[ " $JOB_RESULTS " == *" cancelled "* ]]; then
+            OUTCOME=cancelled
+          fi
+          OUTCOME="$OUTCOME" scripts/notify_nightly_failure.sh

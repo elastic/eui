@@ -10,7 +10,7 @@ Please be cautious when using push flyouts, and make sure you are managing your 
 
 :::
 
-A pushed flyout still positions itself as `fixed`, but adds padding to the document's body element to accommodate for the flyout's width. Because this squishes the page content, the flyout changes back to `overlay` at smaller window widths. You can adjust this minimum breakpoint with `pushMinBreakpoint`.
+A pushed flyout still positions itself as `fixed`, but adds padding to the document's body element to accommodate for the flyout's width. Because this squishes the page content, the flyout changes back to `overlay` at smaller window widths. You can adjust this minimum breakpoint with `pushMinBreakpoint`. When the flyout has a `container`, `pushMinBreakpoint` is compared with the container's width instead of the window's, so anything that narrows the container, such as a side navigation, can also change the flyout back to `overlay`.
 
 #### Relative positioning
 
