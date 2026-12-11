@@ -13,7 +13,7 @@ docs_path: markdown-editor
 ## Usage
 
 - Set `aria-label` or `aria-labelledby`.
-- Default plugins add emojis, to-do lists and tooltips. Configure or remove them with the plugin props. See the [plugins guide](/docs/components/editors-and-syntax/markdown/plugins/).
+- Default plugins add emojis, to-do lists and tooltips. Configure or remove them with the plugin props. See the [plugins guide](/docs/patterns/markdown-plugins/).
 - Pass `onParse` to get the parsed AST and messages. Pass syntax problems to `errors`.
 - Use `dropHandlers` to accept dropped files. Each handler lists `supportedFiles`, and turns an item into markdown in `getFormattingForItem`.
 - Set `initialViewMode` to start in the editing or viewing mode.
@@ -34,4 +34,4 @@ docs_path: markdown-editor
 
 - [Markdown format](/docs/components/markdown-format/)
 - [Comment list](/docs/components/comment-list/)
-- [Markdown plugins](/docs/components/editors-and-syntax/markdown/plugins/)
+- [Markdown plugins](/docs/patterns/markdown-plugins/)

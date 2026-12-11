@@ -25,5 +25,5 @@ docs_path: described-form-group
 
 ## Related guidance
 
-- [Form layout usage](/docs/components/forms/layouts/usage/#described-groups)
+- [Form layout usage](/docs/patterns/form-layout/#described-groups)
 - [Form row](/docs/components/form-row/)

@@ -46,5 +46,5 @@ docs_path: custom-table
 
 - [Basic table](/docs/components/basic-table/)
 - [In-memory table](/docs/components/in-memory-table/)
-- [Table layout guidelines](/docs/components/tables/layout-guidelines/)
+- [Table layout guidelines](/docs/patterns/table-layout/)
 - [Data grid](/docs/components/data-grid/)

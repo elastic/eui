@@ -16,7 +16,7 @@ docs_path: markdown-format
 - It uses Remark. Raw HTML output is swapped for EUI components: links become `EuiLink`, code blocks `EuiCodeBlock` and rules `EuiHorizontalRule`.
 - Built-in plugins add emojis (`:smile:`), tooltips (`!{tooltip[anchor text](Tooltip content)}`) and checkboxes (`- [ ]`). Checkboxes are only interactive in `EuiMarkdownEditor`.
 - It wraps content in `EuiText`. Set `textSize` and `color` to control the text.
-- Add or change syntax with `parsingPluginList` and `processingPluginList`. See the [plugins guide](/docs/components/editors-and-syntax/markdown/plugins/).
+- Add or change syntax with `parsingPluginList` and `processingPluginList`. See the [plugins guide](/docs/patterns/markdown-plugins/).
 
 ## Guidelines
 
@@ -31,4 +31,4 @@ docs_path: markdown-format
 
 - [Markdown editor](/docs/components/markdown-editor/)
 - [Text](/docs/components/text/)
-- [Markdown plugins](/docs/components/editors-and-syntax/markdown/plugins/)
+- [Markdown plugins](/docs/patterns/markdown-plugins/)

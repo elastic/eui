@@ -44,4 +44,4 @@ docs_path: page-template
 - [Page sidebar](/docs/components/page-sidebar/)
 - [Bottom bar](/docs/components/bottom-bar/)
 - [Empty prompt](/docs/components/empty-prompt/)
-- [Page template guidelines](/docs/components/templates/page-template/guidelines/)
+- [Page template guidelines](/docs/patterns/page-template/)

@@ -31,4 +31,4 @@ docs_path: checkbox
 
 - [Checkbox group](/docs/components/checkbox-group/)
 - [Switch](/docs/components/switch/)
-- [Selection component comparison](/docs/components/forms/selection/overview/)
+- [Selection component comparison](/docs/patterns/selection-controls/)

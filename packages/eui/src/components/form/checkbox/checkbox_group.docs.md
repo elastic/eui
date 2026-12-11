@@ -36,4 +36,4 @@ docs_path: checkbox-group
 
 - [Checkbox](/docs/components/checkbox/)
 - [Radio group](/docs/components/radio-group/)
-- [Selection component comparison](/docs/components/forms/selection/overview/)
+- [Selection component comparison](/docs/patterns/selection-controls/)
