@@ -119,7 +119,8 @@ export const OverviewLinkCards = ({ items }: OverviewLinkCardsProps) => {
   return (
     <EuiFlexGrid columns={2} gutterSize="m" css={grid}>
       {items.map((item) => (
-          <Link key={item.href} to={item.href} css={card}>
+        <Link key={item.href} to={item.href} css={card}>
+          {(item.preview || item.image) && (
             <EuiFlexGroup
               alignItems="center"
               justifyContent="center"
@@ -127,9 +128,7 @@ export const OverviewLinkCards = ({ items }: OverviewLinkCardsProps) => {
               css={imageFrame}
               aria-hidden="true"
             >
-              {item.preview ? (
-                item.preview
-              ) : item.image ? (
+              {item.preview ?? (
                 <EuiImage
                   alt=""
                   src={item.image}
@@ -137,23 +136,24 @@ export const OverviewLinkCards = ({ items }: OverviewLinkCardsProps) => {
                   allowFullScreen={false}
                   css={image}
                 />
-              ) : null}
+              )}
             </EuiFlexGroup>
-            <EuiFlexGroup
-              direction="column"
-              gutterSize="xs"
-              alignItems="stretch"
-              responsive={false}
-              css={body}
-            >
-              <EuiText component="p" size="m" css={title}>
-                {item.label}
-              </EuiText>
-              <EuiTextBlockTruncate lines={2} css={description}>
-                {item.description}
-              </EuiTextBlockTruncate>
-            </EuiFlexGroup>
-          </Link>
+          )}
+          <EuiFlexGroup
+            direction="column"
+            gutterSize="xs"
+            alignItems="stretch"
+            responsive={false}
+            css={body}
+          >
+            <EuiText component="p" size="m" css={title}>
+              {item.label}
+            </EuiText>
+            <EuiTextBlockTruncate lines={2} css={description}>
+              {item.description}
+            </EuiTextBlockTruncate>
+          </EuiFlexGroup>
+        </Link>
       ))}
     </EuiFlexGrid>
   );
