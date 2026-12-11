@@ -95,6 +95,68 @@ const property = (node, name) => {
 const unwrap = (node) =>
   node && ts.isParenthesizedExpression(node) ? unwrap(node.expression) : node;
 
+const literalValue = (node) =>
+  !node
+    ? undefined
+    : node.kind === ts.SyntaxKind.TrueKeyword
+    ? true
+    : node.kind === ts.SyntaxKind.FalseKeyword
+    ? false
+    : ts.isStringLiteralLike(node)
+    ? node.text
+    : ts.isNumericLiteral(node)
+    ? Number(node.text)
+    : undefined;
+
+/**
+ * Renders the JSX with the story's `args` filled in for props that read them,
+ * so `fill={fill}` becomes `fill`, `size={size}` becomes `size="m"` and
+ * props that are `false` or unset are dropped.
+ */
+const withArgValues = (result, render, args, text) => {
+  const param = render.parameters?.[0]?.name;
+  if (!param || !ts.isObjectBindingPattern(param)) return text(result);
+
+  const values = new Map(
+    (args?.properties ?? [])
+      .filter(ts.isPropertyAssignment)
+      .map((p) => [p.name.getText(), literalValue(p.initializer)])
+  );
+  const bound = new Set(param.elements.map((e) => e.name.getText()));
+  const edits = [];
+
+  const visit = (node) => {
+    const expression =
+      ts.isJsxAttribute(node) && node.initializer
+        ? unwrap(node.initializer.expression)
+        : undefined;
+    if (
+      expression &&
+      ts.isIdentifier(expression) &&
+      bound.has(expression.text)
+    ) {
+      const name = node.name.getText();
+      const value = values.get(expression.text);
+      const isDropped = value === undefined || value === false;
+      edits.push({
+        start: isDropped ? node.getFullStart() : node.getStart(),
+        end: node.end,
+        text: isDropped
+          ? ''
+          : value === true
+          ? name
+          : typeof value === 'number'
+          ? `${name}={${value}}`
+          : `${name}="${value}"`,
+      });
+    }
+    ts.forEachChild(node, visit);
+  };
+  visit(result);
+
+  return text(result, edits);
+};
+
 /**
  * The snippet of a story: `parameters.codeSnippet.snippet` when the story sets
  * one, otherwise the JSX its `render` function returns, with the statements
@@ -102,10 +164,16 @@ const unwrap = (node) =>
  */
 export const extractSnippet = (source, exportName) => {
   const file = parse(source);
-  const text = (node) => {
+  const text = (node, edits = []) => {
     const { character } = file.getLineAndCharacterOfPosition(node.getStart());
-    return source
-      .slice(node.getStart(), node.end)
+    let code = source.slice(node.getStart(), node.end);
+    for (const edit of [...edits].sort((a, b) => b.start - a.start)) {
+      code =
+        code.slice(0, edit.start - node.getStart()) +
+        edit.text +
+        code.slice(edit.end - node.getStart());
+    }
+    return code
       .split('\n')
       .map((line, i) =>
         i ? line.replace(new RegExp(`^ {0,${character}}`), '') : line
@@ -153,7 +221,8 @@ export const extractSnippet = (source, exportName) => {
     );
   }
 
-  return [...statements.map(text), text(result)].join('\n\n');
+  const jsx = withArgValues(result, render, property(story, 'args'), text);
+  return [...statements.map((statement) => text(statement)), jsx].join('\n\n');
 };
 
 export const snippetForStory = (componentsRoot, id) => {
