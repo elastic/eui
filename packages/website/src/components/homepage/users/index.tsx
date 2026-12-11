@@ -92,12 +92,12 @@ const CONTENT_DATA = [
   {
     title: 'Icons',
     description: 'Glyphs, logos, and custom SVG assets',
-    href: './docs/components/display/icons/',
+    href: './docs/components/icon',
     icon: 'faceHappy' as IconType,
     badges: [
-      { label: 'Glyphs', href: './docs/components/display/icons/#all-icons' },
-      { label: 'Tokens', href: './docs/components/display/icons/#tokens' },
-      { label: 'Custom', href: './docs/components/display/icons/#custom-svgs' },
+      { label: 'Glyphs', href: './docs/components/icon' },
+      { label: 'Tokens', href: './docs/components/icon' },
+      { label: 'Custom', href: './docs/components/icon' },
     ],
   },
 ];
