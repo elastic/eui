@@ -342,8 +342,15 @@ export const euiDataGridStyles = (euiThemeContext: UseEuiTheme) => {
       font-feature-settings: 'tnum' 1; /* Tabular numbers */
     `,
     // Wrapper around EuiDataGrid
-    euiDataGrid__focusWrap: css`
-      ${logicalCSS('height', '100%')}
-    `,
+    euiDataGrid__focusWrap: {
+      euiDataGrid__focusWrap: css`
+        ${logicalCSS('height', '100%')}
+      `,
+      // A fixed `width` is set on the inner grid, so only flexible-width grids
+      // can let the wrapper shrink without spilling over siblings
+      autoWidth: css`
+        ${logicalCSS('min-width', '0')}
+      `,
+    },
   };
 };
