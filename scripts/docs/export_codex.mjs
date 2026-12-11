@@ -161,10 +161,10 @@ export const toWebsiteMdx = (
   const page = body
     .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
     .replace(STORY_MARKER, (_, source) => {
-      const { id, label, height = 120 } = attributes(source);
-      return `<StoryPreview id="${id}" label="${label}" height={${height}} snippet={${JSON.stringify(
-        snippets[id]
-      )}} />`;
+      const { id, label, height = 120, controls = '' } = attributes(source);
+      return `<StoryPreview id="${id}" label="${label}" height={${height}} controls={${JSON.stringify(
+        controls.split(',').filter(Boolean)
+      )}} snippet={${JSON.stringify(snippets[id])}} />`;
     })
     .replace(API_MARKER, (_, definitions) =>
       parseDefinitions(definitions)

@@ -8,7 +8,7 @@ docs_path: button
 
 `EuiButton` is for primary and secondary actions. Pick it by how prominent the action is, not by looks. Use `fill` for the one highest-priority action in a region.
 
-<!-- eui-story id="navigation-euibutton--documentation" label="EuiButton" height="68" -->
+<!-- eui-story id="navigation-euibutton--documentation" label="EuiButton" height="68" controls="fill,color,size,isLoading" -->
 
 ## Choosing a button
 

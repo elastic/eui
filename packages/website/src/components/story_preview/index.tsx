@@ -1,9 +1,16 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { css } from '@emotion/react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
   EuiCodeBlock,
+  EuiFieldNumber,
+  EuiFieldText,
+  EuiFlexGroup,
+  EuiFlexItem,
+  EuiFormRow,
   EuiLoadingSpinner,
+  EuiSelect,
+  EuiSwitch,
   euiCanAnimate,
   useEuiMemoizedStyles,
   useEuiTheme,
@@ -15,10 +22,13 @@ type Props = {
   label: string;
   /** Height of the story canvas in px */
   height: number;
+  /** Names of the story's args to show as controls. They need an `argTypes` entry in the story. */
+  controls?: string[];
   /** Snippet taken from the story source, shown until Storybook sends its own */
   snippet: string;
 };
 
+const STORY_PREPARED_EVENT = 'storyPrepared';
 const SNIPPET_EVENT = 'storybook/code-snippet/snippet-rendered';
 const STORY_RENDERED_EVENT = 'storyRendered';
 /** Stop showing the loader if Storybook never reports the story as rendered */
@@ -59,11 +69,53 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
       justify-content: center;
       pointer-events: none;
     `,
+    controls: css`
+      padding: ${euiTheme.size.m};
+      border-block-start: ${euiTheme.border.thin};
+      background-color: ${euiTheme.colors.backgroundBaseSubdued};
+    `,
     code: css`
       border-block-start: ${euiTheme.border.thin};
       background-color: ${euiTheme.colors.backgroundBaseSubdued};
     `,
   };
+};
+
+type Control = {
+  name: string;
+  type: 'boolean' | 'select' | 'text' | 'number';
+  options: string[];
+  value: unknown;
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+/** Reads the controls of the named args from the `storyPrepared` payload. */
+const readControls = (payload: unknown, names: string[]): Control[] => {
+  if (!isRecord(payload)) return [];
+  const { argTypes, initialArgs } = payload;
+  if (!isRecord(argTypes)) return [];
+  const values = isRecord(initialArgs) ? initialArgs : {};
+
+  return names.flatMap((name): Control[] => {
+    const argType = argTypes[name];
+    if (!isRecord(argType)) return [];
+    const control = isRecord(argType.control)
+      ? argType.control.type
+      : argType.control;
+    const options = Array.isArray(argType.options)
+      ? argType.options.map(String)
+      : [];
+
+    if (control === 'boolean' || control === 'text' || control === 'number') {
+      return [{ name, type: control, options, value: values[name] }];
+    }
+    if (control === 'select' || control === 'radio') {
+      return [{ name, type: 'select', options, value: values[name] }];
+    }
+    return [];
+  });
 };
 
 type ChannelEvent = { type: string; args: unknown[] };
@@ -94,12 +146,20 @@ const readChannelEvent = (data: unknown): ChannelEvent | undefined => {
   }
 };
 
-export const StoryPreview = ({ id, label, height, snippet }: Props) => {
+export const StoryPreview = ({
+  id,
+  label,
+  height,
+  snippet,
+  controls = [],
+}: Props) => {
   const { siteConfig } = useDocusaurusContext();
   const { colorMode } = useEuiTheme();
   const styles = useEuiMemoizedStyles(getStyles);
   const [runtimeSnippet, setRuntimeSnippet] = useState<string>();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [controlList, setControlList] = useState<Control[]>([]);
+  const frameRef = useRef<HTMLIFrameElement>(null);
   const baseUrl = siteConfig.customFields?.storybookBaseUrl;
 
   const params = new URLSearchParams({
@@ -122,6 +182,13 @@ export const StoryPreview = ({ id, label, height, snippet }: Props) => {
       const channelEvent = readChannelEvent(event.data);
       const [payload] = channelEvent?.args ?? [];
 
+      if (
+        channelEvent?.type === STORY_PREPARED_EVENT &&
+        isRecord(payload) &&
+        payload.id === id
+      ) {
+        setControlList(readControls(payload, controls));
+      }
       if (channelEvent?.type === STORY_RENDERED_EVENT && payload === id) {
         setIsLoaded(true);
       }
@@ -141,7 +208,7 @@ export const StoryPreview = ({ id, label, height, snippet }: Props) => {
 
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [baseUrl, id]);
+  }, [baseUrl, id, controls]);
 
   // A new URL (for example after switching the color mode) loads the story again
   useEffect(() => {
@@ -152,11 +219,31 @@ export const StoryPreview = ({ id, label, height, snippet }: Props) => {
 
   if (!src) return null;
 
+  const updateArg = (name: string, value: unknown) => {
+    setControlList((list) =>
+      list.map((control) =>
+        control.name === name ? { ...control, value } : control
+      )
+    );
+    frameRef.current?.contentWindow?.postMessage(
+      JSON.stringify({
+        key: 'storybook-channel',
+        event: {
+          type: 'updateStoryArgs',
+          args: [{ storyId: id, updatedArgs: { [name]: value } }],
+          from: 'docs-site',
+        },
+      }),
+      new URL(src).origin
+    );
+  };
+
   return (
     <div css={styles.wrapper}>
       <div css={styles.frame}>
         <iframe
           css={isLoaded ? styles.iframe : styles.iframeLoading}
+          ref={frameRef}
           src={src}
           title={label}
           height={height}
@@ -168,6 +255,21 @@ export const StoryPreview = ({ id, label, height, snippet }: Props) => {
           </div>
         )}
       </div>
+      {controlList.length > 0 && (
+        <EuiFlexGroup
+          css={styles.controls}
+          gutterSize="m"
+          alignItems="flexEnd"
+          wrap
+          responsive={false}
+        >
+          {controlList.map((control) => (
+            <EuiFlexItem grow={false} key={control.name}>
+              <ControlField control={control} onChange={updateArg} />
+            </EuiFlexItem>
+          ))}
+        </EuiFlexGroup>
+      )}
       <div css={styles.code}>
         <EuiCodeBlock
           language="tsx"
@@ -179,5 +281,51 @@ export const StoryPreview = ({ id, label, height, snippet }: Props) => {
         </EuiCodeBlock>
       </div>
     </div>
+  );
+};
+
+const ControlField = ({
+  control,
+  onChange,
+}: {
+  control: Control;
+  onChange: (name: string, value: unknown) => void;
+}) => {
+  const { name, type, options, value } = control;
+
+  if (type === 'boolean') {
+    return (
+      <EuiSwitch
+        compressed
+        label={name}
+        checked={value === true}
+        onChange={(event) => onChange(name, event.target.checked)}
+      />
+    );
+  }
+
+  return (
+    <EuiFormRow label={name} display="rowCompressed">
+      {type === 'select' ? (
+        <EuiSelect
+          compressed
+          options={options.map((option) => ({ value: option, text: option }))}
+          value={String(value ?? '')}
+          onChange={(event) => onChange(name, event.target.value)}
+        />
+      ) : type === 'number' ? (
+        <EuiFieldNumber
+          compressed
+          value={typeof value === 'number' ? value : ''}
+          onChange={(event) => onChange(name, Number(event.target.value))}
+        />
+      ) : (
+        <EuiFieldText
+          compressed
+          value={String(value ?? '')}
+          onChange={(event) => onChange(name, event.target.value)}
+        />
+      )}
+    </EuiFormRow>
   );
 };
