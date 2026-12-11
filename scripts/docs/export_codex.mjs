@@ -158,13 +158,23 @@ export const toWebsiteMdx = (
   describe = () => ''
 ) => {
   const imports = [];
+  const firstApi = body
+    .match(API_MARKER)?.[0]
+    .match(/definitions="([^"]+)"/)?.[1];
+  const firstDefinition = firstApi && parseDefinitions(firstApi)[0];
   const page = body
     .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
     .replace(STORY_MARKER, (_, source) => {
       const { id, label, height = 120, controls = '' } = attributes(source);
+      const names = controls.split(',').filter(Boolean);
+      // The first API import is always `docgen0`
+      const definition =
+        names.length && firstDefinition
+          ? ` definition={docgen0.${firstDefinition.displayName}}`
+          : '';
       return `<StoryPreview id="${id}" label="${label}" height={${height}} controls={${JSON.stringify(
-        controls.split(',').filter(Boolean)
-      )}} snippet={${JSON.stringify(snippets[id])}} />`;
+        names
+      )}}${definition} snippet={${JSON.stringify(snippets[id])}} />`;
     })
     .replace(API_MARKER, (_, definitions) =>
       parseDefinitions(definitions)

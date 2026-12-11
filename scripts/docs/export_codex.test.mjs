@@ -124,7 +124,7 @@ test('writes the website page with a story preview and a props table', () => {
 
   assert.match(
     website,
-    /<StoryPreview id="navigation-euibutton--documentation" label="Button" height=\{120\} snippet=\{"<EuiButton fill>Save changes<\/EuiButton>"\} \/>/
+    /<StoryPreview id="navigation-euibutton--documentation" label="Button" height=\{120\} controls=\{\[\]\} snippet=\{"<EuiButton fill>Save changes<\/EuiButton>"\} \/>/
   );
   assert.match(
     website,
