@@ -15,6 +15,7 @@ import { EuiButton } from '../../button';
 import { EuiDescriptionList } from '../../description_list';
 import { EuiComponentDefaultsProvider } from '../../provider';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiPortal } from '../../portal';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 import { EuiFlyout, FLYOUT_TYPES } from '../flyout';
@@ -62,11 +63,75 @@ interface FlyoutChildStoryArgs extends EuiFlyoutChildActualProps {
   showFooter?: boolean;
   mainResizable?: boolean;
   childResizable?: boolean;
+  showMaximizeButton?: boolean;
 }
 
 const breakpointSizes: EuiBreakpointSize[] = ['xs', 's', 'm', 'l', 'xl'];
 
 const playgroundActions = actions('log');
+
+const APP_HISTORY_KEY = Symbol('flyout-container-demo');
+
+/**
+ * Holds its own open state inside the app flyout's content and renders a main
+ * flyout (`session="start"`) in the app flyout's history group.
+ */
+const NestedSessionFlyout: React.FC<{
+  pushMinBreakpoint?: EuiBreakpointSize;
+}> = ({ pushMinBreakpoint }) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <>
+      <EuiButton
+        onClick={() => {
+          setIsOpen(true);
+          playgroundActions.log('Nested session flyout opened');
+        }}
+      >
+        Open nested session flyout
+      </EuiButton>
+      {isOpen && (
+        // A push main flyout inside another flyout needs a portal to be
+        // positioned against the window.
+        <EuiPortal>
+          <EuiFlyout
+            session="start"
+            historyKey={APP_HISTORY_KEY}
+            id="flyout-container-demo-nested-session"
+            type="push"
+            pushMinBreakpoint={pushMinBreakpoint}
+            size="s"
+            ownFocus={false}
+            aria-label="Nested session flyout"
+            onClose={(_, meta) => {
+              setIsOpen(false);
+              playgroundActions.log(
+                `Nested session flyout closed (reason: ${
+                  meta?.reason ?? 'n/a'
+                })`
+              );
+            }}
+          >
+            <EuiFlyoutHeader>
+              <EuiText>
+                <h2>Nested session flyout</h2>
+              </EuiText>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              <EuiText>
+                <p>
+                  Its open state lives in the app flyout&apos;s content, and it
+                  shares the app flyout&apos;s <code>historyKey</code>.
+                </p>
+              </EuiText>
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        </EuiPortal>
+      )}
+    </>
+  );
+};
 
 const meta: Meta<FlyoutChildStoryArgs> = {
   title: 'Layout/EuiFlyout/Flyout Manager',
@@ -121,6 +186,11 @@ const meta: Meta<FlyoutChildStoryArgs> = {
       control: { type: 'boolean' },
       description: 'Whether the child flyout should be resizable.',
     },
+    showMaximizeButton: {
+      control: { type: 'boolean' },
+      description:
+        'Passes `flyoutMenuProps.showMaximizeButton` to the app flyout. Only main flyouts have the button: a maximized app flyout makes room for its child, and a resizable child resizes from the edge it shares with the app flyout.',
+    },
     // use "mainSize" and "childSize" instead
     size: { table: { disable: true } },
     // use "mainMaxWidth" and "childMaxWidth" instead
@@ -139,7 +209,9 @@ const meta: Meta<FlyoutChildStoryArgs> = {
   },
   args: {
     mainSize: 'm',
-    childSize: 'fill',
+    // A resizable named-size child shows every maximize case: resizing it from
+    // the shared edge, and keeping its width when the main restores
+    childSize: 's',
     hasChildBackground: true,
     mainFlyoutType: 'overlay',
     outsideClickCloses: false,
@@ -149,7 +221,8 @@ const meta: Meta<FlyoutChildStoryArgs> = {
     pushMinBreakpoint: 'xs',
     showFooter: true,
     mainResizable: true,
-    childResizable: false,
+    childResizable: true,
+    showMaximizeButton: true,
     mainMinWidth: undefined,
     childMinWidth: undefined,
     mainMaxWidth: undefined,
@@ -186,6 +259,7 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
   mainMinWidth,
   childResizable,
   childMinWidth,
+  showMaximizeButton,
   ...args
 }) => {
   const { euiTheme } = useEuiTheme();
@@ -313,10 +387,18 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
       minWidth={childMinWidth}
       ownFocus={false}
       resizable={childResizable}
+      onResize={(width) =>
+        playgroundActions.log(`Child flyout resized: ${Math.round(width)}px`)
+      }
       {...args}
       aria-label={`Child Flyout (${childSize})`}
       onClose={closeChild}
     >
+      <EuiFlyoutHeader>
+        <EuiText>
+          <h2>Child Flyout ({childSize})</h2>
+        </EuiText>
+      </EuiFlyoutHeader>
       <EuiFlyoutBody>
         <EuiText>
           <p>
@@ -369,6 +451,7 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
   const renderAppFlyoutMain = () => (
     <EuiFlyout
       session="start"
+      historyKey={APP_HISTORY_KEY}
       id="flyout-container-demo-app"
       size={mainSize}
       type={mainFlyoutType}
@@ -377,6 +460,14 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
       minWidth={mainMinWidth}
       ownFocus={false}
       resizable={mainResizable}
+      onResize={(width) =>
+        playgroundActions.log(`App flyout resized: ${Math.round(width)}px`)
+      }
+      flyoutMenuProps={{
+        showMaximizeButton,
+        onMaximizeChange: (isMaximized) =>
+          playgroundActions.log(`App flyout maximized: ${isMaximized}`),
+      }}
       aria-label={`App Flyout (${mainSize})`}
       {...args}
       onClose={closeAppFlyout}
@@ -431,6 +522,17 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
           <EuiButton onClick={closeChild}>Close child flyout</EuiButton>
         )}
         {isChildOpen && renderAppFlyoutChild()}
+        <EuiSpacer />
+
+        <EuiText size="s">
+          <h3>Nested session flyout</h3>
+          <p>
+            The nested flyout is a main flyout in the app flyout&apos;s history
+            group. The actions log shows the reason for any close.
+          </p>
+        </EuiText>
+        <EuiSpacer size="s" />
+        <NestedSessionFlyout pushMinBreakpoint={pushMinBreakpoint} />
       </EuiFlyoutBody>
       {showFooter && (
         <EuiFlyoutFooter>
@@ -719,5 +821,11 @@ const ContainerDemoComponent: React.FC<FlyoutChildStoryArgs> = ({
 
 export const FlyoutContainerDemo: Story = {
   name: 'Container Demo',
+  args: {
+    mainFlyoutType: 'push',
+    // The default `xs` is 0px, which no container can be narrower than
+    pushMinBreakpoint: 's',
+    mainMinWidth: 300,
+  },
   render: (args) => <ContainerDemoComponent {...args} />,
 };

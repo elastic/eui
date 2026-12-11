@@ -164,6 +164,7 @@ export type EuiSelectableListProps<T> = EuiSelectableOptionsListProps & {
   allowExclusions?: boolean;
   searchable?: boolean;
   isPreFiltered?: EuiSelectableProps['isPreFiltered'];
+  isInvalid?: boolean;
   makeOptionId: (index: number | undefined) => string;
   listId: string;
   setActiveOptionIndex: (index: number, cb?: () => void) => void;
@@ -240,6 +241,7 @@ export class EuiSelectableList<T> extends Component<
       searchable,
       singleSelection,
       autoFocus,
+      isInvalid,
       'aria-label': ariaLabel,
       'aria-labelledby': ariaLabelledby,
       'aria-describedby': ariaDescribedby,
@@ -265,6 +267,10 @@ export class EuiSelectableList<T> extends Component<
 
       if (typeof ariaDescribedby === 'string') {
         ref.setAttribute('aria-describedby', ariaDescribedby);
+      }
+
+      if (isInvalid) {
+        ref.setAttribute('aria-invalid', 'true');
       }
 
       if (autoFocus === true) {
@@ -318,7 +324,16 @@ export class EuiSelectableList<T> extends Component<
       onFocusBadge,
       searchable,
       singleSelection,
+      isInvalid,
     } = this.props;
+
+    if (prevProps.isInvalid !== isInvalid && this.listBoxRef) {
+      if (isInvalid) {
+        this.listBoxRef.setAttribute('aria-invalid', 'true');
+      } else {
+        this.listBoxRef.removeAttribute('aria-invalid');
+      }
+    }
 
     if (prevProps.activeOptionIndex !== activeOptionIndex) {
       const { makeOptionId } = this.props;
@@ -760,6 +775,7 @@ export class EuiSelectableList<T> extends Component<
       'aria-describedby': ariaDescribedby,
       role,
       isPreFiltered,
+      isInvalid,
       isVirtualized,
       textWrap,
       truncationProps,
@@ -831,7 +847,8 @@ export class EuiSelectableList<T> extends Component<
     const { allowExclusions, options, visibleOptions = options } = this.props;
 
     this.props.setActiveOptionIndex(
-      visibleOptions.findIndex(({ label }) => label === option.label),
+      // Match by identity, not label, as options can share the same label
+      visibleOptions.indexOf(option),
       () => {
         if (option.checked === 'on' && allowExclusions) {
           this.onExcludeOption(option, event);

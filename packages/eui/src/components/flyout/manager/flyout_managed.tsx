@@ -17,7 +17,11 @@ import React, {
 } from 'react';
 import { css } from '@emotion/react';
 import { flushSync } from 'react-dom';
-import { useCombinedRefs, useEuiMemoizedStyles } from '../../../services';
+import {
+  useCombinedRefs,
+  useEuiMemoizedStyles,
+  useLatest,
+} from '../../../services';
 import { useEuiI18n } from '../../i18n';
 import { useResizeObserver } from '../../observer/resize_observer';
 import {
@@ -26,7 +30,11 @@ import {
 } from '../flyout.component';
 import { EuiFlyoutMenuProps } from '../flyout_menu';
 import { EuiFlyoutMenuContext } from '../flyout_menu_context';
-import type { EuiFlyoutCloseEvent, EuiFlyoutCloseMeta } from '../types';
+import type {
+  EuiFlyoutCloseEvent,
+  EuiFlyoutCloseMeta,
+  EuiFlyoutCloseReason,
+} from '../types';
 import { useFlyoutActivityStage } from './activity_stage';
 import {
   LAYOUT_MODE_SIDE_BY_SIDE,
@@ -43,7 +51,7 @@ import {
   useFlyoutId,
   useFlyoutPagination,
 } from './hooks';
-import { useIsFlyoutRegistered } from './selectors';
+import { isFlyoutInCurrentSession, useIsFlyoutRegistered } from './selectors';
 import { getFlyoutManagerStore } from './store';
 import type { EuiFlyoutLevel } from './types';
 import {
@@ -89,6 +97,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       level,
       size: sizeProp,
       minWidth,
+      resizable,
       historyKey,
       css: customCss,
       flyoutMenuProps: _flyoutMenuProps,
@@ -107,6 +116,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       closeFlyout,
       closeAllFlyouts,
       setFlyoutWidth,
+      setFlyoutResizable,
       goBack,
       historyItems: _historyItems,
       state: managerState,
@@ -118,8 +128,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       : null;
     const layoutMode = managerState?.layoutMode ?? LAYOUT_MODE_SIDE_BY_SIDE;
     const isActive =
-      currentSession?.mainFlyoutId === flyoutId ||
-      currentSession?.childFlyoutId === flyoutId;
+      !!managerState && isFlyoutInCurrentSession(managerState, flyoutId);
 
     // Derive parentFlyout and parentSize from single state read
     const parentFlyoutId = currentSession?.mainFlyoutId;
@@ -219,23 +228,34 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       flyoutExistsInManagerRef.current = flyoutExistsInManager;
     }, [flyoutExistsInManager]);
 
-    // Closing a main closes its whole history group via `closeAllFlyouts`, which always targets
-    // the *current* session. A main that has been backgrounded by a newer session (e.g. closed
-    // programmatically from another React root) must only remove its own session, otherwise it
-    // tears down the foreground session and leaves its own stale session behind.
-    const closeOwnFlyouts = useCallback(() => {
-      if (level !== LEVEL_MAIN) {
-        closeFlyout(flyoutId);
-        return;
-      }
-      const { sessions } = getFlyoutManagerStore().getState();
-      const ownSession = sessions.find(
-        (session) => session.mainFlyoutId === flyoutId
-      );
-      const isBackgroundedMain =
-        ownSession != null && ownSession !== sessions[sessions.length - 1];
-      isBackgroundedMain ? closeFlyout(flyoutId) : closeAllFlyouts();
-    }, [level, flyoutId, closeFlyout, closeAllFlyouts]);
+    // A main flyout's close button closes its whole history group. Every other
+    // close removes only this flyout's session. `closeAllFlyouts` targets the
+    // current session, so a backgrounded main removes only its own session.
+    const closeOwnFlyouts = useCallback(
+      (reason?: EuiFlyoutCloseReason) => {
+        if (level !== LEVEL_MAIN || reason !== 'close-button') {
+          closeFlyout(flyoutId);
+          return;
+        }
+        const { sessions } = getFlyoutManagerStore().getState();
+        const ownSession = sessions.find(
+          (session) => session.mainFlyoutId === flyoutId
+        );
+        const isBackgroundedMain =
+          ownSession != null && ownSession !== sessions[sessions.length - 1];
+        if (isBackgroundedMain) {
+          closeFlyout(flyoutId);
+        } else {
+          closeAllFlyouts();
+        }
+      },
+      [level, flyoutId, closeFlyout, closeAllFlyouts]
+    );
+
+    // Toggling `resizable` must not re-register the flyout, because that closes
+    // its session, so registration reads it from a ref and the effect below
+    // keeps the manager up to date
+    const resizableRef = useLatest(resizable);
 
     // Register with flyout manager context when open, remove when closed
     // Using useLayoutEffect to run synchronously before DOM updates
@@ -247,7 +267,8 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
         size as string,
         level === LEVEL_MAIN ? historyKey : undefined,
         _flyoutMenuProps?.iconType,
-        typeof minWidth === 'number' ? minWidth : undefined
+        typeof minWidth === 'number' ? minWidth : undefined,
+        !!resizableRef.current
       );
 
       return () => {
@@ -279,7 +300,12 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       _flyoutMenuProps?.iconType,
       addFlyout,
       closeOwnFlyouts,
+      resizableRef,
     ]);
+
+    useLayoutEffect(() => {
+      setFlyoutResizable(flyoutId, !!resizable);
+    }, [flyoutId, resizable, setFlyoutResizable]);
 
     // Detect when flyout has been removed from manager state (e.g., via Back button)
     // and trigger onClose callback to notify the parent component
@@ -336,7 +362,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       // and ensures cascade close logic runs before DOM cleanup begins
       // Using flushSync to force synchronous state update completion
       flushSync(() => {
-        closeOwnFlyouts();
+        closeOwnFlyouts(meta?.reason);
       });
 
       if (onCloseCallbackRef.current) {
@@ -345,7 +371,9 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       }
     };
 
-    // Update width in manager state when it changes
+    // Update width in manager state when it changes. Maximize and restore
+    // write the new width before paint (see `EuiFlyoutComponent`), so this
+    // only runs on measurements, never on the toggle itself.
     useEffect(() => {
       if (isActive && width) {
         setFlyoutWidth(flyoutId, width);
@@ -421,6 +449,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
               onClose,
               size,
               minWidth,
+              resizable,
               flyoutMenuProps,
               onAnimationEnd,
               [PROPERTY_FLYOUT]: true,

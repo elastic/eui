@@ -8,7 +8,7 @@
 
 import React, { FunctionComponent, useMemo } from 'react';
 
-import { useEuiTheme } from '../../../services';
+import { useEuiMemoizedStyles } from '../../../services';
 import { logicalStyles } from '../../../global_styling';
 
 import type { EuiRangeProps } from './types';
@@ -61,11 +61,10 @@ export const EuiRangeTooltip: FunctionComponent<EuiRangeTooltipProps> = ({
     }
   }, [valuePosition, valuePositionSide]);
 
-  const euiTheme = useEuiTheme();
-  const styles = euiRangeTooltipStyles(euiTheme);
+  const styles = useEuiMemoizedStyles(euiRangeTooltipStyles);
   const cssStyles = [styles.euiRangeTooltip];
 
-  const valueStyles = euiRangeTooltipValueStyles(euiTheme);
+  const valueStyles = useEuiMemoizedStyles(euiRangeTooltipValueStyles);
   const cssValueStyles = [
     valueStyles.euiRangeTooltip__value,
     valueStyles[valuePositionSide],
@@ -74,7 +73,11 @@ export const EuiRangeTooltip: FunctionComponent<EuiRangeTooltipProps> = ({
 
   return (
     <div className="euiRangeTooltip" css={cssStyles}>
+      {/* `<output>` is an implicit live region, which would announce the value
+          a second time after the slider itself. Turn off live announcements but
+          keep the content (incl. valuePrepend/valueAppend) readable */}
       <output
+        aria-live="off"
         className="euiRangeTooltip__value"
         css={cssValueStyles}
         htmlFor={name}
