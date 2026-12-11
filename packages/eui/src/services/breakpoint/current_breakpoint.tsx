@@ -10,12 +10,13 @@ import React, {
   createContext,
   useState,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useCallback,
+  useContext,
   FunctionComponent,
   PropsWithChildren,
 } from 'react';
-
 import { keysOf } from '../../components/common';
 import {
   _EuiThemeBreakpoint,
@@ -24,10 +25,21 @@ import {
 import { useEuiTheme } from '../theme/hooks';
 import { throttle } from '../throttle';
 import { sortMapByLargeToSmallValues } from './_sorting';
+import {
+  EuiBreakpointContainerContext,
+  getContentInlineSize,
+  observeInlineSize,
+} from './breakpoint_container';
+
+const useIsomorphicLayoutEffect =
+  typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 type CurrentEuiBreakpoint = _EuiThemeBreakpoint | undefined;
 
 export const CurrentEuiBreakpointContext =
+  createContext<CurrentEuiBreakpoint>(undefined);
+
+export const ViewportEuiBreakpointContext =
   createContext<CurrentEuiBreakpoint>(undefined);
 
 /**
@@ -37,12 +49,26 @@ export const CurrentEuiBreakpointContext =
  * nested `EuiThemeProvider` defines a `modify.breakpoint` override
  */
 export const CurrentEuiBreakpointProvider: FunctionComponent<
-  PropsWithChildren
-> = ({ children }) => {
+  PropsWithChildren<{
+    /**
+     * When this provider has no container and a parent breakpoint is available,
+     * reuse that breakpoint instead of adding a window resize listener.
+     * @default false
+     */
+    reuseParentOnViewport?: boolean;
+  }>
+> = ({ children, reuseParentOnViewport = false }) => {
   // Obtain the breakpoints map from the EUI theme
   const {
     euiTheme: { breakpoint: breakpoints },
   } = useEuiTheme();
+  const container = useContext(EuiBreakpointContainerContext);
+  const parentBreakpoint = useContext(CurrentEuiBreakpointContext);
+  const parentViewportBreakpoint = useContext(ViewportEuiBreakpointContext);
+  const shouldReuseParent =
+    reuseParentOnViewport &&
+    container === null &&
+    parentBreakpoint !== undefined;
 
   // Ensure the breakpoints map is sorted from largest value to smallest
   const sortedBreakpoints: _EuiThemeBreakpoints = useMemo(
@@ -50,21 +76,40 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
     [breakpoints]
   );
 
-  // Find the breakpoint (key) whose value is <= windowWidth starting with largest first
+  // Find the breakpoint (key) whose value is <= width starting with largest first
   const getBreakpoint = useCallback(
     (width: number) =>
       keysOf(sortedBreakpoints).find((key) => sortedBreakpoints[key] <= width),
     [sortedBreakpoints]
   );
 
-  const [currentBreakpoint, setCurrentBreakpoint] =
-    useState<CurrentEuiBreakpoint>(
-      typeof window !== 'undefined'
-        ? getBreakpoint(window.innerWidth)
-        : undefined
-    );
+  const [measuredBreakpoint, setCurrentBreakpoint] =
+    useState<CurrentEuiBreakpoint>(() => {
+      if (typeof window === 'undefined') {
+        return undefined;
+      }
+      if (container) {
+        return getBreakpoint(getContentInlineSize(container));
+      }
+      if (shouldReuseParent) {
+        return parentBreakpoint;
+      }
+      return getBreakpoint(window.innerWidth);
+    });
 
-  useEffect(() => {
+  useIsomorphicLayoutEffect(() => {
+    if (container) {
+      setCurrentBreakpoint(getBreakpoint(getContentInlineSize(container)));
+      return observeInlineSize(container, (inlineSize) => {
+        setCurrentBreakpoint(getBreakpoint(inlineSize));
+      });
+    }
+
+    if (shouldReuseParent) {
+      return;
+    }
+
+    setCurrentBreakpoint(getBreakpoint(window.innerWidth));
     const onWindowResize = throttle(() => {
       setCurrentBreakpoint(getBreakpoint(window.innerWidth));
     }, 50);
@@ -72,11 +117,19 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
     window.addEventListener('resize', onWindowResize);
 
     return () => window.removeEventListener('resize', onWindowResize);
-  }, [getBreakpoint]);
+  }, [container, getBreakpoint, shouldReuseParent]);
 
+  const currentBreakpoint = shouldReuseParent
+    ? parentBreakpoint
+    : measuredBreakpoint;
+  const viewportBreakpoint = container
+    ? parentViewportBreakpoint
+    : currentBreakpoint;
   return (
-    <CurrentEuiBreakpointContext.Provider value={currentBreakpoint}>
-      {children}
-    </CurrentEuiBreakpointContext.Provider>
+    <ViewportEuiBreakpointContext.Provider value={viewportBreakpoint}>
+      <CurrentEuiBreakpointContext.Provider value={currentBreakpoint}>
+        {children}
+      </CurrentEuiBreakpointContext.Provider>
+    </ViewportEuiBreakpointContext.Provider>
   );
 };
