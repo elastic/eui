@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { FunctionComponent, useContext } from 'react';
+import React, { FunctionComponent, HTMLAttributes, useContext } from 'react';
 import classNames from 'classnames';
 
 import { EuiDisabledProps, useEuiMemoizedStyles } from '../../../services';
@@ -40,7 +40,10 @@ export type EuiSplitButtonActionSecondaryProps = EuiDisabledProps &
      * Enables rendering an `EuiPopover` with the passed props.
      * When passed the secondary action icon will be fixed to `arrowDown`.
      */
-    popoverProps?: Omit<EuiPopoverProps, 'button'>;
+    popoverProps?: Omit<
+      EuiPopoverProps & HTMLAttributes<HTMLDivElement>,
+      'button'
+    >;
   };
 
 export const EuiSplitButtonActionPrimary: FunctionComponent<
