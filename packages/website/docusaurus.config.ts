@@ -11,6 +11,11 @@ import { getSwcLoaderOptions } from '@docusaurus/faster';
 import type { Config } from '@docusaurus/types';
 import type * as Preset from '@docusaurus/preset-classic';
 import type { Options as EuiPresetOptions } from '@elastic/eui-docusaurus-preset';
+import { createRequire } from 'node:module';
+import { flattenComponentsSidebarItems } from './src/sidebars/flatten_components_sidebar';
+
+const require = createRequire(import.meta.url);
+const remarkPropTableTocHeadings = require('./src/remark/prop_table_toc_headings.cjs');
 
 const ELASTIC_LICENSE_URL =
   'https://github.com/elastic/eui/blob/main/licenses/ELASTIC-LICENSE-2.0.md';
@@ -101,6 +106,17 @@ const config: Config = {
             keywords: ['accessibility'],
             extendDefaults: true,
           },
+          // Run before TOC extraction so PropTable names appear under ## Props
+          beforeDefaultRemarkPlugins: [remarkPropTableTocHeadings],
+          // POC: Components IA — flatten topic groups, keep file paths / URLs
+          sidebarItemsGenerator: async (args) => {
+            const items = await args.defaultSidebarItemsGenerator(args);
+            if (args.item.dirName !== 'components') {
+              return items;
+            }
+            // POC: helper uses a loose item shape; cast back to Docusaurus' normalized type
+            return flattenComponentsSidebarItems(items) as typeof items;
+          },
         },
         blog: {
           showReadingTime: true,
@@ -139,47 +155,18 @@ const config: Config = {
 
   themeConfig: {
     navbar: {
-      title: 'Elastic UI',
+      title: '',
       logo: {
         alt: 'Elastic UI',
         src: 'images/eui_logo.svg',
       },
+      // POC: section nav lives in DocSidebarTitle popover (not the navbar)
       items: [
         {
-          type: 'docSidebar',
-          sidebarId: 'getting-started',
-          position: 'left',
-          label: 'Getting started',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'components',
-          position: 'left',
-          label: 'Components',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'utilities',
-          position: 'left',
-          label: 'Utilities',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'patterns',
-          position: 'left',
-          label: 'Patterns',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'content',
-          position: 'left',
-          label: 'Content',
-        },
-        {
-          type: 'docSidebar',
-          sidebarId: 'dataviz',
-          position: 'left',
-          label: 'Data visualization',
+          href: 'https://www.figma.com/community/file/1656321711577585144/elastic-ui-borealis',
+          label: 'Figma',
+          position: 'right',
+          component: 'figma',
         },
         {
           href: 'https://github.com/elastic/eui/tree/main/packages/eui/changelogs',
@@ -192,12 +179,6 @@ const config: Config = {
           label: 'GitHub',
           position: 'right',
           component: 'github',
-        },
-        {
-          href: 'https://www.figma.com/community/file/1656321711577585144/elastic-ui-borealis',
-          label: 'Figma',
-          position: 'right',
-          component: 'figma',
         },
       ],
     },

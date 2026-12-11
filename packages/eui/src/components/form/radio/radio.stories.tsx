@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -36,4 +37,54 @@ export const Playground: Story = {
     label: 'Radio label',
     value: 'radio-1',
   },
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [selected, setSelected] = useState('small');
+
+<>
+  <EuiRadio
+    id="documentation-radio-small"
+    name="size"
+    label="Small"
+    checked={selected === 'small'}
+    onChange={() => setSelected('small')}
+  />
+  <EuiRadio
+    id="documentation-radio-large"
+    name="size"
+    label="Large"
+    checked={selected === 'large'}
+    onChange={() => setSelected('large')}
+  />
+</>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiRadioProps) => <DocumentationRadios />,
+};
+
+const DocumentationRadios = () => {
+  const [selected, setSelected] = useState('small');
+
+  return (
+    <>
+      <EuiRadio
+        id="documentation-radio-small"
+        name="size"
+        label="Small"
+        checked={selected === 'small'}
+        onChange={() => setSelected('small')}
+      />
+      <EuiRadio
+        id="documentation-radio-large"
+        name="size"
+        label="Large"
+        checked={selected === 'large'}
+        onChange={() => setSelected('large')}
+      />
+    </>
+  );
 };

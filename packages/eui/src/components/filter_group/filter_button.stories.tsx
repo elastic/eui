@@ -52,6 +52,22 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiFilterButtonProps) => (
+    <EuiFilterGroup>
+      <EuiFilterButton
+        iconType="chevronSingleDown"
+        numFilters={12}
+        hasActiveFilters
+        numActiveFilters={3}
+      >
+        Status
+      </EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const MultipleButtons: Story = {
   render: ({ ...args }) => (
     <EuiFilterGroup>

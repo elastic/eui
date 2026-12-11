@@ -76,6 +76,21 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiCallOutProps) => (
+    <EuiCallOut
+      title="Your index needs to be updated"
+      color="warning"
+      text="This operation may take a few minutes. You can continue using the app while it runs."
+      actionProps={{
+        primary: { children: 'Update now', onClick: () => {} },
+        secondary: { children: 'Learn more', href: '#' },
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithActions: Story = {
   parameters: {
     controls: {

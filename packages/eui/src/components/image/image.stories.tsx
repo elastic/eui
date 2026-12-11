@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiImage } from './image';
@@ -35,4 +36,18 @@ export const Playground: Story = {
   args: {
     src: 'https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=400&fit=crop&q=60',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiImageProps) => (
+    <EuiImage
+      size="m"
+      hasShadow
+      allowFullScreen
+      caption="Spotted jelly"
+      alt="Many small white-spotted pink jellyfish floating in a dark aquarium"
+      src="https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=900&fit=crop&q=60"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

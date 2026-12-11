@@ -40,3 +40,16 @@ export const Playground: Story = {
   },
 };
 disableStorybookControls(Playground, ['children']);
+
+export const Documentation: Story = {
+  render: (_args: EuiAspectRatioProps) => (
+    <EuiAspectRatio width={16} height={9} maxWidth={500}>
+      <iframe
+        title="Elastic is a search company"
+        src="https://www.youtube.com/embed/yJarWSLRM24"
+        allowFullScreen
+      />
+    </EuiAspectRatio>
+  ),
+  parameters: { vrt: { skip: true } },
+};

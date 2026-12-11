@@ -84,7 +84,7 @@ export type EuiFormControlLayoutProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/layouts/controls/|EuiFormControlLayout documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-control-layout/|EuiFormControlLayout documentation}
  */
 export const EuiFormControlLayout: FunctionComponent<
   EuiFormControlLayoutProps & {

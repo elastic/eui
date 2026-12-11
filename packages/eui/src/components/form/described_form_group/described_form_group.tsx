@@ -77,7 +77,7 @@ export type EuiDescribedFormGroupProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/layouts/described-groups/|EuiDescribedFormGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/described-form-group/|EuiDescribedFormGroup documentation}
  */
 export const EuiDescribedFormGroup: FunctionComponent<
   EuiDescribedFormGroupProps

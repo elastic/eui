@@ -1,0 +1,399 @@
+import { useEffect, useRef, useState } from 'react';
+import { css } from '@emotion/react';
+import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
+import {
+  EuiCodeBlock,
+  EuiButtonGroup,
+  EuiFieldNumber,
+  EuiFieldText,
+  EuiLoadingSpinner,
+  EuiSelect,
+  EuiSwitch,
+  EuiText,
+  euiCanAnimate,
+  useEuiMemoizedStyles,
+  useEuiTheme,
+  type UseEuiTheme,
+} from '@elastic/eui';
+
+type Props = {
+  id: string;
+  label: string;
+  /** Height of the story canvas in px */
+  height: number;
+  /** Names of the story's args to show as controls. They need an `argTypes` entry in the story. */
+  controls?: string[];
+  /** Docgen of the component, the source of the controls' descriptions */
+  definition?: { props?: Record<string, { description?: string }> };
+  /** Snippet taken from the story source, shown until Storybook sends its own */
+  snippet: string;
+};
+
+const STORY_PREPARED_EVENT = 'storyPrepared';
+const SNIPPET_EVENT = 'storybook/code-snippet/snippet-rendered';
+const STORY_RENDERED_EVENT = 'storyRendered';
+/** Stop showing the loader if Storybook never reports the story as rendered */
+const LOADER_TIMEOUT_MS = 15000;
+
+const getStyles = ({ euiTheme }: UseEuiTheme) => {
+  const iframe = css`
+    display: block;
+    inline-size: 100%;
+    border: 0;
+
+    ${euiCanAnimate} {
+      transition: opacity ${euiTheme.animation.normal} ease-in;
+    }
+  `;
+
+  return {
+    wrapper: css`
+      margin-block: ${euiTheme.size.l};
+      border: ${euiTheme.border.thin};
+      border-radius: ${euiTheme.border.radius.medium};
+      overflow: hidden;
+    `,
+    frame: css`
+      position: relative;
+      background-color: ${euiTheme.colors.backgroundBasePlain};
+    `,
+    iframe,
+    iframeLoading: css`
+      ${iframe}
+      opacity: 0;
+    `,
+    loader: css`
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    `,
+    controls: css`
+      border-block-start: ${euiTheme.border.thin};
+      background-color: ${euiTheme.colors.backgroundBasePlain};
+
+      table {
+        inline-size: 100%;
+        border-collapse: collapse;
+        font-size: ${euiTheme.size.m};
+      }
+      th,
+      td {
+        padding: ${euiTheme.size.s} ${euiTheme.size.m};
+        text-align: start;
+        vertical-align: middle;
+        border: 0;
+        border-block-end: ${euiTheme.border.thin};
+      }
+      tr:last-child td {
+        border-block-end: 0;
+      }
+      th {
+        color: ${euiTheme.colors.textSubdued};
+        font-weight: ${euiTheme.font.weight.medium};
+      }
+      td:first-of-type {
+        white-space: nowrap;
+      }
+      td:last-of-type {
+        white-space: nowrap;
+        inline-size: 1%;
+      }
+    `,
+    code: css`
+      border-block-start: ${euiTheme.border.thin};
+      background-color: ${euiTheme.colors.backgroundBaseSubdued};
+    `,
+  };
+};
+
+type Control = {
+  name: string;
+  type: 'boolean' | 'select' | 'text' | 'number';
+  options: string[];
+  value: unknown;
+};
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  typeof value === 'object' && value !== null;
+
+/** Reads the controls of the named args from the `storyPrepared` payload. */
+const readControls = (payload: unknown, names: string[]): Control[] => {
+  if (!isRecord(payload)) return [];
+  const { argTypes, initialArgs } = payload;
+  if (!isRecord(argTypes)) return [];
+  const values = isRecord(initialArgs) ? initialArgs : {};
+
+  return names.flatMap((name): Control[] => {
+    const argType = argTypes[name];
+    if (!isRecord(argType)) return [];
+    const control = isRecord(argType.control)
+      ? argType.control.type
+      : argType.control;
+    const options = Array.isArray(argType.options)
+      ? argType.options.map(String)
+      : [];
+
+    if (control === 'boolean' || control === 'text' || control === 'number') {
+      return [{ name, type: control, options, value: values[name] }];
+    }
+    if (control === 'select' || control === 'radio') {
+      return [{ name, type: 'select', options, value: values[name] }];
+    }
+    return [];
+  });
+};
+
+type ChannelEvent = { type: string; args: unknown[] };
+
+/**
+ * The embedded story sends Storybook's channel events, such as the snippet the
+ * code-snippet addon generates, to this window as `postMessage`s.
+ */
+const readChannelEvent = (data: unknown): ChannelEvent | undefined => {
+  if (typeof data !== 'string') return undefined;
+
+  try {
+    const message: unknown = JSON.parse(data);
+    if (typeof message !== 'object' || message === null) return undefined;
+    if (!('key' in message) || message.key !== 'storybook-channel') {
+      return undefined;
+    }
+    if (!('event' in message)) return undefined;
+
+    const { event } = message;
+    if (typeof event !== 'object' || event === null) return undefined;
+    if (!('type' in event) || typeof event.type !== 'string') return undefined;
+    if (!('args' in event) || !Array.isArray(event.args)) return undefined;
+
+    return { type: event.type, args: event.args };
+  } catch {
+    return undefined;
+  }
+};
+
+export const StoryPreview = ({
+  id,
+  label,
+  height,
+  snippet,
+  controls = [],
+  definition,
+}: Props) => {
+  const { siteConfig } = useDocusaurusContext();
+  const { colorMode } = useEuiTheme();
+  const styles = useEuiMemoizedStyles(getStyles);
+  const [runtimeSnippet, setRuntimeSnippet] = useState<string>();
+  const [isLoaded, setIsLoaded] = useState(false);
+  const [controlList, setControlList] = useState<Control[]>([]);
+  const frameRef = useRef<HTMLIFrameElement>(null);
+  const baseUrl = siteConfig.customFields?.storybookBaseUrl;
+
+  const params = new URLSearchParams({
+    id,
+    viewMode: 'story',
+    globals: `colorMode:${colorMode.toLowerCase()}`,
+  });
+  const src =
+    typeof baseUrl === 'string'
+      ? `${baseUrl.replace(/\/$/, '')}/iframe.html?${params}`
+      : undefined;
+
+  useEffect(() => {
+    if (typeof baseUrl !== 'string') return;
+
+    const { origin } = new URL(baseUrl);
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== origin) return;
+
+      const channelEvent = readChannelEvent(event.data);
+      const [payload] = channelEvent?.args ?? [];
+
+      if (
+        channelEvent?.type === STORY_PREPARED_EVENT &&
+        isRecord(payload) &&
+        payload.id === id
+      ) {
+        setControlList(readControls(payload, controls));
+      }
+      if (channelEvent?.type === STORY_RENDERED_EVENT && payload === id) {
+        setIsLoaded(true);
+      }
+      if (
+        channelEvent?.type === SNIPPET_EVENT &&
+        typeof payload === 'object' &&
+        payload !== null &&
+        'id' in payload &&
+        payload.id === id &&
+        'source' in payload &&
+        typeof payload.source === 'string' &&
+        payload.source.trim()
+      ) {
+        setRuntimeSnippet(payload.source.trim());
+      }
+    };
+
+    window.addEventListener('message', onMessage);
+    return () => window.removeEventListener('message', onMessage);
+  }, [baseUrl, id, controls]);
+
+  // A new URL (for example after switching the color mode) loads the story again
+  useEffect(() => {
+    setIsLoaded(false);
+    const timeout = setTimeout(() => setIsLoaded(true), LOADER_TIMEOUT_MS);
+    return () => clearTimeout(timeout);
+  }, [src]);
+
+  if (!src) return null;
+
+  const updateArg = (name: string, value: unknown) => {
+    setControlList((list) =>
+      list.map((control) =>
+        control.name === name ? { ...control, value } : control
+      )
+    );
+    frameRef.current?.contentWindow?.postMessage(
+      JSON.stringify({
+        key: 'storybook-channel',
+        event: {
+          type: 'updateStoryArgs',
+          args: [{ storyId: id, updatedArgs: { [name]: value } }],
+          from: 'docs-site',
+        },
+      }),
+      new URL(src).origin
+    );
+  };
+
+  return (
+    <div css={styles.wrapper}>
+      <div css={styles.frame}>
+        <iframe
+          css={isLoaded ? styles.iframe : styles.iframeLoading}
+          ref={frameRef}
+          src={src}
+          title={label}
+          height={height}
+          loading="lazy"
+        />
+        {!isLoaded && (
+          <div css={styles.loader} role="status" aria-label="Loading example">
+            <EuiLoadingSpinner size="l" />
+          </div>
+        )}
+      </div>
+      <div css={styles.code}>
+        <EuiCodeBlock
+          language="tsx"
+          isCopyable
+          paddingSize="m"
+          transparentBackground
+        >
+          {runtimeSnippet ?? snippet}
+        </EuiCodeBlock>
+      </div>
+      {controlList.length > 0 && (
+        <div css={styles.controls}>
+          <table>
+            <thead>
+              <tr>
+                <th>Prop</th>
+                <th>Description</th>
+                <th>Value</th>
+              </tr>
+            </thead>
+            <tbody>
+              {controlList.map((control) => (
+                <tr key={control.name}>
+                  <td>
+                    <EuiText size="s" component="span">
+                      <code>{control.name}</code>
+                    </EuiText>
+                  </td>
+                  <td>
+                    <EuiText size="s" color="subdued">
+                      {definition?.props?.[control.name]?.description}
+                    </EuiText>
+                  </td>
+                  <td>
+                    <ControlField control={control} onChange={updateArg} />
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  );
+};
+
+const SEGMENTED_MAX_OPTIONS = 4;
+
+const ControlField = ({
+  control,
+  onChange,
+}: {
+  control: Control;
+  onChange: (name: string, value: unknown) => void;
+}) => {
+  const { name, type, options, value } = control;
+
+  if (type === 'boolean') {
+    return (
+      <EuiSwitch
+        compressed
+        showLabel={false}
+        label={name}
+        checked={value === true}
+        onChange={(event) => onChange(name, event.target.checked)}
+      />
+    );
+  }
+
+  if (type === 'select' && options.length <= SEGMENTED_MAX_OPTIONS) {
+    return (
+      <EuiButtonGroup
+        legend={name}
+        buttonSize="compressed"
+        options={options.map((option) => ({ id: option, label: option }))}
+        idSelected={String(value ?? '')}
+        onChange={(id) => onChange(name, id)}
+      />
+    );
+  }
+
+  if (type === 'select') {
+    return (
+      <EuiSelect
+        compressed
+        aria-label={name}
+        options={options.map((option) => ({ value: option, text: option }))}
+        value={String(value ?? '')}
+        onChange={(event) => onChange(name, event.target.value)}
+      />
+    );
+  }
+
+  if (type === 'number') {
+    return (
+      <EuiFieldNumber
+        compressed
+        aria-label={name}
+        value={typeof value === 'number' ? value : ''}
+        onChange={(event) => onChange(name, Number(event.target.value))}
+      />
+    );
+  }
+
+  return (
+    <EuiFieldText
+      compressed
+      aria-label={name}
+      value={String(value ?? '')}
+      onChange={(event) => onChange(name, event.target.value)}
+    />
+  );
+};

@@ -58,6 +58,16 @@ export const Playground: Story = {
   ),
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar paddingSize="m">Sidebar content</EuiPageSidebar>
+      <EuiPageSection>Page content</EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const StickyOffset: Story = {
   parameters: { controls: { include: ['sticky'] } },
   args: {

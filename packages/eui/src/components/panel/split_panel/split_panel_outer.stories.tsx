@@ -42,6 +42,16 @@ export const SplitPanelOuter: Story = {
   ),
 };
 
+export const Documentation: Story = {
+  render: (_args: _EuiSplitPanelOuterProps) => (
+    <EuiSplitPanel.Outer direction="row">
+      <EuiSplitPanel.Inner>Left panel</EuiSplitPanel.Inner>
+      <EuiSplitPanel.Inner color="subdued">Right panel</EuiSplitPanel.Inner>
+    </EuiSplitPanel.Outer>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const SplitPanelOuterClickable: Story = {
   tags: ['vrt-only'],
   args: {

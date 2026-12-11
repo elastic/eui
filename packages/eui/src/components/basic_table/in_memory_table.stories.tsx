@@ -209,6 +209,101 @@ const columns: Array<EuiBasicTableColumn<User>> = [
   },
 ];
 
+type DocumentationUser = {
+  id: number;
+  firstName: string;
+  lastName: string;
+  online: boolean;
+};
+
+const documentationUsers: DocumentationUser[] = [
+  { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+  { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+  { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+];
+
+const documentationColumns: Array<EuiBasicTableColumn<DocumentationUser>> = [
+  {
+    field: 'firstName',
+    name: 'First name',
+    sortable: true,
+    truncateText: true,
+  },
+  {
+    field: 'lastName',
+    name: 'Last name',
+    sortable: true,
+    truncateText: true,
+  },
+  {
+    field: 'online',
+    name: 'Online',
+    dataType: 'boolean',
+    sortable: true,
+    render: (online: boolean) => (
+      <EuiHealth color={online ? 'success' : 'danger'}>
+        {online ? 'Online' : 'Offline'}
+      </EuiHealth>
+    ),
+  },
+];
+
+export const Documentation: StoryObj<EuiInMemoryTableProps<DocumentationUser>> =
+  {
+    render: (_args: EuiInMemoryTableProps<DocumentationUser>) => (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={documentationUsers}
+        columns={documentationColumns}
+        search={true}
+        sorting={true}
+        pagination={true}
+      />
+    ),
+    parameters: {
+      codeSnippet: {
+        snippet: `type User = {
+  id: number;
+  firstName: string;
+  lastName: string;
+  online: boolean;
+};
+
+const users: User[] = [
+  { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+  { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+  { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+];
+
+const columns: Array<EuiBasicTableColumn<User>> = [
+  { field: 'firstName', name: 'First name', sortable: true, truncateText: true },
+  { field: 'lastName', name: 'Last name', sortable: true, truncateText: true },
+  {
+    field: 'online',
+    name: 'Online',
+    dataType: 'boolean',
+    sortable: true,
+    render: (online: boolean) => (
+      <EuiHealth color={online ? 'success' : 'danger'}>
+        {online ? 'Online' : 'Offline'}
+      </EuiHealth>
+    ),
+  },
+];
+
+<EuiInMemoryTable
+  tableCaption="Users"
+  items={users}
+  columns={columns}
+  search={true}
+  sorting={true}
+  pagination={true}
+/>`,
+      },
+      vrt: { skip: true },
+    },
+  };
+
 export const KitchenSink: Story = {
   args: {
     tableCaption: 'Kitchen sink story',

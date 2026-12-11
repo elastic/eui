@@ -37,3 +37,10 @@ export const Playground: Story = {
     children: <span>Content was loaded</span>,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiSkeletonTextProps) => (
+    <EuiSkeletonText lines={3} contentAriaLabel="Description" />
+  ),
+  parameters: { vrt: { skip: true } },
+};

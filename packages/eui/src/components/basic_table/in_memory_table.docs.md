@@ -1,0 +1,43 @@
+---
+title: In-memory table
+description: 'Sort, paginate and search a full data set in the browser with a table.'
+docs_path: in-memory-table
+---
+
+# In-memory table
+
+`EuiInMemoryTable` wraps `EuiBasicTable`. It sorts, paginates and searches the `items` array in the browser, so you pass the full data set. Use `EuiBasicTable` when your app handles sorting, paging or search itself.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation" label="EuiInMemoryTable" height="620" -->
+
+## Usage
+
+- Pass every item in `items`. The table filters, sorts and pages this array.
+- `sorting={true}` enables sorting. Set `sortable: true` on a column to sort by its `field`. Set `sortable` to a function to sort by a value calculated from the item.
+- `sorting={{ sort: { field, direction } }}` sets the initial sort.
+- `allowNeutralSort={false}` stops a third click from clearing the sort.
+- `pagination={true}` enables pagination. Pass an object for `pageSizeOptions`, `initialPageIndex` or `initialPageSize`.
+- `search={true}` adds a search bar. Pass `EuiSearchBarProps` to configure it.
+- `searchFormat="text"` searches plain text. Filters are ignored in this format.
+- `childrenBetween` renders content between the search bar and the table.
+- `noItemsMessage` renders when the table is empty.
+- Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection, or `selection.selected` with `selection.onSelectionChange` for controlled selection.
+
+## Guidelines
+
+- Set `tableCaption`. It labels the table and its pagination bar.
+- Keep column `name` values stable. Sorting finds the column by `name`, so define JSX names outside `render` or memoize them with `useMemo`.
+- Control the page with `pagination.pageIndex` and `pagination.pageSize`. Without them, the table returns to the first page when `items` changes.
+- `onTableChange` reports page and sort changes. The table already manages this state.
+- `executeQueryOptions.enabled={false}` skips the table's own search filtering. Use it when your app filters the items first.
+- If `search.onChange` returns a falsy value, the table does not filter in memory.
+- Set `panelled` outside EUI containers such as `EuiPanel` or `EuiFlyout`.
+
+## API
+
+<!-- eui-api definitions="EuiInMemoryTable:basic_table/in_memory_table" -->
+
+## Related guidance
+
+- [Basic table](/docs/components/basic-table/)
+- [Search bar](/docs/components/search-bar/)

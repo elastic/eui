@@ -94,3 +94,14 @@ export const ControlledWithFiles: Story = {
     );
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFilePickerProps) => (
+    <EuiFilePicker
+      multiple
+      initialPromptText="Select or drag and drop multiple files"
+      aria-label="Use aria labels when no actual label is in use"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

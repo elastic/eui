@@ -55,6 +55,22 @@ export const Playground: Story = {
 };
 disableStorybookControls(Playground, ['buttonRef']);
 
+export const Documentation: Story = {
+  args: { fill: true, color: 'primary', size: 'm', isLoading: false },
+  argTypes: {
+    fill: { control: 'boolean' },
+    color: { control: 'select', options: EXTENDED_BUTTON_COLORS },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({ fill, color, size, isLoading }: EuiButtonProps) => (
+    <EuiButton fill={fill} color={color} size={size} isLoading={isLoading}>
+      Save changes
+    </EuiButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 /* VRT only */
 
 export const KitchenSink: Story = {

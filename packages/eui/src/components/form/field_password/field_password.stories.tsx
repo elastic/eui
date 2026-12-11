@@ -65,3 +65,14 @@ export default meta;
 type Story = StoryObj<EuiFieldPasswordProps>;
 
 export const Playground: Story = {};
+
+export const Documentation: Story = {
+  render: (_args: EuiFieldPasswordProps) => (
+    <EuiFieldPassword
+      placeholder="Password"
+      type="dual"
+      aria-label="Password that can be toggled between hidden and shown"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

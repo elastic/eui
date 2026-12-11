@@ -6,6 +6,17 @@
  * Side Public License, v 1.
  */
 
+export const Documentation: Story = {
+  render: (_args: EuiPageBodyProps) => (
+    <EuiPage>
+      <EuiPageBody panelled paddingSize="m">
+        Page content
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 

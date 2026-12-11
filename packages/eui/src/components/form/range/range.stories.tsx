@@ -144,6 +144,33 @@ moveStorybookControlsToCategory(
   'Value tooltip'
 );
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [value, setValue] = useState('50');
+
+<EuiRange
+  min={0}
+  max={100}
+  value={value}
+  onChange={(e) => setValue(e.currentTarget.value)}
+  showLabels
+  aria-label="Choose a value"
+/>`,
+    },
+    vrt: { skip: true },
+  },
+  render: () => (
+    <StatefulPlayground
+      min={0}
+      max={100}
+      value="50"
+      showLabels
+      aria-label="Choose a value"
+    />
+  ),
+};
+
 export const ValueTooltip: Story = {
   parameters: {
     controls: {

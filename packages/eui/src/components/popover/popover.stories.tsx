@@ -167,3 +167,43 @@ export const HighContrastMode: Story = {
   },
   render: (args) => <StatefulPopover {...args} />,
 };
+
+const DocumentationPopover = (_args: EuiPopoverProps) => {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <EuiPopover
+      button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+      isOpen={isOpen}
+      closePopover={() => setIsOpen(false)}
+      aria-label="Example popover"
+    >
+      <EuiPopoverTitle>Popover title</EuiPopoverTitle>
+      <EuiText style={{ width: 240 }}>
+        <p>Popover content</p>
+      </EuiText>
+    </EuiPopover>
+  );
+};
+
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+
+<EuiPopover
+  button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+  isOpen={isOpen}
+  closePopover={() => setIsOpen(false)}
+  aria-label="Example popover"
+>
+  <EuiPopoverTitle>Popover title</EuiPopoverTitle>
+  <EuiText style={{ width: 240 }}>
+    <p>Popover content</p>
+  </EuiText>
+</EuiPopover>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (args) => <DocumentationPopover {...args} />,
+};

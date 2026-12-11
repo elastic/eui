@@ -187,3 +187,18 @@ export const DarkMode: Story = {
   tags: ['vrt-only'],
   globals: { colorMode: 'dark' },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiPageTemplateProps) => (
+    <EuiPageTemplate>
+      <EuiPageTemplate.Header
+        pageTitle="Page title"
+        description="Header description."
+      />
+      <EuiPageTemplate.Section>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -329,7 +329,7 @@ const _EuiTreeView = forwardRef<HTMLUListElement, CommonTreeProps>(
 _EuiTreeView.displayName = 'EuiTreeView';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/tree-view/|EuiTreeView documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tree-view/|EuiTreeView documentation}
  */
 export const EuiTreeView = Object.assign(
   _EuiTreeView as ForwardRefExoticComponent<

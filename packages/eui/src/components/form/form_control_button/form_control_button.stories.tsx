@@ -15,6 +15,7 @@ import {
 } from '../../../../.storybook/utils';
 import { EuiFlexGroup } from '../../flex';
 import { EuiSpacer } from '../../spacer';
+import { EuiFormControlLayout } from '../form_control_layout';
 import {
   EuiFormControlButton,
   EuiFormControlButtonProps,
@@ -52,6 +53,15 @@ export const Playground: Story = {
   args: {
     value: 'Button value',
   },
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiFormControlButtonProps) => (
+    <EuiFormControlLayout isDropdown>
+      <EuiFormControlButton placeholder="Placeholder text" />
+    </EuiFormControlLayout>
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const Kitchensink: Story = {

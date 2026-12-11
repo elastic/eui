@@ -231,3 +231,12 @@ export const TallLabelAppend: Story = {
     ),
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFormRowProps) => (
+    <EuiFormRow label="Name" helpText="Your full name.">
+      <EuiFieldText name="name" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};

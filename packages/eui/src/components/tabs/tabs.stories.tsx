@@ -74,6 +74,46 @@ const StatefulTabs: FunctionComponent<EuiTabsProps> = (args) => {
   );
 };
 
+export const Documentation: Story = {
+  parameters: {
+    codeSnippet: {
+      snippet: `const [selectedId, setSelectedId] = useState('cobalt');
+
+<EuiTabs>
+  <EuiTab isSelected={selectedId === 'cobalt'} onClick={() => setSelectedId('cobalt')}>
+    Cobalt
+  </EuiTab>
+  <EuiTab isSelected={selectedId === 'dextrose'} onClick={() => setSelectedId('dextrose')}>
+    Dextrose
+  </EuiTab>
+</EuiTabs>`,
+    },
+    vrt: { skip: true },
+  },
+  render: (_args: EuiTabsProps) => <StatefulDocumentationTabs />,
+};
+
+const StatefulDocumentationTabs: FunctionComponent = () => {
+  const [selectedId, setSelectedId] = useState('cobalt');
+
+  return (
+    <EuiTabs>
+      <EuiTab
+        isSelected={selectedId === 'cobalt'}
+        onClick={() => setSelectedId('cobalt')}
+      >
+        Cobalt
+      </EuiTab>
+      <EuiTab
+        isSelected={selectedId === 'dextrose'}
+        onClick={() => setSelectedId('dextrose')}
+      >
+        Dextrose
+      </EuiTab>
+    </EuiTabs>
+  );
+};
+
 export const LongTabContent: Story = {
   tags: ['vrt-only'],
   args: {

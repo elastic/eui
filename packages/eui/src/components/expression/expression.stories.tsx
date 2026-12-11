@@ -36,6 +36,19 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiExpressionProps) => (
+    <>
+      <EuiExpression description="Select" value="count(*)" onClick={() => {}} />
+      <EuiExpression
+        description="From"
+        value="kibana_sample_data_ky_counties"
+      />
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   render: () => (

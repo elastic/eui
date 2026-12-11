@@ -255,6 +255,52 @@ export const Playground: Story = {
   render: (args: EuiBasicTableProps<User>) => <StatefulPlayground {...args} />,
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users"
+      rowHeader="firstName"
+      items={[
+        {
+          id: 1,
+          firstName: 'Ada',
+          lastName: 'Lovelace',
+          online: true,
+          location: { city: 'London', country: 'UK' },
+        },
+        {
+          id: 2,
+          firstName: 'Grace',
+          lastName: 'Hopper',
+          online: false,
+          location: { city: 'New York', country: 'USA' },
+        },
+        {
+          id: 3,
+          firstName: 'Alan',
+          lastName: 'Turing',
+          online: true,
+          location: { city: 'Manchester', country: 'UK' },
+        },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+        {
+          field: 'online',
+          name: 'Online',
+          render: (online: boolean) => (
+            <EuiHealth color={online ? 'success' : 'danger'}>
+              {online ? 'Online' : 'Offline'}
+            </EuiHealth>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const MarkedRow: Story = {
   ...Playground,
   parameters: {

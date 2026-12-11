@@ -106,6 +106,21 @@ export const FilledPrimaryAction: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiBannerProps) => (
+    <EuiBanner
+      title="Introducing a new feature"
+      text="Get more done with the latest improvements to your workspace."
+      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
+      actionProps={{
+        primary: { children: 'Get started', onClick: () => {} },
+        secondary: { children: 'Learn more', onClick: () => {} },
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 const ContainerSizesRender = (args: EuiBannerProps) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
     {[360, 500, 1000, 1400].map((width) => (

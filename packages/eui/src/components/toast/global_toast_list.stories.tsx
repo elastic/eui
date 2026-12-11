@@ -18,22 +18,6 @@ import {
   Toast,
 } from './global_toast_list';
 
-const staticToasts: Toast[] = [
-  {
-    id: 'static-toast-1',
-    title: 'Hello from Toast!',
-    text: 'toast message',
-    color: 'success' as const,
-  },
-  {
-    id: 'static-toast-2',
-    title: 'Warning from Toast!',
-    text: 'toast message',
-    color: 'warning' as const,
-    iconType: 'warning',
-  },
-];
-
 const meta: Meta<EuiGlobalToastListProps> = {
   title: 'Display/EuiToast/EuiGlobalToastList/EuiGlobalToastList',
   component: EuiGlobalToastList,
@@ -58,6 +42,22 @@ const meta: Meta<EuiGlobalToastListProps> = {
 enableFunctionToggleControls(meta, ['onClearAllToasts']);
 
 export default meta;
+
+const staticToasts: Toast[] = [
+  {
+    id: 'static-toast-1',
+    title: 'Hello from Toast!',
+    text: 'toast message',
+    color: 'success' as const,
+  },
+  {
+    id: 'static-toast-2',
+    title: 'Warning from Toast!',
+    text: 'toast message',
+    color: 'warning' as const,
+    iconType: 'warning',
+  },
+];
 type Story = StoryObj<EuiGlobalToastListProps>;
 
 export const Playground: Story = {
@@ -66,6 +66,24 @@ export const Playground: Story = {
     toastLifeTimeMs: 15000,
   },
   render: (args) => <StatefulGlobalToastList {...args} />,
+};
+
+export const Documentation: Story = {
+  render: (_args: EuiGlobalToastListProps) => (
+    <EuiGlobalToastList
+      toasts={[
+        {
+          id: 'toast-1',
+          title: 'Report created',
+          color: 'success',
+          text: 'Your export has finished processing.',
+        },
+      ]}
+      dismissToast={() => {}}
+      toastLifeTimeMs={600000}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 let toastId = 0;

@@ -74,3 +74,14 @@ export const Playground: Story = {
     );
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFormAppendProps) => (
+    <EuiFieldText
+      id="docs-append"
+      placeholder="Text field"
+      append={<EuiFormAppend label="Append" />}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

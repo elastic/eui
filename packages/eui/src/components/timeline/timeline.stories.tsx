@@ -45,6 +45,32 @@ export const Playground: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiTimelineProps) => (
+    <EuiTimeline
+      aria-label="Project timeline"
+      items={[
+        {
+          icon: 'mail',
+          iconAriaLabel: 'Invitation',
+          children: 'dev@elastic.co was invited to the project.',
+        },
+        {
+          icon: 'pencil',
+          iconAriaLabel: 'Edited',
+          children: 'The project was renamed to Revenue Dashboard.',
+        },
+        {
+          icon: 'folder',
+          iconAriaLabel: 'Archived',
+          children: 'The project was archived.',
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const HighContrast: Story = {
   ...Playground,
   tags: ['vrt-only'],

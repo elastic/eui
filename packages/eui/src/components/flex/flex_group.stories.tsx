@@ -49,3 +49,13 @@ export const Playground: Story = {
     children: [flexItem, flexItem, flexItem],
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiFlexGroupProps) => (
+    <EuiFlexGroup alignItems="center">
+      <EuiFlexItem grow={false}>Fits its content</EuiFlexItem>
+      <EuiFlexItem>Grows to fill the row</EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

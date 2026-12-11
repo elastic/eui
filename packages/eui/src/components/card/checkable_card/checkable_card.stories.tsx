@@ -110,6 +110,20 @@ export const WithInteractiveChildren: Story = {
   },
 };
 
+export const Documentation: Story = {
+  render: (_args: EuiCheckableCardProps) => (
+    <EuiCheckableCard
+      id="checkable-card-documentation"
+      label="I am a checkbox"
+      checkableType="checkbox"
+      value="checkbox1"
+      checked={false}
+      onChange={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 /* VRT */
 
 export const Checked: Story = {

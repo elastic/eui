@@ -51,3 +51,10 @@ export const CloneElement: Story = {
     cloneElement: true,
   },
 };
+
+export const Documentation: Story = {
+  render: (_args: EuiTextColorProps) => (
+    <EuiTextColor color="success">Success text</EuiTextColor>
+  ),
+  parameters: { vrt: { skip: true } },
+};
