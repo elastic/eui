@@ -16,7 +16,8 @@ import type { EuiFlyoutComponentProps } from './flyout.component';
 export interface EuiFlyoutOverlayProps extends PropsWithChildren {
   hasOverlayMask: boolean;
   maskProps: EuiFlyoutComponentProps['maskProps'];
-  isPushed: boolean;
+  /** Push flyouts are rendered in place. Any other flyout is rendered in a portal. */
+  isRenderedInPlace: boolean;
   maskZIndex: number;
   /**
    * Use 'above' to stack the flyout and mask above fixed headers (mask-level
@@ -51,7 +52,7 @@ const getEuiFlyoutOverlayStyles = (zIndex: number) => {
  */
 export const EuiFlyoutOverlay = ({
   children,
-  isPushed,
+  isRenderedInPlace,
   maskProps,
   hasOverlayMask,
   maskZIndex,
@@ -96,7 +97,7 @@ export const EuiFlyoutOverlay = ({
 
   let content = children;
 
-  if (!isPushed || hasOverlayMask) {
+  if (!isRenderedInPlace || hasOverlayMask) {
     content = <EuiPortal>{content}</EuiPortal>;
   }
 
