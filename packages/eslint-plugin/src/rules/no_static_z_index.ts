@@ -469,8 +469,7 @@ export const NoStaticZIndex = ESLintUtils.RuleCreator.withoutDocs({
               ) {
                 declarationPropertiesNode =
                   functionReturnStatementNode.argument.properties.filter(
-                    (property): property is TSESTree.Property =>
-                      property.type === 'Property'
+                    (property) => property.type === 'Property'
                   );
               }
             }
