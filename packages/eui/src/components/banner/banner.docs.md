@@ -8,7 +8,7 @@ docs_path: banner
 
 `EuiBanner` is a full-width announcement component. It surfaces promotional or informational messages.
 
-<!-- eui-story id="display-euibanner--documentation" label="EuiBanner" height="252" controls="color,size" -->
+<!-- eui-story id="display-euibanner--documentation" label="EuiBanner" height="154" width="768" controls="color,size" -->
 
 ## Usage
 

@@ -22,7 +22,7 @@ Use drag and drop to let users reorder or move items between areas. `EuiDragDrop
 
 Use `euiDragDropReorder` to reorder within an area, `euiDragDropCopy` to copy to another area and `euiDragDropMove` to move to another area. The example below uses `euiDragDropMove` between two areas.
 
-<!-- eui-story id="display-euidragdropcontext--documentation-move-between-lists" label="EuiDragDropContext move between lists" height="228" -->
+<!-- eui-story id="display-euidragdropcontext--documentation-move-between-lists" label="EuiDragDropContext move between lists" height="148" width="768" -->
 
 ### Limiting where items go
 
@@ -36,7 +36,7 @@ Set `cloneDraggables` on `EuiDroppable` for static collections whose items can b
 
 For content such as buttons or inputs, set `customDragHandle` and `hasInteractiveChildren` on `EuiDraggable`. Add `provided.dragHandleProps` to the handle. The example below drags items by a handle only.
 
-<!-- eui-story id="display-euidragdropcontext--documentation-custom-drag-handle" label="EuiDragDropContext custom drag handle" height="280" -->
+<!-- eui-story id="display-euidragdropcontext--documentation-custom-drag-handle" label="EuiDragDropContext custom drag handle" height="208" width="768" -->
 
 ### Flyouts, modals and popovers
 

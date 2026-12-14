@@ -16,7 +16,7 @@ A card is static, clickable or selectable. Without `onClick`, `href` or `selecta
 
 Use `onClick` or `href` to make the whole card clickable. Use `selectable` for a card that selects without navigating. It extends `EuiButtonEmpty` and takes `selectable.isSelected` for the selected style.
 
-<!-- eui-story id="display-euicard--documentation-selectable" label="EuiCard selectable" height="540" -->
+<!-- eui-story id="display-euicard--documentation-selectable" label="EuiCard selectable" height="272" width="768" -->
 
 ## Usage
 
@@ -32,7 +32,7 @@ Use `image` instead of, or with, `icon`. It expands to the card edges.
 Keep image proportions the same in a row. If `image` is an element with only inline content or no `img`, give it `width: 100%`.
 :::
 
-<!-- eui-story id="display-euicard--documentation-images" label="EuiCard with images" height="818" -->
+<!-- eui-story id="display-euicard--documentation-images" label="EuiCard with images" height="311" width="768" -->
 
 ### Footer and children
 

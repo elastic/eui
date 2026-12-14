@@ -71,50 +71,77 @@ export const Documentation: Story = {
   argTypes: {
     maxWidth: { control: 'select', options: [true, false, 400, 800] },
   },
-  render: ({ maxWidth }: EuiModalProps) => (
-    <EuiModal
-      aria-labelledby="modalTitleId"
-      maxWidth={maxWidth}
-      onClose={() => {}}
-    >
-      <EuiModalHeader>
-        <EuiModalHeaderTitle id="modalTitleId">
-          Save dashboard
-        </EuiModalHeaderTitle>
-      </EuiModalHeader>
-      <EuiModalBody>Name your dashboard so you can find it later.</EuiModalBody>
-      <EuiModalFooter>
-        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
-        <EuiButton fill>Save</EuiButton>
-      </EuiModalFooter>
-    </EuiModal>
-  ),
+  render: function Render({ maxWidth }: EuiModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="modalTitleId"
+            maxWidth={maxWidth}
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="modalTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              Name your dashboard so you can find it later.
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton fill onClick={() => setIsOpen(false)}>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 
 export const DocumentationForm: Story = {
   render: function Render() {
+    const [isOpen, setIsOpen] = useState(false);
+
     return (
-      <EuiModal aria-labelledby="modalFormTitleId" onClose={() => {}}>
-        <EuiModalHeader>
-          <EuiModalHeaderTitle id="modalFormTitleId">
-            Save dashboard
-          </EuiModalHeaderTitle>
-        </EuiModalHeader>
-        <EuiModalBody>
-          <EuiForm id="modalFormId" component="form">
-            <EuiFormRow label="Name">
-              <EuiFieldText name="name" />
-            </EuiFormRow>
-          </EuiForm>
-        </EuiModalBody>
-        <EuiModalFooter>
-          <EuiButtonEmpty>Cancel</EuiButtonEmpty>
-          <EuiButton type="submit" form="modalFormId" fill>
-            Save
-          </EuiButton>
-        </EuiModalFooter>
-      </EuiModal>
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="modalFormTitleId"
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="modalFormTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              <EuiForm id="modalFormId" component="form">
+                <EuiFormRow label="Name">
+                  <EuiFieldText name="name" />
+                </EuiFormRow>
+              </EuiForm>
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton type="submit" form="modalFormId" fill>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
     );
   },
   parameters: { vrt: { skip: true } },

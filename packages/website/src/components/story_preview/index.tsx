@@ -24,6 +24,8 @@ type Props = {
   label: string;
   /** Height of the story canvas in px */
   height: number;
+  /** Render the story at least this wide (px) and scroll the frame, so components keep their desktop layout */
+  width?: number;
   /** Names of the story's args to show as controls. They need an `argTypes` entry in the story. */
   controls?: string[];
   /** Docgen of the component, the source of the controls' descriptions */
@@ -32,6 +34,8 @@ type Props = {
   snippetTemplate?: string;
   /** The initial values of the props the markers stand for */
   snippetArgs?: Record<string, unknown>;
+  /** Prop values the snippet leaves out, because the component uses them anyway */
+  snippetDefaults?: Record<string, unknown>;
   /** Snippet taken from the story source, shown until Storybook sends its own */
   snippet: string;
 };
@@ -40,6 +44,8 @@ const STORY_PREPARED_EVENT = 'storyPrepared';
 const STORY_RENDERED_EVENT = 'storyRendered';
 /** Stop showing the loader if Storybook never reports the story as rendered */
 const LOADER_TIMEOUT_MS = 15000;
+/** The smallest a wide story is scaled down to before its frame scrolls */
+const MIN_SCALE = 0.75;
 
 const getStyles = ({ euiTheme }: UseEuiTheme) => {
   const iframe = css`
@@ -61,6 +67,7 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
     `,
     frame: css`
       position: relative;
+      overflow-x: auto;
       background-color: ${euiTheme.colors.backgroundBasePlain};
     `,
     iframe,
@@ -187,9 +194,11 @@ export const StoryPreview = ({
   id,
   label,
   height,
+  width,
   snippet,
   snippetTemplate,
   snippetArgs = {},
+  snippetDefaults = {},
   controls = [],
   definition,
 }: Props) => {
@@ -201,6 +210,8 @@ export const StoryPreview = ({
   const [isOpeningSandbox, setIsOpeningSandbox] = useState(false);
   const [controlList, setControlList] = useState<Control[]>([]);
   const frameRef = useRef<HTMLIFrameElement>(null);
+  const frameBoxRef = useRef<HTMLDivElement>(null);
+  const [frameBoxWidth, setFrameBoxWidth] = useState(0);
   const baseUrl = siteConfig.customFields?.storybookBaseUrl;
   const euiVersion = siteConfig.customFields?.euiVersion;
 
@@ -240,6 +251,18 @@ export const StoryPreview = ({
     return () => window.removeEventListener('message', onMessage);
   }, [baseUrl, id, controls]);
 
+  // Measure the frame so a wide story can be scaled to fit it
+  useEffect(() => {
+    const box = frameBoxRef.current;
+    if (!box || !width) return;
+
+    const observer = new ResizeObserver(([entry]) =>
+      setFrameBoxWidth(entry.contentRect.width)
+    );
+    observer.observe(box);
+    return () => observer.disconnect();
+  }, [width]);
+
   // A new URL (for example after switching the color mode) loads the story again
   useEffect(() => {
     setIsLoaded(false);
@@ -250,7 +273,7 @@ export const StoryPreview = ({
   if (!src) return null;
 
   const code = snippetTemplate
-    ? renderSnippetTemplate(snippetTemplate, argValues)
+    ? renderSnippetTemplate(snippetTemplate, argValues, snippetDefaults)
     : snippet;
 
   const sandboxFiles = getSandboxFiles({
@@ -294,17 +317,41 @@ export const StoryPreview = ({
     );
   };
 
+  // Render wide stories at their own width so responsive components keep their
+  // desktop layout, and shrink them to fit the column down to MIN_SCALE
+  const scale =
+    width && frameBoxWidth
+      ? Math.max(MIN_SCALE, Math.min(1, frameBoxWidth / width))
+      : 1;
+
   return (
     <div css={styles.wrapper}>
-      <div css={styles.frame}>
-        <iframe
-          css={isLoaded ? styles.iframe : styles.iframeLoading}
-          ref={frameRef}
-          src={src}
-          title={label}
-          height={height}
-          loading="lazy"
-        />
+      <div css={styles.frame} ref={frameBoxRef}>
+        <div
+          style={
+            width
+              ? { inlineSize: width * scale, blockSize: height * scale }
+              : undefined
+          }
+        >
+          <iframe
+            css={isLoaded ? styles.iframe : styles.iframeLoading}
+            ref={frameRef}
+            src={src}
+            title={label}
+            height={height}
+            style={
+              width
+                ? {
+                    inlineSize: width,
+                    transform: `scale(${scale})`,
+                    transformOrigin: 'top left',
+                  }
+                : undefined
+            }
+            loading="lazy"
+          />
+        </div>
         {!isLoaded && (
           <div css={styles.loader} role="status" aria-label="Loading example">
             <EuiLoadingSpinner size="l" />

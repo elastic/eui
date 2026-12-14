@@ -919,7 +919,7 @@ export interface EuiDataGridStyle {
   stickyFooter?: boolean;
   /**
    * Will define what visual style to show on row hover
-   * @default hover
+   * @default highlight
    */
   rowHover?: EuiDataGridStyleRowHover;
   /**

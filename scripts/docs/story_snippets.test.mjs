@@ -111,7 +111,7 @@ test('fills in the story args for props the render function reads', () => {
 
   assert.equal(
     extractSnippet(source, 'Documentation'),
-    `<EuiButton fill size="m" isLoading={false} rows={3}>
+    `<EuiButton fill size="m" rows={3}>
   Save
 </EuiButton>`
   );
@@ -128,10 +128,38 @@ test('keeps a template that the page can fill in when a control changes', () => 
   assert.deepEqual(args, { fill: true, size: 'm' });
   assert.equal(
     renderSnippetTemplate(template, { fill: false, size: 's' }),
-    '<EuiButton fill={false} size="s">Save</EuiButton>'
+    '<EuiButton size="s">Save</EuiButton>'
   );
   assert.equal(
     renderSnippetTemplate(template, { size: 'm' }),
     '<EuiButton size="m">Save</EuiButton>'
+  );
+});
+
+test('derives the snippet of a story without render from the meta component and args', () => {
+  const source = `const meta = {
+  title: 'Display/EuiBadge',
+  component: EuiBadge,
+  args: { color: 'default', isDisabled: false },
+};
+export default meta;
+
+export const Playground = {
+  args: { children: 'Badge text', color: 'success' },
+};`;
+
+  const parts = extractSnippetParts(source, 'Playground');
+
+  assert.equal(
+    extractSnippet(source, 'Playground'),
+    '<EuiBadge color="success">Badge text</EuiBadge>'
+  );
+  assert.equal(
+    renderSnippetTemplate(
+      parts.template,
+      { ...parts.args, color: 'default', isDisabled: true },
+      parts.defaults
+    ),
+    '<EuiBadge isDisabled>Badge text</EuiBadge>'
   );
 });

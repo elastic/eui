@@ -8,7 +8,7 @@ docs_path: table-pagination
 
 `EuiTablePagination` combines a "Rows per page" selector with page navigation. Use it with tables.
 
-<!-- eui-story id="tabular-content-euitable-euitablepagination--documentation" label="EuiTablePagination" height="320" -->
+<!-- eui-story id="tabular-content-euitable-euitablepagination--documentation" label="EuiTablePagination" height="60" width="768" -->
 
 ## Usage
 

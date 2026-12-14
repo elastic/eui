@@ -8,7 +8,7 @@ docs_path: flex-grid
 
 `EuiFlexGrid` lays out repeated, wrapping rows of same-width items. Use `columns` to set how many items sit in a row.
 
-<!-- eui-story id="layout-euiflexgrid--documentation" label="EuiFlexGrid" height="244" controls="columns,gutterSize" -->
+<!-- eui-story id="layout-euiflexgrid--documentation" label="EuiFlexGrid" height="84" width="768" controls="columns,gutterSize" -->
 
 ## Usage
 
@@ -16,7 +16,7 @@ docs_path: flex-grid
 
 Set `columns` between 1 and 4. More would likely break on laptop screens. To set columns per breakpoint, pass `responsive={false}` and choose `columns` from `useIsWithinBreakpoints`.
 
-<!-- eui-story id="layout-euiflexgrid--documentation-responsive" label="EuiFlexGrid nested" height="124" -->
+<!-- eui-story id="layout-euiflexgrid--documentation-responsive" label="EuiFlexGrid nested" height="84" width="768" -->
 
 ### Children
 

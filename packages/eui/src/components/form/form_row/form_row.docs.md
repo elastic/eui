@@ -40,7 +40,7 @@ Controls max out at `400px` wide. Set `fullWidth` on the row and the control to 
 
 For inline forms, place rows in `EuiFlexGroup` items. Set `grow={false}` on items that should collapse.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation-inline" label="EuiFormRow inline" height="240" -->
+<!-- eui-story id="forms-euiform-euiformrow--documentation-inline" label="EuiFormRow inline" height="88" width="768" -->
 
 ## Guidelines
 

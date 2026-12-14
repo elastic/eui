@@ -8,7 +8,7 @@ docs_path: page-sidebar
 
 `EuiPageSidebar` is the side column of a page layout. It sits next to `EuiPageBody` inside `EuiPage`.
 
-<!-- eui-story id="layout-euipage-euipagesidebar--documentation" label="EuiPageSidebar" height="112" controls="hasEmbellish,paddingSize" -->
+<!-- eui-story id="layout-euipage-euipagesidebar--documentation" label="EuiPageSidebar" height="64" width="768" controls="hasEmbellish,paddingSize" -->
 
 ## Usage
 

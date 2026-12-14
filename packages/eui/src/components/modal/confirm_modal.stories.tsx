@@ -11,7 +11,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
+import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
 import { BUTTON_COLORS } from '../../global_styling/mixins/_button';
+import { EuiButton } from '../button';
 import { EuiFieldText, EuiFormRow } from '../form';
 import {
   CANCEL_BUTTON,
@@ -77,57 +79,74 @@ export const Documentation: Story = {
     isLoading: false,
   },
   argTypes: {
-    buttonColor: { control: 'select', options: BUTTON_COLORS },
+    buttonColor: { control: 'select', options: EXTENDED_BUTTON_COLORS },
     confirmButtonDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
   },
-  render: ({
+  render: function Render({
     buttonColor,
     confirmButtonDisabled,
     isLoading,
-  }: EuiConfirmModalProps) => (
-    <EuiConfirmModal
-      aria-labelledby="confirmModalTitleId"
-      buttonColor={buttonColor}
-      cancelButtonText="Keep editing"
-      confirmButtonDisabled={confirmButtonDisabled}
-      confirmButtonText="Discard changes"
-      defaultFocusedButton="confirm"
-      isLoading={isLoading}
-      onCancel={() => {}}
-      onConfirm={() => {}}
-      title="Discard dashboard changes?"
-      titleProps={{ id: 'confirmModalTitleId' }}
-    >
-      <p>You will lose all unsaved changes made to this dashboard.</p>
-    </EuiConfirmModal>
-  ),
+  }: EuiConfirmModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Discard changes</EuiButton>
+        {isOpen && (
+          <EuiConfirmModal
+            aria-labelledby="confirmModalTitleId"
+            buttonColor={buttonColor}
+            cancelButtonText="Keep editing"
+            confirmButtonDisabled={confirmButtonDisabled}
+            confirmButtonText="Discard changes"
+            defaultFocusedButton="confirm"
+            isLoading={isLoading}
+            onCancel={() => setIsOpen(false)}
+            onConfirm={() => setIsOpen(false)}
+            title="Discard dashboard changes?"
+            titleProps={{ id: 'confirmModalTitleId' }}
+          >
+            <p>You will lose all unsaved changes made to this dashboard.</p>
+          </EuiConfirmModal>
+        )}
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 
 export const DocumentationTypeToConfirm: Story = {
   render: function Render() {
+    const [isOpen, setIsOpen] = useState(false);
     const [value, setValue] = useState('');
 
     return (
-      <EuiConfirmModal
-        aria-labelledby="confirmModalTypeTitleId"
-        buttonColor="danger"
-        cancelButtonText="Cancel"
-        confirmButtonDisabled={value.toLowerCase() !== 'delete'}
-        confirmButtonText="Delete"
-        onCancel={() => {}}
-        onConfirm={() => {}}
-        title="Delete this dashboard?"
-        titleProps={{ id: 'confirmModalTypeTitleId' }}
-      >
-        <EuiFormRow label="Type the word 'delete' to confirm">
-          <EuiFieldText
-            value={value}
-            onChange={(event) => setValue(event.target.value)}
-          />
-        </EuiFormRow>
-      </EuiConfirmModal>
+      <>
+        <EuiButton color="danger" onClick={() => setIsOpen(true)}>
+          Delete dashboard
+        </EuiButton>
+        {isOpen && (
+          <EuiConfirmModal
+            aria-labelledby="confirmModalTypeTitleId"
+            buttonColor="danger"
+            cancelButtonText="Cancel"
+            confirmButtonDisabled={value.toLowerCase() !== 'delete'}
+            confirmButtonText="Delete"
+            onCancel={() => setIsOpen(false)}
+            onConfirm={() => setIsOpen(false)}
+            title="Delete this dashboard?"
+            titleProps={{ id: 'confirmModalTypeTitleId' }}
+          >
+            <EuiFormRow label="Type the word 'delete' to confirm">
+              <EuiFieldText
+                value={value}
+                onChange={(event) => setValue(event.target.value)}
+              />
+            </EuiFormRow>
+          </EuiConfirmModal>
+        )}
+      </>
     );
   },
   parameters: { vrt: { skip: true } },

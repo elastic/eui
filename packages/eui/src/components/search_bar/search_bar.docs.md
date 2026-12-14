@@ -12,7 +12,7 @@ docs_path: search-bar
 **EuiSearchBar**'s syntax is specific to Elasticsearch's Query DSL. For generic search use cases, use `EuiFieldSearch`.
 :::
 
-<!-- eui-story id="forms-euisearchbar-euisearchbar--documentation" label="EuiSearchBar" height="116" -->
+<!-- eui-story id="forms-euisearchbar-euisearchbar--documentation" label="EuiSearchBar" height="68" width="768" -->
 
 ## Usage
 

@@ -24,6 +24,8 @@ const meta: Meta<EuiBadgeProps> = {
   argTypes: {
     iconType: { control: 'text' },
     href: { control: 'text' },
+    fill: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
   },
   args: {
     // Component defaults
@@ -48,21 +50,6 @@ export const Playground: Story = {
       options: COLORS,
     },
   },
-};
-
-export const Documentation: Story = {
-  args: { color: 'success', fill: false, isDisabled: false },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    fill: { control: 'boolean' },
-    isDisabled: { control: 'boolean' },
-  },
-  render: ({ color, fill, isDisabled }: EuiBadgeProps) => (
-    <EuiBadge color={color} fill={fill} isDisabled={isDisabled}>
-      Healthy
-    </EuiBadge>
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 export const DocumentationBothClickHandlers: Story = {

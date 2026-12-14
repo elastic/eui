@@ -8,7 +8,7 @@ docs_path: beacon
 
 `EuiBeacon` draws visual attention to a specific location or element.
 
-<!-- eui-story id="utilities-euibeacon--documentation" label="EuiBeacon" height="68" controls="color,size" -->
+<!-- eui-story id="utilities-euibeacon--playground" label="EuiBeacon" height="68" controls="color,size" -->
 
 ## Usage
 

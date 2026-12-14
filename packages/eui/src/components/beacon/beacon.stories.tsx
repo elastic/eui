@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { COLORS, EuiBeacon, EuiBeaconProps } from './beacon';
@@ -14,6 +13,10 @@ import { COLORS, EuiBeacon, EuiBeaconProps } from './beacon';
 const meta: Meta<EuiBeaconProps> = {
   title: 'Utilities/EuiBeacon',
   component: EuiBeacon,
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'number' },
+  },
   args: {
     // Component defaults
     color: 'success',
@@ -25,15 +28,3 @@ export default meta;
 type Story = StoryObj<EuiBeaconProps>;
 
 export const Playground: Story = {};
-
-export const Documentation: Story = {
-  args: { color: 'success', size: 12 },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    size: { control: 'number' },
-  },
-  render: ({ color, size }: EuiBeaconProps) => (
-    <EuiBeacon color={color} size={size} />
-  ),
-  parameters: { vrt: { skip: true } },
-};

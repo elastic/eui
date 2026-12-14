@@ -24,6 +24,10 @@ const meta: Meta<EuiButtonProps> = {
   component: EuiButton,
   argTypes: {
     iconType: { control: 'text' },
+    color: { control: 'select', options: EXTENDED_BUTTON_COLORS },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+    fill: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
     // TODO: the `minWidth` prop takes many different types (bool, string, number)
     // - we should consider adding our own custom control
   },
@@ -54,22 +58,6 @@ export const Playground: Story = {
   },
 };
 disableStorybookControls(Playground, ['buttonRef']);
-
-export const Documentation: Story = {
-  args: { fill: true, color: 'primary', size: 'm', isLoading: false },
-  argTypes: {
-    fill: { control: 'boolean' },
-    color: { control: 'select', options: EXTENDED_BUTTON_COLORS },
-    size: { control: 'select', options: ['xs', 's', 'm'] },
-    isLoading: { control: 'boolean' },
-  },
-  render: ({ fill, color, size, isLoading }: EuiButtonProps) => (
-    <EuiButton color={color} fill={fill} isLoading={isLoading} size={size}>
-      Save changes
-    </EuiButton>
-  ),
-  parameters: { vrt: { skip: true } },
-};
 
 export const DocumentationAriaDisabled: Story = {
   render: function Render(_args: EuiButtonProps) {

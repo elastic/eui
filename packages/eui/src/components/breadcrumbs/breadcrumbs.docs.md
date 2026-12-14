@@ -8,7 +8,7 @@ docs_path: breadcrumbs
 
 `EuiBreadcrumbs` lets the user track their progress within a flow and go back out of it. Use it for lower page-level flows. For application-wide navigation, use `EuiHeaderBreadcrumbs`.
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation" label="EuiBreadcrumbs" height="52" controls="type" -->
+<!-- eui-story id="navigation-euibreadcrumbs--documentation" label="EuiBreadcrumbs" height="52" width="768" controls="type" -->
 
 ## Usage
 
@@ -24,7 +24,7 @@ Items truncate by default. Set `truncate={false}` for all items, or `truncate: t
 
 The example below shows long labels truncated.
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation-truncation" label="EuiBreadcrumbs nested" height="52" -->
+<!-- eui-story id="navigation-euibreadcrumbs--documentation-truncation" label="EuiBreadcrumbs nested" height="52" width="768" -->
 
 Breadcrumbs are `responsive` by default. Set `responsive={false}` to keep all items visible. Pass an object to set the item count per breakpoint.
 
@@ -36,7 +36,7 @@ Use `popoverContent` on an item to toggle a popover, for example an account swit
 A breadcrumb with a popover ignores any `href` or `onClick`. Its only interaction is the popover toggle.
 :::
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation-popover" label="EuiBreadcrumbs popover nested" height="360" -->
+<!-- eui-story id="navigation-euibreadcrumbs--documentation-popover" label="EuiBreadcrumbs popover nested" height="360" width="768" -->
 
 Use `popoverProps` to customize the popover. State props (`closePopover`, `isOpen`, `button`) are not accepted.
 

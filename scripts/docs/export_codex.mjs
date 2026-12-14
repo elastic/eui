@@ -194,22 +194,32 @@ export const toWebsiteMdx = (
   const page = toWebsiteAdmonitions(body)
     .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
     .replace(STORY_MARKER, (_, source) => {
-      const { id, label, height = 120, controls = '' } = attributes(source);
+      const {
+        id,
+        label,
+        height = 120,
+        width,
+        controls = '',
+      } = attributes(source);
       const names = controls.split(',').filter(Boolean);
       // The first API import is always `docgen0`
       const definition =
         names.length && firstDefinition
           ? ` definition={docgen0.${firstDefinition.displayName}}`
           : '';
-      const { template, args } = snippetParts[id] ?? {};
+      const { template, args, defaults } = snippetParts[id] ?? {};
       // Controls change the snippet, so the page fills it in from a template
       const templateProps =
         names.length && template
           ? ` snippetTemplate={${JSON.stringify(
               template
-            )}} snippetArgs={${JSON.stringify(args)}}`
+            )}} snippetArgs={${JSON.stringify(
+              args
+            )}} snippetDefaults={${JSON.stringify(defaults ?? {})}}`
           : '';
-      return `<StoryPreview id="${id}" label="${label}" height={${height}} controls={${JSON.stringify(
+      return `<StoryPreview id="${id}" label="${label}" height={${height}}${
+        width ? ` width={${width}}` : ''
+      } controls={${JSON.stringify(
         names
       )}}${definition}${templateProps} snippet={${JSON.stringify(
         snippets[id]
@@ -271,6 +281,40 @@ ${documents
   .join('\n')}
 `;
 
+/** The literal prop defaults eui-docgen found for the first component of the page's API section. */
+const defaultsOfFirstApi = (repoRoot, body) => {
+  const definitions = body
+    .match(API_MARKER)?.[0]
+    .match(/definitions="([^"]+)"/)?.[1];
+  const first = definitions && parseDefinitions(definitions)[0];
+  const docgenFile =
+    first && path.join(repoRoot, `${DOCGEN_ROOT}/${first.file}.json`);
+  if (!docgenFile || !fs.existsSync(docgenFile)) return {};
+
+  const props =
+    JSON.parse(fs.readFileSync(docgenFile, 'utf8'))[first.displayName]?.props ??
+    {};
+  const literal = (value) =>
+    value === 'true'
+      ? true
+      : value === 'false'
+      ? false
+      : /^-?\d+(\.\d+)?$/.test(value)
+      ? Number(value)
+      : /^(['"]).*\1$/.test(value)
+      ? value.slice(1, -1)
+      : undefined;
+
+  return Object.fromEntries(
+    Object.entries(props)
+      .map(([name, { defaultValue }]) => [
+        name,
+        typeof defaultValue === 'string' ? literal(defaultValue) : undefined,
+      ])
+      .filter(([, value]) => value !== undefined)
+  );
+};
+
 const readJson = (repoRoot, relativePath, hint) => {
   const jsonPath = path.join(repoRoot, relativePath);
   if (!fs.existsSync(jsonPath)) {
@@ -303,16 +347,20 @@ export const generatePrototype = ({ repoRoot }) => {
       fs.readFileSync(sourcePath, 'utf8'),
       sourcePath
     );
+    const docgenDefaults = defaultsOfFirstApi(repoRoot, document.body);
     const snippetParts = Object.fromEntries(
-      extractStoryReferences(document.body).map(({ id }) => [
-        id,
-        snippetPartsForStory(componentsRoot, id),
-      ])
+      extractStoryReferences(document.body).map(({ id }) => {
+        const parts = snippetPartsForStory(componentsRoot, id);
+        return [
+          id,
+          { ...parts, defaults: { ...parts.defaults, ...docgenDefaults } },
+        ];
+      })
     );
     const snippets = Object.fromEntries(
-      Object.entries(snippetParts).map(([id, { template, args }]) => [
+      Object.entries(snippetParts).map(([id, { template, args, defaults }]) => [
         id,
-        renderSnippetTemplate(template, args),
+        renderSnippetTemplate(template, args, defaults),
       ])
     );
     return { ...document, snippets, snippetParts };

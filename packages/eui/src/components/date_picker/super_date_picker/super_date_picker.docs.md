@@ -8,7 +8,7 @@ docs_path: super-date-picker
 
 `EuiSuperDatePicker` is a date range picker for absolute and relative dates. Its quick select menu has commonly used ranges, recently used ranges and auto refresh.
 
-<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--documentation" label="EuiSuperDatePicker" height="360" controls="compressed,isQuickSelectOnly,width" -->
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--documentation" label="EuiSuperDatePicker" height="360" width="768" controls="compressed,isQuickSelectOnly,width" -->
 
 ## Usage
 
@@ -30,7 +30,7 @@ To call `onTimeChange` on every change, set `showUpdateButton` to `false`. Use `
 
 Pass `onRefreshChange` to show the auto refresh settings in quick select. You keep the refresh counter and handle `onRefresh`. The example below stores the refresh settings and counts refreshes.
 
-<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--documentation-auto-refresh" label="EuiSuperDatePicker auto refresh" height="360" -->
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--documentation-auto-refresh" label="EuiSuperDatePicker auto refresh" height="360" width="768" -->
 
 `isAutoRefreshOnly` limits the component to auto refresh content. To skip the other required props, use [Auto refresh](/docs/components/auto-refresh/) instead.
 

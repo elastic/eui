@@ -8,7 +8,7 @@ docs_path: basic-table
 
 `EuiBasicTable` displays the `items` you pass it. It doesn't fetch, sort or page data for you. Use [in-memory table](/docs/components/in-memory-table/) for smaller datasets that don't come from an API.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation" label="EuiBasicTable" height="487" -->
+<!-- eui-story id="tabular-content-euibasictable--documentation" label="EuiBasicTable" height="183" width="768" -->
 
 ## Usage
 
@@ -26,7 +26,7 @@ This class highlights rows. Use the `rowProps.className` prop to add the class t
 
 `pagination` and `sorting` only control the UI. Page and sort `items` yourself in `onChange`, which is required when either is set. The example below pages and sorts a small list in `onChange`.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation-pagination-and-sorting" label="EuiBasicTable paging and sorting" height="363" -->
+<!-- eui-story id="tabular-content-euibasictable--documentation-pagination-and-sorting" label="EuiBasicTable paging and sorting" height="223" width="768" -->
 
 ### Row IDs
 
@@ -44,7 +44,7 @@ Use `selection.initialSelected` for uncontrolled selection. Use `selection.selec
 
 Use `itemIdToExpandedRowMap` to show content under a row. The key is the row's `itemId`. Add a column with a toggle to open and close the row, as in the example below.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation-expanded-rows" label="EuiBasicTable expanded rows" height="219" -->
+<!-- eui-story id="tabular-content-euibasictable--documentation-expanded-rows" label="EuiBasicTable expanded rows" height="142" width="768" -->
 
 ## Guidelines
 

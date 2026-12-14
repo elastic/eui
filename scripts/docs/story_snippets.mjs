@@ -3,6 +3,7 @@ import path from 'node:path';
 import ts from 'typescript';
 
 import {
+  MARKER_ALL,
   renderSnippetTemplate,
   snippetMarker,
 } from '../../packages/website/src/components/story_preview/snippet_template.cjs';
@@ -36,9 +37,8 @@ const unwrapExpression = (node) =>
     ? unwrapExpression(node.expression)
     : node;
 
-/** The `title` of the file's default export (`export default meta` or an object). */
-const metaTitle = (source) => {
-  const file = parse(source);
+/** The object literal of the file's default export (`export default meta` or an object). */
+const metaObject = (file) => {
   const exported = file.statements.find(ts.isExportAssignment)?.expression;
   let meta = unwrapExpression(exported);
   if (meta && ts.isIdentifier(meta)) {
@@ -50,10 +50,13 @@ const metaTitle = (source) => {
         ?.initializer
     );
   }
-  const title =
-    meta &&
-    ts.isObjectLiteralExpression(meta) &&
-    meta.properties.find((p) => p.name?.getText() === 'title');
+  return meta && ts.isObjectLiteralExpression(meta) ? meta : undefined;
+};
+
+const metaTitle = (source) => {
+  const title = metaObject(parse(source))?.properties.find(
+    (p) => p.name?.getText() === 'title'
+  );
   return title &&
     ts.isPropertyAssignment(title) &&
     ts.isStringLiteralLike(title.initializer)
@@ -158,6 +161,43 @@ const withArgMarkers = (result, render, args, text) => {
   return { template: text(result, edits), args: values };
 };
 
+const literalArgs = (args) =>
+  Object.fromEntries(
+    (args?.properties ?? [])
+      .filter(ts.isPropertyAssignment)
+      .map((p) => [p.name.getText(), literalValue(p.initializer)])
+      .filter(([, value]) => value !== undefined)
+  );
+
+/**
+ * A story without a `render` function shows `meta.component` with the meta and
+ * story `args`. The meta `args` are the component defaults, so the snippet only
+ * lists the props that differ from them.
+ */
+const argsOnlyParts = (file, story, exportName) => {
+  const meta = metaObject(file);
+  const component = property(meta, 'component');
+  if (!component || !ts.isIdentifier(component)) {
+    throw new Error(
+      `Story "${exportName}" has no render function and its meta has no component`
+    );
+  }
+
+  const defaults = literalArgs(property(meta, 'args'));
+  const values = { ...defaults, ...literalArgs(property(story, 'args')) };
+  const { children, ...props } = values;
+  const name = component.text;
+
+  return {
+    template:
+      typeof children === 'string'
+        ? `<${name}${MARKER_ALL}>${children}</${name}>`
+        : `<${name}${MARKER_ALL} />`,
+    args: props,
+    defaults,
+  };
+};
+
 /**
  * The snippet of a story: `parameters.codeSnippet.snippet` when the story sets
  * one, otherwise the JSX its `render` function returns, with the statements
@@ -198,6 +238,7 @@ export const extractSnippetParts = (source, exportName) => {
   }
 
   const render = property(story, 'render');
+  if (!render) return argsOnlyParts(file, story, exportName, text);
   const body = render && (ts.isBlock(render.body) ? render.body : null);
   const statements = body ? [...body.statements] : [];
   const last = statements.pop();
@@ -231,12 +272,13 @@ export const extractSnippetParts = (source, exportName) => {
       jsx.template,
     ].join('\n\n'),
     args: jsx.args,
+    defaults: literalArgs(property(metaObject(file), 'args')),
   };
 };
 
 export const extractSnippet = (source, exportName) => {
-  const { template, args } = extractSnippetParts(source, exportName);
-  return renderSnippetTemplate(template, args);
+  const { template, args, defaults } = extractSnippetParts(source, exportName);
+  return renderSnippetTemplate(template, args, defaults);
 };
 
 export const snippetForStory = (componentsRoot, id) => {

@@ -28,7 +28,7 @@ Each child gets the shared props. Set a prop on a child to override it.
 
 The sidebar sits beside the page content. The bottom bar stays at the bottom of the page body. Other children stack in the order you pass them.
 
-<!-- eui-story id="templates-euipagetemplate--documentation-sidebar" label="EuiPageTemplate nested" height="530" -->
+<!-- eui-story id="templates-euipagetemplate--documentation-sidebar" label="EuiPageTemplate nested" height="600" -->
 
 `panelled` defaults to `true` when there is a sidebar.
 

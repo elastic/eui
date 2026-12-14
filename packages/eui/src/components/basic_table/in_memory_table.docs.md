@@ -8,7 +8,7 @@ docs_path: in-memory-table
 
 `EuiInMemoryTable` wraps `EuiBasicTable`. It sorts, paginates and searches the `items` array in the browser, so you pass the full data set. Use `EuiBasicTable` when your app handles sorting, paging or search itself.
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation" label="EuiInMemoryTable" height="620" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation" label="EuiInMemoryTable" height="287" width="768" -->
 
 ## Usage
 
@@ -34,7 +34,7 @@ Set `search={true}` to add a search bar. Pass `EuiSearchBarProps` to configure i
 
 Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection. Use `selection.selected` with `selection.onSelectionChange` for controlled selection. The example below uses controlled selection.
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="331" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="183" width="768" -->
 
 ### Empty state and extra content
 

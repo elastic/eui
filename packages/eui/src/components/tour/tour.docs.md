@@ -8,7 +8,7 @@ docs_path: tour
 
 A tour guides users through parts of a page with an ordered series of popovers. It augments existing elements and does not change their behavior.
 
-<!-- eui-story id="display-euitour-euitourstep--documentation" label="EuiTourStep" height="320" overlay controls="anchorPosition,content,title" -->
+<!-- eui-story id="display-euitour-euitourstep--documentation" label="EuiTourStep" height="320" width="768" overlay controls="anchorPosition,content,title" -->
 
 ## Types
 
@@ -26,7 +26,7 @@ Wrap the target element as `children`. Or use `anchor` with an element, a functi
 
 The example below runs a two-step tour with the hook.
 
-<!-- eui-story id="display-euitour-euitourstep--documentation-hook" label="EuiTourStep with useEuiTour" height="400" overlay -->
+<!-- eui-story id="display-euitour-euitourstep--documentation-hook" label="EuiTourStep with useEuiTour" height="400" width="768" overlay -->
 
 ### Footer and labels
 

@@ -30,7 +30,7 @@ Use `float` with `margin` to float an image.
 Floats should only be used on images within **large** bodies of text. Specifically, we only suggest using them with `EuiText` which automatically clears floats.
 :::
 
-<!-- eui-story id="display-euiimage--documentation-float" label="EuiImage float" height="336" -->
+<!-- eui-story id="display-euiimage--documentation-float" label="EuiImage float" height="188" width="768" -->
 
 ## Guidelines
 

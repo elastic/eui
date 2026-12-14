@@ -8,7 +8,7 @@ docs_path: badge
 
 `EuiBadge` highlights key pieces of information. Badges stay on one line and truncate when they run out of space.
 
-<!-- eui-story id="display-euibadge-euibadge--documentation" label="EuiBadge" height="48" controls="color,fill,isDisabled" -->
+<!-- eui-story id="display-euibadge-euibadge--playground" label="EuiBadge" height="48" controls="color,fill,isDisabled" -->
 
 ## Types
 

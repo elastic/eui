@@ -32,7 +32,7 @@ Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current t
 
 In an `EuiFlexItem`, a panel grows to fill the height. Set `grow={false}` to turn this off.
 
-<!-- eui-story id="layout-euipanel--documentation-grow" label="EuiPanel nested" height="304" -->
+<!-- eui-story id="layout-euipanel--documentation-grow" label="EuiPanel nested" height="160" width="768" -->
 
 ## Guidelines
 

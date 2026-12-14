@@ -8,7 +8,7 @@ docs_path: custom-table
 
 `EuiTable` and its building blocks let you compose a table by hand. Use them only when [`EuiBasicTable`](/docs/components/basic-table/) and [`EuiInMemoryTable`](/docs/components/in-memory-table/) are not flexible enough.
 
-<!-- eui-story id="tabular-content-euitable-euitable--documentation" label="EuiTable" height="204" controls="compressed,hasBackground" -->
+<!-- eui-story id="tabular-content-euitable-euitable--documentation" label="EuiTable" height="143" width="768" controls="compressed,hasBackground" -->
 
 ## Usage
 
@@ -24,7 +24,7 @@ Custom tables must completely handle their own selection and filtering.
 
 Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`. The example below sorts the rows in state when the header is clicked.
 
-<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="292" -->
+<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="184" width="768" -->
 
 For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, and set `hasSelection` and `isSelected` on `EuiTableRow`. For actions, set `hasActions` on the actions `EuiTableRowCell` and on `EuiTableRow`.
 

@@ -12,7 +12,7 @@ docs_path: side-nav
 On small screens it becomes an accordion behind a toggle button.
 :::
 
-<!-- eui-story id="navigation-euisidenav--documentation" label="EuiSideNav" height="81" controls="heading" -->
+<!-- eui-story id="navigation-euisidenav--documentation" label="EuiSideNav" height="220" width="768" controls="heading" -->
 
 ## Usage
 
@@ -34,7 +34,7 @@ Set `emphasize` on a section, such as a user-created object. The example below s
 The background extends past the component's bounds. Add `overflow: hidden` to the container to stop it at its bounds.
 :::
 
-<!-- eui-story id="navigation-euisidenav--documentation-emphasis" label="EuiSideNav emphasis" height="257" -->
+<!-- eui-story id="navigation-euisidenav--documentation-emphasis" label="EuiSideNav emphasis" height="204" width="768" -->
 
 ## Guidelines
 

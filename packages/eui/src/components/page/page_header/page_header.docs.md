@@ -8,7 +8,7 @@ docs_path: page-header
 
 `EuiPageHeader` formats the top of a page. Any mix of `pageTitle`, `description`, `tabs` or `children` adjusts the layout.
 
-<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation" label="EuiPageHeader" height="189" controls="bottomBorder,description,pageTitle" -->
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation" label="EuiPageHeader" height="125" width="768" controls="bottomBorder,description,pageTitle" -->
 
 ## Usage
 
