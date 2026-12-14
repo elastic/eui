@@ -461,11 +461,10 @@ export const NoCssColor = ESLintUtils.RuleCreator.withoutDocs({
             node.value.expression.type === 'FunctionExpression' ||
             node.value.expression.type === 'ArrowFunctionExpression'
           ) {
-            let declarationPropertiesNode: TSESTree.Property[] = [];
+            let declarationPropertiesNode: TSESTree.ObjectLiteralElement[] = [];
 
             if (node.value.expression.body.type === 'ObjectExpression') {
-              declarationPropertiesNode = node.value.expression.body
-                .properties as TSESTree.Property[];
+              declarationPropertiesNode = node.value.expression.body.properties;
             }
 
             if (node.value.expression.body.type === 'BlockStatement') {
@@ -491,10 +490,7 @@ export const NoCssColor = ESLintUtils.RuleCreator.withoutDocs({
 
               declarationPropertiesNode = (
                 returnArgument as TSESTree.ObjectExpression
-              ).properties.filter(
-                (property): property is TSESTree.Property =>
-                  property.type === 'Property'
-              );
+              ).properties.filter((property) => property.type === 'Property');
             }
 
             if (!declarationPropertiesNode.length) {

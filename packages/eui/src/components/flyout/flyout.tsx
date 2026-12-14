@@ -60,7 +60,14 @@ export type EuiFlyoutProps<T extends ElementType = 'div' | 'nav'> = Omit<
    */
   historyKey?: symbol;
   /**
-   * Callback fired when the flyout becomes active/visible, which may happen programmatically from history navigation.
+   * Callback fired when the flyout becomes the active flyout of its session. Only applies to managed flyouts (`session="start"` or a child of a session).
+   *
+   * It fires when:
+   * - The flyout mounts as the current main flyout, or as the current child, of the active session.
+   * - A main flyout becomes the current session again, for example when a newer session closes or the user navigates back to it.
+   * - A main flyout's own child flyout opens, changes or closes.
+   *
+   * It does not fire when the title or icon of the flyout changes, or when another session opens on top of it.
    */
   onActive?: () => void;
   /**
