@@ -376,7 +376,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
             class="css-my7xpd-clip"
           >
             <svg
-              class="css-g3sc58-arc"
+              class="css-41d0h9-arc"
               viewBox="0 0 24 24"
             >
               <circle
@@ -384,7 +384,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
                 cx="12"
                 cy="12"
                 pathLength="360"
-                r="9.5"
+                r="11"
                 stroke-dasharray="210 150"
                 stroke-dashoffset="-285"
               />
@@ -393,7 +393,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
                 cx="12"
                 cy="12"
                 pathLength="360"
-                r="9.5"
+                r="11"
                 stroke-dasharray="150 210"
                 stroke-dashoffset="-135"
               />
@@ -404,7 +404,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
             class="css-my7xpd-clip"
           >
             <svg
-              class="css-g3sc58-arc"
+              class="css-41d0h9-arc"
               viewBox="0 0 24 24"
             >
               <circle
@@ -412,7 +412,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
                 cx="12"
                 cy="12"
                 pathLength="360"
-                r="9.5"
+                r="11"
                 stroke-dasharray="210 150"
                 stroke-dashoffset="-285"
               />
@@ -421,7 +421,7 @@ exports[`EuiRange props loading should display when showInput="inputWithPopover"
                 cx="12"
                 cy="12"
                 pathLength="360"
-                r="9.5"
+                r="11"
                 stroke-dasharray="150 210"
                 stroke-dashoffset="-135"
               />

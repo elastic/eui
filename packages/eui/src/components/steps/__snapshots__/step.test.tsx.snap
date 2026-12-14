@@ -283,7 +283,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
           class="css-my7xpd-clip"
         >
           <svg
-            class="css-g3sc58-arc"
+            class="css-41d0h9-arc"
             viewBox="0 0 24 24"
           >
             <circle
@@ -291,7 +291,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
               cx="12"
               cy="12"
               pathLength="360"
-              r="9.5"
+              r="11"
               stroke-dasharray="210 150"
               stroke-dashoffset="-285"
             />
@@ -300,7 +300,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
               cx="12"
               cy="12"
               pathLength="360"
-              r="9.5"
+              r="11"
               stroke-dasharray="150 210"
               stroke-dashoffset="-135"
             />
@@ -311,7 +311,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
           class="css-my7xpd-clip"
         >
           <svg
-            class="css-g3sc58-arc"
+            class="css-41d0h9-arc"
             viewBox="0 0 24 24"
           >
             <circle
@@ -319,7 +319,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
               cx="12"
               cy="12"
               pathLength="360"
-              r="9.5"
+              r="11"
               stroke-dasharray="210 150"
               stroke-dashoffset="-285"
             />
@@ -328,7 +328,7 @@ exports[`EuiStep props status loading is rendered 1`] = `
               cx="12"
               cy="12"
               pathLength="360"
-              r="9.5"
+              r="11"
               stroke-dasharray="150 210"
               stroke-dashoffset="-135"
             />
