@@ -10,6 +10,8 @@ import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
+import { useGeneratedHtmlId } from '../../../services';
+import { EuiFormRow } from '../form_row';
 import { EuiSwitch, EuiSwitchEvent, EuiSwitchProps } from './switch';
 
 const meta: Meta<EuiSwitchProps> = {
@@ -72,6 +74,29 @@ export const Documentation: Story = {
         label={label}
         onChange={(event) => setChecked(event.target.checked)}
       />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationStateLabel: Story = {
+  render: function Render(_args: EuiSwitchProps) {
+    const [checked, setChecked] = useState(false);
+    const stateId = useGeneratedHtmlId({ prefix: 'switchState' });
+
+    return (
+      <EuiFormRow
+        display="columnCompressed"
+        label={<span id={stateId}>Show something</span>}
+      >
+        <EuiSwitch
+          aria-describedby={stateId}
+          checked={checked}
+          compressed
+          label={checked ? 'on' : 'off'}
+          onChange={(event) => setChecked(event.target.checked)}
+        />
+      </EuiFormRow>
     );
   },
   parameters: { vrt: { skip: true } },

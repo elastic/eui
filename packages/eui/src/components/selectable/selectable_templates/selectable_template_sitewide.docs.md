@@ -28,6 +28,10 @@ Pass `popoverTitle` or `popoverFooter` to add content to the popover. Pass `popo
 
 Pass `popoverButton` to show a button that opens the popover, with the search inside it. Use `popoverButtonBreakpoints` to show the button only at named breakpoints.
 
+The example below shows the button. Click it to open the popover with the search inside.
+
+<!-- eui-story id="templates-euiselectabletemplatesitewide--documentation-popover-button" label="EuiSelectableTemplateSitewide popover button" height="320" overlay -->
+
 ### Color modes
 
 Use `colorModes` to set the color mode of the search input and the popover. Values are `default`, `global`, `light`, `dark` and `inverse`.
@@ -37,6 +41,10 @@ Use `colorModes` to set the color mode of the search input and the popover. Valu
 ### Icons, avatars and meta
 
 Use `icon` only for options that open an application. Don't use it for lower-level items, such as a single dashboard.
+
+:::{note}
+To show recently viewed items, you can temporarily replace the `icon` of a subset of options.
+:::
 
 Use `avatar` for the Kibana space of an item, and only when multiple spaces exist.
 
@@ -48,7 +56,9 @@ Use `searchableLabel` to search on more text than the `label` shows.
 
 ### Keyboard shortcut
 
-The template has no keyboard shortcut. Add your own, such as Command + K.
+:::{note}
+The template does not come with a keyboard shortcut. Add your own, such as Command + K.
+:::
 
 ## API
 

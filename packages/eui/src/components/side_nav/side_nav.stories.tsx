@@ -233,3 +233,31 @@ export const RenderItem: Story = {
     ],
   },
 };
+
+export const DocumentationEmphasis: Story = {
+  render: function Render(_args: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(true);
+
+    return (
+      <EuiSideNav
+        heading="Elastic"
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          { id: 'dashboards', name: 'Dashboards', href: '#' },
+          {
+            id: 'objects',
+            name: 'Saved objects',
+            emphasize: true,
+            items: [
+              { id: 'sales', name: 'Sales', href: '#', isSelected: true },
+              { id: 'operations', name: 'Operations', href: '#' },
+            ],
+          },
+        ]}
+        style={{ width: 192, overflow: 'hidden' }}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

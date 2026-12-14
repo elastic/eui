@@ -16,7 +16,9 @@ import { logicalCSS, useEuiScrollBar } from '../../global_styling';
 import { EuiPopover } from '../popover';
 import { EuiButton } from '../button';
 import { EuiIcon } from '../icon';
+import { EuiPanel } from '../panel';
 import { EuiSpacer } from '../spacer';
+import { EuiText } from '../text';
 
 import { EuiContextMenu, EuiContextMenuProps } from './context_menu';
 import { EuiContextMenuPanelTitle } from './context_menu_panel_title';
@@ -342,4 +344,47 @@ const panels = [
       </EuiPopover>
     );
   },
+};
+
+export const DocumentationCustomContent: Story = {
+  render: function Render(_args: EuiContextMenuProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const closePopover = () => setIsPopoverOpen(false);
+
+    const panels: EuiContextMenuProps['panels'] = [
+      {
+        id: 0,
+        title: 'Share',
+        content: (
+          <EuiPanel color="transparent" paddingSize="m">
+            <EuiText size="s">
+              <p>Copy the link to share this page.</p>
+            </EuiText>
+            <EuiSpacer size="s" />
+            <EuiButton fill size="s" onClick={closePopover}>
+              Copy link
+            </EuiButton>
+          </EuiPanel>
+        ),
+      },
+    ];
+
+    return (
+      <EuiPopover
+        aria-label="Share"
+        button={
+          <EuiButton onClick={() => setIsPopoverOpen(!isPopoverOpen)}>
+            Share
+          </EuiButton>
+        }
+        isOpen={isPopoverOpen}
+        closePopover={closePopover}
+        panelPaddingSize="none"
+        anchorPosition="downLeft"
+      >
+        <EuiContextMenu initialPanelId={0} panels={panels} />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

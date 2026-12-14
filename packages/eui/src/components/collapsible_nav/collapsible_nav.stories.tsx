@@ -451,6 +451,38 @@ const FullHeaderPatternExample = () => {
   );
 };
 
+export const DocumentationGroups: Story = {
+  render: function Render() {
+    return (
+      <>
+        <EuiCollapsibleNavGroup
+          title="Nav group"
+          iconType="logoElastic"
+          isCollapsible
+          initialIsOpen
+          background="light"
+        >
+          <EuiText size="s">
+            <p>This group starts open.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          title="Nav group"
+          iconType="logoGCPMono"
+          isCollapsible
+          initialIsOpen={false}
+          background="dark"
+        >
+          <EuiText size="s">
+            <p>This group starts closed.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const FullHeaderPattern: Story = {
   parameters: {
     layout: 'fullscreen',

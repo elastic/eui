@@ -12,6 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepInterface } from './step';
 import { EuiSteps, EuiStepsProps } from './steps';
+import { EuiSubSteps } from './sub_steps';
 import { EuiText } from '../text';
 
 const steps: EuiStepInterface[] = [
@@ -110,6 +111,38 @@ export const Documentation: Story = {
       titleSize={titleSize}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSubSteps: Story = {
+  render: function Render() {
+    const steps = [
+      {
+        title: 'Install the package',
+        children: (
+          <EuiText>
+            <p>Complete these steps in order.</p>
+            <EuiSubSteps>
+              <ol>
+                <li>Open a terminal.</li>
+                <li>Run the install command.</li>
+              </ol>
+            </EuiSubSteps>
+          </EuiText>
+        ),
+      },
+      {
+        title: 'Start the server',
+        children: (
+          <EuiText>
+            <p>Run the start command.</p>
+          </EuiText>
+        ),
+      },
+    ];
+
+    return <EuiSteps steps={steps} />;
+  },
   parameters: { vrt: { skip: true } },
 };
 

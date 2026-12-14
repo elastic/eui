@@ -22,7 +22,9 @@ The children API has three `variant` values:
 
 ## Usage
 
-Pass `legend` on both APIs.
+:::{accessibility}
+The `legend` prop is required on both APIs. In the children API, it is rendered as an `aria-label` on the group wrapper (`role="group"`). In the options API, it is visibly hidden inside a `<fieldset>`.
+:::
 
 ### Shared props
 
@@ -30,7 +32,9 @@ Pass `legend` on both APIs.
 
 ### Selection
 
-For `single` selection, use `idSelected`. For `multi` selection, use `idToSelectedMap`. Both fire `onChange` with the button `id`.
+For `single` selection, use `idSelected`. For `multi` selection, use `idToSelectedMap`. Both fire `onChange` with the button `id`. The example below uses single selection with `variant="selection"`.
+
+<!-- eui-story id="navigation-euibuttongroup--documentation-selection" label="EuiButtonGroup nested" height="60" -->
 
 Set `type` to `single` (default) or `multi` on the options API.
 
@@ -48,7 +52,9 @@ Use `isIconOnly` for icon-only options.
 
 Set `toolTipContent` and `toolTipProps` on an option. Without them, the browser shows the `label` as a title.
 
-To show tooltips on disabled buttons, add `hasAriaDisabled`.
+:::{note} Beta feature: Showing tooltips on disabled **EuiButtonGroup**
+If you need disabled buttons to show tooltips, add the `hasAriaDisabled` prop to switch from native to custom disabled behavior, which preserves focusability. Read more about [custom disabled behavior](/docs/components/button/).
+:::
 
 ## Guidelines
 
@@ -58,7 +64,9 @@ To show tooltips on disabled buttons, add `hasAriaDisabled`.
 
 ### Gutter size
 
-`gutterSize` works only with the children API and `variant="default"`.
+:::{note}
+The `gutterSize` prop is only available for the children API when used with `variant="default"`.
+:::
 
 ### Compressed forms
 

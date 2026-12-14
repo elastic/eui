@@ -24,9 +24,9 @@ The SVG fills its container width. Set `fullWidth={false}` to keep its intrinsic
 
 ### Alt text
 
-`alt` defaults to the illustration `title`. Set a more specific `alt` when the illustration conveys meaning.
-
-Set `alt=""` for decorative illustrations. They are hidden from assistive technology.
+:::{accessibility} Accessibility recommendation
+The accessible label defaults to the illustration's `title`. Provide a more specific `alt` when the illustration conveys meaning or pass `alt=""` to mark it as purely decorative (it will be hidden from assistive technology).
+:::
 
 ## API
 

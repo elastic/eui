@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -86,6 +86,51 @@ export const WithoutBackground: Story = {
     ...Playground.args,
     hasBackground: false,
   },
+};
+
+export const DocumentationSorting: Story = {
+  render: function Render() {
+    const items = [
+      { name: 'notes.txt', size: 12 },
+      { name: 'report.pdf', size: 2048 },
+      { name: 'photo.png', size: 512 },
+    ];
+    const [sortAscending, setSortAscending] = useState(true);
+    const sortedItems = [...items].sort((a, b) =>
+      sortAscending ? a.size - b.size : b.size - a.size
+    );
+
+    return (
+      <EuiTable>
+        <EuiTableHeader>
+          <EuiTableHeaderCell
+            isSorted
+            isSortAscending={sortAscending}
+            onSort={() => setSortAscending(!sortAscending)}
+          >
+            Name
+          </EuiTableHeaderCell>
+          <EuiTableHeaderCell align="right">Size (KB)</EuiTableHeaderCell>
+        </EuiTableHeader>
+        <EuiTableBody>
+          {sortedItems.map((item) => (
+            <EuiTableRow key={item.name}>
+              <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+                {item.name}
+              </EuiTableRowCell>
+              <EuiTableRowCell
+                align="right"
+                mobileOptions={{ header: 'Size (KB)' }}
+              >
+                {item.size}
+              </EuiTableRowCell>
+            </EuiTableRow>
+          ))}
+        </EuiTableBody>
+      </EuiTable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const Documentation: Story = {

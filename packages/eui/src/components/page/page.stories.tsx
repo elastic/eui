@@ -70,6 +70,22 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationSidebar: Story = {
+  render: function Render() {
+    return (
+      <EuiPage>
+        <EuiPageSidebar>Sidebar</EuiPageSidebar>
+        <EuiPageBody panelled>
+          <EuiPageSection>
+            <EuiSkeletonText />
+          </EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const RestrictWidth: Story = {
   parameters: { controls: { include: ['restrictWidth'] } },
   args: {

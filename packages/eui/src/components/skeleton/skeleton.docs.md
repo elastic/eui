@@ -23,13 +23,17 @@ The skeleton components are placeholders for content that is still loading. They
 
 Wrap the real content as `children` and toggle `isLoading`. While loading, the skeleton is shown. When done, the children render.
 
+<!-- eui-story id="display-euiskeletonloading-euiskeletontext--documentation-loading" label="EuiSkeletonText loading" height="165" -->
+
 To load several skeletons together, use [skeleton loading](/docs/components/skeleton-loading/) instead of an `isLoading` on each one.
 
 ## Guidelines
 
 ### Accessible names
 
+:::{accessibility}
 Always set `contentAriaLabel` to describe what is loading. Without it, several skeletons can announce a row of unhelpful "Loaded" messages.
+:::
 
 ### Announcements
 

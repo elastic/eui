@@ -234,6 +234,22 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationInline: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiDatePicker
+        aria-label="Date"
+        inline
+        onChange={(date) => date && setSelected(date)}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const HighContrast: Story = {
   tags: ['vrt-only'],
   globals: { highContrastMode: true },

@@ -28,7 +28,9 @@ To add or change syntax, use `parsingPluginList` and `processingPluginList`. See
 
 ### Untrusted content
 
-Markdown often comes from untrusted users. By default only links starting with `https:`, `http:`, `mailto:` or `/` render. Other links stay as markdown source.
+Markdown often comes from untrusted users. By default only links starting with `https:`, `http:`, `mailto:` or `/` render. Other links stay as markdown source. The example below shows both cases.
+
+<!-- eui-story id="editors-syntax-euimarkdownformat--documentation-links" label="EuiMarkdownFormat nested" height="244" -->
 
 Document-relative links, with no protocol or leading `/`, don't render by default. To allow them, set the `allowDocumentRelative` option when configuring the default plugins.
 

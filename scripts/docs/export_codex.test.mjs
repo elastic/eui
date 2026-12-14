@@ -215,3 +215,34 @@ test('turns in-page links in prop descriptions into plain text', () => {
 
   assert.match(markdown, /Needs `scrollable` and \[docs\]\(https:\/\/x\.y\)\./);
 });
+
+test('writes admonitions as docs-builder directives and converts them for the website', () => {
+  const document = {
+    metadata: { title: 'X', description: 'x', docsPath: 'x', slug: 'x' },
+    body: [
+      '# X',
+      '',
+      ':::{warning} Careful',
+      'Do not do this.',
+      ':::',
+      '',
+      ':::{important}',
+      'Data can be lost.',
+      ':::',
+      '',
+      ':::{accessibility}',
+      'Add a label.',
+      ':::',
+    ].join('\n'),
+  };
+
+  const website = toWebsiteMdx(document, {});
+  assert.match(website, /^:::warning Careful$/m);
+  assert.match(website, /^:::danger$/m);
+  assert.match(website, /^:::accessibility$/m);
+
+  const markdown = toMarkdown(document, {}, () => '');
+  assert.match(markdown, /^:::\{warning\} Careful$/m);
+  assert.match(markdown, /^:::\{important\}$/m);
+  assert.match(markdown, /^:::\{note\} Accessibility$/m);
+});

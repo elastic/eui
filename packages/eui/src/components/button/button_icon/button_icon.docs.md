@@ -18,9 +18,19 @@ Use [Button empty](/docs/components/button-empty/) when the action needs a text 
 
 ## Usage
 
-`aria-label` is required.
+:::{accessibility}
+`aria-label` is required. It gives the button its meaning for screen readers.
+:::
 
 If you add an `EuiToolTip` that repeats the label, set `disableScreenReaderOutput` on the tooltip.
+
+### Toggle buttons
+
+Use `isSelected` for a toggle button.
+
+:::{accessibility}
+Don't use `isSelected` or `aria-pressed` if the `aria-label` changes when toggled.
+:::
 
 ## Guidelines
 
@@ -31,6 +41,12 @@ Prefer a visible text label when an icon could be ambiguous.
 ### Meaning
 
 Don't rely on color or position alone to communicate purpose.
+
+### Styling
+
+:::{warning}
+Don't override button styles. Use the `color`, `display` and `size` props instead.
+:::
 
 ## API
 

@@ -14,7 +14,11 @@ docs_path: text
 
 ### Raw HTML
 
-Pass raw HTML elements only. Forced styles mean other content breaks. Make the HTML elements direct children of `EuiText`. Do not wrap them in a `div` or `span`. Avoid nesting React components, which can break their styling.
+Pass raw HTML elements only. Forced styles mean other content breaks.
+
+:::{warning}
+Make the HTML elements direct children of `EuiText`. Do not wrap them in a `div` or `span`. Avoid nesting React components, which can break their styling.
+:::
 
 Set `component` to `div` (default), `span` or `p`. Inside `p`, pass only text.
 

@@ -30,7 +30,10 @@ Use `color` to set the background. Pick it based on the surrounding content and 
 
 ### Announcements
 
-Use `EuiBanner` for broad announcements. Use [callout](/docs/components/callout/) for inline feedback tied to the page content, such as warnings, errors or confirmations.
+:::{note} `EuiBanner` vs `EuiCallOut`
+- Use `EuiBanner` for broad, product-level announcements such as new features, promotions or onboarding nudges.
+- Use [`EuiCallOut`](/docs/components/callout/) for inline, contextual feedback tied to the page content, such as warnings, errors or confirmation messages.
+:::
 
 Show no more than one banner on a page at a time. Show the one with the highest priority.
 

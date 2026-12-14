@@ -18,7 +18,11 @@ Use `type` to set the shape. `"user"` (default) is for people. `"space"` is for 
 
 ### Content
 
-`name` is required. It becomes the `aria-label` and the tooltip text.
+`name` is required.
+
+:::{accessibility} Accessibility note
+The `name` prop provides a meaningful label for both assistive technology (`aria-label`) and sighted users (tooltip content). The avatar itself is not interactive and is not a focus stop.
+:::
 
 Initials come from `name`: the first character of each word, at most 2 characters. Change them with `initials`, `initialsLength` and `casing`. The result is still at most 2 characters.
 
@@ -27,8 +31,6 @@ Use `imageUrl` to show an image instead of initials.
 Use `iconType` to show an icon. Customize it with `iconSize` and `iconColor`. Pass `iconColor={null}` to keep the icon's own colors, for example a logo.
 
 ### Interactivity
-
-The avatar is not interactive and is not a focus stop.
 
 Use `isDisabled` when the avatar sits inside a disabled element. It only changes the look.
 

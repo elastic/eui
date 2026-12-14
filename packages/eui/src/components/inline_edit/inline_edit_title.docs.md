@@ -22,6 +22,10 @@ docs_path: inline-edit-title
 
 Return `false` from `onSave`, or a promise that resolves to `false`, to stay in edit mode. Return `true` or nothing to go back to read mode.
 
+The example below shows an error, then a loading state, while the value saves.
+
+<!-- eui-story id="forms-euiinlineedittitle--documentation-validation" label="EuiInlineEditTitle validation" height="68" -->
+
 ### Controlled value
 
 For a controlled value, pass `value`, `onChange` and `onCancel`.

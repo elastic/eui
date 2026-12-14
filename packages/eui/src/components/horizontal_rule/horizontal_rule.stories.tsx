@@ -10,6 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
+import { EuiText } from '../text';
 import {
   EuiHorizontalRule,
   EuiHorizontalRuleProps,
@@ -52,6 +53,17 @@ export const Documentation: Story = {
   },
   render: ({ margin, size }: EuiHorizontalRuleProps) => (
     <EuiHorizontalRule margin={margin} size={size} />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationCollapsingMargins: Story = {
+  render: (_args: EuiHorizontalRuleProps) => (
+    <EuiText>
+      <p>Text above the rule.</p>
+      <EuiHorizontalRule margin="l" />
+      <p>Text below the rule.</p>
+    </EuiText>
   ),
   parameters: { vrt: { skip: true } },
 };

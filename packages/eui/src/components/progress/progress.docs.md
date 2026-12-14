@@ -14,6 +14,8 @@ docs_path: progress
 
 Without `max` and `value`, the bar is indeterminate and renders as a single `div`. Use it when you do not know how long the task takes.
 
+<!-- eui-story id="display-euiprogress--documentation-indeterminate" label="EuiProgress nested" height="36" -->
+
 With `max` and `value`, the bar is determinate and renders an HTML5 `progress` tag. Use it when you know how far the task has come.
 
 ## Usage
@@ -32,7 +34,9 @@ Use `label` and `valueText` to show the data of each bar. `valueText` renders in
 
 ## Guidelines
 
-A `fixed` bar can be hidden behind another fixed element with a higher `z-index`, such as `EuiHeader`. Wrap it in `EuiPortal` to avoid this.
+:::{warning} Progress bars over fixed headers
+Using the `fixed` position may hide **EuiProgress** behind another fixed element with a higher `z-index`, such as **EuiHeader**. Wrap it in **EuiPortal** to avoid this.
+:::
 
 ## API
 

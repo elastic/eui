@@ -20,7 +20,9 @@ Pass `title`, `onCancel`, `onConfirm`, `cancelButtonText` and `confirmButtonText
 
 ### Accessibility
 
+:::{accessibility} Accessibility requirement
 Set `aria-labelledby` and the same id in `titleProps` so screen readers announce the modal.
+:::
 
 ### Destructive actions
 
@@ -30,9 +32,17 @@ Set `buttonColor="danger"` for destructive actions.
 
 `defaultFocusedButton` focuses the `confirm` or `cancel` button on open.
 
+:::{warning} Manually return focus when the trigger element is removed
+If the trigger element is removed from the DOM before the modal closes, focus will be "lost" to the document body. In this case, manually return focus to an appropriate element using `focusTrapProps.returnFocus`.
+:::
+
 ### Loading and disabled states
 
 `confirmButtonDisabled` disables the confirm button, for example until the user types a word. `isLoading` shows a loading state on it.
+
+The example below enables the confirm button after the user types `delete`.
+
+<!-- eui-story id="layout-euiconfirmmodal--documentation-type-to-confirm" label="EuiConfirmModal nested" height="400" -->
 
 Other `EuiModal` props, such as `role`, `maxWidth`, `initialFocus` and `style`, also work.
 

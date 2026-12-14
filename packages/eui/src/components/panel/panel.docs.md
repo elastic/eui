@@ -20,6 +20,10 @@ The default panel is plain, with a 1px border and no shadow. For elevation, set 
 
 `hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. `hasShadow` only applies when `color="plain"` and `hasBorder={false}`.
 
+:::{warning} Allowed combinations depend on the theme
+Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current theme. In high contrast mode, shadows are off.
+:::
+
 ### Padding and color
 
 `paddingSize` accepts `none`, `s`, `m` (default) and `l`. Use `color` sparingly. It adds background shading. Set `borderRadius="none"` to remove rounded corners.
@@ -27,6 +31,8 @@ The default panel is plain, with a 1px border and no shadow. For elevation, set 
 ### Sizing
 
 In an `EuiFlexItem`, a panel grows to fill the height. Set `grow={false}` to turn this off.
+
+<!-- eui-story id="layout-euipanel--documentation-grow" label="EuiPanel nested" height="304" -->
 
 ## Guidelines
 

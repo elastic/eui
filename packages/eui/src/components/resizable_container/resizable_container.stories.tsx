@@ -242,3 +242,33 @@ export const Documentation: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationCollapsible: Story = {
+  render: (_args: EuiResizableContainerProps) => (
+    <EuiResizableContainer style={{ height: '200px' }}>
+      {(EuiResizablePanel, EuiResizableButton) => (
+        <>
+          <EuiResizablePanel
+            initialSize={30}
+            minSize="20%"
+            mode="collapsible"
+            tabIndex={0}
+          >
+            <EuiText>
+              <p>Collapsible panel</p>
+            </EuiText>
+          </EuiResizablePanel>
+
+          <EuiResizableButton />
+
+          <EuiResizablePanel initialSize={70} mode="main" tabIndex={0}>
+            <EuiText>
+              <p>Main panel</p>
+            </EuiText>
+          </EuiResizablePanel>
+        </>
+      )}
+    </EuiResizableContainer>
+  ),
+  parameters: { vrt: { skip: true } },
+};

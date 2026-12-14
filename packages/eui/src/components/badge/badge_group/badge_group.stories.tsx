@@ -10,6 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiBadge } from '../badge';
+import { EuiPanel } from '../../panel';
 import { EuiBadgeGroup, EuiBadgeGroupProps, GUTTER_SIZES } from './badge_group';
 
 const meta: Meta<EuiBadgeGroupProps> = {
@@ -34,6 +35,19 @@ export const Playground: Story = {
       </>
     ),
   },
+};
+
+export const DocumentationTruncation: Story = {
+  render: (_args: EuiBadgeGroupProps) => (
+    <EuiPanel color="subdued" paddingSize="s" style={{ maxWidth: 240 }}>
+      <EuiBadgeGroup>
+        <EuiBadge>Production environment</EuiBadge>
+        <EuiBadge color="primary">Logs and metrics from all regions</EuiBadge>
+        <EuiBadge color="success">Healthy</EuiBadge>
+      </EuiBadgeGroup>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const Documentation: Story = {

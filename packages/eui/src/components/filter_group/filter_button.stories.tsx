@@ -6,10 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { BUTTON_COLORS } from '../../global_styling/mixins/_button';
+import { useGeneratedHtmlId } from '../../services';
+import { EuiPopover, EuiPopoverTitle } from '../popover';
+import { EuiSelectable, EuiSelectableOption } from '../selectable';
 
 import { EuiFilterGroup } from './filter_group';
 import { EuiFilterButton, EuiFilterButtonProps } from './filter_button';
@@ -77,6 +80,69 @@ export const Documentation: Story = {
       </EuiFilterButton>
     </EuiFilterGroup>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationLongList: Story = {
+  render: function Render(_args: EuiFilterButtonProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Johann Sebastian Bach', checked: 'on' },
+      { label: 'Wolfgang Amadeus Mozart', checked: 'on' },
+      { label: 'Antonín Dvořák', checked: 'off' },
+      { label: 'Felix Mendelssohn-Bartholdy' },
+      { label: 'Franz Liszt' },
+      { label: 'Frédéric Chopin' },
+      { label: 'Gustav Mahler' },
+      { label: 'Ludwig van Beethoven' },
+    ]);
+    const popoverId = useGeneratedHtmlId({ prefix: 'filterButtonPopover' });
+    const numActiveFilters = options.filter(
+      (option) => option.checked === 'on'
+    ).length;
+
+    return (
+      <EuiFilterGroup>
+        <EuiPopover
+          id={popoverId}
+          button={
+            <EuiFilterButton
+              iconType="chevronSingleDown"
+              badgeColor="success"
+              isSelected={isPopoverOpen}
+              numFilters={
+                options.filter((option) => option.checked !== 'off').length
+              }
+              hasActiveFilters={numActiveFilters > 0}
+              numActiveFilters={numActiveFilters}
+              onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+            >
+              Composers
+            </EuiFilterButton>
+          }
+          isOpen={isPopoverOpen}
+          closePopover={() => setIsPopoverOpen(false)}
+          panelPaddingSize="none"
+          aria-label="Composers filter"
+        >
+          <EuiSelectable
+            allowExclusions
+            searchable
+            options={options}
+            onChange={(newOptions) => setOptions(newOptions)}
+            aria-label="Composers"
+          >
+            {(list, search) => (
+              <div style={{ width: 300 }}>
+                <EuiPopoverTitle paddingSize="s">{search}</EuiPopoverTitle>
+                {list}
+              </div>
+            )}
+          </EuiSelectable>
+        </EuiPopover>
+      </EuiFilterGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

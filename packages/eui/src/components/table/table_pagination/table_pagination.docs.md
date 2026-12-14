@@ -30,7 +30,9 @@ Set `showPerPageOptions` to `false` to hide the "Rows per page" selector.
 
 ### Accessibility
 
-Give it an `aria-label`. Set `aria-controls` to the `id` of the table.
+:::{accessibility}
+Give it a descriptive `aria-label`. Set `aria-controls` to the `id` of the table.
+:::
 
 ### When to show the selector
 

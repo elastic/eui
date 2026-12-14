@@ -22,11 +22,21 @@ Use `max` to collapse the middle items into a single popover item.
 
 Items truncate by default. Set `truncate={false}` for all items, or `truncate: true` on one item.
 
+The example below shows long labels truncated.
+
+<!-- eui-story id="navigation-euibreadcrumbs--documentation-truncation" label="EuiBreadcrumbs nested" height="52" -->
+
 Breadcrumbs are `responsive` by default. Set `responsive={false}` to keep all items visible. Pass an object to set the item count per breakpoint.
 
 ### Popover items
 
-Use `popoverContent` on an item to toggle a popover, for example an account switcher. It ignores `href` and `onClick`. It can also be a render function that receives `closePopover`.
+Use `popoverContent` on an item to toggle a popover, for example an account switcher. It can also be a render function that receives `closePopover`. The example below closes the popover from its content.
+
+:::{warning}
+A breadcrumb with a popover ignores any `href` or `onClick`. Its only interaction is the popover toggle.
+:::
+
+<!-- eui-story id="navigation-euibreadcrumbs--documentation-popover" label="EuiBreadcrumbs popover nested" height="360" -->
 
 Use `popoverProps` to customize the popover. State props (`closePopover`, `isOpen`, `button`) are not accepted.
 
@@ -36,7 +46,9 @@ For popover content, use `EuiContextMenu` or `EuiListGroup`. Use `EuiSelectable`
 
 ### Accessibility
 
+:::{accessibility}
 Give each set of breadcrumbs a descriptive `aria-label`.
+:::
 
 ### Page header
 

@@ -140,6 +140,25 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationDraggable: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        isDraggable
+        max={100}
+        min={0}
+        onChange={(newValues) => setValues(newValues)}
+        showLabels
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const Ticks: Story = {
   parameters: {
     controls: {

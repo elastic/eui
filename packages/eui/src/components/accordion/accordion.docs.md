@@ -14,7 +14,9 @@ docs_path: accordion
 
 ### Open and closed state
 
-Set `initialIsOpen` to open the accordion on first render. To control the state yourself, set `forceState` to `'open'` or `'closed'` and handle `onToggle`. It receives `true` when the accordion opens.
+Set `initialIsOpen` to open the accordion on first render. To control the state yourself, set `forceState` to `'open'` or `'closed'` and handle `onToggle`. It receives `true` when the accordion opens. The example below toggles it from a button outside the accordion.
+
+<!-- eui-story id="layout-euiaccordion--documentation-controlled" label="EuiAccordion controlled" height="100" -->
 
 ### Extra actions and loading
 
@@ -40,13 +42,19 @@ Add an `EuiSpacer` between accordions in a group.
 
 ### Disabling
 
-When disabling based on user input, explain why with help or error text.
+:::{accessibility} Accessibility recommendation
+When you disable the accordion based on user input, add further explanation with help or error text.
+:::
 
 ### Interactive content in the button
 
-For links, buttons or inputs inside `buttonContent`, set `buttonElement="div"`. Call `e.stopPropagation()` on those elements so they don't toggle the accordion.
+For links, buttons or inputs inside `buttonContent`, set `buttonElement="div"`. Call `e.stopPropagation()` on those elements so they don't toggle the accordion. The example below uses a button in the trigger.
 
-A `buttonElement` other than `button` forces the arrow to show. The accordion needs a focusable button.
+<!-- eui-story id="layout-euiaccordion--documentation-interactive-button-content" label="EuiAccordion interactive trigger" height="68" -->
+
+:::{accessibility} Accessibility requirement
+Accordions need a focusable button. Setting `buttonElement` to anything other than `button` forces the arrow to show.
+:::
 
 ### Forms
 

@@ -22,7 +22,9 @@ Date props such as `showTimeSelect`, `minDate` and `maxDate` go on the individua
 
 ### Inline calendars
 
-`inline` shows both calendars in the page. It ignores `iconType`, `fullWidth`, `prepend` and `append`. Use `shadow={false}` to remove the shadow.
+`inline` shows both calendars in the page. It ignores `iconType`, `fullWidth`, `prepend` and `append`. Use `shadow={false}` to remove the shadow. The example below shows both inline calendars.
+
+<!-- eui-story id="forms-euidatepickerrange--documentation-inline" label="EuiDatePickerRange inline" height="296" -->
 
 ### Custom pickers
 
@@ -30,13 +32,17 @@ Date props such as `showTimeSelect`, `minDate` and `maxDate` go on the individua
 
 ### Feedback on allowed values
 
-To guide users, update `minDate` and `maxDate` from the other picker's value. Set `isInvalid` on the range when the values do not fit.
+To guide users, update `minDate` and `maxDate` from the other picker's value. Set `isInvalid` on the range when the values do not fit. The example below does this.
+
+<!-- eui-story id="forms-euidatepickerrange--documentation-linked-range" label="EuiDatePickerRange linked range" height="340" -->
 
 ## Guidelines
 
 Give each date picker an accessible name, for example "Start date" and "End date".
 
-Need relative time, suggested ranges or refresh intervals? Use [Super date picker](/docs/components/super-date-picker/).
+:::{tip}
+For relative time, suggested date ranges or refresh intervals, use [Super date picker](/docs/components/super-date-picker/).
+:::
 
 ## API
 

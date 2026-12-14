@@ -26,6 +26,10 @@ Pass a trigger to `button`. The nav adds `aria-controls`, `aria-expanded` and `a
 
 Use `isDocked` to keep the nav visible and push the page content. Docking applies from the `dockedBreakpoint` up (default `l`).
 
+:::{warning}
+Docking is not possible on small screens because it would leave less room for the page content.
+:::
+
 When docked, the `button` is hidden. Set `showButtonIfDocked` to keep it.
 
 ### Groups and links
@@ -42,7 +46,9 @@ Use `background` to shade a group. `dark` sets a dark theme for the group.
 
 ### Collapsible groups
 
-Set `isCollapsible` to make a group an accordion. It needs a `title`, which is the accordion button. Collapsible groups start open unless `initialIsOpen` is `false`.
+Set `isCollapsible` to make a group an accordion. It needs a `title`, which is the accordion button. Collapsible groups start open unless `initialIsOpen` is `false`. The example below shows an open and a closed group.
+
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--documentation-groups" label="EuiCollapsibleNavGroup" height="169" -->
 
 ### Accessible names
 

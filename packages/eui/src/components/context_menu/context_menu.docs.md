@@ -20,6 +20,10 @@ Give each panel an `id` in `panels`, and set `initialPanelId` to the panel to sh
 
 Use `content` instead of `items` to show custom content in a panel. Set `width` to control the panel width. You can also pass React elements as children to `EuiContextMenuPanel`. To change how an item looks, use `renderItem`.
 
+The example below shows a panel with custom content.
+
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation-custom-content" label="EuiContextMenu custom content" height="340" -->
+
 ### Separators
 
 Set `{ isSeparator: true }` on an item to add a separator. Other props on that item are passed to `EuiHorizontalRule`.
@@ -32,7 +36,9 @@ Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the items scro
 
 Place the menu in an `EuiPopover`.
 
+:::{accessibility}
 Set `aria-current="true"` on the selected item in `EuiContextMenuPanel`. It tells screen readers which item is selected.
+:::
 
 ## API
 

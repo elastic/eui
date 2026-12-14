@@ -34,13 +34,19 @@ By default, `aria-describedby` links the tooltip to the anchor. If the content r
 
 ### Use EuiToolTip
 
-Always prefer `EuiToolTip` over the HTML `title` attribute. Native tooltips are unstyled, inaccessible on touch devices and inconsistently read by screen readers.
+:::{tip} `EuiToolTip` vs browser tooltip
+Always prefer `EuiToolTip` over the HTML `title` attribute. Native browser tooltips are unstyled, inaccessible on touch devices and have inconsistent screen reader support.
+:::
 
 ### Focus
 
 Anchor to a focusable element. For a non-interactive tag, add `tabIndex={0}`.
 
 Natively `disabled` elements can't be focused, so keyboard users can't see the tooltip. On EUI buttons, use `hasAriaDisabled`. On other elements, use `aria-disabled="true"` and `pointer-events: none`.
+
+The example below shows a tooltip on an `EuiButton` with `hasAriaDisabled`.
+
+<!-- eui-story id="display-euitooltip--documentation-disabled" label="EuiToolTip on disabled button" height="120" -->
 
 ### Content
 

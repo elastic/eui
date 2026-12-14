@@ -86,6 +86,11 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationIndeterminate: Story = {
+  render: (_args: EuiProgressProps) => <EuiProgress color="success" size="m" />,
+  parameters: { vrt: { skip: true } },
+};
+
 export const HighContrast: Story = {
   tags: ['vrt-only'],
   globals: { highContrastMode: true },

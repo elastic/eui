@@ -16,6 +16,8 @@ docs_path: flex-grid
 
 Set `columns` between 1 and 4. More would likely break on laptop screens. To set columns per breakpoint, pass `responsive={false}` and choose `columns` from `useIsWithinBreakpoints`.
 
+<!-- eui-story id="layout-euiflexgrid--documentation-responsive" label="EuiFlexGrid nested" height="124" -->
+
 ### Children
 
 Children must be `EuiFlexItem` elements, direct children of the grid. `grow` on `EuiFlexItem` is ignored in a grid.

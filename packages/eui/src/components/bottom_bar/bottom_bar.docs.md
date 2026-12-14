@@ -24,6 +24,10 @@ For forms, show the bar only when the form is in a savable state.
 - `sticky`: renders in place and sticks to the window edge as it nears.
 - `static`: normal DOM behavior.
 
+The example below scrolls a `sticky` bar inside a container.
+
+<!-- eui-story id="layout-euibottombar--documentation-sticky" label="EuiBottomBar nested" height="228" -->
+
 Adjust placement with `top`, `right`, `bottom` and `left`.
 
 ### Space for content
@@ -38,7 +42,9 @@ With `affordForDisplacement` and `position="fixed"`, `--euiBottomBarOffset` is s
 
 ### Page layout
 
-`EuiPageTemplate` can show a bottom bar in your page layout.
+:::{tip}
+`EuiPageTemplate` offers a quick way to [apply a bottom bar to your page layouts](/docs/components/page-template/).
+:::
 
 ## Guidelines
 

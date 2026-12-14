@@ -16,7 +16,9 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 
-import { EuiFlexItem } from '../flex';
+import { EuiBadge } from '../badge';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiHighlight } from '../highlight';
 import { EuiIcon } from '../icon';
 import { EuiSelectableOption } from './selectable_option';
 import {
@@ -297,6 +299,43 @@ export const WithTruncation: Story = {
     style: { width: 250 },
   },
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
+};
+
+export const DocumentationCustomContent: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Netherlands', data: { code: 'NL' } },
+      { label: 'Czech Republic', data: { code: 'CZ' } },
+      { label: 'South Africa', data: { code: 'ZA' } },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose countries"
+        onChange={setOptions}
+        options={options}
+        renderOption={(option, searchValue) => (
+          <EuiFlexGroup alignItems="center" gutterSize="s" responsive={false}>
+            <EuiFlexItem>
+              <EuiHighlight search={searchValue}>{option.label}</EuiHighlight>
+            </EuiFlexItem>
+            <EuiFlexItem grow={false}>
+              <EuiBadge>{option.data?.code}</EuiBadge>
+            </EuiFlexItem>
+          </EuiFlexGroup>
+        )}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 const StatefulSelectable = ({

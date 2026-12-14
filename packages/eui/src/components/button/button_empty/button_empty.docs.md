@@ -16,9 +16,39 @@ docs_path: button-empty
 
 Set `isLoading` while the action runs.
 
-Disabled buttons can't be focused. Use `hasAriaDisabled` only when the button must stay focusable.
+:::{note} Natively disabled buttons are not focusable
+By default, `isDisabled` or `disabled` renders the native `disabled` attribute, which makes the button unfocusable.
+:::
+
+Use `hasAriaDisabled` only when the button must stay focusable.
+
+:::{warning} `hasAriaDisabled` is a new, experimental prop
+Its behavior may change based on feedback and testing.
+:::
+
+:::{important} CSS selector `:disabled` does not apply
+With `hasAriaDisabled={true}`, CSS selectors that rely on `:disabled` will not apply. Use `[aria-disabled="true"]` instead.
+:::
+
+:::{important} Default `disabled` test matchers fail
+With `hasAriaDisabled={true}`, test frameworks that rely on the native `disabled` attribute will fail. Adjust your assertions accordingly.
+:::
 
 ## Guidelines
+
+### Style
+
+:::{warning} Do not override button styles
+EUI provides properties to manage color, size, and state to cover various use cases, ensuring consistent interactions.
+:::
+
+### Toggle buttons
+
+If only the visual appearance changes between on and off, use the `isSelected` prop.
+
+:::{accessibility}
+Do not add `aria-pressed` or `isSelected` if the readable text changes.
+:::
 
 ### Priority
 

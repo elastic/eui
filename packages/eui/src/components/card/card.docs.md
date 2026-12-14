@@ -16,6 +16,8 @@ A card is static, clickable or selectable. Without `onClick`, `href` or `selecta
 
 Use `onClick` or `href` to make the whole card clickable. Use `selectable` for a card that selects without navigating. It extends `EuiButtonEmpty` and takes `selectable.isSelected` for the selected style.
 
+<!-- eui-story id="display-euicard--documentation-selectable" label="EuiCard selectable" height="540" -->
+
 ## Usage
 
 ### Title and heading level
@@ -24,7 +26,13 @@ The title renders as a `span` by default. Set `titleElement` to add heading hier
 
 ### Images
 
-Use `image` instead of, or with, `icon`. It expands to the card edges, so keep image proportions the same in a row. If `image` is an element with only inline content or no `img`, give it `width: 100%`.
+Use `image` instead of, or with, `icon`. It expands to the card edges.
+
+:::{tip}
+Keep image proportions the same in a row. If `image` is an element with only inline content or no `img`, give it `width: 100%`.
+:::
+
+<!-- eui-story id="display-euicard--documentation-images" label="EuiCard with images" height="818" -->
 
 ### Footer and children
 
@@ -52,9 +60,13 @@ Keep the description to one or two sentences.
 
 Don't add `onClick` to the card if its children are interactive. Don't add `onClick` to an `EuiButton` in the `footer` either. Click the card instead.
 
-A generic "Go" button in the `footer` needs an `aria-label` that refers to the card title.
+:::{accessibility}
+When using footers to display generic "Go" buttons, you must provide an `aria-label` to the button itself that refers back to the title of the card.
+:::
 
-In a `selectable` card, stop event propagation on extra links so they don't select the card.
+:::{tip}
+When providing an extra link to more details or such, stop event propagation so it doesn't also select the card.
+:::
 
 ## API
 

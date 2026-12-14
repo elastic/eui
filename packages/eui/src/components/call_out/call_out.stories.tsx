@@ -98,6 +98,33 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationActions: Story = {
+  render: function Render() {
+    return (
+      <>
+        <EuiCallOut
+          title="Your index needs to be updated"
+          color="warning"
+          text="This operation may take a few minutes. You can continue using the app while it runs."
+          actionProps={{
+            primary: { children: 'Update now', onClick: () => {} },
+            secondary: { children: 'Learn more', href: '#' },
+          }}
+        />
+        <EuiSpacer />
+        <EuiCallOut
+          title="Your session is about to expire"
+          color="danger"
+          actionProps={{
+            primary: { children: 'Stay signed in', onClick: () => {} },
+          }}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithActions: Story = {
   parameters: {
     controls: {

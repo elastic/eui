@@ -170,6 +170,45 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationInputPopover: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showInput="inputWithPopover"
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationValueTooltip: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showLabels
+        showRange
+        showValue
+        valueAppend="%"
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const ValueTooltip: Story = {
   parameters: {
     controls: {

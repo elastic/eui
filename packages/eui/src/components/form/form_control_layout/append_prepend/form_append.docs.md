@@ -34,11 +34,17 @@ Use the `prepend` and `append` props on form controls. They take a string or a s
 
 ### Interaction limit
 
-Only one interaction per `prepend` or `append` is supported. Wrap the component in `EuiPopover` or `EuiToolTip` when needed.
+:::{warning}
+`prepend` and `append` only support single interactions. Wrap the component in `EuiPopover` or `EuiToolTip` when needed.
+:::
 
 ### Accessibility
 
 Without `id` on the control, non-interactive content renders as a `<span>`. Pass `aria-label` or `aria-labelledby` to the control.
+
+:::{accessibility}
+HTML form elements, such as `<input>` or `<textarea>`, require a label. If you wrap the control in `EuiFormRow` with the `label` prop, the label is linked to the control automatically. For a standalone control, without `EuiFormRow`, you must ensure it has an accessible label.
+:::
 
 ## API
 

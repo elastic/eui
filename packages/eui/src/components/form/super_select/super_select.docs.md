@@ -16,6 +16,8 @@ docs_path: super-select
 
 Pass `options`. Each option needs a unique `value` and an `inputDisplay`, which is what the input shows when selected. `dropdownDisplay` is optional. Use it to show multi-line text or a description in the popover. Both displays accept React nodes.
 
+<!-- eui-story id="forms-euisuperselect--documentation-dropdown-display" label="EuiSuperSelect dropdown display" height="320" -->
+
 ### Value
 
 Control it with `valueOfSelected` and `onChange`. `placeholder` accepts a string or a node. It shows only when `valueOfSelected` is empty.
@@ -27,6 +29,8 @@ It takes the same state props as `EuiSelect`, such as `disabled`, `isLoading`, `
 ### Long text
 
 To truncate long text, wrap `inputDisplay` in an element with the `eui-textTruncate eui-displayBlock` classes.
+
+<!-- eui-story id="forms-euisuperselect--documentation-truncation" label="EuiSuperSelect truncation" height="320" -->
 
 ## Guidelines
 

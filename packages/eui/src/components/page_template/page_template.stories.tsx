@@ -188,6 +188,33 @@ export const DarkMode: Story = {
   globals: { colorMode: 'dark' },
 };
 
+export const DocumentationSidebar: Story = {
+  render: (_args: EuiPageTemplateProps) => (
+    <EuiPageTemplate>
+      <EuiPageTemplate.Sidebar>Sidebar content</EuiPageTemplate.Sidebar>
+      <EuiPageTemplate.Header pageTitle="Page title" />
+      <EuiPageTemplate.Section grow>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+      <EuiPageTemplate.BottomBar>Bottom bar content</EuiPageTemplate.BottomBar>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationEmptyPrompt: Story = {
+  render: (_args: EuiPageTemplateProps) => (
+    <EuiPageTemplate>
+      <EuiPageTemplate.EmptyPrompt
+        title={<h2>No data yet</h2>}
+        body={<p>Add data to see it here.</p>}
+        actions={<EuiButton>Add data</EuiButton>}
+      />
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const Documentation: Story = {
   args: { restrictWidth: true },
   argTypes: {

@@ -6,12 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { BUTTON_COLORS } from '../../global_styling/mixins/_button';
+import { EuiFieldText, EuiFormRow } from '../form';
 import {
   CANCEL_BUTTON,
   CONFIRM_BUTTON,
@@ -101,5 +102,33 @@ export const Documentation: Story = {
       <p>You will lose all unsaved changes made to this dashboard.</p>
     </EuiConfirmModal>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationTypeToConfirm: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('');
+
+    return (
+      <EuiConfirmModal
+        aria-labelledby="confirmModalTypeTitleId"
+        buttonColor="danger"
+        cancelButtonText="Cancel"
+        confirmButtonDisabled={value.toLowerCase() !== 'delete'}
+        confirmButtonText="Delete"
+        onCancel={() => {}}
+        onConfirm={() => {}}
+        title="Delete this dashboard?"
+        titleProps={{ id: 'confirmModalTypeTitleId' }}
+      >
+        <EuiFormRow label="Type the word 'delete' to confirm">
+          <EuiFieldText
+            value={value}
+            onChange={(event) => setValue(event.target.value)}
+          />
+        </EuiFormRow>
+      </EuiConfirmModal>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

@@ -32,7 +32,9 @@ The empty prompt is wrapped in `EuiPanel`, which is `transparent` by default. `c
 
 ### Page templates
 
-Inside `EuiPageTemplate`, use `EuiPageTemplate.EmptyPrompt` so the template can pick how to show it.
+Inside `EuiPageTemplate`, use `EuiPageTemplate.EmptyPrompt` so the template can pick how to show it. The example below shows this.
+
+<!-- eui-story id="display-euiemptyprompt--documentation-page-template" label="EuiEmptyPrompt page template" height="320" -->
 
 ## Guidelines
 

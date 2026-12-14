@@ -28,7 +28,9 @@ Use `withNext` to remove the border between this button and the next one. This g
 
 ### Long lists
 
-For a long list of filters, wrap the button in an `EuiPopover` and show a searchable `EuiSelectable`.
+For a long list of filters, wrap the button in an `EuiPopover` and show a searchable `EuiSelectable`. The example below does this.
+
+<!-- eui-story id="forms-euifilterbutton--documentation-long-list" label="EuiFilterButton long list" height="320" -->
 
 ### Sizing
 

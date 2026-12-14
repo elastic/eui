@@ -6,10 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiButtonIcon } from '../button';
+import { EuiContextMenu, EuiContextMenuProps } from '../context_menu';
+import { EuiPopover } from '../popover';
+import { EuiToolTip } from '../tool_tip';
 
 import { EuiComment, EuiCommentProps } from './comment';
 import { EuiCommentList } from './comment_list';
@@ -110,5 +113,63 @@ export const Documentation: Story = {
       </EuiComment>
     </EuiCommentList>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationActions: Story = {
+  render: function Render(_args: EuiCommentProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+    const panels: EuiContextMenuProps['panels'] = [
+      {
+        id: 0,
+        items: [
+          {
+            name: 'Edit',
+            icon: 'pencil',
+            onClick: () => setIsPopoverOpen(false),
+          },
+          {
+            name: 'Delete',
+            icon: 'trash',
+            color: 'danger',
+            onClick: () => setIsPopoverOpen(false),
+          },
+        ],
+      },
+    ];
+
+    return (
+      <EuiCommentList aria-label="Comment example">
+        <EuiComment
+          actions={
+            <EuiPopover
+              aria-label="Comment actions"
+              button={
+                <EuiToolTip content="Comment actions" disableScreenReaderOutput>
+                  <EuiButtonIcon
+                    aria-label="Comment actions"
+                    iconType="ellipsis"
+                    onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+                  />
+                </EuiToolTip>
+              }
+              isOpen={isPopoverOpen}
+              closePopover={() => setIsPopoverOpen(false)}
+              panelPaddingSize="none"
+            >
+              <EuiContextMenu initialPanelId={0} panels={panels} />
+            </EuiPopover>
+          }
+          event="added a comment"
+          timelineAvatarAriaLabel="Jane Doe"
+          timestamp="on Jan 1, 2020"
+          username="janed"
+        >
+          Phishing emails have been on the rise since February
+        </EuiComment>
+      </EuiCommentList>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

@@ -12,13 +12,19 @@ docs_path: popover
 
 ## Types
 
-`EuiPopover` is the standard popover. Use `EuiInputPopover` when the popover is attached to a form input, and `EuiWrappingPopover` when the anchor is an existing DOM element. `EuiPopoverTitle` and `EuiPopoverFooter` add a title and a footer. Nest them inside the popover content.
+`EuiPopover` is the standard popover. Use `EuiInputPopover` when the popover is attached to a form input, and `EuiWrappingPopover` when the anchor is an existing DOM element. `EuiPopoverTitle` and `EuiPopoverFooter` add a title and a footer.
 
 ## Usage
 
 ### Visibility
 
 Your app controls visibility with `isOpen` and `closePopover`. The popover also closes on outside clicks, so save any work in it first.
+
+### Titles and footers
+
+Nest `EuiPopoverTitle` and `EuiPopoverFooter` inside the popover content. The example below uses both.
+
+<!-- eui-story id="layout-euipopover-euipopover--documentation-footer" label="EuiPopover nested" height="320" -->
 
 ### Position and size
 
@@ -28,17 +34,29 @@ Anchors use `display: inline-block` by default. Set `display="block"` to change 
 
 ### Focus
 
-Use `initialFocus` to focus a child element when the popover opens. Pick a target that makes sense on its own.
+Use `initialFocus` to focus a child element when the popover opens.
+
+:::{accessibility} Initial focus target
+Keyboard and screen reader users land on the initial focus target with no other context. Make sure it makes sense on its own, or is the primary goal of the popover.
+:::
+
+<!-- eui-story id="layout-euipopover-euipopover--documentation-initial-focus" label="EuiPopover nested" height="320" -->
 
 Use `focusTrapProps` to customize outside click behavior. For example, keep the popover open while a confirmation modal is shown.
 
-`ownFocus={false}` removes the focus trap. This makes keyboard and screen reader navigation harder.
+:::{warning}
+`ownFocus={false}` removes the focus trap. This makes it difficult for keyboard-only and screen reader users to navigate to and from the popover.
+:::
 
 ## Guidelines
 
 Anchor the trigger to an element that accepts keyboard focus.
 
-Open popovers with a click. Do not open them on hover or focus.
+Do not open popovers on hover or focus.
+
+:::{note}
+Popovers can contain interactive elements. They must be controlled by a click handler.
+:::
 
 Avoid a popover that opens another popover. Use `EuiContextMenu` to swap the panel content instead.
 

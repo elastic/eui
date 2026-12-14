@@ -38,9 +38,9 @@ Set `callback` on a node to run code when it is clicked. The node always opens o
 
 ## Guidelines
 
-Give each tree view a descriptive `aria-label` or `aria-labelledby`.
-
-Users move through the tree with the arrow keys. Space and Return also work.
+:::{accessibility} Accessibility recommendation
+Give each tree view a descriptive `aria-label` or `aria-labelledby`. The tree builds in keyboard navigation: arrow keys move through the tree, and Space and Return also work.
+:::
 
 ## API
 

@@ -6,7 +6,11 @@ docs_path: search-bar
 
 # Search bar
 
-`EuiSearchBar` builds a query from typed text and filter controls. Its syntax is specific to the Elasticsearch Query DSL. For generic search, use `EuiFieldSearch`.
+`EuiSearchBar` builds a query from typed text and filter controls.
+
+:::{tip} Elasticsearch Query DSL only
+**EuiSearchBar**'s syntax is specific to Elasticsearch's Query DSL. For generic search use cases, use `EuiFieldSearch`.
+:::
 
 <!-- eui-story id="forms-euisearchbar-euisearchbar--documentation" label="EuiSearchBar" height="116" -->
 
@@ -44,7 +48,13 @@ Use `box.schema` with `strict` to reject unknown fields. A field can define `val
 
 An invalid query shows a built-in tooltip. Hide it with `showErrorTooltip={false}` to render your own error UI.
 
-With `showErrorTooltip={false}`, pass `aria-describedby` in the `box` prop. Point it at the `id` of your error message. `EuiFormRow` does not do this, because the search bar is not a form control.
+:::{accessibility} Use `aria-describedby` with `showErrorTooltip={false}`
+If you hide the built-in tooltip, you must make sure screen readers still announce the validation error. Pass `aria-describedby` in the `box` prop, pointing at the `id` of your own error message. `EuiFormRow` does not do this, because the search bar is not a form control.
+:::
+
+The example below shows your own error message under the search bar.
+
+<!-- eui-story id="forms-euisearchbar-euisearchbar--documentation-validation" label="EuiSearchBar validation" height="68" -->
 
 ## API
 

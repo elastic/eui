@@ -92,6 +92,34 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationForm: Story = {
+  render: function Render() {
+    return (
+      <EuiModal aria-labelledby="modalFormTitleId" onClose={() => {}}>
+        <EuiModalHeader>
+          <EuiModalHeaderTitle id="modalFormTitleId">
+            Save dashboard
+          </EuiModalHeaderTitle>
+        </EuiModalHeader>
+        <EuiModalBody>
+          <EuiForm id="modalFormId" component="form">
+            <EuiFormRow label="Name">
+              <EuiFieldText name="name" />
+            </EuiFormRow>
+          </EuiForm>
+        </EuiModalBody>
+        <EuiModalFooter>
+          <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          <EuiButton type="submit" form="modalFormId" fill>
+            Save
+          </EuiButton>
+        </EuiModalFooter>
+      </EuiModal>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const ToggleExample: Story = {
   args: {
     children: (

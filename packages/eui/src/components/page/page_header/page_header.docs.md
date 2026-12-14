@@ -18,7 +18,10 @@ Place it anywhere in a page layout. Inside `EuiPageTemplate`, pass its props as 
 
 ### Title and tabs
 
-Without `pageTitle`, `tabs` act as the title. `description` and `children` then sit below the tabs.
+
+Without `pageTitle`, `tabs` act as the title. `description` and `children` then sit below the tabs. The example below uses `tabs` without `pageTitle`.
+
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation-tabs" label="EuiPageHeader nested" height="104" -->
 
 `tabs` takes `EuiTab` objects. You manage the selected tab and the page content. `bottomBorder` is enforced when tabs show.
 

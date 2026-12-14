@@ -22,6 +22,10 @@ Pass items in `listItems`. `children` are not supported. Provide `onPinClick` to
 
 Your app manages `listItems` and each item's `pinned` state. The component doesn't store the pinned state.
 
+The example below keeps `pinned` in React state and updates it on each pin click.
+
+<!-- eui-story id="display-euipinnablelistgroup--documentation-pinning" label="EuiPinnableListGroup pinning" height="124" -->
+
 ### Turning pinning off
 
 Set `pinnable: false` on an item to turn off pinning for it. A custom `extraAction` on an item overrides pinning.

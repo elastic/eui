@@ -14,6 +14,7 @@ import { euiPaletteColorBlind, useColorPickerState } from '../../services';
 import { EuiButton } from '../button';
 import { EuiFormRow } from '../form';
 import { EuiColorPicker, EuiColorPickerProps } from './color_picker';
+import { EuiColorPickerSwatch } from './color_picker_swatch';
 
 const meta: Meta<EuiColorPickerProps> = {
   title: 'Forms/EuiColorPicker/EuiColorPicker',
@@ -64,6 +65,50 @@ export const Documentation: Story = {
           isInvalid={!!errors}
           onChange={setColor}
           showAlpha={showAlpha}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationCustomButton: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+        <EuiColorPicker
+          button={
+            <EuiColorPickerSwatch
+              color={color}
+              aria-label="Select a new color"
+            />
+          }
+          color={color}
+          isInvalid={!!errors}
+          onChange={setColor}
+          secondaryInputDisplay="top"
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationEmptyValue: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState();
+    const isInvalid = color !== '' && !!errors;
+
+    return (
+      <EuiFormRow label="Pick a color" isInvalid={isInvalid} error={errors}>
+        <EuiColorPicker
+          color={color}
+          isClearable
+          isInvalid={isInvalid}
+          onChange={setColor}
+          placeholder="Auto"
         />
       </EuiFormRow>
     );

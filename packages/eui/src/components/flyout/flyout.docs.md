@@ -34,6 +34,10 @@ Build the content with `EuiFlyoutHeader` and `EuiFlyoutFooter`, which pin to the
 
 `size` is `'s'`, `'m'` or `'l'`, relative to the window with a minimum in pixels. A number or string sets a fixed width. `maxWidth` stops growth at a set width.
 
+:::{warning}
+Avoid a `maxWidth` smaller than `minWidth`. It has caveats.
+:::
+
 `side` sets the edge. `ownFocus` (default) dims the page and traps focus. Set `ownFocus={false}` to keep the page usable.
 
 ### Push flyouts
@@ -45,6 +49,8 @@ Push flyouts set `--euiPushFlyoutOffsetInlineStart` (left) and `--euiPushFlyoutO
 `resizable` lets users drag or use arrow keys to resize. Set numeric `minWidth` and `maxWidth`. `onResize` fires only on user resizes.
 
 `EuiFlyoutResizable` is a thin wrapper that sets `resizable`. Prefer `EuiFlyout` with `resizable`.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--documentation-resizable" label="EuiFlyout resizable" height="320" -->
 
 ### Container
 
@@ -82,9 +88,15 @@ Keep only local state, for example `setIsOpen(false)` in `onClose`. EUI closes t
 
 ### Labels and focus
 
-Set `aria-labelledby` to the heading id so screen readers announce the flyout.
+:::{accessibility}
+Use `aria-labelledby={headingId}` to ensure the flyout is announced to screen readers.
+:::
 
-Overlay flyouts move focus in, trap it and return it on close. Use `focusTrapProps.returnFocus` to change where focus goes, especially if the trigger is removed before close.
+Overlay flyouts move focus in, trap it and return it on close. Use `focusTrapProps.returnFocus` to change where focus goes.
+
+:::{warning} Manually return focus when the trigger element is removed
+If the trigger element is removed from the DOM before the flyout closes, focus is lost to the document body. Manually return focus to an appropriate element using `focusTrapProps.returnFocus`.
+:::
 
 ### Push flyouts
 

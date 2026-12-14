@@ -6,8 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { useGeneratedHtmlId } from '../../services';
+import { EuiFieldNumber } from '../form';
+import { EuiFlexGroup } from '../flex';
+import { EuiPopover } from '../popover';
 
 import { COLORS, EuiExpression, EuiExpressionProps } from './expression';
 
@@ -62,6 +67,62 @@ export const Documentation: Story = {
       />
     </>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationWithPopover: Story = {
+  render: function Render(_args: EuiExpressionProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [threshold, setThreshold] = useState(100);
+    const popoverId = useGeneratedHtmlId({ prefix: 'expressionPopover' });
+
+    return (
+      <EuiPopover
+        id={popoverId}
+        button={
+          <EuiExpression
+            description="when count is above"
+            value={threshold}
+            isActive={isPopoverOpen}
+            onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+          />
+        }
+        isOpen={isPopoverOpen}
+        closePopover={() => setIsPopoverOpen(false)}
+        aria-label="Threshold"
+      >
+        <EuiFieldNumber
+          aria-label="Threshold"
+          compressed
+          value={threshold}
+          onChange={(event) => setThreshold(Number(event.target.value))}
+        />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationTruncate: Story = {
+  render: function Render(_args: EuiExpressionProps) {
+    return (
+      <EuiFlexGroup direction="column" gutterSize="s" style={{ maxWidth: 240 }}>
+        <EuiExpression
+          description="some very long description"
+          value="and a very long string as value"
+          textWrap="truncate"
+          onClick={() => {}}
+        />
+        <EuiExpression
+          description="indices"
+          display="columns"
+          value=".kibana_task_manager, kibana_sample_data_ecommerce"
+          textWrap="truncate"
+          onClick={() => {}}
+        />
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

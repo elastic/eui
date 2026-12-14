@@ -26,6 +26,8 @@ Always pass a `title`. Add `text` only when it is needed. Use `iconType` only wh
 
 `onClose` adds a dismiss button. `actionProps` adds a `primary` action and an optional `secondary` action. A `secondary` action on its own is not supported.
 
+<!-- eui-story id="display-euitoast--documentation-actions" label="EuiToast with actions" height="155" -->
+
 `animationMs` shows a countdown on top of the toast.
 
 ## Guidelines

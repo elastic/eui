@@ -32,6 +32,10 @@ Listen to `onResizeStart` and `onResizeEnd`. `onResizeStart` receives a `trigger
 
 To control sizes from outside, for example to store them in `localStorage`, pass `size` and `onPanelWidthChange`. Give each panel an `id`. Set either `initialSize` or `size`, not both.
 
+:::{warning} Required properties
+Either `initialSize` or `size` must be specified. Use `size` when a parent component controls sizing updates.
+:::
+
 ### Panel styling
 
 `EuiResizablePanel` is an `EuiPanel` in a wrapping `div`. It clears most panel styles. Add them back with `color`, `hasShadow` and `paddingSize`.
@@ -44,7 +48,9 @@ To build your own resize logic, import `EuiResizableButton` alone and attach you
 
 ### Collapsible panels
 
-Set `mode="collapsible"` on a panel that may collapse, and `mode="main"` on the panel that takes the space. At least one panel must be `main`.
+Set `mode="collapsible"` on a panel that may collapse, and `mode="main"` on the panel that takes the space. At least one panel must be `main`. The example below has one collapsible panel and one main panel.
+
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--documentation-collapsible" label="EuiResizableContainer collapsible" height="228" -->
 
 Pass `mode={['collapsible', options]}` to configure the toggle button, for example `position`, `className` or `data-test-subj`. Use `mode={['custom']}` to place your own toggle button. A collapsed panel still shows the default button to expand it.
 
@@ -52,7 +58,9 @@ Use the `actions` (third render prop argument) to collapse panels from outside. 
 
 ## Guidelines
 
-Add `tabIndex={0}` to panels with a fixed height or a lot of content. Keyboard users can then focus them and scroll with the arrow keys.
+:::{accessibility} Make scrollable panels focusable
+Add `tabIndex={0}` to panels with a fixed height or a lot of content. This lets keyboard users focus them and scroll with the arrow keys.
+:::
 
 Users can resize with the arrow keys when the `EuiResizableButton` has focus.
 

@@ -304,6 +304,46 @@ const columns: Array<EuiBasicTableColumn<User>> = [
     },
   };
 
+export const DocumentationSelection: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+      online: boolean;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+      { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+    ];
+
+    const [selectedUsers, setSelectedUsers] = useState<User[]>([]);
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        itemId="id"
+        selection={{
+          selected: selectedUsers,
+          onSelectionChange: setSelectedUsers,
+        }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   args: {
     tableCaption: 'Kitchen sink story',

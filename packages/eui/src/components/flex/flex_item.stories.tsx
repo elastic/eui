@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup } from './flex_group';
 import { EuiFlexItem, EuiFlexItemProps } from './flex_item';
+import { EuiButton } from '../button';
 
 const meta: Meta<EuiFlexItemProps> = {
   title: 'Layout/EuiFlexItem',
@@ -58,5 +59,23 @@ export const Documentation: Story = {
       <EuiFlexItem>Grows</EuiFlexItem>
     </EuiFlexGroup>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationWrappedContent: Story = {
+  render: function Render(_args: EuiFlexItemProps) {
+    return (
+      <EuiFlexGroup>
+        <EuiFlexItem>
+          <EuiButton fill>Buttons will widen</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <div>
+            <EuiButton fill>Unless you wrap them</EuiButton>
+          </div>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

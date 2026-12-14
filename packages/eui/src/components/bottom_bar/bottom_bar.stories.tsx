@@ -12,6 +12,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiPanel } from '../panel';
+import { EuiText } from '../text';
 import { EuiBottomBar, EuiBottomBarProps } from './bottom_bar';
 
 const meta: Meta<EuiBottomBarProps> = {
@@ -68,5 +70,26 @@ export const Documentation: Story = {
       </EuiFlexGroup>
     </EuiBottomBar>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSticky: Story = {
+  render: function Render(_args: EuiBottomBarProps) {
+    return (
+      <EuiPanel style={{ blockSize: 200, overflow: 'auto' }}>
+        <EuiText size="s">
+          <p>
+            Scroll inside this container to see the bar stick to its bottom.
+          </p>
+        </EuiText>
+        <div style={{ blockSize: 400 }} />
+        <EuiBottomBar position="sticky" bottom={10} paddingSize="s">
+          <EuiText size="s" textAlign="center">
+            <p>Scroll to see!</p>
+          </EuiText>
+        </EuiBottomBar>
+      </EuiPanel>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

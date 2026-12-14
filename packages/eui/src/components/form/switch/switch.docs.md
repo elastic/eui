@@ -34,7 +34,14 @@ If the label starts with a verb ("Use A", "Show B"), add help text with more det
 
 ### Showing the state
 
-Do not change the label to match the current state. If the label shows the state, such as "on" or "off", link it with `aria-describedby` to the id of the element that describes the switch.
+Do not change the label to match the current state. If the label shows the state, such as "on" or "off", the example below uses `EuiFormRow` to describe the switch.
+
+:::{accessibility} Accessibility requirement
+When providing the state as the label, you'll need to provide an `aria-describedby` with the label's `id` to associate it with the switch.
+:::
+
+<!-- eui-story id="forms-euiswitch--documentation-state-label" label="EuiSwitch state label" height="45" -->
+
 
 ### Lists
 

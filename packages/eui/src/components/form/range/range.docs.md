@@ -6,7 +6,11 @@ docs_path: range
 
 # Range
 
-`EuiRange` is a slider for choosing one value between `min` and `max`. Use it only when the precise value is not important. If it matters, add `showInput` or use `EuiFieldNumber`.
+`EuiRange` is a slider for choosing one value between `min` and `max`.
+
+:::{tip} Understanding precision
+Use a range only when the precise value is not important. If it matters, add the `showInput` prop or use `EuiFieldNumber` instead.
+:::
 
 <!-- eui-story id="forms-euirange--documentation" label="EuiRange" height="68" controls="compressed,disabled,showLabels" -->
 
@@ -24,13 +28,21 @@ Set `min`, `max`, `value` and `onChange`. `step` defaults to `1`. Pass empty str
 
 Set `showLabels` to state the range to the user. `showValue` shows a tooltip with the selected value. Use `valuePrepend` and `valueAppend` to add content around it. `showRange` draws a thick line from the minimum to the selected value.
 
+<!-- eui-story id="forms-euirange--documentation-value-tooltip" label="EuiRange value tooltip" height="68" -->
+
 ### Number input
 
 `showInput` adds a number input. Use `showInput="inputWithPopover"` to show the input first and the slider in a dropdown on interaction.
 
+<!-- eui-story id="forms-euirange--documentation-input-popover" label="EuiRange input popover" height="320" -->
+
 ### Ticks
 
 `showTicks` shows clickable ticks at the `step` interval. Set `tickInterval` for a different interval, or pass `ticks` with a `value` and `label` for each.
+
+:::{warning} Minimum of 5px width per tick allowed
+If the width per tick is 5px or less, the range errors. Below 20px it logs a warning. Test at multiple screen widths, or use `useIsWithinBreakpoints` to reduce the tick interval responsively.
+:::
 
 ### Levels
 
@@ -45,10 +57,6 @@ Use `fullWidth` and `disabled` as needed.
 ### Labels
 
 Add `aria-label` or a visible label. Tick labels help accessibility. A string label is read with the value. Use `accessibleLabel` on a tick for more explicit screen reader text.
-
-### Tick width
-
-Each tick needs at least 5px of width or the range errors. Test at several screen widths, or use `useIsWithinBreakpoints` to reduce the tick interval.
 
 ### Levels
 

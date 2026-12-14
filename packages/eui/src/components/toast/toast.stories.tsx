@@ -155,6 +155,23 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationActions: Story = {
+  render: function Render() {
+    return (
+      <EuiToast
+        actionProps={{
+          primary: { children: 'Download' },
+          secondary: { children: 'Dismiss' },
+        }}
+        color="success"
+        text="Your export has finished processing."
+        title="Report created"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   parameters: {

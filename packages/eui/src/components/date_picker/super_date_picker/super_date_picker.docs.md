@@ -28,7 +28,9 @@ To call `onTimeChange` on every change, set `showUpdateButton` to `false`. Use `
 
 ### Auto refresh
 
-Pass `onRefreshChange` to show the auto refresh settings in quick select. You keep the refresh counter and handle `onRefresh`.
+Pass `onRefreshChange` to show the auto refresh settings in quick select. You keep the refresh counter and handle `onRefresh`. The example below stores the refresh settings and counts refreshes.
+
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--documentation-auto-refresh" label="EuiSuperDatePicker auto refresh" height="360" -->
 
 `isAutoRefreshOnly` limits the component to auto refresh content. To skip the other required props, use [Auto refresh](/docs/components/auto-refresh/) instead.
 
@@ -46,9 +48,17 @@ Pass `onRefreshChange` to show the auto refresh settings in quick select. You ke
 
 ### Formatting and time zones
 
-Use `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes `moment` notation. Import the moment locale if your bundler cannot load it on demand, for example `import 'moment/locale/zh-cn'`.
+Use `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes `moment` notation.
+
+:::{warning}
+Moment loads locales on demand. Import the moment locale if your bundler cannot load it on demand, for example `import 'moment/locale/zh-cn'`.
+:::
 
 To show a time zone in the popovers, set `timeZoneDisplayProps`, for example `{ timeZone: 'America/Los_Angeles' }`. Add extra content with its `customRender`.
+
+:::{note} Time zone display is informational only
+The time zone display does not change how the component handles dates internally.
+:::
 
 ### Limits
 

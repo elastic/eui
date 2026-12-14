@@ -27,7 +27,9 @@ Use a custom `iconType` only if it adds context and fits the `color`.
 
 ### Actions
 
-Use `actionProps` for up to two actions. `primary` renders an `EuiButton` and `secondary` renders an `EuiButtonEmpty`. Color and size match the callout. `secondary` can be used on its own.
+Use `actionProps` for up to two actions. `primary` renders an `EuiButton` and `secondary` renders an `EuiButtonEmpty`. Color and size match the callout. `secondary` can be used on its own. The example below shows both patterns.
+
+<!-- eui-story id="display-euicallout--documentation-actions" label="EuiCallOut with actions" height="292" -->
 
 ### Dismissing
 

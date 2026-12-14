@@ -6,13 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiMarkdownEditor, EuiMarkdownEditorProps } from './markdown_editor';
 import { MODE_EDITING, MODE_VIEWING } from './markdown_modes';
 import { EuiButton } from '../button';
+import { EuiMarkdownParseError } from './markdown_types';
 
 const initialContent = `## Hello world!
 
@@ -68,6 +69,31 @@ export const Documentation: Story = {
         aria-label="Markdown editor"
         height={height}
         onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationErrors: Story = {
+  render: function Render() {
+    const [value, setValue] = useState(
+      '## Errors\n\nThe tooltip is empty and will error\n\n!{tooltip[]()}'
+    );
+    const [errors, setErrors] = useState<EuiMarkdownParseError[]>([]);
+    const onParse = useCallback<NonNullable<EuiMarkdownEditorProps['onParse']>>(
+      (error, { messages }) => setErrors(error ? [error] : messages),
+      []
+    );
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor with errors"
+        errors={errors}
+        height={250}
+        onChange={setValue}
+        onParse={onParse}
         value={value}
       />
     );

@@ -14,7 +14,13 @@ docs_path: form-control-button
 
 ### Layout
 
-Use it only inside `EuiFormControlLayout`. Set `isDropdown` on the layout for a dropdown toggle that accounts for other layout icons.
+:::{warning}
+`EuiFormControlButton` is meant to only be used inside `EuiFormControlLayout`.
+:::
+
+:::{tip} Dropdown styling
+Set `isDropdown` on `EuiFormControlLayout` to indicate a dropdown toggle that accounts for other form layout icons.
+:::
 
 Pass `compressed`, `isDisabled` and `isInvalid` to the button and to the layout.
 
@@ -24,7 +30,9 @@ It takes `EuiButtonEmpty` props plus input props. Use `value` and `placeholder` 
 
 ### Popovers
 
-For a popover, wrap the button in `EuiInputPopover` and set `aria-expanded` and `aria-controls` on it.
+For a popover, wrap the button in `EuiInputPopover` and set `aria-expanded` and `aria-controls` on it. The example below shows a popover with a selectable list.
+
+<!-- eui-story id="forms-euiform-euiformcontrolbutton--documentation-popover" label="EuiFormControlButton popover" height="360" -->
 
 ## API
 

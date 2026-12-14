@@ -16,6 +16,9 @@ import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { useEuiTheme } from '../../services';
 import { EuiLink } from '../link';
 import { EuiHealth } from '../health';
+import { EuiButtonIcon } from '../button';
+import { EuiToolTip } from '../tool_tip';
+import { EuiText } from '../text';
 
 import type {
   CriteriaWithPagination,
@@ -298,6 +301,178 @@ export const Documentation: Story = {
       ]}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationExpandedRows: Story = {
+  render: function Render(_args: EuiBasicTableProps<User>) {
+    const [expandedRows, setExpandedRows] = useState<
+      Record<number, React.ReactNode>
+    >({});
+
+    const items: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        online: true,
+        location: { city: 'London', country: 'UK' },
+      },
+      {
+        id: 2,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        online: false,
+        location: { city: 'New York', country: 'USA' },
+      },
+    ];
+
+    const toggleRow = (user: User) => {
+      setExpandedRows((previous) => {
+        const next = { ...previous };
+        if (next[user.id]) {
+          delete next[user.id];
+        } else {
+          next[user.id] = (
+            <EuiText size="s">
+              {user.firstName} lives in {user.location.city}.
+            </EuiText>
+          );
+        }
+        return next;
+      });
+    };
+
+    return (
+      <EuiBasicTable
+        tableCaption="Users"
+        itemId="id"
+        rowHeader="firstName"
+        items={items}
+        itemIdToExpandedRowMap={expandedRows}
+        columns={[
+          {
+            isExpander: true,
+            name: <span className="euiScreenReaderOnly">Expand</span>,
+            render: (user: User) => (
+              <EuiToolTip
+                content={expandedRows[user.id] ? 'Collapse row' : 'Expand row'}
+                disableScreenReaderOutput
+              >
+                <EuiButtonIcon
+                  aria-label={
+                    expandedRows[user.id] ? 'Collapse row' : 'Expand row'
+                  }
+                  iconType={
+                    expandedRows[user.id]
+                      ? 'chevronSingleDown'
+                      : 'chevronSingleRight'
+                  }
+                  onClick={() => toggleRow(user)}
+                />
+              </EuiToolTip>
+            ),
+          },
+          { field: 'firstName', name: 'First name' },
+          { field: 'lastName', name: 'Last name' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationPaginationAndSorting: Story = {
+  render: function Render(_args: EuiBasicTableProps<User>) {
+    const [pageIndex, setPageIndex] = useState(0);
+    const [pageSize, setPageSize] = useState(3);
+    const [sortField, setSortField] = useState<keyof User>('firstName');
+    const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+
+    const items: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        online: true,
+        location: { city: 'London', country: 'UK' },
+      },
+      {
+        id: 2,
+        firstName: 'Alan',
+        lastName: 'Turing',
+        online: true,
+        location: { city: 'Manchester', country: 'UK' },
+      },
+      {
+        id: 3,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        online: false,
+        location: { city: 'New York', country: 'USA' },
+      },
+      {
+        id: 4,
+        firstName: 'Katherine',
+        lastName: 'Johnson',
+        online: true,
+        location: { city: 'Hampton', country: 'USA' },
+      },
+      {
+        id: 5,
+        firstName: 'Linus',
+        lastName: 'Torvalds',
+        online: false,
+        location: { city: 'Portland', country: 'USA' },
+      },
+      {
+        id: 6,
+        firstName: 'Margaret',
+        lastName: 'Hamilton',
+        online: true,
+        location: { city: 'Cambridge', country: 'USA' },
+      },
+    ];
+
+    const sortedItems = [...items].sort((a, b) => {
+      const result = String(a[sortField]).localeCompare(String(b[sortField]));
+      return sortDirection === 'asc' ? result : -result;
+    });
+    const pageItems = sortedItems.slice(
+      pageIndex * pageSize,
+      (pageIndex + 1) * pageSize
+    );
+
+    return (
+      <EuiBasicTable
+        tableCaption="Users"
+        itemId="id"
+        rowHeader="firstName"
+        items={pageItems}
+        columns={[
+          { field: 'firstName', name: 'First name', sortable: true },
+          { field: 'lastName', name: 'Last name', sortable: true },
+        ]}
+        pagination={{
+          pageIndex,
+          pageSize,
+          totalItemCount: items.length,
+          pageSizeOptions: [3, 6],
+        }}
+        sorting={{ sort: { field: sortField, direction: sortDirection } }}
+        onChange={({ page, sort }: CriteriaWithPagination<User>) => {
+          if (page) {
+            setPageIndex(page.index);
+            setPageSize(page.size);
+          }
+          if (sort) {
+            setSortField(sort.field);
+            setSortDirection(sort.direction);
+          }
+        }}
+      />
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

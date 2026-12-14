@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useState, useCallback } from 'react';
+import React, { useRef, useState, useCallback } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -15,7 +15,11 @@ import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
-import { EuiFilePicker, EuiFilePickerProps } from './file_picker';
+import {
+  EuiFilePicker,
+  EuiFilePickerProps,
+  EuiFilePickerRef,
+} from './file_picker';
 
 const meta: Meta<EuiFilePickerProps> = {
   title: 'Forms/EuiFilePicker',
@@ -114,5 +118,33 @@ export const Documentation: Story = {
       multiple={multiple}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationRemoveFiles: Story = {
+  render: function Render() {
+    const filePickerRef = useRef<EuiFilePickerRef>(null);
+    const [hasFiles, setHasFiles] = useState(false);
+
+    return (
+      <>
+        <EuiFilePicker
+          aria-label="Use aria labels when no actual label is in use"
+          multiple
+          onChange={(files) => setHasFiles(!!files && files.length > 0)}
+          ref={filePickerRef}
+        />
+        <EuiSpacer />
+        <EuiButton
+          color="danger"
+          disabled={!hasFiles}
+          iconType="trash"
+          onClick={() => filePickerRef.current?.removeFiles()}
+        >
+          Remove files
+        </EuiButton>
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

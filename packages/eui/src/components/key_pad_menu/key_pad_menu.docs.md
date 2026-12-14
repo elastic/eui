@@ -32,11 +32,17 @@ Set `checkable="multi"` on items for checkboxes, or `"single"` for radios.
 
 Pass `checkable` on the menu as `true` or as an object with a `legend`. This wraps the items in a `fieldset` with a `legend`. For radio items, give each item the same `name`. To hide the visible legend, use `ariaLegend` instead of `legend`.
 
+The example below shows radio items with a visible legend.
+
+<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--documentation-checkable" label="EuiKeyPadMenu checkable" height="148" -->
+
 ## Guidelines
 
 ### Navigation landmarks
 
-If the menu navigates the app, wrap it in `<nav aria-label="Nav title">`.
+:::{accessibility} Accessibility recommendation
+If the menu provides navigation for your application, wrap the `EuiKeyPadMenu` with `<nav aria-label="Nav title"></nav>`.
+:::
 
 ## API
 

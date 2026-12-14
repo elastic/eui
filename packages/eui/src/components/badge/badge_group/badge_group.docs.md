@@ -18,7 +18,9 @@ Use `gutterSize` to set the space between badges.
 
 ### Wrapping and truncation
 
-Each badge stays on one line. Text that is wider than the parent is truncated, and the full text shows in the `title` attribute.
+Each badge stays on one line. Text that is wider than the parent is truncated, and the full text shows in the `title` attribute. The example below shows truncation in a narrow container.
+
+<!-- eui-story id="display-euibadge-euibadgegroup--documentation-truncation" label="EuiBadgeGroup truncation" height="112" -->
 
 ## API
 

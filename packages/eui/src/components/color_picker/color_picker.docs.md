@@ -38,7 +38,9 @@ The picker works inside modals, popovers and form rows.
 
 ### Empty values
 
-`placeholder` gives meaning to an empty value. `isClearable` lets users clear it.
+`placeholder` gives meaning to an empty value. `isClearable` lets users clear it. An empty value is not an error, so the example below only sets `isInvalid` when there is a color and an error.
+
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-empty-value" label="EuiColorPicker empty value" height="400" -->
 
 ### Secondary input
 
@@ -49,6 +51,10 @@ The picker works inside modals, popovers and form rows.
 ### Custom button
 
 With a custom `button`, add proper button markup and an accessible name, for example `aria-label`. `button` is only available in `EuiColorPicker`, not in the color palette picker.
+
+The example below uses a swatch as the trigger.
+
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-custom-button" label="EuiColorPicker custom button" height="400" -->
 
 ## API
 

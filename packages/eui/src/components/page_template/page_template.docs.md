@@ -28,7 +28,13 @@ Each child gets the shared props. Set a prop on a child to override it.
 
 The sidebar sits beside the page content. The bottom bar stays at the bottom of the page body. Other children stack in the order you pass them.
 
-`EuiPageTemplate.Sidebar` must be a direct child of `EuiPageTemplate`. `panelled` defaults to `true` when there is a sidebar.
+<!-- eui-story id="templates-euipagetemplate--documentation-sidebar" label="EuiPageTemplate nested" height="460" -->
+
+`panelled` defaults to `true` when there is a sidebar.
+
+:::{warning} Sidebars must be direct children
+`EuiPageTemplate.Sidebar` must be a direct child of `EuiPageTemplate`. The template only finds a sidebar that is a direct child, so don't wrap it in another component.
+:::
 
 ### Sidebar
 
@@ -40,17 +46,23 @@ Pass `sticky` to `EuiPageTemplate.Sidebar` to make it stick to the top of the wi
 
 ### Fixed headers
 
+:::{tip}
 If you use fixed headers, the page adds top padding for them. Pass `offset` to set it yourself. Use `0` to skip it.
+:::
 
 ### Empty states
 
 Use `EuiPageTemplate.EmptyPrompt` for empty or setup states. It centers the prompt vertically and horizontally. Pass `color` to change its panel color.
 
+<!-- eui-story id="templates-euipagetemplate--documentation-empty-prompt" label="EuiPageTemplate nested" height="460" -->
+
 ## Guidelines
 
 ### Alignment
 
+:::{warning}
 Keep at least one `EuiPageTemplate.Section` with `grow` set. This keeps the bottom bar aligned when content is short.
+:::
 
 ## API
 

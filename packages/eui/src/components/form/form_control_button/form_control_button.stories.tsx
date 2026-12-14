@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -14,6 +14,8 @@ import {
   hideStorybookControls,
 } from '../../../../.storybook/utils';
 import { EuiFlexGroup } from '../../flex';
+import { EuiInputPopover } from '../../popover';
+import { EuiSelectable, type EuiSelectableOption } from '../../selectable';
 import { EuiSpacer } from '../../spacer';
 import { EuiFormControlLayout } from '../form_control_layout';
 import {
@@ -81,6 +83,50 @@ export const Documentation: Story = {
       />
     </EuiFormControlLayout>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationPopover: Story = {
+  render: function Render() {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+    ]);
+    const selectedLabels = options
+      .filter((option) => option.checked === 'on')
+      .map((option) => option.label)
+      .join(', ');
+
+    return (
+      <EuiFormControlLayout isDropdown>
+        <EuiInputPopover
+          closePopover={() => setIsPopoverOpen(false)}
+          hasArrow={false}
+          input={
+            <EuiFormControlButton
+              aria-controls="docs-popover"
+              aria-expanded={isPopoverOpen}
+              onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+              placeholder="Select moons"
+              value={selectedLabels}
+            />
+          }
+          isOpen={isPopoverOpen}
+          panelPaddingSize="none"
+        >
+          <EuiSelectable
+            id="docs-popover"
+            onChange={setOptions}
+            options={options}
+          >
+            {(list) => list}
+          </EuiSelectable>
+        </EuiInputPopover>
+      </EuiFormControlLayout>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

@@ -22,7 +22,8 @@ import {
 import { useEuiTheme } from '../../services';
 import { COLORS, EuiPanel, EuiPanelProps } from './panel';
 import { EuiSplitPanel } from './split_panel';
-import { EuiFlexGroup } from '../flex';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiPanelProps> = {
   title: 'Layout/EuiPanel',
@@ -78,6 +79,29 @@ export const Documentation: Story = {
     >
       Panel content
     </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationGrow: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiFlexGroup gutterSize="l">
+      <EuiFlexItem>
+        <EuiPanel>
+          <EuiText>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+          </EuiText>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel>Grows to match the tallest panel.</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel grow={false}>Does not grow.</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

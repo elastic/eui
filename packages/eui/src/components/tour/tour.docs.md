@@ -24,6 +24,10 @@ Wrap the target element as `children`. Or use `anchor` with an element, a functi
 
 `EuiTourStep` is stateless. Control it with `isStepOpen` and your own state. The `useEuiTour` hook takes an array of steps and a global config. It returns the step props, reducer actions and the current state.
 
+The example below runs a two-step tour with the hook.
+
+<!-- eui-story id="display-euitour-euitourstep--documentation-hook" label="EuiTourStep with useEuiTour" height="400" overlay -->
+
 ### Footer and labels
 
 Use `footerAction` to replace the "Skip tour" link with up to 2 buttons, such as "Close tour" and "Next". Use `subtitle` for the tour name and `title` for the step name.

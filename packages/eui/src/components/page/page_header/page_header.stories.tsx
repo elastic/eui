@@ -102,6 +102,18 @@ export const Playground: Story = {
   },
 };
 
+export const DocumentationTabs: Story = {
+  render: function Render() {
+    return (
+      <EuiPageHeader
+        description="Describes the selected tab."
+        tabs={[{ label: 'Tab 1', isSelected: true }, { label: 'Tab 2' }]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const Documentation: Story = {
   args: {
     bottomBorder: true,

@@ -16,6 +16,8 @@ docs_path: page-sidebar
 
 Set `panelled` on the sibling `EuiPageBody` when you have a sidebar.
 
+<!-- eui-story id="layout-euipage-euipagesidebar--documentation-panelled" label="EuiPageSidebar nested" height="80" -->
+
 ### Sticky
 
 `sticky` adds `position: sticky`. Pass `{ offset }` to account for fixed headers.

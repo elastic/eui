@@ -24,13 +24,23 @@ Set `allowFullScreen` to open a larger version on click. Use `fullScreenIconColo
 
 ### Floating images
 
-Use `float` with `margin` only inside large bodies of text, ideally `EuiText`, which clears floats.
+Use `float` with `margin` to float an image.
+
+:::{warning} Be careful with floats
+Floats should only be used on images within **large** bodies of text. Specifically, we only suggest using them with `EuiText` which automatically clears floats.
+:::
+
+<!-- eui-story id="display-euiimage--documentation-float" label="EuiImage float" height="336" -->
 
 ## Guidelines
 
 ### Alt text
 
-Always set `alt`. Write text that explains the purpose of the image in the page context. Use `alt=""` when the image is decorative or fully described by its caption or nearby text.
+Always set `alt`.
+
+:::{tip} Writing meaningful image alt text
+Write alt text that explains the purpose of the image in the page. When an image is decorative, or nearby text already describes it well, pass an empty `""` string instead.
+:::
 
 See [WebAIM](https://webaim.org/techniques/alttext/) for how to write alt text.
 

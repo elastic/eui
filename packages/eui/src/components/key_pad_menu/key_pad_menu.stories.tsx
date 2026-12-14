@@ -116,6 +116,48 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationCheckable: Story = {
+  render: function Render(_args: EuiKeyPadMenuProps) {
+    const [selected, setSelected] = useState('lens');
+
+    return (
+      <EuiKeyPadMenu checkable={{ legend: 'Choose an app' }}>
+        <EuiKeyPadMenuItem
+          id="dashboard"
+          label="Dashboard"
+          checkable="single"
+          name="app"
+          isSelected={selected === 'dashboard'}
+          onChange={setSelected}
+        >
+          <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+        <EuiKeyPadMenuItem
+          id="lens"
+          label="Lens"
+          checkable="single"
+          name="app"
+          isSelected={selected === 'lens'}
+          onChange={setSelected}
+        >
+          <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+        <EuiKeyPadMenuItem
+          id="graph"
+          label="Graph"
+          checkable="single"
+          name="app"
+          isSelected={selected === 'graph'}
+          onChange={setSelected}
+        >
+          <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+      </EuiKeyPadMenu>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const CheckableSingle: Story = {
   args: {
     children: [

@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { TITLE_SIZES } from '../title/title';
@@ -73,5 +73,41 @@ export const Documentation: Story = {
       startWithEditOpen={startWithEditOpen}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationValidation: Story = {
+  render: function Render() {
+    const [isLoading, setIsLoading] = useState(false);
+    const [errors, setErrors] = useState<string[]>([]);
+    const isInvalid = errors.length > 0;
+
+    return (
+      <EuiInlineEditTitle
+        defaultValue="Hello World!"
+        editModeProps={{
+          formRowProps: { error: errors },
+          cancelButtonProps: { onClick: () => setErrors([]) },
+          inputProps: { readOnly: isLoading },
+        }}
+        heading="h3"
+        inputAriaLabel="This input will validate on save"
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onSave={async (value) => {
+          if (!value) {
+            setErrors(['Please enter a title.']);
+            return false;
+          }
+
+          setErrors([]);
+          setIsLoading(true);
+          await new Promise((resolve) => setTimeout(resolve, 2000));
+          setIsLoading(false);
+          return true;
+        }}
+      />
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

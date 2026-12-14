@@ -12,7 +12,9 @@ docs_path: header
 
 ## Types
 
-Use `position="fixed"` for a header that stays on screen. Fixed headers stack under each other automatically. Stack several headers to separate global concerns.
+Use `position="fixed"` for a header that stays on screen. Fixed headers stack under each other automatically. Stack several headers to separate global concerns. The example below stacks a dark header on top of a default one.
+
+<!-- eui-story id="layout-euiheader-euiheader--documentation-stacked" label="EuiHeader stacked" height="124" -->
 
 Use `theme="dark"` to force a dark header in any color mode. See Guidelines for what it restyles.
 

@@ -9,6 +9,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiText } from '../text';
+
 import { EuiCode, EuiCodeProps } from './code';
 
 const meta: Meta<EuiCodeProps> = {
@@ -43,5 +45,22 @@ export const Documentation: Story = {
       {'<div>Hello</div>'}
     </EuiCode>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationInText: Story = {
+  render: function Render() {
+    return (
+      <EuiText>
+        <p>
+          Sometimes you need to emphasize <EuiCode>code</EuiCode> like this.
+        </p>
+        <p>
+          You can also pass a language like{' '}
+          <EuiCode language="html">{'<div>asdf</div>'}</EuiCode>.
+        </p>
+      </EuiText>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

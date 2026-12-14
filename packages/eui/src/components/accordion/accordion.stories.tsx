@@ -6,10 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiAccordion, EuiAccordionProps } from './accordion';
+import { EuiButton, EuiButtonEmpty } from '../button';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 const meta: Meta<EuiAccordionProps> = {
   title: 'Layout/EuiAccordion',
@@ -55,6 +57,52 @@ export const Documentation: Story = {
       buttonContent="Click to toggle"
       id="accordion-docs"
       isDisabled={isDisabled}
+    >
+      Accordion content
+    </EuiAccordion>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationControlled: Story = {
+  render: function Render(_args: EuiAccordionProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiFlexGroup direction="column" alignItems="flexStart">
+        <EuiFlexItem grow={false}>
+          <EuiButton size="s" onClick={() => setIsOpen(!isOpen)}>
+            Toggle from outside
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiAccordion
+            buttonContent="Controlled accordion"
+            forceState={isOpen ? 'open' : 'closed'}
+            id="accordion-docs-controlled"
+            onToggle={setIsOpen}
+          >
+            Accordion content
+          </EuiAccordion>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationInteractiveButtonContent: Story = {
+  render: (_args: EuiAccordionProps) => (
+    <EuiAccordion
+      buttonContent={
+        <EuiButtonEmpty
+          onClick={(event: React.MouseEvent) => event.stopPropagation()}
+        >
+          Nested button
+        </EuiButtonEmpty>
+      }
+      buttonElement="div"
+      id="accordion-docs-interactive"
     >
       Accordion content
     </EuiAccordion>

@@ -6,10 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
+import { EuiSwitch } from '../form';
+import { EuiText } from '../text';
 import { EuiSkeletonText, EuiSkeletonTextProps } from './skeleton_text';
 
 const meta: Meta<EuiSkeletonTextProps> = {
@@ -47,5 +51,33 @@ export const Documentation: Story = {
   render: ({ lines, size }: EuiSkeletonTextProps) => (
     <EuiSkeletonText contentAriaLabel="Description" lines={lines} size={size} />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationLoading: Story = {
+  render: function Render(_args: EuiSkeletonTextProps) {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+      <EuiPanel hasBorder>
+        <EuiSwitch
+          checked={!isLoading}
+          compressed
+          label="Content loaded"
+          onChange={() => setIsLoading(!isLoading)}
+        />
+        <EuiSpacer size="m" />
+        <EuiSkeletonText
+          contentAriaLabel="Description"
+          isLoading={isLoading}
+          lines={3}
+        >
+          <EuiText size="s">
+            <p>The content that replaces the skeleton.</p>
+          </EuiText>
+        </EuiSkeletonText>
+      </EuiPanel>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

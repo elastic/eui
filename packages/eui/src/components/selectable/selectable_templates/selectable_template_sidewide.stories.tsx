@@ -171,3 +171,34 @@ export const Documentation: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationPopoverButton: Story = {
+  render: (_args: EuiSelectableTemplateSitewideProps) => (
+    <EuiSelectableTemplateSitewide
+      options={[
+        {
+          label: 'Welcome dashboards',
+          icon: { type: 'logoKibana' },
+          meta: [
+            {
+              text: 'Dashboard',
+              type: 'application',
+              highlightSearchString: true,
+            },
+          ],
+        },
+        {
+          label: 'Dev tools',
+          meta: [
+            {
+              text: 'Management application',
+              type: 'application',
+            },
+          ],
+        },
+      ]}
+      popoverButton={<EuiButton>Search</EuiButton>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -9,6 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiText } from '../text';
 import { EuiImage } from './image';
 import { EuiImageProps, SIZES } from './image_types';
 
@@ -58,6 +59,34 @@ export const Documentation: Story = {
       size={size}
       src="https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=900&fit=crop&q=60"
     />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationFloat: Story = {
+  render: (_args: EuiImageProps) => (
+    <EuiText>
+      <EuiImage
+        alt="Many small white-spotted pink jellyfish floating in a dark aquarium"
+        float="right"
+        hasShadow
+        margin="l"
+        size="s"
+        src="https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=900&fit=crop&q=60"
+      />
+      <p>
+        Text wraps around a floated image. Keep the text long enough to fill the
+        space next to the image, so the layout reads as one block.
+      </p>
+      <p>
+        The margin keeps the text away from the image. Floats clear inside
+        EuiText, so the next paragraph starts below the image.
+      </p>
+      <p>
+        Use floats only inside large bodies of text. In short content, the image
+        can push the layout out of shape.
+      </p>
+    </EuiText>
   ),
   parameters: { vrt: { skip: true } },
 };

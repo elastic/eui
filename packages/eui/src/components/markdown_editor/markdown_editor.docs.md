@@ -26,7 +26,9 @@ Default plugins add emojis, to-do lists and tooltips. Configure or remove them w
 
 ### Parsing and errors
 
-Pass `onParse` to get the parsed AST and messages. Pass syntax problems to `errors`.
+Pass `onParse` to get the parsed AST and messages. Pass syntax problems to `errors`. The example below passes the messages from `onParse` to `errors`. An empty tooltip is a syntax error.
+
+<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation-errors" label="EuiMarkdownEditor nested" height="319" -->
 
 ### Dropped files
 

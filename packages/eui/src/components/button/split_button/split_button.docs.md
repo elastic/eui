@@ -14,7 +14,9 @@ docs_path: split-button
 
 ### Children
 
-Children must be `EuiSplitButton.ActionPrimary` and `EuiSplitButton.ActionSecondary`. Wrappers that keep the DOM structure (`React.memo()`, `React.lazy()`) are fine. Other wrappers break styling.
+:::{note}
+`EuiSplitButton` only allows `EuiSplitButton.ActionPrimary` and `EuiSplitButton.ActionSecondary` as children. Wrappers that keep the DOM structure (`React.memo()`, `React.lazy()`) are fine. Other wrappers break styling.
+:::
 
 `ActionPrimary` renders a text button. Set `isIconOnly` and `iconType` for an icon button. `ActionSecondary` is always an icon button.
 
@@ -28,7 +30,9 @@ Actions take the props of `EuiButton` and `EuiButtonIcon`. The parent controls `
 
 With one primary and one secondary action, pass `onClick` to each.
 
-With several secondary actions, pass `popoverProps` to `ActionSecondary` to show them in an `EuiPopover`.
+With several secondary actions, pass `popoverProps` to `ActionSecondary` to show them in an `EuiPopover`. The example below opens a menu from the secondary action.
+
+<!-- eui-story id="navigation-euisplitbutton--documentation-popover" label="EuiSplitButton popover nested" height="360" -->
 
 Pass `tooltipProps` to either action to wrap it in an `EuiToolTip`.
 
@@ -36,7 +40,9 @@ Pass `tooltipProps` to either action to wrap it in an `EuiToolTip`.
 
 ### Accessibility
 
+:::{accessibility}
 `ActionSecondary` always needs an `aria-label`, since it is an icon button. `ActionPrimary` needs one when `isIconOnly` is set.
+:::
 
 ## API
 

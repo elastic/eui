@@ -18,7 +18,9 @@ Pass `tabs` as objects with a unique `id`, a `name` and `content`. Tabs also acc
 
 ### Selection
 
-Set `initialSelectedTab` to choose the first tab, and the component keeps the selection. To control selection yourself, set `selectedTab` and update it in `onTabClick`. This helps when other UI changes the tab.
+Set `initialSelectedTab` to choose the first tab, and the component keeps the selection. To control selection yourself, set `selectedTab` and update it in `onTabClick`. This helps when other UI changes the tab. The example below changes the tab from a button outside the component.
+
+<!-- eui-story id="navigation-euitabbedcontent--documentation-controlled" label="EuiTabbedContent controlled" height="144" -->
 
 ### Focus
 

@@ -166,6 +166,74 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationDropdownDisplay: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState<string | undefined>();
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          {
+            value: 'option-1',
+            inputDisplay: 'Option 1',
+            dropdownDisplay: (
+              <>
+                <strong>Option 1</strong>
+                <EuiText size="s" color="subdued">
+                  <p>Has a short description giving more detail.</p>
+                </EuiText>
+              </>
+            ),
+          },
+          {
+            value: 'option-2',
+            inputDisplay: 'Option 2',
+            dropdownDisplay: (
+              <>
+                <strong>Option 2</strong>
+                <EuiText size="s" color="subdued">
+                  <p>Has a short description giving more detail.</p>
+                </EuiText>
+              </>
+            ),
+          },
+        ]}
+        placeholder="Select an option"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationTruncation: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState('option-2');
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option one' },
+          {
+            value: 'option-2',
+            inputDisplay: (
+              <span className="eui-textTruncate eui-displayBlock">
+                Option two has a super long text that gets truncated
+              </span>
+            ),
+          },
+        ]}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 /* VRT */
 
 export const Open: Story = {

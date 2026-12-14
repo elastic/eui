@@ -20,7 +20,11 @@ For ordered instructions with progress, use [Steps](/docs/components/steps/). Fo
 
 Each item has an `icon` on the left and `children` as the event content on the right. `icon` takes any `IconType` or a custom node, such as `EuiAvatar`. Keep it no larger than 40x40, and use icons of the same size for visual consistency.
 
-Wrap each `EuiTimelineItem` in an `EuiTimeline`. This applies the styles and the right list semantics.
+Wrap each `EuiTimelineItem` in an `EuiTimeline`. This applies the styles.
+
+:::{accessibility} Accessibility requirement
+Wrapping items in `EuiTimeline` is required. It gives the items list semantics for screen readers.
+:::
 
 ### Spacing
 
@@ -35,6 +39,10 @@ Give `EuiTimeline` an `aria-label`, or point `aria-labelledby` at the ID of an e
 ### Content
 
 For one line of content, wrap it in `EuiText`. For multi-line content, use `EuiPanel` or `EuiSplitPanel`. For editors and similar components, pass them with no wrapper.
+
+The example below wraps a multi-line item in `EuiSplitPanel`.
+
+<!-- eui-story id="display-euitimeline-euitimeline--documentation-split-panel" label="EuiTimeline with EuiSplitPanel" height="221" -->
 
 ## API
 

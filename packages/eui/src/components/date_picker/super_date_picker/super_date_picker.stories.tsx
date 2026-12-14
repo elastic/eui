@@ -18,7 +18,11 @@ import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 
 import { EuiLink } from '../../link';
-import { ApplyTime, REFRESH_UNIT_OPTIONS } from '../types';
+import {
+  ApplyTime,
+  OnRefreshChangeProps,
+  REFRESH_UNIT_OPTIONS,
+} from '../types';
 
 import {
   EuiSuperDatePicker,
@@ -29,6 +33,7 @@ import {
 import { EuiFieldText } from '../../form';
 import { EuiFlexGroup } from '../../flex';
 import { EuiButtonIcon } from '../../button';
+import { EuiText } from '../../text';
 
 const meta: Meta<EuiSuperDatePickerProps> = {
   title: 'Forms/EuiSuperDatePicker/EuiSuperDatePicker',
@@ -112,6 +117,45 @@ export const Documentation: Story = {
       width={width}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationAutoRefresh: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+    const [isPaused, setIsPaused] = useState(false);
+    const [refreshInterval, setRefreshInterval] = useState(5000);
+    const [refreshCount, setRefreshCount] = useState(0);
+
+    const onTimeChange = ({ start, end }: OnTimeChangeProps) => {
+      setStart(start);
+      setEnd(end);
+    };
+
+    const onRefreshChange = ({
+      isPaused,
+      refreshInterval,
+    }: OnRefreshChangeProps) => {
+      setIsPaused(isPaused);
+      setRefreshInterval(refreshInterval);
+    };
+
+    return (
+      <EuiFlexGroup direction="column" alignItems="flexStart">
+        <EuiSuperDatePicker
+          start={start}
+          end={end}
+          isPaused={isPaused}
+          refreshInterval={refreshInterval}
+          onTimeChange={onTimeChange}
+          onRefreshChange={onRefreshChange}
+          onRefresh={() => setRefreshCount(refreshCount + 1)}
+        />
+        <EuiText size="s">Refreshed {refreshCount} times</EuiText>
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

@@ -149,6 +149,79 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationInline: Story = {
+  render: function Render(_args: EuiDatePickerRangeProps) {
+    const [startDate, setStartDate] = useState(moment('01/01/1970'));
+    const [endDate, setEndDate] = useState(moment('01/07/1970'));
+
+    return (
+      <EuiDatePickerRange
+        inline
+        endDateControl={
+          <EuiDatePicker
+            aria-label="End date"
+            endDate={endDate}
+            onChange={(date) => date && setEndDate(date)}
+            selected={endDate}
+            startDate={startDate}
+          />
+        }
+        startDateControl={
+          <EuiDatePicker
+            aria-label="Start date"
+            endDate={endDate}
+            onChange={(date) => date && setStartDate(date)}
+            selected={startDate}
+            startDate={startDate}
+          />
+        }
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationLinkedRange: Story = {
+  render: function Render(_args: EuiDatePickerRangeProps) {
+    const minDate = moment('01/01/1970');
+    const maxDate = moment('12/31/1970');
+    const [startDate, setStartDate] = useState(minDate);
+    const [endDate, setEndDate] = useState(maxDate);
+
+    const isInvalid =
+      startDate > endDate || startDate < minDate || endDate > maxDate;
+
+    return (
+      <EuiDatePickerRange
+        isInvalid={isInvalid}
+        endDateControl={
+          <EuiDatePicker
+            aria-label="End date"
+            endDate={endDate}
+            maxDate={maxDate}
+            minDate={startDate}
+            onChange={(date) => date && setEndDate(date)}
+            selected={endDate}
+            startDate={startDate}
+          />
+        }
+        startDateControl={
+          <EuiDatePicker
+            aria-label="Start date"
+            endDate={endDate}
+            maxDate={endDate}
+            minDate={minDate}
+            onChange={(date) => date && setStartDate(date)}
+            selected={startDate}
+            startDate={startDate}
+          />
+        }
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 /**
  * VRT only stories
  */

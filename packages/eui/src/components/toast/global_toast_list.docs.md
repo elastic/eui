@@ -16,6 +16,10 @@ docs_path: global-toast-list
 
 Each toast in `toasts` needs a unique `id`. `text` is the toast body. `dismissToast` is required and must remove the toast from your state. Toasts do not dismiss while the user interacts with them.
 
+The example below adds toasts to state and removes them in `dismissToast`. Clear all shows once there are enough toasts.
+
+<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--documentation-state" label="EuiGlobalToastList with state" height="320" -->
+
 ### Lifetime
 
 `toastLifeTimeMs` is required. A toast can set its own `toastLifeTimeMs` to override it.

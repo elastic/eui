@@ -24,13 +24,17 @@ Use `event` for what happened, `timestamp` for when, and `username` for who. `ev
 
 ### Actions
 
-Use `actions` for header actions, placed right of the metadata. Use `EuiButtonIcon` to trigger them. For many actions, group them in an `EuiContextMenu` inside an `EuiPopover`.
+Use `actions` for header actions, placed right of the metadata. Use `EuiButtonIcon` to trigger them. For many actions, group them in an `EuiContextMenu` inside an `EuiPopover`. The example below does this.
+
+<!-- eui-story id="display-euicomment-euicomment--documentation-actions" label="EuiComment actions" height="340" -->
 
 ## Guidelines
 
 ### Avatars
 
-Always set `timelineAvatarAriaLabel`, with or without a `timelineAvatar`.
+:::{accessibility}
+Always set `timelineAvatarAriaLabel` for every `EuiComment`, with or without a `timelineAvatar`.
+:::
 
 By default the avatar shows a `user` icon, built from `username`. To customize it, pass an icon type, or an `EuiAvatar` to `timelineAvatar`. An icon type shows in a `subdued` avatar, which suits system updates.
 

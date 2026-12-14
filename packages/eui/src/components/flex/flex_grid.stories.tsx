@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexItem } from './flex_item';
 import { EuiFlexGrid, EuiFlexGridProps, GUTTER_SIZES } from './flex_grid';
+import { useIsWithinBreakpoints } from '../../services';
 
 const meta: Meta<EuiFlexGridProps> = {
   title: 'Layout/EuiFlexGrid',
@@ -65,5 +66,23 @@ export const Documentation: Story = {
       <EuiFlexItem>Six</EuiFlexItem>
     </EuiFlexGrid>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationResponsive: Story = {
+  render: function Render(_args: EuiFlexGridProps) {
+    const isMobile = useIsWithinBreakpoints(['xs', 's']);
+
+    return (
+      <EuiFlexGrid columns={isMobile ? 2 : 4} responsive={false}>
+        <EuiFlexItem>One</EuiFlexItem>
+        <EuiFlexItem>Two</EuiFlexItem>
+        <EuiFlexItem>Three</EuiFlexItem>
+        <EuiFlexItem>Four</EuiFlexItem>
+        <EuiFlexItem>Five</EuiFlexItem>
+        <EuiFlexItem>Six</EuiFlexItem>
+      </EuiFlexGrid>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

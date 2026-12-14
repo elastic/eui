@@ -18,7 +18,13 @@ Compose the table with `EuiTable`. Put header cells in `EuiTableHeader` with `Eu
 
 ### Sorting, selection and actions
 
-You handle selection, filtering and sorting yourself. Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`.
+:::{note} Selection and filtering
+Custom tables must completely handle their own selection and filtering.
+:::
+
+Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`. The example below sorts the rows in state when the header is clicked.
+
+<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="292" -->
 
 For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, and set `hasSelection` and `isSelected` on `EuiTableRow`. For actions, set `hasActions` on the actions `EuiTableRowCell` and on `EuiTableRow`.
 
@@ -30,17 +36,23 @@ For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, a
 
 ### Mobile layout
 
-Set `mobileOptions.header` on every `EuiTableRowCell`. Mobile cards use it as the column label. Use `mobileOptions.show: false` to hide a cell on mobile, or `mobileOptions.only: true` for a cell that shows only on mobile.
+:::{note} Mobile headers
+You must set `mobileOptions.header` on every `EuiTableRowCell`. Mobile cards use it as the column label.
 
-Put mobile selection and filter toolbars in `EuiTableHeaderMobile`. It renders nothing when the table is not in card layout. Add mobile sorting with `EuiTableSortMobile` and its `items`.
+To add mobile selection and filter toolbars, put them in `EuiTableHeaderMobile`. It renders nothing when the table is not in card layout. Add mobile sorting with `EuiTableSortMobile` and its `items`.
+:::
+
+Use `mobileOptions.show: false` to hide a cell on mobile, or `mobileOptions.only: true` for a cell that shows only on mobile.
 
 Use `responsiveBreakpoint` on `EuiTable` to set when the table turns into cards. The default is `m`. Pass `false` to never collapse, or `true` to always use cards.
 
 ### Cell content
 
+:::{note} Cell text behavior
 Cell content is wrapped in a text element by default (`textOnly`). Set `textOnly={false}` if content must be a direct child of the cell.
 
 Set `truncateText` for single-line truncation. Use `truncateText={{ lines: n }}` for multi-line truncation.
+:::
 
 ### Long tables
 

@@ -9,7 +9,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiHorizontalRule } from '../horizontal_rule';
+import { EuiSplitPanel } from '../panel';
+import { EuiText } from '../text';
+import { EuiTitle } from '../title';
 import { EuiTimeline, EuiTimelineProps, GUTTER_SIZES } from './timeline';
+import { EuiTimelineItem } from './timeline_item';
 
 const meta: Meta<EuiTimelineProps> = {
   title: 'Display/EuiTimeline/EuiTimeline',
@@ -73,6 +78,39 @@ export const Documentation: Story = {
       ]}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSplitPanel: Story = {
+  render: function Render() {
+    return (
+      <EuiTimeline aria-label="Data lifecycle">
+        <EuiTimelineItem verticalAlign="top" icon="check" iconAriaLabel="Done">
+          <EuiSplitPanel.Outer hasBorder grow>
+            <EuiSplitPanel.Inner>
+              <EuiTitle size="xs">
+                <h3>Hot phase</h3>
+              </EuiTitle>
+            </EuiSplitPanel.Inner>
+            <EuiHorizontalRule margin="none" />
+            <EuiSplitPanel.Inner>
+              <EuiText size="s">
+                <p>
+                  Store your most recent, most frequently searched data in the
+                  hot tier. It gives the best search performance.
+                </p>
+              </EuiText>
+            </EuiSplitPanel.Inner>
+          </EuiSplitPanel.Outer>
+        </EuiTimelineItem>
+        <EuiTimelineItem icon="dot" iconAriaLabel="Next">
+          <EuiText size="s">
+            <p>Warm phase</p>
+          </EuiText>
+        </EuiTimelineItem>
+      </EuiTimeline>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

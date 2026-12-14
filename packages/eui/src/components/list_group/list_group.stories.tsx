@@ -126,3 +126,18 @@ export const Documentation: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationTruncated: Story = {
+  render: function Render() {
+    return (
+      <EuiListGroup maxWidth="200px" showToolTips>
+        <EuiListGroupItem
+          label="A long label that is cut off in a narrow container"
+          onClick={() => {}}
+        />
+        <EuiListGroupItem label="Short label" onClick={() => {}} />
+      </EuiListGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

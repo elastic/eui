@@ -24,7 +24,9 @@ Control one parent-level `isLoading`. Pass the skeletons as `loadingContent` and
 
 ### Accessible names
 
+:::{accessibility}
 Set `contentAriaLabel` to describe what is loading. Screen readers read "Loading ..." and "Loaded ...".
+:::
 
 ### Announcements
 

@@ -18,13 +18,23 @@ Pass `items` (one object per row) and `columns` (what each cell shows). Set `tab
 
 Set `rowHeader` to the field that identifies each row. Use `render` on a column for custom cell content. Set `textOnly: true` on text-only renders. Otherwise, cells can wrap onto unwanted line breaks.
 
+:::{tip} There's a styling utility class available: `euiTableRow--marked`
+This class highlights rows. Use the `rowProps.className` prop to add the class to specific rows. The utility class also includes hover styles.
+:::
+
 ### Pagination and sorting
 
-`pagination` and `sorting` only control the UI. Page and sort `items` yourself in `onChange`, which is required when either is set.
+`pagination` and `sorting` only control the UI. Page and sort `items` yourself in `onChange`, which is required when either is set. The example below pages and sorts a small list in `onChange`.
+
+<!-- eui-story id="tabular-content-euibasictable--documentation-pagination-and-sorting" label="EuiBasicTable paging and sorting" height="363" -->
 
 ### Row IDs
 
-Set `itemId` to a unique value per row. Selection and expanded rows use it. Duplicate values can make sorting show the wrong rows.
+Set `itemId` to a unique value per row. Selection and expanded rows use it.
+
+:::{warning} Unique identifiers required for sorting
+Duplicate `itemId` values can make sorting show incorrect results, such as fewer items than expected.
+:::
 
 ### Selection
 
@@ -32,15 +42,21 @@ Use `selection.initialSelected` for uncontrolled selection. Use `selection.selec
 
 ### Expanded rows
 
-Use `itemIdToExpandedRowMap` to show content under a row.
+Use `itemIdToExpandedRowMap` to show content under a row. The key is the row's `itemId`. Add a column with a toggle to open and close the row, as in the example below.
+
+<!-- eui-story id="tabular-content-euibasictable--documentation-expanded-rows" label="EuiBasicTable expanded rows" height="219" -->
 
 ## Guidelines
 
 ### Choosing a table
 
-Use [in-memory table](/docs/components/in-memory-table/) for hundreds of items or fewer that don't come from an API. For large API-based data, let your backend handle sorting, filtering and caching.
+For large API-based data, let your backend handle sorting, filtering and caching.
 
 Use the [data grid](/docs/components/data-grid/) when you need column controls or cell actions.
+
+:::{tip} Smaller datasets
+For smaller datasets (hundreds of items or less) that don't use APIs, use [in-memory table](/docs/components/in-memory-table/), which handles pagination, sorting and searching in memory.
+:::
 
 ### Row actions
 

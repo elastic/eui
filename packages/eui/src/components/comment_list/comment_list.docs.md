@@ -28,7 +28,9 @@ While a comment posts, set the editor to `readOnly` and the submit button to `is
 
 ### Accessibility
 
+:::{accessibility}
 Give the list an `aria-label`, or point `aria-labelledby` at an external label.
+:::
 
 ## API
 

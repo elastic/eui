@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -16,11 +16,16 @@ import {
   enableFunctionToggleControls,
   hideStorybookControls,
 } from '../../../../.storybook/utils';
+import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
 import { SIZES } from '../tabs';
-import { EuiTabbedContent, EuiTabbedContentProps } from './tabbed_content';
+import {
+  EuiTabbedContentTab,
+  EuiTabbedContent,
+  EuiTabbedContentProps,
+} from './tabbed_content';
 
 const tabs = [
   {
@@ -84,6 +89,51 @@ export const Playground: Story = {
     tabs,
     initialSelectedTab: tabs[0],
   },
+};
+
+export const DocumentationControlled: Story = {
+  render: function Render() {
+    const controlledTabs: EuiTabbedContentTab[] = [
+      {
+        id: 'cobalt',
+        name: 'Cobalt',
+        content: <EuiText>Cobalt content</EuiText>,
+      },
+      {
+        id: 'dextrose',
+        name: 'Dextrose',
+        content: <EuiText>Dextrose content</EuiText>,
+      },
+      {
+        id: 'hydrogen',
+        name: 'Hydrogen',
+        content: <EuiText>Hydrogen content</EuiText>,
+      },
+    ];
+    const [selectedTab, setSelectedTab] = useState<EuiTabbedContentTab>(
+      controlledTabs[0]
+    );
+
+    const cycleTab = () => {
+      const index = controlledTabs.indexOf(selectedTab);
+      setSelectedTab(
+        controlledTabs[index < controlledTabs.length - 1 ? index + 1 : 0]
+      );
+    };
+
+    return (
+      <>
+        <EuiButton onClick={cycleTab}>Next tab</EuiButton>
+        <EuiSpacer size="m" />
+        <EuiTabbedContent
+          tabs={controlledTabs}
+          selectedTab={selectedTab}
+          onTabClick={(tab) => setSelectedTab(tab)}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const Documentation: Story = {

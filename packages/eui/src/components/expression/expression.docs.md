@@ -18,7 +18,9 @@ docs_path: expression
 
 ### Clickable expressions
 
-Pass `onClick` to render a `button` with clickable styling. Pair it with `EuiPopover` to edit the value, and set `isActive` while the popover is open.
+Pass `onClick` to render a `button` with clickable styling. Pair it with `EuiPopover` to edit the value, and set `isActive` while the popover is open. The example below does this.
+
+<!-- eui-story id="forms-euiexpression--documentation-with-popover" label="EuiExpression with popover" height="320" -->
 
 ### Grouping
 
@@ -32,7 +34,9 @@ Set `display="columns"` to put each expression on its own line, with the `descri
 
 ### Long text
 
-`textWrap="truncate"` truncates text. It only works for string `description` and `value`. For nodes, add the `.eui-textTruncate` class to all sub-children.
+`textWrap="truncate"` truncates text. It only works for string `description` and `value`. For nodes, add the `.eui-textTruncate` class to all sub-children. The example below truncates in a narrow container.
+
+<!-- eui-story id="forms-euiexpression--documentation-truncate" label="EuiExpression truncate" height="120" -->
 
 ## API
 

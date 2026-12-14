@@ -20,7 +20,9 @@ Use drag and drop to let users reorder or move items between areas. `EuiDragDrop
 
 `onDragEnd` is required. The context does not change data for you, so handle the drop and update your state. The other handlers are `onBeforeDragStart`, `onDragStart` and `onDragUpdate`.
 
-Use `euiDragDropReorder` to reorder within an area, `euiDragDropCopy` to copy to another area and `euiDragDropMove` to move to another area.
+Use `euiDragDropReorder` to reorder within an area, `euiDragDropCopy` to copy to another area and `euiDragDropMove` to move to another area. The example below uses `euiDragDropMove` between two areas.
+
+<!-- eui-story id="display-euidragdropcontext--documentation-move-between-lists" label="EuiDragDropContext move between lists" height="228" -->
 
 ### Limiting where items go
 
@@ -32,19 +34,29 @@ Set `cloneDraggables` on `EuiDroppable` for static collections whose items can b
 
 ### Interactive content
 
-For content such as buttons or inputs, set `customDragHandle` and `hasInteractiveChildren` on `EuiDraggable`. Add `provided.dragHandleProps` to the handle.
+For content such as buttons or inputs, set `customDragHandle` and `hasInteractiveChildren` on `EuiDraggable`. Add `provided.dragHandleProps` to the handle. The example below drags items by a handle only.
+
+<!-- eui-story id="display-euidragdropcontext--documentation-custom-drag-handle" label="EuiDragDropContext custom drag handle" height="280" -->
 
 ### Flyouts, modals and popovers
 
-Set `usePortal` on `EuiDraggable` inside a flyout, modal or popover. Dragging uses fixed positioning, which breaks inside a new stacking context, so the dragged item renders in a portal. With `usePortal`, styles scoped to a parent do not apply to the item while it is dragged.
+Set `usePortal` on `EuiDraggable` inside a flyout, modal or popover. Dragging uses fixed positioning, which breaks inside a new stacking context, so the dragged item renders in a portal.
+
+:::{warning} Style inheritance
+With `usePortal`, styles scoped to a parent component do not apply to the item while it is dragged. Apply styles from within the `EuiDraggable` scope, without parent selectors.
+:::
 
 ## Guidelines
 
 ### Accessibility
 
-Drag and drop is often less suitable than standard form inputs. It relies on spatial orientation, which is hard for screen reader users, and keyboard use is less precise. Consider your users.
+:::{accessibility} Consider your users and use case
+Drag and drop is often less suitable than standard form inputs. It relies on spatial orientation, which can be difficult for screen reader users. Keyboard navigation does not allow the same nuanced manipulation as a mouse. `@hello-pangea/dnd` ensures a good amount of accessibility, but consider your users' context when you choose this pattern.
+:::
 
-Icon-only custom drag handles need an accessible label. Add `aria-label="Drag handle"` to the element that gets `provided.dragHandleProps`.
+:::{accessibility} Accessibility requirement
+Icon-only custom drag handles require an accessible label. Add `aria-label="Drag handle"` to the element that gets `provided.dragHandleProps`.
+:::
 
 ### Styling
 
@@ -54,7 +66,9 @@ Icon-only custom drag handles need an accessible label. Add `aria-label="Drag ha
 
 Contexts are isolated. Items cannot move between `EuiDragDropContext` instances, and contexts cannot be nested. Use one high-level context and several droppables.
 
+:::{warning} Limitations
 Nested drag and drop, where items move between nesting levels, is not supported. Use [Pragmatic drag and drop](https://atlassian.design/components/pragmatic-drag-and-drop/about) instead.
+:::
 
 ## API
 

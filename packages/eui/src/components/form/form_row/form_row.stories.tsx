@@ -251,3 +251,43 @@ export const Documentation: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationFullWidth: Story = {
+  render: function Render(_args: EuiFormRowProps) {
+    return (
+      <EuiFormRow
+        label="Full width"
+        fullWidth
+        helpText="The row and the control both need fullWidth."
+      >
+        <EuiFieldText fullWidth name="full-width" />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationInline: Story = {
+  render: function Render(_args: EuiFormRowProps) {
+    return (
+      <EuiFlexGroup style={{ maxWidth: 600 }}>
+        <EuiFlexItem>
+          <EuiFormRow label="First name">
+            <EuiFieldText name="first-name" />
+          </EuiFormRow>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiFormRow label="Last name">
+            <EuiFieldText name="last-name" />
+          </EuiFormRow>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiFormRow hasEmptyLabelSpace>
+            <EuiButton>Save</EuiButton>
+          </EuiFormRow>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

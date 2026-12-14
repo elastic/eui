@@ -10,8 +10,9 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
-import type { EuiBreadcrumbsProps } from './types';
+import type { EuiBreadcrumbProps, EuiBreadcrumbsProps } from './types';
 import { EuiBreadcrumbs } from './breadcrumbs';
+import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
 
 const meta: Meta<EuiBreadcrumbsProps> = {
   title: 'Navigation/EuiBreadcrumbs',
@@ -70,6 +71,63 @@ export const Documentation: Story = {
       type={type}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationTruncation: Story = {
+  render: function Render(_args: EuiBreadcrumbsProps) {
+    const breadcrumbs: EuiBreadcrumbProps[] = [
+      { text: 'Animals', href: '#' },
+      {
+        text: 'Metazoans is a real mouthful, especially for creatures without mouths',
+        href: '#',
+      },
+      { text: 'Chordates', href: '#' },
+      {
+        text: 'Nebulosa subspecies is also a real mouthful, especially for creatures without mouths',
+      },
+    ];
+
+    return (
+      <EuiBreadcrumbs
+        aria-label="Breadcrumbs with long labels"
+        breadcrumbs={breadcrumbs}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationPopover: Story = {
+  render: function Render(_args: EuiBreadcrumbsProps) {
+    const breadcrumbs: EuiBreadcrumbProps[] = [
+      { text: 'Animals', href: '#' },
+      {
+        text: 'Reptiles',
+        popoverContent: (closePopover) => (
+          <EuiContextMenuPanel
+            items={[
+              <EuiContextMenuItem key="boa" onClick={closePopover}>
+                Boa constrictor
+              </EuiContextMenuItem>,
+              <EuiContextMenuItem key="python" onClick={closePopover}>
+                Python
+              </EuiContextMenuItem>,
+            ]}
+          />
+        ),
+        popoverProps: { panelPaddingSize: 'none' },
+      },
+      { text: 'Boa constrictor' },
+    ];
+
+    return (
+      <EuiBreadcrumbs
+        aria-label="Breadcrumbs with a popover"
+        breadcrumbs={breadcrumbs}
+      />
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

@@ -379,3 +379,40 @@ export const HighContrast: Story = {
     ),
   },
 };
+
+export const DocumentationResizable: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({
+      prefix: 'documentationResizableFlyoutTitle',
+    });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            maxWidth={800}
+            minWidth={300}
+            onClose={() => setIsOpen(false)}
+            resizable
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Resizable flyout</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              Drag the edge, or focus it and use the arrow keys, to resize.
+            </EuiFlyoutBody>
+            <EuiFlyoutFooter>
+              <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+            </EuiFlyoutFooter>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

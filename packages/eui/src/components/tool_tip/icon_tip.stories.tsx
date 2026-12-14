@@ -16,6 +16,7 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiFlexGroup } from '../flex';
+import { EuiText } from '../text';
 import { EuiIconTip, EuiIconTipProps } from './icon_tip';
 import { POSITIONS } from './tool_tip';
 
@@ -104,5 +105,28 @@ export const Documentation: Story = {
       size={size}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationAlignment: Story = {
+  render: function Render() {
+    return (
+      <EuiText>
+        <p>
+          Icon tip with the default alignment{' '}
+          <EuiIconTip aria-label="Default help" content="Default" size="l" />
+        </p>
+        <p>
+          Icon tip aligned to the top{' '}
+          <EuiIconTip
+            aria-label="Aligned help"
+            content="Aligned"
+            iconProps={{ className: 'eui-alignTop' }}
+            size="l"
+          />
+        </p>
+      </EuiText>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

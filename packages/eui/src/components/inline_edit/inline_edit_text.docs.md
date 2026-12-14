@@ -20,11 +20,15 @@ docs_path: inline-edit-text
 
 `onSave` gets the edited value when the user saves. It does not fire on cancel.
 
-Return `false` from `onSave`, or a promise that resolves to `false`, to stay in edit mode. Return `true` or nothing to go back to read mode.
+Return `false` from `onSave`, or a promise that resolves to `false`, to stay in edit mode. Return `true` or nothing to go back to read mode. The example below validates the text on save and shows the error in `formRowProps.error`.
+
+<!-- eui-story id="forms-euiinlineedittext--documentation-validation" label="EuiInlineEditText validation" height="68" -->
 
 ### Controlled value
 
 For a controlled value, pass `value`, `onChange` and `onCancel`. `onCancel` resets `value` to the previous text.
+
+<!-- eui-story id="forms-euiinlineedittext--documentation-controlled" label="EuiInlineEditText controlled" height="68" -->
 
 ### Edit state
 

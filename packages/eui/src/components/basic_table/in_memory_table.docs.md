@@ -32,7 +32,9 @@ Set `search={true}` to add a search bar. Pass `EuiSearchBarProps` to configure i
 
 ### Selection
 
-Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection. Use `selection.selected` with `selection.onSelectionChange` for controlled selection.
+Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection. Use `selection.selected` with `selection.onSelectionChange` for controlled selection. The example below uses controlled selection.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="331" -->
 
 ### Empty state and extra content
 
@@ -46,7 +48,11 @@ Set `tableCaption`. It labels the table and its pagination bar.
 
 ### Column names
 
-Keep column `name` values stable. Sorting finds the column by `name`. Define JSX names outside `render` or memoize them with `useMemo`.
+Keep column `name` values stable. Sorting finds the column by `name`.
+
+:::{warning} Column names must be referentially stable
+The table relies on referential equality of a column's `name` when sorting. This applies to JSX nodes. Define JSX names outside `render` or memoize them with `useMemo`. Otherwise, sorting and other in-memory comparisons break.
+:::
 
 ### Page state
 

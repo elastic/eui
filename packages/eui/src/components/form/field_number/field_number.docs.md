@@ -24,6 +24,8 @@ Wrap it in `EuiFormRow` for a label, help text and error text. `EuiFormRow` sets
 
 With `min`, `max` or `step`, the field shows an invalid state for a number outside the range or not a multiple of `step`. The browser shows the native message as a tooltip on hover.
 
+<!-- eui-story id="forms-euifieldnumber--documentation-validation" label="EuiFieldNumber validation" height="68" -->
+
 ### Validation
 
 Use `isInvalid` for error styles. Use `isLoading` while validating.

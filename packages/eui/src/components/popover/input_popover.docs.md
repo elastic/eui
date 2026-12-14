@@ -20,6 +20,10 @@ Add key handlers that fit your input type. A text input can open the popover on 
 
 The popover keeps a natural tab order.
 
+:::{note}
+Popovers must not open on hover or focus events.
+:::
+
 ## API
 
 <!-- eui-api definitions="EuiInputPopover:popover/input_popover" -->

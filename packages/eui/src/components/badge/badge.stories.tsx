@@ -65,6 +65,22 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationBothClickHandlers: Story = {
+  render: (_args: EuiBadgeProps) => (
+    <EuiBadge
+      iconOnClick={action('iconOnClick')}
+      iconOnClickAriaLabel="Remove production"
+      iconSide="right"
+      iconType="cross"
+      onClick={action('onClick')}
+      onClickAriaLabel="Open production"
+    >
+      Production
+    </EuiBadge>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const CustomColors: Story = {
   parameters: {
     controls: {

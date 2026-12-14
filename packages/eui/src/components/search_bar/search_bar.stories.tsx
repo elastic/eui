@@ -6,11 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { EuiButton } from '../button';
+import { EuiFormErrorText } from '../form';
+import { EuiSpacer } from '../spacer';
+import { useGeneratedHtmlId } from '../../services';
 import { EuiSearchBar, EuiSearchBarProps } from './search_bar';
 
 const tags = [
@@ -196,5 +199,34 @@ export const Documentation: Story = {
       onChange={() => {}}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationValidation: Story = {
+  render: function Render(_args: EuiSearchBarProps) {
+    const [error, setError] = useState<Error | null>(null);
+    const errorId = useGeneratedHtmlId();
+
+    return (
+      <>
+        <EuiSearchBar
+          box={{
+            placeholder: 'Type an invalid query like "tag:value OR"',
+            'aria-describedby': error ? errorId : undefined,
+          }}
+          onChange={({ error }) => setError(error)}
+          showErrorTooltip={false}
+        />
+        {error && (
+          <>
+            <EuiSpacer size="s" />
+            <EuiFormErrorText id={errorId}>
+              {`Invalid search: ${error.message}`}
+            </EuiFormErrorText>
+          </>
+        )}
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

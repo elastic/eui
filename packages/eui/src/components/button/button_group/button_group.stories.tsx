@@ -146,6 +146,26 @@ export const Documentation: StoryObj<EuiButtonGroupChildrenProps> = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationSelection: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: function Render(_args: EuiButtonGroupChildrenProps) {
+    const [idSelected, setIdSelected] = useState('grid');
+
+    return (
+      <EuiButtonGroup
+        legend="View"
+        variant="selection"
+        idSelected={idSelected}
+        onChange={(id) => setIdSelected(id)}
+      >
+        <EuiButton id="grid">Grid</EuiButton>
+        <EuiButton id="list">List</EuiButton>
+        <EuiButton id="table">Table</EuiButton>
+      </EuiButtonGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithTooltips: Story = {
   parameters: {
     vrt: {

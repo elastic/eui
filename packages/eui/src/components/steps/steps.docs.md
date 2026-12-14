@@ -18,7 +18,9 @@ docs_path: steps
 
 ### Steps
 
-Pass `steps`: an array of objects with a `title` and `children`. Wrap nested steps, such as an `<ol>`, in `EuiSubSteps`.
+Pass `steps`: an array of objects with a `title` and `children`. Wrap nested steps, such as an `<ol>`, in `EuiSubSteps`. The example below nests a list of steps in the first step.
+
+<!-- eui-story id="navigation-euisteps-euisteps--documentation-sub-steps" label="EuiSteps nested" height="352" -->
 
 ### Numbering
 

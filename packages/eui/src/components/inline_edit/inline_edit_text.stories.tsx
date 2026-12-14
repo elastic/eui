@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiInlineEditText, EuiInlineEditTextProps } from './inline_edit_text';
@@ -58,5 +58,59 @@ export const Documentation: Story = {
       startWithEditOpen={startWithEditOpen}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationValidation: Story = {
+  render: function Render(_args: EuiInlineEditTextProps) {
+    const [errors, setErrors] = useState<string[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+
+    return (
+      <EuiInlineEditText
+        defaultValue="Hello World!"
+        editModeProps={{ formRowProps: { error: errors } }}
+        inputAriaLabel="Edit text inline with validation"
+        isInvalid={errors.length > 0}
+        isLoading={isLoading}
+        onSave={async (value) => {
+          if (!value) {
+            setErrors(['Enter some text.']);
+            return false;
+          }
+          if (value.length > 20) {
+            setErrors(['Use 20 characters or fewer.']);
+            return false;
+          }
+
+          setErrors([]);
+          setIsLoading(true);
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          setIsLoading(false);
+          return true;
+        }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationControlled: Story = {
+  render: function Render(_args: EuiInlineEditTextProps) {
+    const [value, setValue] = useState('Hello World!');
+
+    return (
+      <EuiInlineEditText
+        inputAriaLabel="Edit text inline"
+        onCancel={(previousValue) => setValue(previousValue)}
+        onChange={(event) => {
+          if (event.target instanceof HTMLInputElement) {
+            setValue(event.target.value);
+          }
+        }}
+        value={value}
+      />
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

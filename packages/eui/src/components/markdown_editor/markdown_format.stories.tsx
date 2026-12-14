@@ -89,6 +89,19 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationLinks: Story = {
+  render: function Render() {
+    return (
+      <EuiMarkdownFormat>
+        {
+          '**Links starting with https:, http:, mailto: and / render:**\n\n* [EUI on GitHub](https://github.com/elastic/eui)\n* [Email us](mailto:someone@elastic.co)\n* [Home](/)\n\n**Other links stay as their markdown source:**\n\n* [FTP link](ftp://elastic.co)'
+        }
+      </EuiMarkdownFormat>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   args: {

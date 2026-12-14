@@ -22,7 +22,11 @@ docs_path: date-picker
 
 ### Formatting
 
-Set `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes any `moment()` notation. Bundlers without dynamic `require` must import the locale, for example `import 'moment/locale/zh-cn'`.
+Set `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes any `moment()` notation.
+
+:::{warning}
+Moment loads locales on demand. Bundlers without dynamic `require` must import the locale, for example `import 'moment/locale/zh-cn'`.
+:::
 
 ### Limiting choices
 
@@ -34,7 +38,9 @@ Limit choices with `minDate`, `maxDate`, `minTime`, `maxTime`, `excludeDates`, `
 
 ### Inline calendar and custom input
 
-`inline` shows the calendar in the page instead of a popover. Use `shadow={false}` to remove the inline shadow. Pass `customInput` to replace the input.
+`inline` shows the calendar in the page instead of a popover. Use `shadow={false}` to remove the inline shadow. Pass `customInput` to replace the input. The example below shows the inline calendar.
+
+<!-- eui-story id="forms-euidatepicker--documentation-inline" label="EuiDatePicker inline" height="296" -->
 
 ### Class names
 

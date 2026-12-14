@@ -26,7 +26,13 @@ Use `iconType` with `iconSide` to add an icon on the left (default) or right. Us
 
 Use `onClick` with `onClickAriaLabel` to make the badge a button. Use `href` to render a link.
 
-With both `onClick` and `iconOnClick`, the badge avoids nested buttons. Extra props go on the main `button` tag.
+:::{note} `onClick` with `iconOnClick`
+With both `onClick` and `iconOnClick`, `EuiBadge` avoids nested button tags by changing its contents. Props that are not explicit to `EuiBadge` always go on the main `button` tag, which may sit inside the outer tag.
+:::
+
+The example below has both handlers.
+
+<!-- eui-story id="display-euibadge-euibadge--documentation-both-click-handlers" label="EuiBadge both click handlers" height="48" -->
 
 ### Disabled state
 

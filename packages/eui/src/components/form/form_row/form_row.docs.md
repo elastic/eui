@@ -20,7 +20,9 @@ The default `display` is `row`. Use `columnCompressed` for a compact, horizontal
 
 Pass `label` for the visible label. Use `helpText` for hints and `error` for messages. Set `isInvalid` to show the error. Use `labelAppend` to add content next to the label, such as a link.
 
-`EuiFormRow` builds related ids from its own `id` and passes the `id` to the child control.
+:::{warning} EuiFormRow controls the child `id`
+`EuiFormRow` composes related ids for the associated labels and help texts based on the `id` passed on `EuiFormRow`, and passes it down to the child form element.
+:::
 
 ### Disabled and labelled children
 
@@ -32,13 +34,19 @@ Use `hasEmptyLabelSpace` on a row without a label, such as a button next to labe
 
 Controls max out at `400px` wide. Set `fullWidth` on the row and the control to fill the container. Use it rarely. Set the width on the `EuiFlexItem`, not on the input.
 
+<!-- eui-story id="forms-euiform-euiformrow--documentation-full-width" label="EuiFormRow full width" height="108" -->
+
 ### Inline forms
 
 For inline forms, place rows in `EuiFlexGroup` items. Set `grow={false}` on items that should collapse.
 
+<!-- eui-story id="forms-euiform-euiformrow--documentation-inline" label="EuiFormRow inline" height="240" -->
+
 ## Guidelines
 
-Always pass `label` when you can. Without it, set `aria-label` on the control, or `aria-labelledby` with the id of an external label.
+:::{accessibility} Accessibility requirement
+Whenever possible, pass a `label` to `EuiFormRow`. If not using the `label` prop, you must instead apply an `aria-label` directly to the wrapped form control, or an `aria-labelledby` with the text node ID of an external label.
+:::
 
 ## API
 

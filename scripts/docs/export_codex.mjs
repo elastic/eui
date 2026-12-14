@@ -28,6 +28,30 @@ const attributes = (source) =>
     ])
   );
 
+const DIRECTIVE = /^:::\{(\w+)\}(.*)$/gm;
+// docs-builder names on the left, Docusaurus admonition types on the right
+const WEBSITE_ADMONITIONS = {
+  note: 'note',
+  tip: 'tip',
+  warning: 'warning',
+  important: 'danger',
+  accessibility: 'accessibility',
+};
+
+/** `:::{warning} Title` is what docs-builder reads, so the page is written that way. */
+const toWebsiteAdmonitions = (body) =>
+  body.replace(
+    DIRECTIVE,
+    (match, type, title) => `:::${WEBSITE_ADMONITIONS[type] ?? type}${title}`
+  );
+
+/** docs-builder has no accessibility directive, so it becomes a titled note. */
+const toDocsBuilderAdmonitions = (body) =>
+  body.replace(
+    /^:::\{accessibility\}(.*)$/gm,
+    (match, title) => `:::{note}${title.trim() ? title : ' Accessibility'}`
+  );
+
 const fence = (code) => `\`\`\`tsx\n${code}\n\`\`\``;
 
 export const discoverDocs = (repoRoot) => {
@@ -109,7 +133,7 @@ navigation_title: "${metadata.title}"
 
 ${NOTICE}
 
-${body
+${toDocsBuilderAdmonitions(body)
   .replace(STORY_MARKER, (_, source) => {
     const { id, label } = attributes(source);
     const storyUrl = `${SITE_URL}/storybook/index.html?path=/story/${encodeURIComponent(
@@ -167,7 +191,7 @@ export const toWebsiteMdx = (
     .match(API_MARKER)?.[0]
     .match(/definitions="([^"]+)"/)?.[1];
   const firstDefinition = firstApi && parseDefinitions(firstApi)[0];
-  const page = body
+  const page = toWebsiteAdmonitions(body)
     .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
     .replace(STORY_MARKER, (_, source) => {
       const { id, label, height = 120, controls = '' } = attributes(source);

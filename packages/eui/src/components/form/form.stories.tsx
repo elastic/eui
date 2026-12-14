@@ -77,3 +77,16 @@ export const Documentation: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationValidation: Story = {
+  render: function Render() {
+    return (
+      <EuiForm component="form" error={['Fix the errors below.']} isInvalid>
+        <EuiFormRow error={['Name is required.']} isInvalid label="Name">
+          <EuiFieldText isInvalid name="name" />
+        </EuiFormRow>
+      </EuiForm>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

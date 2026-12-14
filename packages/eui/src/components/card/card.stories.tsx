@@ -11,6 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { BACKGROUND_COLORS } from '../../global_styling';
+import { EuiButtonEmpty } from '../button';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiIcon } from '../icon';
 
 import { EuiCard, EuiCardProps } from './card';
@@ -89,5 +91,75 @@ export const Documentation: Story = {
       title="Elastic"
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationImages: Story = {
+  render: function Render() {
+    return (
+      <EuiFlexGroup gutterSize="l">
+        <EuiFlexItem>
+          <EuiCard
+            textAlign="left"
+            image="https://picsum.photos/400/200"
+            title="Elastic in Water"
+            description="Example of a card's description. Stick to one or two sentences."
+          />
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiCard
+            textAlign="left"
+            image={
+              <div>
+                <img src="https://picsum.photos/id/13/400/200" alt="Nature" />
+              </div>
+            }
+            title="Elastic in Nature"
+            description="Example of a card's description. Stick to one or two sentences."
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSelectable: Story = {
+  render: function Render() {
+    const [selectedId, setSelectedId] = useState('sketch');
+
+    const cards = [
+      { id: 'sketch', title: 'Sketch', icon: 'logoSketch' },
+      { id: 'google', title: 'Google', icon: 'logoGCP' },
+    ];
+
+    return (
+      <EuiFlexGroup gutterSize="l">
+        {cards.map(({ id, title, icon }) => (
+          <EuiFlexItem key={id}>
+            <EuiCard
+              icon={<EuiIcon size="xxl" type={icon} aria-hidden={true} />}
+              title={title}
+              description="Example of a short card description."
+              footer={
+                <EuiButtonEmpty
+                  iconType="info"
+                  size="xs"
+                  onClick={(e: React.MouseEvent) => e.stopPropagation()}
+                  aria-label={`See more details about ${title}`}
+                >
+                  More details
+                </EuiButtonEmpty>
+              }
+              selectable={{
+                onClick: () => setSelectedId(id),
+                isSelected: selectedId === id,
+              }}
+            />
+          </EuiFlexItem>
+        ))}
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

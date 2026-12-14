@@ -18,7 +18,11 @@ Set `width` and `height` to the ratio, for example `16` and `9`. Set `maxWidth` 
 
 ### Child elements
 
-Pass a single child element. Some embeds don't support aspect ratio sizing. It works with ones that do, like YouTube.
+Pass a single child element.
+
+:::{warning}
+Some embeds don't support aspect ratio sizing. This component only works with embeds that do, like YouTube.
+:::
 
 ## Guidelines
 

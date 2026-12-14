@@ -85,6 +85,19 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationDisabled: Story = {
+  render: function Render() {
+    return (
+      <EuiToolTip content="Fill in all required fields to save">
+        <EuiButton hasAriaDisabled isDisabled>
+          Save
+        </EuiButton>
+      </EuiToolTip>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const Disabled: Story = {
   render: () => (
     <EuiFlexGroup alignItems="center" gutterSize="m">

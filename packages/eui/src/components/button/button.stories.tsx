@@ -71,6 +71,26 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationAriaDisabled: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill isDisabled>
+            Natively disabled
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill hasAriaDisabled isDisabled>
+            With hasAriaDisabled
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 /* VRT only */
 
 export const KitchenSink: Story = {

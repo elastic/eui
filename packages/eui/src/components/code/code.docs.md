@@ -16,6 +16,12 @@ docs_path: code
 
 ## Usage
 
+### Inside text
+
+Use `EuiCode` in a paragraph, next to other text. The example below shows it in context.
+
+<!-- eui-story id="editors-syntax-euicode--documentation-in-text" label="EuiCode in text" height="88" -->
+
 ### Syntax highlighting
 
 Set `language` to highlight syntax. Leave it out for formatted, non-highlighted code.
@@ -30,7 +36,9 @@ Set `transparentBackground` to remove the background.
 
 ### Read-only code
 
-`EuiCode` and `EuiCodeBlock` render static code in read-only contexts. For editing, or for long output such as API JSON, use a Monaco editor. In Kibana, use `CodeEditor`.
+:::{tip}
+`EuiCode` and `EuiCodeBlock` are intended to render static code in read-only contexts. If you need to edit, or want to print long code such as API JSON, use a Monaco editor. In Kibana, use `CodeEditor`.
+:::
 
 ## API
 

@@ -12,7 +12,9 @@ docs_path: page
 
 ## Types
 
+:::{tip}
 `EuiPageTemplate` builds these configurations for you. See the [page template](/docs/components/page-template/).
+:::
 
 ## Usage
 
@@ -26,7 +28,9 @@ docs_path: page
 
 ### Children
 
-Wrap page contents in `EuiPageBody`. Add `EuiPageSidebar` as a sibling of the body.
+Wrap page contents in `EuiPageBody`. Add `EuiPageSidebar` as a sibling of the body. The example below shows this layout.
+
+<!-- eui-story id="layout-euipage-euipage--documentation-sidebar" label="EuiPage nested" height="164" -->
 
 ## Guidelines
 

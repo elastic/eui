@@ -6,8 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { useGeneratedHtmlId } from '../../../services';
+import { EuiFormFieldset, EuiRadioGroup } from '../../form';
+import { EuiSpacer } from '../../spacer';
 
 import { EuiCheckableCard, EuiCheckableCardProps } from './checkable_card';
 
@@ -128,6 +132,55 @@ export const Documentation: Story = {
       value="checkbox1"
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationChildren: Story = {
+  render: function Render() {
+    const [radio, setRadio] = useState('basic');
+    const [nestedRadio, setNestedRadio] = useState('nestedRadio1');
+    const radioGroupId = useGeneratedHtmlId({ prefix: 'radioGroup' });
+    const nestedRadioGroupId = useGeneratedHtmlId({
+      prefix: 'nestedRadioGroup',
+    });
+    const basicId = useGeneratedHtmlId({ prefix: 'checkableCard' });
+    const customId = useGeneratedHtmlId({ prefix: 'checkableCard' });
+
+    const nestedOptions = [
+      { id: 'nestedRadio1', label: 'Nested option one' },
+      { id: 'nestedRadio2', label: 'Nested option two' },
+    ];
+
+    return (
+      <EuiFormFieldset legend={{ children: 'Plan' }}>
+        <EuiCheckableCard
+          id={basicId}
+          label="Basic"
+          name={radioGroupId}
+          value="basic"
+          checked={radio === 'basic'}
+          onChange={() => setRadio('basic')}
+        />
+        <EuiSpacer size="m" />
+        <EuiCheckableCard
+          id={customId}
+          label="Custom"
+          name={radioGroupId}
+          value="custom"
+          checked={radio === 'custom'}
+          onChange={() => setRadio('custom')}
+        >
+          <EuiRadioGroup
+            name={nestedRadioGroupId}
+            options={nestedOptions}
+            idSelected={nestedRadio}
+            onChange={(id) => setNestedRadio(id)}
+            disabled={radio !== 'custom'}
+          />
+        </EuiCheckableCard>
+      </EuiFormFieldset>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };
 

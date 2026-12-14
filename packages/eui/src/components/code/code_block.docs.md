@@ -32,6 +32,10 @@ Set `overflowHeight` to scroll long content. It also adds a full screen mode.
 
 Use `overflowHeight="100%"` to fill a parent, for example a flyout. The parent must also be `height: 100%`.
 
+The example below scrolls after 150px.
+
+<!-- eui-story id="editors-syntax-euicodeblock--documentation-scrolling" label="EuiCodeBlock scrolling" height="178" -->
+
 ### Whitespace
 
 `whiteSpace` defaults to `pre-wrap`. Use `pre` to wrap only at line breaks in the content.
@@ -43,6 +47,10 @@ Set `lineNumbers` to show line numbers. Pass an object for more options:
 - `start`: number of the first line. Defaults to `1`.
 - `highlight`: lines or ranges to highlight, as a comma-separated string, for example `"32, 34-37"`.
 - `annotations`: object of line numbers and strings or React nodes. Shows an icon that opens a popover.
+
+The example below uses all three options.
+
+<!-- eui-story id="editors-syntax-euicodeblock--documentation-line-numbers" label="EuiCodeBlock line numbers" height="240" -->
 
 ### Large blocks
 

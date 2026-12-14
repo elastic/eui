@@ -17,6 +17,7 @@ import {
 import { within } from '../../../.storybook/test';
 import { playDecorator } from '../../../.storybook/vrt';
 import { EuiButton } from '../button';
+import { EuiFieldText } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiText } from '../text';
 
@@ -166,6 +167,54 @@ export const HighContrastMode: Story = {
     initialFocus: '#focus',
   },
   render: (args) => <StatefulPopover {...args} />,
+};
+
+export const DocumentationFooter: Story = {
+  render: function Render(_args: EuiPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        aria-label="Example popover"
+        button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+        closePopover={() => setIsOpen(false)}
+        isOpen={isOpen}
+      >
+        <EuiPopoverTitle>Popover title</EuiPopoverTitle>
+        <EuiText style={{ width: 240 }}>
+          <p>Popover content</p>
+        </EuiText>
+        <EuiPopoverFooter>
+          <EuiText size="xs">Footer caption</EuiText>
+        </EuiPopoverFooter>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationInitialFocus: Story = {
+  render: function Render(_args: EuiPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        aria-label="Example popover"
+        button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+        closePopover={() => setIsOpen(false)}
+        initialFocus="#popover-search-field"
+        isOpen={isOpen}
+      >
+        <EuiFieldText
+          aria-label="Search"
+          id="popover-search-field"
+          placeholder="Search"
+          style={{ width: 240 }}
+        />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const Documentation: Story = {

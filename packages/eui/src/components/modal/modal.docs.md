@@ -6,7 +6,11 @@ docs_path: modal
 
 # Modal
 
-`EuiModal` interrupts the current task and blocks the content below it with an overlay mask. Use it for a short, focused task or a decision. For complex or long tasks, use a flyout.
+`EuiModal` interrupts the current task and blocks the content below it with an overlay mask. Use it for a short, focused task or a decision.
+
+:::{tip} Modal vs flyout
+If your modal content is complex or takes a long time to complete, consider using an [EuiFlyout](/docs/components/flyout/) instead.
+:::
 
 <!-- eui-story id="layout-euimodal-euimodal--documentation" label="EuiModal" height="400" controls="maxWidth" -->
 
@@ -22,17 +26,25 @@ Nest `EuiModalHeader` (with `EuiModalHeaderTitle`), `EuiModalBody` and `EuiModal
 
 ### Accessibility
 
-Set `aria-labelledby` to the id of `EuiModalHeaderTitle` so screen readers announce the modal. Use `role="alertdialog"` for modals that confirm destructive actions or need immediate attention.
+:::{accessibility} Accessibility requirement
+Set `aria-labelledby` to the id of `EuiModalHeaderTitle` so screen readers announce the modal.
+:::
+
+Use `role="alertdialog"` for modals that confirm destructive actions or need immediate attention.
 
 ### Focus
 
 Focus moves into the modal on open, stays trapped, and returns to the trigger on close. Use `initialFocus` to pick the first focused element.
 
-If the trigger is removed before the modal closes, return focus yourself with `focusTrapProps.returnFocus`.
+:::{warning} Manually return focus when the trigger element is removed
+If the trigger element is removed from the DOM before the modal closes, focus will be "lost" to the document body. In this case, manually return focus to an appropriate element using `focusTrapProps.returnFocus`.
+:::
 
 ### Forms
 
-For a form, wrap only the content of `EuiModalBody` in `<form>`. Set the `form` prop of the submit button in `EuiModalFooter` to the form `id`.
+For a form, wrap only the content of `EuiModalBody` in `<form>`. Set the `form` prop of the submit button in `EuiModalFooter` to the form `id`. The example below shows this setup.
+
+<!-- eui-story id="layout-euimodal-euimodal--documentation-form" label="EuiModal nested" height="400" -->
 
 ### Size
 

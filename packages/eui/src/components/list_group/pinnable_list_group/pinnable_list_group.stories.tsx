@@ -6,12 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import {
   EuiPinnableListGroup,
+  EuiPinnableListGroupItemProps,
   EuiPinnableListGroupProps,
 } from './pinnable_list_group';
 
@@ -57,5 +58,30 @@ export const Documentation: Story = {
       onPinClick={() => {}}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationPinning: Story = {
+  render: function Render() {
+    const [listItems, setListItems] = useState([
+      { id: '1', label: 'Dashboard', pinned: true },
+      { id: '2', label: 'Discover', pinned: false },
+      { id: '3', label: 'Maps', pinned: false },
+    ]);
+
+    const onPinClick = (item: EuiPinnableListGroupItemProps) => {
+      setListItems((items) =>
+        items.map((listItem) =>
+          listItem.id === item.id
+            ? { ...listItem, pinned: !listItem.pinned }
+            : listItem
+        )
+      );
+    };
+
+    return (
+      <EuiPinnableListGroup listItems={listItems} onPinClick={onPinClick} />
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

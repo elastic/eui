@@ -18,6 +18,7 @@ import {
   EuiButton,
   EuiCollapsibleNav,
   EuiCollapsibleNavGroup,
+  EuiFlexGroup,
   EuiFlexItem,
   EuiFlyout,
   EuiFlyoutBody,
@@ -79,6 +80,48 @@ export const Documentation: Story = {
       ]}
       theme={theme}
     />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationStacked: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiFlexGroup direction="column" gutterSize="none">
+      <EuiFlexItem grow={false}>
+        <EuiHeader
+          theme="dark"
+          sections={[
+            {
+              items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+            },
+            {
+              items: [
+                <EuiHeaderSectionItemButton aria-label="Account menu">
+                  <EuiAvatar name="John Username" size="s" />
+                </EuiHeaderSectionItemButton>,
+              ],
+            },
+          ]}
+        />
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiHeader
+          sections={[
+            {
+              items: [
+                <EuiHeaderSectionItemButton aria-label="Space menu">
+                  <EuiAvatar type="space" name="Default Space" size="s" />
+                </EuiHeaderSectionItemButton>,
+              ],
+              breadcrumbs: [
+                { text: 'Management', href: '#' },
+                { text: 'Users' },
+              ],
+            },
+          ]}
+        />
+      </EuiFlexItem>
+    </EuiFlexGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

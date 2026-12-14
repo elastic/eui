@@ -113,6 +113,66 @@ const [visibleColumns, setVisibleColumns] = useState(
   render: () => <DocumentationGrid />,
 };
 
+export const DocumentationInMemory: Story = {
+  render: function Render(_args: EuiDataGridProps) {
+    const columns = [{ id: 'name' }, { id: 'amount' }];
+    const data: Array<Record<string, string | number>> = [
+      { name: 'Ada Lovelace', amount: 1200 },
+      { name: 'Grace Hopper', amount: 950 },
+      { name: 'Alan Turing', amount: 1480 },
+    ];
+    const [visibleColumns, setVisibleColumns] = useState(
+      columns.map(({ id }) => id)
+    );
+    const [sortingColumns, setSortingColumns] = useState<
+      Array<{ id: string; direction: 'asc' | 'desc' }>
+    >([]);
+
+    return (
+      <EuiDataGrid
+        aria-label="Payments"
+        columns={columns}
+        columnVisibility={{ visibleColumns, setVisibleColumns }}
+        inMemory={{ level: 'sorting' }}
+        renderCellValue={({ rowIndex, columnId }) => data[rowIndex][columnId]}
+        rowCount={data.length}
+        sorting={{ columns: sortingColumns, onSort: setSortingColumns }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationCellPopover: Story = {
+  render: function Render(_args: EuiDataGridProps) {
+    const columns = [{ id: 'name' }, { id: 'bio', initialWidth: 300 }];
+    const data: Array<Record<string, string>> = [
+      {
+        name: 'Ada Lovelace',
+        bio: 'Ada Lovelace wrote the first published algorithm intended for a machine. She worked with Charles Babbage on the Analytical Engine in the 1830s and 1840s.',
+      },
+      {
+        name: 'Grace Hopper',
+        bio: 'Grace Hopper led the team that developed COBOL. She also popularized the idea of machine-independent programming languages.',
+      },
+    ];
+    const [visibleColumns, setVisibleColumns] = useState(
+      columns.map(({ id }) => id)
+    );
+
+    return (
+      <EuiDataGrid
+        aria-label="People"
+        columns={columns}
+        columnVisibility={{ visibleColumns, setVisibleColumns }}
+        renderCellValue={({ rowIndex, columnId }) => data[rowIndex][columnId]}
+        rowCount={data.length}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const Virtualization: Story = {
   parameters: {
     controls: { include: ['width', 'height', 'virtualizationOptions'] },

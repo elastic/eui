@@ -13,10 +13,12 @@ import {
   disableStorybookControls,
   enableFunctionToggleControls,
 } from '../../../.storybook/utils';
-import { EuiFlexGroup } from '../flex';
-import { EuiButton, EuiButtonIcon } from '../button';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiButton, EuiButtonEmpty, EuiButtonIcon } from '../button';
+import { EuiFieldText } from '../form/field_text';
 import { popoverAnchorPosition } from '../popover/popover';
 import { EuiTourStep, EuiTourStepProps } from './tour_step';
+import { useEuiTour } from './useEuiTour';
 
 const meta: Meta<EuiTourStepProps> = {
   title: 'Display/EuiTour/EuiTourStep',
@@ -94,5 +96,70 @@ export const Documentation: Story = {
       <EuiButton>Target element</EuiButton>
     </EuiTourStep>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationHook: Story = {
+  render: function Render() {
+    const [[stepOne, stepTwo], actions] = useEuiTour(
+      [
+        {
+          anchor: '#tour-query',
+          anchorPosition: 'rightUp',
+          content: 'Type a query. It runs against the sample data.',
+          onFinish: () => {},
+          step: 1,
+          stepsTotal: 2,
+          title: 'Write a query',
+        },
+        {
+          anchor: '#tour-save',
+          anchorPosition: 'rightUp',
+          content: 'Save the query to keep your changes.',
+          onFinish: () => {},
+          step: 2,
+          stepsTotal: 2,
+          title: 'Save',
+        },
+      ],
+      {
+        currentTourStep: 1,
+        isTourActive: false,
+        tourPopoverWidth: 360,
+        tourSubtitle: 'Demo tour',
+      }
+    );
+
+    return (
+      <EuiFlexGroup direction="column" alignItems="flexStart">
+        <EuiFlexItem grow={false}>
+          <EuiButtonEmpty iconType="refresh" onClick={actions.resetTour}>
+            Begin tour
+          </EuiButtonEmpty>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiFieldText
+            id="tour-query"
+            aria-label="Query"
+            placeholder="Query"
+          />
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton id="tour-save" fill size="s">
+            Save
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiTourStep
+          {...stepOne}
+          footerAction={
+            <EuiButtonEmpty size="xs" onClick={actions.incrementStep}>
+              Next
+            </EuiButtonEmpty>
+          }
+        />
+        <EuiTourStep {...stepTwo} />
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

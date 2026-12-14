@@ -97,6 +97,43 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationState: Story = {
+  render: function Render() {
+    const [toasts, setToasts] = useState<Toast[]>([]);
+    const [toastCount, setToastCount] = useState(0);
+
+    const addToast = () => {
+      setToasts((prevToasts) => [
+        ...prevToasts,
+        {
+          id: `toast-${toastCount}`,
+          title: `Report ${toastCount + 1} created`,
+          color: 'success',
+          text: 'Your export has finished processing.',
+        },
+      ]);
+      setToastCount(toastCount + 1);
+    };
+
+    return (
+      <>
+        <EuiButton onClick={addToast}>Add toast</EuiButton>
+        <EuiGlobalToastList
+          dismissToast={(toast) =>
+            setToasts((prevToasts) =>
+              prevToasts.filter((prevToast) => prevToast.id !== toast.id)
+            )
+          }
+          onClearAllToasts={() => setToasts([])}
+          toastLifeTimeMs={600000}
+          toasts={toasts}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 let toastId = 0;
 
 const StatefulGlobalToastList = ({

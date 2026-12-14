@@ -18,7 +18,9 @@ It accepts all `EuiToolTip` props, plus `type`, `size`, `color` and `iconProps` 
 
 ### Aligning with text
 
-Use an `iconProps` position utility class, such as `eui-alignTop`, to align the icon with text.
+Use an `iconProps` position utility class, such as `eui-alignTop`, to align the icon with text. The example below shows both.
+
+<!-- eui-story id="display-euiicontip--documentation-alignment" label="EuiIconTip alignment" height="120" -->
 
 ## Guidelines
 

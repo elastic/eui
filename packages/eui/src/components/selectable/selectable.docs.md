@@ -22,13 +22,21 @@ Pass `options` and an `onChange` handler that receives the updated options. Use 
 
 Selection is stored in `option.checked`. Selected options use `'on'`. The other values are `'off'`, `undefined` and `'mixed'`. Only your app can set `'mixed'`, which shows an indeterminate state. Users can't cycle back to it.
 
+:::{tip} Selected options are based on the checked = on property
+`'on'` is the default for selected options when `allowExclusions` is `false`.
+:::
+
 Use `singleSelection` for one option. `true` allows zero or one selected option. `"always"` requires one.
 
 Use `allowExclusions` to cycle options through on, off and unselected.
 
 ### Search
 
-Add `searchable` to show a search field. Pass `searchProps` to configure it. Search matches `option.label`, or `option.searchableLabel` when set.
+Add `searchable` to show a search field. Pass `searchProps` to configure it.
+
+:::{tip} Search is a string match
+The search is performed as a string match against `option.label`, unless a separate `option.searchableLabel` is provided.
+:::
 
 Use `optionMatcher` for custom matching. It must return `true` for options to show.
 
@@ -40,7 +48,9 @@ Pass `loadingMessage`, `emptyMessage`, `errorMessage` or `noMatchesMessage` to c
 
 Set `option.isGroupLabel` to render an option as a group header. Use `option.prepend` and `option.append` for nodes around the label. They are not searchable.
 
-Use `renderOption` for custom option content. Put custom data in `option.data`.
+Use `renderOption` for custom option content. Put custom data in `option.data`. The example below shows a badge with the country code from `option.data`.
+
+<!-- eui-story id="forms-euiselectable--documentation-custom-content" label="EuiSelectable custom content" height="156" -->
 
 ### Tooltips
 
@@ -48,7 +58,9 @@ Use `option.toolTipContent` and `option.toolTipProps` for tooltips. On a disable
 
 ## Guidelines
 
-Don't use it for primary navigation. It can build navigational popover menus, such as the spaces menu in the header.
+:::{warning} It's not intended for primary navigation
+**EuiSelectable** is not intended for [primary navigation](/docs/components/list-group/). It can build navigational popover menus, such as the spaces menu in the [header](/docs/components/header/).
+:::
 
 ### Size
 

@@ -38,7 +38,11 @@ Set `aria-controls` to the ID of the paged content. The content is focused when 
 
 ### Labels and results
 
-Give each pagination set a descriptive `aria-label`. Show the total result count. If the total is unknown, say what is shown, such as "Showing first 100 results".
+:::{accessibility}
+Give each pagination set a descriptive `aria-label`.
+:::
+
+Show the total result count. If the total is unknown, say what is shown, such as "Showing first 100 results".
 
 ### Search and filters
 

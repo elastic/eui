@@ -36,6 +36,10 @@ Set `color` on the group to color all items. An item with its own `color` keeps 
 
 In small containers, use `showToolTips` and `wrapText` to handle truncated labels. The tooltip shows the `label` by default. Use `toolTipText` or `toolTipProps` on an item to change it.
 
+The example below shows a narrow list. Hover a truncated label to read the full text.
+
+<!-- eui-story id="display-euilistgroup-euilistgroup--documentation-truncated" label="EuiListGroup truncated labels" height="92" -->
+
 ## Guidelines
 
 ### Accessibility

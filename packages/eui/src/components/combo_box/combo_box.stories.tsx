@@ -6,7 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React, { ReactElement, useCallback, useEffect, useState } from 'react';
+import React, {
+  ReactElement,
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+} from 'react';
 import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, waitFor, expect } from 'storybook/test';
@@ -177,6 +183,128 @@ export const WithOnCreateOption: Story = {
     selectedOptions: [],
   },
   render: (args) => <StatefulComboBox {...args} onCreateOption={() => {}} />,
+};
+
+export const DocumentationCustomValues: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      { label: 'Kibana' },
+      { label: 'Elasticsearch' },
+      { label: 'Logstash' },
+    ];
+
+    const onCreateOption = (searchValue: string) => {
+      setSelectedOptions([...selectedOptions, { label: searchValue }]);
+    };
+
+    return (
+      <EuiFormRow
+        label="Tags"
+        helpText="Type a value and press Enter to add it."
+      >
+        <EuiComboBox
+          placeholder="Choose or add tags"
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          onCreateOption={onCreateOption}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationAsync: Story = {
+  render: function Render() {
+    const allOptions = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+      { label: 'Hyperion' },
+    ];
+    const [options, setOptions] = useState<EuiComboBoxOptionOption[]>([]);
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+    const onSearchChange = (searchValue: string) => {
+      clearTimeout(timeoutRef.current);
+      setIsLoading(true);
+      timeoutRef.current = setTimeout(() => {
+        // Simulates a server request
+        setIsLoading(false);
+        setOptions(
+          allOptions.filter((option) =>
+            option.label.toLowerCase().includes(searchValue.toLowerCase())
+          )
+        );
+      }, 800);
+    };
+
+    return (
+      <EuiComboBox
+        aria-label="Search moons"
+        placeholder="Search moons"
+        async
+        options={options}
+        selectedOptions={selectedOptions}
+        isLoading={isLoading}
+        onChange={setSelectedOptions}
+        onSearchChange={onSearchChange}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationGroups: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      {
+        label: 'Colors',
+        options: [
+          { label: 'Red' },
+          { label: 'Blue' },
+          { label: 'Yellow' },
+          { label: 'Green' },
+        ],
+      },
+      {
+        label: 'Sounds',
+        options: [
+          { label: 'Pop' },
+          { label: 'Hiss' },
+          { label: 'Screech' },
+          { label: 'Ding' },
+        ],
+      },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Combo box with groups"
+        placeholder="These options are grouped"
+        options={options}
+        selectedOptions={selectedOptions}
+        onChange={setSelectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const WithCustomOptionIds: Story = {

@@ -20,7 +20,9 @@ Set `fullWidth` on `EuiForm` to make every row and control full width. A single 
 
 Set `isInvalid` to show a callout above the form. Pass `error` as an array to list more than one message. Set `invalidCallout="none"` to hide the callout.
 
-Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself.
+Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself. The example below shows both levels.
+
+<!-- eui-story id="forms-euiform--documentation-validation" label="EuiForm with errors" height="206" -->
 
 ## Guidelines
 

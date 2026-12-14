@@ -12,7 +12,9 @@ docs_path: beacon
 
 ## Usage
 
-Use a beacon together with `EuiTour`. On its own, a beacon is a visual cue that may lack context.
+:::{tip}
+It is strongly encouraged to use `EuiBeacon` in conjunction with [`EuiTour`](/docs/components/tour/). Standalone, the beacon is a visual cue that may lack context.
+:::
 
 Choose `color` and `size` to suit the target.
 

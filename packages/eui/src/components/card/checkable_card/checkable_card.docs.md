@@ -22,13 +22,17 @@ Give each card a unique `id` and a `label`. For radios, share one `name` across 
 
 ### Extra content
 
-Use `children` for extra content. Disable nested controls when the card is not checked.
+Use `children` for extra content. Disable nested controls when the card is not checked. The example below shows a radio group with a nested radio group.
+
+<!-- eui-story id="display-euicheckablecard--documentation-children" label="EuiCheckableCard with children" height="232" -->
 
 ## Guidelines
 
 ### Radio groups
 
-Wrap a radio group in an `EuiFormFieldset` with a `legend`. This is an accessibility requirement.
+:::{accessibility}
+When used as a radio group, you must wrap it in an `EuiFormFieldset` with a `legend`.
+:::
 
 ## API
 
