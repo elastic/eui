@@ -62,5 +62,10 @@ export {
   type EuiDescriptionListEntry,
 } from './playwright/components/description_list/object';
 export { EuiInlineEditObject } from './playwright/components/inline_edit/object';
+export { EuiDatePickerObject } from './playwright/components/date_picker/object';
+export {
+  EuiSuperDatePickerObject,
+  type EuiSuperDatePickerRange,
+} from './playwright/components/date_picker/super_date_picker/object';
 
 export { selectors } from './selectors';

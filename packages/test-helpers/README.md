@@ -95,6 +95,8 @@ their own version at runtime.
 | `EuiStatObject` | [src/components/stat/README.md](src/components/stat/README.md) |
 | `EuiDescriptionListObject` | [src/components/description_list/README.md](src/components/description_list/README.md) |
 | `EuiInlineEditObject` | [src/components/inline_edit/README.md](src/components/inline_edit/README.md) |
+| `EuiDatePickerObject` | [src/components/date_picker/README.md](src/components/date_picker/README.md) |
+| `EuiSuperDatePickerObject` | [src/components/date_picker/super_date_picker/README.md](src/components/date_picker/super_date_picker/README.md) |
 
 ### Selectors
 
