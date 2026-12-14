@@ -13,7 +13,6 @@ import React, {
   useMemo,
 } from 'react';
 import { CommonProps, ExclusiveUnion } from '../common';
-import classNames from 'classnames';
 import {
   warnIfContrastBelowMin,
   wcagContrastMin,
@@ -25,12 +24,11 @@ import {
   isValidHex,
   useEuiPaletteColorBlindBehindText,
 } from '../../services/color';
-import { toInitials, useEuiMemoizedStyles, useEuiTheme } from '../../services';
+import { toInitials, useEuiTheme } from '../../services';
 import { MAX_INITIALS, toGraphemes } from '../../services/string/to_initials';
 import { IconType, EuiIcon, IconSize, IconColor } from '../icon';
-import { EuiToolTip } from '../tool_tip';
 
-import { euiAvatarStyles } from './avatar.styles';
+import { EuiAvatarDisplay } from './_avatar_display';
 import { EuiAvatarContext } from './avatar_context';
 
 export const SIZES = ['s', 'm', 'l', 'xl'] as const;
@@ -158,32 +156,10 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
 
   const visColors = useEuiPaletteColorBlindBehindText();
 
-  const isPlain = color === 'plain';
-  const isSubdued = color === 'subdued';
-  const isNamedColor = isPlain || isSubdued || color === null;
+  const namedColor =
+    color === 'plain' || color === 'subdued' ? color : undefined;
+  const isNamedColor = namedColor !== undefined || color === null;
   const isForcedColors = highContrastMode === 'forced';
-
-  const classes = classNames(
-    'euiAvatar',
-    {
-      [`euiAvatar--${size}`]: size,
-      [`euiAvatar--${type}`]: type,
-      'euiAvatar-isDisabled': isDisabled,
-    },
-    className
-  );
-
-  const styles = useEuiMemoizedStyles(euiAvatarStyles);
-  const cssStyles = [
-    styles.euiAvatar,
-    styles[type],
-    styles[size],
-    styles[casing],
-    isPlain && styles.plain,
-    isSubdued && styles.subdued,
-    isDisabled && styles.isDisabled,
-  ];
-  const tooltipCssStyles = [styles.tooltip[type]];
 
   const avatarStyle = useMemo(() => {
     if (imageUrl) {
@@ -208,12 +184,6 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
     }
   }, [imageUrl, color, isNamedColor, name.length, visColors]);
 
-  const highContrastBorder = useMemo(
-    // Render a border since background-colors are ignored in Windows forced contrast themes
-    () => (isForcedColors ? { border: euiTheme.border.thin } : undefined),
-    [isForcedColors, euiTheme]
-  );
-
   const iconCustomColor = useMemo(() => {
     // Force icons to single colors in forced high contrast mode
     if (isForcedColors) return euiTheme.colors.fullShade;
@@ -225,14 +195,17 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
     return avatarStyle?.color;
   }, [iconColor, avatarStyle?.color, isForcedColors, euiTheme]);
 
-  const avatarNode = (
-    <div
-      css={cssStyles}
-      className={classes}
-      style={{ ...style, ...avatarStyle, ...highContrastBorder }}
-      aria-label={isDisabled ? undefined : name}
-      role={isDisabled ? 'presentation' : 'img'}
+  return (
+    <EuiAvatarDisplay
       {...rest}
+      label={name}
+      size={size}
+      type={type}
+      casing={casing}
+      color={namedColor}
+      isDisabled={isDisabled}
+      className={className}
+      style={{ ...style, ...avatarStyle }}
     >
       {!imageUrl &&
         (iconType ? (
@@ -248,21 +221,7 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
             {toInitials(name, initialsLength, initials)}
           </span>
         ))}
-    </div>
-  );
-
-  // `EuiAvatar` is not interactive so we don't need to add a `tabIndex`.
-  // It already has `aria-label`, the tooltip is only visual.
-  return name ? (
-    <EuiToolTip
-      content={name}
-      anchorProps={{ css: tooltipCssStyles }}
-      disableScreenReaderOutput
-    >
-      {avatarNode}
-    </EuiToolTip>
-  ) : (
-    avatarNode
+    </EuiAvatarDisplay>
   );
 };
 

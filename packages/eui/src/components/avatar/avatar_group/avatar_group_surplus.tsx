@@ -6,15 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React, { FunctionComponent, useMemo } from 'react';
-import classNames from 'classnames';
+import React, { FunctionComponent } from 'react';
 
+import { useEuiMemoizedStyles } from '../../../services';
 import { useEuiI18n } from '../../i18n';
-import { useEuiMemoizedStyles, useEuiTheme } from '../../../services';
-import { EuiToolTip } from '../../tool_tip';
-import { euiAvatarStyles } from '../avatar.styles';
-import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
 
+import { EuiAvatarDisplay } from '../_avatar_display';
+import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
 import { euiAvatarGroupStyles } from './avatar_group.styles';
 
 const MAX_SURPLUS_DISPLAY = 99;
@@ -28,8 +26,6 @@ export interface EuiAvatarGroupSurplusProps {
 export const EuiAvatarGroupSurplus: FunctionComponent<
   EuiAvatarGroupSurplusProps
 > = ({ count, size, type }) => {
-  const { highContrastMode, euiTheme } = useEuiTheme();
-  const avatarStyles = useEuiMemoizedStyles(euiAvatarStyles);
   const groupStyles = useEuiMemoizedStyles(euiAvatarGroupStyles);
 
   const label = useEuiI18n(
@@ -41,49 +37,17 @@ export const EuiAvatarGroupSurplus: FunctionComponent<
   );
   const displayCount = `+${Math.min(count, MAX_SURPLUS_DISPLAY)}`;
 
-  const cssStyles = [
-    avatarStyles.euiAvatar,
-    avatarStyles[type],
-    avatarStyles[size],
-    avatarStyles.subdued,
-    groupStyles.euiAvatarGroup__surplus,
-  ];
-
-  const highContrastBorder = useMemo(
-    () =>
-      highContrastMode === 'forced'
-        ? { border: euiTheme.border.thin }
-        : undefined,
-    [highContrastMode, euiTheme]
-  );
-
-  const surplusNode = (
-    <div
-      className={classNames(
-        'euiAvatar',
-        `euiAvatar--${size}`,
-        `euiAvatar--${type}`,
-        'euiAvatarGroup__surplus'
-      )}
-      css={cssStyles}
-      style={highContrastBorder}
-      role="img"
-      aria-label={label}
+  return (
+    <EuiAvatarDisplay
+      label={label}
+      size={size}
+      type={type}
+      color="subdued"
+      className="euiAvatarGroup__surplus"
+      css={groupStyles.euiAvatarGroup__surplus}
       data-test-subj="euiAvatarGroup-surplus"
     >
       <span aria-hidden="true">{displayCount}</span>
-    </div>
-  );
-
-  // Display-only: the surplus is not a control. `aria-label` covers AT;
-  // the tooltip is visual, matching EuiAvatar.
-  return (
-    <EuiToolTip
-      content={label}
-      anchorProps={{ css: avatarStyles.tooltip[type] }}
-      disableScreenReaderOutput
-    >
-      {surplusNode}
-    </EuiToolTip>
+    </EuiAvatarDisplay>
   );
 };
