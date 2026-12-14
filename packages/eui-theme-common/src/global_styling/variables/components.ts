@@ -91,7 +91,9 @@ export type _EuiThemeComponentColors = {
   flyoutFooterBackground: ColorModeSwitch;
   flyoutCloseButtonInsideBackground: ColorModeSwitch;
 
+  /** @deprecated */
   loadingSpinnerBorder: ColorModeSwitch;
+  /** @deprecated */
   loadingSpinnerHighlight: ColorModeSwitch;
 
   loadingChartMonoBackground0: ColorModeSwitch;
