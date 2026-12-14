@@ -37,6 +37,8 @@ export const ACTION_SET_MAXIMIZED = `${PREFIX}/setMaximized` as const;
 export const ACTION_SET_RESTORED_WIDTH = `${PREFIX}/setRestoredWidth` as const;
 /** Dispatched when a flyout's `resizable` prop changes. */
 export const ACTION_SET_RESIZABLE = `${PREFIX}/setResizable` as const;
+/** Dispatched to update a registered flyout's title and icon. */
+export const ACTION_SET_TITLE = `${PREFIX}/setTitle` as const;
 /** Dispatched to set a flyout's menu pagination. */
 export const ACTION_SET_PAGINATION = `${PREFIX}/setPagination` as const;
 /** Dispatched to switch layout mode between `side-by-side` and `stacked`. */
@@ -80,6 +82,12 @@ export interface AddFlyoutAction extends BaseAction {
 export interface CloseFlyoutAction extends BaseAction {
   type: typeof ACTION_CLOSE;
   flyoutId: string;
+  /**
+   * When closing a main flyout, also remove the sessions opened after it in
+   * the same history group. Sessions in other groups are kept. Ignored for
+   * child flyouts.
+   */
+  includeNewerSessions?: boolean;
 }
 
 /** Remove all flyouts from manager state. */
@@ -123,6 +131,14 @@ export interface SetResizableAction extends BaseAction {
   resizable: boolean;
 }
 
+/** Update the title and icon of a registered flyout without re-registering it. */
+export interface SetTitleAction extends BaseAction {
+  type: typeof ACTION_SET_TITLE;
+  flyoutId: string;
+  title: string;
+  iconType?: IconType;
+}
+
 /** Set the manager pagination value for a flyout. */
 export interface SetPaginationAction extends BaseAction {
   type: typeof ACTION_SET_PAGINATION;
@@ -152,7 +168,11 @@ export interface GoBackAction extends BaseAction {
 export interface GoToFlyoutAction extends BaseAction {
   type: typeof ACTION_GO_TO_FLYOUT;
   flyoutId: string;
-  /** When 'child', find flyout in current session's childHistory and pop to it. When 'main' or omitted, find session by mainFlyoutId. */
+  /**
+   * When 'child', find the flyout among the children of any session in the current history group
+   * and go to it: the session becomes current, and pops to the child when it is in its childHistory.
+   * When 'main' or omitted, find session by mainFlyoutId.
+   */
   level?: EuiFlyoutLevel;
 }
 
@@ -195,6 +215,7 @@ export type Action =
   | SetMaximizedAction
   | SetRestoredWidthAction
   | SetResizableAction
+  | SetTitleAction
   | SetPaginationAction
   | SetLayoutModeAction
   | SetActivityStageAction
@@ -236,10 +257,18 @@ export const addFlyout = (
   resizable,
 });
 
-/** Unregister a flyout and update the session accordingly. */
-export const closeFlyout = (flyoutId: string): CloseFlyoutAction => ({
+/**
+ * Unregister a flyout and update the session accordingly. With
+ * `includeNewerSessions`, closing a main flyout also removes the sessions
+ * opened after it in the same history group.
+ */
+export const closeFlyout = (
+  flyoutId: string,
+  options?: { includeNewerSessions?: boolean }
+): CloseFlyoutAction => ({
   type: ACTION_CLOSE,
   flyoutId,
+  ...(options?.includeNewerSessions ? { includeNewerSessions: true } : {}),
 });
 
 /** Unregister all flyouts. */
@@ -273,6 +302,21 @@ export const setFlyoutResizable = (
   type: ACTION_SET_RESIZABLE,
   flyoutId,
   resizable,
+});
+
+/**
+ * Update the title and icon shown for a flyout in the menu and history. Both
+ * values are replaced, so omitting `iconType` removes the current icon.
+ */
+export const setTitle = (
+  flyoutId: string,
+  title: string,
+  iconType?: IconType
+): SetTitleAction => ({
+  type: ACTION_SET_TITLE,
+  flyoutId,
+  title,
+  iconType,
 });
 
 /**

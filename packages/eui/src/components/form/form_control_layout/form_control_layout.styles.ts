@@ -28,6 +28,13 @@ const emptyButtonSelector =
 export const textSelector = '*:is(.euiFormLabel, .euiText)';
 export const appendPrependSelector = '*:is(.euiFormAppend, .euiFormPrepend)';
 
+/* Ignore screen-reader-only elements when determining first/last child,
+   otherwise those are counted as the edge child. 
+   Uses `:where` to keep existing specificity.  */
+const notScreenReaderOnly = ':where(:not([class*="euiScreenReaderOnly"]))';
+const firstChild = `:nth-child(1 of ${notScreenReaderOnly})`;
+const lastChild = `:nth-last-child(1 of ${notScreenReaderOnly})`;
+
 export const euiFormControlLayoutStyles = (euiThemeContext: UseEuiTheme) => {
   const { euiTheme, highContrastMode } = euiThemeContext;
   const form = euiFormVariables(euiThemeContext);
@@ -199,7 +206,7 @@ export const euiFormControlLayoutSideNodeStyles = (
   const _buttonPadding = (size: EuiButtonDisplaySizes) =>
     logicalCSS('padding-horizontal', buttonSizes[size].padding);
 
-  const dividerStyles = (side: 'start' | 'end', compressed?: boolean) => {
+  const dividerStyles = (side: 'start' | 'end') => {
     return `
       position: relative;
       ${`margin-inline-${side}`}: -${euiTheme.border.width.thin};
@@ -209,7 +216,7 @@ export const euiFormControlLayoutSideNodeStyles = (
         position: absolute;
         inset-inline-${side}: 0;
         z-index: ${side === 'end' ? 1 : 0};
-        block-size: ${compressed ? euiTheme.size.base : euiTheme.size.l};
+        inset-block: ${euiTheme.size.s};
         inline-size: ${euiTheme.border.width.thin};
         pointer-events: none;
         border-inline-${side}: 
@@ -278,22 +285,22 @@ export const euiFormControlLayoutSideNodeStyles = (
     `,
     uncompressed: {
       uncompressed: `
-        &:not(:has(> ${buttons}:first-child, > *:first-child ${buttons})) {
+        &:not(:has(> ${buttons}${firstChild}, > *${firstChild} ${buttons})) {
           ${logicalCSS('padding-left', euiTheme.size.s)}
         }
 
-        &:not(:has(> ${buttons}:last-child, > *:last-child ${buttons})) {
+        &:not(:has(> ${buttons}${lastChild}, > *${lastChild} ${buttons})) {
           ${logicalCSS('padding-right', euiTheme.size.s)}
         }
 
         ${text} {
           line-height: ${uncompressedHeight};
 
-          &:first-child {
+          &${firstChild} {
             ${logicalCSS('padding-left', euiTheme.size.xs)}
           }
 
-          &:last-child {
+          &${lastChild} {
             ${logicalCSS('padding-right', euiTheme.size.xs)}
           }
         }
@@ -319,13 +326,13 @@ export const euiFormControlLayoutSideNodeStyles = (
       compressed: css`
         /* Legacy padding styles to handle content without <EuiFormAppend/Prepend> */
         &:not(:has(${appendPrepend})):not(
-            :has(> ${buttons}:first-child, > *:first-child ${buttons})
+            :has(> ${buttons}${firstChild}, > *${firstChild} ${buttons})
           ) {
           ${logicalCSS('padding-left', euiTheme.size.s)}
         }
 
         &:not(:has(${appendPrepend})):not(
-            :has(> ${buttons}:last-child, > *:last-child ${buttons})
+            :has(> ${buttons}${lastChild}, > *${lastChild} ${buttons})
           ) {
           ${logicalCSS('padding-right', euiTheme.size.s)}
         }
@@ -333,11 +340,11 @@ export const euiFormControlLayoutSideNodeStyles = (
         ${text} {
           line-height: ${compressedHeight};
 
-          &:first-child {
+          &${firstChild} {
             ${logicalCSS('padding-left', euiTheme.size.xxs)}
           }
 
-          &:last-child {
+          &${lastChild} {
             ${logicalCSS('padding-right', euiTheme.size.xxs)}
           }
         }
@@ -356,10 +363,10 @@ export const euiFormControlLayoutSideNodeStyles = (
         }
       `,
       append: `
-       ${dividerStyles('start', true)}
+       ${dividerStyles('start')}
       `,
       prepend: `
-        ${dividerStyles('end', true)}
+        ${dividerStyles('end')}
       `,
     },
     disabled: css`
