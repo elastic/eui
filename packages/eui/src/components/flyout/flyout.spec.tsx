@@ -415,6 +415,7 @@ describe('EuiFlyout', () => {
       });
 
       it('returns focus to the trigger after an outside click with ownFocus={false}', () => {
+        cy.viewport(1400, 800);
         cy.mount(
           <>
             <Flyout
@@ -423,7 +424,9 @@ describe('EuiFlyout', () => {
               ownFocus={false}
               outsideClickCloses={false}
             />
-            <p data-test-subj="outsideContent">Page content</p>
+            <p data-test-subj="outsideContent" style={{ width: 'fit-content' }}>
+              Page content
+            </p>
           </>
         );
 
