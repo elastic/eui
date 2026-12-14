@@ -134,20 +134,37 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormControlLayoutDelimitedProps) => (
+  args: { compressed: false, delimiter: 'to', isInvalid: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    delimiter: { control: 'text' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: ({
+    compressed,
+    delimiter,
+    isInvalid,
+  }: EuiFormControlLayoutDelimitedProps) => (
     <EuiFormControlLayoutDelimited
-      startControl={
-        <EuiFieldNumber
-          controlOnly
-          placeholder="0"
-          aria-label="Minimum value"
-        />
-      }
+      compressed={compressed}
+      delimiter={delimiter}
       endControl={
         <EuiFieldNumber
-          controlOnly
-          placeholder="100"
           aria-label="Maximum value"
+          compressed={compressed}
+          controlOnly
+          isInvalid={isInvalid}
+          placeholder="100"
+        />
+      }
+      isInvalid={isInvalid}
+      startControl={
+        <EuiFieldNumber
+          aria-label="Minimum value"
+          compressed={compressed}
+          controlOnly
+          isInvalid={isInvalid}
+          placeholder="0"
         />
       }
     />

@@ -139,13 +139,18 @@ export const WithAnimation: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiToastProps) => (
-    <EuiToast
-      title="Report created"
-      color="success"
-      text="Your export has finished processing."
-      onClose={() => {}}
-    />
+  args: {
+    color: 'success',
+    text: 'Your export has finished processing.',
+    title: 'Report created',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    text: { control: 'text' },
+    title: { control: 'text' },
+  },
+  render: ({ color, text, title }: EuiToastProps) => (
+    <EuiToast color={color} onClose={() => {}} text={text} title={title} />
   ),
   parameters: { vrt: { skip: true } },
 };

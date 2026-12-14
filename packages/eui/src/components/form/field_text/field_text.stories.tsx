@@ -101,10 +101,19 @@ export const AutoFill: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFieldTextProps) => (
+  args: { compressed: false, isInvalid: false, isLoading: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({ compressed, isInvalid, isLoading }: EuiFieldTextProps) => (
     <EuiFieldText
-      placeholder="Placeholder text"
       aria-label="Use aria labels when no actual label is in use"
+      compressed={compressed}
+      isInvalid={isInvalid}
+      isLoading={isLoading}
+      placeholder="Placeholder text"
     />
   ),
   parameters: { vrt: { skip: true } },

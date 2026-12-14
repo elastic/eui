@@ -8,18 +8,35 @@ docs_path: beta-badge
 
 `EuiBetaBadge` calls out features that are not GA, usually with the label "Beta" or "Lab". Use it to set expectations about maturity, support and stability.
 
-<!-- eui-story id="display-euibetabadge--documentation" label="EuiBetaBadge" height="55" -->
+<!-- eui-story id="display-euibetabadge--documentation" label="EuiBetaBadge" height="55" controls="color,label,size" -->
+
+## Types
+
+There are two stages: technical preview and beta. The table under Guidelines lists the label and tooltip for each. Use `color` to set the look: `hollow` (default), `accent`, `subdued` or `warning`.
 
 ## Usage
 
-- Set `label` to one word. Set `tooltipContent` to explain what the badge means.
-- `title` sets the tooltip title or the `title` attribute. It defaults to `label`.
-- `label` can be a `ReactNode` only when `title` or `tooltipContent` is set.
-- With `iconType`, the badge shows only the icon and the label becomes the title. Use an icon only on small components.
-- Set `href` or `onClick` to make the badge clickable.
-- Set `color` to `hollow` (default), `accent`, `subdued` or `warning`. Set `size` to `s` or `m`.
-- Use `alignment` to line the badge up next to titles.
-- `EuiCard` and `EuiKeyPadMenuItem` can render it through their beta badge props.
+### Label and tooltip
+
+Set `label` to one word. Set `tooltipContent` to explain what the badge means.
+
+`title` sets the tooltip title or the `title` attribute. It defaults to `label`. `label` can be a `ReactNode` only when `title` or `tooltipContent` is set.
+
+### Icons
+
+With `iconType`, the badge shows only the icon and the label becomes the title. Use an icon only on small components.
+
+### Clickable badges
+
+Set `href` or `onClick` to make the badge clickable.
+
+### Size and alignment
+
+Set `size` to `s` or `m`. Use `alignment` to line the badge up next to titles.
+
+### In other components
+
+`EuiCard` and `EuiKeyPadMenuItem` can render a beta badge through their beta badge props.
 
 ## Guidelines
 
@@ -41,4 +58,4 @@ Features do not need to go through every stage. A feature can start at Beta, or 
 
 - [Badge](/docs/components/badge/)
 - [Card](/docs/components/card/)
-- [Key pad menu](/docs/components/navigation/key-pad-menu/)
+- [Key pad menu](/docs/components/key-pad-menu/)

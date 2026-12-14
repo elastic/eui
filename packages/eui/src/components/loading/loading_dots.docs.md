@@ -8,20 +8,31 @@ docs_path: loading-dots
 
 `EuiLoadingDots` is a loading indicator for agent activity. The dot grid is the loading state. The Elastic logo, or `children`, is the settled state.
 
-<!-- eui-story id="display-euiloadingdots--documentation" label="EuiLoadingDots" height="68" -->
+<!-- eui-story id="display-euiloadingdots--documentation" label="EuiLoadingDots" height="68" controls="isLoading,size" -->
+
+## Types
+
+Set `type` to choose the settled state. `elastic` settles on the Elastic logo. `default` settles on `children`, usually an avatar.
 
 ## Usage
 
-- `type="elastic"` settles on the Elastic logo. `type="default"` settles on `children`, usually an avatar.
-- Set `isLoading` to `false` when loading ends. It finishes from the dot grid and stays settled.
-- Set `isIndeterminate` to show only the animated dot grid.
-- Use `size` `m`, `l` or `xl`.
-- Set `dotsDuration` to change how long the grid stays up on each loop.
+### Finishing
+
+Set `isLoading` to `false` when loading ends. The loader finishes from the dot grid and stays settled.
+
+### Indeterminate loading
+
+Set `isIndeterminate` to show only the animated dot grid, with no settled state. `children`, `dotsDuration` and `isLoading` have no effect in this mode.
+
+### Timing
+
+Set `dotsDuration` to change how long the grid stays up on each loop.
 
 ## Accessibility
 
-- It has the `progressbar` role while loading. Screen readers hear when it finishes.
-- Set `aria-label` to say what is loading or who it belongs to. It also names the settled logo.
+While loading, the loader has the `progressbar` role. Screen readers hear when it finishes.
+
+Set `aria-label` to say what is loading or who it belongs to. It also names the settled logo. Without it, the settled Elastic logo is hidden.
 
 ## API
 

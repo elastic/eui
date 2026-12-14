@@ -70,17 +70,33 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiConfirmModalProps) => (
+  args: {
+    buttonColor: 'danger',
+    confirmButtonDisabled: false,
+    isLoading: false,
+  },
+  argTypes: {
+    buttonColor: { control: 'select', options: BUTTON_COLORS },
+    confirmButtonDisabled: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({
+    buttonColor,
+    confirmButtonDisabled,
+    isLoading,
+  }: EuiConfirmModalProps) => (
     <EuiConfirmModal
       aria-labelledby="confirmModalTitleId"
-      title="Discard dashboard changes?"
-      titleProps={{ id: 'confirmModalTitleId' }}
+      buttonColor={buttonColor}
+      cancelButtonText="Keep editing"
+      confirmButtonDisabled={confirmButtonDisabled}
+      confirmButtonText="Discard changes"
+      defaultFocusedButton="confirm"
+      isLoading={isLoading}
       onCancel={() => {}}
       onConfirm={() => {}}
-      cancelButtonText="Keep editing"
-      confirmButtonText="Discard changes"
-      buttonColor="danger"
-      defaultFocusedButton="confirm"
+      title="Discard dashboard changes?"
+      titleProps={{ id: 'confirmModalTitleId' }}
     >
       <p>You will lose all unsaved changes made to this dashboard.</p>
     </EuiConfirmModal>

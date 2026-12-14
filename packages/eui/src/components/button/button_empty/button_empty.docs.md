@@ -8,17 +8,25 @@ docs_path: button-empty
 
 `EuiButtonEmpty` is for actions that are useful but should not compete with a primary or secondary action, such as cancel, dismiss, refresh and toolbar actions.
 
-<!-- eui-story id="navigation-euibuttonempty--documentation" label="EuiButtonEmpty" height="68" -->
+<!-- eui-story id="navigation-euibuttonempty--documentation" label="EuiButtonEmpty" height="68" controls="color,isLoading,size" -->
 
 ## Usage
 
-- Set `isLoading` while the action runs.
-- Disabled buttons can't be focused. Use `hasAriaDisabled` only when the button must stay focusable.
+### Loading and disabled states
+
+Set `isLoading` while the action runs.
+
+Disabled buttons can't be focused. Use `hasAriaDisabled` only when the button must stay focusable.
 
 ## Guidelines
 
-- Use a filled [Button](/docs/components/button/) for the highest-priority action.
-- Labels and action order follow the [Button](/docs/components/button/) guidelines.
+### Priority
+
+Use a filled [Button](/docs/components/button/) for the highest-priority action.
+
+### Labels
+
+Labels and action order follow the [Button](/docs/components/button/) guidelines.
 
 ## API
 

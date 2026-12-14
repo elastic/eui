@@ -8,15 +8,23 @@ docs_path: form-control-layout-delimited
 
 `EuiFormControlLayoutDelimited` lays out two form controls with a text or icon between them, such as a range. It is a building block.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation" label="EuiFormControlLayoutDelimited" height="68" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation" label="EuiFormControlLayoutDelimited" height="68" controls="compressed,delimiter,isInvalid" -->
 
 ## Usage
 
-- It takes the same props as `EuiFormControlLayout`, except `children`.
-- Pass one `startControl` and one `endControl`. Set `controlOnly` on each.
-- With no visible label, set `aria-label` on each control.
-- Change the center content with `delimiter`. It takes a string or a node, such as an `EuiIcon`.
-- Pass `isInvalid`, `isDisabled`, `readOnly` and `compressed` to the layout and to both controls.
+### Props
+
+It takes the same props as `EuiFormControlLayout`, except `children`. Pass one `startControl` and one `endControl`. Set `controlOnly` on each.
+
+### Delimiter
+
+Change the center content with `delimiter`. It takes a string or a node, such as an `EuiIcon`.
+
+### States and labels
+
+Pass `isInvalid`, `isDisabled`, `readOnly` and `compressed` to the layout and to both controls.
+
+With no visible label, set `aria-label` on each control.
 
 ## API
 

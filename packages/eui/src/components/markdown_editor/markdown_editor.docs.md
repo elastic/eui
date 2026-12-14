@@ -10,21 +10,47 @@ docs_path: markdown-editor
 
 <!-- eui-story id="editors-syntax-euimarkdowneditor--documentation" label="EuiMarkdownEditor" height="370" -->
 
+## Types
+
+To show markdown without editing it, use [markdown format](/docs/components/markdown-format/). The editor's preview uses it too.
+
 ## Usage
 
-- Set `aria-label` or `aria-labelledby`.
-- Default plugins add emojis, to-do lists and tooltips. Configure or remove them with the plugin props. See the [plugins guide](/docs/patterns/markdown-plugins/).
-- Pass `onParse` to get the parsed AST and messages. Pass syntax problems to `errors`.
-- Use `dropHandlers` to accept dropped files. Each handler lists `supportedFiles`, and turns an item into markdown in `getFormattingForItem`.
-- Set `initialViewMode` to start in the editing or viewing mode.
-- Add custom toolbar content, such as a button, with `toolbarProps.right`.
-- Use `height` in pixels, or `"full"` to fill the container. `maxHeight` has no effect with `"full"`.
-- `autoExpandPreview` is `true` by default. The preview grows to fit its content and avoids a scrollbar.
+### Labels
+
+Set `aria-label` or `aria-labelledby`.
+
+### Plugins
+
+Default plugins add emojis, to-do lists and tooltips. Configure or remove them with the plugin props. See the [plugins guide](/docs/patterns/markdown-plugins/).
+
+### Parsing and errors
+
+Pass `onParse` to get the parsed AST and messages. Pass syntax problems to `errors`.
+
+### Dropped files
+
+Use `dropHandlers` to accept dropped files. Each handler lists `supportedFiles`, and turns an item into markdown in `getFormattingForItem`.
+
+### View mode
+
+Set `initialViewMode` to start in the editing or viewing mode.
+
+### Toolbar
+
+Add custom toolbar content, such as a button, with `toolbarProps.right`.
+
+### Height
+
+Set `height` in pixels, or to `"full"` to fill the container. `maxHeight` has no effect with `"full"`.
+
+`autoExpandPreview` is `true` by default. The preview grows to fit its content and avoids a scrollbar.
 
 ## Guidelines
 
-- Set `readOnly` while an async submit runs, such as when sending a comment, so users know the content can't change.
-- `errors` are short-lived feedback while editing. They don't replace form validation. Use `EuiFormRow` or `EuiFormErrorText` for lasting errors, and link them with `aria-describedby`.
+Set `readOnly` while an async submit runs, such as when sending a comment. This tells users the content can't change.
+
+`errors` are short-lived feedback while editing. They don't replace form validation. Use `EuiFormRow` or `EuiFormErrorText` for lasting errors, and link them with `aria-describedby`.
 
 ## API
 

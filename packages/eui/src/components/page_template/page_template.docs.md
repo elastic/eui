@@ -12,25 +12,45 @@ docs_path: page-template
 
 ## Usage
 
-- Set shared settings on `EuiPageTemplate`. Use its child components for each part of the page:
-  - `EuiPageTemplate.Sidebar`
-  - `EuiPageTemplate.Header`
-  - `EuiPageTemplate.Section`
-  - `EuiPageTemplate.BottomBar`
-  - `EuiPageTemplate.EmptyPrompt`
-- Each child gets the shared props. Set a prop on a child to override it.
-- The sidebar sits beside the page content. The bottom bar stays at the bottom of the page body. Other children stack in the order you pass them.
-- `EuiPageTemplate.Sidebar` must be a direct child of `EuiPageTemplate`.
-- Pass `sticky` to `EuiPageTemplate.Sidebar` to make it stick to the top of the window.
-- `panelled` defaults to `true` when there is a sidebar.
-- `bottomBorder` defaults to `true` with a sidebar. Without a sidebar, it defaults to `'extended'`.
-- If you use fixed headers, the page adds top padding for them. Pass `offset` to set it yourself. Use `0` to skip it.
-- Use `EuiPageTemplate.EmptyPrompt` for empty or setup states. It centers the prompt vertically and horizontally.
-- Pass `color` to `EuiPageTemplate.EmptyPrompt` to change its panel color.
+### Parts
+
+Set shared settings on `EuiPageTemplate`. Use its child components for each part of the page:
+
+- `EuiPageTemplate.Sidebar`
+- `EuiPageTemplate.Header`
+- `EuiPageTemplate.Section`
+- `EuiPageTemplate.BottomBar`
+- `EuiPageTemplate.EmptyPrompt`
+
+Each child gets the shared props. Set a prop on a child to override it.
+
+### Layout
+
+The sidebar sits beside the page content. The bottom bar stays at the bottom of the page body. Other children stack in the order you pass them.
+
+`EuiPageTemplate.Sidebar` must be a direct child of `EuiPageTemplate`. `panelled` defaults to `true` when there is a sidebar.
+
+### Sidebar
+
+Pass `sticky` to `EuiPageTemplate.Sidebar` to make it stick to the top of the window.
+
+### Borders
+
+`bottomBorder` defaults to `true` with a sidebar. Without a sidebar, it defaults to `'extended'`.
+
+### Fixed headers
+
+If you use fixed headers, the page adds top padding for them. Pass `offset` to set it yourself. Use `0` to skip it.
+
+### Empty states
+
+Use `EuiPageTemplate.EmptyPrompt` for empty or setup states. It centers the prompt vertically and horizontally. Pass `color` to change its panel color.
 
 ## Guidelines
 
-- Keep at least one `EuiPageTemplate.Section` with `grow` set. This keeps the bottom bar aligned when content is short.
+### Alignment
+
+Keep at least one `EuiPageTemplate.Section` with `grow` set. This keeps the bottom bar aligned when content is short.
 
 ## API
 

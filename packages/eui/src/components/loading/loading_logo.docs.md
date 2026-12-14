@@ -8,17 +8,21 @@ docs_path: loading-logo
 
 `EuiLoadingLogo` shows a logo while very large areas load, like fullscreen pages.
 
-<!-- eui-story id="display-euiloadinglogo--documentation" label="EuiLoadingLogo" height="56" -->
+<!-- eui-story id="display-euiloadinglogo--documentation" label="EuiLoadingLogo" height="56" controls="logo,size" -->
 
 ## Usage
 
-- Set `logo` to any [`EuiIcon`](/docs/components/icon/) logo, for example `logoObservability`.
-- Use `size` `m`, `l` or `xl`.
+### Logo
+
+Set `logo` to any [`EuiIcon`](/docs/components/icon/) logo, for example `logoObservability`.
+
+### Size
+
+Set `size` to `m`, `l` or `xl`.
 
 ## Guidelines
 
-- Use it only in very large panels, like fullscreen pages.
-- For smaller areas, use `EuiLoadingSpinner`.
+Use it only in very large panels, like fullscreen pages. For smaller areas, use [loading spinner](/docs/components/loading-spinner/).
 
 ## API
 

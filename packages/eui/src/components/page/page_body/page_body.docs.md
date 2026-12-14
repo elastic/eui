@@ -8,14 +8,23 @@ docs_path: page-body
 
 `EuiPageBody` wraps the main contents of a page inside `EuiPage`.
 
-<!-- eui-story id="layout-euipage-euipagebody--documentation" label="EuiPageBody" height="76" -->
+<!-- eui-story id="layout-euipage-euipagebody--documentation" label="EuiPageBody" height="76" controls="panelled,paddingSize" -->
 
 ## Usage
 
-- Wrap all page contents in it.
-- Set `panelled` when the page has a sidebar. This renders an `EuiPanel` and accepts `panelProps`.
-- `restrictWidth` sets a max width. `true` uses `1200px`.
-- `component` sets the HTML element. It defaults to `div`.
+Wrap all page contents in it.
+
+### Panelled
+
+Set `panelled` when the page has a sidebar. This renders an `EuiPanel` and accepts `panelProps`.
+
+### Width
+
+`restrictWidth` sets a max width. `true` uses `1200px`.
+
+### Element
+
+`component` sets the HTML element. It defaults to `div`.
 
 ## API
 

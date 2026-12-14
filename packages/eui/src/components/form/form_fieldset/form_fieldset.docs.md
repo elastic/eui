@@ -12,10 +12,15 @@ docs_path: form-fieldset
 
 ## Usage
 
-- Pass `legend` as an object. `children` is the legend content.
-- Set `legend.display` to `hidden` to keep the legend for screen readers only.
-- Set `legend.compressed` for a smaller legend.
-- Most common for checkbox and radio groups. It also groups related inputs and selects under one label.
+### Legend
+
+Pass `legend` as an object. `children` is the legend content.
+
+Set `legend.display` to `hidden` to keep the legend for screen readers only. Set `legend.compressed` for a smaller legend.
+
+### Common use
+
+Most common for checkbox and radio groups. It also groups related inputs and selects under one label.
 
 ## API
 

@@ -64,11 +64,31 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFieldSearchProps) => (
+  args: {
+    compressed: false,
+    isClearable: true,
+    isInvalid: false,
+    isLoading: false,
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({
+    compressed,
+    isClearable,
+    isInvalid,
+    isLoading,
+  }: EuiFieldSearchProps) => (
     <EuiFieldSearch
-      placeholder="Search this"
-      isClearable
       aria-label="Use aria labels when no actual label is in use"
+      compressed={compressed}
+      isClearable={isClearable}
+      isInvalid={isInvalid}
+      isLoading={isLoading}
+      placeholder="Search this"
     />
   ),
   parameters: { vrt: { skip: true } },

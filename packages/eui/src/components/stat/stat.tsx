@@ -49,6 +49,9 @@ export interface EuiStatProps {
    * Flips the order of the description and title
    */
   reverse?: boolean;
+  /**
+   * Horizontal alignment of the title and description
+   */
   textAlign?: (typeof ALIGNMENTS)[number];
   /**
    * The (value) text

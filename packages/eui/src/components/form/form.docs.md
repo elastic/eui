@@ -12,17 +12,23 @@ docs_path: form
 
 ## Usage
 
-- Set `fullWidth` on `EuiForm` to make every row and control full width. A single control can opt out with `fullWidth={false}`.
-- Set `isInvalid` to show a callout above the form. Pass `error` as an array to list more than one message.
-- Set `invalidCallout="none"` to hide the callout.
-- Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself.
+### Width
+
+Set `fullWidth` on `EuiForm` to make every row and control full width. A single control can opt out with `fullWidth={false}`.
+
+### Errors
+
+Set `isInvalid` to show a callout above the form. Pass `error` as an array to list more than one message. Set `invalidCallout="none"` to hide the callout.
+
+Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself.
 
 ## Guidelines
 
-- Show validation messages when the input differs from what the system expects: blank required fields, or invalid values (forbidden characters, formatting, duplicates).
-- Tell users what happened and how to fix it, for example "This address is already used. Enter a different one."
-- Be precise. Name the problem, for example "The key can't contain the `:` character."
-- Keep the message for a required field short, for example "Name is required."
+### Validation messages
+
+Show a message when the input differs from what the system expects: a blank required field, or an invalid value such as forbidden characters, a bad format or a duplicate.
+
+Tell users what happened and how to fix it, for example "This address is already used. Enter a different one." Be precise. Name the problem, for example "The key can't contain the `:` character." Keep the message for a required field short, for example "Name is required."
 
 ## API
 

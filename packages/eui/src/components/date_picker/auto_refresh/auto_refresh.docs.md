@@ -10,18 +10,23 @@ docs_path: auto-refresh
 
 <!-- eui-story id="forms-euiautorefresh-euiautorefresh--documentation" label="EuiAutoRefresh" height="320" -->
 
+## Types
+
+`EuiAutoRefresh` is the full field and popover. For a compact button, use [Auto refresh button](/docs/components/auto-refresh-button/). For only the form inputs, use [Refresh interval](/docs/components/refresh-interval/).
+
 ## Usage
 
-- It is paused by default (`isPaused`). `refreshInterval` is in milliseconds.
-- Keep `isPaused` and `refreshInterval` in state and update them in `onRefreshChange`. It passes back `isPaused`, `refreshInterval` and `intervalUnits`.
-- Units round up to the next largest unit (90 seconds becomes 2m). Set `intervalUnits` to control the unit.
-- `minInterval` sets the smallest allowed interval in milliseconds.
-- The input is `readOnly` by default because the popover form sets the value.
+### State
 
-## Guidelines
+It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep both in state and update them in `onRefreshChange`. It passes back `isPaused`, `refreshInterval` and `intervalUnits`.
 
-- For a compact version, use [Auto refresh button](/docs/components/auto-refresh-button/).
-- For only the form inputs, use [Refresh interval](/docs/components/refresh-interval/).
+### Units
+
+Units round up to the next largest unit, so 90 seconds becomes 2m. Set `intervalUnits` to control the unit. `minInterval` sets the smallest allowed interval in milliseconds.
+
+### Input
+
+The input is `readOnly` by default because the popover form sets the value.
 
 ## API
 

@@ -9,7 +9,13 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiIcon, EuiIconProps, TYPES as ICON_TYPES } from './icon';
+import {
+  EuiIcon,
+  EuiIconProps,
+  SIZES as ICON_SIZES,
+  TYPES as ICON_TYPES,
+} from './icon';
+import { COLORS } from './named_colors';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 const meta: Meta<EuiIconProps> = {
@@ -31,7 +37,17 @@ type Story = StoryObj<EuiIconProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiIconProps) => <EuiIcon type="grid" title="Grid" />,
+  args: {
+    color: 'primary',
+    size: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: ICON_SIZES },
+  },
+  render: ({ color, size }: EuiIconProps) => (
+    <EuiIcon color={color} size={size} title="Grid" type="grid" />
+  ),
   parameters: { vrt: { skip: true } },
 };
 

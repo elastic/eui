@@ -30,8 +30,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCodeProps) => (
-    <EuiCode language="html">{'<div>Hello</div>'}</EuiCode>
+  args: { language: 'html', transparentBackground: false },
+  argTypes: {
+    language: {
+      control: 'select',
+      options: ['html', 'javascript', 'json', 'jsx', 'tsx', 'typescript'],
+    },
+    transparentBackground: { control: 'boolean' },
+  },
+  render: ({ language, transparentBackground }: EuiCodeProps) => (
+    <EuiCode language={language} transparentBackground={transparentBackground}>
+      {'<div>Hello</div>'}
+    </EuiCode>
   ),
   parameters: { vrt: { skip: true } },
 };

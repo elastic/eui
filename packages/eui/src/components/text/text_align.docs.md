@@ -12,9 +12,15 @@ docs_path: text-align
 
 ## Usage
 
-- Set `textAlign` to `left` (default), `center` or `right`.
-- Set `cloneElement` to apply the alignment to a single child element instead of adding a wrapper. The child cannot be raw text.
-- Set `component` to `div` (default), `span` or `p`. Inside `p`, pass only text.
+### Alignment
+
+Set `textAlign` to `left` (default), `center` or `right`.
+
+### Wrapper or clone
+
+By default, `EuiTextAlign` renders a wrapper element. Set `cloneElement` to apply the alignment to a single child element instead. The child cannot be raw text.
+
+Set `component` to `div` (default), `span` or `p`. Inside `p`, pass only text.
 
 ## API
 

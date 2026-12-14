@@ -43,6 +43,9 @@ export type EuiInlineEditCommonProps = Omit<
   'children'
 > &
   CommonProps & {
+    /**
+     * Shown in read and edit mode when the value is empty
+     */
     placeholder?: string;
     /**
      * Callback that fires when a user clicks the save button.

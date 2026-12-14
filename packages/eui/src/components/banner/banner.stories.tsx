@@ -116,15 +116,22 @@ export const FilledPrimaryAction: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBannerProps) => (
+  args: { color: 'highlighted', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: ['highlighted', 'plain'] },
+    size: { control: 'select', options: ['s', 'm'] },
+  },
+  render: ({ color, size }: EuiBannerProps) => (
     <EuiBanner
-      title="Introducing a new feature"
-      text="Get more done with the latest improvements to your workspace."
-      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
       actionProps={{
         primary: { children: 'Get started', onClick: () => {} },
         secondary: { children: 'Learn more', onClick: () => {} },
       }}
+      color={color}
+      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
+      size={size}
+      text="Get more done with the latest improvements to your workspace."
+      title="Introducing a new feature"
     />
   ),
   parameters: { vrt: { skip: true } },

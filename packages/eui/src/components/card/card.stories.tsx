@@ -74,12 +74,19 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCardProps) => (
+  args: { hasBorder: false, paddingSize: 'm' },
+  argTypes: {
+    hasBorder: { control: 'boolean' },
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
+  },
+  render: ({ hasBorder, paddingSize }: EuiCardProps) => (
     <EuiCard
-      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
-      title="Elastic"
       description="Example of a card's description. Stick to one or two sentences."
+      hasBorder={hasBorder}
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
       onClick={() => {}}
+      paddingSize={paddingSize}
+      title="Elastic"
     />
   ),
   parameters: { vrt: { skip: true } },

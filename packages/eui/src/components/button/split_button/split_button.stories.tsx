@@ -60,8 +60,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiSplitButtonProps) => (
-    <EuiSplitButton>
+  args: { color: 'primary', fill: false, isLoading: false, size: 'm' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    fill: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: ['s', 'm'] },
+  },
+  render: ({ color, fill, isLoading, size }: EuiSplitButtonProps) => (
+    <EuiSplitButton color={color} fill={fill} isLoading={isLoading} size={size}>
       <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
       <EuiSplitButton.ActionSecondary
         iconType="chevronSingleDown"

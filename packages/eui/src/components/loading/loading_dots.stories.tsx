@@ -138,8 +138,13 @@ export const IsLoading: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiLoadingDotsProps) => (
-    <EuiLoadingDots aria-label="Agent" size="l" />
+  args: { isLoading: true, size: 'l' },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: [...SIZES] },
+  },
+  render: ({ isLoading, size }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots aria-label="Agent" isLoading={isLoading} size={size} />
   ),
   parameters: { vrt: { skip: true } },
 };

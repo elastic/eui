@@ -12,21 +12,39 @@ docs_path: breadcrumbs
 
 ## Usage
 
-- Pass an array of `EuiBreadcrumb` objects as `breadcrumbs`.
-- Give each set of breadcrumbs a descriptive `aria-label`.
-- Make the last item the current page. It needs no `href`. It gets `aria-current="page"` by default, or set `lastBreadcrumbIsCurrentPage={false}`.
-- Use `max` to collapse the middle items into a single popover item.
-- Items truncate by default. Set `truncate={false}` for all, or `truncate: true` on one item.
-- Breadcrumbs are `responsive` by default. Set `responsive={false}` to keep all visible, or pass an object with the item count per breakpoint.
-- Use `popoverContent` on an item to toggle a popover, for example an account switcher. It ignores `href` and `onClick`.
-- `popoverContent` can be a render function that receives `closePopover`.
-- Use `popoverProps` to customize the popover. State props (`closePopover`, `isOpen`, `button`) are not accepted.
-- For popover content, use `EuiContextMenu` or `EuiListGroup`. Use `EuiSelectable` for long lists that need filtering.
+### Items
+
+Pass an array of `EuiBreadcrumb` objects as `breadcrumbs`. Make the last item the current page. It needs no `href`. It gets `aria-current="page"` by default. Set `lastBreadcrumbIsCurrentPage={false}` to turn that off.
+
+### Collapsing and truncation
+
+Use `max` to collapse the middle items into a single popover item.
+
+Items truncate by default. Set `truncate={false}` for all items, or `truncate: true` on one item.
+
+Breadcrumbs are `responsive` by default. Set `responsive={false}` to keep all items visible. Pass an object to set the item count per breakpoint.
+
+### Popover items
+
+Use `popoverContent` on an item to toggle a popover, for example an account switcher. It ignores `href` and `onClick`. It can also be a render function that receives `closePopover`.
+
+Use `popoverProps` to customize the popover. State props (`closePopover`, `isOpen`, `button`) are not accepted.
+
+For popover content, use `EuiContextMenu` or `EuiListGroup`. Use `EuiSelectable` for long lists that need filtering.
 
 ## Guidelines
 
-- Pair with `EuiPageHeader`. It has a `breadcrumbs` prop that takes the same items.
-- If a view needs breadcrumbs and tabs, follow the `EuiTabs` guidelines.
+### Accessibility
+
+Give each set of breadcrumbs a descriptive `aria-label`.
+
+### Page header
+
+Pair breadcrumbs with `EuiPageHeader`. It has a `breadcrumbs` prop that takes the same items.
+
+### Tabs
+
+If a view needs breadcrumbs and tabs, follow the `EuiTabs` guidelines.
 
 ## API
 

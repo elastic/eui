@@ -66,10 +66,19 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFacetButtonProps) => (
+  args: { isDisabled: false, isLoading: false, isSelected: false },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    isSelected: { control: 'boolean' },
+  },
+  render: ({ isDisabled, isLoading, isSelected }: EuiFacetButtonProps) => (
     <EuiFacetButton
-      quantity={6}
       icon={<EuiIcon type="dot" color="success" aria-hidden={true} />}
+      isDisabled={isDisabled}
+      isLoading={isLoading}
+      isSelected={isSelected}
+      quantity={6}
     >
       Label or color indicator
     </EuiFacetButton>

@@ -77,9 +77,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiSelectProps) => (
+  args: { compressed: false, isInvalid: false, isLoading: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({ compressed, isInvalid, isLoading }: EuiSelectProps) => (
     <EuiSelect
       aria-label="Choose an option"
+      compressed={compressed}
+      isInvalid={isInvalid}
+      isLoading={isLoading}
       options={[
         { value: 'option_one', text: 'Option one' },
         { value: 'option_two', text: 'Option two' },

@@ -39,10 +39,23 @@ export const EditMode: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiInlineEditTextProps) => (
+  args: {
+    isReadOnly: false,
+    size: 'm',
+    startWithEditOpen: false,
+  },
+  argTypes: {
+    isReadOnly: { control: 'boolean' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+    startWithEditOpen: { control: 'boolean' },
+  },
+  render: ({ isReadOnly, size, startWithEditOpen }: EuiInlineEditTextProps) => (
     <EuiInlineEditText
-      inputAriaLabel="Edit text inline"
       defaultValue="Hello World!"
+      inputAriaLabel="Edit text inline"
+      isReadOnly={isReadOnly}
+      size={size}
+      startWithEditOpen={startWithEditOpen}
     />
   ),
   parameters: { vrt: { skip: true } },

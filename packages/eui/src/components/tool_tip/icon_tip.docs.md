@@ -8,18 +8,23 @@ docs_path: icon-tip
 
 `EuiIconTip` is an icon that shows a tooltip on hover or focus. Use it to explain options, other controls or parts of the interface.
 
-<!-- eui-story id="display-euiicontip--documentation" label="EuiIconTip" height="120" -->
+<!-- eui-story id="display-euiicontip--documentation" label="EuiIconTip" height="120" controls="content,position,size" -->
 
 ## Usage
 
-- It accepts all `EuiToolTip` props, plus `type`, `size`, `color` and `iconProps` for the icon.
-- Set `aria-label` to describe the icon.
-- Use an `iconProps` position utility class, such as `eui-alignTop`, to align the icon with text.
+### Content and icon
+
+It accepts all `EuiToolTip` props, plus `type`, `size`, `color` and `iconProps` for the icon. Set `aria-label` to describe the icon, since it has no visible text.
+
+### Aligning with text
+
+Use an `iconProps` position utility class, such as `eui-alignTop`, to align the icon with text.
 
 ## Guidelines
 
-- Show explanations inline when you can. Use an icon tip as a last resort.
-- Keep content to short, plain text. Use a popover for interactive content.
+Show explanations inline when you can. Use an icon tip as a last resort.
+
+Keep content to short, plain text. Use a [popover](/docs/components/popover/) for interactive content.
 
 ## API
 

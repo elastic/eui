@@ -19,6 +19,7 @@ import {
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
+import { SIZES } from '../tabs';
 import { EuiTabbedContent, EuiTabbedContentProps } from './tabbed_content';
 
 const tabs = [
@@ -86,8 +87,15 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTabbedContentProps) => (
+  args: { expand: false, size: 'm' },
+  argTypes: {
+    expand: { control: 'boolean' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ expand, size }: EuiTabbedContentProps) => (
     <EuiTabbedContent
+      expand={expand}
+      size={size}
       tabs={[
         {
           id: 'cobalt',

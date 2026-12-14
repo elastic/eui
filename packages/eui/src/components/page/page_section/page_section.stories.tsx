@@ -7,8 +7,19 @@
  */
 
 export const Documentation: Story = {
-  render: (_args: EuiPageSectionProps) => (
-    <EuiPageSection bottomBorder="extended" paddingSize="l">
+  args: {
+    bottomBorder: 'extended',
+    paddingSize: 'l',
+  },
+  argTypes: {
+    bottomBorder: { control: 'select', options: [true, false, 'extended'] },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ bottomBorder, paddingSize }: EuiPageSectionProps) => (
+    <EuiPageSection bottomBorder={bottomBorder} paddingSize={paddingSize}>
       Section content
     </EuiPageSection>
   ),

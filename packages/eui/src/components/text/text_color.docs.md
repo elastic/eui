@@ -12,11 +12,17 @@ docs_path: text-color
 
 ## Usage
 
-- Set `color` to `default`, `subdued`, `success`, `accent`, `accentSecondary`, `danger`, `warning`, `ghost` or `inherit`.
-- `ghost` is always white, whatever the theme. Use it on dark backgrounds.
-- `color` also accepts a `hex`, `rgb` or `rgba` value.
-- Set `cloneElement` to apply the color to a single child element instead of adding a wrapper. The child cannot be raw text.
-- Set `component` to `span` (default), `div` or `p`.
+### Color values
+
+Set `color` to `default`, `subdued`, `success`, `accent`, `accentSecondary`, `danger`, `warning`, `ghost` or `inherit`. `color` also accepts a `hex`, `rgb` or `rgba` value.
+
+`ghost` is always white, whatever the theme. Use it on dark backgrounds.
+
+### Wrapper or clone
+
+By default, `EuiTextColor` renders a wrapper element. Set `cloneElement` to apply the color to a single child element instead. The child cannot be raw text.
+
+Set `component` to `span` (default), `div` or `p`.
 
 ## API
 

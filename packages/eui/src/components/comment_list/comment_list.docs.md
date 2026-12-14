@@ -12,11 +12,23 @@ docs_path: comment-list
 
 ## Usage
 
-- Pass an array to `comments`, or render `EuiComment` children.
-- Give the list an `aria-label`, or point `aria-labelledby` at an external label.
-- Set `gutterSize` to change the space between comments.
-- For a comment form, place a `EuiMarkdownEditor` in a `EuiComment`. Render posted text with `EuiMarkdownFormat`.
-- While a comment posts, set the editor to `readOnly` and the submit button to `isLoading`.
+### Content
+
+Pass an array to `comments`, or render `EuiComment` children.
+
+Set `gutterSize` to change the space between comments.
+
+### Comment forms
+
+For a comment form, place an `EuiMarkdownEditor` in an `EuiComment`. Render posted text with `EuiMarkdownFormat`.
+
+While a comment posts, set the editor to `readOnly` and the submit button to `isLoading`.
+
+## Guidelines
+
+### Accessibility
+
+Give the list an `aria-label`, or point `aria-labelledby` at an external label.
 
 ## API
 

@@ -8,20 +8,33 @@ docs_path: page
 
 `EuiPage` is a flex wrapper that holds the sidebar and body of a page layout.
 
-<!-- eui-story id="layout-euipage-euipage--documentation" label="EuiPage" height="132" -->
+<!-- eui-story id="layout-euipage-euipage--documentation" label="EuiPage" height="132" controls="direction,paddingSize" -->
+
+## Types
+
+`EuiPageTemplate` builds these configurations for you. See the [page template](/docs/components/page-template/).
 
 ## Usage
 
-- It grows to fill the height of a flex container. Set `grow={false}` to stop that.
-- `direction` sets the flex direction.
-- `restrictWidth` sets a max width and centers the page. `true` uses `1200px`.
-- Wrap page contents in `EuiPageBody`. Add `EuiPageSidebar` as a sibling of the body.
-- `EuiPageTemplate` handles these configurations for you.
+### Height
+
+`EuiPage` grows to fill the height of a flex container. Set `grow={false}` to stop that.
+
+### Width
+
+`restrictWidth` sets a max width and centers the page. `true` uses `1200px`.
+
+### Children
+
+Wrap page contents in `EuiPageBody`. Add `EuiPageSidebar` as a sibling of the body.
 
 ## Guidelines
 
-- Keep the main content in a `plain` colored body or section.
-- When `EuiEmptyPrompt` replaces the main content, use a panel color opposite to the section color.
+### Colors
+
+Keep the main content in a `plain` colored body or section.
+
+When `EuiEmptyPrompt` replaces the main content, use a panel color opposite to the section color.
 
 ## API
 

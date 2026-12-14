@@ -103,11 +103,21 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPageHeaderProps) => (
+  args: {
+    bottomBorder: true,
+    description: 'Describes the current page.',
+    pageTitle: 'Page title',
+  },
+  argTypes: {
+    bottomBorder: { control: 'select', options: [true, false, 'extended'] },
+    description: { control: 'text' },
+    pageTitle: { control: 'text' },
+  },
+  render: ({ bottomBorder, description, pageTitle }: EuiPageHeaderProps) => (
     <EuiPageHeader
-      pageTitle="Page title"
-      description="Describes the current page."
-      bottomBorder
+      bottomBorder={bottomBorder}
+      description={description}
+      pageTitle={pageTitle}
       rightSideItems={[
         <EuiButton fill>Add something</EuiButton>,
         <EuiButton>Do something</EuiButton>,

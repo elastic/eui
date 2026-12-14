@@ -12,26 +12,57 @@ docs_path: in-memory-table
 
 ## Usage
 
-- Pass every item in `items`. The table filters, sorts and pages this array.
-- `sorting={true}` enables sorting. Set `sortable: true` on a column to sort by its `field`. Set `sortable` to a function to sort by a value calculated from the item.
-- `sorting={{ sort: { field, direction } }}` sets the initial sort.
-- `allowNeutralSort={false}` stops a third click from clearing the sort.
-- `pagination={true}` enables pagination. Pass an object for `pageSizeOptions`, `initialPageIndex` or `initialPageSize`.
-- `search={true}` adds a search bar. Pass `EuiSearchBarProps` to configure it.
-- `searchFormat="text"` searches plain text. Filters are ignored in this format.
-- `childrenBetween` renders content between the search bar and the table.
-- `noItemsMessage` renders when the table is empty.
-- Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection, or `selection.selected` with `selection.onSelectionChange` for controlled selection.
+Pass every item in `items`. The table filters, sorts and pages this array.
+
+### Sorting
+
+Set `sorting={true}` to enable sorting, then set `sortable: true` on a column to sort by its `field`. Pass a function to `sortable` to sort by a value calculated from the item.
+
+Use `sorting={{ sort: { field, direction } }}` for the initial sort. Set `allowNeutralSort={false}` to stop a third click from clearing the sort.
+
+### Pagination
+
+Set `pagination={true}` to enable paging. Pass an object to set `pageSizeOptions`, `initialPageIndex` or `initialPageSize`.
+
+### Search
+
+Set `search={true}` to add a search bar. Pass `EuiSearchBarProps` to configure it.
+
+`searchFormat="text"` searches plain text. Filters are ignored in this format.
+
+### Selection
+
+Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection. Use `selection.selected` with `selection.onSelectionChange` for controlled selection.
+
+### Empty state and extra content
+
+`noItemsMessage` renders when the table is empty. `childrenBetween` renders content between the search bar and the table.
 
 ## Guidelines
 
-- Set `tableCaption`. It labels the table and its pagination bar.
-- Keep column `name` values stable. Sorting finds the column by `name`, so define JSX names outside `render` or memoize them with `useMemo`.
-- Control the page with `pagination.pageIndex` and `pagination.pageSize`. Without them, the table returns to the first page when `items` changes.
-- `onTableChange` reports page and sort changes. The table already manages this state.
-- `executeQueryOptions.enabled={false}` skips the table's own search filtering. Use it when your app filters the items first.
-- If `search.onChange` returns a falsy value, the table does not filter in memory.
-- Set `panelled` outside EUI containers such as `EuiPanel` or `EuiFlyout`.
+### Table caption
+
+Set `tableCaption`. It labels the table and its pagination bar.
+
+### Column names
+
+Keep column `name` values stable. Sorting finds the column by `name`. Define JSX names outside `render` or memoize them with `useMemo`.
+
+### Page state
+
+Control the page with `pagination.pageIndex` and `pagination.pageSize`. Without them, the table returns to the first page when `items` changes.
+
+`onTableChange` reports page and sort changes. The table already manages this state.
+
+### Filtering in your app
+
+Set `executeQueryOptions.enabled={false}` to skip the table's own search filtering. Use it when your app filters the items first.
+
+If `search.onChange` returns a falsy value, the table does not filter in memory.
+
+### Panels
+
+Set `panelled` outside EUI containers such as `EuiPanel` or `EuiFlyout`.
 
 ## API
 

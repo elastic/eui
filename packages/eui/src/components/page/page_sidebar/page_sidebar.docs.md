@@ -8,15 +8,21 @@ docs_path: page-sidebar
 
 `EuiPageSidebar` is the side column of a page layout. It sits next to `EuiPageBody` inside `EuiPage`.
 
-<!-- eui-story id="layout-euipage-euipagesidebar--documentation" label="EuiPageSidebar" height="112" -->
+<!-- eui-story id="layout-euipage-euipagesidebar--documentation" label="EuiPageSidebar" height="112" controls="hasEmbellish,paddingSize" -->
 
 ## Usage
 
-- Set `panelled` on the sibling `EuiPageBody` when you have a sidebar.
-- `sticky` adds `position: sticky`. Pass `{ offset }` to account for fixed headers.
-- `minWidth` defaults to `248`.
-- `responsive` lists the breakpoints where `minWidth` becomes 100%. It defaults to `['xs', 's']`.
-- `hasEmbellish` renders a decorative visual in the top left corner.
+### Panelled body
+
+Set `panelled` on the sibling `EuiPageBody` when you have a sidebar.
+
+### Sticky
+
+`sticky` adds `position: sticky`. Pass `{ offset }` to account for fixed headers.
+
+### Width
+
+`minWidth` defaults to `248`. `responsive` lists the breakpoints where `minWidth` becomes 100%. It defaults to `['xs', 's']`.
 
 ## API
 

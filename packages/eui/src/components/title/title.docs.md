@@ -12,11 +12,23 @@ docs_path: title
 
 ## Usage
 
-- Wrap one element, usually a heading tag. Any markup works, since `EuiTitle` only applies style.
-- Set `size` to `l`, `m` (default), `s`, `xs`, `xxs` or `xxxs`.
-- Use `size="l"` for the page title. Only one should exist per page.
-- Use `xxxs` only when the title is inconsequential, like a label.
-- Set `textTransform="uppercase"` for uppercase text.
+### Wrapping and size
+
+Wrap one element, usually a heading tag. Any markup works, since `EuiTitle` only applies style. Set `size` to `l`, `m` (default), `s`, `xs`, `xxs` or `xxxs`.
+
+### Page title
+
+Use `size="l"` for the page title. Only one should exist per page.
+
+### Uppercase
+
+Set `textTransform="uppercase"` for uppercase text.
+
+## Guidelines
+
+### Small titles
+
+Use `xxxs` only when the title is inconsequential, like a label.
 
 ## API
 

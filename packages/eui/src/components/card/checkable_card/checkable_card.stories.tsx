@@ -111,14 +111,21 @@ export const WithInteractiveChildren: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCheckableCardProps) => (
+  args: { checkableType: 'checkbox', checked: false, disabled: false },
+  argTypes: {
+    checkableType: { control: 'select', options: ['radio', 'checkbox'] },
+    checked: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+  },
+  render: ({ checkableType, checked, disabled }: EuiCheckableCardProps) => (
     <EuiCheckableCard
+      checkableType={checkableType}
+      checked={checked}
+      disabled={disabled}
       id="checkable-card-documentation"
-      label="I am a checkbox"
-      checkableType="checkbox"
-      value="checkbox1"
-      checked={false}
+      label="Example option"
       onChange={() => {}}
+      value="checkbox1"
     />
   ),
   parameters: { vrt: { skip: true } },

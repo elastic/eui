@@ -56,9 +56,29 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormControlButtonProps) => (
-    <EuiFormControlLayout isDropdown>
-      <EuiFormControlButton placeholder="Placeholder text" />
+  args: { compressed: false, isDisabled: false, isInvalid: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: ({
+    compressed,
+    isDisabled,
+    isInvalid,
+  }: EuiFormControlButtonProps) => (
+    <EuiFormControlLayout
+      compressed={compressed}
+      isDisabled={isDisabled}
+      isDropdown
+      isInvalid={isInvalid}
+    >
+      <EuiFormControlButton
+        compressed={compressed}
+        isDisabled={isDisabled}
+        isInvalid={isInvalid}
+        placeholder="Placeholder text"
+      />
     </EuiFormControlLayout>
   ),
   parameters: { vrt: { skip: true } },

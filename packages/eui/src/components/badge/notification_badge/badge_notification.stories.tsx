@@ -10,8 +10,10 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
+  COLORS,
   EuiNotificationBadge,
   EuiNotificationBadgeProps,
+  SIZES,
 } from './badge_notification';
 
 const meta: Meta<EuiNotificationBadgeProps> = {
@@ -34,8 +36,15 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiNotificationBadgeProps) => (
-    <EuiNotificationBadge>5</EuiNotificationBadge>
+  args: { color: 'accent', size: 's' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, size }: EuiNotificationBadgeProps) => (
+    <EuiNotificationBadge color={color} size={size}>
+      5
+    </EuiNotificationBadge>
   ),
   parameters: { vrt: { skip: true } },
 };

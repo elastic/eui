@@ -8,23 +8,43 @@ docs_path: list-group
 
 `EuiListGroup` presents `EuiListGroupItem`s as a neatly formatted list, for example a list of links or actions.
 
-<!-- eui-story id="display-euilistgroup-euilistgroup--documentation" label="EuiListGroup" height="126" -->
+<!-- eui-story id="display-euilistgroup-euilistgroup--documentation" label="EuiListGroup" height="126" controls="bordered,color" -->
+
+## Types
+
+Use [pinnable list group](/docs/components/pinnable-list-group/) when users pin items. It takes the same props.
 
 ## Usage
 
-- Pass items as `EuiListGroupItem` children or as an array in `listItems`.
-- Set `href` on an item to render a link, or `onClick` to render a button.
-- Use `isActive` and `isDisabled` to set the item state.
-- Setting `target="_blank"` defaults `external` to `true`. Set `external` manually for other external links.
-- `extraAction` adds a secondary icon button to an item, for example to pin, favorite or delete it. It accepts `iconType`, `color`, `onClick` and `alwaysShow`.
-- Set `bordered` on the group for a bordered presentation.
-- Set `color` (`primary`, `text` or `subdued`) on the group or on single items. The default is `text`.
-- In small containers, use `showToolTips` and `wrapText` to handle truncated labels. Use `toolTipText` and `toolTipProps` on an item to customize its tooltip. The default tooltip text is the `label`.
+### Items
+
+Pass items as `EuiListGroupItem` children or as an array in `listItems`. Set `href` on an item to render a link, or `onClick` to render a button.
+
+### External links
+
+`target="_blank"` on an item sets `external` to `true`. Set `external` yourself for other external links.
+
+### Extra actions
+
+`extraAction` adds a secondary icon button to an item, for example to pin, favorite or delete it.
+
+### Colors
+
+Set `color` on the group to color all items. An item with its own `color` keeps it.
+
+### Truncated labels
+
+In small containers, use `showToolTips` and `wrapText` to handle truncated labels. The tooltip shows the `label` by default. Use `toolTipText` or `toolTipProps` on an item to change it.
 
 ## Guidelines
 
-- Always set `aria-label` in `extraAction`.
-- Don't use `href` and `onClick` together on an item. It may cause problems.
+### Accessibility
+
+Always set `aria-label` in `extraAction`. The button is an icon with no text.
+
+### Links and actions
+
+Don't use `href` and `onClick` together on an item. It may cause problems.
 
 ## API
 

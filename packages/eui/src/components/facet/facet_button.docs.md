@@ -8,19 +8,27 @@ docs_path: facet-button
 
 `EuiFacetButton` is a filter option. Use it in a list that you filter by one or more search parameters.
 
-<!-- eui-story id="navigation-euifacetbutton--documentation" label="EuiFacetButton" height="60" -->
+<!-- eui-story id="navigation-euifacetbutton--documentation" label="EuiFacetButton" height="60" controls="isDisabled,isLoading,isSelected" -->
 
 ## Usage
 
-- Pass `quantity` to show a count next to the label.
-- Pass `icon` for a color or label indicator, or an avatar. Any node works. `EuiIcon` or `EuiAvatar` is preferred.
-- Set `isSelected` to show the current selection.
-- Set `isDisabled` to block the button.
-- Set `isLoading` to replace the quantity with a loading spinner. The button is disabled while loading.
+### Counts and icons
+
+Pass `quantity` to show a count next to the label. Pass `icon` for a color or label indicator, or an avatar. Any node works, but `EuiIcon` or `EuiAvatar` is preferred.
+
+### Selection
+
+Set `isSelected` to show the current selection.
+
+### Disabled and loading states
+
+Set `isDisabled` to block the button. Set `isLoading` to replace the quantity with a loading spinner. The button is disabled while loading.
 
 ## Guidelines
 
-- Decide whether each group allows one or many selections.
+### Selection mode
+
+Decide whether each group allows one or many selections.
 
 ## API
 

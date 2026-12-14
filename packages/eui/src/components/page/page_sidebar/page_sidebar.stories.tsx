@@ -59,9 +59,22 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPageSidebarProps) => (
+  args: {
+    hasEmbellish: false,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    hasEmbellish: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ hasEmbellish, paddingSize }: EuiPageSidebarProps) => (
     <EuiPage>
-      <EuiPageSidebar paddingSize="m">Sidebar content</EuiPageSidebar>
+      <EuiPageSidebar hasEmbellish={hasEmbellish} paddingSize={paddingSize}>
+        Sidebar content
+      </EuiPageSidebar>
       <EuiPageSection>Page content</EuiPageSection>
     </EuiPage>
   ),

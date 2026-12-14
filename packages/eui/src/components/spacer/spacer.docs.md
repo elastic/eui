@@ -12,7 +12,7 @@ docs_path: spacer
 
 ## Usage
 
-- Set the height with `size`: `xs`, `s`, `m` (default), `l`, `xl` or `xxl`. Sizes align to the EUI vertical grid.
+Set the height with `size`. Sizes follow the EUI vertical grid, from `xs` to `xxl`. The default is `m`.
 
 ## API
 

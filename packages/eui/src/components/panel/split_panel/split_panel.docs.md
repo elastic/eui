@@ -6,17 +6,27 @@ docs_path: split-panel
 
 # Split panel
 
-`EuiSplitPanel` is a composition of one outer and several inner [panels](/docs/components/panel/). Use `EuiSplitPanel.Outer` and `EuiSplitPanel.Inner`.
+`EuiSplitPanel` joins one outer and several inner [panels](/docs/components/panel/). Use `EuiSplitPanel.Outer` and `EuiSplitPanel.Inner`.
 
 <!-- eui-story id="layout-euisplitpanel--documentation" label="EuiSplitPanel" height="124" -->
 
+## Types
+
+`direction` sets the layout. `column` (default) stacks the inner panels on top of each other. `row` puts them side by side.
+
 ## Usage
 
-- Both parts accept the same props as `EuiPanel`, except a few that would break the layout. `Outer` has no `paddingSize`.
-- `direction` is `column` (default) or `row`.
-- A `row` stacks on small screens. Pass breakpoint names, for example `['xs', 's']`, to `responsive` to change where it stacks. Use `responsive={false}` to turn it off.
-- Panels grow to fill the space. Set `grow={false}` on `Outer` or on an `Inner` to stop that.
-- Use `color` on `Inner` to shade a part, for example `subdued`.
+### Props
+
+`Outer` and `Inner` accept the same props as `EuiPanel`, except a few that would break the layout. `Outer` has no `paddingSize`.
+
+### Responsive row
+
+A `row` stacks on small screens. Pass breakpoint names, such as `['xs', 's']`, to `responsive` to change where it stacks. Use `responsive={false}` to turn this off.
+
+### Sizing and color
+
+Panels grow to fill the space. Set `grow={false}` on `Outer` or on an `Inner` to stop that. Use `color` on `Inner` to shade one part, for example `subdued`.
 
 ## API
 

@@ -67,11 +67,19 @@ type Story = StoryObj<EuiFieldPasswordProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiFieldPasswordProps) => (
+  args: { compressed: false, isInvalid: false, type: 'dual' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    type: { control: 'select', options: ['password', 'text', 'dual'] },
+  },
+  render: ({ compressed, isInvalid, type }: EuiFieldPasswordProps) => (
     <EuiFieldPassword
-      placeholder="Password"
-      type="dual"
       aria-label="Password that can be toggled between hidden and shown"
+      compressed={compressed}
+      isInvalid={isInvalid}
+      placeholder="Password"
+      type={type}
     />
   ),
   parameters: { vrt: { skip: true } },

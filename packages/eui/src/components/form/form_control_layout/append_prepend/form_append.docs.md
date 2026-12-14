@@ -8,23 +8,37 @@ docs_path: form-append
 
 `EuiFormAppend` renders the content of the `append` prop of a form control. Use it for a metric like "px" or "ms", or for a small action.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--documentation" label="EuiFormAppend" height="68" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--documentation" label="EuiFormAppend" height="68" controls="compressed,label" -->
 
 ## Usage
 
-- Set `label`, `iconLeft` and `iconRight`. `children` is added after them.
-- Set `element="button"` and `onClick` to make it interactive.
-- Set `compressed` to match a compressed control.
-- Non-interactive content becomes a `<label>` linked to the control when the control has an `id`. Use `inputId` to link to a specific control.
-- With both `prepend` and `append`, set `inputId=""` on one to unlink it.
+### Content
+
+Set `label`, `iconLeft` and `iconRight`. `children` is added after them. Set `compressed` to match a compressed control.
+
+### Interactive content
+
+Set `element="button"` and `onClick` to make it interactive.
+
+### Linking to a control
+
+Non-interactive content becomes a `<label>` linked to the control when the control has an `id`. Use `inputId` to link to a specific control.
+
+With both `prepend` and `append`, set `inputId=""` on one to unlink it.
 
 ## Guidelines
 
-- Use `prepend` and `append` props on form controls. They take a string or a single node.
-- Strings are wrapped in `EuiFormPrepend` or `EuiFormAppend` automatically.
-- Wrap the component in `EuiPopover` or `EuiToolTip` when needed.
-- Only one interaction per `prepend` or `append` is supported.
-- Without `id` on the control, non-interactive content renders as a `<span>`. Pass `aria-label` or `aria-labelledby` to the control.
+### Using the props
+
+Use the `prepend` and `append` props on form controls. They take a string or a single node. Strings are wrapped in `EuiFormPrepend` or `EuiFormAppend` automatically.
+
+### Interaction limit
+
+Only one interaction per `prepend` or `append` is supported. Wrap the component in `EuiPopover` or `EuiToolTip` when needed.
+
+### Accessibility
+
+Without `id` on the control, non-interactive content renders as a `<span>`. Pass `aria-label` or `aria-labelledby` to the control.
 
 ## API
 

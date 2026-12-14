@@ -44,8 +44,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiAccordionProps) => (
-    <EuiAccordion id="accordion-docs" buttonContent="Click to toggle">
+  args: { arrowDisplay: 'left', isDisabled: false },
+  argTypes: {
+    arrowDisplay: { control: 'select', options: ['left', 'right', 'none'] },
+    isDisabled: { control: 'boolean' },
+  },
+  render: ({ arrowDisplay, isDisabled }: EuiAccordionProps) => (
+    <EuiAccordion
+      arrowDisplay={arrowDisplay}
+      buttonContent="Click to toggle"
+      id="accordion-docs"
+      isDisabled={isDisabled}
+    >
       Accordion content
     </EuiAccordion>
   ),

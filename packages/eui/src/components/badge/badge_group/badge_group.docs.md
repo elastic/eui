@@ -12,8 +12,13 @@ docs_path: badge-group
 
 ## Usage
 
-- Use `gutterSize` to set the space between badges.
-- Badges stay on one line. Text that is wider than the parent is truncated, and the full text shows in the `title` attribute.
+### Spacing
+
+Use `gutterSize` to set the space between badges.
+
+### Wrapping and truncation
+
+Each badge stays on one line. Text that is wider than the parent is truncated, and the full text shows in the `title` attribute.
 
 ## API
 

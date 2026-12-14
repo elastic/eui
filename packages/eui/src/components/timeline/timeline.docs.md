@@ -10,21 +10,31 @@ docs_path: timeline
 
 <!-- eui-story id="display-euitimeline-euitimeline--documentation" label="EuiTimeline" height="188" -->
 
+## Types
+
+For ordered instructions with progress, use [Steps](/docs/components/steps/). For comments or logged actions, use [Comment list](/docs/components/comment-list/).
+
 ## Usage
 
-- Each item has an `icon` on the left and `children` as the event content on the right.
-- `icon` takes any `IconType` or a custom node, such as `EuiAvatar`. Keep it no larger than 40x40.
-- Use icons of the same size for visual consistency.
-- Wrap each `EuiTimelineItem` in an `EuiTimeline`. This applies the styles and the right list semantics.
-- Set `verticalAlign="top"` on an item when its content is tall.
-- Use `gutterSize` to set the space between items.
+### Items
+
+Each item has an `icon` on the left and `children` as the event content on the right. `icon` takes any `IconType` or a custom node, such as `EuiAvatar`. Keep it no larger than 40x40, and use icons of the same size for visual consistency.
+
+Wrap each `EuiTimelineItem` in an `EuiTimeline`. This applies the styles and the right list semantics.
+
+### Spacing
+
+Set `verticalAlign="top"` on an item when its content is tall. Use `gutterSize` to set the space between items.
 
 ## Guidelines
 
-- Give `EuiTimeline` an `aria-label`, or point `aria-labelledby` at the ID of an external label.
-- Give each item an `iconAriaLabel` when its icon carries meaning.
-- For one line of content, wrap it in `EuiText`. For multi-line content, use `EuiPanel` or `EuiSplitPanel`. For editors and similar components, pass them with no wrapper.
-- For ordered instructions with progress, use `EuiSteps`. For comments or logged actions, use `EuiCommentList`.
+### Accessibility
+
+Give `EuiTimeline` an `aria-label`, or point `aria-labelledby` at the ID of an external label. Give each item an `iconAriaLabel` when its icon carries meaning.
+
+### Content
+
+For one line of content, wrap it in `EuiText`. For multi-line content, use `EuiPanel` or `EuiSplitPanel`. For editors and similar components, pass them with no wrapper.
 
 ## API
 

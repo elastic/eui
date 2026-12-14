@@ -12,14 +12,39 @@ docs_path: bottom-bar
 
 ## Usage
 
-- For forms, show it only when the form is in a savable state.
-- `paddingSize` accepts `s`, `m` (default), `l` and `none`.
-- `position` is `fixed` (default, in a portal at the bottom of the window), `sticky` (renders in place and sticks to the window edge as it nears) or `static` (normal DOM behavior).
-- Adjust placement with `top`, `right`, `bottom` and `left`.
-- `affordForDisplacement` (default `true`) adds bottom padding equal to the bar height on `<body>`, so the bar does not cover content. Set it to `false` to reduce scrollbars, at the cost of overlapping content.
-- With `affordForDisplacement` and `position="fixed"`, `--euiBottomBarOffset` is set globally. Use it to offset other fixed elements, for example `padding-bottom: var(--euiBottomBarOffset, 0)`. It updates on resize and is removed when the bar closes.
-- Set `landmarkHeading` to change the screen reader heading (default "Page level controls").
-- `EuiPageTemplate` can show a bottom bar in your page layout.
+### Forms
+
+For forms, show the bar only when the form is in a savable state.
+
+### Position
+
+`position` sets how the bar is placed:
+
+- `fixed` (default): in a portal at the bottom of the window.
+- `sticky`: renders in place and sticks to the window edge as it nears.
+- `static`: normal DOM behavior.
+
+Adjust placement with `top`, `right`, `bottom` and `left`.
+
+### Space for content
+
+`affordForDisplacement` (default `true`) adds bottom padding equal to the bar height on `<body>`, so the bar does not cover content. Set it to `false` to reduce scrollbars, at the cost of overlapping content.
+
+With `affordForDisplacement` and `position="fixed"`, `--euiBottomBarOffset` is set globally. Use it to offset other fixed elements, for example `padding-bottom: var(--euiBottomBarOffset, 0)`. It updates on resize and is removed when the bar closes.
+
+### Padding
+
+`paddingSize` accepts `s`, `m` (default), `l` and `none`.
+
+### Page layout
+
+`EuiPageTemplate` can show a bottom bar in your page layout.
+
+## Guidelines
+
+### Accessibility
+
+Set `landmarkHeading` to change the screen reader heading (default "Page level controls").
 
 ## API
 

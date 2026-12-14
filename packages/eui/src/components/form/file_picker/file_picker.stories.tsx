@@ -96,11 +96,22 @@ export const ControlledWithFiles: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFilePickerProps) => (
+  args: {
+    display: 'large',
+    initialPromptText: 'Select or drag and drop multiple files',
+    multiple: true,
+  },
+  argTypes: {
+    display: { control: 'select', options: ['default', 'large'] },
+    initialPromptText: { control: 'text' },
+    multiple: { control: 'boolean' },
+  },
+  render: ({ display, initialPromptText, multiple }: EuiFilePickerProps) => (
     <EuiFilePicker
-      multiple
-      initialPromptText="Select or drag and drop multiple files"
       aria-label="Use aria labels when no actual label is in use"
+      display={display}
+      initialPromptText={initialPromptText}
+      multiple={multiple}
     />
   ),
   parameters: { vrt: { skip: true } },

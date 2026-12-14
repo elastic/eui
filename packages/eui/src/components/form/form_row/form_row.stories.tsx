@@ -233,9 +233,20 @@ export const TallLabelAppend: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormRowProps) => (
-    <EuiFormRow label="Name" helpText="Your full name.">
-      <EuiFieldText name="name" />
+  args: { isDisabled: false, isInvalid: false },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: ({ isDisabled, isInvalid }: EuiFormRowProps) => (
+    <EuiFormRow
+      error="Enter your full name."
+      helpText="Your full name."
+      isDisabled={isDisabled}
+      isInvalid={isInvalid}
+      label="Name"
+    >
+      <EuiFieldText isInvalid={isInvalid} name="name" />
     </EuiFormRow>
   ),
   parameters: { vrt: { skip: true } },

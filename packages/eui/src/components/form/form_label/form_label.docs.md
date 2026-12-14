@@ -8,19 +8,33 @@ docs_path: form-label
 
 `EuiFormLabel` renders a form label. In most cases, use the `label` prop of `EuiFormRow` instead, which links the label to the control.
 
-<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--documentation" label="EuiFormLabel" height="45" -->
+<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--documentation" label="EuiFormLabel" height="45" controls="isDisabled,isInvalid" -->
 
 ## Usage
 
-- Set `type` to `legend` when used inside a `fieldset`. The default is `label`.
-- Use `isFocused`, `isInvalid` and `isDisabled` to match the control state.
+### Label type
+
+Set `type` to `legend` when used inside a `fieldset`. The default is `label`.
+
+### Control state
+
+Use `isFocused`, `isInvalid` and `isDisabled` to match the control state.
 
 ## Guidelines
 
-- Controls with their own label (`EuiSwitch`, `EuiButton`, `EuiLink`) don't need the `EuiFormRow` label. Pass `hasChildLabel={false}` to the wrapping `EuiFormRow`.
-- If the name is shown without the `label` prop, link it to the control. Duplicate the text in `aria-label`, or pass the text `id` to `aria-labelledby`.
-- Some controls, such as `EuiSelectable`, need `aria-label` or `aria-labelledby` even inside a labelled `EuiFormRow`.
-- Test with a screen reader.
+### Controls with their own label
+
+Controls with their own label (`EuiSwitch`, `EuiButton`, `EuiLink`) don't need the `EuiFormRow` label. Pass `hasChildLabel={false}` to the wrapping `EuiFormRow`.
+
+### Accessible names
+
+If the name is shown without the `label` prop, link it to the control. Duplicate the text in `aria-label`, or pass the text `id` to `aria-labelledby`.
+
+Some controls, such as `EuiSelectable`, need `aria-label` or `aria-labelledby` even inside a labelled `EuiFormRow`.
+
+### Testing
+
+Test with a screen reader.
 
 ## API
 

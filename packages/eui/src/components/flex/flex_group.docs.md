@@ -8,16 +8,29 @@ docs_path: flex-group
 
 `EuiFlexGroup` sets up layouts for a single row of content, or a column with `direction="column"`. By default, each `EuiFlexItem` stretches to match its siblings.
 
-<!-- eui-story id="layout-euiflexgroup--documentation" label="EuiFlexGroup" height="76" -->
+<!-- eui-story id="layout-euiflexgroup--documentation" label="EuiFlexGroup" height="76" controls="alignItems,direction,gutterSize" -->
 
 ## Usage
 
-- The group is responsive by default and stacks items vertically on small screens.
-- Set `responsive={false}` to keep one row at all sizes, for example for groups used only for alignment and margins.
-- `justifyContent` and `alignItems` take normal flexbox values.
-- Use `grow={false}` on items that should not stretch, for example to separate two items or center a single one.
-- Set `wrap` when items have minimum widths and should wrap in narrow containers.
-- `gutterSize` sets the spacing between items. The default is `m`.
+### Responsive behavior
+
+The group is responsive by default and stacks items vertically on small screens. Set `responsive={false}` to keep one row at all sizes, for example for groups used only for alignment and margins.
+
+### Alignment
+
+`justifyContent` and `alignItems` take normal flexbox values.
+
+### Item sizing
+
+Use `grow={false}` on items that should not stretch, for example to separate two items or center a single one.
+
+### Wrapping
+
+Set `wrap` when items have minimum widths and should wrap in narrow containers.
+
+### Spacing
+
+`gutterSize` sets the spacing between items. The default is `m`.
 
 ## API
 

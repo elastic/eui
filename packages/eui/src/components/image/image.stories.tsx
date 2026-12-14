@@ -10,7 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiImage } from './image';
-import { EuiImageProps } from './image_types';
+import { EuiImageProps, SIZES } from './image_types';
 
 const meta: Meta<EuiImageProps> = {
   title: 'Display/EuiImage',
@@ -39,13 +39,23 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiImageProps) => (
+  args: {
+    allowFullScreen: true,
+    hasShadow: true,
+    size: 'm',
+  },
+  argTypes: {
+    allowFullScreen: { control: 'boolean' },
+    hasShadow: { control: 'boolean' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ allowFullScreen, hasShadow, size }: EuiImageProps) => (
     <EuiImage
-      size="m"
-      hasShadow
-      allowFullScreen
-      caption="Spotted jelly"
+      allowFullScreen={allowFullScreen}
       alt="Many small white-spotted pink jellyfish floating in a dark aquarium"
+      caption="Spotted jelly"
+      hasShadow={hasShadow}
+      size={size}
       src="https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=900&fit=crop&q=60"
     />
   ),

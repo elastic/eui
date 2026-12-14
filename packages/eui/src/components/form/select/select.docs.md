@@ -8,21 +8,31 @@ docs_path: select
 
 `EuiSelect` is a dropdown that renders a native HTML `<select>`. Use it to pick a single option from a list of 7 to 12 options. For fewer than 7 options, consider a radio group.
 
-<!-- eui-story id="forms-euiselect--documentation" label="EuiSelect" height="68" -->
+<!-- eui-story id="forms-euiselect--documentation" label="EuiSelect" height="68" controls="compressed,isInvalid,isLoading" -->
+
+## Types
+
+`EuiSelect` uses the native select. For custom input and option displays, use [super select](/docs/components/super-select/).
 
 ## Usage
 
-- Pass choices as `options`, each with a `value` and `text`.
-- Control it with `value` and `onChange`, or use `defaultValue` for an uncontrolled select.
-- `hasNoInitialSelection` shows an empty selection until the user picks an option.
-- Use `prepend` and `append` to add text or elements before or after the select.
-- `isInvalid` marks the select as invalid, `isLoading` shows a loading state and `compressed` makes it shorter.
-- `fullWidth` fills the parent. It defaults to the `fullWidth` prop of `EuiForm`.
+### Options and value
+
+Pass choices as `options`, each with a `value` and `text`. Control it with `value` and `onChange`, or use `defaultValue` for an uncontrolled select. `hasNoInitialSelection` shows an empty selection until the user picks an option.
+
+### Adding content
+
+Use `prepend` and `append` to add text or elements before or after the select.
+
+### States and width
+
+`isInvalid` marks the select as invalid, `isLoading` shows a loading state and `compressed` makes it shorter. `fullWidth` fills the parent. It defaults to the `fullWidth` prop of `EuiForm`.
 
 ## Guidelines
 
-- Wrap the select in `EuiFormRow` to add a label, help text and error text. `EuiFormRow` sets the `id` of its child.
-- When there is no visible label, set `aria-label`.
+Wrap the select in `EuiFormRow` to add a label, help text and error text. `EuiFormRow` sets the `id` of its child.
+
+When there is no visible label, set `aria-label`.
 
 ## API
 

@@ -53,13 +53,25 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFilterButtonProps) => (
+  args: { hasActiveFilters: true, isSelected: false, isToggle: false },
+  argTypes: {
+    hasActiveFilters: { control: 'boolean' },
+    isSelected: { control: 'boolean' },
+    isToggle: { control: 'boolean' },
+  },
+  render: ({
+    hasActiveFilters,
+    isSelected,
+    isToggle,
+  }: EuiFilterButtonProps) => (
     <EuiFilterGroup>
       <EuiFilterButton
+        hasActiveFilters={hasActiveFilters}
         iconType="chevronSingleDown"
-        numFilters={12}
-        hasActiveFilters
+        isSelected={isSelected}
+        isToggle={isToggle}
         numActiveFilters={3}
+        numFilters={12}
       >
         Status
       </EuiFilterButton>

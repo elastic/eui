@@ -99,16 +99,23 @@ export const PageTemplate: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiEmptyPromptProps) => (
+  args: { color: 'plain', layout: 'vertical' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['transparent', 'plain', 'subdued', 'danger'],
+    },
+    layout: { control: 'select', options: ['vertical', 'horizontal'] },
+  },
+  render: ({ color, layout }: EuiEmptyPromptProps) => (
     <EuiEmptyPrompt
-      iconType="logoSecurity"
-      title={<h2>Start adding cases</h2>}
-      body={<p>Add a new case or change your filter settings.</p>}
       actions={
         <EuiButton color="primary" fill>
           Add a case
         </EuiButton>
       }
+      body={<p>Add a new case or change your filter settings.</p>}
+      color={color}
       footer={
         <>
           <EuiTitle size="xxs">
@@ -119,6 +126,9 @@ export const Documentation: Story = {
           </EuiLink>
         </>
       }
+      iconType="logoSecurity"
+      layout={layout}
+      title={<h2>Start adding cases</h2>}
     />
   ),
   parameters: { vrt: { skip: true } },

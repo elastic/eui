@@ -73,8 +73,18 @@ const FilterButtonPopover = ({ label = 'Composers' }: { label?: string }) => {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFilterGroupProps) => (
-    <EuiFilterGroup>
+  args: { display: 'regular', fullWidth: false, showDividers: true },
+  argTypes: {
+    display: { control: 'select', options: ['regular', 'highlighted'] },
+    fullWidth: { control: 'boolean' },
+    showDividers: { control: 'boolean' },
+  },
+  render: ({ display, fullWidth, showDividers }: EuiFilterGroupProps) => (
+    <EuiFilterGroup
+      display={display}
+      fullWidth={fullWidth}
+      showDividers={showDividers}
+    >
       <EuiFilterButton isToggle isSelected hasActiveFilters>
         Open
       </EuiFilterButton>

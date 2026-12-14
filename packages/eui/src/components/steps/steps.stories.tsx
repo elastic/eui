@@ -81,8 +81,14 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiStepsProps) => (
+  args: { firstStepNumber: 1, titleSize: 's' },
+  argTypes: {
+    firstStepNumber: { control: 'number' },
+    titleSize: { control: 'select', options: ['m', 's', 'xs', 'xxs'] },
+  },
+  render: ({ firstStepNumber, titleSize }: EuiStepsProps) => (
     <EuiSteps
+      firstStepNumber={firstStepNumber}
       steps={[
         {
           title: 'Step 1',
@@ -101,6 +107,7 @@ export const Documentation: Story = {
           ),
         },
       ]}
+      titleSize={titleSize}
     />
   ),
   parameters: { vrt: { skip: true } },

@@ -9,9 +9,11 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { TITLE_SIZES } from '../title/title';
 import {
   EuiInlineEditTitle,
   EuiInlineEditTitleProps,
+  HEADINGS,
 } from './inline_edit_title';
 
 const meta: Meta<EuiInlineEditTitleProps> = {
@@ -44,11 +46,31 @@ export const EditMode: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiInlineEditTitleProps) => (
+  args: {
+    heading: 'h3',
+    isReadOnly: false,
+    size: 'm',
+    startWithEditOpen: false,
+  },
+  argTypes: {
+    heading: { control: 'select', options: HEADINGS },
+    isReadOnly: { control: 'boolean' },
+    size: { control: 'select', options: TITLE_SIZES },
+    startWithEditOpen: { control: 'boolean' },
+  },
+  render: ({
+    heading,
+    isReadOnly,
+    size,
+    startWithEditOpen,
+  }: EuiInlineEditTitleProps) => (
     <EuiInlineEditTitle
-      heading="h3"
-      inputAriaLabel="Edit title inline"
       defaultValue="Hello World!"
+      heading={heading}
+      inputAriaLabel="Edit title inline"
+      isReadOnly={isReadOnly}
+      size={size}
+      startWithEditOpen={startWithEditOpen}
     />
   ),
   parameters: { vrt: { skip: true } },

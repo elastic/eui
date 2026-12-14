@@ -124,12 +124,26 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormControlLayoutProps) => (
-    <EuiFormControlLayout icon="magnify" clear={{ onClick: () => {} }}>
+  args: { compressed: false, isInvalid: false, isLoading: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: ({ compressed, isInvalid, isLoading }: EuiFormControlLayoutProps) => (
+    <EuiFormControlLayout
+      clear={{ onClick: () => {} }}
+      compressed={compressed}
+      icon="magnify"
+      isInvalid={isInvalid}
+      isLoading={isLoading}
+    >
       <EuiFieldText
-        type="search"
-        controlOnly
         aria-label="Use aria labels when no actual label is in use"
+        compressed={compressed}
+        controlOnly
+        isInvalid={isInvalid}
+        type="search"
       />
     </EuiFormControlLayout>
   ),

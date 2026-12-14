@@ -13,7 +13,8 @@ import { faker } from '@faker-js/faker';
 faker.seed(42);
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
-import { EuiText, EuiTextProps } from './text';
+import { EuiText, EuiTextProps, TEXT_SIZES } from './text';
+import { ALIGNMENTS } from './text_align';
 
 const meta: Meta<EuiTextProps> = {
   title: 'Display/EuiText/EuiText',
@@ -41,8 +42,13 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTextProps) => (
-    <EuiText>
+  args: { size: 's', textAlign: 'left' },
+  argTypes: {
+    size: { control: 'select', options: TEXT_SIZES },
+    textAlign: { control: 'select', options: ALIGNMENTS },
+  },
+  render: ({ size, textAlign }: EuiTextProps) => (
+    <EuiText size={size} textAlign={textAlign}>
       <h2>Heading</h2>
       <p>
         A paragraph with a <a href="#">link</a> and <code>inline code</code>.

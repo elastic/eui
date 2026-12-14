@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiTitle } from '../../title';
 
-import { EuiBetaBadge, EuiBetaBadgeProps } from './beta_badge';
+import { COLORS, EuiBetaBadge, EuiBetaBadgeProps, SIZES } from './beta_badge';
 
 const meta: Meta<EuiBetaBadgeProps> = {
   title: 'Display/EuiBetaBadge',
@@ -45,9 +45,17 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBetaBadgeProps) => (
+  args: { color: 'hollow', label: 'Beta', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    label: { control: 'text' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, label, size }: EuiBetaBadgeProps) => (
     <EuiBetaBadge
-      label="Beta"
+      color={color}
+      label={label}
+      size={size}
       tooltipContent="This functionality is still under development and not ready for production usage."
     />
   ),

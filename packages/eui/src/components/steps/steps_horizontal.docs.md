@@ -12,15 +12,23 @@ docs_path: steps-horizontal
 
 ## Usage
 
-- Each step needs an `onClick`. Steps are buttons.
-- Set `status` on each step to show progress. The default is `incomplete`. The filled style is reserved for `current`.
-- Set `disabled` on a step to disable it. This overrides `status`.
-- Set `size` to `xs`, `s` or `m` to change the step circles. The default is `m`.
-- Pass `aria-label` on a step to replace its generated label.
+### Steps
+
+Each step needs an `onClick`. Steps are buttons. Pass `aria-label` on a step to replace its generated label.
+
+### Progress
+
+Set `status` on each step to show progress. The default is `incomplete`. The filled style is reserved for `current`.
+
+Set `disabled` on a step to disable it. This overrides `status`.
+
+### Size
+
+Set `size` to `xs`, `s` or `m` to change the step circles. The default is `m`.
 
 ## Guidelines
 
-- Use it only when the form or setup can be split into pages.
+Use it only when the form or setup can be split into pages.
 
 ## API
 

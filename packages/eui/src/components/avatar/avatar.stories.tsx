@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiAvatar, EuiAvatarProps } from './avatar';
+import { EuiAvatar, EuiAvatarProps, SIZES, TYPES } from './avatar';
 
 const meta: Meta<EuiAvatarProps> = {
   title: 'Display/EuiAvatar',
@@ -41,8 +41,13 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiAvatarProps) => (
-    <EuiAvatar name="Leonardo Dude" size="l" />
+  args: { size: 'l', type: 'user' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+    type: { control: 'select', options: TYPES },
+  },
+  render: ({ size, type }: EuiAvatarProps) => (
+    <EuiAvatar name="Leonardo Dude" size={size} type={type} />
   ),
   parameters: { vrt: { skip: true } },
 };

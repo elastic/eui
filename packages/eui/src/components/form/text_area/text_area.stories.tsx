@@ -13,7 +13,7 @@ import {
   disableStorybookControls,
   enableFunctionToggleControls,
 } from '../../../../.storybook/utils';
-import { EuiTextArea, EuiTextAreaProps } from './text_area';
+import { EuiTextArea, EuiTextAreaProps, RESIZE } from './text_area';
 import { EuiButtonIcon } from '../../button';
 
 const meta: Meta<EuiTextAreaProps> = {
@@ -58,10 +58,26 @@ export const IconShape: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTextAreaProps) => (
+  args: {
+    compressed: false,
+    isInvalid: false,
+    isLoading: false,
+    resize: 'vertical',
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    resize: { control: 'select', options: RESIZE },
+  },
+  render: ({ compressed, isInvalid, isLoading, resize }: EuiTextAreaProps) => (
     <EuiTextArea
-      placeholder="Placeholder text"
       aria-label="Use aria labels when no actual label is in use"
+      compressed={compressed}
+      isInvalid={isInvalid}
+      isLoading={isLoading}
+      placeholder="Placeholder text"
+      resize={resize}
     />
   ),
   parameters: { vrt: { skip: true } },

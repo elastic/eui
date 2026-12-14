@@ -15,6 +15,7 @@ import {
 } from '../../../.storybook/utils';
 import { EuiFlexGroup } from '../flex';
 import { EuiButton, EuiButtonIcon } from '../button';
+import { popoverAnchorPosition } from '../popover/popover';
 import { EuiTourStep, EuiTourStepProps } from './tour_step';
 
 const meta: Meta<EuiTourStepProps> = {
@@ -69,16 +70,26 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTourStepProps) => (
+  args: {
+    anchorPosition: 'downLeft',
+    content: 'Tour step content',
+    title: 'Welcome!',
+  },
+  argTypes: {
+    anchorPosition: { control: 'select', options: popoverAnchorPosition },
+    content: { control: 'text' },
+    title: { control: 'text' },
+  },
+  render: ({ anchorPosition, content, title }: EuiTourStepProps) => (
     <EuiTourStep
-      title="Welcome!"
-      subtitle="Product tour"
-      content="Tour step content"
+      anchorPosition={anchorPosition}
+      content={content}
       isStepOpen
       onFinish={() => {}}
       step={1}
       stepsTotal={3}
-      anchorPosition="downLeft"
+      subtitle="Product tour"
+      title={title}
     >
       <EuiButton>Target element</EuiButton>
     </EuiTourStep>

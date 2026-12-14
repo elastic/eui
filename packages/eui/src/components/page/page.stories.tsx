@@ -49,8 +49,19 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPageProps) => (
-    <EuiPage paddingSize="m">
+  args: {
+    direction: 'row',
+    paddingSize: 'm',
+  },
+  argTypes: {
+    direction: { control: 'select', options: ['row', 'column'] },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ direction, paddingSize }: EuiPageProps) => (
+    <EuiPage direction={direction} paddingSize={paddingSize}>
       <EuiPageBody>
         <EuiPageSection>Page content</EuiPageSection>
       </EuiPageBody>

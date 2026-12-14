@@ -10,7 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexItem } from './flex_item';
-import { EuiFlexGrid, EuiFlexGridProps } from './flex_grid';
+import { EuiFlexGrid, EuiFlexGridProps, GUTTER_SIZES } from './flex_grid';
 
 const meta: Meta<EuiFlexGridProps> = {
   title: 'Layout/EuiFlexGrid',
@@ -50,8 +50,13 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFlexGridProps) => (
-    <EuiFlexGrid columns={3}>
+  args: { columns: 3, gutterSize: 'l' },
+  argTypes: {
+    columns: { control: 'select', options: [1, 2, 3, 4] },
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
+  },
+  render: ({ columns, gutterSize }: EuiFlexGridProps) => (
+    <EuiFlexGrid columns={columns} gutterSize={gutterSize}>
       <EuiFlexItem>One</EuiFlexItem>
       <EuiFlexItem>Two</EuiFlexItem>
       <EuiFlexItem>Three</EuiFlexItem>

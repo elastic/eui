@@ -8,13 +8,11 @@ docs_path: badge-notification
 
 `EuiNotificationBadge` shows the number of notifications, alerts or hidden selections. It is common in `EuiHeader` and `EuiFilterButton`.
 
-<!-- eui-story id="display-euinotificationbadge--documentation" label="EuiNotificationBadge" height="45" -->
+<!-- eui-story id="display-euinotificationbadge--documentation" label="EuiNotificationBadge" height="45" controls="color,size" -->
 
 ## Usage
 
-- Pass the count as `children`.
-- Set `color` to `accent` (default), `primary`, `subdued` or `success`.
-- Set `size` to `s` (default) or `m`.
+Pass the count as `children`. Pick `color` and `size` to fit the surrounding UI.
 
 ## API
 

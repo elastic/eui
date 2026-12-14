@@ -12,14 +12,21 @@ docs_path: illustration
 
 ## Usage
 
-- Pass an asset from `@elastic/eui-illustrations` to `type`.
-- `@elastic/eui-illustrations` is versioned and published separately from `@elastic/eui`. The catalog can change without an EUI release.
-- By default the SVG fills its container width. Set `fullWidth={false}` to keep its intrinsic width.
+### Choosing an asset
+
+Pass an asset from `@elastic/eui-illustrations` to `type`. The package is versioned and published separately from `@elastic/eui`, so the catalog can change without an EUI release.
+
+### Width
+
+The SVG fills its container width. Set `fullWidth={false}` to keep its intrinsic width.
 
 ## Guidelines
 
-- `alt` defaults to the illustration `title`. Set a more specific `alt` when the illustration conveys meaning.
-- Set `alt=""` for decorative illustrations. They are hidden from assistive technology.
+### Alt text
+
+`alt` defaults to the illustration `title`. Set a more specific `alt` when the illustration conveys meaning.
+
+Set `alt=""` for decorative illustrations. They are hidden from assistive technology.
 
 ## API
 

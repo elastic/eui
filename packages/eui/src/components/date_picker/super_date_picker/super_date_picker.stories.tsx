@@ -91,12 +91,25 @@ enableFunctionToggleControls(Playground, [
 ]);
 
 export const Documentation: Story = {
-  render: (_args: EuiSuperDatePickerProps) => (
+  args: { compressed: false, isQuickSelectOnly: false, width: 'restricted' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isQuickSelectOnly: { control: 'boolean' },
+    width: { control: 'select', options: ['restricted', 'full', 'auto'] },
+  },
+  render: ({
+    compressed,
+    isQuickSelectOnly,
+    width,
+  }: EuiSuperDatePickerProps) => (
     <EuiSuperDatePicker
-      start="now-15m"
+      compressed={compressed}
       end="now"
-      onTimeChange={() => {}}
+      isQuickSelectOnly={isQuickSelectOnly}
       onRefreshChange={() => {}}
+      onTimeChange={() => {}}
+      start="now-15m"
+      width={width}
     />
   ),
   parameters: { vrt: { skip: true } },

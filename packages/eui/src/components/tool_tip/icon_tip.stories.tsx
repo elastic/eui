@@ -17,6 +17,7 @@ import {
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiFlexGroup } from '../flex';
 import { EuiIconTip, EuiIconTipProps } from './icon_tip';
+import { POSITIONS } from './tool_tip';
 
 const meta: Meta<EuiIconTipProps> = {
   title: 'Display/EuiIconTip',
@@ -85,11 +86,22 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiIconTipProps) => (
+  args: {
+    content: 'Source maps map minified code to the original source',
+    position: 'right',
+    size: 'm',
+  },
+  argTypes: {
+    content: { control: 'text' },
+    position: { control: 'select', options: POSITIONS },
+    size: { control: 'select', options: ['s', 'm', 'l', 'xl'] },
+  },
+  render: ({ content, position, size }: EuiIconTipProps) => (
     <EuiIconTip
       aria-label="Source maps help"
-      content="Source maps map minified code to the original source"
-      position="right"
+      content={content}
+      position={position}
+      size={size}
     />
   ),
   parameters: { vrt: { skip: true } },

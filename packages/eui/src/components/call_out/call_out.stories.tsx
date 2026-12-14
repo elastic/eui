@@ -17,6 +17,7 @@ import {
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { EuiButton } from '../button';
 import { EuiCallOut, EuiCallOutProps } from './call_out';
+import { COLORS, SIZES } from './types';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiSpacer } from '../spacer';
 import { EuiText } from '../text';
@@ -77,15 +78,21 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCallOutProps) => (
+  args: { color: 'warning', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, size }: EuiCallOutProps) => (
     <EuiCallOut
-      title="Your index needs to be updated"
-      color="warning"
-      text="This operation may take a few minutes. You can continue using the app while it runs."
       actionProps={{
         primary: { children: 'Update now', onClick: () => {} },
         secondary: { children: 'Learn more', href: '#' },
       }}
+      color={color}
+      size={size}
+      text="This operation may take a few minutes. You can continue using the app while it runs."
+      title="Your index needs to be updated"
     />
   ),
   parameters: { vrt: { skip: true } },

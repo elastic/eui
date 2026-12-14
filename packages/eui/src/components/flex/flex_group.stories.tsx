@@ -10,7 +10,13 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexItem } from './flex_item';
-import { EuiFlexGroup, EuiFlexGroupProps } from './flex_group';
+import {
+  ALIGN_ITEMS,
+  DIRECTIONS,
+  EuiFlexGroup,
+  EuiFlexGroupProps,
+  GUTTER_SIZES,
+} from './flex_group';
 
 const meta: Meta<EuiFlexGroupProps> = {
   title: 'Layout/EuiFlexGroup',
@@ -51,8 +57,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFlexGroupProps) => (
-    <EuiFlexGroup alignItems="center">
+  args: { alignItems: 'center', direction: 'row', gutterSize: 'm' },
+  argTypes: {
+    alignItems: { control: 'select', options: ALIGN_ITEMS },
+    direction: { control: 'select', options: DIRECTIONS },
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
+  },
+  render: ({ alignItems, direction, gutterSize }: EuiFlexGroupProps) => (
+    <EuiFlexGroup
+      alignItems={alignItems}
+      direction={direction}
+      gutterSize={gutterSize}
+    >
       <EuiFlexItem grow={false}>Fits its content</EuiFlexItem>
       <EuiFlexItem>Grows to fill the row</EuiFlexItem>
     </EuiFlexGroup>

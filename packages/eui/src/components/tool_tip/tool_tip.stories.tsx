@@ -19,6 +19,7 @@ import {
   EuiToolTip,
   EuiToolTipProps,
   DEFAULT_TOOLTIP_OFFSET,
+  POSITIONS,
 } from './tool_tip';
 
 const meta: Meta<EuiToolTipProps> = {
@@ -68,8 +69,16 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiToolTipProps) => (
-    <EuiToolTip content="Tooltip text" title="Optional title" position="top">
+  args: {
+    content: 'Tooltip text',
+    position: 'top',
+  },
+  argTypes: {
+    content: { control: 'text' },
+    position: { control: 'select', options: POSITIONS },
+  },
+  render: ({ content, position }: EuiToolTipProps) => (
+    <EuiToolTip content={content} position={position} title="Optional title">
       <EuiButton>Hover me</EuiButton>
     </EuiToolTip>
   ),

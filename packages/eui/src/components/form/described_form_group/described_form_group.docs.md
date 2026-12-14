@@ -12,12 +12,21 @@ docs_path: described-form-group
 
 ## Usage
 
-- Pass the title as a heading element, such as `<h3>`, to `title`. Use `titleSize` to change its size.
-- Pass `description` as text or as nodes. Wrap nodes in a paragraph tag. It renders in a small, subdued `EuiText`.
-- If the title and a label are the same, point `aria-labelledby` of the field at the title.
-- The group has a max width of 800px. Set `fullWidth` on the group, the `EuiFormRow` **and** the fields to fill the container.
-- `ratio` sets the description column width against the field column: `half` (default), `third` or `quarter`. It may need `fullWidth` on all components. The description column has a minimum width.
-- Both columns are `EuiFlexItem`s. Use `descriptionFlexItemProps` and `fieldFlexItemProps` to customize them.
+### Title and description
+
+Pass the title as a heading element, such as `<h3>`, to `title`. Use `titleSize` to change its size.
+
+Pass `description` as text or as nodes. Wrap nodes in a paragraph tag. It renders in a small, subdued `EuiText`.
+
+If the title and a field label are the same, point the field's `aria-labelledby` at the title.
+
+### Layout
+
+The group has a max width of 800px. To fill the container, set `fullWidth` on the group, the `EuiFormRow` and the fields.
+
+`ratio` sets the description column width against the field column: `half` (default), `third` or `quarter`. It may need `fullWidth` on all components. The description column has a minimum width.
+
+Both columns are `EuiFlexItem`s. Use `descriptionFlexItemProps` and `fieldFlexItemProps` to customize them.
 
 ## API
 

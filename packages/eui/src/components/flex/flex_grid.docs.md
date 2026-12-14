@@ -8,18 +8,29 @@ docs_path: flex-grid
 
 `EuiFlexGrid` lays out repeated, wrapping rows of same-width items. Use `columns` to set how many items sit in a row.
 
-<!-- eui-story id="layout-euiflexgrid--documentation" label="EuiFlexGrid" height="244" -->
+<!-- eui-story id="layout-euiflexgrid--documentation" label="EuiFlexGrid" height="244" controls="columns,gutterSize" -->
 
 ## Usage
 
-- Set `columns` between 1 and 4. More would likely break on laptop screens.
-- Children must be `EuiFlexItem` elements, direct children of the grid.
-- The grid is responsive by default and stacks items vertically on small screens.
-- To set columns per breakpoint, pass `responsive={false}` and choose `columns` from `useIsWithinBreakpoints`.
-- `direction="column"` fills top-down, then left to right.
-- `alignItems` aligns items vertically. `justifyContent` is not supported, as columns are always evenly spaced.
-- `gutterSize` sets the spacing between items. The default is `l`.
-- `grow` on `EuiFlexItem` is ignored in a grid.
+### Columns
+
+Set `columns` between 1 and 4. More would likely break on laptop screens. To set columns per breakpoint, pass `responsive={false}` and choose `columns` from `useIsWithinBreakpoints`.
+
+### Children
+
+Children must be `EuiFlexItem` elements, direct children of the grid. `grow` on `EuiFlexItem` is ignored in a grid.
+
+### Responsive behavior
+
+The grid is responsive by default and stacks items vertically on small screens.
+
+### Direction and alignment
+
+`direction="column"` fills top-down, then left to right. `alignItems` aligns items vertically. `justifyContent` is not supported, as columns are always evenly spaced.
+
+### Spacing
+
+`gutterSize` sets the spacing between items. The default is `l`.
 
 ## API
 

@@ -15,6 +15,7 @@ import { EuiButton } from '../button';
 import {
   EuiGlobalToastList,
   EuiGlobalToastListProps,
+  SIDES,
   Toast,
 } from './global_toast_list';
 
@@ -69,8 +70,20 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiGlobalToastListProps) => (
+  args: {
+    showNotificationBadge: true,
+    side: 'right',
+  },
+  argTypes: {
+    showNotificationBadge: { control: 'boolean' },
+    side: { control: 'select', options: SIDES },
+  },
+  render: ({ showNotificationBadge, side }: EuiGlobalToastListProps) => (
     <EuiGlobalToastList
+      dismissToast={() => {}}
+      showNotificationBadge={showNotificationBadge}
+      side={side}
+      toastLifeTimeMs={600000}
       toasts={[
         {
           id: 'toast-1',
@@ -79,8 +92,6 @@ export const Documentation: Story = {
           text: 'Your export has finished processing.',
         },
       ]}
-      dismissToast={() => {}}
-      toastLifeTimeMs={600000}
     />
   ),
   parameters: { vrt: { skip: true } },

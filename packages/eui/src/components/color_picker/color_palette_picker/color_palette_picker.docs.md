@@ -10,14 +10,25 @@ docs_path: color-palette-picker
 
 <!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--documentation" label="EuiColorPalettePicker" height="320" -->
 
+## Types
+
+Set `type` on each palette. Use `fixed` for categorical data and `gradient` for continuous data. Use `text` for a plain text option, such as a custom palette. A `text` palette takes no `palette` or `append`.
+
 ## Usage
 
-- Pass `palettes` as objects with a `value`, `title`, `palette` and `type`. `palette` is an array of color strings or `{ stop, color }` objects.
-- Use `type="fixed"` for categorical data and `type="gradient"` for continuous data.
-- Use `type="text"` for a plain text option, such as a custom palette. It takes no `palette` or `append`.
-- Use `append` on a palette to add an element to the right of its title.
-- Use `selectionDisplay="title"` to show the selected item as its title instead of its palette.
-- Use `EuiColorPaletteDisplay` to show the palette in use. It takes `palette` and `type`. Use the picker to let users apply one.
+### Palettes
+
+Pass `palettes` as objects with a `value`, `title`, `palette` and `type`. `palette` is an array of color strings or `{ stop, color }` objects.
+
+### Titles and selection
+
+Use `append` on a palette to add an element to the right of its title.
+
+Use `selectionDisplay="title"` to show the selected item as its title instead of its palette.
+
+### Showing the palette in use
+
+Use `EuiColorPaletteDisplay` to show the palette in use. It takes `palette` and `type`. Use the picker to let users apply one.
 
 ## API
 

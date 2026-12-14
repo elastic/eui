@@ -8,17 +8,23 @@ docs_path: facet-group
 
 `EuiFacetGroup` lays out multiple `EuiFacetButton` components.
 
-<!-- eui-story id="navigation-euifacetgroup--documentation" label="EuiFacetGroup" height="140" -->
+<!-- eui-story id="navigation-euifacetgroup--documentation" label="EuiFacetGroup" height="140" controls="gutterSize,layout" -->
 
 ## Usage
 
-- Use `layout="vertical"` (default) or `layout="horizontal"`.
-- Put a vertical group in a narrow container, or give it a `max-width`.
-- Use `gutterSize` to change the space between buttons. A horizontal layout always has more space between buttons.
+### Layout
+
+Use `layout="vertical"` (default) or `layout="horizontal"`. Put a vertical group in a narrow container, or give it a `max-width`.
+
+### Spacing
+
+Use `gutterSize` to change the space between buttons. A horizontal layout always has more space between buttons.
 
 ## Guidelines
 
-- Use the same kind of icon for every facet in a group. For example, all avatars or all color dots.
+### Icons
+
+Use the same kind of icon for every facet in a group. For example, all avatars or all color dots.
 
 ## API
 

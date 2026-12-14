@@ -12,16 +12,25 @@ docs_path: skeleton-loading
 
 ## Usage
 
-- Use it when several skeletons load together. Toggling each skeleton on its own queues one screen reader announcement per skeleton.
-- Control one parent-level `isLoading`. Pass the skeletons as `loadingContent` and the real content as `loadedContent`.
-- Skeletons inside `loadingContent` must not have their own `isLoading` or children.
+### Grouping skeletons
+
+Use it when several skeletons load together. Toggling each skeleton on its own queues one screen reader announcement per skeleton.
+
+### Loading and loaded content
+
+Control one parent-level `isLoading`. Pass the skeletons as `loadingContent` and the real content as `loadedContent`. Skeletons inside `loadingContent` must not have their own `isLoading` or children.
 
 ## Guidelines
 
-- Set `contentAriaLabel` to describe what is loading. Screen readers read "Loading ..." and "Loaded ...".
-- The default is `announceLoadedStatus` on and `announceLoadingStatus` off, for a page that starts as loading.
-- If content switches back to loading, set `announceLoadingStatus` to `true`. Set `announceLoadedStatus` to `false` to skip the loaded message.
-- `ariaLiveProps` passes any `EuiScreenReaderLive` props to the announcement region.
+### Accessible names
+
+Set `contentAriaLabel` to describe what is loading. Screen readers read "Loading ..." and "Loaded ...".
+
+### Announcements
+
+The default is `announceLoadedStatus` on and `announceLoadingStatus` off, for a page that starts as loading.
+
+If content switches back to loading, set `announceLoadingStatus` to `true`. Set `announceLoadedStatus` to `false` to skip the loaded message. `ariaLiveProps` passes any `EuiScreenReaderLive` props to the announcement region.
 
 ## API
 

@@ -12,14 +12,19 @@ docs_path: loading-spinner
 
 ## Usage
 
-- Use `size` from `s` to `xxl`.
-- Set `color` with `border` and `highlight` keys. Each takes any CSS color.
+### Size
+
+Set `size` from `s` to `xxl`.
+
+### Color
+
+Set `color` with `border` and `highlight` keys. Each takes any CSS color.
 
 ## Guidelines
 
-- Use loading indicators sparingly. Prefer showing real progress over an infinite spinner.
-- Several loaders on one page are fine if each section loads on its own.
-- If the whole page loads at once, use one larger indicator.
+Use loading indicators sparingly. Prefer showing real progress over an infinite spinner.
+
+Several loaders on one page are fine if each section loads on its own. If the whole page loads at once, use one larger indicator.
 
 ## API
 

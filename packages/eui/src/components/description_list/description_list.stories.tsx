@@ -17,7 +17,11 @@ const listItems = Array.from({ length: 3 }, () => ({
   description: faker.lorem.sentences(2),
 }));
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
-import { EuiDescriptionListProps } from './description_list_types';
+import {
+  CHILD_TYPES,
+  EuiDescriptionListProps,
+  TEXT_STYLES,
+} from './description_list_types';
 import { EuiDescriptionList } from './description_list';
 
 const meta: Meta<EuiDescriptionListProps> = {
@@ -102,12 +106,21 @@ export const Inline: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiDescriptionListProps) => (
+  args: { compressed: false, textStyle: 'normal', type: 'row' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    textStyle: { control: 'select', options: TEXT_STYLES },
+    type: { control: 'select', options: CHILD_TYPES },
+  },
+  render: ({ compressed, textStyle, type }: EuiDescriptionListProps) => (
     <EuiDescriptionList
+      compressed={compressed}
       listItems={[
         { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
         { title: 'Release date', description: '2002' },
       ]}
+      textStyle={textStyle}
+      type={type}
     />
   ),
   parameters: { vrt: { skip: true } },

@@ -7,9 +7,20 @@
  */
 
 export const Documentation: Story = {
-  render: (_args: EuiPageBodyProps) => (
+  args: {
+    panelled: true,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    panelled: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ panelled, paddingSize }: EuiPageBodyProps) => (
     <EuiPage>
-      <EuiPageBody panelled paddingSize="m">
+      <EuiPageBody panelled={panelled} paddingSize={paddingSize}>
         Page content
       </EuiPageBody>
     </EuiPage>

@@ -12,12 +12,15 @@ docs_path: loading-chart
 
 ## Usage
 
-- Use `size` `m`, `l` or `xl`.
+### Size
+
+Set `size` to `m`, `l` or `xl`.
 
 ## Guidelines
 
-- Use it only where a chart will appear. For other content, use `EuiLoadingSpinner`.
-- Prefer showing real progress over an infinite indicator.
+Use it only where a chart will appear. For other content, use [loading spinner](/docs/components/loading-spinner/).
+
+Prefer showing real progress over an infinite indicator.
 
 ## API
 

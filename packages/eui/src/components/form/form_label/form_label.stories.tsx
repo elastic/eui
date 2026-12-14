@@ -36,8 +36,19 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormLabelProps) => (
-    <EuiFormLabel htmlFor="docs-input">Label text</EuiFormLabel>
+  args: { isDisabled: false, isInvalid: false },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: ({ isDisabled, isInvalid }: EuiFormLabelProps) => (
+    <EuiFormLabel
+      htmlFor="docs-input"
+      isDisabled={isDisabled}
+      isInvalid={isInvalid}
+    >
+      Label text
+    </EuiFormLabel>
   ),
   parameters: { vrt: { skip: true } },
 };

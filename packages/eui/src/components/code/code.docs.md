@@ -8,20 +8,29 @@ docs_path: code
 
 `EuiCode` renders an inline code snippet that sits within or next to text.
 
-<!-- eui-story id="editors-syntax-euicode--documentation" label="EuiCode" height="44" -->
+<!-- eui-story id="editors-syntax-euicode--documentation" label="EuiCode" height="44" controls="language,transparentBackground" -->
+
+## Types
+
+`EuiCode` is for short code inside text. For multi-line code, use [code block](/docs/components/code-block/).
 
 ## Usage
 
-- Set `language` to highlight syntax. Leave it out for formatted, non-highlighted code.
-- Languages come from `prismjs`, plus ES|QL through the `prismjs-esql` plugin.
-- Use `language="jsx"` or `language="tsx"` for React code. They differ from `javascript` and `typescript`.
-- Set `transparentBackground` to remove the background.
+### Syntax highlighting
+
+Set `language` to highlight syntax. Leave it out for formatted, non-highlighted code.
+
+Languages come from `prismjs`, plus ES|QL through the `prismjs-esql` plugin. Use `language="jsx"` or `language="tsx"` for React code. They differ from `javascript` and `typescript`.
+
+### Background
+
+Set `transparentBackground` to remove the background.
 
 ## Guidelines
 
-- `EuiCode` and `EuiCodeBlock` render static code in read-only contexts.
-- For editing, or for long output such as API JSON, use a Monaco editor. In Kibana, use `CodeEditor`.
-- For multi-line code, use `EuiCodeBlock`.
+### Read-only code
+
+`EuiCode` and `EuiCodeBlock` render static code in read-only contexts. For editing, or for long output such as API JSON, use a Monaco editor. In Kibana, use `CodeEditor`.
 
 ## API
 

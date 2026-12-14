@@ -8,12 +8,13 @@ docs_path: beacon
 
 `EuiBeacon` draws visual attention to a specific location or element.
 
-<!-- eui-story id="utilities-euibeacon--documentation" label="EuiBeacon" height="68" -->
+<!-- eui-story id="utilities-euibeacon--documentation" label="EuiBeacon" height="68" controls="color,size" -->
 
 ## Usage
 
-- Use it together with `EuiTour`. On its own, a beacon is a visual cue that may lack context.
-- Set `color` and `size` to fit the target.
+Use a beacon together with `EuiTour`. On its own, a beacon is a visual cue that may lack context.
+
+Choose `color` and `size` to suit the target.
 
 ## API
 

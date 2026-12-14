@@ -8,15 +8,21 @@ docs_path: aspect-ratio
 
 `EuiAspectRatio` responsively resizes one block-level child to a given ratio. Use it for embeds like YouTube iframes that start with a fixed size.
 
-<!-- eui-story id="display-euiaspectratio--documentation" label="EuiAspectRatio" height="340" -->
+<!-- eui-story id="display-euiaspectratio--documentation" label="EuiAspectRatio" height="340" controls="height,width" -->
 
 ## Usage
 
-- Set `width` and `height` to the ratio, for example `16` and `9`.
-- Set `maxWidth` to cap the width.
-- Pass a single child element.
-- Some embeds don't support aspect ratio sizing. It works with ones that do, like YouTube.
-- For images, use the CSS `object-fit` property instead.
+### Setting the ratio
+
+Set `width` and `height` to the ratio, for example `16` and `9`. Set `maxWidth` to cap the width.
+
+### Child elements
+
+Pass a single child element. Some embeds don't support aspect ratio sizing. It works with ones that do, like YouTube.
+
+## Guidelines
+
+For images, use the CSS `object-fit` property instead of this component.
 
 ## API
 

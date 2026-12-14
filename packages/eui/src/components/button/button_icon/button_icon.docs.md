@@ -8,17 +8,29 @@ docs_path: button-icon
 
 `EuiButtonIcon` is for compact actions when space is limited and the icon is widely understood.
 
-<!-- eui-story id="navigation-euibuttonicon--documentation" label="EuiButtonIcon" height="52" -->
+<!-- eui-story id="navigation-euibuttonicon--documentation" label="EuiButtonIcon" height="76" controls="color,display,isLoading,size" -->
+
+## Types
+
+Set `display` to match the other buttons: `empty` (default), `base` or `fill`. `fill` is the same as a filled [Button](/docs/components/button/).
+
+Use [Button empty](/docs/components/button-empty/) when the action needs a text label.
 
 ## Usage
 
-- `aria-label` is required.
-- If you add an `EuiToolTip` that repeats the label, set `disableScreenReaderOutput` on the tooltip.
+`aria-label` is required.
+
+If you add an `EuiToolTip` that repeats the label, set `disableScreenReaderOutput` on the tooltip.
 
 ## Guidelines
 
-- Prefer a visible text label when an icon could be ambiguous.
-- Don't rely on color or position alone to communicate purpose.
+### Labels
+
+Prefer a visible text label when an icon could be ambiguous.
+
+### Meaning
+
+Don't rely on color or position alone to communicate purpose.
 
 ## API
 

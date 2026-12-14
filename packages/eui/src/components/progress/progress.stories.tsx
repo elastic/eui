@@ -9,7 +9,7 @@
 import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiProgress, EuiProgressProps, COLORS } from './progress';
+import { EuiProgress, EuiProgressProps, COLORS, SIZES } from './progress';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
@@ -65,13 +65,21 @@ export const Indeterminate: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiProgressProps) => (
+  args: {
+    color: 'success',
+    size: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, size }: EuiProgressProps) => (
     <EuiProgress
-      size="m"
-      color="success"
-      value={70}
-      max={100}
+      color={color}
       label="Upload"
+      max={100}
+      size={size}
+      value={70}
       valueText
     />
   ),

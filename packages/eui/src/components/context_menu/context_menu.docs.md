@@ -12,18 +12,27 @@ docs_path: context-menu
 
 ## Usage
 
-- Pass `panels`. Give each panel an `id`, and set `initialPanelId` to the panel to show first.
-- Open a nested panel with an item that sets `panel` to the panel's `id`.
-- Use `content` instead of `items` to show custom content in a panel. Set `width` to control the panel width.
-- Set `{ isSeparator: true }` on an item to add a separator. Other props are passed to `EuiHorizontalRule`.
-- Use `renderItem` to render a custom item.
-- Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the items scroll. The title and any content outside the scroll area stay fixed.
-- Pass React elements as children to `EuiContextMenuPanel` to show custom content.
+### Nested panels
+
+Give each panel an `id` in `panels`, and set `initialPanelId` to the panel to show first. Open a nested panel with an item that sets `panel` to that panel's `id`.
+
+### Custom content
+
+Use `content` instead of `items` to show custom content in a panel. Set `width` to control the panel width. You can also pass React elements as children to `EuiContextMenuPanel`. To change how an item looks, use `renderItem`.
+
+### Separators
+
+Set `{ isSeparator: true }` on an item to add a separator. Other props on that item are passed to `EuiHorizontalRule`.
+
+### Scrolling
+
+Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the items scroll. The title and any content outside the scroll area stay fixed.
 
 ## Guidelines
 
-- Place the menu in an `EuiPopover`.
-- Set `aria-current="true"` on the selected item in `EuiContextMenuPanel`. It tells screen readers which item is selected.
+Place the menu in an `EuiPopover`.
+
+Set `aria-current="true"` on the selected item in `EuiContextMenuPanel`. It tells screen readers which item is selected.
 
 ## API
 

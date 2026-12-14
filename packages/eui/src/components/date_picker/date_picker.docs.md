@@ -10,22 +10,45 @@ docs_path: date-picker
 
 <!-- eui-story id="forms-euidatepicker--documentation" label="EuiDatePicker" height="340" -->
 
+## Types
+
+`EuiDatePicker` picks a date, a time or both. For a start and end date in one control, use [Date picker range](/docs/components/date-picker-range/). For relative ranges and quick select, use [Super date picker](/docs/components/super-date-picker/).
+
 ## Usage
 
-- `showTimeSelect` shows a time list next to the calendar. `showTimeSelectOnly` shows only the time list. Match `dateFormat` and `timeFormat` to the mode.
-- `injectTimes` adds extra times to the list.
-- Set `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes any `moment()` notation. Bundlers without dynamic `require` must import the locale, for example `import 'moment/locale/zh-cn'`.
-- Limit choices with `minDate`, `maxDate`, `minTime`, `maxTime`, `excludeDates`, `excludeTimes`, `includeDates` and `filterDate`.
-- `openToDate` sets the month shown when nothing is selected. `utcOffset` applies an offset to the date and time.
-- `inline` shows the calendar in the page instead of a popover. Use `shadow={false}` to remove the inline shadow.
-- Pass `customInput` to replace the input.
-- `className` goes to the input, `calendarClassName` to the calendar, `dayClassName` to specified days and `popperClassName` to the popover.
+### Time
+
+`showTimeSelect` shows a time list next to the calendar. `showTimeSelectOnly` shows only the time list. Match `dateFormat` and `timeFormat` to the mode. `injectTimes` adds extra times to the list.
+
+### Formatting
+
+Set `locale`, `dateFormat` and `timeFormat` for formatting. `dateFormat` takes any `moment()` notation. Bundlers without dynamic `require` must import the locale, for example `import 'moment/locale/zh-cn'`.
+
+### Limiting choices
+
+Limit choices with `minDate`, `maxDate`, `minTime`, `maxTime`, `excludeDates`, `excludeTimes`, `includeDates` and `filterDate`.
+
+### Initial month and time zone
+
+`openToDate` sets the month shown when nothing is selected. `utcOffset` applies an offset to the date and time.
+
+### Inline calendar and custom input
+
+`inline` shows the calendar in the page instead of a popover. Use `shadow={false}` to remove the inline shadow. Pass `customInput` to replace the input.
+
+### Class names
+
+`className` goes to the input, `calendarClassName` to the calendar, `dayClassName` to specified days and `popperClassName` to the popover.
 
 ## Guidelines
 
-- Give every date picker an accessible name with `aria-label` or an `EuiFormRow` label.
-- Put hints and errors in help text and `isInvalid` on `EuiFormRow`, not in the label or placeholder.
-- For ranges, use [Date picker range](/docs/components/date-picker-range/).
+### Accessible name
+
+Give every date picker an accessible name with `aria-label` or an `EuiFormRow` label.
+
+### Hints and errors
+
+Put hints and errors in help text and set `isInvalid` on `EuiFormRow`. Do not put them in the label or placeholder.
 
 ## API
 

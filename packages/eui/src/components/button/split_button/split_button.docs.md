@@ -8,23 +8,35 @@ docs_path: split-button
 
 `EuiSplitButton` combines a primary and a secondary action. Use it when users often do one action and sometimes need a related alternative.
 
-<!-- eui-story id="navigation-euisplitbutton--documentation" label="EuiSplitButton" height="68" -->
+<!-- eui-story id="navigation-euisplitbutton--documentation" label="EuiSplitButton" height="68" controls="color,fill,isLoading,size" -->
 
 ## Usage
 
-- Children must be `EuiSplitButton.ActionPrimary` and `EuiSplitButton.ActionSecondary`.
-- Wrappers that keep the DOM structure (`React.memo()`, `React.lazy()`) are fine. Other wrappers break styling.
-- `ActionPrimary` renders a text button. Set `isIconOnly` and `iconType` for an icon button.
-- `ActionSecondary` is always an icon button.
-- Actions take the props of `EuiButton` and `EuiButtonIcon`. The parent controls `size`, `color` and `fill`, and overrides the action props.
-- `isDisabled` and `isLoading` work on the parent for both actions, or on each action.
-- With one primary and one secondary action, pass `onClick` to each.
-- With several secondary actions, pass `popoverProps` to `ActionSecondary` to show them in an `EuiPopover`.
-- Pass `tooltipProps` to either action to wrap it in an `EuiToolTip`.
+### Children
 
-## Accessibility
+Children must be `EuiSplitButton.ActionPrimary` and `EuiSplitButton.ActionSecondary`. Wrappers that keep the DOM structure (`React.memo()`, `React.lazy()`) are fine. Other wrappers break styling.
 
-- `ActionSecondary` and `ActionPrimary` with `isIconOnly` need an `aria-label`.
+`ActionPrimary` renders a text button. Set `isIconOnly` and `iconType` for an icon button. `ActionSecondary` is always an icon button.
+
+### Props
+
+Actions take the props of `EuiButton` and `EuiButtonIcon`. The parent controls `size`, `color` and `fill`, and overrides the action props.
+
+`isDisabled` and `isLoading` work on the parent for both actions, or on each action.
+
+### Actions
+
+With one primary and one secondary action, pass `onClick` to each.
+
+With several secondary actions, pass `popoverProps` to `ActionSecondary` to show them in an `EuiPopover`.
+
+Pass `tooltipProps` to either action to wrap it in an `EuiToolTip`.
+
+## Guidelines
+
+### Accessibility
+
+`ActionSecondary` always needs an `aria-label`, since it is an icon button. `ActionPrimary` needs one when `isIconOnly` is set.
 
 ## API
 

@@ -49,8 +49,19 @@ export const Playground: Story = {
 disableStorybookControls(Playground, ['buttonRef']);
 
 export const Documentation: Story = {
-  render: (_args: EuiButtonEmptyProps) => (
-    <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+  args: { color: 'primary', isLoading: false, size: 'm' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+  },
+  render: ({ color, isLoading, size }: EuiButtonEmptyProps) => (
+    <EuiButtonEmpty color={color} isLoading={isLoading} size={size}>
+      Cancel
+    </EuiButtonEmpty>
   ),
   parameters: { vrt: { skip: true } },
 };

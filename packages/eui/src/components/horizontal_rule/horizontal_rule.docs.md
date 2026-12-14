@@ -8,13 +8,11 @@ docs_path: horizontal-rule
 
 `EuiHorizontalRule` is a styled `<hr>` element. Use it to separate blocks of content.
 
-<!-- eui-story id="layout-euihorizontalrule--documentation" label="EuiHorizontalRule" height="77" -->
+<!-- eui-story id="layout-euihorizontalrule--documentation" label="EuiHorizontalRule" height="77" controls="margin,size" -->
 
 ## Usage
 
-- Set the width with `size`: `full` (default), `half` or `quarter`.
-- Set the space before and after with `margin`: `none`, `xs`, `s`, `m` (default), `l`, `xl` or `xxl`.
-- Margins collapse against items that precede or follow the rule.
+`size` sets the width of the rule. `margin` sets the space before and after it. Margins collapse against the items that come before or after the rule, so the visible gap can be smaller than the value.
 
 ## API
 

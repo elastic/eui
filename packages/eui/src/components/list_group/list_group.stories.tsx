@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiListGroup, EuiListGroupProps } from './list_group';
-import { EuiListGroupItem } from './list_group_item';
+import { COLORS, EuiListGroupItem } from './list_group_item';
 
 const meta: Meta<EuiListGroupProps> = {
   title: 'Display/EuiListGroup/EuiListGroup',
@@ -112,8 +112,13 @@ export const KitchenSink: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiListGroupProps) => (
-    <EuiListGroup bordered>
+  args: { bordered: true, color: 'text' },
+  argTypes: {
+    bordered: { control: 'boolean' },
+    color: { control: 'select', options: COLORS },
+  },
+  render: ({ bordered, color }: EuiListGroupProps) => (
+    <EuiListGroup bordered={bordered} color={color}>
       <EuiListGroupItem label="First item" onClick={() => {}} />
       <EuiListGroupItem label="Active item" onClick={() => {}} isActive />
       <EuiListGroupItem label="Disabled item" onClick={() => {}} isDisabled />

@@ -15,6 +15,8 @@ import {
 } from '../../../.storybook/utils';
 import { EuiMarkdownFormat, EuiMarkdownFormatProps } from './markdown_format';
 import { ALIGNMENTS } from '../text/text_align';
+import { COLORS as TEXT_COLORS } from '../text/text_color';
+import { TEXT_SIZES } from '../text/text';
 
 const initialContent = `## Hello world!
 
@@ -71,8 +73,16 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: Record<string, unknown>) => (
-    <EuiMarkdownFormat>
+  args: {
+    color: 'default',
+    textSize: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: TEXT_COLORS },
+    textSize: { control: 'select', options: TEXT_SIZES },
+  },
+  render: ({ color, textSize }: Partial<EuiMarkdownFormatProps>) => (
+    <EuiMarkdownFormat color={color} textSize={textSize}>
       {'## Hello world!\n\nSome **bold** text and an emoji :smile:'}
     </EuiMarkdownFormat>
   ),

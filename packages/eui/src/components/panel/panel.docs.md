@@ -8,26 +8,35 @@ docs_path: panel
 
 `EuiPanel` is a building block for containing content. Other components, such as `EuiPage`, `EuiPopover` and `EuiCard`, use it as their base.
 
-<!-- eui-story id="layout-euipanel--documentation" label="EuiPanel" height="76" -->
+<!-- eui-story id="layout-euipanel--documentation" label="EuiPanel" height="76" controls="color,hasBorder,hasShadow,paddingSize" -->
+
+## Types
+
+The default panel is plain, with a 1px border and no shadow. For elevation, set `hasShadow` and remove the border with `hasBorder={false}`. A `transparent` panel has no background, so it only adds padding. To join two or more panels, use [Split panel](/docs/components/split-panel/).
 
 ## Usage
 
-- Panels are flat and bordered by default (`hasBorder`, no `hasShadow`). Use `hasShadow` only when you need elevation.
-- `hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. The default theme does not allow both together.
-- `paddingSize` accepts `none`, `s`, `m` (default) and `l`.
-- `color` adds background shading. Use it sparingly. `color="transparent"` gives an empty box for padding.
-- `borderRadius="none"` removes rounded corners.
-- In an `EuiFlexItem`, a panel grows to fill the height. Set `grow={false}` to turn this off.
-- For two or more joined panels, use [Split panel](/docs/components/split-panel/).
+### Border and shadow
+
+`hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. `hasShadow` only applies when `color="plain"` and `hasBorder={false}`.
+
+### Padding and color
+
+`paddingSize` accepts `none`, `s`, `m` (default) and `l`. Use `color` sparingly. It adds background shading. Set `borderRadius="none"` to remove rounded corners.
+
+### Sizing
+
+In an `EuiFlexItem`, a panel grows to fill the height. Set `grow={false}` to turn this off.
 
 ## Guidelines
 
-- Reserve panels for content that needs attention. Not everything needs a panel.
-- Vary styles when nesting three or more panels. Repeating the same style makes the hierarchy unclear.
-- Keep shadows to one layer of a panel stack.
-- Give sibling panels with the same meaning, such as cards, the same style.
-- To separate main from aside content, emphasize only the main panel.
-- To use a panel only for containment, set `color="transparent"` and `paddingSize="none"`.
+Reserve panels for content that needs attention. Not everything needs a panel.
+
+Vary styles when nesting three or more panels. Repeating the same style makes the hierarchy unclear. Keep shadows to one layer of a panel stack.
+
+Give sibling panels with the same meaning, such as cards, the same style. To separate main from aside content, emphasize only the main panel.
+
+To use a panel only for containment, set `color="transparent"` and `paddingSize="none"`.
 
 ## API
 

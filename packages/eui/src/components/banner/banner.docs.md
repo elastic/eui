@@ -8,25 +8,41 @@ docs_path: banner
 
 `EuiBanner` is a full-width announcement component. It surfaces promotional or informational messages.
 
-<!-- eui-story id="display-euibanner--documentation" label="EuiBanner" height="252" -->
+<!-- eui-story id="display-euibanner--documentation" label="EuiBanner" height="252" controls="color,size" -->
 
 ## Usage
 
-- `title` and `media` are required. All other props are optional.
-- Use `actionProps.primary` and `actionProps.secondary` for call-to-action buttons.
-- Set `fill` on the primary action for a filled button.
-- Pass `onDismiss` to render a dismiss button in the top-right corner.
-- Use `size="s"` for a compact layout. It expects a smaller `media` element.
-- Use `color` to set the background. Pick it based on the surrounding content and the emphasis you want.
+### Content and actions
+
+`title` and `media` are required. All other props are optional.
+
+Use `actionProps.primary` and `actionProps.secondary` for call-to-action buttons. Set `fill` in `actionProps.primary` for a filled button.
+
+Pass `onDismiss` to render a dismiss button in the top-right corner.
+
+### Size and color
+
+Use `size="s"` for a compact layout. It expects a smaller `media` element.
+
+Use `color` to set the background. Pick it based on the surrounding content and the emphasis you want.
 
 ## Guidelines
 
-- Use `EuiBanner` for broad announcements. Use `EuiCallOut` for inline feedback tied to the page content, such as warnings, errors or confirmations.
-- Show no more than one banner on a page at a time. Show the one with the highest priority.
-- A banner supports at most two actions: one primary and one secondary.
-- A secondary action only renders when a primary action is also present.
-- Use the filled primary action sparingly.
-- The banner stretches `media` to fill its slot. A small image will look blurry.
+### Announcements
+
+Use `EuiBanner` for broad announcements. Use [callout](/docs/components/callout/) for inline feedback tied to the page content, such as warnings, errors or confirmations.
+
+Show no more than one banner on a page at a time. Show the one with the highest priority.
+
+### Actions
+
+A banner supports at most two actions: one primary and one secondary. A secondary action only renders when a primary action is also present.
+
+Use the filled primary action sparingly.
+
+### Media
+
+The banner stretches `media` to fill its slot. A small image will look blurry.
 
 ## API
 

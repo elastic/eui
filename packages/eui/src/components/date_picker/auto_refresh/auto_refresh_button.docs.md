@@ -12,10 +12,13 @@ docs_path: auto-refresh-button
 
 ## Usage
 
-- It is paused by default (`isPaused`). `refreshInterval` is in milliseconds.
-- Keep `isPaused` and `refreshInterval` in state and update them in `onRefreshChange`.
-- `shortHand` reduces the active unit to a single letter for an even smaller button.
-- It accepts `EuiButtonEmpty` props such as `size`, `color` and `flush`.
+### State
+
+It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep both in state and update them in `onRefreshChange`.
+
+### Size and style
+
+It accepts `EuiButtonEmpty` props such as `size`, `color` and `flush`. Set `shortHand` to reduce the active unit to a single letter for an even smaller button.
 
 ## API
 

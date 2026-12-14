@@ -6,26 +6,41 @@ docs_path: tree-view
 
 # Tree view
 
-`EuiTreeView` shows nested items, such as a file directory. It is not for primary navigation. Use [Side nav](/docs/components/side-nav/) instead.
+`EuiTreeView` shows nested items, such as a file directory. It is not for primary navigation. Use [side nav](/docs/components/side-nav/) instead.
 
-<!-- eui-story id="navigation-euitreeview-euitreeview--documentation" label="EuiTreeView" height="156" -->
+<!-- eui-story id="navigation-euitreeview-euitreeview--documentation" label="EuiTreeView" height="156" controls="display,expandByDefault,showExpansionArrows" -->
 
 ## Usage
 
-- Pass the nodes to `items`. `EuiTreeView` doesn't accept `children`.
-- Give each node a `label` and a unique `id`.
-- Use `icon` for an `EuiIcon` or `EuiToken`. Use `iconWhenExpanded` for a different icon when the node is open.
-- Nest nodes with the `children` prop.
-- Set `isExpanded` to open a node on load. Set `expandByDefault` on the tree to open all nodes with children.
-- Use `display="compressed"` for a smaller tree. Use a small `EuiIcon` and an extra small `EuiToken` with it.
-- Set `showExpansionArrows` to show an arrow on nodes with children. Use it when the icons don't show that a node has children.
-- Pass `className` to a node to style it on its own.
-- `callback` runs when a node is clicked. The node always opens or closes.
+### Nodes
+
+Pass the nodes to `items`. `EuiTreeView` doesn't accept `children`. Give each node a `label` and a unique `id`. Nest nodes with the `children` prop.
+
+Pass `className` to a node to style it on its own.
+
+### Icons
+
+Use `icon` for an `EuiIcon` or `EuiToken`. Use `iconWhenExpanded` for a different icon when the node is open.
+
+### Expansion
+
+Set `isExpanded` on a node to open it on load. Set `expandByDefault` on the tree to open all nodes with children.
+
+Set `showExpansionArrows` to show an arrow on nodes with children. Use it when the icons don't show that a node has children.
+
+### Density
+
+Use `display="compressed"` for a smaller tree. Pair it with a small `EuiIcon` and an extra small `EuiToken`.
+
+### Click behavior
+
+Set `callback` on a node to run code when it is clicked. The node always opens or closes.
 
 ## Guidelines
 
-- Give each tree view a descriptive `aria-label` or `aria-labelledby`.
-- Users move through the tree with the arrow keys. Space and Return also work.
+Give each tree view a descriptive `aria-label` or `aria-labelledby`.
+
+Users move through the tree with the arrow keys. Space and Return also work.
 
 ## API
 

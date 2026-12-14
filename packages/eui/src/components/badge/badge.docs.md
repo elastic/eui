@@ -8,22 +8,41 @@ docs_path: badge
 
 `EuiBadge` highlights key pieces of information. Badges stay on one line and truncate when they run out of space.
 
-<!-- eui-story id="display-euibadge-euibadge--documentation" label="EuiBadge" height="48" -->
+<!-- eui-story id="display-euibadge-euibadge--documentation" label="EuiBadge" height="48" controls="color,fill,isDisabled" -->
+
+## Types
+
+Set `color` to a named color or a hex value. Named colors are non-filled by default. Use `fill` for more intense colors. `fill` has no effect on hex colors.
+
+For counts, use [notification badge](/docs/components/badge-notification/). For features that are not GA, use [beta badge](/docs/components/beta-badge/).
 
 ## Usage
 
-- Set `color` to a named color or a hex value. Named colors are non-filled by default. Use `fill` for more intense colors. `fill` has no effect on hex colors.
-- Use `iconType` with `iconSide` to add an icon on the left (default) or right.
-- Use `onClick` with `onClickAriaLabel` to make the badge a button. Use `href` to render a link.
-- Use `iconOnClick` with `iconOnClickAriaLabel` to make only the icon clickable, for example a remove action. With both `onClick` and `iconOnClick`, the badge avoids nested buttons. Extra props go on the main `button` tag.
-- `isDisabled` overrides `color` and uses the same style for every color.
-- Badges set their text as the `title` attribute, so the full text shows when it is truncated.
-- Wrap several badges in `EuiBadgeGroup` so they wrap and truncate correctly.
+### Icons
+
+Use `iconType` with `iconSide` to add an icon on the left (default) or right. Use `iconOnClick` with `iconOnClickAriaLabel` to make only the icon clickable, for example a remove action.
+
+### Clickable badges
+
+Use `onClick` with `onClickAriaLabel` to make the badge a button. Use `href` to render a link.
+
+With both `onClick` and `iconOnClick`, the badge avoids nested buttons. Extra props go on the main `button` tag.
+
+### Disabled state
+
+`isDisabled` overrides `color` and uses the same style for every color.
+
+### Long text
+
+Badges set their text as the `title` attribute, so the full text shows when it is truncated.
+
+Wrap several badges in `EuiBadgeGroup` so they wrap and truncate correctly.
 
 ## Guidelines
 
-- Badges can show health status where many statuses repeat, for example in tables: `success` for healthy, `warning`, `danger` for critical and `default` for unknown.
-- For counts, use `EuiNotificationBadge`. For features that are not GA, use `EuiBetaBadge`.
+### Health status
+
+Badges can show health status where many statuses repeat, for example in tables. Use `success` for healthy, `warning`, `danger` for critical and `default` for unknown.
 
 ## API
 

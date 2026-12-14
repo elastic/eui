@@ -12,13 +12,23 @@ docs_path: flex-item
 
 ## Usage
 
-- It must be a direct child of `EuiFlexGroup` or `EuiFlexGrid`. No HTML wrappers in between.
-- Items grow by default. Use `grow={false}` to stop an item from stretching.
-- Set `grow` to a number from 1 to 10 for proportional widths.
-- `grow` only applies in `EuiFlexGroup`. `EuiFlexGrid` ignores it and enforces the same width for each item.
-- Each item has `display: flex` so nested groups and grids can stretch. This can change how multiple children or children with their own `display` lay out. Wrap the children in a `<div />` or `<span />` to fix it. For example, a button widens unless wrapped.
-- You can sometimes omit `EuiFlexItem` when its flex and grow behavior is not wanted. The group still aligns its children.
-- `EuiPanel` grows vertically to fill its `EuiFlexItem`.
+### Growing and sizing
+
+Items grow by default. Use `grow={false}` to stop an item from stretching. Set `grow` to a number from 1 to 10 for proportional widths.
+
+`grow` only applies in `EuiFlexGroup`. `EuiFlexGrid` ignores it and gives each item the same width.
+
+### Direct children
+
+Place `EuiFlexItem` directly inside `EuiFlexGroup` or `EuiFlexGrid`, with no HTML wrappers in between.
+
+Each item has `display: flex` so nested groups and grids can stretch. This can change how multiple children, or children with their own `display`, lay out. Wrap the children in a `<div />` or `<span />` to fix it. For example, a button widens unless wrapped.
+
+You can sometimes leave out `EuiFlexItem` when you don't want its flex and grow behavior. The group still aligns its children.
+
+### Panels
+
+`EuiPanel` grows vertically to fill its `EuiFlexItem`.
 
 ## API
 

@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiBeacon, EuiBeaconProps } from './beacon';
+import { COLORS, EuiBeacon, EuiBeaconProps } from './beacon';
 
 const meta: Meta<EuiBeaconProps> = {
   title: 'Utilities/EuiBeacon',
@@ -27,6 +27,13 @@ type Story = StoryObj<EuiBeaconProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiBeaconProps) => <EuiBeacon color="success" size={12} />,
+  args: { color: 'success', size: 12 },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'number' },
+  },
+  render: ({ color, size }: EuiBeaconProps) => (
+    <EuiBeacon color={color} size={size} />
+  ),
   parameters: { vrt: { skip: true } },
 };

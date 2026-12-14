@@ -8,16 +8,27 @@ docs_path: stat
 
 `EuiStat` displays a prominent value (`title`) with a `description`. Use it for single-value summaries on dashboards and page layouts.
 
-<!-- eui-story id="display-euistat--documentation" label="EuiStat" height="84" -->
+<!-- eui-story id="display-euistat--documentation" label="EuiStat" height="84" controls="isLoading,reverse,textAlign,titleSize" -->
 
 ## Usage
 
-- `titleColor` is limited to a set of colors that keep contrast. The default is `full`.
-- `titleSize` uses `EuiTitle` sizes. The default is `l`. Suggested sizes are `l`, `m`, `s`, `xs`, `xxs` and `xxxs`. The `description` can't be resized.
-- `textAlign` is `left` by default.
-- `reverse` puts the `description` below the `title`. By default it is above.
-- `isLoading` swaps the `title` for two flashing dashes.
-- Use `children` for extra details such as trends.
+### Title
+
+`titleSize` uses `EuiTitle` sizes. The default is `l`. The `description` size is fixed.
+
+`titleColor` takes one of the named colors, which keep contrast. The default is `default`. Any other value is set as a raw CSS color, so check its contrast yourself.
+
+### Layout
+
+`textAlign` is `left` by default. `reverse` puts the `description` below the `title`. By default it is above.
+
+### Loading
+
+`isLoading` swaps the `title` for two flashing dashes.
+
+### Extra details
+
+Use `children` for extra details such as trends.
 
 ## API
 

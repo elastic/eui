@@ -112,11 +112,17 @@ export const ForcedTruncation: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormPrependProps) => (
+  args: { compressed: false, label: 'https://' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    label: { control: 'text' },
+  },
+  render: ({ compressed, label }: EuiFormPrependProps) => (
     <EuiFieldText
+      compressed={compressed}
       id="docs-prepend"
       placeholder="Text field"
-      prepend={<EuiFormPrepend label="Prepend" />}
+      prepend={<EuiFormPrepend compressed={compressed} label={label} />}
     />
   ),
   parameters: { vrt: { skip: true } },

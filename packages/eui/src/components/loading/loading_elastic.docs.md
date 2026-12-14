@@ -12,12 +12,13 @@ docs_path: loading-elastic
 
 ## Usage
 
-- Use `size` `m`, `l`, `xl` or `xxl`.
+### Size
+
+Set `size` to `m`, `l`, `xl` or `xxl`.
 
 ## Guidelines
 
-- Use one larger indicator when the entire page loads at once.
-- For a smaller area, use `EuiLoadingSpinner`.
+Use one larger indicator when the entire page loads at once. For a smaller area, use [loading spinner](/docs/components/loading-spinner/).
 
 ## API
 

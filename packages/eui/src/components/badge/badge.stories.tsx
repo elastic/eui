@@ -51,8 +51,16 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBadgeProps) => (
-    <EuiBadge color="success">Healthy</EuiBadge>
+  args: { color: 'success', fill: false, isDisabled: false },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    fill: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
+  },
+  render: ({ color, fill, isDisabled }: EuiBadgeProps) => (
+    <EuiBadge color={color} fill={fill} isDisabled={isDisabled}>
+      Healthy
+    </EuiBadge>
   ),
   parameters: { vrt: { skip: true } },
 };

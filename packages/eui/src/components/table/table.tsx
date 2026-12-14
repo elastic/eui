@@ -28,6 +28,9 @@ import { EuiTableStoreProvider } from './store/provider';
 export interface EuiTableProps
   extends CommonProps,
     TableHTMLAttributes<HTMLTableElement> {
+  /**
+   * Uses a smaller font size and tighter cell padding for dense tables.
+   */
   compressed?: boolean;
   /**
    * Named breakpoint. Below this size, the table will collapse

@@ -10,20 +10,33 @@ docs_path: comment
 
 <!-- eui-story id="display-euicomment-euicomment--documentation" label="EuiComment" height="95" -->
 
+## Types
+
+With `children`, it renders a regular comment. Without `children`, it renders an update.
+
 ## Usage
 
-- With `children`, it renders a regular comment. Without `children`, it renders an update.
-- `eventColor` sets the event background. The default is `subdued` for regular comments and `transparent` for updates.
-- Use `event` for what happened, `timestamp` for when, and `username` for who. `eventIcon` shows before the username.
-- Use `actions` for header actions, placed right of the metadata. Use `EuiButtonIcon` to trigger them.
-- For many actions, group them in a `EuiContextMenu` inside a `EuiPopover`.
+### Event and metadata
+
+Use `event` for what happened, `timestamp` for when, and `username` for who. `eventIcon` shows before the username.
+
+`eventColor` sets the event background. The default is `subdued` for regular comments and `transparent` for updates.
+
+### Actions
+
+Use `actions` for header actions, placed right of the metadata. Use `EuiButtonIcon` to trigger them. For many actions, group them in an `EuiContextMenu` inside an `EuiPopover`.
 
 ## Guidelines
 
-- Always set `timelineAvatarAriaLabel`, with or without a `timelineAvatar`.
-- Set `eventIconAriaLabel` when you set `eventIcon`.
-- By default the avatar shows a `user` icon, built from `username`.
-- To customize the avatar, pass an icon type, or a `EuiAvatar` to `timelineAvatar`. An icon type shows in a `subdued` avatar, which suits system updates.
+### Avatars
+
+Always set `timelineAvatarAriaLabel`, with or without a `timelineAvatar`.
+
+By default the avatar shows a `user` icon, built from `username`. To customize it, pass an icon type, or an `EuiAvatar` to `timelineAvatar`. An icon type shows in a `subdued` avatar, which suits system updates.
+
+### Event icons
+
+Set `eventIconAriaLabel` when you set `eventIcon`.
 
 ## API
 

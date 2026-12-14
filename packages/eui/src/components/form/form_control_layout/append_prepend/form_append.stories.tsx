@@ -76,11 +76,17 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormAppendProps) => (
+  args: { compressed: false, label: 'px' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    label: { control: 'text' },
+  },
+  render: ({ compressed, label }: EuiFormAppendProps) => (
     <EuiFieldText
+      append={<EuiFormAppend compressed={compressed} label={label} />}
+      compressed={compressed}
       id="docs-append"
       placeholder="Text field"
-      append={<EuiFormAppend label="Append" />}
     />
   ),
   parameters: { vrt: { skip: true } },

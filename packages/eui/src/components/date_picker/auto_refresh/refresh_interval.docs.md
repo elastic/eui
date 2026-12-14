@@ -10,12 +10,23 @@ docs_path: refresh-interval
 
 <!-- eui-story id="forms-euirefreshinterval--documentation" label="EuiRefreshInterval" height="60" -->
 
+## Types
+
+Use [Auto refresh](/docs/components/auto-refresh/) for the full field and popover, or [Auto refresh button](/docs/components/auto-refresh-button/) for a compact button.
+
 ## Usage
 
-- It is paused by default (`isPaused`). `refreshInterval` is in milliseconds.
-- Keep `isPaused` and `refreshInterval` in state and update them in `onRefreshChange`.
-- Wrap it in `EuiFormRow` when you place it in a form.
-- `minInterval` sets the smallest allowed interval. `intervalUnits` fixes the unit instead of rounding up.
+### State
+
+It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep both in state and update them in `onRefreshChange`.
+
+### Forms
+
+Wrap it in `EuiFormRow` when you place it in a form.
+
+### Units
+
+`minInterval` sets the smallest allowed interval. `intervalUnits` fixes the unit instead of rounding up.
 
 ## API
 

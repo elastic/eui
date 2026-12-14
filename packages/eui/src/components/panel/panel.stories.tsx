@@ -20,7 +20,7 @@ import {
   logicalCSS,
 } from '../../global_styling';
 import { useEuiTheme } from '../../services';
-import { EuiPanel, EuiPanelProps } from './panel';
+import { COLORS, EuiPanel, EuiPanelProps } from './panel';
 import { EuiSplitPanel } from './split_panel';
 import { EuiFlexGroup } from '../flex';
 
@@ -57,8 +57,25 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPanelProps) => (
-    <EuiPanel paddingSize="m" hasBorder>
+  args: {
+    color: 'plain',
+    hasBorder: true,
+    hasShadow: false,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    hasBorder: { control: 'boolean' },
+    hasShadow: { control: 'boolean' },
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
+  },
+  render: ({ color, hasBorder, hasShadow, paddingSize }: EuiPanelProps) => (
+    <EuiPanel
+      color={color}
+      hasBorder={hasBorder}
+      hasShadow={hasShadow}
+      paddingSize={paddingSize}
+    >
       Panel content
     </EuiPanel>
   ),

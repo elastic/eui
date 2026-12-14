@@ -39,8 +39,13 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiSkeletonTextProps) => (
-    <EuiSkeletonText lines={3} contentAriaLabel="Description" />
+  args: { lines: 3, size: 'm' },
+  argTypes: {
+    lines: { control: 'number' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+  },
+  render: ({ lines, size }: EuiSkeletonTextProps) => (
+    <EuiSkeletonText contentAriaLabel="Description" lines={lines} size={size} />
   ),
   parameters: { vrt: { skip: true } },
 };

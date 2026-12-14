@@ -12,10 +12,13 @@ docs_path: input-popover
 
 ## Usage
 
-- Pass the form element as `input`. Your app decides which events open and close the popover.
-- Set `panelMinWidth` to change the minimum panel width.
-- Add key event handlers for your input type. A text input can open the popover on the down key. A number input cannot, because it uses that key natively.
-- The popover allows a natural tab order.
+Pass the form element as `input`. Your app decides which events open and close the popover.
+
+Set `panelMinWidth` to change the minimum panel width.
+
+Add key handlers that fit your input type. A text input can open the popover on the down key. A number input cannot, because it uses that key natively.
+
+The popover keeps a natural tab order.
 
 ## API
 

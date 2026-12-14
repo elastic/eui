@@ -10,14 +10,25 @@ docs_path: pinnable-list-group
 
 <!-- eui-story id="display-euipinnablelistgroup--documentation" label="EuiPinnableListGroup" height="92" -->
 
+## Types
+
+Use [list group](/docs/components/list-group/) for items that can't be pinned. This component takes the same props.
+
 ## Usage
 
-- Pass items in `listItems`. `children` are not supported.
-- Provide `onPinClick` to add the pin action to each item.
-- Your app manages `listItems` and each item's `pinned` state.
-- Set `pinnable: false` on an item to turn pinning off for it.
-- A custom `extraAction` on an item overrides pinning.
-- Use `pinTitle` and `unpinTitle` to set the pin button titles.
+### Items and pinning
+
+Pass items in `listItems`. `children` are not supported. Provide `onPinClick` to add the pin action to each item.
+
+Your app manages `listItems` and each item's `pinned` state. The component doesn't store the pinned state.
+
+### Turning pinning off
+
+Set `pinnable: false` on an item to turn off pinning for it. A custom `extraAction` on an item overrides pinning.
+
+### Pin titles
+
+Use `pinTitle` and `unpinTitle` to set the pin button titles. Each one is a function that receives the item.
 
 ## API
 

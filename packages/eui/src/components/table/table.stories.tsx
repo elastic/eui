@@ -89,8 +89,13 @@ export const WithoutBackground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTableProps) => (
-    <EuiTable>
+  args: { compressed: false, hasBackground: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    hasBackground: { control: 'boolean' },
+  },
+  render: ({ compressed, hasBackground }: EuiTableProps) => (
+    <EuiTable compressed={compressed} hasBackground={hasBackground}>
       <EuiTableHeader>
         <EuiTableHeaderCell>Name</EuiTableHeaderCell>
         <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>

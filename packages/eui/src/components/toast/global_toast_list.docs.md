@@ -6,25 +6,37 @@ docs_path: global-toast-list
 
 # Global toast list
 
-`EuiGlobalToastList` renders [toasts](/docs/components/toast/) at the bottom of the screen and dismisses them after a time. You own the toast state: add to `toasts` and remove in `dismissToast`.
+`EuiGlobalToastList` shows a stack of [toasts](/docs/components/toast/) at the bottom of the screen and dismisses them after a time. You own the toast state. Add toasts to `toasts` and remove them in `dismissToast`.
 
-<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--documentation" label="EuiGlobalToastList" height="320" -->
+<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--documentation" label="EuiGlobalToastList" height="320" controls="showNotificationBadge,side" -->
 
 ## Usage
 
-- `toasts` is a list of toast props. Each needs a unique `id`. `text` is the toast body.
-- `dismissToast` is required. Remove the toast from your state in it.
-- `toastLifeTimeMs` is required. A toast can override it with its own `toastLifeTimeMs`.
-- Toasts do not dismiss while the user interacts with them.
-- `side` puts the list on the `right` (default) or `left`.
-- A "Clear all" button shows at `showClearAllButtonAt` toasts (default `3`). Use `0` to turn it off. `onClearAllToasts` fires on click.
-- `showNotificationBadge` shows the number of toasts.
-- `role` defaults to `log`. Use `alert` only if all toasts need immediate attention.
+### Toast state
+
+Each toast in `toasts` needs a unique `id`. `text` is the toast body. `dismissToast` is required and must remove the toast from your state. Toasts do not dismiss while the user interacts with them.
+
+### Lifetime
+
+`toastLifeTimeMs` is required. A toast can set its own `toastLifeTimeMs` to override it.
+
+### Placement
+
+`side` puts the list on the `right` (default) or the `left`.
+
+### Clear all and count
+
+A "Clear all" button shows once the list reaches `showClearAllButtonAt` toasts (default `3`). Use `0` to hide it. `onClearAllToasts` runs when it is clicked.
+
+Use `showNotificationBadge` to show the number of toasts.
+
+### Screen reader role
+
+The list uses `role="log"` by default. Use `alert` only if every toast needs immediate attention.
 
 ## Guidelines
 
-- Set a lifetime so users can read a toast in 6 to 7 seconds.
-- Follow the [toast](/docs/components/toast/) guidelines for content.
+Set a lifetime so users can read a toast in 6 to 7 seconds. Follow the [toast](/docs/components/toast/) guidelines for content.
 
 ## API
 

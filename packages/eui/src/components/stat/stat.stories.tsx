@@ -9,7 +9,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiStat, EuiStatProps } from './stat';
+import { TITLE_SIZES } from '../title/title';
+
+import { ALIGNMENTS, EuiStat, EuiStatProps } from './stat';
 
 const meta: Meta<EuiStatProps> = {
   title: 'Display/EuiStat',
@@ -39,8 +41,22 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiStatProps) => (
-    <EuiStat title="7,600 mm" description="Total people" />
+  args: { isLoading: false, reverse: false, textAlign: 'left', titleSize: 'l' },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+    reverse: { control: 'boolean' },
+    textAlign: { control: 'select', options: ALIGNMENTS },
+    titleSize: { control: 'select', options: TITLE_SIZES },
+  },
+  render: ({ isLoading, reverse, textAlign, titleSize }: EuiStatProps) => (
+    <EuiStat
+      description="Total people"
+      isLoading={isLoading}
+      reverse={reverse}
+      textAlign={textAlign}
+      title="7,600 mm"
+      titleSize={titleSize}
+    />
   ),
   parameters: { vrt: { skip: true } },
 };

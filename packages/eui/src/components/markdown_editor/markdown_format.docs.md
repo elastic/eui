@@ -6,22 +6,31 @@ docs_path: markdown-format
 
 # Markdown format
 
-`EuiMarkdownFormat` renders markdown in a page. It is the read-only peer of `EuiMarkdownEditor` and supports the same plugins.
+`EuiMarkdownFormat` renders markdown as read-only, styled EUI components. It is the read-only peer of `EuiMarkdownEditor` and supports the same plugins.
 
-<!-- eui-story id="editors-syntax-euimarkdownformat--documentation" label="EuiMarkdownFormat" height="92" -->
+<!-- eui-story id="editors-syntax-euimarkdownformat--documentation" label="EuiMarkdownFormat" height="92" controls="color,textSize" -->
 
 ## Usage
 
-- Pass the markdown string as `children`.
-- It uses Remark. Raw HTML output is swapped for EUI components: links become `EuiLink`, code blocks `EuiCodeBlock` and rules `EuiHorizontalRule`.
-- Built-in plugins add emojis (`:smile:`), tooltips (`!{tooltip[anchor text](Tooltip content)}`) and checkboxes (`- [ ]`). Checkboxes are only interactive in `EuiMarkdownEditor`.
-- It wraps content in `EuiText`. Set `textSize` and `color` to control the text.
-- Add or change syntax with `parsingPluginList` and `processingPluginList`. See the [plugins guide](/docs/patterns/markdown-plugins/).
+Pass the markdown string as `children`. The component wraps the content in `EuiText`, so set `textSize` and `color` to style the text.
+
+### Output
+
+It uses Remark to parse markdown. Raw HTML output is swapped for EUI components: links become `EuiLink`, code blocks become `EuiCodeBlock` and rules become `EuiHorizontalRule`.
+
+### Built-in plugins
+
+The default plugins add emojis (`:smile:`), tooltips (`!{tooltip[anchor text](Tooltip content)}`) and checkboxes (`- [ ]`). Checkboxes are only interactive in `EuiMarkdownEditor`.
+
+To add or change syntax, use `parsingPluginList` and `processingPluginList`. See the [plugins guide](/docs/patterns/markdown-plugins/).
 
 ## Guidelines
 
-- Markdown often comes from untrusted users. By default only links starting with `https:`, `http:`, `mailto:` or `/` render. Other links stay as markdown source.
-- Document-relative links, with no protocol or leading `/`, don't render by default. Allow them with the `allowDocumentRelative` option when configuring the default plugins.
+### Untrusted content
+
+Markdown often comes from untrusted users. By default only links starting with `https:`, `http:`, `mailto:` or `/` render. Other links stay as markdown source.
+
+Document-relative links, with no protocol or leading `/`, don't render by default. To allow them, set the `allowDocumentRelative` option when configuring the default plugins.
 
 ## API
 
