@@ -421,6 +421,35 @@ explicitly set `session="never"`. This will render it as a regular unmanaged fly
 </>
 ```
 
+##### Reacting to a flyout becoming active (`onActive`)
+
+Pass `onActive` to a managed flyout to run code when it becomes the active flyout of its session. This is how you resynchronize your own state when the user navigates through the history menu or the back button, which can show a flyout without any action from your code.
+
+`onActive` fires when:
+
+- A main flyout mounts as the current session.
+- A child flyout mounts as the current child of the session.
+- A main flyout becomes the current session again, for example when the user navigates back to it, or when a newer session closes.
+- A main flyout's own child flyout opens, changes or closes. The main flyout fires again each time, even though it was already visible.
+
+`onActive` does not fire when:
+
+- The title or icon of the flyout changes.
+- Another session opens on top of the flyout, because the flyout is no longer active.
+- The flyout has `session="never"`, or is not managed.
+
+```tsx
+<EuiFlyout
+  session="start"
+  flyoutMenuProps={{ title: 'Alert overview' }}
+  onActive={() => refreshAlert(alertId)}
+>
+  {/* ... */}
+</EuiFlyout>
+```
+
+Because a main flyout also fires when its child opens or closes, keep `onActive` callbacks idempotent.
+
 #### Types of managed flyouts
 
 While users of managed flyouts don't need to think about the types

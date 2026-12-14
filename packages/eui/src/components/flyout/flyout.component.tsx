@@ -119,6 +119,7 @@ interface _EuiFlyoutComponentProps {
   size?: EuiFlyoutSize | CSSProperties['width'];
   /**
    * Sets the minimum width in px that a user can resize the flyout to.
+   * Only applies when `resizable = true`, where it defaults to `200`.
    * It is not applied as CSS `min-width`.
    *
    * It is ignored or only partly applied when:
@@ -1299,17 +1300,24 @@ export const EuiFlyoutComponent = forwardRef(
       className
     );
 
+    // `nav` flyouts, such as a docked `EuiCollapsibleNav`, are already
+    // landmarks. A landmark role needs an accessible name.
+    const isPushedLandmark =
+      isPushed && Element !== 'nav' && !!(ariaLabelledBy || rest['aria-label']);
+
     const flyoutToggle = useRef<Element | null>(document.activeElement);
     const [focusTrapShards, setFocusTrapShards] = useState<HTMLElement[]>([]);
 
-    const { onFocus, onBlur, trapReturnFocus } = useFlyoutReturnFocus({
-      isFocusTrapDisabled: !isOverlayActive,
-      isInBackgroundedSession,
-      returnFocus: _focusTrapProps?.returnFocus,
-      triggerRef: flyoutToggle,
-      onFocus: _onFocus,
-      onBlur: _onBlur,
-    });
+    const { onFocus, onBlur, trapReturnFocus, onFocusTrapDisabledByClick } =
+      useFlyoutReturnFocus({
+        isFocusTrapDisabled: !isOverlayActive,
+        isInBackgroundedSession,
+        isFocusKeptInFlyout: isPushedLandmark,
+        returnFocus: _focusTrapProps?.returnFocus,
+        triggerRef: flyoutToggle,
+        onFocus: _onFocus,
+        onBlur: _onBlur,
+      });
 
     const isSideBySideChild =
       isChildFlyout && layoutMode === LAYOUT_MODE_SIDE_BY_SIDE;
@@ -1362,6 +1370,27 @@ export const EuiFlyoutComponent = forwardRef(
       const unsubscribe = focusTrapPubSub.subscribe(findShards);
       return unsubscribe;
     }, [findShards]);
+
+    const isInBackgroundedSessionRef = useRef(isInBackgroundedSession);
+    isInBackgroundedSessionRef.current = isInBackgroundedSession;
+    const isPushedLandmarkRef = useRef(isPushedLandmark);
+    isPushedLandmarkRef.current = isPushedLandmark;
+    const isFirstPushFocusRunRef = useRef(true);
+    useEffect(() => {
+      const isFirstRun = isFirstPushFocusRunRef.current;
+      isFirstPushFocusRunRef.current = false;
+      if (!isPushed || !isPushedLandmarkRef.current) return;
+      if (isInBackgroundedSessionRef.current) return;
+
+      const flyoutEl = internalParentFlyoutRef.current;
+      const active = document.activeElement;
+      if (!flyoutEl || flyoutEl.contains(active)) return;
+
+      // After a switch from overlay, focus on the page was put there by the
+      // user, for example by clicking outside an `ownFocus={false}` flyout.
+      const isFocusStranded = !active || active === document.body;
+      if (isFirstRun || isFocusStranded) flyoutEl.focus();
+    }, [isPushed]);
 
     /**
      * When a flyout is toggled from within a shard, focus is already inside
@@ -1443,6 +1472,7 @@ export const EuiFlyoutComponent = forwardRef(
      */
     const onClickOutside = useCallback(
       (event: MouseEvent | TouchEvent) => {
+        if (!ownFocus) onFocusTrapDisabledByClick();
         // Do not close the flyout for any external click
         if (outsideClickCloses === false) return undefined;
         if (hasOverlayMask) {
@@ -1457,7 +1487,13 @@ export const EuiFlyoutComponent = forwardRef(
         // Otherwise if ownFocus is false and outsideClickCloses is undefined, outside clicks should not close the flyout
         return undefined;
       },
-      [handleClose, hasOverlayMask, outsideClickCloses]
+      [
+        handleClose,
+        hasOverlayMask,
+        outsideClickCloses,
+        ownFocus,
+        onFocusTrapDisabledByClick,
+      ]
     );
 
     const maskCombinedRefs = useCombinedRefs([maskProps?.maskRef, maskRef]);
@@ -1502,9 +1538,17 @@ export const EuiFlyoutComponent = forwardRef(
             ref={setRef}
             id={id}
             {...(rest as ComponentPropsWithRef<T>)}
-            role={announcesAsModal ? 'dialog' : rest.role}
+            role={
+              announcesAsModal
+                ? 'dialog'
+                : rest.role ?? (isPushedLandmark ? 'complementary' : undefined)
+            }
             aria-modal={announcesAsModal ? true : undefined}
-            tabIndex={!isPushed ? 0 : rest.tabIndex}
+            tabIndex={
+              !isPushed
+                ? 0
+                : rest.tabIndex ?? (isPushedLandmark ? -1 : undefined)
+            }
             aria-describedby={!isPushed ? ariaDescribedBy : _ariaDescribedBy}
             aria-labelledby={ariaLabelledBy}
             data-autofocus={!isPushed || undefined}
