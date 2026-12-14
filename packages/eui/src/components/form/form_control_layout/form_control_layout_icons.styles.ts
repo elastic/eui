@@ -45,6 +45,11 @@ export const euiFormControlLayoutIconsStyles = (
       cursor: not-allowed;
       /* If the control is disabled, change the color of the icons */
       color: ${controlDisabledColor};
+
+      /* Ensure better contrast with the disabled background */
+      .euiLoadingSpinner {
+        color: ${euiTheme.colors.textDisabled};
+      }
     `,
 
     position: {

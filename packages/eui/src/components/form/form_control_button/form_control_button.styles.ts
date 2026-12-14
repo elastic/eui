@@ -59,10 +59,6 @@ export const euiFormControlButtonStyles = (euiThemeContext: UseEuiTheme) => {
       &:is(${euiDisabledSelector}) {
         background-color: ${form.backgroundColor};
       }
-
-      .euiLoadingSpinner {
-        color: ${euiTheme.colors.borderBasePlain};
-      }
     `,
     formWidth: formStyles.formWidth,
     fullWidth: css(formStyles.fullWidth),
