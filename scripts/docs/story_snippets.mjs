@@ -110,8 +110,8 @@ const literalValue = (node) =>
 
 /**
  * Renders the JSX with the story's `args` filled in for props that read them,
- * so `fill={fill}` becomes `fill`, `size={size}` becomes `size="m"` and
- * props that are `false` or unset are dropped.
+ * so `fill={fill}` becomes `fill` and `size={size}` becomes `size="m"`.
+ * Props the story does not set are dropped. This matches the code-snippet addon.
  */
 const withArgValues = (result, render, args, text) => {
   const param = render.parameters?.[0]?.name;
@@ -137,7 +137,7 @@ const withArgValues = (result, render, args, text) => {
     ) {
       const name = node.name.getText();
       const value = values.get(expression.text);
-      const isDropped = value === undefined || value === false;
+      const isDropped = value === undefined;
       edits.push({
         start: isDropped ? node.getFullStart() : node.getStart(),
         end: node.end,
@@ -145,6 +145,8 @@ const withArgValues = (result, render, args, text) => {
           ? ''
           : value === true
           ? name
+          : value === false
+          ? `${name}={false}`
           : typeof value === 'number'
           ? `${name}={${value}}`
           : `${name}="${value}"`,

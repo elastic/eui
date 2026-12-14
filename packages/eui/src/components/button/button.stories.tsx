@@ -56,7 +56,7 @@ export const Playground: Story = {
 disableStorybookControls(Playground, ['buttonRef']);
 
 export const Documentation: Story = {
-  args: { fill: true, color: 'primary', size: 'm' },
+  args: { fill: true, color: 'primary', size: 'm', isLoading: false },
   argTypes: {
     fill: { control: 'boolean' },
     color: { control: 'select', options: EXTENDED_BUTTON_COLORS },
@@ -64,7 +64,7 @@ export const Documentation: Story = {
     isLoading: { control: 'boolean' },
   },
   render: ({ fill, color, size, isLoading }: EuiButtonProps) => (
-    <EuiButton fill={fill} color={color} size={size} isLoading={isLoading}>
+    <EuiButton color={color} fill={fill} isLoading={isLoading} size={size}>
       Save changes
     </EuiButton>
   ),

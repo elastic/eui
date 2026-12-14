@@ -93,3 +93,21 @@ export const KitchenSink = {};`
     /not found/
   );
 });
+
+test('fills in the story args for props the render function reads', () => {
+  const source = `export const Documentation = {
+  args: { fill: true, size: 'm', isLoading: false, rows: 3 },
+  render: ({ fill, size, isLoading, rows, color }) => (
+    <EuiButton fill={fill} size={size} isLoading={isLoading} rows={rows} color={color}>
+      Save
+    </EuiButton>
+  ),
+};`;
+
+  assert.equal(
+    extractSnippet(source, 'Documentation'),
+    `<EuiButton fill size="m" isLoading={false} rows={3}>
+  Save
+</EuiButton>`
+  );
+});
