@@ -249,6 +249,48 @@ describe('EuiManagedFlyout', () => {
     );
   });
 
+  it('updates the title and icon in the manager without re-registering', () => {
+    const { rerender } = renderInProvider(
+      <EuiManagedFlyout
+        id="main"
+        level={LEVEL_MAIN}
+        onClose={() => {}}
+        flyoutMenuProps={{ title: 'Loading' }}
+      />
+    );
+    expect(mockFlyoutManager.addFlyout).toHaveBeenCalledTimes(1);
+    expect(jest.mocked(mockFlyoutManager.addFlyout).mock.calls[0][1]).toBe(
+      'Loading'
+    );
+
+    rerender(
+      <EuiFlyoutManager>
+        <EuiManagedFlyout
+          id="main"
+          level={LEVEL_MAIN}
+          onClose={() => {}}
+          flyoutMenuProps={{ title: 'Loaded', iconType: 'user' }}
+        />
+      </EuiFlyoutManager>
+    );
+    expect(mockFlyoutManager.addFlyout).toHaveBeenCalledTimes(1);
+    expect(mockCloseFlyout).not.toHaveBeenCalled();
+    expect(mockCloseAllFlyouts).not.toHaveBeenCalled();
+    expect(mockFlyoutManager.setTitle).toHaveBeenLastCalledWith(
+      'main',
+      'Loaded',
+      'user'
+    );
+  });
+
+  it('does not update the title of a child flyout that has none', () => {
+    renderInProvider(
+      <EuiManagedFlyout id="child" level={LEVEL_CHILD} onClose={() => {}} />
+    );
+
+    expect(mockFlyoutManager.setTitle).not.toHaveBeenCalled();
+  });
+
   it('registers child flyout and sets data-level child', () => {
     const { getByTestSubject } = renderInProvider(
       <EuiManagedFlyout level={LEVEL_CHILD} onClose={() => {}} />
