@@ -294,6 +294,10 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const [openPosition, setOpenPosition] = useState<EuiPopoverPosition | null>(
       null
     );
+    // Outside clicks are ignored for one frame after opening. Events of the gesture that opened
+    // the popover (e.g. a mousedown re-dispatched by a wrapper) must not close it.
+    const [isOpenStable, setIsOpenStable] = useState(false);
+    const isOpenStableRef = useLatest(isOpenStable);
 
     const getFocusableToggleButton = useCallback(() => {
       if (buttonRef.current) {
@@ -366,6 +370,8 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
 
     const onClickOutside = useCallback(
       (event: Event) => {
+        if (!isOpenStableRef.current) return;
+
         if (
           buttonRef.current &&
           !buttonRef.current.contains(event.target as Node)
@@ -373,7 +379,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
           closePopover();
         }
       },
-      [closePopover]
+      [closePopover, isOpenStableRef]
     );
 
     const positionPopover = useCallback(
@@ -645,6 +651,15 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     ]);
 
     useEffect(() => {
+      if (!isOpen) {
+        setIsOpenStable(false);
+        return;
+      }
+      const frame = requestAnimationFrame(() => setIsOpenStable(true));
+      return () => cancelAnimationFrame(frame);
+    }, [isOpen]);
+
+    useEffect(() => {
       if (!isOpen) return;
 
       window.addEventListener('resize', resizeCallback);
@@ -725,7 +740,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
       panel = (
         <EuiPortal {...(insert && { insert })}>
           <EuiFocusTrap
-            clickOutsideDisables={true}
+            clickOutsideDisables={isOpenStable}
             onClickOutside={onClickOutside}
             returnFocus={isOpen ? returnFocusConfig : false}
             initialFocus={initialFocus}

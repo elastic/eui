@@ -935,3 +935,33 @@ describe('EuiPopover', () => {
     });
   });
 });
+
+describe('outside clicks right after opening', () => {
+  const nextFrame = () =>
+    act(async () => {
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    });
+
+  it('ignores outside clicks from the gesture that opened the popover', async () => {
+    const closePopover = jest.fn();
+    render(
+      <EuiPopover
+        aria-label="Popover"
+        button={<button />}
+        closePopover={closePopover}
+        isOpen
+      >
+        <p>Popover content</p>
+      </EuiPopover>
+    );
+
+    // e.g. a mousedown re-dispatched by a wrapper right after the popover opened
+    fireEvent.mouseDown(document.body);
+    expect(closePopover).not.toHaveBeenCalled();
+
+    await nextFrame();
+
+    fireEvent.mouseDown(document.body);
+    expect(closePopover).toHaveBeenCalledTimes(1);
+  });
+});
