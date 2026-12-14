@@ -16,55 +16,67 @@ docs_path: custom-table
 
 Compose the table with `EuiTable`. Put header cells in `EuiTableHeader` with `EuiTableHeaderCell`, and rows in `EuiTableBody` with `EuiTableRow` and `EuiTableRowCell`. Add `EuiTableFooter` with `EuiTableFooterCell` for totals.
 
-### Sorting, selection and actions
+Custom tables give you full control, so they also leave you to handle behavior that `EuiBasicTable` and `EuiInMemoryTable` do for you: selection, filtering, sorting, pagination and the mobile layout. The sections below cover each.
+
+### Sorting
+
+Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`. The example below sorts the rows in state when a header is clicked.
+
+<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="184" width="768" -->
+
+Set `readOnly` on a header cell to show the sort state without a sort button.
+
+### Selection and filtering
 
 :::{note} Selection and filtering
 Custom tables must completely handle their own selection and filtering.
 :::
 
-Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`. The example below sorts the rows in state when the header is clicked.
+For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, and set `hasSelection` and `isSelected` on `EuiTableRow`. Keep the selected rows in your own state.
 
-<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="184" width="768" -->
+### Actions
 
-For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, and set `hasSelection` and `isSelected` on `EuiTableRow`. For actions, set `hasActions` on the actions `EuiTableRowCell` and on `EuiTableRow`.
+For row actions, set `hasActions` on the actions `EuiTableRowCell` and on `EuiTableRow`.
 
 ### Pagination
 
-`EuiTablePagination` is a separate component. Place it below the table.
+[`EuiTablePagination`](/docs/components/table-pagination/) is a separate component. Place it below the table and handle the page and page size in your own state.
+
+### Sticky headers (beta)
+
+Set `stickyHeader` to keep the table header fixed at the top of the viewport while users scroll through a long table. It keeps the column context visible and matches the scrolling of `EuiDataGrid`. Use it only where the table can grow longer than the viewport.
+
+### Sticky horizontal scrollbar (beta)
+
+When a table is taller than the viewport, the horizontal scrollbar at the bottom is hard to reach. Set `stickyScrollbar` to show a scrollbar that sticks to the bottom of the viewport when needed. It requires `scrollableInline`, which lets the table grow wider than its container and scroll on overflow. Use `scrollableInline` only with `tableLayout="auto"`.
 
 ## Guidelines
 
-### Mobile layout
+### Mobile headers
 
 :::{note} Mobile headers
-You must set `mobileOptions.header` on every `EuiTableRowCell`. Mobile cards use it as the column label.
+You must set `mobileOptions.header` on every `EuiTableRowCell`, equal to its column header. Mobile cards use it as the label of each cell.
 
-To add mobile selection and filter toolbars, put them in `EuiTableHeaderMobile`. It renders nothing when the table is not in card layout. Add mobile sorting with `EuiTableSortMobile` and its `items`.
+To add mobile selection and filter toolbars, put them in `EuiTableHeaderMobile`. It renders nothing when the table is not in card layout. Add mobile sorting with `EuiTableSortMobile` and its `items`, built from `EuiTableSortMobileItem`.
 :::
 
-Use `mobileOptions.show: false` to hide a cell on mobile, or `mobileOptions.only: true` for a cell that shows only on mobile.
+Use `mobileOptions.show: false` to hide a cell on mobile, or `mobileOptions.only: true` for a cell that shows only on mobile. For example, use a mobile-only cell for a label that the desktop header already provides.
+
+### Mobile breakpoint
 
 Use `responsiveBreakpoint` on `EuiTable` to set when the table turns into cards. The default is `m`. Pass `false` to never collapse, or `true` to always use cards.
 
 ### Cell content
 
 :::{note} Cell text behavior
-Cell content is wrapped in a text element by default (`textOnly`). Set `textOnly={false}` if content must be a direct child of the cell.
+Cell content is wrapped in a text element by default (`textOnly`). Set `textOnly={false}` if the content must be a direct child of the cell.
 
-Set `truncateText` for single-line truncation. Use `truncateText={{ lines: n }}` for multi-line truncation.
+Set `truncateText` on a cell for single-line truncation. Use `truncateText={{ lines: n }}` for multi-line truncation.
 :::
-
-### Long tables
-
-`stickyHeader` (beta) keeps the header visible while scrolling. Use it only where the table can grow longer than the viewport.
-
-`stickyScrollbar` (beta) keeps the horizontal scrollbar reachable. It requires `scrollableInline`. Use `scrollableInline` with `tableLayout="auto"`.
 
 ### Accessibility
 
 Set an `aria-label` on each `EuiTablePagination` and set its `aria-controls` to the table's `id`. Give icon-only header cells a text label with `EuiScreenReaderOnly`. Give icon buttons and checkboxes in cells an `aria-label`.
-
-`readOnly` on `EuiTableHeaderCell` shows the sort state without a sort button.
 
 ## API
 

@@ -20,43 +20,69 @@ For a lower and an upper value, use [dual range](/docs/components/dual-range/). 
 
 ## Usage
 
-### Values and steps
+### Required props
 
-Set `min`, `max`, `value` and `onChange`. `step` defaults to `1`. Pass empty strings as `value` to show blank inputs. The handles then sit at the minimum.
+- `min` and `max`: set the range values.
+- `step`: not required, because the default is `1`.
+- `value` and `onChange`.
 
-### Labels and value display
+### Optional props
 
-Set `showLabels` to state the range to the user. `showValue` shows a tooltip with the selected value. Use `valuePrepend` and `valueAppend` to add content around it. `showRange` draws a thick line from the minimum to the selected value.
+- `showLabels`: shows the min and max labels. It is optional, but add it to state the range to the user explicitly.
+- `showValue`: shows a tooltip-style indicator of the selected value. Add `valuePrepend` and `valueAppend` to bookend the value with custom content.
+- `showRange`: shows a thickened line from the minimum value to the selected value.
 
 <!-- eui-story id="forms-euirange--documentation-value-tooltip" label="EuiRange value tooltip" height="68" -->
 
-### Number input
+### Inputs
 
-`showInput` adds a number input. Use `showInput="inputWithPopover"` to show the input first and the slider in a dropdown on interaction.
+`showInput` appends the range slider with a number input. Use it when users need to enter a precise value.
+
+Pass empty strings as `value` to let the input be blank. The handle then sits at the minimum.
+
+### Inputs with range in a dropdown
+
+Pass `showInput="inputWithPopover"` instead of a boolean to show only the input. When the user interacts with the input, a dropdown shows the slider.
 
 <!-- eui-story id="forms-euirange--documentation-input-popover" label="EuiRange input popover" height="320" -->
 
-### Ticks
+### Tick marks
 
-`showTicks` shows clickable ticks at the `step` interval. Set `tickInterval` for a different interval, or pass `ticks` with a `value` and `label` for each.
+Set `showTicks` to show clickable tick marks and labels at a given interval. By default the interval follows `step`. Pass a number to `tickInterval` to set another interval without changing the steps the range allows.
+
+For fully custom ticks, pass `ticks`: an array of objects with a `value` and a `label`. The `value` must be within `min` and `max` and match the sequence of steps. The label can be any node.
+
+Tick labels can improve accessibility. A string label is read to screen readers together with the value. Use `accessibleLabel` on a tick for more explicit screen reader text.
 
 :::{warning} Minimum of 5px width per tick allowed
 If the width per tick is 5px or less, the range errors. Below 20px it logs a warning. Test at multiple screen widths, or use `useIsWithinBreakpoints` to reduce the tick interval responsively.
 :::
 
+#### Custom responsive tick interval
+
+Pass the result of `useIsWithinBreakpoints` to `tickInterval` to show fewer ticks on small screens, for example `25` on `xs` and `s` and `20` otherwise.
+
+#### Non-linear intervals
+
+Tick labels don't need to follow a linear scale. The example labels evenly spaced ticks with memory sizes that double, and gives each one an `accessibleLabel`.
+
+<!-- eui-story id="forms-euirange--documentation-ticks" label="EuiRange ticks" height="68" -->
+
 ### Levels
 
-`levels` shows colored intervals with `min`, `max` and `color`. Color is `primary`, `success`, `warning`, `danger` or any CSS color.
+`levels` shows colored indicators for intervals. Pass an array of objects with `min`, `max` and `color`. Each level must be within `min` and `max` of the range. Color is `primary`, `success`, `warning`, `danger` or any valid CSS color, such as `"#ff0000"` or `"red"`.
+
+<!-- eui-story id="forms-euirange--documentation-levels" label="EuiRange levels" height="88" -->
 
 ### Width and state
 
-Use `fullWidth` and `disabled` as needed.
+Use `fullWidth` to fill the container and `disabled` to disable the range and its inputs.
 
 ## Guidelines
 
 ### Labels
 
-Add `aria-label` or a visible label. Tick labels help accessibility. A string label is read with the value. Use `accessibleLabel` on a tick for more explicit screen reader text.
+Add `aria-label` or a visible label.
 
 ### Levels
 

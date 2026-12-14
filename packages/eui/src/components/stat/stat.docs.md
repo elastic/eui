@@ -12,23 +12,31 @@ docs_path: stat
 
 ## Usage
 
-### Title
+### Color variants
 
-`titleSize` uses `EuiTitle` sizes. The default is `l`. The `description` size is fixed.
+Change the color of the `title` with `titleColor`. By default it uses the `default` color. For proper color contrast, only a limited set of EUI colors is offered: `default`, `subdued`, `primary`, `success`, `warning`, `danger` and `accent`. Any other value is set as a raw CSS color, so check its contrast yourself.
 
-`titleColor` takes one of the named colors, which keep contrast. The default is `default`. Any other value is set as a raw CSS color, so check its contrast yourself.
+### Text alignment
 
-### Layout
+By default, the text is left aligned. Use `textAlign` to align it to the `center` or `right`.
 
-`textAlign` is `left` by default. `reverse` puts the `description` below the `title`. By default it is above.
+### Title size
 
-### Loading
+The `title` uses the `EuiTitle` component, so `titleSize` takes the same sizes. All `EuiTitle` sizes are available. The suggested sizes are `l`, `m`, `s`, `xs`, `xxs` and `xxxs`. The default is `l`. The size of the `description` label can't be changed with props.
 
-`isLoading` swaps the `title` for two flashing dashes.
+### Reverse the order
 
-### Extra details
+By default, the `description` (label) shows above the `title` (value). Set `reverse` to `true` to show the `description` below the `title`.
 
-Use `children` for extra details such as trends.
+### Stat loading
+
+With `isLoading`, the `title` shows two flashing dashes instead of the provided title, to indicate the loading status.
+
+### Component variants
+
+`EuiStat` is useful to build single-value visualizations and summaries for dashboards and page layouts, and to communicate trends over time. The `description` accepts a node, and `children` render after the `title` and `description` for extra details. For example, put an icon and a percentage in the `description` or `children` to show a trend, and color them to match `titleColor`. The example below shows a trend.
+
+<!-- eui-story id="display-euistat--documentation-trend" label="EuiStat trend" height="140" -->
 
 ## API
 

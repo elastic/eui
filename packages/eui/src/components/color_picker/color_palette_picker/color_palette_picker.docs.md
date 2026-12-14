@@ -12,23 +12,41 @@ docs_path: color-palette-picker
 
 ## Types
 
-Set `type` on each palette. Use `fixed` for categorical data and `gradient` for continuous data. Use `text` for a plain text option, such as a custom palette. A `text` palette takes no `palette` or `append`.
+### Color palette picker
+
+Use `EuiColorPalettePicker` to select palettes to apply colors to data visualizations like maps and charts.
+
+### Palette types
+
+Set `type` on each palette. Use `fixed` for categorical data and `gradient` for continuous data. Use `text` for a plain text option, such as a custom palette. A `text` palette needs a `title` and takes no `append`.
+
+### Color palette display
+
+`EuiColorPaletteDisplay` shows the palette in use for a data visualization. It takes a `palette` and a `type`, with the same meaning as in the picker. To let users apply a palette, use the picker instead.
 
 ## Usage
 
 ### Palettes
 
-Pass `palettes` as objects with a `value`, `title`, `palette` and `type`. `palette` is an array of color strings or `{ stop, color }` objects.
+Use `palettes` to pass your palettes. Each palette is an object with a `value`, a `title`, a `palette` and a `type`. `palette` is an array of color strings, or an array of color stops in the form `{ stop: number, color: string }`. The stops must be numbers in an ordered range.
 
-### Titles and selection
+### Appended titles
 
-Use `append` on a palette to add an element to the right of its title.
+Each palette, except `text` palettes, can use `append` to add an element to the right of its title.
 
-Use `selectionDisplay="title"` to show the selected item as its title instead of its palette.
+### Selection display
+
+By default the selected item shows its palette. Use `selectionDisplay="title"` to show the selected item as its title instead.
+
+### Form control props
+
+The picker extends `EuiSuperSelect`, so like other form controls it takes `prepend` and `append` (around the control, not the palette `append`), `compressed` and `fullWidth`.
 
 ### Showing the palette in use
 
-Use `EuiColorPaletteDisplay` to show the palette in use. It takes `palette` and `type`. Use the picker to let users apply one.
+Use `EuiColorPaletteDisplay` with `type="fixed"` (the default) for individual color blocks, or `type="gradient"` for colors that fade into each other. Pass either an array of colors or color stops. `size` sets the height: `xs`, `s` (the default) or `m`.
+
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettedisplay--documentation-types" label="EuiColorPaletteDisplay" height="220" -->
 
 ## API
 

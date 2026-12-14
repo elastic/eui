@@ -12,29 +12,45 @@ docs_path: avatar
 
 ## Types
 
-Use `type` to set the shape. `"user"` (default) is for people. `"space"` is for workspaces.
+The avatar `type` mainly defines the shape. It is `"user"` (default) for people, or `"space"` for workspaces.
 
 ## Usage
 
-### Content
+### Initials
 
-`name` is required.
+The initials try to be smart based on `name`. If the name contains spaces, the avatar shows the first character of each word. It always shows at most 2 characters.
 
-:::{accessibility} Accessibility note
-The `name` prop provides a meaningful label for both assistive technology (`aria-label`) and sighted users (tooltip content). The avatar itself is not interactive and is not a focus stop.
-:::
+Customize them with `initialsLength` (`1` or `2`), `initials` or `casing`. The avatar still shows at most 2 characters. `casing` is `uppercase` by default for users and `none` for spaces, which keeps the casing of `name` or `initials`.
 
-Initials come from `name`: the first character of each word, at most 2 characters. Change them with `initials`, `initialsLength` and `casing`. The result is still at most 2 characters.
+### Images
 
 Use `imageUrl` to show an image instead of initials.
 
-Use `iconType` to show an icon. Customize it with `iconSize` and `iconColor`. Pass `iconColor={null}` to keep the icon's own colors, for example a logo.
+### Icons
 
-### Interactivity
+Use `iconType` to show an icon instead of initials or an image. When you only pass `iconType`, the icon size and color follow the other `EuiAvatar` props. To set them yourself, pass `iconSize` and `iconColor`.
 
-Use `isDisabled` when the avatar sits inside a disabled element. It only changes the look.
+If the icon has several or custom colors, like a logo, pass `iconColor={null}` to keep its own colors. Otherwise it gets a variant with acceptable contrast. In that case, also give the avatar a background `color` that works with the icon's color.
+
+### Colors and sizes
+
+By default, background colors come from the visualization color set. Pass a hex value to `color` to override. Use `'plain'` for an empty shade or `'subdued'` for a light gray one. Set `size` to `s`, `m`, `l` or `xl`.
+
+### Disabled
+
+`EuiAvatar` has no interactive behavior itself. To show a disabled avatar, set `isDisabled` when it sits inside a disabled element. It only changes the look.
 
 ## Guidelines
+
+### Accessibility
+
+:::{accessibility} Accessibility note
+The `name` prop provides a meaningful label for both assistive technology (`aria-label`) and sighted users (tooltip content). The avatar itself is not interactive and is not a keyboard focus stop.
+:::
+
+`name` is required, so always pass a meaningful value.
+
+### Contrast
 
 With a custom `color`, make sure the text or icon has enough contrast. Match `iconColor` to the background.
 

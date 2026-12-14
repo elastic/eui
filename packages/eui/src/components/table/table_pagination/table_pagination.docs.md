@@ -10,6 +10,10 @@ docs_path: table-pagination
 
 <!-- eui-story id="tabular-content-euitable-euitablepagination--documentation" label="EuiTablePagination" height="60" width="768" -->
 
+## Types
+
+`EuiTablePagination` adds a "Rows per page" selector to [`EuiPagination`](/docs/components/pagination/). For a custom list without a page size, use `EuiPagination` alone. [Basic table](/docs/components/basic-table/) and [In-memory table](/docs/components/in-memory-table/) have table pagination built in.
+
 ## Usage
 
 ### Pages and page size
@@ -20,7 +24,7 @@ When the page size changes, handle `onChangeItemsPerPage` and reset `activePage`
 
 ### Showing all rows
 
-Pass `0` as `itemsPerPage` to show all rows. This hides the pagination. Pass `0` in `itemsPerPageOptions` to add a "Show all rows" option.
+Pass `0` in `itemsPerPageOptions` to add a "Show all rows" option. When it is the selected `itemsPerPage`, the button reads "Showing all rows" and the page navigation is hidden.
 
 ### Hiding the selector
 
@@ -34,15 +38,36 @@ Set `showPerPageOptions` to `false` to hide the "Rows per page" selector.
 Give it a descriptive `aria-label`. Set `aria-controls` to the `id` of the table.
 :::
 
-### When to show the selector
+### Give users control
 
-Show the "Rows per page" selector only when there are more rows than the smallest option. For shorter lists, add a "Show all rows" option.
+A "Rows per page" option is often enough to let users control how much data they see at once. Keep the choices simple, 2 or 3 options, and do not overload users with many.
 
-### Default page size
+Show the selector only when there are more rows than the smallest option. For example, if there are 9 rows and the smallest option is 10, hide it. For shorter sets of data, add a "Show all rows" option.
 
-Pick a default that fits the total. For 1000+ results, start at 20 or 50 rows, not 10.
+### Optimize defaults
 
-Save the user's page and page size. Users lose their place when they leave the page.
+Most users do not change the default view, so pick defaults that fit the total. A list of 1000+ results should not start at 10 rows per page, but at 20 or 50. Reduce complexity as the number of entries grows.
+
+These are samples of the controls to offer for the number of entries:
+
+| Total entries | Rows per page options | Pagination style |
+| --- | --- | --- |
+| 0 | Use [`EuiEmptyPrompt`](/docs/components/empty-prompt/) in place of the table | N/A |
+| Less than 50 | Show 10, but allow all | Numbered, few pages |
+| 51 - 100 | 10, 20, all | Numbered |
+| 101 - 200 | 10, 20, 50 | Numbered or compressed |
+| More than 200 | 20, 50, 100 | Numbered or indeterminate |
+| Unknown | Depends on what you expect the total entries to be | Indeterminate |
+
+See [Pagination](/docs/components/pagination/) for the numbered, compressed and indeterminate styles. If the total is unknown, make a best guess from the context of the table: whether there will most likely be tens or thousands of results. The complexity of the data also matters, which is why the table is only a sample.
+
+### Saved state
+
+When you provide pagination, page size options and filters, always save the user's state. This matters most when the data has links that take the user away from the view. Going back to find the filters and page reset is frustrating. For example, store the page index and page size in `localStorage` and restore them on load.
+
+### Other pagination guidance
+
+Lead with filters and search, show the total result count, say what is shown when the total is unknown, and avoid infinite scrolling. These apply to all pagination and are covered on the [Pagination](/docs/components/pagination/) page.
 
 ## API
 

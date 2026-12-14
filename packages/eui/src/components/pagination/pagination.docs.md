@@ -12,53 +12,98 @@ docs_path: pagination
 
 ## Types
 
-The default view shows up to 5 page buttons, with shortcuts to the first and last page. Use `compressed` for a small footprint. It shows "X of Y" text and arrow buttons.
+`EuiPagination` accepts a total `pageCount` and shows up to 5 consecutive pages, with shortcuts to the first and last page. Use `compressed` for a smaller footprint (see [Compressed and responsive](#compressed-and-responsive)).
 
-For tables, use the pagination that comes with [Basic table](/docs/components/basic-table/). See [Table pagination](/docs/components/table-pagination/).
+For tables, use the pagination built into [Basic table](/docs/components/basic-table/), or [Table pagination](/docs/components/table-pagination/) for a combined "Rows per page" and pagination set.
 
 ## Usage
 
 ### Page count and active page
 
-Set `pageCount` to the total number of pages. The parent keeps `activePage` (zero-based) and updates it in `onPageClick`.
+`EuiPagination` does not keep its own state. Set `pageCount` to the total number of pages. The parent keeps `activePage` (zero-based) and updates it in `onPageClick`.
 
-### Unknown total
+### Few pages
 
-Set `pageCount` to `0` when the total is unknown. Only the arrow buttons show. The last page button passes `-1` as `activePage`.
+The UI simplifies when there are fewer pages than the maximum number of visible pages.
 
-### Responsive view
+### Centered pagination
 
-`responsive` switches to the compressed view on the given breakpoints. The default is `['xs', 's']`. Pass `false` to turn this off.
+Wrap `EuiPagination` in an `EuiFlexGroup` with `justifyContent="spaceAround"` and an `EuiFlexItem` with `grow={false}` to center it in a layout.
+
+### Compressed and responsive
+
+`compressed` minimizes the horizontal footprint. It replaces the numbered buttons with static "X of Y" text and relies on the first, last, next and previous icon buttons to navigate.
+
+The same view shows when `responsive` is not `false`. It switches to the compressed view on the given [named breakpoints](/docs/getting-started/theming/tokens/breakpoints/). The default is `['xs', 's']`.
+
+### Indeterminate page count
+
+When the total number of pages cannot be known, set `pageCount` to `0`. This removes the page numbers and leaves only the arrow buttons. Without a total, the last page button passes `-1` as `activePage`.
 
 ### Paged content
 
 Set `aria-controls` to the ID of the paged content. The content is focused when the page changes.
 
+### Custom pagination
+
+To build your own layout, combine `EuiPagination` with `EuiFlexGroup` and an `EuiPopover` with an `EuiContextMenuPanel`, for example for a "Rows per page" selector.
+
+<!-- eui-story id="navigation-euipagination-euipagination--documentation-rows-per-page" label="EuiPagination nested" height="52" -->
+
+For tables, `EuiTablePagination` already combines these. See [Table pagination](/docs/components/table-pagination/).
+
 ## Guidelines
 
-### Labels and results
+### Labels
 
-:::{accessibility}
+:::{accessibility} Accessibility recommendation
 Give each pagination set a descriptive `aria-label`.
 :::
 
-Show the total result count. If the total is unknown, say what is shown, such as "Showing first 100 results".
+### Lead with filters and search
 
-### Search and filters
+For any results-style table, provide ways to filter and search first. Pagination works best after the user has reduced thousands of results to hundreds.
 
-Add search and filters first. Pagination works best with hundreds of results, not thousands.
+### Display total results separately
 
-### Rows per page
+Always show how many results were returned, and whether that is not all of them. A simple count is enough. A summary above the table or list says what paging can't.
 
-Offer a "Rows per page" option only when there are more rows than the smallest option. Keep it to 2 or 3 choices.
+### Indicate indeterminate results
 
-### Infinite scroll
+If you can't give a number of results, still say what the current results show. For example, "Showing first 100 results", "Search results maxed at 1000" or "Results fetched at runtime".
 
-Avoid infinite scroll. Use a "Load more" action or more rows per page instead.
+Not all users understand how your data API works. They care about the data they see.
 
-### Saved state
+### Give users control
 
-Save the user's page and page size. Users lose their place when they leave the page.
+A "Rows per page" option is often enough to let users control how much data they see. Keep the choices simple, 2 or 3 options, and show the selector only when there are more rows than the smallest option. For example, if there are 9 rows and the smallest option is 10 rows per page, hide it. For shorter sets of data, include a "Show all" option.
+
+### Optimize defaults
+
+Most users never change the defaults, so choose good ones and reduce complexity as the number of entries grows. Pick a default "Rows per page" that fits the total. With 1000+ results, don't start at 10 rows. Use 20 or 50.
+
+These are samples of the controls to provide, based on the number of entries:
+
+| Total entries | Rows per page options | Pagination style |
+| --- | --- | --- |
+| 0 | Use [Empty prompt](/docs/components/empty-prompt/) in place of the table | N/A |
+| Less than 50 | Show 10, but allow all | Numbered (few pages) |
+| 51 - 100 | 10, 20, all | Numbered |
+| 101 - 200 | 10, 20, 50 | Numbered or compressed |
+| More than 200 | 20, 50, 100 | Numbered or indeterminate |
+| Unknown | Depends on what you expect the total to be | Indeterminate |
+
+If the total is unknown, make a best guess from the context of that table: whether there will most likely be tens or thousands of results. Then decide on 10 or 20 rows by default. The complexity of the data also matters, so treat the table as a sample.
+
+### Preserve the user's state
+
+When you offer pagination, display options and filters, save the user's state in some form, such as `localStorage`. This matters most when the data has links that take the user away from the current view. Going back to find the filters and page reset is frustrating.
+
+### Avoid infinite scrolling
+
+Infinite scrolling loads data as the user scrolls. This is the opposite of saving the user's pagination state, because the position in the list is lost as soon as they leave the page. Increase the rows per page or provide a "Load more" action.
+
+Do provide a direct action for users to load more data. Don't load more rows automatically.
 
 ## API
 

@@ -12,6 +12,10 @@ docs_path: form-fieldset
 
 ## Usage
 
+### Fieldset and legend
+
+Use `EuiFormFieldset` for groups of related controls when the label of each control is not enough and the group needs its own description. The legend gives the group an [accessible name](https://www.w3.org/WAI/WCAG21/Techniques/html/H71).
+
 ### Legend
 
 Pass `legend` as an object. `children` is the legend content.
@@ -20,7 +24,7 @@ Set `legend.display` to `hidden` to keep the legend for screen readers only. Set
 
 ### Common use
 
-Most common for checkbox and radio groups. It also groups related inputs and selects under one label.
+It is most common for [checkboxes](/docs/components/checkbox-group/) and [radios](/docs/components/radio-group/), which have their own `legend` prop. It also groups related inputs and selects under one shared label.
 
 ## API
 

@@ -10,6 +10,10 @@ import React, { FunctionComponent, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
+import { EuiButtonEmpty } from '../button';
+import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiPopover } from '../popover';
 import { EuiPagination, EuiPaginationProps } from './pagination';
 
 const meta: Meta<EuiPaginationProps> = {
@@ -52,6 +56,69 @@ export const Documentation: Story = {
         onPageClick={setActivePage}
         pageCount={pageCount}
       />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationRowsPerPage: Story = {
+  render: function Render() {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [activePage, setActivePage] = useState(0);
+    const [rowSize, setRowSize] = useState(50);
+
+    const closePopover = () => setIsPopoverOpen(false);
+
+    const items = [10, 20, 50].map((size) => (
+      <EuiContextMenuItem
+        key={size}
+        icon={size === rowSize ? 'check' : 'empty'}
+        onClick={() => {
+          closePopover();
+          setRowSize(size);
+        }}
+      >
+        {size} rows
+      </EuiContextMenuItem>
+    ));
+
+    return (
+      <EuiFlexGroup
+        alignItems="center"
+        justifyContent="spaceBetween"
+        responsive={false}
+        wrap
+      >
+        <EuiFlexItem grow={false}>
+          <EuiPopover
+            aria-label="Rows per page"
+            button={
+              <EuiButtonEmpty
+                color="text"
+                iconSide="right"
+                iconType="chevronSingleDown"
+                onClick={() => setIsPopoverOpen((isOpen) => !isOpen)}
+                size="xs"
+              >
+                Rows per page: {rowSize}
+              </EuiButtonEmpty>
+            }
+            closePopover={closePopover}
+            isOpen={isPopoverOpen}
+            panelPaddingSize="none"
+          >
+            <EuiContextMenuPanel items={items} />
+          </EuiPopover>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiPagination
+            activePage={activePage}
+            aria-label="Custom pagination example"
+            onPageClick={setActivePage}
+            pageCount={10}
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
     );
   },
   parameters: { vrt: { skip: true } },

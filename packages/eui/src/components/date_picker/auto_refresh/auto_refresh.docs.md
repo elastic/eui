@@ -26,7 +26,7 @@ Units round up to the next largest unit, so 90 seconds becomes 2m. Set `interval
 
 ### Input
 
-The input is `readOnly` by default because the popover form sets the value.
+The input is `readOnly` by default because the popover form sets the value. Set `isDisabled` to disable it.
 
 ## API
 

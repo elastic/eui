@@ -148,3 +148,37 @@ export const DocumentationRemoveFiles: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const DocumentationFileList: Story = {
+  render: function Render() {
+    const [files, setFiles] = useState<File[]>([]);
+
+    return (
+      <>
+        <EuiFilePicker
+          aria-label="Use aria labels when no actual label is in use"
+          initialPromptText="Select or drag and drop multiple files"
+          multiple
+          onChange={(fileList) =>
+            setFiles(fileList ? Array.from(fileList) : [])
+          }
+        />
+        <EuiSpacer />
+        <EuiText size="s">
+          {files.length > 0 ? (
+            <ul>
+              {files.map((file, index) => (
+                <li key={index}>
+                  <strong>{file.name}</strong> ({file.size} bytes)
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p>Add some files to see them listed here.</p>
+          )}
+        </EuiText>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

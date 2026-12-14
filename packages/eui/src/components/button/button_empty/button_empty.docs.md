@@ -6,33 +6,37 @@ docs_path: button-empty
 
 # Button empty
 
-`EuiButtonEmpty` is for actions that are useful but should not compete with a primary or secondary action, such as cancel, dismiss, refresh and toolbar actions.
+`EuiButtonEmpty` is for complementary (tertiary) actions such as close, cancel, filter and refresh. These are useful but should not compete with a primary or secondary action, and they typically affect data presentation rather than modification.
+
+It reduces a button's visual importance, supports the `xs` size and has a `flush` prop for alignment.
 
 <!-- eui-story id="navigation-euibuttonempty--documentation" label="EuiButtonEmpty" height="68" controls="color,isLoading,size" -->
 
 ## Usage
 
-### Loading and disabled states
+### Flush
 
-Set `isLoading` while the action runs.
+Use `flush` to remove the horizontal padding, so the text lines up with the content around it. It sits flush to the `left`, `right` or `both` sides of its container. This gives stricter alignment, especially at container edges where empty buttons would otherwise create a ragged line.
 
-:::{note} Natively disabled buttons are not focusable
-By default, `isDisabled` or `disabled` renders the native `disabled` attribute, which makes the button unfocusable.
-:::
+The example below shows `flush="left"` under a panel title and `flush="right"` in a right-aligned panel.
 
-Use `hasAriaDisabled` only when the button must stay focusable.
+<!-- eui-story id="navigation-euibuttonempty--documentation-flush" label="EuiButtonEmpty flush" height="165" -->
 
-:::{warning} `hasAriaDisabled` is a new, experimental prop
-Its behavior may change based on feedback and testing.
-:::
+### Size
 
-:::{important} CSS selector `:disabled` does not apply
-With `hasAriaDisabled={true}`, CSS selectors that rely on `:disabled` will not apply. Use `[aria-disabled="true"]` instead.
-:::
+Empty buttons support `m` (default), `s` and `xs`. Stick with the default size unless necessary, and do not mix button sizes within a group or row. See [Size](/docs/components/button/#size) for when to use `s` and `xs`.
 
-:::{important} Default `disabled` test matchers fail
-With `hasAriaDisabled={true}`, test frameworks that rely on the native `disabled` attribute will fail. Adjust your assertions accordingly.
-:::
+### Color and semantic
+
+Empty buttons use the same colors as other buttons. See [Color and semantic](/docs/components/button/#color-and-semantic) for what each color means and when to use it.
+
+### Loading
+
+Set `isLoading` while the action runs. It swaps an existing icon for a spinner, or adds one, and disables the button. See [Loading](/docs/components/button/#loading).
+
+### Disabled and focusable
+
+By default, `isDisabled` or `disabled` renders the native `disabled` attribute, which makes the button unfocusable. Use `hasAriaDisabled` only when the button must stay focusable. It is experimental, and it changes how CSS selectors (`[aria-disabled="true"]` instead of `:disabled`) and test matchers (`toBeEuiDisabled()` and similar) work. See [Disabled and focusable](/docs/components/button/#disabled-and-focusable) for the details and code.
 
 ## Guidelines
 
@@ -44,7 +48,7 @@ EUI provides properties to manage color, size, and state to cover various use ca
 
 ### Toggle buttons
 
-If only the visual appearance changes between on and off, use the `isSelected` prop.
+If only the visual appearance changes between on and off, use the `isSelected` prop. See [Toggle button](/docs/components/button/#toggle-button).
 
 :::{accessibility}
 Do not add `aria-pressed` or `isSelected` if the readable text changes.
@@ -52,11 +56,11 @@ Do not add `aria-pressed` or `isSelected` if the readable text changes.
 
 ### Priority
 
-Use a filled [Button](/docs/components/button/) for the highest-priority action.
+Buttons adjacent to a primary CTA should be tertiary, presented as empty buttons. Use a filled [Button](/docs/components/button/) for the highest-priority action. Do not use all three styles (filled, default and empty) in the same button group. The default pattern is a filled primary button paired with an empty, same-colored button, for example "Save" and "Cancel". See [Combining buttons](/docs/components/button/#combining-buttons).
 
 ### Labels
 
-Labels and action order follow the [Button](/docs/components/button/) guidelines.
+Labels and action order follow the [Button](/docs/components/button/#button-labels) guidelines. For example, "Cancel" is always an empty button and never red.
 
 ## API
 

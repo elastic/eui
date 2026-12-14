@@ -6,33 +6,41 @@ docs_path: markdown-format
 
 # Markdown format
 
-`EuiMarkdownFormat` renders markdown as read-only, styled EUI components. It is the read-only peer of `EuiMarkdownEditor` and supports the same plugins.
+`EuiMarkdownFormat` is a read-only way to render markdown content in a page. It is a peer component to [markdown editor](/docs/components/markdown-editor/) and can be modified by additional [markdown plugins](/docs/patterns/markdown-plugins/).
 
 <!-- eui-story id="editors-syntax-euimarkdownformat--documentation" label="EuiMarkdownFormat" height="92" controls="color,textSize" -->
 
 ## Usage
 
-Pass the markdown string as `children`. The component wraps the content in `EuiText`, so set `textSize` and `color` to style the text.
-
-### Output
-
-It uses Remark to parse markdown. Raw HTML output is swapped for EUI components: links become `EuiLink`, code blocks become `EuiCodeBlock` and rules become `EuiHorizontalRule`.
+Pass the markdown string as `children`.
 
 ### Built-in plugins
 
-The default plugins add emojis (`:smile:`), tooltips (`!{tooltip[anchor text](Tooltip content)}`) and checkboxes (`- [ ]`). Checkboxes are only interactive in `EuiMarkdownEditor`.
+`EuiMarkdownFormat` uses Remark by default. The translation layer swaps raw HTML output for EUI equivalents: links become `EuiLink`, code blocks become `EuiCodeBlock` and horizontal rules become `EuiHorizontalRule`.
+
+Beyond Remark's base syntax, these abilities are bundled by default:
+
+- Emojis, like `:smile:`.
+- Tooltips, with `!{tooltip[anchor text](Tooltip content)}`.
+- Checkboxes, with `- [ ]` and `- [x]`. They are only interactive in `EuiMarkdownEditor`.
 
 To add or change syntax, use `parsingPluginList` and `processingPluginList`. See the [plugins guide](/docs/patterns/markdown-plugins/).
 
+<!-- eui-story id="editors-syntax-euimarkdownformat--documentation-plugins" label="EuiMarkdownFormat nested" height="220" -->
+
+### Text sizing and coloring
+
+`EuiMarkdownFormat` uses `EuiText` as a wrapper to handle the CSS styling of the rendered HTML. Control the text size and color with `textSize` and `color`. Set `textSize` to `relative` to base the `font-size` on the value of a parent container.
+
 ## Guidelines
 
-### Untrusted content
+### Link validation for security
 
-Markdown often comes from untrusted users. By default only links starting with `https:`, `http:`, `mailto:` or `/` render. Other links stay as markdown source. The example below shows both cases.
+Markdown often comes from untrusted sources, like user generated content. To help with security issues, only links that begin with `https:`, `http:`, `mailto:` or `/` render. Other link protocols, like `ftp:`, stay as their markdown source.
 
 <!-- eui-story id="editors-syntax-euimarkdownformat--documentation-links" label="EuiMarkdownFormat nested" height="244" -->
 
-Document-relative links, with no protocol or leading `/`, don't render by default. To allow them, set the `allowDocumentRelative` option when configuring the default plugins.
+Document-relative links, which have no protocol and no leading `/`, don't render by default. Examples are `[page](editor)` and `[page](../../page-template)`. To allow them and keep the protocol restriction, set the `allowDocumentRelative` option when configuring the default plugins.
 
 ## API
 

@@ -12,37 +12,71 @@ docs_path: panel
 
 ## Types
 
-The default panel is plain, with a 1px border and no shadow. For elevation, set `hasShadow` and remove the border with `hasBorder={false}`. A `transparent` panel has no background, so it only adds padding. To join two or more panels, use [Split panel](/docs/components/split-panel/).
+### Default
+
+Panels default to a flat bordered look: `hasBorder` is `true` and `hasShadow` is `false`. Use a shadow only when you need elevation. For that, set `hasShadow` and remove the border with `hasBorder={false}`.
+
+### Transparent
+
+`color="transparent"` gives a quick empty box that only adds padding on all sides.
+
+### Split
+
+To join one outer panel with several inner panels in a column or row, use [Split panel](/docs/components/split-panel/).
 
 ## Usage
 
-### Border and shadow
+### Padding
 
-`hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. `hasShadow` only applies when `color="plain"` and `hasBorder={false}`.
+The most basic use is to add padding around your content. The preferred `paddingSize` options are `none`, `s`, `m` (default) and `l`.
+
+### Shadow and border
+
+`hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. `hasShadow` only applies when `color="plain"` and `hasBorder={false}`. Be careful not to use too many [nested panels](#nesting-panels) with these settings.
 
 :::{warning} Allowed combinations depend on the theme
-Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current theme. In high contrast mode, shadows are off.
+Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current theme. For instance, only plain or transparent panels can have a border or a shadow, and the default theme doesn't allow `hasBorder` together with `hasShadow`. In high contrast mode, shadows are off.
 :::
 
-### Padding and color
+### Colors and corners
 
-`paddingSize` accepts `none`, `s`, `m` (default) and `l`. Use `color` sparingly. It adds background shading. Set `borderRadius="none"` to remove rounded corners.
+Use `color` to add background shading to a panel, which helps show the container in context. Use color sparingly. Set `borderRadius="none"` to remove the rounded corners, depending on where you place the panel.
 
-### Sizing
+### Growing height
 
-In an `EuiFlexItem`, a panel grows to fill the height. Set `grow={false}` to turn this off.
+A panel in an `EuiFlexItem` always grows its height to match the item. This is useful for rows of panels. Set `grow={false}` to turn this off.
 
 <!-- eui-story id="layout-euipanel--documentation-grow" label="EuiPanel nested" height="160" width="768" -->
 
 ## Guidelines
 
-Reserve panels for content that needs attention. Not everything needs a panel.
+### Nesting panels
 
-Vary styles when nesting three or more panels. Repeating the same style makes the hierarchy unclear. Keep shadows to one layer of a panel stack.
+Panels are a basic building block with many styles. They help segment and group content. As layouts grow, nesting panels becomes necessary, and it can be hard to decide which style combinations work in a panel stack. The guidelines below reduce those choices.
 
-Give sibling panels with the same meaning, such as cards, the same style. To separate main from aside content, emphasize only the main panel.
+### Nesting three or more panels
 
-To use a panel only for containment, set `color="transparent"` and `paddingSize="none"`.
+If the same panel style is used across several nested panels, the hierarchy is confusing and panels lose their value. There is no fixed order of styles. Varying the styles guides the user through the relationship of the content.
+
+<!-- eui-story id="layout-euipanel--documentation-nesting" label="EuiPanel nested" height="172" -->
+
+Do break up stacked panel styles with different combinations, as above. Don't use the same style in a stack that is 3 or more panels deep.
+
+### Do not overuse panels
+
+It is easy to think that everything needs a panel. Think about why you need one, and whether too many elements are competing for attention.
+
+Do reserve panels for drawing attention to certain elements. To keep a panel only for containment, remove its styles with `color="transparent"` and `paddingSize="none"`.
+
+### Limit the use of shadows
+
+Shadows draw focus to a single layer of a page. When everything has a shadow, it is too noisy. Use shadows sparingly, ideally at the top or bottom of the stack. Do remove the shadows from all but one layer of a panel stack. Don't stack several shadowed panels.
+
+### Sibling panels
+
+When sibling panels have the same meaning and interaction, like cards, keep them visually similar. Do use the same styles for cards in a row.
+
+You can also use panels to separate main content from aside content. Then give the main content visual prominence. Do emphasize only the main content panel, for example with a shadow, and give the aside panel a transparent color with a border.
 
 ## API
 

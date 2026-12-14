@@ -476,6 +476,52 @@ export const DocumentationPaginationAndSorting: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const RowActions: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users with row actions"
+      itemId="id"
+      rowHeader="firstName"
+      items={users.slice(0, 3)}
+      selection={{ onSelectionChange: () => {} }}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+        {
+          name: 'Actions',
+          actions: [
+            {
+              name: 'Edit',
+              description: 'Edit this user',
+              icon: 'pencil',
+              type: 'icon',
+              isPrimary: true,
+              onClick: () => {},
+            },
+            {
+              name: 'Delete',
+              description: 'Delete this user',
+              icon: 'trash',
+              type: 'icon',
+              color: 'danger',
+              isPrimary: true,
+              onClick: () => {},
+            },
+            {
+              name: 'Clone',
+              description: 'Clone this user',
+              icon: 'copy',
+              type: 'icon',
+              onClick: () => {},
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const MarkedRow: Story = {
   ...Playground,
   parameters: {

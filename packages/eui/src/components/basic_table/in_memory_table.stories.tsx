@@ -21,6 +21,7 @@ import { EuiSwitch } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiSpacer } from '../spacer';
 import { EuiButton } from '../button';
+import type { EuiSearchBarProps } from '../search_bar';
 
 // Set static seed so that the generated faker data is consistent between page loads
 faker.seed(8_02_2010);
@@ -338,6 +339,139 @@ export const DocumentationSelection: StoryObj<
           selected: selectedUsers,
           onSelectionChange: setSelectedUsers,
         }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSearch: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+      location: string;
+      online: boolean;
+    };
+
+    const users: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        location: 'United Kingdom',
+        online: true,
+      },
+      {
+        id: 2,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        location: 'United States',
+        online: false,
+      },
+      {
+        id: 3,
+        firstName: 'Alan',
+        lastName: 'Turing',
+        location: 'United Kingdom',
+        online: true,
+      },
+      {
+        id: 4,
+        firstName: 'Katherine',
+        lastName: 'Johnson',
+        location: 'United States',
+        online: true,
+      },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+      { field: 'location', name: 'Location' },
+      {
+        field: 'online',
+        name: 'Online',
+        dataType: 'boolean',
+        sortable: true,
+        render: (online: boolean) => (
+          <EuiHealth color={online ? 'success' : 'danger'}>
+            {online ? 'Online' : 'Offline'}
+          </EuiHealth>
+        ),
+      },
+    ];
+
+    const search: EuiSearchBarProps = {
+      box: { incremental: true, schema: true },
+      filters: [
+        {
+          type: 'is',
+          field: 'online',
+          name: 'Online',
+          negatedName: 'Offline',
+        },
+        {
+          type: 'field_value_selection',
+          field: 'location',
+          name: 'Location',
+          multiSelect: false,
+          options: [{ value: 'United Kingdom' }, { value: 'United States' }],
+        },
+      ],
+    };
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        search={search}
+        sorting={true}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationPanelled: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+    ];
+
+    const panelProps = useEuiBasicTablePanelProps();
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        childrenBetween={
+          <div {...panelProps} style={{ padding: 12 }}>
+            A custom panel styled with useEuiBasicTablePanelProps
+          </div>
+        }
+        panelled
+        sorting={true}
       />
     );
   },

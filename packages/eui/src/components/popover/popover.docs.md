@@ -12,53 +12,82 @@ docs_path: popover
 
 ## Types
 
-`EuiPopover` is the standard popover. Use `EuiInputPopover` when the popover is attached to a form input, and `EuiWrappingPopover` when the anchor is an existing DOM element. `EuiPopoverTitle` and `EuiPopoverFooter` add a title and a footer.
+`EuiPopover` is the standard popover. Use [Input popover](/docs/components/input-popover/) (`EuiInputPopover`) when the popover is attached to a form input, and [Wrapping popover](/docs/components/wrapping-popover/) (`EuiWrappingPopover`) when the anchor is an existing DOM element. `EuiPopoverTitle` and `EuiPopoverFooter` add a title and a footer.
 
 ## Usage
 
 ### Visibility
 
-Your app controls visibility with `isOpen` and `closePopover`. The popover also closes on outside clicks, so save any work in it first.
+Your app controls visibility with `isOpen` and `closePopover`. The popover also closes when the user clicks outside of its bounds, so all work done in a popover should be saved automatically.
+
+### Anchor position
+
+`anchorPosition` sets the alignment and arrow of the popover. The position updates based on the available screen space.
+
+- The first word says where the popover appears relative to the button: `up`, `down`, `left` or `right`.
+- The second word says where the gravity or pin position is relative to the popover: `Left`, `Center` and `Right` for `up` and `down`, `Up`, `Center` and `Down` for `left` and `right`.
 
 ### Titles and footers
 
-Nest `EuiPopoverTitle` and `EuiPopoverFooter` inside the popover content. The example below uses both.
+Popovers often need a title. Nest `EuiPopoverTitle` somewhere inside the popover content. You can also add a similarly styled `EuiPopoverFooter` for smaller captions or call to action buttons.
 
 <!-- eui-story id="layout-euipopover-euipopover--documentation-footer" label="EuiPopover nested" height="320" -->
 
-### Position and size
+### Padding sizes
 
-Set `anchorPosition` to place the panel. The position updates based on the available screen space. Set `panelPaddingSize` to change the panel padding. It also applies to `EuiPopoverTitle` and `EuiPopoverFooter`, which accept their own `paddingSize`.
+`panelPaddingSize` adjusts the padding of the panel content. When you use a title or footer, the setting propagates to them. To set a different padding, pass `paddingSize` to `EuiPopoverTitle` or `EuiPopoverFooter`.
 
-Anchors use `display: inline-block` by default. Set `display="block"` to change this. For anchors with `position: fixed`, set `repositionOnScroll`. To keep the popover inside a container, pass a React or DOM element to `container`.
+### Block level display
 
-### Focus
+Popover anchors use `display: inline-block` by default, so they don't force a display on inline triggers. Set `display="block"` if you need to change this.
 
-Use `initialFocus` to focus a child element when the popover opens.
+### Fixed elements
 
-:::{accessibility} Initial focus target
-Keyboard and screen reader users land on the initial focus target with no other context. Make sure it makes sense on its own, or is the primary goal of the popover.
+A popover works on `position: fixed` elements. Set `repositionOnScroll` so the popover realigns to the fixed button on scroll.
+
+### Constraining a popover inside a container
+
+Pass an element to `container` to keep the popover from overflowing it. The example uses a panel as the container.
+
+<!-- eui-story id="layout-euipopover-euipopover--documentation-container" label="EuiPopover nested" height="160" -->
+
+### Initial focus
+
+Use `initialFocus` to focus a child element when the popover opens. It takes a selector or a DOM node.
+
+:::{accessibility} Accessibility recommendation
+It can be jarring for keyboard and screen reader users to land on an element with no other context. Make sure the initial focus target makes sense on its own, or is the primary goal of the popover.
 :::
 
 <!-- eui-story id="layout-euipopover-euipopover--documentation-initial-focus" label="EuiPopover nested" height="320" -->
 
-Use `focusTrapProps` to customize outside click behavior. For example, keep the popover open while a confirmation modal is shown.
+### Custom outside click behavior
 
-:::{warning}
-`ownFocus={false}` removes the focus trap. This makes it difficult for keyboard-only and screen reader users to navigate to and from the popover.
+To keep the popover from closing on outside clicks, use `focusTrapProps`. In the example, an outside click opens a confirm modal. The popover stays open if the user chooses to keep it.
+
+<!-- eui-story id="layout-euipopover-euipopover--documentation-outside-click" label="EuiPopover nested" height="320" -->
+
+### Removing the focus trap
+
+`ownFocus={false}` removes the focus trap, so the popover does not trap focus within itself.
+
+:::{warning} Accessibility warning
+Removing `ownFocus` makes it difficult for keyboard-only and screen reader users to navigate to and from the popover.
 :::
 
 ## Guidelines
 
-Anchor the trigger to an element that accepts keyboard focus.
+### Accessibility requirements
 
-Do not open popovers on hover or focus.
-
-:::{note}
-Popovers can contain interactive elements. They must be controlled by a click handler.
+:::{note} Popovers have three accessibility requirements
+- Popover triggers must be anchored to elements that accept keyboard focus.
+- Popovers can contain interactive elements. They must be controlled by a click handler.
+- Popovers must not be activated by hover or focus events.
 :::
 
-Avoid a popover that opens another popover. Use `EuiContextMenu` to swap the panel content instead.
+### Avoid popover inception
+
+Don't open a popover from another popover. Use [`EuiContextMenu`](/docs/components/context-menu/) to swap the panel content instead.
 
 ## API
 

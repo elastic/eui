@@ -12,7 +12,15 @@ docs_path: checkable-card
 
 ## Types
 
-Set `checkableType` to `radio` (the default) or `checkbox`. Radio cards work as a group with one shared `name`. Checkbox cards are independent of each other.
+`EuiCheckableCard` wraps an `EuiRadio` or `EuiCheckbox` with a more prominent panel, which lets it display `children`. Set `checkableType` to choose which one.
+
+### Checkbox
+
+Use `checkableType="checkbox"` for a single card that turns an option on or off. Control it with `checked` and `onChange`.
+
+### Radio
+
+`radio` is the default. Radio cards work as a group with one shared `name`, so only one card in the group can be checked.
 
 ## Usage
 
@@ -22,7 +30,7 @@ Give each card a unique `id` and a `label`. For radios, share one `name` across 
 
 ### Extra content
 
-Use `children` for extra content. Disable nested controls when the card is not checked. The example below shows a radio group with a nested radio group.
+Use `children` for extra content below the label. Disable nested controls when the card is not checked. The example below shows a radio group with a nested radio group.
 
 <!-- eui-story id="display-euicheckablecard--documentation-children" label="EuiCheckableCard with children" height="232" -->
 
@@ -30,8 +38,8 @@ Use `children` for extra content. Disable nested controls when the card is not c
 
 ### Radio groups
 
-:::{accessibility}
-When used as a radio group, you must wrap it in an `EuiFormFieldset` with a `legend`.
+:::{accessibility} Accessibility requirement
+When used as a radio group, you must provide a `fieldset` with a `legend`. Use `EuiFormFieldset` for it.
 :::
 
 ## API

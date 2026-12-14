@@ -12,17 +12,21 @@ docs_path: field-number
 
 ## Types
 
-For a value picked within a range, use [range](/docs/components/range/). For text, use [field text](/docs/components/field-text/).
+`EuiFieldNumber` renders a basic HTML `<input type="number">` element. For a value picked within a range, use [range](/docs/components/range/). For text, use [field text](/docs/components/field-text/).
 
 ## Usage
 
 ### Labels and help text
 
-Wrap it in `EuiFormRow` for a label, help text and error text. `EuiFormRow` sets the `id` of its child. With no visible label, set `aria-label`.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a label, help text and error text. `EuiFormRow` controls the `id` of its wrapped child to link them.
+:::
 
-### Range and steps
+With no visible label, set `aria-label` on the field.
 
-With `min`, `max` or `step`, the field shows an invalid state for a number outside the range or not a multiple of `step`. The browser shows the native message as a tooltip on hover.
+### Native validation
+
+When you pass `min`, `max` or `step`, the field shows an invalid state if the user enters a number outside the min and max range, or a number that is not a multiple of `step`. Native error messages show as a browser tooltip on mouseover.
 
 <!-- eui-story id="forms-euifieldnumber--documentation-validation" label="EuiFieldNumber validation" height="68" -->
 
@@ -38,7 +42,13 @@ Use `prepend` and `append` for text or elements attached to the input. Use `icon
 
 Use `fullWidth` to fill the container and `compressed` for dense layouts.
 
+### Inside a delimited layout
+
 `controlOnly` removes the layout wrapper and ignores `icon`, `prepend` and `append`.
+
+## Guidelines
+
+Labels, hint text and placeholder text follow the same rules as [field text](/docs/components/field-text/).
 
 ## API
 

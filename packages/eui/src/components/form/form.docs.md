@@ -12,13 +12,25 @@ docs_path: form
 
 ## Usage
 
+### Grouping rows
+
+Place `EuiFormRow` components inside `EuiForm`. Use the row to associate each control with a label, help text and error text. See [form row](/docs/components/form-row/) for labels, inline forms and sizing rows.
+
+Set `component="form"` when you need a `form` element, for example to use `onSubmit` and `type="submit"` buttons.
+
 ### Width
 
-Set `fullWidth` on `EuiForm` to make every row and control full width. A single control can opt out with `fullWidth={false}`.
+Form elements flex to a max width of `400px` by default. Set `fullWidth` on `EuiForm` to make every row and control take the width of the container.
 
-### Errors
+Each row and control reads this value from the form. You don't pass `fullWidth` to them. It works with all form controls and layout components that support `fullWidth`. A single row or control can opt out with `fullWidth={false}`.
 
-Set `isInvalid` to show a callout above the form. Pass `error` as an array to list more than one message. Set `invalidCallout="none"` to hide the callout.
+Full width forms are often inappropriate. Make sure it works at every width the container can take. Long lines of text are hard to read, for example in a text area. To expand only some elements, set `fullWidth` on that row and its control instead. See [form row](/docs/components/form-row/).
+
+### Validation
+
+Apply `isInvalid` and, optionally, `error` to `EuiForm` and `EuiFormRow`. Errors are optional. Pass `error` as an array when you need to list more than one.
+
+Set `isInvalid` on `EuiForm` to show a callout above the form. The callout lists the `error` messages, takes focus and is announced as an alert. Set `invalidCallout="none"` to hide it.
 
 Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself. The example below shows both levels.
 
@@ -26,11 +38,18 @@ Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control it
 
 ## Guidelines
 
-### Validation messages
+### Validation error text
 
-Show a message when the input differs from what the system expects: a blank required field, or an invalid value such as forbidden characters, a bad format or a duplicate.
+Show a message when the input differs from what the system expects and enforces:
 
-Tell users what happened and how to fix it, for example "This address is already used. Enter a different one." Be precise. Name the problem, for example "The key can't contain the `:` character." Keep the message for a required field short, for example "Name is required."
+- A required field that is still blank.
+- An invalid value, for one or several reasons, such as forbidden characters, formatting or a duplicate.
+
+Use clear language that helps users understand what they have to do.
+
+- Use a simple, minimalist format for a required field: "Name is required."
+- Tell users what happened and how to fix it: "This address is already used. Enter a different one."
+- Be as precise as possible to describe the problem: "The key can't contain the `:` character."
 
 ## API
 

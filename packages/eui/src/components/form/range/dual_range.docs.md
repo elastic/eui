@@ -18,7 +18,9 @@ Use it only when the precise value is not considered important. If it does matte
 
 ### Values
 
-Set `min`, `max`, `value` and `onChange`. `value` is a `[lower, upper]` array. It takes most of the same props as `EuiRange`. `showRange` is on by default. `showValue` is not available.
+Set `min`, `max`, `value` and `onChange`. `value` is a `[lower, upper]` array.
+
+`EuiDualRange` accepts almost all the props of `EuiRange`. `showRange` is on by default, and `showValue` is not available because tooltips don't fit when there are two.
 
 ### Dragging
 
@@ -26,23 +28,41 @@ Set `isDraggable` to let users drag the highlighted area between the handles.
 
 <!-- eui-story id="forms-euidualrange--documentation-draggable" label="EuiDualRange draggable" height="68" -->
 
-### Precise values
+### Inputs
 
-Use `showInput` for precise values. Set `minInputProps` and `maxInputProps` with an `aria-label` for each input. Use `showInput="inputWithPopover"` to show the inputs first and the slider in a dropdown on interaction.
+Use `showInput` for precise values. It adds number inputs on both sides of the slider. Set `minInputProps` and `maxInputProps` with an `aria-label` for each input.
 
-### Ticks and levels
+Pass empty strings as the `value` to let the inputs be blank. The handles then sit at the minimum and maximum positions.
 
-`showTicks`, `tickInterval`, `ticks` and `levels` work as in `EuiRange`.
+<!-- eui-story id="forms-euidualrange--documentation-input" label="EuiDualRange input" height="68" -->
+
+### Inputs with range in a dropdown
+
+Pass `showInput="inputWithPopover"` to show only the inputs. When the user interacts with them, a dropdown shows the slider.
+
+### Tick marks
+
+`showTicks`, `tickInterval` and `ticks` work as in [`EuiRange`](/docs/components/range/#tick-marks).
 
 :::{warning} Minimum of 5px width per tick allowed
 If the width per tick is 5px or less, the range errors. Test at multiple screen widths, or use `useIsWithinBreakpoints` to reduce the tick interval responsively.
 :::
+
+### Levels
+
+`levels` works as in [`EuiRange`](/docs/components/range/#levels). Set `aria-describedby` to the id of an `EuiFormHelpText` that explains them.
+
+### Width and state
+
+Use `fullWidth` and `disabled` as needed.
 
 ## Guidelines
 
 :::{note} Retrieving field values
 Two-value `input[type=range]` elements are not part of HTML5, so `EuiDualRange` has no native `value` for forms. Use the `onChange` prop to get the upper and lower values. The native inputs validate `step` and range limits. With `showInput`, they can be used as form values. Otherwise, store the values in `input[type=hidden]`.
 :::
+
+### Labels
 
 Add `aria-label` or a visible label.
 

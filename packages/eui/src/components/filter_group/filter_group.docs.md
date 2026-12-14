@@ -12,17 +12,21 @@ docs_path: filter-group
 
 ## Usage
 
-### Width
+### Filter buttons
 
-The group is auto-width. Set `fullWidth` to fill the parent. Buttons then grow.
+Add [EuiFilterButton](/docs/components/filter-button/) components to the group. See that page for the active state, number of filters, toggles, grouping and a long list of filters in a popover.
 
-### Display
+### Highlighted display
 
-Use `display="highlighted"` only when several filter groups appear together and one must stand out.
+Use `display="highlighted"` only when several filter groups are used together and one group must stand out from the others.
 
 ### Dividers
 
-Set `showDividers={false}` to hide the dividers between buttons.
+To hide the dividers between buttons, set `showDividers={false}`.
+
+### Layout
+
+By default the group is auto-width, based on its contents. To fill the width of its parent, set `fullWidth`. This also makes each button grow. To stop a button from growing, set `grow={false}` on it.
 
 ## API
 

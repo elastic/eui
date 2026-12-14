@@ -28,9 +28,12 @@ import { EuiPageTemplate } from '../page_template';
 import {
   EuiPinnableListGroupItemProps,
   EuiListGroup,
+  EuiListGroupProps,
   EuiPinnableListGroup,
 } from '../list_group';
+import { EuiSpacer } from '../spacer';
 import { EuiText } from '../text';
+import { EuiToolTip } from '../tool_tip';
 import { disableStorybookControls } from '../../../.storybook/utils';
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { logicalCSSWithFallback } from '../../global_styling/functions';
@@ -475,6 +478,70 @@ export const DocumentationGroups: Story = {
         >
           <EuiText size="s">
             <p>This group starts closed.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationGroupContent: Story = {
+  render: function Render() {
+    const deployments: EuiListGroupProps['listItems'] = [
+      { label: 'combining-binaries', iconType: 'logoAzureMono' },
+      { label: 'stack-monitoring', iconType: 'logoAWSMono' },
+    ];
+    const links: EuiPinnableListGroupItemProps[] = [
+      { label: 'Discover' },
+      { label: 'Dashboards', pinned: true },
+      { label: 'Maps' },
+    ];
+    const hideLabel = 'Hide and never show again';
+
+    return (
+      <>
+        <EuiCollapsibleNavGroup
+          background="dark"
+          iconSize="xl"
+          iconType="logoGCPMono"
+          initialIsOpen={false}
+          isCollapsible
+          title="personal-databoard"
+        >
+          <EuiListGroup listItems={deployments} maxWidth={false} />
+          <EuiSpacer size="s" />
+          <EuiButton fullWidth>Manage deployments</EuiButton>
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          iconType="logoKibana"
+          initialIsOpen
+          isCollapsible
+          title="Kibana"
+        >
+          <EuiPinnableListGroup
+            aria-label="Kibana"
+            color="subdued"
+            listItems={links}
+            maxWidth="none"
+            onPinClick={() => {}}
+          />
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          arrowDisplay="none"
+          background="light"
+          extraAction={
+            <EuiToolTip content={hideLabel} disableScreenReaderOutput>
+              <EuiButtonIcon aria-label={hideLabel} iconType="cross" />
+            </EuiToolTip>
+          }
+          iconType="logoSecurity"
+          initialIsOpen
+          isCollapsible
+          title="Elastic Security"
+        >
+          <EuiText size="s" color="subdued">
+            <p>Threat prevention, detection and response.</p>
           </EuiText>
         </EuiCollapsibleNavGroup>
       </>

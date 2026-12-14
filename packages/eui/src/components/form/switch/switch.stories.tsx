@@ -79,6 +79,25 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationHiddenLabel: Story = {
+  render: function Render(_args: EuiSwitchProps) {
+    const [checked, setChecked] = useState(false);
+
+    return (
+      <EuiFormRow display="columnCompressed" label="Autoscaling">
+        <EuiSwitch
+          checked={checked}
+          compressed
+          label="Autoscaling"
+          onChange={(event) => setChecked(event.target.checked)}
+          showLabel={false}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const DocumentationStateLabel: Story = {
   render: function Render(_args: EuiSwitchProps) {
     const [checked, setChecked] = useState(false);

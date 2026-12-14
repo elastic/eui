@@ -16,6 +16,10 @@ The default `display` is `row`. Use `columnCompressed` for a compact, horizontal
 
 ## Usage
 
+### Grouping rows with a form
+
+Use `EuiForm` to group `EuiFormRow`s. By default `EuiForm` renders a `div`. Pass `component="form"` to render a `<form>` element.
+
 ### Labels and messages
 
 Pass `label` for the visible label. Use `helpText` for hints and `error` for messages. Set `isInvalid` to show the error. Use `labelAppend` to add content next to the label, such as a link.
@@ -24,23 +28,55 @@ Pass `label` for the visible label. Use `helpText` for hints and `error` for mes
 `EuiFormRow` composes related ids for the associated labels and help texts based on the `id` passed on `EuiFormRow`, and passes it down to the child form element.
 :::
 
-### Disabled and labelled children
+### Disabled rows
 
-Use `isDisabled` to disable the child control. Use `hasChildLabel={false}` when the child already renders its own label, such as a switch. For groups of checkboxes, use `EuiCheckboxGroup` with its `legend`.
+Use `isDisabled` to disable the child control. The row also passes it to the label.
 
-Use `hasEmptyLabelSpace` on a row without a label, such as a button next to labelled fields.
+### Controls with their own label
+
+Use `hasChildLabel={false}` when the child already renders its own label, such as a switch. Use a switch instead of a single checkbox in a row.
+
+### Checkbox groups
+
+Don't wrap `EuiCheckboxGroup` in a row. Pass `legend` to the group instead.
+
+### Rows without a label
+
+Use `hasEmptyLabelSpace` on a row without a label, such as a button next to labelled fields. It keeps the control aligned with the others.
 
 ### Width
 
-Controls max out at `400px` wide. Set `fullWidth` on the row and the control to fill the container. Use it rarely. Set the width on the `EuiFlexItem`, not on the input.
+Controls max out at `400px` wide. Set `fullWidth` on the row and on the control to fill the container. The row does not pass `fullWidth` to its child.
+
+Use it rarely. It is mostly useful for isolated controls like search bars and sliders, and sometimes for text areas. Very long lines are hard to read, which is why forms are not always 100% wide.
 
 <!-- eui-story id="forms-euiform-euiformrow--documentation-full-width" label="EuiFormRow full width" height="108" -->
 
+### Global full width
+
+To make every row and control in a form full width, set `fullWidth` on the root `EuiForm`. Rows and controls read it from the form, so you don't pass it to each one.
+
+It works with all form controls and layout components that support `fullWidth`, such as `EuiDescribedFormGroup`. Set `fullWidth={false}` on a control to opt it out.
+
+Check that the form looks right at every width its container can take. A full-width form is inappropriate in many situations.
+
+<!-- eui-story id="forms-euiform-euiformrow--documentation-global-full-width" label="EuiForm full width" height="240" -->
+
 ### Inline forms
 
-For inline forms, place rows in `EuiFlexGroup` items. Set `grow={false}` on items that should collapse.
+Make inline forms with `EuiFlexGroup`. Place each row in an `EuiFlexItem`. Set `grow={false}` on items that should collapse, such as a button.
+
+A row without a label, like the button's, needs `hasEmptyLabelSpace`.
 
 <!-- eui-story id="forms-euiform-euiformrow--documentation-inline" label="EuiFormRow inline" height="88" width="768" -->
+
+### Sizing inline form rows
+
+To size a control, set `width` or change `grow` on its wrapping `EuiFlexItem`. When a field must be smaller, set the width on the flex item, not on the input. The input resizes to fit.
+
+When a row wraps content that is not a form control and it must center vertically with the other controls, set `display` to `center` or `centerCompressed`.
+
+<!-- eui-story id="forms-euiform-euiformrow--documentation-inline-sizing" label="EuiFormRow inline sizing" height="88" width="768" -->
 
 ## Guidelines
 

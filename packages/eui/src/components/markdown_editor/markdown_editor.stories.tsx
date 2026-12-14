@@ -101,6 +101,48 @@ export const DocumentationErrors: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationReadOnly: Story = {
+  args: { readOnly: true },
+  argTypes: { readOnly: { control: 'boolean' } },
+  render: function Render({ readOnly }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Sending your comment...');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        readOnly={readOnly}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationToolbar: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        toolbarProps={{
+          right: (
+            <EuiButton iconType="check" size="s">
+              Validate
+            </EuiButton>
+          ),
+        }}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const ViewMode: Story = {
   args: {
     value: initialContent,

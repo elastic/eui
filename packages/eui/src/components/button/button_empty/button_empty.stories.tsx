@@ -12,6 +12,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { disableStorybookControls } from '../../../../.storybook/utils';
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiPanel } from '../../panel';
+import { EuiTitle } from '../../title';
+import { EuiHorizontalRule } from '../../horizontal_rule';
+import { EuiButton } from '../button';
 import { EuiButtonEmpty, EuiButtonEmptyProps } from './button_empty';
 
 const meta: Meta<EuiButtonEmptyProps> = {
@@ -62,6 +66,30 @@ export const Documentation: Story = {
     <EuiButtonEmpty color={color} isLoading={isLoading} size={size}>
       Cancel
     </EuiButtonEmpty>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationFlush: Story = {
+  render: () => (
+    <EuiFlexGroup gutterSize="s" responsive={false}>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel color="plain" hasBorder>
+          <EuiTitle size="xs">
+            <h4>Title of panel</h4>
+          </EuiTitle>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="left">Flush left</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel css={{ textAlign: 'right' }} color="plain" hasBorder>
+          <EuiButton size="s">Button</EuiButton>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="right">Flush right</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

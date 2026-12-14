@@ -12,35 +12,61 @@ docs_path: comment
 
 ## Types
 
-With `children`, it renders a regular comment. Without `children`, it renders an update.
+The props you pass decide which type of comment renders.
+
+- **Regular**: has `children` and at least one of `event`, `timestamp`, `eventIcon` or `actions`. The header and the message render in a panel. `eventColor` defaults to `highlighted`.
+- **Update**: has no `children`, so it shows only the header. Use it for logged actions, such as a system event. `eventColor` defaults to `transparent`.
+- **Custom**: has only a `username` and `children`. It renders only the children, with no header (the username does not show) and no panel padding. Use it for custom content, such as a form.
+
+<!-- eui-story id="display-euicomment-euicomment--comment-types" label="EuiComment types" height="207" -->
 
 ## Usage
 
-### Event and metadata
+### Anatomy
 
-Use `event` for what happened, `timestamp` for when, and `username` for who. `eventIcon` shows before the username.
+A comment combines these props:
 
-`eventColor` sets the event background. The default is `subdued` for regular comments and `transparent` for updates.
+1. `timelineAvatar`: the avatar that shows who wrote the comment.
+2. `eventIcon`: an icon before the username.
+3. `username`: the author of the comment.
+4. `event`: what took place.
+5. `timestamp`: when it took place. You set the format.
+6. `actions`: custom actions in the comment header.
+7. `children`: a user message or any custom component.
+
+### Event color
+
+`eventColor` sets the background color of the comment panel. Use a color other than the default to draw attention, for example `danger` for an error or a failed system action.
+
+### Timeline avatar
+
+The timeline avatar is an important part of the comment.
+
+- By default, each `EuiComment` shows an avatar with the `user` icon, built from `username`.
+- Pass any icon type that `EuiIcon` supports to `timelineAvatar` to show the icon in a `subdued` avatar. Use this option for system updates.
+- Pass an `EuiAvatar` to `timelineAvatar` to customize the avatar further.
+
+<!-- eui-story id="display-euicomment-euicomment--timeline-avatars" label="EuiComment timeline avatars" height="172" -->
 
 ### Actions
 
-Use `actions` for header actions, placed right of the metadata. Use `EuiButtonIcon` to trigger them. For many actions, group them in an `EuiContextMenu` inside an `EuiPopover`. The example below does this.
+Use `actions` for actions that users perform on a comment, such as editing, deleting, sharing and copying. They show right of the metadata in the comment header. You can pass one element or an array.
+
+Use `EuiButtonIcon` to trigger an action. When there are several actions, group them in a nested menu: an `EuiContextMenu` inside an `EuiPopover`. The example below does this.
 
 <!-- eui-story id="display-euicomment-euicomment--documentation-actions" label="EuiComment actions" height="340" -->
 
+To show more detail about an event, open an `EuiFlyout` from an action.
+
 ## Guidelines
 
-### Avatars
+### Accessibility
 
 :::{accessibility}
 Always set `timelineAvatarAriaLabel` for every `EuiComment`, with or without a `timelineAvatar`.
 :::
 
-By default the avatar shows a `user` icon, built from `username`. To customize it, pass an icon type, or an `EuiAvatar` to `timelineAvatar`. An icon type shows in a `subdued` avatar, which suits system updates.
-
-### Event icons
-
-Set `eventIconAriaLabel` when you set `eventIcon`.
+Set `eventIconAriaLabel` when you set `eventIcon`. Without it, the icon is treated as decorative.
 
 ## API
 

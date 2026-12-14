@@ -6,7 +6,15 @@ docs_path: in-memory-table
 
 # In-memory table
 
-`EuiInMemoryTable` wraps `EuiBasicTable`. It sorts, paginates and searches the `items` array in the browser, so you pass the full data set. Use `EuiBasicTable` when your app handles sorting, paging or search itself.
+`EuiInMemoryTable` is a higher-level wrapper around [`EuiBasicTable`](/docs/components/basic-table/). It handles selection, search, sorting and pagination in memory for you, within certain preset configurations. It takes the full set of data, which must include all possible items.
+
+Use `EuiBasicTable` when your app handles sorting, paging or search itself.
+
+:::{warning} Column names must be referentially stable
+`EuiInMemoryTable` relies on referential equality of a column's `name` field when sorting by that column. This applies particularly to JSX nodes.
+
+If your JSX `name` is not defined outside a component `render` cycle, or is not memoized with `useMemo`, it breaks sorting and other in-memory comparisons.
+:::
 
 <!-- eui-story id="tabular-content-euiinmemorytable--documentation" label="EuiInMemoryTable" height="287" width="768" -->
 
@@ -14,31 +22,91 @@ docs_path: in-memory-table
 
 Pass every item in `items`. The table filters, sorts and pages this array.
 
+### Table selection
+
+To enable selection, pass both `itemId` and `selection`. Both controlled and uncontrolled selection are supported.
+
+- **Uncontrolled:** pass an array of items to `selection.initialSelected` to select them at the start. Use `selection.onSelectionChange` to track or respond to the items users select.
+- **Controlled:** use `selection.selected` instead. It requires `selection.onSelectionChange`. This is useful when you want to handle table selection based on user interaction with another part of the UI.
+
+Use `selection.selectable` to say per item whether it can be selected. Use `selection.selectableMessage` to set the message shown in a tooltip on an unselectable checkbox, for example "User is currently offline".
+
+The table can also show messages, errors and a loading indication. Use `noItemsMessage` for the empty state, `error` for an error message and `loading` while data loads.
+
+The example below uses controlled selection.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="183" width="768" -->
+
 ### Sorting
 
-Set `sorting={true}` to enable sorting, then set `sortable: true` on a column to sort by its `field`. Pass a function to `sortable` to sort by a value calculated from the item.
+Set `sorting={true}` to enable sorting, then set `sortable: true` on a column to sort by its `field`.
 
 Use `sorting={{ sort: { field, direction } }}` for the initial sort. Set `allowNeutralSort={false}` to stop a third click from clearing the sort.
+
+### Custom sort values
+
+Sometimes the value displayed in a column is not appropriate for sorting, for example when you pre-format values to be human readable. In these cases, pass a function to `sortable` instead of `true` or `false`. The function extracts or calculates the intended sort value for each item.
+
+```tsx
+const columns = [
+  { field: 'animal', name: 'Animal', sortable: true },
+  {
+    name: 'Weight',
+    render: ({ weight }) => `${weight / 1000}kg`,
+    sortable: ({ weight }) => weight,
+  },
+];
+```
 
 ### Pagination
 
 Set `pagination={true}` to enable paging. Pass an object to set `pageSizeOptions`, `initialPageIndex` or `initialPageSize`.
 
-### Search
+### Controlled pagination
 
-Set `search={true}` to add a search bar. Pass `EuiSearchBarProps` to configure it.
+By default, `EuiInMemoryTable` resets its page index when it receives a new `items` array. To avoid this, the `pagination` object takes an optional `pageIndex` that you control yourself. `pageSize` can be controlled the same way. Both are provided to your app in the `onTableChange` callback.
 
-`searchFormat="text"` searches plain text. Filters are ignored in this format.
+This is useful when `items` updates often, for example when your app refreshes the data every second. Your app keeps the pagination state, so the updates don't reset it.
 
-### Selection
+`onTableChange` reports page and sort changes. It is informational only. The table already manages this state, so don't use it to set the table's own state.
 
-Selection needs both `itemId` and `selection`. Use `selection.initialSelected` for uncontrolled selection. Use `selection.selected` with `selection.onSelectionChange` for controlled selection. The example below uses controlled selection.
+### Searching
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="183" width="768" -->
+Set `search={true}` to add a search bar. Pass an `EuiSearchBarProps` object to configure it, for example `box.incremental`, `box.schema` and `filters`. For the syntax and configuration this prop accepts, see [Search bar](/docs/components/search-bar/).
+
+The example below shows a search bar with incremental search, a query schema and two filters.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation-search" label="EuiInMemoryTable search" height="288" width="768" -->
+
+`searchFormat="text"` searches plain text. Use it when users need to search for special characters such as quotes, parentheses and colons, which are reserved for the default `eql` syntax and cause errors. Filters are ignored in this format.
+
+#### Search callback
+
+To intercept the search value when it changes, pass `search.onChange`. This lets you run your own search logic, for example a request to a server. Set `loading` on the table while the request runs.
+
+If `search.onChange` returns a falsy value, the table does not filter in memory. Return a truthy value to also keep the in-memory filtering.
+
+#### External state
+
+To use external and internal search or filter state together, pass the query to `search.query` and keep it in your own state from `search.onChange`. Update it when the query text changes and there is no `error`. Setting the query from outside, for example from a facet button, updates the search bar and filters the table.
+
+If your app has already filtered `items` for a controlled query, set `executeQueryOptions.enabled={false}` to skip the table's own filtering.
 
 ### Empty state and extra content
 
 `noItemsMessage` renders when the table is empty. `childrenBetween` renders content between the search bar and the table.
+
+### Panelled layout
+
+To increase contrast between the page and the table contents with its navigation controls, set `panelled`. Do this outside EUI containers such as `EuiPanel` or `EuiFlyout`.
+
+The panelled layout adds a rounded border around the whole table and changes the background of the pagination bar to `backgroundBaseSubdued`.
+
+#### Custom panels
+
+You can create your own supporting panels for toolbars and other features with the `useEuiBasicTablePanelProps` hook. Spread the props it returns on your element, and pass the panels to `childrenBetween`. The hook is in beta. The example below adds a custom panel to a panelled table.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--documentation-panelled" label="EuiInMemoryTable panelled" height="186" width="768" -->
 
 ## Guidelines
 
@@ -48,27 +116,7 @@ Set `tableCaption`. It labels the table and its pagination bar.
 
 ### Column names
 
-Keep column `name` values stable. Sorting finds the column by `name`.
-
-:::{warning} Column names must be referentially stable
-The table relies on referential equality of a column's `name` when sorting. This applies to JSX nodes. Define JSX names outside `render` or memoize them with `useMemo`. Otherwise, sorting and other in-memory comparisons break.
-:::
-
-### Page state
-
-Control the page with `pagination.pageIndex` and `pagination.pageSize`. Without them, the table returns to the first page when `items` changes.
-
-`onTableChange` reports page and sort changes. The table already manages this state.
-
-### Filtering in your app
-
-Set `executeQueryOptions.enabled={false}` to skip the table's own search filtering. Use it when your app filters the items first.
-
-If `search.onChange` returns a falsy value, the table does not filter in memory.
-
-### Panels
-
-Set `panelled` outside EUI containers such as `EuiPanel` or `EuiFlyout`.
+Keep column `name` values stable. Sorting finds the column by `name`. See the warning at the top of the page.
 
 ## API
 

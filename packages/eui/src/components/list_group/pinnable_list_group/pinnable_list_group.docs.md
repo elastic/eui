@@ -16,9 +16,9 @@ Use [list group](/docs/components/list-group/) for items that can't be pinned. T
 
 ## Usage
 
-### Items and pinning
+### Pinning
 
-Pass items in `listItems`. `children` are not supported. Provide `onPinClick` to add the pin action to each item.
+Pinning lets users click a pin icon to add an item to a subset of links, most likely shown in a different list group. Provide `onPinClick` and the component adds the pin action to each item automatically.
 
 Your app manages `listItems` and each item's `pinned` state. The component doesn't store the pinned state.
 
@@ -26,13 +26,17 @@ The example below keeps `pinned` in React state and updates it on each pin click
 
 <!-- eui-story id="display-euipinnablelistgroup--documentation-pinning" label="EuiPinnableListGroup pinning" height="124" -->
 
+### Items
+
+The component only supports items in `listItems`. It does not support `children`. Each item takes the same props as a [list group](/docs/components/list-group/) item, plus `pinned`.
+
 ### Turning pinning off
 
 Set `pinnable: false` on an item to turn off pinning for it. A custom `extraAction` on an item overrides pinning.
 
 ### Pin titles
 
-Use `pinTitle` and `unpinTitle` to set the pin button titles. Each one is a function that receives the item.
+The pin button needs a title for accessibility. Use `pinTitle` and `unpinTitle` to set the titles, for example to include the item label. Each one is a function that receives the item and returns a string. The defaults are "Pin item" and "Unpin item".
 
 ## API
 

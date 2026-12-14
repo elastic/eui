@@ -12,19 +12,33 @@ docs_path: page-sidebar
 
 ## Usage
 
-### Panelled body
+### Sidebar and body
 
-Set `panelled` on the sibling `EuiPageBody` when you have a sidebar.
+`EuiPageSidebar` has few settings of its own, but it decides how the rest of the page is laid out. Put it next to `EuiPageBody` inside `EuiPage`, and wrap all the other page contents in the body. Set `panelled` on the body when you have a sidebar.
 
 <!-- eui-story id="layout-euipage-euipagesidebar--documentation-panelled" label="EuiPageSidebar nested" height="80" -->
 
+### Padding
+
+`paddingSize` adjusts the padding. It defaults to `none`. Use the same size in all similar usages across your app.
+
+### Embellish
+
+`hasEmbellish` adds a small decorative shape in the top left corner of the sidebar.
+
 ### Sticky
 
-`sticky` adds `position: sticky`. Pass `{ offset }` to account for fixed headers.
+`sticky` adds `position: sticky`, so the sidebar stays in view and scrolls on its own when the page is long. Pass `{ offset }` with the total height of any fixed elements, like fixed headers, so the sidebar sits below them. Without an `offset`, the sidebar uses the fixed headers offset set by `EuiHeader`.
 
 ### Width
 
-`minWidth` defaults to `248`. `responsive` lists the breakpoints where `minWidth` becomes 100%. It defaults to `['xs', 's']`.
+`minWidth` keeps the sidebar from shrinking and defaults to `248`. Take `paddingSize` into account when you set it. `responsive` lists the breakpoints where `minWidth` becomes 100%. It defaults to `['xs', 's']`.
+
+## Guidelines
+
+### Page configurations
+
+The sidebar changes which colors the other page parts need. See [Page](/docs/components/page/) for the combinations of sidebar, header, body, section and empty prompt. `EuiPageTemplate` applies them for you, see [Page template](/docs/components/page-template/).
 
 ## API
 
@@ -34,3 +48,4 @@ Set `panelled` on the sibling `EuiPageBody` when you have a sidebar.
 
 - [Page](/docs/components/page/)
 - [Page body](/docs/components/page-body/)
+- [Page template](/docs/components/page-template/)

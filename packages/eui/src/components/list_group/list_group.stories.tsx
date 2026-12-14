@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
@@ -136,6 +136,53 @@ export const DocumentationTruncated: Story = {
           onClick={() => {}}
         />
         <EuiListGroupItem label="Short label" onClick={() => {}} />
+      </EuiListGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationExtraAction: Story = {
+  render: function Render() {
+    const [favorites, setFavorites] = useState<string[]>(['maps']);
+
+    const toggleFavorite = (id: string) =>
+      setFavorites((current) =>
+        current.includes(id)
+          ? current.filter((item) => item !== id)
+          : [...current, id]
+      );
+
+    const items = [
+      { id: 'dashboard', label: 'Dashboard', iconType: 'dashboardApp' },
+      { id: 'maps', label: 'Maps', iconType: 'gisApp' },
+      { id: 'lens', label: 'Lens', iconType: 'lensApp' },
+    ];
+
+    return (
+      <EuiListGroup maxWidth={288}>
+        {items.map(({ id, label, iconType }) => {
+          const isFavorite = favorites.includes(id);
+
+          return (
+            <EuiListGroupItem
+              key={id}
+              label={label}
+              iconType={iconType}
+              onClick={() => {}}
+              extraAction={{
+                color: 'text',
+                iconType: isFavorite ? 'starFill' : 'star',
+                iconSize: 's',
+                alwaysShow: isFavorite,
+                'aria-label': isFavorite
+                  ? `Remove ${label} from favorites`
+                  : `Add ${label} to favorites`,
+                onClick: () => toggleFavorite(id),
+              }}
+            />
+          );
+        })}
       </EuiListGroup>
     );
   },

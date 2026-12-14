@@ -16,6 +16,8 @@ docs_path: text-align
 
 Set `textAlign` to `left` (default), `center` or `right`.
 
+There are two ways to align text. Wrap individual pieces of text in `EuiTextAlign`, which also works inside `EuiText`, or pass `textAlign` to `EuiText` to align all of its text.
+
 ### Wrapper or clone
 
 By default, `EuiTextAlign` renders a wrapper element. Set `cloneElement` to apply the alignment to a single child element instead. The child cannot be raw text.

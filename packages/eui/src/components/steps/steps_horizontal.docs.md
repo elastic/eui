@@ -10,25 +10,31 @@ docs_path: steps-horizontal
 
 <!-- eui-story id="navigation-euisteps-euistepshorizontal--documentation" label="EuiStepsHorizontal" height="132" width="768" controls="size" -->
 
+## Types
+
+`EuiStepsHorizontal` shows progress through a flow split into pages. For a single list of instructions, use [steps](/docs/components/steps/).
+
 ## Usage
 
 ### Steps
 
-Each step needs an `onClick`. Steps are buttons. Pass `aria-label` on a step to replace its generated label.
+Pass `steps`: an array of objects with a `title` and an `onClick`. Each step should match one page of form elements. Steps are buttons. Pass `aria-label` on a step to replace its generated label. A long title wraps to the next line.
 
 ### Progress
 
-Set `status` on each step to show progress. The default is `incomplete`. The filled style is reserved for `current`.
+Set `status` on each step to show the user's progress: `incomplete`, `current`, `complete`, `warning`, `danger`, `disabled` or `loading`. The default is `incomplete`. The default filled style is reserved for `current`.
 
 Set `disabled` on a step to disable it. This overrides `status`.
 
 ### Size
 
-Set `size` to `xs`, `s` or `m` to change the step circles. The default is `m`.
+Set `size` to `xs`, `s` or `m` to make the step circles smaller. The default is `m`.
 
 ## Guidelines
 
-Use it only when the form or setup can be split into pages.
+### When to use
+
+Use it only when the form or setup instructions can and should be split into multiple pages. Give each page one step and update `status` as the user moves through them.
 
 ## API
 

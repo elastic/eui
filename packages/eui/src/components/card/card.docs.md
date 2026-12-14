@@ -12,43 +12,79 @@ docs_path: card
 
 ## Types
 
-A card is static, clickable or selectable. Without `onClick`, `href` or `selectable`, it only displays content.
+At its core an `EuiCard` contains a `title`, a `description` and an `icon`. A card is static, clickable or selectable. Without `onClick`, `href` or `selectable`, it only displays content.
 
-Use `onClick` or `href` to make the whole card clickable. Use `selectable` for a card that selects without navigating. It extends `EuiButtonEmpty` and takes `selectable.isSelected` for the selected style.
+### Clickable
+
+Give the card an `onClick` handler or an `href` to make the whole card clickable. Use `isDisabled` to disable it.
+
+### Selectable
+
+When you have a list of cards that can be selected but do not navigate anywhere, add the `selectable` prop. It is an object that extends `EuiButtonEmpty`. It adds the button to the card, and `selectable.isSelected` alters the styles of the card and the button to look selected. Selectable cards always display as a default panel, so `display` has no effect.
 
 <!-- eui-story id="display-euicard--documentation-selectable" label="EuiCard selectable" height="272" width="768" -->
 
+:::{tip}
+When providing an extra link to more details or such, stop event propagation so it doesn't also select the card.
+:::
+
+### Checkable
+
+To select with a radio or a checkbox, use [checkable card](/docs/components/checkable-card/) instead.
+
 ## Usage
+
+`EuiCard` is built on `EuiPanel`. Read the [guidelines for properly nesting panels](/docs/components/panel/) before placing cards inside other panels.
 
 ### Title and heading level
 
-The title renders as a `span` by default. Set `titleElement` to add heading hierarchy to the page. The visual size stays the same.
+For accessibility and heading hierarchy, the title element is a `span` by default. Set `titleElement` to change it without altering the visual size.
 
 ### Images
 
-Use `image` instead of, or with, `icon`. It expands to the card edges.
+Images can be added in place of, or in conjunction with, icons. Pass a URL into `image` and it expands to the edges of the card.
 
 :::{tip}
-Keep image proportions the same in a row. If `image` is an element with only inline content or no `img`, give it `width: 100%`.
+Make sure that all images have the same proportions when used in a single row.
+
+When you pass an element to `image` that consists solely of inline elements or does not contain an `img` element, each element needs a style of `width: 100%`.
 :::
 
 <!-- eui-story id="display-euicard--documentation-images" label="EuiCard with images" height="311" width="768" -->
 
-### Footer and children
+### Footer
 
-`footer` holds extra content and aligns to the bottom of the card.
+Footers can contain any number of elements and always align to the bottom of the card. If you supply a footer that contains an `EuiButton`, you must not also give the card an `onClick`.
 
-`children` adds to the `description` or replaces it. A card needs a `description`, `children` or both.
+:::{accessibility} Accessibility requirement
+When using footers to display generic "Go" buttons, you must provide an `aria-label` to the button itself that refers back to the title of the card.
+:::
 
-### Beta features
+### Beta badge
 
-Use `betaBadgeProps` for features that are not GA. Disabled cards keep a clickable badge when they have an `href`.
+If the card links to or references a module that is not GA (beta, lab and so on), add `betaBadgeProps.label` and `betaBadgeProps.tooltipContent`. The card creates and positions an `EuiBetaBadge`. To change the title of the tooltip, set `betaBadgeProps.title`. Change the badge color with `betaBadgeProps.color`.
 
-### Surface and spacing
+Disabled cards can have an active badge when `betaBadgeProps` has an `href` or `onClick`. The badge stays hollow, while a badge without either turns subdued with the card.
 
-Set `display="plain"` for no border or shadow. This avoids nested panels. `display` also accepts other `EuiPanel` colors, such as `transparent`.
+### Custom children
 
-For non-interactive cards, tune spacing with `paddingSize`.
+When you need more than paragraph text for the `description`, supplement it with anything you need as `children`. You can also replace the description with custom children, but a card needs at least one of the two.
+
+Wrap lists in `EuiText size="s"` to match the description text.
+
+<!-- eui-story id="display-euicard--documentation-children" label="EuiCard with children" height="200" width="768" -->
+
+### Plain and other colors
+
+For a card with no border or shadow, set `display="plain"`. This is a good option to avoid nested panels. Adding an interaction to the card provides the clickable styling on hover. `display` also accepts all other `EuiPanel` colors, such as `transparent`. Use `hasBorder` for a border instead of a shadow.
+
+For non-interactive cards, reduce or eliminate the padding as needed to suit your layout with `paddingSize`.
+
+<!-- eui-story id="display-euicard--documentation-display" label="EuiCard display" height="352" width="768" -->
+
+### Horizontal layout
+
+Set `layout="horizontal"` to place the icon to the left of the content. A horizontal card cannot be used with `image`, `footer` or `textAlign`.
 
 ## Guidelines
 
@@ -58,15 +94,7 @@ Keep the description to one or two sentences.
 
 ### Interactive content
 
-Don't add `onClick` to the card if its children are interactive. Don't add `onClick` to an `EuiButton` in the `footer` either. Click the card instead.
-
-:::{accessibility}
-When using footers to display generic "Go" buttons, you must provide an `aria-label` to the button itself that refers back to the title of the card.
-:::
-
-:::{tip}
-When providing an extra link to more details or such, stop event propagation so it doesn't also select the card.
-:::
+Don't add `onClick` to the card if its `children` or `footer` hold interactive elements, such as an `EuiButton`. Put the handler on the element itself.
 
 ## API
 

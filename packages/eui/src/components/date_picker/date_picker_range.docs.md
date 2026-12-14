@@ -6,39 +6,47 @@ docs_path: date-picker-range
 
 # Date picker range
 
-`EuiDatePickerRange` joins two `EuiDatePicker` components into one date range control. Pass them as `startDateControl` and `endDateControl`.
+To create a single date range control, use `EuiDatePickerRange` and pass individual `EuiDatePicker` components as `startDateControl` and `endDateControl`.
 
 <!-- eui-story id="forms-euidatepickerrange--documentation" label="EuiDatePickerRange" height="340" controls="compressed,fullWidth,isInvalid" -->
+
+## Types
+
+`EuiDatePickerRange` picks a start and an end date. For a single date or time, use [Date picker](/docs/components/date-picker/). For relative time, suggested date ranges and refresh intervals, use [Super date picker](/docs/components/super-date-picker/).
 
 ## Usage
 
 ### State
 
-You control the state of each date picker. Set `startDate` and `endDate` on both pickers so the calendar shows the range.
+You control the state of each date picker. Set `startDate` and `endDate` on both pickers so the calendar shows the range between them.
 
-### Props
+### Date props and shared props
 
-Date props such as `showTimeSelect`, `minDate` and `maxDate` go on the individual pickers. Shared props such as `compressed`, `fullWidth`, `isInvalid`, `isLoading`, `readOnly`, `prepend` and `append` go on `EuiDatePickerRange`.
+Date-specific props such as `showTimeSelect`, `minDate` and `maxDate` go on the individual date pickers. Shared props go on `EuiDatePickerRange`, which applies them to both pickers: `compressed`, `fullWidth`, `isInvalid`, `isLoading`, `readOnly`, `disabled`, `prepend` and `append`.
 
-### Inline calendars
+Use `iconType` and `iconSide` to change the icon, or set `iconType={false}` to remove it. Use `delimiter` to change the content between the two inputs.
 
-`inline` shows both calendars in the page. It ignores `iconType`, `fullWidth`, `prepend` and `append`. Use `shadow={false}` to remove the shadow. The example below shows both inline calendars.
+### Inline display
+
+Use `inline` to show both calendars directly in the page instead of in a popover. It ignores `iconType`, `fullWidth`, `prepend` and `append`. If you do not need the default inline shadow, set `shadow={false}`. The example below shows both inline calendars.
 
 <!-- eui-story id="forms-euidatepickerrange--documentation-inline" label="EuiDatePickerRange inline" height="296" -->
 
-### Custom pickers
+### Dynamic `minDate` and `maxDate`
 
-`isCustom` stops `EuiDatePickerRange` from applying props to the pickers.
-
-### Feedback on allowed values
-
-To guide users, update `minDate` and `maxDate` from the other picker's value. Set `isInvalid` on the range when the values do not fit. The example below does this.
+Set `minDate` and `maxDate` on each picker and update them from `startDate` and `endDate`. Users then get immediate feedback on which range values are allowed. Set `isInvalid` on the range when the values do not fit. The example below does this.
 
 <!-- eui-story id="forms-euidatepickerrange--documentation-linked-range" label="EuiDatePickerRange linked range" height="340" -->
 
+### Custom pickers
+
+`isCustom` stops `EuiDatePickerRange` from applying props to the date pickers.
+
 ## Guidelines
 
-Give each date picker an accessible name, for example "Start date" and "End date".
+### Accessible names
+
+Give each date picker an accessible name, for example "Start date" and "End date", with `aria-label`.
 
 :::{tip}
 For relative time, suggested date ranges or refresh intervals, use [Super date picker](/docs/components/super-date-picker/).

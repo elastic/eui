@@ -12,11 +12,15 @@ docs_path: page-body
 
 ## Usage
 
-Wrap all page contents in it.
+Wrap all page contents in `EuiPageBody`, inside `EuiPage`. A sidebar sits next to it as a sibling.
 
 ### Panelled
 
 Set `panelled` when the page has a sidebar. This renders an `EuiPanel` and accepts `panelProps`.
+
+### Padding
+
+`paddingSize` adjusts the padding. It defaults to `none`.
 
 ### Width
 
@@ -25,6 +29,12 @@ Set `panelled` when the page has a sidebar. This renders an `EuiPanel` and accep
 ### Element
 
 `component` sets the HTML element. It defaults to `div`.
+
+## Guidelines
+
+### Page configurations
+
+The body color depends on the sidebar and header. See [Page](/docs/components/page/) for the common combinations. Keep the main content in a `plain` colored body or section.
 
 ## API
 

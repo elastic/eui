@@ -125,6 +125,28 @@ export const DocumentationActions: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationDismissible: Story = {
+  render: function Render() {
+    const [isShown, setIsShown] = useState(true);
+
+    return (
+      <>
+        {isShown ? (
+          <EuiCallOut
+            announceOnMount
+            onDismiss={() => setIsShown(false)}
+            text="Users may not need this on every page load, so you could remember the dismissal in local storage."
+            title="You can dismiss this callout"
+          />
+        ) : (
+          <EuiButton onClick={() => setIsShown(true)}>Show callout</EuiButton>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithActions: Story = {
   parameters: {
     controls: {

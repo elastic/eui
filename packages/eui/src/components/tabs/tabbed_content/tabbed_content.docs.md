@@ -10,29 +10,37 @@ docs_path: tabbed-content
 
 <!-- eui-story id="navigation-euitabbedcontent--documentation" label="EuiTabbedContent" height="88" controls="expand,size" -->
 
+## Types
+
+`EuiTabbedContent` associates tabs with content based on the selected tab. To manage the selected tab and the content yourself, use [Tabs](/docs/components/tabs/).
+
 ## Usage
 
 ### Tabs and content
 
-Pass `tabs` as objects with a unique `id`, a `name` and `content`. Tabs also accept `prepend`, `append` and `disabled`. Add a spacer at the top of each tab's `content` to separate it from the tabs.
+Pass `tabs` as objects with a unique `id`, a `name` and `content`. Tabs also accept `prepend`, `append` and `disabled`, as on `EuiTab`. Add a spacer at the top of each tab's `content` to separate it from the tabs.
 
-### Selection
+### Initial selection
 
-Set `initialSelectedTab` to choose the first tab, and the component keeps the selection. To control selection yourself, set `selectedTab` and update it in `onTabClick`. This helps when other UI changes the tab. The example below changes the tab from a button outside the component.
+Set `initialSelectedTab` to choose the first selected tab. The component then keeps the selection state itself. Use `onTabClick` to react to a click.
+
+### Controlled tabbed content
+
+Set `selectedTab` and update it in `onTabClick` to take complete control of tab selection. This helps when you want to change tabs based on user interaction with another part of the UI. The example below changes the tab from a button outside the component.
 
 <!-- eui-story id="navigation-euitabbedcontent--documentation-controlled" label="EuiTabbedContent controlled" height="144" -->
 
 ### Focus
 
-`autoFocus="selected"` focuses the selected tab when tabbing in. It suits popovers and flyouts. The default `initial` focuses the first tab.
+`autoFocus="selected"` focuses the selected tab when tabbing in. It suits overlay content such as popovers and flyouts. The default `initial` focuses the first tab.
 
 ### Size and width
 
-`size` and `expand` work as on `EuiTabs`.
+`size` and `expand` work as on `EuiTabs`: use `s` in small containers, `l` for primary page navigation, and `expand` to stretch the tabs evenly.
 
 ## Guidelines
 
-The guidelines for [Tabs](/docs/components/tabs/) apply here too.
+The guidelines for [Tabs](/docs/components/tabs/#guidelines) apply here too: use tabs to organize in-page content, do not use them for global navigation, and use `href` and a synced selection for primary page content.
 
 ## API
 

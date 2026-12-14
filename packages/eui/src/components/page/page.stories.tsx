@@ -9,10 +9,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiEmptyPrompt } from '../empty_prompt';
 import { EuiFlexGroup } from '../flex';
 import { EuiSkeletonText } from '../skeleton';
 import { EuiPageSidebar } from './page_sidebar';
 import { EuiPageBody } from './page_body';
+import { EuiPageHeader } from './page_header';
 import { EuiPageSection } from './page_section';
 import { EuiPage, EuiPageProps } from './page';
 
@@ -78,6 +80,25 @@ export const DocumentationSidebar: Story = {
         <EuiPageBody panelled>
           <EuiPageSection>
             <EuiSkeletonText />
+          </EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationConfiguration: Story = {
+  render: function Render() {
+    return (
+      <EuiPage>
+        <EuiPageSidebar paddingSize="l">Sidebar</EuiPageSidebar>
+        <EuiPageBody panelled>
+          <EuiPageSection bottomBorder>
+            <EuiPageHeader pageTitle="Page title" />
+          </EuiPageSection>
+          <EuiPageSection alignment="center" color="plain" grow>
+            <EuiEmptyPrompt color="subdued" title={<h2>No data</h2>} />
           </EuiPageSection>
         </EuiPageBody>
       </EuiPage>

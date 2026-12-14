@@ -6,7 +6,9 @@ docs_path: modal
 
 # Modal
 
-`EuiModal` interrupts the current task and blocks the content below it with an overlay mask. Use it for a short, focused task or a decision.
+A modal is best for focusing the user's attention on a **small** amount of content and prompting a decision, such as a confirmation. `EuiModal` temporarily interrupts the current task and blocks interaction with the content below it. It uses an `EuiOverlayMask` to obscure that content.
+
+Each `EuiModal` needs a specific set of nested child components. You can omit some if needed, but don't change their order.
 
 :::{tip} Modal vs flyout
 If your modal content is complex or takes a long time to complete, consider using an [EuiFlyout](/docs/components/flyout/) instead.
@@ -27,28 +29,54 @@ Nest `EuiModalHeader` (with `EuiModalHeaderTitle`), `EuiModalBody` and `EuiModal
 ### Accessibility
 
 :::{accessibility} Accessibility requirement
-Set `aria-labelledby` to the id of `EuiModalHeaderTitle` so screen readers announce the modal.
+Use `aria-labelledby={modalTitleId}`, with the same id on `EuiModalHeaderTitle`, so screen readers announce the modal.
 :::
 
 Use `role="alertdialog"` for modals that confirm destructive actions or need immediate attention.
 
-### Focus
+### Focus management
 
-Focus moves into the modal on open, stays trapped, and returns to the trigger on close. Use `initialFocus` to pick the first focused element.
+`EuiModal` manages focus for keyboard navigation and accessibility. This helps users who rely on screen readers or the keyboard. When a modal opens, it automatically:
+
+1. Moves focus to the modal.
+2. Traps focus inside the modal while it is open.
+3. Returns focus to the trigger element when it closes.
+
+Use `initialFocus` to pick the element that receives focus first.
+
+#### Manual return focus control
+
+Use `focusTrapProps.returnFocus` to customize where focus goes when the modal closes. Return `false` to prevent the default behavior, or `true` to use it.
+
+```tsx
+<EuiModal
+  focusTrapProps={{
+    returnFocus: (triggerElement) => {
+      if (customElement.current) {
+        customElement.current.focus();
+        return false;
+      }
+      return true;
+    },
+  }}
+/>
+```
 
 :::{warning} Manually return focus when the trigger element is removed
 If the trigger element is removed from the DOM before the modal closes, focus will be "lost" to the document body. In this case, manually return focus to an appropriate element using `focusTrapProps.returnFocus`.
 :::
 
-### Forms
+### Configuring forms
 
-For a form, wrap only the content of `EuiModalBody` in `<form>`. Set the `form` prop of the submit button in `EuiModalFooter` to the form `id`. The example below shows this setup.
+The child components of `EuiModal` must be in a specific order, so you can only wrap the contents of `EuiModalBody` in a `<form>` element. Hook up the submit button in `EuiModalFooter` by setting its `form` prop to the `id` of the form. The example below shows this setup.
 
 <!-- eui-story id="layout-euimodal-euimodal--documentation-form" label="EuiModal nested" height="400" -->
 
-### Size
+### Setting width
 
-The minimum width is 400px. The modal grows to `maxWidth` (the medium breakpoint by default). Set `style.width` for more room. It still shrinks to fit the window.
+Modals start with a minimum width of 400px, just enough to display form rows. They grow to fit the contents until they reach `maxWidth`, which defaults to the medium breakpoint.
+
+If the modal does not grow wide enough for your contents, pass a specific `style.width`. Modals always shrink to fit the window width.
 
 ### Closing
 
@@ -56,23 +84,35 @@ Clicking the mask does not close the modal unless `outsideClickCloses` is set.
 
 ## Guidelines
 
-### Triggers
+A modal says "pay attention to me and nothing else." Keep it focused:
 
-Open a modal from a user action such as a button click, not from a toolbar action. Don't stack modals.
+- **The header sets the context.** Keep it to one line, short and in sentence case, and say what the modal is about.
+- **The body is for a single task.** The task should not need a lot of explanation or user interaction. The body scrolls when the content gets too tall, so keep the content short and to the point.
+- **Buttons are right-aligned.** The primary action is a filled button and the secondary action is an empty (link) button. Use strong action verbs in the labels.
 
-### Content
+### Use a modal to focus on a single action
 
-Keep the title to one line, in sentence case. Keep the content short. The body scrolls when it is too tall, so avoid that.
+A modal can gather input needed to continue the current workflow. This works best for a short, focused task, like a save action where the meaning is clear and the content is simple. Use input modals sparingly, because they interrupt the user's workflow.
 
-Don't use a modal for multi-step flows or complex input. Use an in-page form or steps.
+Modals aren't the best solution for multiple steps or complex user input. Use an in-page form, or a component that supports multiple steps, instead.
 
-### Feedback
+### Open a modal on a user action
 
-Don't use a modal for success messages. Use a toast.
+Let a user action, such as a button click, open a modal. Don't open a modal from a toolbar action, because users don't expect it.
 
-### Actions
+### Avoid scrolling content
 
-Put the primary action last, as a filled button. Make the secondary action an empty button. Use strong action verbs in button labels.
+Modal content should fit in a single view. If your modal has a lot of detail or a long list of items, consider a different solution, such as a form or a table.
+
+### Don't stack modals
+
+Opening a modal on top of a modal might mean your workflow is too complex. Use a component that supports multiple steps, such as a form or steps.
+
+### Use a modal to confirm an action
+
+The most common use of modals is to confirm a user action. See the [confirm modal](/docs/components/confirm-modal/) for how to word and structure confirmations.
+
+Confirmations aren't good for messages. Toasts are best for success messages because they are less disruptive. Error and warning messages often appear directly on the page.
 
 ## API
 

@@ -31,8 +31,10 @@ import {
   OnTimeChangeProps,
 } from './super_date_picker';
 import { EuiFieldText } from '../../form';
-import { EuiFlexGroup } from '../../flex';
-import { EuiButtonIcon } from '../../button';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiButtonEmpty, EuiButtonIcon } from '../../button';
+import { EuiOutsideClickDetector } from '../../outside_click_detector';
+import { EuiSearchBar } from '../../search_bar';
 import { EuiText } from '../../text';
 
 const meta: Meta<EuiSuperDatePickerProps> = {
@@ -153,6 +155,59 @@ export const DocumentationAutoRefresh: Story = {
           onRefresh={() => setRefreshCount(refreshCount + 1)}
         />
         <EuiText size="s">Refreshed {refreshCount} times</EuiText>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const UpdateButton: Story = {
+  args: { showUpdateButton: 'iconOnly' },
+  argTypes: {
+    showUpdateButton: { control: 'select', options: [true, false, 'iconOnly'] },
+  },
+  render: ({ showUpdateButton }: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      end="now"
+      onTimeChange={() => {}}
+      showUpdateButton={showUpdateButton}
+      start="now-15m"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SearchBarPattern: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [isQuickSelectOnly, setIsQuickSelectOnly] = useState(false);
+
+    return (
+      <EuiFlexGroup gutterSize="s">
+        <EuiFlexItem style={{ minWidth: '50%' }}>
+          <EuiOutsideClickDetector
+            isDisabled={!isQuickSelectOnly}
+            onOutsideClick={() => setIsQuickSelectOnly(false)}
+          >
+            <EuiSearchBar
+              box={{
+                'aria-label': 'Filter using KQL',
+                append: <EuiButtonEmpty>KQL</EuiButtonEmpty>,
+                onBlur: () => setIsQuickSelectOnly(false),
+                onClick: () => setIsQuickSelectOnly(true),
+                onFocus: () => setIsQuickSelectOnly(true),
+                placeholder: 'type:visualization -dashboard',
+              }}
+            />
+          </EuiOutsideClickDetector>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiSuperDatePicker
+            end="now"
+            isQuickSelectOnly={isQuickSelectOnly}
+            onTimeChange={() => {}}
+            start="now-30m"
+          />
+        </EuiFlexItem>
       </EuiFlexGroup>
     );
   },

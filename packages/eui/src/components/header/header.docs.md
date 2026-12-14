@@ -12,53 +12,72 @@ docs_path: header
 
 ## Types
 
-Use `position="fixed"` for a header that stays on screen. Fixed headers stack under each other automatically. Stack several headers to separate global concerns. The example below stacks a dark header on top of a default one.
+The header is made up of many components, with `EuiHeader` as the container. You can configure it manually with these related components:
 
-<!-- eui-story id="layout-euiheader-euiheader--documentation-stacked" label="EuiHeader stacked" height="124" -->
-
-Use `theme="dark"` to force a dark header in any color mode. See Guidelines for what it restyles.
+- `EuiHeaderSection`: left and right containers with flex properties.
+- `EuiHeaderSectionItem`: containers for individual header items, as flex items.
+- `EuiHeaderSectionItemButton`: a specialized [`EuiButtonEmpty`](/docs/components/button-empty/) styled to fit the height of the header, with additional `notification` props.
+- `EuiHeaderLogo`: a linked logo that fits within the header sizing.
+- `EuiHeaderBreadcrumbs`: a set of [`EuiBreadcrumbs`](/docs/components/breadcrumbs/) styled to fit inside the header.
+- `EuiHeaderLinks` and `EuiHeaderLink`: an inline list of navigational or menu-style links.
+- `EuiHeaderAlert`: a title, text and action block for lists of updates in a popover or flyout.
 
 ## Usage
 
 ### Sections
 
-Pass `sections` to `EuiHeader`, or compose `EuiHeaderSection` and `EuiHeaderSectionItem` yourself. Each entry in `sections` has `items` and/or `breadcrumbs` and becomes one section. If you pass both `sections` and `children`, `children` are ignored.
+Pass an array of objects to `sections`. Each object has `items` (children, each wrapped in an `EuiHeaderSectionItem`) and/or `breadcrumbs` (an array of [breadcrumb](/docs/components/breadcrumbs/) objects). Each object becomes one `EuiHeaderSection`. You can also compose `EuiHeaderSection` and `EuiHeaderSectionItem` yourself as children.
 
-### Buttons and popovers
+If you pass both `sections` and `children`, `children` are ignored, because it is unclear where they should be placed.
 
-`EuiHeaderSectionItemButton` extends `EuiButtonEmpty` and fits the header height. Use it to open a popover or flyout, such as a user menu or news feed.
+### Header links
 
-Set `notification` to a node for a badge, or to `true` for a dot. Call `euiAnimate()` on the button's `ref` to animate it.
+`EuiHeaderLinks` and `EuiHeaderLink` inline a list of navigational or menu-style links. They suit application-style navigation patterns together with the components above.
 
-### Links
+`EuiHeaderLinks` is responsive. At the breakpoints in `popoverBreakpoints` (by default `xs` and `s`) it turns the inline list into a popover list opened by an `EuiHeaderSectionItemButton`. Pass your own array of breakpoint names to change them.
 
-`EuiHeaderLinks` holds `EuiHeaderLink` items. It turns into a popover list at the breakpoints in `popoverBreakpoints`.
+### Fixed header
 
-### Logo and breadcrumbs
+Most apps need a header that does not scroll away with the page. Set `position="fixed"`. Multiple fixed headers stack under each other automatically, with no manual positioning.
 
-`EuiHeaderLogo` is a linked logo sized for the header. `EuiHeaderBreadcrumbs` is `EuiBreadcrumbs` styled for the header.
+`EuiPageTemplate` sets a top padding based on the number of fixed headers on the page. `EuiFlyout` also accounts for fixed headers and sits below them.
 
-### Alerts
-
-`EuiHeaderAlert` is a title, text and action block for lists of updates in a popover or flyout.
-
-### Content below fixed headers
-
-Use `var(--euiFixedHeadersOffset)` to offset custom UI below fixed headers. `EuiPageTemplate` and `EuiFlyout` already account for them.
-
-## Guidelines
+For a custom layout, or custom UI that must sit below fixed headers, EUI provides the global CSS variable `var(--euiFixedHeadersOffset)`. Use it anywhere, or override it, to offset the height of all fixed headers.
 
 ### Dark theme
 
-`theme="dark"` only restyles `EuiHeaderLogo`, `EuiHeaderLink(s)`, `EuiHeaderSectionItemButton` and `EuiSelectableTemplateSitewide`. Other content may need custom styles.
+Use `theme="dark"` to reverse the colors and make site-wide navigation more prominent. It forces a dark header in any color mode. Use the `theme` control in the example at the top of the page to compare.
 
-### Popovers and flyouts
+Only a limited set of children shift their theme: `EuiHeaderLogo`, `EuiHeaderLink` and `EuiHeaderLinks`, `EuiHeaderSectionItemButton` and `EuiSelectableTemplateSitewide`. Other content may not render correctly without custom styles.
 
-Wrap an `EuiFlyout` opened from the header in an `EuiPortal`. Add `repositionOnScroll` to an `EuiPopover` used in a fixed header.
+### Header notifications
 
-### Full example
+To tell users about the extra information behind a button, set `notification` on `EuiHeaderSectionItemButton`. Pass a node to render it inside an `EuiBadgeNotification`, or pass `true` for a simple dot. `notificationColor` changes the badge color.
 
-For a full example with `EuiCollapsibleNav`, alerts, user menu and breadcrumbs, see the "Elastic navigation pattern" story in Storybook.
+<!-- eui-story id="layout-euiheader-euiheader--documentation-notification" label="EuiHeader notification" height="76" width="768" -->
+
+To animate the button, call `euiAnimate()` on the button's `ref`.
+
+### Stacked headers
+
+Stack several headers to separate global navigation concerns. The example stacks a dark header on top of a default one.
+
+<!-- eui-story id="layout-euiheader-euiheader--documentation-stacked" label="EuiHeader stacked" height="124" -->
+
+## Guidelines
+
+### Portal content in the header
+
+Use an `EuiHeaderSectionItemButton` to show additional information in a popover or flyout, such as a user profile or a news feed. Use `EuiHeaderAlert` to list updates inside it.
+
+- When you use an `EuiFlyout`, wrap it in an `EuiPortal`.
+- When you use an `EuiPopover` with a fixed header, add `repositionOnScroll` to the popover.
+
+### Elastic navigation pattern
+
+The "Elastic navigation pattern" story in Storybook is a fullscreen example with two headers and all the navigation pieces: `EuiCollapsibleNav`, `EuiHeaderAlert`, a user menu, a deployment switcher, a space selector, `EuiHeaderBreadcrumbs` and `EuiHeaderLinks` for app menu items.
+
+It is only a pattern. Consuming apps need to recreate it for their context and save the states in their own data store.
 
 ## API
 

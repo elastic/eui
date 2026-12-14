@@ -18,7 +18,11 @@ For several lines of text, use [text area](/docs/components/text-area/). For pas
 
 ### Labels and help text
 
-Wrap it in `EuiFormRow` for a label, help text and error text. `EuiFormRow` sets the `id` of its child. With no visible label, set `aria-label`.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a label, help text and error text. `EuiFormRow` controls the `id` of its wrapped child to link them.
+:::
+
+With no visible label, set `aria-label` on the field.
 
 ### Validation
 
@@ -26,13 +30,15 @@ Use `isInvalid` for error styles. Use `isLoading` while validating.
 
 ### Attached content
 
-Use `prepend` and `append` for text or elements attached to the input. Use `icon` for an icon inside it.
+Use `prepend` and `append` for text or elements attached to the input. Use `icon` for an icon inside it. See [form prepend](/docs/components/form-prepend/) and [form append](/docs/components/form-append/).
 
 ### Width and density
 
 Use `fullWidth` to fill the container and `compressed` for dense layouts.
 
-`readOnly` follows `disabled` unless you set it.
+### Read only and disabled
+
+`readOnly` follows `disabled` unless you set it, so a disabled field also can't change its value.
 
 ### Inside a delimited layout
 
@@ -40,15 +46,31 @@ Use `fullWidth` to fill the container and `compressed` for dense layouts.
 
 ## Guidelines
 
-### Labels and hints
+### Labels
 
-Keep labels short and clear. Put hints outside the field, in help text, so they stay visible. Keep them to two sentences or fewer.
+Avoid long labels, but don't sacrifice clarity. Say what the field is in the label. If needed, put additional information in help text and tooltips. Don't put everything in the label, it is hard to scan.
 
-### Placeholders
+For example, use the label "Version" with the help text "Use the `major.minor` format. You can use wildcards `*` to span over multiple versions." Don't use the label "Numeric version (e.g. `2.*`)".
 
-Use `placeholder` for a short example of the expected value, in addition to the label and help text. Don't start a placeholder with "for example" or "e.g.". Don't use filler like "Type here".
+### Hint text
 
-Don't put information needed to complete the form only in the placeholder. Use placeholders as labels only in simple, space-limited UIs. Keep it an exception.
+Place hints and instructions outside the field, in help text, so they are always visible to the user. Keep them short, two sentences at most, written as complete sentences with ending punctuation. Use hint text to:
+
+- Explain why you are asking a certain question: "We will only email you if there is a problem with your order."
+- Give clarifying details on what to type: "Enter the full 32-character ID."
+- Tell the user where to find the information you are asking for: "Find the Elasticsearch cluster ID on the main administration page of your deployment."
+
+For example, the help text "Use shorthand notation, such as 30s, 10m, or 1h." for a "Timeout" field clarifies what goes inside it.
+
+### Placeholder text
+
+Use `placeholder` to describe the expected value or to give a useful example, for example `+33600000000` for a phone number. Don't start it with "for example" or "e.g.".
+
+Add placeholder text in addition to the label and help text, not as a replacement. Omit it if it adds no value, and keep it short. Don't use text that adds no value, such as "Type here".
+
+Put information that is essential to complete the form, such as "Enter a valid IP address.", in help text outside the field so it is always visible. Don't hide it in the placeholder.
+
+When space is limited and the UI is very simple, you can use labels as placeholder text, for example "Key" and "Value" fields in a row with an "Add" button. This must stay an exception. If space allows it, put labels outside the fields. A row without a label next to labelled fields needs `hasEmptyLabelSpace` on its `EuiFormRow`.
 
 ## API
 

@@ -12,33 +12,55 @@ docs_path: inline-edit-title
 
 ## Usage
 
+### Display and edit headings and titles
+
+`heading` is required and sets the heading level in read mode. `size` changes the font size in both read mode and edit mode.
+
 ### Labels
 
-`heading` is required and sets the heading level in read mode. `inputAriaLabel` is required. The input has no visible label.
+`inputAriaLabel` is required. The input has no visible label, so this label is what assistive technology announces.
 
-### Saving
+### Controlled values
 
-`onSave` gets the edited value when the user saves. It does not fire on cancel.
+For a controlled value, pass `value` to continually set the text. `onChange` is required to receive and update `value` from user input. `onCancel` is required to reset `value` to the previous read mode text. See the controlled example on [Inline edit text](/docs/components/inline-edit-text/).
 
-Return `false` from `onSave`, or a promise that resolves to `false`, to stay in edit mode. Return `true` or nothing to go back to read mode.
+### Saving edited text
 
-The example below shows an error, then a loading state, while the value saves.
+Use `onSave` to get the value of the edited text when the user presses the save button. `onSave` does not fire if the user cancels the edit.
+
+### Validating edited text
+
+`isLoading` and `isInvalid` only display while the user is in edit mode.
+
+Return a boolean from `onSave` to validate the text after the user presses save. You can also return a boolean from a promise. Validation happens before the user returns to read mode.
+
+Return `false` to keep the user in edit mode, where you can show validation state and messages. Return `true` or nothing to return the user to read mode.
+
+The example shows an error when the title is empty, then a loading state while the value saves.
 
 <!-- eui-story id="forms-euiinlineedittitle--documentation-validation" label="EuiInlineEditTitle validation" height="68" -->
 
-### Controlled value
+### Setting placeholder instructions
 
-For a controlled value, pass `value`, `onChange` and `onCancel`.
+`placeholder` shows in both read mode and edit mode whenever the value is empty. Use it to tell users what they are editing, for example "Set your username".
 
-### Edit state
+### Start in edit mode
 
-`startWithEditOpen` starts in edit mode. `isReadOnly` locks the component in read mode. `isLoading` and `isInvalid` only show in edit mode.
+Use `startWithEditOpen` to open the component in edit mode.
 
-`placeholder` shows in both modes when the value is empty.
+### Read only
 
-### Customizing parts
+Use `isReadOnly` to lock the component in read mode and show the text value. It does not affect the input in edit mode.
 
-Customize read mode with `readModeProps` and edit mode with `editModeProps`. They take the same nested props as [Inline edit text](/docs/components/inline-edit-text/).
+### Customizing read and edit modes
+
+Customize read mode with `readModeProps`, which takes [Button empty](/docs/components/button-empty/) props.
+
+Customize edit mode with `editModeProps`. It holds nested objects that go to the child components of edit mode:
+
+- `formRowProps` goes to [Form row](/docs/components/form-row/).
+- `inputProps` goes to [Field text](/docs/components/field-text/).
+- `saveButtonProps` and `cancelButtonProps` go to [Button icon](/docs/components/button-icon/).
 
 ## Guidelines
 
@@ -54,3 +76,7 @@ Customize read mode with `readModeProps` and edit mode with `editModeProps`. The
 
 - [Inline edit text](/docs/components/inline-edit-text/)
 - [Title](/docs/components/title/)
+- [Form row](/docs/components/form-row/)
+- [Field text](/docs/components/field-text/)
+- [Button empty](/docs/components/button-empty/)
+- [Button icon](/docs/components/button-icon/)

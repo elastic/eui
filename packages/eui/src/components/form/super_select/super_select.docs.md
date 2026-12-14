@@ -10,21 +10,43 @@ docs_path: super-select
 
 <!-- eui-story id="forms-euisuperselect--documentation" label="EuiSuperSelect" height="320" controls="compressed,fullWidth,isInvalid,isLoading" -->
 
+## Types
+
+For a native `<select>`, use [select](/docs/components/select/). For more on which selection component to use, see the [component comparison](/docs/patterns/selection-controls/).
+
 ## Usage
 
 ### Options
 
-Pass `options`. Each option needs a unique `value` and an `inputDisplay`, which is what the input shows when selected. `dropdownDisplay` is optional. Use it to show multi-line text or a description in the popover. Both displays accept React nodes.
+Pass `options`, an array of objects with:
+
+- `value`: a unique value for the option.
+- `inputDisplay`: what the input shows when the option is selected.
+- `dropdownDisplay`: optional. What the popover shows for the option.
+
+Set `disabled` on an option to make it unavailable.
+
+### Custom dropdown content
+
+Both `inputDisplay` and `dropdownDisplay` accept React nodes. Use `dropdownDisplay` to show multi-line text or a description with each option in the popover.
 
 <!-- eui-story id="forms-euisuperselect--documentation-dropdown-display" label="EuiSuperSelect dropdown display" height="320" -->
 
 ### Value
 
-Control it with `valueOfSelected` and `onChange`. `placeholder` accepts a string or a node. It shows only when `valueOfSelected` is empty.
+Control it with `valueOfSelected` and `onChange`.
 
-### States and layout
+### Placeholder
 
-It takes the same state props as `EuiSelect`, such as `disabled`, `isLoading`, `isInvalid`, `compressed` and `fullWidth`. An option can also be `disabled`. Use `prepend` and `append` to add text or elements before or after the select.
+`placeholder` accepts a string or a node, so it can match your `inputDisplay`. It shows only when `valueOfSelected` is empty.
+
+### States
+
+It takes the same props as `EuiSelect`, such as `disabled`, `isLoading`, `isInvalid` and `compressed`. `fullWidth` fills the parent.
+
+### Adding content
+
+Use `prepend` and `append` to add text or elements before or after the select.
 
 ### Long text
 
@@ -34,9 +56,13 @@ To truncate long text, wrap `inputDisplay` in an element with the `eui-textTrunc
 
 ## Guidelines
 
-Wrap the select in `EuiFormRow` to add a label, help text and error text.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the select with a label, help text and error text. `EuiFormRow` controls the `id` of its child to link it to the label and help text.
+:::
 
 When there is no visible label, set `aria-label`.
+
+Follow the same [label and hint text guidelines](/docs/components/select/#labels) as for select.
 
 ## API
 

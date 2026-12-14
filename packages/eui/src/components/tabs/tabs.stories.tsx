@@ -10,6 +10,8 @@ import React, { FunctionComponent, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
+import { EuiIcon } from '../icon';
+import { EuiNotificationBadge } from '../badge';
 import { EuiTab } from './tab';
 import { EuiTabs, EuiTabsProps } from './tabs';
 
@@ -97,6 +99,39 @@ export const Documentation: Story = {
           onClick={() => setSelectedId('dextrose')}
         >
           Dextrose
+        </EuiTab>
+      </EuiTabs>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TabsWithIconAndBadge: Story = {
+  render: function Render() {
+    const [selectedId, setSelectedId] = useState('cobalt');
+
+    return (
+      <EuiTabs>
+        <EuiTab
+          isSelected={selectedId === 'cobalt'}
+          onClick={() => setSelectedId('cobalt')}
+        >
+          Cobalt
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'hydrogen'}
+          onClick={() => setSelectedId('hydrogen')}
+          prepend={<EuiIcon type="chartHeatmap" aria-hidden={true} />}
+          disabled
+        >
+          Hydrogen
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'glutamate'}
+          onClick={() => setSelectedId('glutamate')}
+          append={<EuiNotificationBadge size="m">10</EuiNotificationBadge>}
+        >
+          Monosodium Glutamate
         </EuiTab>
       </EuiTabs>
     );

@@ -12,13 +12,29 @@ docs_path: input-popover
 
 ## Usage
 
-Pass the form element as `input`. Your app decides which events open and close the popover.
+### Attached to the input
 
-Set `panelMinWidth` to change the minimum panel width.
+`EuiInputPopover` is a specialized popover for form elements. Pass the form element as `input`. The panel is "attached" to the input, with no arrow, and tries to match the width of the input.
 
-Add key handlers that fit your input type. A text input can open the popover on the down key. A number input cannot, because it uses that key natively.
+If the input is too narrow for the content, set `panelMinWidth` to a minimum panel width based on the popover content. The panel resizes with the input, for example a resizable textarea, but not below that value.
 
-The popover keeps a natural tab order.
+By default the input is limited to the standard form max width. Set `fullWidth` to let it fill its container.
+
+### Opening and closing
+
+Your app controls which events open and close the popover, with `isOpen` and `closePopover`. Keep a natural tab order from the input to the popover content.
+
+Some keyboard behavior is assumed, but you should add key handlers that fit your input type. A `type="text"` input can use the down key to open the popover. A `type="number"` input cannot, because it uses that key natively.
+
+### Anchor position
+
+`anchorPosition` aligns the panel below the input: `downLeft` (default), `downCenter` or `downRight`.
+
+### Closing on scroll
+
+Set `closeOnScroll` to close the popover when the page scrolls.
+
+## Guidelines
 
 :::{note}
 Popovers must not open on hover or focus events.

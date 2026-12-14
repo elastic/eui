@@ -116,6 +116,65 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationItems: Story = {
+  render: function Render(_args: EuiKeyPadMenuProps) {
+    const [selected, setSelected] = useState('lens');
+
+    return (
+      <EuiKeyPadMenu>
+        <EuiKeyPadMenuItem
+          label="Dashboard"
+          isSelected={selected === 'dashboard'}
+          onClick={() => setSelected('dashboard')}
+        >
+          <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+        <EuiKeyPadMenuItem
+          label="Lens"
+          isSelected={selected === 'lens'}
+          onClick={() => setSelected('lens')}
+        >
+          <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+        <EuiKeyPadMenuItem label="Elastic" href="https://www.elastic.co">
+          <EuiIcon type="logoElastic" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+        <EuiKeyPadMenuItem label="Graph" isDisabled>
+          <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+        </EuiKeyPadMenuItem>
+      </EuiKeyPadMenu>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationBeta: Story = {
+  render: (_args: EuiKeyPadMenuProps) => (
+    <EuiKeyPadMenu>
+      <EuiKeyPadMenuItem label="No beta">
+        <EuiIcon type="textStrike" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+      <EuiKeyPadMenuItem
+        label="Beta"
+        betaBadgeLabel="Beta"
+        betaBadgeTooltipContent="This module is not GA. Please help us by reporting any bugs."
+        betaBadgeIconType="beta"
+      >
+        <EuiIcon type="textBold" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+      <EuiKeyPadMenuItem
+        label="External"
+        betaBadgeLabel="External"
+        betaBadgeTooltipContent="This module is an external app."
+        betaBadgeIconType="external"
+      >
+        <EuiIcon type="code" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>
+    </EuiKeyPadMenu>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const DocumentationCheckable: Story = {
   render: function Render(_args: EuiKeyPadMenuProps) {
     const [selected, setSelected] = useState('lens');

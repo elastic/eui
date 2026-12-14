@@ -17,6 +17,8 @@ import {
   enableFunctionToggleControls,
 } from '../../../.storybook/utils';
 
+import { EuiFormRow } from '../form';
+
 import {
   EuiDatePicker,
   EuiDatePickerProps,
@@ -245,6 +247,44 @@ export const DocumentationInline: Story = {
         onChange={(date) => date && setSelected(date)}
         selected={selected}
       />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TimeSelection: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiFormRow label="Date and time">
+        <EuiDatePicker
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+          showTimeSelect
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LimitedChoices: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+    const isWeekday = (date: moment.Moment) =>
+      date.day() !== 0 && date.day() !== 6;
+
+    return (
+      <EuiFormRow label="Weekdays in the next five days">
+        <EuiDatePicker
+          filterDate={isWeekday}
+          maxDate={moment().add(5, 'days')}
+          minDate={moment()}
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+        />
+      </EuiFormRow>
     );
   },
   parameters: { vrt: { skip: true } },

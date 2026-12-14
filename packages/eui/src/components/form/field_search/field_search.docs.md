@@ -18,17 +18,31 @@ For a search with filters and a query language, use [search bar](/docs/component
 
 ### Labels and help text
 
-Wrap it in `EuiFormRow` for a label, help text and error text. `EuiFormRow` sets the `id` of its child. With no visible label, set `aria-label`.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a label, help text and error text. `EuiFormRow` controls the `id` of its wrapped child to link them.
+:::
 
-### Searching
+With no visible label, set `aria-label` on the field.
 
-`onSearch` receives the current value when the user presses <kbd>Enter</kbd>. Set `incremental` to call `onSearch` as the user types.
+### Searching on enter key
 
-Use `isLoading` while searching.
+Use the `onSearch` callback to receive the current value when the user presses <kbd>Enter</kbd>.
+
+### Incremental search
+
+To search as the user types, set `incremental` to `true`. `onSearch` is then called on every change and when the field is cleared.
+
+The example below shows both modes. Toggle `incremental` to compare them.
+
+<!-- eui-story id="forms-euifieldsearch--documentation-searching" label="EuiFieldSearch searching" height="104" controls="incremental" -->
 
 ### Clearing
 
-Use `isClearable` to show a clear button.
+`isClearable` is `true` by default. The clear button shows only when the field has a value and is not `readOnly` or `disabled`. Set `isClearable={false}` to hide it.
+
+### Loading
+
+Use `isLoading` while searching.
 
 ### Attached content
 
@@ -36,13 +50,19 @@ Use `prepend` and `append` for elements attached to the input.
 
 ### Width and density
 
-Use `fullWidth` to fill the container and `compressed` for dense layouts.
+Use `fullWidth` to fill the container and `compressed` for dense layouts. Use `fullWidth` for isolated search bars, for example next to a search button.
 
 ## Guidelines
 
-Say what users can search for in the `placeholder`, for example "Find apps and content. Ex: Discover".
+### Labels, hint text and placeholders
 
-Name the action (find, search), not how the field works (jump to). Don't end the placeholder with an ellipsis.
+For guidance on labels, hint text and placeholders in fields, see [field text](/docs/components/field-text/).
+
+### Placeholder text in search bars
+
+Be specific about what users can search for. Give a hint at things they might want to search for, for example "Find apps and content. Ex: Discover".
+
+State the action the user performs (find, search), not how the field works (jump to). Don't use an ellipsis, for example "Search...".
 
 ## API
 

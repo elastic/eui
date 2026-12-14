@@ -126,6 +126,35 @@ export const DocumentationStacked: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationNotification: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+        },
+        {
+          items: [
+            <EuiHeaderSectionItemButton
+              aria-label="Updates menu with 3 new updates"
+              notification="3"
+            >
+              <EuiIcon type="cheer" size="m" aria-hidden={true} />
+            </EuiHeaderSectionItemButton>,
+            <EuiHeaderSectionItemButton
+              aria-label="Alerts menu with new alerts"
+              notification={true}
+            >
+              <EuiIcon type="bell" size="m" aria-hidden={true} />
+            </EuiHeaderSectionItemButton>,
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const Sections: Story = {
   args: {
     position: 'fixed',

@@ -12,23 +12,37 @@ docs_path: facet-button
 
 ## Usage
 
-### Counts and icons
+Use `EuiFacetButton` when a list with several search parameters can be filtered by those parameters. Wrap several buttons in [EuiFacetGroup](/docs/components/facet-group/) to lay them out.
 
-Pass `quantity` to show a count next to the label. Pass `icon` for a color or label indicator, or an avatar. Any node works, but `EuiIcon` or `EuiAvatar` is preferred.
+### Quantity
+
+Pass `quantity` to show a count next to the label.
+
+### Icon
+
+Pass `icon` to show a color or label indicator, or an avatar. It accepts any node, but `EuiIcon` or `EuiAvatar` is preferred.
 
 ### Selection
 
-Set `isSelected` to show the current selection.
+Set `isSelected` to indicate the current selection.
 
-### Disabled and loading states
+### Disabled state
 
-Set `isDisabled` to block the button. Set `isLoading` to replace the quantity with a loading spinner. The button is disabled while loading.
+Set `isDisabled` to block the button.
+
+### Loading state
+
+Set `isLoading` to replace the `quantity` indicator with a loading spinner. The button is disabled while it loads.
 
 ## Guidelines
 
 ### Selection mode
 
-Decide whether each group allows one or many selections.
+It is up to you whether each group allows a single selection or several. Decide it for each group.
+
+### Consistent display
+
+Each facet group should display its buttons in a similar way. See [Facet group](/docs/components/facet-group/#icons).
 
 ## API
 

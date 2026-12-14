@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 import { css } from '@emotion/react';
@@ -167,6 +167,36 @@ export const DocumentationActions: Story = {
         text="Your export has finished processing."
         title="Report created"
       />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationAnimation: Story = {
+  render: function Render() {
+    const [animationMs, setAnimationMs] = useState<number | undefined>(
+      undefined
+    );
+
+    useEffect(() => {
+      setAnimationMs(6000);
+    }, []);
+
+    return (
+      <EuiFlexGroup direction="column" gutterSize="m">
+        <EuiButton
+          onClick={() => setAnimationMs(animationMs != null ? undefined : 6000)}
+        >
+          {animationMs != null ? 'Reset animation' : 'Start animation'}
+        </EuiButton>
+        <EuiToast
+          animationMs={animationMs}
+          color="success"
+          onClose={() => {}}
+          text="A short toast text"
+          title="Your report is complete"
+        />
+      </EuiFlexGroup>
     );
   },
   parameters: { vrt: { skip: true } },

@@ -12,6 +12,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiProgress, EuiProgressProps, COLORS, SIZES } from './progress';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
 
 const meta: Meta<typeof EuiProgress> = {
   title: 'Display/EuiProgress',
@@ -88,6 +90,40 @@ export const Documentation: Story = {
 
 export const DocumentationIndeterminate: Story = {
   render: (_args: EuiProgressProps) => <EuiProgress color="success" size="m" />,
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationChart: Story = {
+  render: (_args: EuiProgressProps) => (
+    <EuiPanel color="transparent" paddingSize="none" style={{ maxWidth: 240 }}>
+      <EuiProgress
+        color="success"
+        label="Basic percentage"
+        max={100}
+        size="s"
+        value={80}
+        valueText
+      />
+      <EuiSpacer size="s" />
+      <EuiProgress
+        color="success"
+        label="Another percentage"
+        max={100}
+        size="s"
+        value={45}
+        valueText
+      />
+      <EuiSpacer size="s" />
+      <EuiProgress
+        color="success"
+        label="Custom valueText"
+        max={100}
+        size="s"
+        value={40}
+        valueText={<span>4,005,678</span>}
+      />
+    </EuiPanel>
+  ),
   parameters: { vrt: { skip: true } },
 };
 

@@ -18,15 +18,25 @@ docs_path: radio
 
 ### Grouping radios
 
-Give all radios in a list the same `name`. Selecting one then deselects the others. Control each radio with `checked` and `onChange`.
+Give all radios in a list the same `name` to establish a group. Selecting one then deselects the others. Control each radio with `checked` and `onChange`.
 
-### Labels and disabled options
+### Labels
 
-Pass a `label`. It enlarges the click area and screen readers read it on focus. Use `compressed` for dense layouts and `disabled` for unavailable options.
+Pass a `label`. It enlarges the clickable area, and screen readers read it when the radio is focused.
+
+### Compressed and disabled
+
+Use `compressed` for dense layouts and `disabled` for unavailable options.
 
 ## Guidelines
 
-Use radios for more than 2 options, and usually no more than 6. For longer lists, use a dropdown selection component. To switch a setting on or off, use a switch.
+### Choosing radios
+
+Radios suit a list of more than 2 options, and usually no more than 6. For longer lists, use a [dropdown selection component](/docs/patterns/selection-controls/). To switch a setting on or off, use a [switch](/docs/components/switch/).
+
+### Labels and legends
+
+Wording rules for radio labels and legends, such as short labels and sentence case, are in [radio group guidelines](/docs/components/radio-group/#labels).
 
 ## API
 

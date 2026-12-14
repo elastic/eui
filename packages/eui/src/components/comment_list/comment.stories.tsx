@@ -9,6 +9,7 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiAvatar } from '../avatar';
 import { EuiButtonIcon } from '../button';
 import { EuiContextMenu, EuiContextMenuProps } from '../context_menu';
 import { EuiPopover } from '../popover';
@@ -171,5 +172,57 @@ export const DocumentationActions: Story = {
       </EuiCommentList>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CommentTypes: Story = {
+  render: (_args: EuiCommentProps) => (
+    <EuiCommentList aria-label="Comment types">
+      <EuiComment
+        event="added a comment"
+        timelineAvatarAriaLabel="Jane Doe"
+        timestamp="on Jan 1, 2020"
+        username="janed"
+      >
+        A regular comment has children.
+      </EuiComment>
+      <EuiComment
+        event="pushed incident X0Z235"
+        eventColor="danger"
+        timelineAvatar="dot"
+        timelineAvatarAriaLabel="System"
+        timestamp="on Jan 3, 2020"
+        username="system"
+      />
+      <EuiComment timelineAvatarAriaLabel="Pancho Pérez" username="pancho1">
+        A custom comment has only a username and children.
+      </EuiComment>
+    </EuiCommentList>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TimelineAvatars: Story = {
+  render: (_args: EuiCommentProps) => (
+    <EuiCommentList aria-label="Timeline avatars">
+      <EuiComment
+        event="is using the default avatar"
+        timelineAvatarAriaLabel="Andre Diaz"
+        username="andred"
+      />
+      <EuiComment
+        event="is using an icon type"
+        timelineAvatar="dot"
+        timelineAvatarAriaLabel="System"
+        username="system"
+      />
+      <EuiComment
+        event="is using a custom avatar"
+        timelineAvatar={<EuiAvatar name="Cat" />}
+        timelineAvatarAriaLabel="Cat"
+        username="cat"
+      />
+    </EuiCommentList>
+  ),
   parameters: { vrt: { skip: true } },
 };

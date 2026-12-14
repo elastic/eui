@@ -10,6 +10,10 @@ docs_path: auto-refresh-button
 
 <!-- eui-story id="forms-euiautorefresh-euiautorefreshbutton--documentation" label="EuiAutoRefreshButton" height="320" -->
 
+## Types
+
+`EuiAutoRefreshButton` is the compact version. For the full field and popover, use [Auto refresh](/docs/components/auto-refresh/). For only the form inputs, use [Refresh interval](/docs/components/refresh-interval/).
+
 ## Usage
 
 ### State
@@ -18,7 +22,15 @@ It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep
 
 ### Size and style
 
-It accepts `EuiButtonEmpty` props such as `size`, `color` and `flush`. Set `shortHand` to reduce the active unit to a single letter for an even smaller button.
+It accepts `EuiButtonEmpty` props such as `size`, `color` and `flush`. The defaults are `size="s"` and `color="text"`.
+
+### Short hand
+
+For an even more compact button, set `shortHand` to reduce the active unit to a single letter.
+
+### Units
+
+Units round up to the next largest unit, so 90 seconds becomes 2m. Set `intervalUnits` to control the unit. `minInterval` sets the smallest allowed interval in milliseconds.
 
 ## API
 

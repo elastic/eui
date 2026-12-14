@@ -10,27 +10,39 @@ docs_path: text
 
 <!-- eui-story id="display-euitext-euitext--documentation" label="EuiText" height="140" controls="size,textAlign" -->
 
+## Types
+
+`EuiText` styles raw HTML. To color or align only part of the text, wrap that part in [Text color](/docs/components/text-color/) or [Text align](/docs/components/text-align/). For headings that are not part of running text, use [Title](/docs/components/title/).
+
 ## Usage
 
 ### Raw HTML
 
-Pass raw HTML elements only. Forced styles mean other content breaks.
+Because of its forced styles, `EuiText` only accepts raw XHTML. It styles headings (`h1` to `h6`), paragraphs, lists, definition lists, blockquotes, `pre` and `code`, `small` and `kbd`. Add the `eui-definitionListReverse` class to a `dl` to put the term after its description.
 
 :::{warning}
-Make the HTML elements direct children of `EuiText`. Do not wrap them in a `div` or `span`. Avoid nesting React components, which can break their styling.
+Make the XHTML elements direct children of `EuiText`. Do not wrap them in a `div` or `span`, so the styles apply correctly. Avoid nesting React components, which can break their styling.
 :::
 
 Set `component` to `div` (default), `span` or `p`. Inside `p`, pass only text.
 
-### Size and line length
+### Text sizes
 
-Set `size` to `xs`, `s` (default), `m` or `relative`. `relative` sets `font-size` from a parent container.
+Set `size` to scale text relative to the default `s`, which is about 14px and aligned with the unstyled body base. The options are `xs`, `s` (default) and `m`. The goal is that every line height lands on the `4px` baseline grid.
 
-Set `grow={false}` to add a `max-width` for readable line length.
+`relative` sets `font-size` from the value of a parent container.
 
-### Color and alignment
+### Line length
 
-Set `color` to color all text. It accepts the same values as `EuiTextColor`. Set `textAlign` to align all text. To style only part of the text, use [Text color](/docs/components/text-color/) or [Text align](/docs/components/text-align/).
+Set `grow={false}` to add a `max-width` to the whole component. This keeps the line length readable.
+
+### Coloring text
+
+Set `color` to color all the text in the block. It accepts the same values as `EuiTextColor`, including hex, `rgb` and `rgba` values, and links still get the color. To color only some text, use [Text color](/docs/components/text-color/).
+
+### Alignment
+
+Set `textAlign` to align all the text in the block. To align only some text, use [Text align](/docs/components/text-align/). You can combine `textAlign` with `color`.
 
 ## API
 

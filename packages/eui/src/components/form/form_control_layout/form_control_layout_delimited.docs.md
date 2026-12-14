@@ -6,7 +6,11 @@ docs_path: form-control-layout-delimited
 
 # Form control layout delimited
 
-`EuiFormControlLayoutDelimited` lays out two form controls with a text or icon between them, such as a range. It is a building block.
+:::{note} Building block only
+`EuiFormControlLayoutDelimited` is generally used internally to consistently style form controls.
+:::
+
+`EuiFormControlLayoutDelimited` lays out two form controls with a text or icon between them, such as a range.
 
 <!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation" label="EuiFormControlLayoutDelimited" height="68" controls="compressed,delimiter,isInvalid" -->
 
@@ -14,11 +18,17 @@ docs_path: form-control-layout-delimited
 
 ### Props
 
-It takes the same props as `EuiFormControlLayout`, except `children`. Pass one `startControl` and one `endControl`. Set `controlOnly` on each.
+It takes the same props as [`EuiFormControlLayout`](/docs/components/form-control-layout/), except `children`. It requires both a single `startControl` and a single `endControl`. Set `controlOnly` on each control, for example `EuiFieldNumber`.
 
 ### Delimiter
 
-Change the center content with `delimiter`. It takes a string or a node, such as an `EuiIcon`.
+Change the center content with `delimiter`. It takes a string, which is wrapped in subdued text, or a single node, such as an `EuiIcon`. Give an icon an `aria-label`.
+
+### Icons, actions and attached content
+
+Use `icon`, `clear`, `isLoading`, `prepend` and `append` like on `EuiFormControlLayout`. The example below shows a few of them with different delimiters, and the read only and disabled states.
+
+<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation-states" label="EuiFormControlLayoutDelimited states" height="368" -->
 
 ### States and labels
 

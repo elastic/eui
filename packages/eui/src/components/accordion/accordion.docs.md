@@ -6,49 +6,78 @@ docs_path: accordion
 
 # Accordion
 
-`EuiAccordion` shows or hides content when its button is clicked. It has minimal styles. The only enforced style is the caret icon that shows the item can open.
+`EuiAccordion` shows or hides content when its button is clicked. It has minimal styles on purpose, so you can style it as you need (see [Styled for forms](#styled-for-forms)). The only enforced style is the caret icon that shows the item can open.
+
+`buttonContent` defines the clickable area. On click, the accordion shows its children and animates to their height.
 
 <!-- eui-story id="layout-euiaccordion--documentation" label="EuiAccordion" height="120" controls="arrowDisplay,isDisabled" -->
 
 ## Usage
 
-### Open and closed state
+### Arrow display
 
-Set `initialIsOpen` to open the accordion on first render. To control the state yourself, set `forceState` to `'open'` or `'closed'` and handle `onToggle`. It receives `true` when the accordion opens. The example below toggles it from a button outside the accordion.
+The arrow shows the current state (open or not) and points to the trigger text. To move it or hide it, set `arrowDisplay` to `'right'` or `'none'`. Hiding the arrow is only supported when `buttonElement` is the default `button` (see [Interactive content in the trigger](#interactive-content-in-the-trigger)).
+
+### Opened on initial render
+
+Set `initialIsOpen` to open the accordion when it first renders.
+
+### Controlling toggled state
+
+The component keeps its open and closed state internally. To control it yourself, use:
+
+- `forceState`: `'open'` or `'closed'`.
+- `onToggle`: a callback that receives `true` when the accordion is open.
+
+Update your state in `onToggle` so the accordion and your own controls stay in sync. The example toggles the accordion from a button group outside of it.
 
 <!-- eui-story id="layout-euiaccordion--documentation-controlled" label="EuiAccordion controlled" height="100" -->
 
-### Extra actions and loading
+### Extra actions
 
-Use `extraAction` for an action beside the button, such as delete. It sits outside the toggle, so it stays accessible.
+Use `extraAction` to show an action on the right of the accordion. It is usually a delete button, but it can be anything. The action is separate from the click target that expands the accordion. This is needed to make it accessible.
 
-When content is not ready, set `isLoading`. It replaces `extraAction` with a spinner. Set `isLoadingMessage` to `true` or a node to also replace the content with a message.
+### Loading state
+
+Set `isLoading` when not all of the accordion's content is ready yet. It replaces the content of `extraAction` with a loading spinner.
+
+`isLoadingMessage` manages the content of the accordion while loading. It is `false` by default and the content stays unchanged. Set it to `true` to show a default loading message, or pass a node to show a custom one.
 
 ### Disabled state
 
-`isDisabled` blocks toggling. Pair it with `initialIsOpen` to keep a section open, for example an invalid field that needs attention.
+You may want to prevent users from closing the accordion. For example, when a form field shows an error, an open accordion that can't be closed helps users find and fix the error.
 
-### Height and styling
+`isDisabled` disables interaction on the button and the arrow. Use it together with `initialIsOpen` to get this effect.
 
-If content changes height while open, the accordion resizes.
+:::{accessibility} Accessibility recommendation
+When you disable accordions based on user input, add further explanation with help or error text.
+:::
 
-Style it with `className`, `buttonClassName` and `buttonContentClassName`. Set padding with `paddingSize` and `borders`.
+### When content changes dynamically
+
+If the content changes height while the accordion is open, the accordion resizes to match.
+
+### Padding and borders
+
+The accordion has no padding or borders by default. Set the padding of the content with `paddingSize`. Use `buttonProps.paddingSize` (`'s'`, `'m'` or `'l'`) for the trigger. There is no padding on the side closest to the arrow. Set `borders` to `'horizontal'` or `'all'` to add borders.
+
+### Custom styles
+
+Apply classes with `className` (the entire accordion), `buttonClassName` (the clickable area) and `buttonContentClassName` (the content of the trigger). To truncate a long title, set `buttonContentClassName="eui-textTruncate"`.
 
 ## Guidelines
 
-### Spacing
+### Multiple accordions
 
-Add an `EuiSpacer` between accordions in a group.
+You can use any number of accordions to show them as a group. Because of the bare styles, put an `EuiSpacer` between the accordions. Set the padding inside each accordion with `paddingSize`.
 
-### Disabling
+Accordions can be nested. The outer content area grows when the inner accordion opens.
 
-:::{accessibility} Accessibility recommendation
-When you disable the accordion based on user input, add further explanation with help or error text.
-:::
+### Interactive content in the trigger
 
-### Interactive content in the button
+Links, buttons or form elements in `buttonContent` cause problems with the wrapping `button` element. To fix this, set `buttonElement="div"`.
 
-For links, buttons or inputs inside `buttonContent`, set `buttonElement="div"`. Call `e.stopPropagation()` on those elements so they don't toggle the accordion. The example below uses a button in the trigger.
+If the interactive content should not expand the accordion, call `e.stopPropagation()` on that element yourself.
 
 <!-- eui-story id="layout-euiaccordion--documentation-interactive-button-content" label="EuiAccordion interactive trigger" height="68" -->
 
@@ -56,9 +85,13 @@ For links, buttons or inputs inside `buttonContent`, set `buttonElement="div"`. 
 Accordions need a focusable button. Setting `buttonElement` to anything other than `button` forces the arrow to show.
 :::
 
-### Forms
+### Styled for forms
 
-For forms, set `element="fieldset"`. The button then renders as a `legend`.
+Accordions are unstyled by default, but `EuiAccordion` supports padding sizes and borders, and lets you pass your own CSS. For a form, combine `borders="horizontal"`, `paddingSize`, `buttonProps={{ paddingSize: 'm' }}` and a trigger with an icon, a title and a description.
+
+To make the `extraAction` appear only on hover or focus, give it `opacity: 0` and set `opacity: 1` on `:focus` and on `.euiAccordion:hover &`. This reduces visual noise when many accordions are in a row. Wrap the transition in `euiCanAnimate`.
+
+For better accessibility and DOM structure, set `element="fieldset"`. The accordion renders as a `fieldset` and `buttonElement` changes to `legend` automatically.
 
 ## API
 

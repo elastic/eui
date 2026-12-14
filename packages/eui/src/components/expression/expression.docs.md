@@ -14,27 +14,37 @@ docs_path: expression
 
 ### Content
 
-`description` is required. `value` is optional.
+`description` (left side) is required. `value` (right side) is optional.
 
 ### Clickable expressions
 
-Pass `onClick` to render a `button` with clickable styling. Pair it with `EuiPopover` to edit the value, and set `isActive` while the popover is open. The example below does this.
+Pass `onClick` to render a `button` with extra styling that shows it is clickable. Pair it with `EuiPopover` to edit the value, and set `isActive` while the popover is open.
 
 <!-- eui-story id="forms-euiexpression--documentation-with-popover" label="EuiExpression with popover" height="320" -->
 
-### Grouping
+### Colors
 
-String several expressions together. They sit inline and wrap at logical points.
+`color` only colors the `description`. `isActive` also uses `color`.
 
-Set `display="columns"` to put each expression on its own line, with the `description` aligned right. Use it when text is long or both parts vary. `descriptionWidth` sets the column width (default 20%). Use the same width for all expressions in a group.
+### Stringing a bunch together
 
-### Colors and errors
+When an expression is more than one description and value pair, string several expressions together. They sit inline and wrap at logical points.
 
-`color` only colors the `description`. `isActive` also uses `color`. `isInvalid` shows the error state and overrides `color` with danger.
+### Column display
 
-### Long text
+Displaying several expressions in a paragraph is not always ideal, for example when both the `description` and the `value` are variable or when their text is long. Set `display="columns"` to use a column display instead.
 
-`textWrap="truncate"` truncates text. It only works for string `description` and `value`. For nodes, add the `.eui-textTruncate` class to all sub-children. The example below truncates in a narrow container.
+In column display, each expression is its own line and the `description` column is aligned to the right. The default `descriptionWidth` is 20%. When you display a group of expressions, set the same width for all descriptions.
+
+<!-- eui-story id="forms-euiexpression--column-group" label="EuiExpression column group" height="144" -->
+
+### Invalid state
+
+Set `isInvalid` to show the error state. It overrides `color` with danger.
+
+### Truncate text
+
+Set `textWrap="truncate"` to truncate the content. It only works properly when `description` and `value` are strings. If you use nodes, add the `.eui-textTruncate` utility class to all their sub-children.
 
 <!-- eui-story id="forms-euiexpression--documentation-truncate" label="EuiExpression truncate" height="120" -->
 

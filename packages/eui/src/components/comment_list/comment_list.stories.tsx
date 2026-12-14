@@ -6,16 +6,19 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiText } from '../text';
 import { EuiTextArea } from '../form';
 import { EuiAvatar } from '../avatar';
-import { EuiButtonIcon } from '../button';
+import { EuiButton, EuiButtonIcon } from '../button';
+import { EuiMarkdownEditor, EuiMarkdownFormat } from '../markdown_editor';
+import { EuiSpacer } from '../spacer';
 import { EuiBadge } from '../badge';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
+import { EuiComment } from './comment';
 import { EuiCommentList, EuiCommentListProps } from './comment_list';
 
 const meta: Meta<EuiCommentListProps> = {
@@ -226,5 +229,61 @@ export const Documentation: Story = {
       gutterSize={gutterSize}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CommentForm: Story = {
+  render: function Render(_args: EuiCommentListProps) {
+    const [value, setValue] = useState(
+      'Phishing emails have been on the rise.'
+    );
+    const [isLoading, setIsLoading] = useState(false);
+    const [comments, setComments] = useState<string[]>([]);
+
+    const onAddComment = () => {
+      setIsLoading(true);
+      setTimeout(() => {
+        setComments([...comments, value]);
+        setValue('');
+        setIsLoading(false);
+      }, 1500);
+    };
+
+    return (
+      <>
+        <EuiCommentList aria-label="Comment form example">
+          {comments.map((comment, index) => (
+            <EuiComment
+              key={index}
+              event="added a comment"
+              timelineAvatarAriaLabel="Juana"
+              timestamp="just now"
+              username="juana"
+            >
+              <EuiMarkdownFormat textSize="s">{comment}</EuiMarkdownFormat>
+            </EuiComment>
+          ))}
+          <EuiComment timelineAvatarAriaLabel="Juana" username="juana">
+            <EuiMarkdownEditor
+              aria-label="Markdown editor"
+              initialViewMode="editing"
+              onChange={setValue}
+              placeholder="Add a comment..."
+              readOnly={isLoading}
+              value={value}
+            />
+          </EuiComment>
+        </EuiCommentList>
+        <EuiSpacer />
+        <EuiButton
+          isDisabled={value === ''}
+          isLoading={isLoading}
+          onClick={onAddComment}
+        >
+          Add comment
+        </EuiButton>
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

@@ -14,27 +14,29 @@ docs_path: link
 
 ### Anchors and buttons
 
-With `href`, `EuiLink` renders an anchor. With only `onClick`, it renders a button.
+`EuiLink` is any anchor or button that displays well inside a block of text. With `href`, it renders an anchor. With only `onClick`, it renders a button. With both, it renders an anchor and calls `onClick` on click.
 
-### New windows
+### External links
 
-`target="_blank"` sets `external`, which shows an icon that tells users a new window opens. Set `external` yourself if you handle the target another way.
+`target="_blank"` sets `external` to `true`. This shows an icon that tells users a new window opens. Set `external` yourself if you handle the target another way.
 
-### Colors
+### Coloring links
 
-`ghost` is always white, so use it only on dark backgrounds.
+Like the other [button components](/docs/components/button/), links take a `color`: `primary`, `subdued`, `success`, `accent`, `danger`, `warning`, `text` (default) or `ghost`.
+
+`ghost` always creates a white link, so use it only on dark backgrounds, regardless of the color mode.
 
 ### Disabled links
 
-A link with `onClick` and no `href` can be `disabled`. It stops the click, loses link styling and takes the surrounding text color.
+A link with `onClick` and no `href` can be `disabled`. It stops the click, loses link styling and takes the color of the surrounding text.
 
-### Unsafe URLs
+### Link validation
 
-An `href` with the `javascript:` protocol disables the link. This guards against XSS. Other components with `href` do the same.
+An `href` with the `javascript:` protocol disables the link. This helps protect your app from cross-site scripting (XSS) attacks and mirrors React's planned behavior of not rendering `javascript:` links. Other components with an `href` prop do the same.
 
 ## Guidelines
 
-Use a link to navigate. Use `EuiButton` for actions.
+Use a link to navigate. Use [button](/docs/components/button/) for actions.
 
 ## API
 

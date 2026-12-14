@@ -12,11 +12,19 @@ docs_path: wrapping-popover
 
 ## Usage
 
-Pass the anchor element as `button`. It must exist when the popover renders.
+### Anchoring to a DOM element
 
-Toggle the popover with `isOpen` and `closePopover`, as with `EuiPopover`.
+Pass the existing DOM element as `button`. It must exist when the popover renders. For example, keep the element in state with a ref callback, and render the popover once it is set.
 
-Add click listeners to the anchor yourself. Remove them on cleanup.
+The popover content is normal JSX. The popover is positioned next to the anchor, not where it is rendered in the React tree.
+
+### Opening and closing
+
+Toggle the popover with `isOpen` and `closePopover`, as with `EuiPopover`. Add the click listener to the anchor element yourself, and remove it when the component unmounts.
+
+## Guidelines
+
+`EuiWrappingPopover` follows the same rules as `EuiPopover`. See [Popover guidelines](/docs/components/popover/#guidelines) for the accessibility requirements.
 
 ## API
 

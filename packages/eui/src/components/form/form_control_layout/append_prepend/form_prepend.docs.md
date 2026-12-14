@@ -6,7 +6,7 @@ docs_path: form-prepend
 
 # Form prepend
 
-`EuiFormPrepend` renders the content of the `prepend` prop of a form control. Use it for a metric like "px" or "ms", or for a small action.
+`EuiFormPrepend` renders the content of the `prepend` prop of a form control. Use it for a metric like "px" or "ms", or for a small action. Most form controls accept `prepend` and `append`.
 
 <!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--documentation" label="EuiFormPrepend" height="68" controls="compressed,label" -->
 
@@ -14,37 +14,19 @@ docs_path: form-prepend
 
 ### Content
 
-Set `label`, `iconLeft` and `iconRight`. `children` is added after them. Set `compressed` to match a compressed control.
+Set `label`, `iconLeft` and `iconRight`. `children` is added after them. Set `compressed` to match a compressed control. Simple string content is wrapped in `EuiFormPrepend` automatically.
 
 ### Interactive content
 
-Set `element="button"` and `onClick` to make it interactive.
+Set `element="button"` and `onClick` to render a button. Setting `onClick` alone also renders one. To add a tooltip or popover, wrap it in `EuiToolTip` or `EuiPopover`.
 
 ### Linking to a control
 
-Non-interactive content becomes a `<label>` linked to the control when the control has an `id`. Use `inputId` to link to a specific control.
-
-With both `prepend` and `append`, set `inputId=""` on one to unlink it.
+Non-interactive content becomes a `<label>` linked to the control when the control has an `id`. Use `inputId` to link it to a specific control. With both `prepend` and `append`, set `inputId=""` on one to unlink it.
 
 ## Guidelines
 
-### Using the props
-
-Use the `prepend` and `append` props on form controls. They take a string or a single node. Strings are wrapped in `EuiFormPrepend` or `EuiFormAppend` automatically.
-
-### Interaction limit
-
-:::{warning}
-`prepend` and `append` only support single interactions. Wrap the component in `EuiPopover` or `EuiToolTip` when needed.
-:::
-
-### Accessibility
-
-Without `id` on the control, non-interactive content renders as a `<span>`. Pass `aria-label` or `aria-labelledby` to the control.
-
-:::{accessibility}
-HTML form elements, such as `<input>` or `<textarea>`, require a label. If you wrap the control in `EuiFormRow` with the `label` prop, the label is linked to the control automatically. For a standalone control, without `EuiFormRow`, you must ensure it has an accessible label.
-:::
+Tooltips and popovers, the interaction limit, linking labels and accessibility work the same as for `append`. See [form append](/docs/components/form-append/).
 
 ## API
 

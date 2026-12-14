@@ -14,25 +14,33 @@ docs_path: flex-grid
 
 ### Columns
 
-Set `columns` between 1 and 4. More would likely break on laptop screens. To set columns per breakpoint, pass `responsive={false}` and choose `columns` from `useIsWithinBreakpoints`.
+`EuiFlexGrid` is a more rigid component than `EuiFlexGroup`. Use it for repeatable rows of same-width items. Set the `columns` prop to anywhere between 1 and 4. More columns would likely break on laptop screens.
+
+Children must be `EuiFlexItem` elements, direct children of the grid. The `grow` prop of `EuiFlexItem` is ignored in a grid, which enforces the same width for each item.
+
+### Responsive flex grids
+
+The grid is responsive by default and stacks items vertically on smaller screens. To customize the number of columns on small or large screens, set `responsive={false}` and pass a `columns` value based on the current breakpoint, for example with `useIsWithinBreakpoints`.
 
 <!-- eui-story id="layout-euiflexgrid--documentation-responsive" label="EuiFlexGrid nested" height="84" width="768" -->
 
-### Children
+### Display customization
 
-Children must be `EuiFlexItem` elements, direct children of the grid. `grow` on `EuiFlexItem` is ignored in a grid.
+#### Align
 
-### Responsive behavior
+`alignItems` aligns the items vertically. Unlike `EuiFlexGroup`, the grid does not support `justifyContent`, as columns are always evenly distributed.
 
-The grid is responsive by default and stacks items vertically on small screens.
+#### Gutter sizing
 
-### Direction and alignment
+`gutterSize` sets the spacing between the child `EuiFlexItem` elements. The default is `l`. The grid accepts `none`, `s`, `m`, `l` and `xl`.
 
-`direction="column"` fills top-down, then left to right. `alignItems` aligns items vertically. `justifyContent` is not supported, as columns are always evenly spaced.
+#### Changing direction
 
-### Spacing
+`direction="column"` re-orients the items so they display top-down, then left to right. The default `row` displays them left to right, then top-down.
 
-`gutterSize` sets the spacing between items. The default is `l`.
+### Component type
+
+Use the `component` prop to change the rendered element from the default `div`. The behavior is the same as on [flex group](/docs/components/flex-group/).
 
 ## API
 

@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
@@ -71,6 +71,34 @@ export const DocumentationAriaDisabled: Story = {
         <EuiFlexItem grow={false}>
           <EuiButton fill hasAriaDisabled isDisabled>
             With hasAriaDisabled
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationToggle: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    const [textToggle, setTextToggle] = useState(false);
+    const [visualToggle, setVisualToggle] = useState(true);
+
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton onClick={() => setTextToggle((isOn) => !isOn)}>
+            {textToggle ? 'Toggled' : 'Toggle me'}
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton
+            fill={visualToggle}
+            iconType={visualToggle ? 'starFill' : 'star'}
+            isSelected={visualToggle}
+            onClick={() => setVisualToggle((isOn) => !isOn)}
+          >
+            Autosave
           </EuiButton>
         </EuiFlexItem>
       </EuiFlexGroup>

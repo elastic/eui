@@ -18,23 +18,31 @@ docs_path: steps
 
 ### Steps
 
-Pass `steps`: an array of objects with a `title` and `children`. Wrap nested steps, such as an `<ol>`, in `EuiSubSteps`. The example below nests a list of steps in the first step.
-
-<!-- eui-story id="navigation-euisteps-euisteps--documentation-sub-steps" label="EuiSteps nested" height="352" -->
+`EuiSteps` takes `steps`: an array of objects. Each step needs a `title` and `children`. The step number goes up on its own, starting from `firstStepNumber`.
 
 ### Numbering
 
-Numbering starts at `1`. Set `firstStepNumber` to continue numbering after a break in the content.
+Numbering starts at `1`. Set `firstStepNumber` to continue numbering after any break in the content, for example when two sets of steps are separated by other text.
 
-### Headings and title size
+### Complex steps
 
-Set `headingElement` to the heading tag for step titles, such as `h2`. The default is `p`.
+A step's `children` can be any content: intro text, a code block, bullet lists or several paragraphs. To call out a set of substeps that are not lines of code, most likely an `<ol>`, wrap the block in `EuiSubSteps`. A step can also hold alternative paths, such as one list of substeps per type of instance, each under its own heading.
 
-Set `titleSize` on `EuiSteps` or on a single step. A step's `titleSize` overrides the value on `EuiSteps`. `titleSize="xxs"` affects only the step indicator, not the title.
+<!-- eui-story id="navigation-euisteps-euisteps--documentation-sub-steps" label="EuiSteps nested" height="352" -->
 
-### Status
+### Heading elements
 
-Set `status` on a step to change its number. Options are `incomplete`, `complete`, `warning`, `danger`, `disabled` and `loading`.
+Always set `headingElement` to the heading tag that fits the page outline, for example `h2` under an `h1` page title. Screen reader users navigate by headings, so the levels must stay in order. The default is `p`. The look of the title does not change.
+
+### Conveying status
+
+Set `status` on a step to change the look of its number. Options are `incomplete`, `current`, `complete`, `warning`, `danger`, `disabled` and `loading`. Use it mostly on the final step, when you need to report the result of a final check.
+
+### Custom title sizes
+
+Set `titleSize` to `m`, `s` (default), `xs` or `xxs`. The `xs` size also makes the step circles smaller. The `xxs` size changes only the step indicator, which becomes an unnumbered marker, and not the title.
+
+Set `titleSize` on `EuiSteps` for all steps or on a single step. A step's `titleSize` overrides the value on `EuiSteps`.
 
 ## API
 

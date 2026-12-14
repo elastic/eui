@@ -12,27 +12,54 @@ docs_path: select
 
 ## Types
 
-`EuiSelect` uses the native select. For custom input and option displays, use [super select](/docs/components/super-select/).
+`EuiSelect` uses the native select. For custom input and option displays, use [super select](/docs/components/super-select/). For more on which selection component to use, see the [component comparison](/docs/patterns/selection-controls/).
 
 ## Usage
 
 ### Options and value
 
-Pass choices as `options`, each with a `value` and `text`. Control it with `value` and `onChange`, or use `defaultValue` for an uncontrolled select. `hasNoInitialSelection` shows an empty selection until the user picks an option.
+Pass choices as `options`, each with a `value` and `text`. Control it with `value` and `onChange`, or use `defaultValue` for an uncontrolled select.
+
+### No initial selection
+
+`hasNoInitialSelection` shows an empty selection until the user picks an option. It adds an empty, selected, hidden first option.
 
 ### Adding content
 
-Use `prepend` and `append` to add text or elements before or after the select.
+Use `prepend` and `append` to add text or elements before or after the select. This creates an input group.
 
-### States and width
+### States
 
-`isInvalid` marks the select as invalid, `isLoading` shows a loading state and `compressed` makes it shorter. `fullWidth` fills the parent. It defaults to the `fullWidth` prop of `EuiForm`.
+`isInvalid` marks the select as invalid, `isLoading` shows a loading state, `disabled` disables it and `compressed` makes it shorter.
+
+### Width
+
+`fullWidth` fills the parent. It defaults to the `fullWidth` prop of `EuiForm`.
 
 ## Guidelines
 
-Wrap the select in `EuiFormRow` to add a label, help text and error text. `EuiFormRow` sets the `id` of its child.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the select with a label, help text and error text. `EuiFormRow` controls the `id` of its child to link it to the label and help text.
+:::
 
 When there is no visible label, set `aria-label`.
+
+### Labels
+
+Avoid long labels, but don't sacrifice clarity. If needed, put additional information in help text and tooltips.
+
+- Do: say what the field is in the label, and use help text for more. For example, the label "Version" with the help text "Use the `major.minor` format. You can use wildcards `*` to span over multiple versions."
+- Don't: put everything in the label, as in "Numeric version (e.g. `2.*`)". It is hard to scan.
+
+### Hint text
+
+Place hints and instructions outside the field so they are always visible. Keep the hint text short, two sentences at most. Use hint text to:
+
+- Explain why you are asking a certain question: "We will only email you if there is a problem with your order."
+- Give clarifying details on what to enter: "Enter the full 32-character ID."
+- Tell users where to find the information you are asking for: "Find the Elasticsearch cluster ID on the main administration page of your deployment."
+
+Help users decide by clarifying what goes in the field. Use complete sentences and ending punctuation.
 
 ## API
 

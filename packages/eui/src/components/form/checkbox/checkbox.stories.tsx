@@ -63,6 +63,51 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const IndeterminateParent: Story = {
+  render: function Render(_args: EuiCheckboxProps) {
+    const [checkedMap, setCheckedMap] = useState({
+      logs: true,
+      metrics: false,
+    });
+    const checkedCount = Object.values(checkedMap).filter(Boolean).length;
+    const total = Object.keys(checkedMap).length;
+
+    return (
+      <>
+        <EuiCheckbox
+          checked={checkedCount === total}
+          id="indeterminate-parent"
+          indeterminate={checkedCount > 0 && checkedCount < total}
+          label="Data to ship"
+          onChange={(event) =>
+            setCheckedMap({
+              logs: event.target.checked,
+              metrics: event.target.checked,
+            })
+          }
+        />
+        <EuiCheckbox
+          checked={checkedMap.logs}
+          id="indeterminate-logs"
+          label="Logs"
+          onChange={(event) =>
+            setCheckedMap({ ...checkedMap, logs: event.target.checked })
+          }
+        />
+        <EuiCheckbox
+          checked={checkedMap.metrics}
+          id="indeterminate-metrics"
+          label="Metrics"
+          onChange={(event) =>
+            setCheckedMap({ ...checkedMap, metrics: event.target.checked })
+          }
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 const StatefulCheckbox = ({ checked, onChange, ...rest }: EuiCheckboxProps) => {
   const [_checked, setChecked] = useState(checked);
 

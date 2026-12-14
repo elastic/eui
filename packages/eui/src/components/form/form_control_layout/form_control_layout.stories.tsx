@@ -150,6 +150,63 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationStates: Story = {
+  render: () => {
+    const field = (
+      props: { type?: string; readOnly?: boolean; id?: string } = {}
+    ) => (
+      <EuiFieldText
+        aria-label="Use aria labels when no actual label is in use"
+        controlOnly
+        {...props}
+      />
+    );
+
+    return (
+      <EuiFlexGroup gutterSize="l" responsive={false} wrap>
+        <EuiFormControlLayout icon="magnify">
+          {field({ type: 'search' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isLoading>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout clear={{ onClick: () => {} }}>
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isInvalid>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'stopFill', color: 'success', side: 'left' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          isLoading
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'bolt', side: 'right' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          prepend={<EuiFormPrepend inputId="docs-layout-label" label="Label" />}
+        >
+          {field({ id: 'docs-layout-label' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          append={<EuiFormAppend element="button" label="Button" />}
+          prepend={
+            <EuiFormPrepend inputId="docs-layout-read-only" label="Read only" />
+          }
+          readOnly
+        >
+          {field({ id: 'docs-layout-read-only', readOnly: true })}
+        </EuiFormControlLayout>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const IconShape: Story = {
   parameters: {
     controls: {

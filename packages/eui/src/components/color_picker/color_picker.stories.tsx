@@ -116,6 +116,72 @@ export const DocumentationEmptyValue: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationFormat: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+    const [color2, setColor2, errors2] = useColorPickerState('#D36086');
+    const [color3, setColor3, errors3] = useColorPickerState('211, 96, 134');
+
+    return (
+      <>
+        <EuiFormRow label="Auto format" isInvalid={!!errors} error={errors}>
+          <EuiColorPicker
+            color={color}
+            isInvalid={!!errors}
+            onChange={setColor}
+          />
+        </EuiFormRow>
+        <EuiFormRow label="Hex format" isInvalid={!!errors2} error={errors2}>
+          <EuiColorPicker
+            color={color2}
+            format="hex"
+            isInvalid={!!errors2}
+            onChange={setColor2}
+          />
+        </EuiFormRow>
+        <EuiFormRow label="RGB(a) format" isInvalid={!!errors3} error={errors3}>
+          <EuiColorPicker
+            color={color3}
+            format="rgba"
+            isInvalid={!!errors3}
+            onChange={setColor3}
+            showAlpha
+          />
+        </EuiFormRow>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationModes: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <>
+        <EuiFormRow label="Pick a swatch" isInvalid={!!errors} error={errors}>
+          <EuiColorPicker
+            color={color}
+            isInvalid={!!errors}
+            mode="swatch"
+            onChange={setColor}
+          />
+        </EuiFormRow>
+        <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+          <EuiColorPicker
+            color={color}
+            isInvalid={!!errors}
+            mode="picker"
+            onChange={setColor}
+          />
+        </EuiFormRow>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const InFormRow: Story = {
   name: 'In FormRow',
   parameters: {

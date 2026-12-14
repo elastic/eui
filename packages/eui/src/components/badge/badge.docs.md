@@ -12,19 +12,31 @@ docs_path: badge
 
 ## Types
 
-Set `color` to a named color or a hex value. Named colors are non-filled by default. Use `fill` for more intense colors. `fill` has no effect on hex colors.
+`EuiBadge` is the default badge. Related components cover other cases:
 
-For counts, use [notification badge](/docs/components/badge-notification/). For features that are not GA, use [beta badge](/docs/components/beta-badge/).
+- For the number of notifications, alerts or hidden selections, use [notification badge](/docs/components/badge-notification/).
+- For features that are not GA, use [beta badge](/docs/components/beta-badge/).
+- For several badges together, use [badge group](/docs/components/badge-group/).
 
 ## Usage
 
-### Icons
+### Color options
 
-Use `iconType` with `iconSide` to add an icon on the left (default) or right. Use `iconOnClick` with `iconOnClickAriaLabel` to make only the icon clickable, for example a remove action.
+Configure the color with `color` and the related `fill` prop. When `color` is a named color, `fill` decides whether the badge uses filled (more intense) or non-filled (less intense) colors. All badges are non-filled by default.
 
-### Clickable badges
+The named colors are `default`, `hollow`, `primary`, `accent`, `neutral`, `success`, `warning`, `risk` and `danger`. You can also pass a custom color as a hex, rgb(a) or hsv value. `fill` has no effect on custom colors.
 
-Use `onClick` with `onClickAriaLabel` to make the badge a button. Use `href` to render a link.
+### Disabled state
+
+`isDisabled` overrides `color`. Regardless of the assigned color, all badges use the same disabled styles.
+
+### Badge with icon
+
+Use `iconType` to add an icon. `iconSide` sets the side, `left` (default) or `right`. A badge can also have only an icon.
+
+### Badge with onClick events
+
+Badges can have an `onClick` on the badge itself, on the icon inside the badge, or on both. Use `onClick` with `onClickAriaLabel` for the badge, and `iconOnClick` with `iconOnClickAriaLabel` for the icon. The icon handler is useful when badges are part of other components, like a tag system with autocomplete that needs close events.
 
 :::{note} `onClick` with `iconOnClick`
 With both `onClick` and `iconOnClick`, `EuiBadge` avoids nested button tags by changing its contents. Props that are not explicit to `EuiBadge` always go on the main `button` tag, which may sit inside the outer tag.
@@ -34,21 +46,27 @@ The example below has both handlers.
 
 <!-- eui-story id="display-euibadge-euibadge--documentation-both-click-handlers" label="EuiBadge both click handlers" height="48" -->
 
-### Disabled state
+### Badge with href
 
-`isDisabled` overrides `color` and uses the same style for every color.
+Pass `href` to render the badge as an anchor. The anchor supports `target`, `iconType` with `iconOnClick`, and `isDisabled`.
 
-### Long text
+### Badge groups and truncation
 
-Badges set their text as the `title` attribute, so the full text shows when it is truncated.
+Badges, like buttons, are always a single line of text. The text does not wrap. It is truncated when the badge reaches the width of its parent.
 
-Wrap several badges in `EuiBadgeGroup` so they wrap and truncate correctly.
+Because of this, badges set their inner text as the `title` attribute, so the browser shows the full text in a default tooltip.
+
+Wrap multiple badges in `EuiBadgeGroup` for correct wrapping, truncation and spacing. See [badge group](/docs/components/badge-group/).
 
 ## Guidelines
 
-### Health status
+### Badge for health status
 
-Badges can show health status where many statuses repeat, for example in tables. Use `success` for healthy, `warning`, `danger` for critical and `default` for unknown.
+Badges can work as health status indicators where many statuses repeat, for example in tables. Use `success` for healthy, `warning` for warning, `danger` for critical and `default` for unknown.
+
+### Grouping
+
+Badges space themselves automatically when used repeatedly. It is best practice to wrap them in `EuiBadgeGroup` so they wrap properly when space is limited.
 
 ## API
 

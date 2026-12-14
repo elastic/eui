@@ -30,6 +30,7 @@ import {
   useUpdateEffect,
 } from '../../../services';
 import { EuiSpacer } from '../../spacer';
+import { EuiTitle } from '../../title';
 import { EuiFlexGroup } from '../../flex';
 import {
   EuiColorPaletteDisplay,
@@ -89,6 +90,42 @@ export const PaletteWithStops: Story = {
   args: {
     palette: paletteWithStops,
   },
+};
+
+export const DocumentationTypes: Story = {
+  render: function Render() {
+    return (
+      <>
+        <EuiTitle size="xxxs">
+          <h3>Fixed</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiColorPaletteDisplay type="fixed" palette={euiPaletteColorBlind()} />
+        <EuiSpacer />
+        <EuiTitle size="xxxs">
+          <h3>Gradient</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiColorPaletteDisplay
+          type="gradient"
+          palette={euiPaletteColorBlind()}
+        />
+        <EuiSpacer />
+        <EuiTitle size="xxxs">
+          <h3>Fixed with stops</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiColorPaletteDisplay type="fixed" palette={paletteWithStops} />
+        <EuiSpacer />
+        <EuiTitle size="xxxs">
+          <h3>Gradient with stops</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiColorPaletteDisplay type="gradient" palette={paletteWithStops} />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 /**

@@ -106,6 +106,21 @@ export const DocumentationGrow: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationNesting: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder={false} hasShadow>
+      Panel 1
+      <EuiPanel color="subdued">
+        Panel 2
+        <EuiPanel hasBorder hasShadow={false}>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 /* Verifying that borders are applied in correct order */
 export const OverlappingPanels: Story = {
   tags: ['vrt-only'],

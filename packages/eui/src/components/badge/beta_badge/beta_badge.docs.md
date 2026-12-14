@@ -12,19 +12,21 @@ docs_path: beta-badge
 
 ## Types
 
-There are two stages: technical preview and beta. The table under Guidelines lists the label and tooltip for each. Use `color` to set the look: `hollow` (default), `accent`, `subdued` or `warning`.
+There are two pre-GA stages: technical preview and beta (see [Choosing pre-GA badges](#choosing-pre-ga-badges)). A badge has a default form, with a label, and a short form, with an icon.
+
+Use `color` to set the look: `hollow` (default), `accent`, `subdued` or `warning`. In the examples, `hollow` and `accent` mark Beta and Technical preview, and `subdued` and `warning` mark a Deprecated feature.
 
 ## Usage
 
 ### Label and tooltip
 
-Set `label` to one word. Set `tooltipContent` to explain what the badge means.
+Set `label` to one word, such as "Beta" or "Lab". Set `tooltipContent` to explain the purpose of the badge.
 
 `title` sets the tooltip title or the `title` attribute. It defaults to `label`. `label` can be a `ReactNode` only when `title` or `tooltipContent` is set.
 
 ### Icons
 
-With `iconType`, the badge shows only the icon and the label becomes the title. Use an icon only on small components.
+With `iconType`, the badge shows only the icon and the label becomes the title. Use an icon only when attaching the beta badge to small components.
 
 ### Clickable badges
 
@@ -32,23 +34,29 @@ Set `href` or `onClick` to make the badge clickable.
 
 ### Size and alignment
 
-Set `size` to `s` or `m`. Use `alignment` to line the badge up next to titles.
+Set `size` to `s` or `m`. `alignment` sets the `vertical-align` CSS property (`baseline` by default, or `middle`). Use it to line the badge up next to titles.
 
 ### In other components
 
-`EuiCard` and `EuiKeyPadMenuItem` can render a beta badge through their beta badge props.
+You can use beta badges with `EuiCard` and `EuiKeyPadMenuItem`, which render one through their beta badge props.
 
 ## Guidelines
 
-Features do not need to go through every stage. A feature can start at Beta, or start at Technical preview and go straight to GA.
+Badges in the interface indicate upcoming features and product innovations that are available for testing. They set user expectations about the maturity, support and stability of a feature.
 
-| Stage | Technical preview | Beta |
-| --- | --- | --- |
-| Meaning | Experimental. May not be kept or may change fundamentally. | Nearing GA. Not expected to change fundamentally. |
-| Label | `TECHNICAL PREVIEW` | `BETA` |
-| Short label (navigation and contextual menus) | `flask` icon | `beta` icon |
-| Tooltip | `This functionality is experimental and not supported. It may change or be removed at any time.` | `This functionality is still under development and not ready for production usage.` |
-| User expectation | Unstable. Bugs and breaking changes are normal. | Fairly stable. Some bugs and refinements are possible. |
+### Choosing pre-GA badges
+
+When a feature becomes available before it is officially Generally Available (GA), mark it with a badge. A badge has a default form and a short form (with a simple icon). With both forms, a tooltip explains what the stage means for the feature, so users get the correct expectations.
+
+Features don't necessarily go through each stage. A feature can start at Beta, or start at Technical preview and be announced as GA next.
+
+| Stage | Technical preview | Beta | GA |
+| --- | --- | --- | --- |
+| Description | Experimental features that may not be kept or that may change fundamentally. | Features nearing GA that are not expected to fundamentally change for GA. | Features that are officially supported for production usage. |
+| Default label | `TECHNICAL PREVIEW` | `BETA` | N/A |
+| Short label (navigation and contextual menus) | `flask` icon | `beta` icon | N/A |
+| Tooltip | `This functionality is experimental and not supported. It may change or be removed at any time.` | `This functionality is still under development and not ready for production usage.` | N/A |
+| User expectations and perception | Unstable. For testing an innovation. Bugs and breaking changes are perceived as normal. | Fairly stable. For evaluating or testing an awaited feature. The feature is almost ready. There might be some bugs and UX or API refinements. | Production-ready. The feature is ready for production workloads. |
 
 ## API
 

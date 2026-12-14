@@ -6,47 +6,60 @@ docs_path: bottom-bar
 
 # Bottom bar
 
-`EuiBottomBar` affixes a dark bar, usually filled with buttons, to the bottom of the page. Use it for very long pages or complicated multi-page forms.
-
-<!-- eui-story id="layout-euibottombar--documentation" label="EuiBottomBar" height="79" width="768" controls="paddingSize" -->
-
-## Usage
-
-### Forms
-
-For forms, show the bar only when the form is in a savable state.
-
-### Position
-
-`position` sets how the bar is placed:
-
-- `fixed` (default): in a portal at the bottom of the window.
-- `sticky`: renders in place and sticks to the window edge as it nears.
-- `static`: normal DOM behavior.
-
-The example below scrolls a `sticky` bar inside a container.
-
-<!-- eui-story id="layout-euibottombar--documentation-sticky" label="EuiBottomBar nested" height="228" -->
-
-Adjust placement with `top`, `right`, `bottom` and `left`.
-
-### Space for content
-
-`affordForDisplacement` (default `true`) adds bottom padding equal to the bar height on `<body>`, so the bar does not cover content. Set it to `false` to reduce scrollbars, at the cost of overlapping content.
-
-With `affordForDisplacement` and `position="fixed"`, `--euiBottomBarOffset` is set globally. Use it to offset other fixed elements, for example `padding-bottom: var(--euiBottomBarOffset, 0)`. It updates on resize and is removed when the bar closes.
-
-### Padding
-
-`paddingSize` accepts `s`, `m` (default), `l` and `none`.
-
-### Page layout
+`EuiBottomBar` is a simple wrapper that does nothing but affix a dark bar, usually filled with buttons, to the bottom of the page. Use it when you have really long pages or complicated, multi-page forms.
 
 :::{tip}
 `EuiPageTemplate` offers a quick way to [apply a bottom bar to your page layouts](/docs/components/page-template/).
 :::
 
+<!-- eui-story id="layout-euibottombar--documentation" label="EuiBottomBar" height="79" width="768" controls="paddingSize" -->
+
+## Usage
+
+### Padding
+
+Like many other wrapper components, `EuiBottomBar` accepts a `paddingSize` prop. It can be set to `s`, `m` (default), `l` or `none`.
+
+### Positions
+
+Bottom bars default to a fixed position, in a portal at the bottom of the browser window. Use `position` to change this:
+
+- `fixed` (default): renders in a portal at the bottom of the window.
+- `sticky`: renders in place, but sticks to the window only as the window edge nears.
+- `static`: reverts to default DOM behavior.
+
+The example below scrolls a `sticky` bar inside a container.
+
+<!-- eui-story id="layout-euibottombar--documentation-sticky" label="EuiBottomBar nested" height="228" -->
+
+You can also apply a different set of positioning locations by adjusting the `top`, `right`, `bottom` and `left` props.
+
+### Displacement
+
+`affordForDisplacement` (default `true`) determines whether the component makes room for itself by adding bottom padding, equal to its own height, to the document `<body>` element. This keeps the bar from covering content.
+
+Setting it to `false` can be useful to minimize scrollbar visibility, but the bottom bar will then overlap body content.
+
+### Relative positioning
+
+When `affordForDisplacement` is enabled and the bottom bar is positioned as `fixed`, `EuiBottomBar` automatically sets a global CSS variable. Use it to position other fixed elements in your application relative to the bottom bar's height:
+
+- `--euiBottomBarOffset`: set when `affordForDisplacement={true}` and `position="fixed"`.
+
+The variable is updated automatically when the bottom bar resizes, and removed when the bottom bar is closed.
+
+```css
+.custom-fixed-footer {
+  /* Adjust footer position when bottom bar is visible */
+  padding-bottom: var(--euiBottomBarOffset, 0);
+}
+```
+
 ## Guidelines
+
+### Forms
+
+For forms, only show the bar when the form is in a savable state.
 
 ### Accessibility
 

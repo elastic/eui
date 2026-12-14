@@ -12,7 +12,13 @@ docs_path: horizontal-rule
 
 ## Usage
 
-`size` sets the width of the rule. `margin` sets the space before and after it. Margins collapse against the items that come before or after the rule, so the visible gap can be smaller than the value. The example below shows the collapsed gap.
+### Size
+
+`size` sets the width of the rule: `quarter`, `half` or `full` (default). Change the example's `size` control to compare them.
+
+### Margins
+
+`margin` sets the space added before and after the rule: `none`, `xs`, `s`, `m` (default), `l`, `xl` or `xxl`. Margins collapse against the items that come before or after the rule, so the visible gap can be smaller than the value. The example below shows the collapsed gap.
 
 <!-- eui-story id="layout-euihorizontalrule--documentation-collapsing-margins" label="EuiHorizontalRule collapsing margins" height="117" -->
 

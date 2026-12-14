@@ -14,19 +14,23 @@ docs_path: icon-tip
 
 ### Content and icon
 
-It accepts all `EuiToolTip` props, plus `type`, `size`, `color` and `iconProps` for the icon. Set `aria-label` to describe the icon, since it has no visible text.
+`EuiIconTip` accepts all the same props as `EuiToolTip`. For convenience, you can also set the optional icon `size`, `type` and `color`, and pass `iconProps` to the icon. Set `aria-label` to describe the icon, since it has no visible text.
 
 ### Aligning with text
 
-Use an `iconProps` position utility class, such as `eui-alignTop`, to align the icon with text. The example below shows both.
+Pass a position utility class, such as `eui-alignTop`, through `iconProps` to shift the icon for better alignment with text. The example below shows both.
 
 <!-- eui-story id="display-euiicontip--documentation-alignment" label="EuiIconTip alignment" height="120" -->
 
 ## Guidelines
 
-Show explanations inline when you can. Use an icon tip as a last resort.
+### Explanations
 
-Keep content to short, plain text. Use a [popover](/docs/components/popover/) for interactive content.
+When possible, show explanations inline in the UI. Hide them behind an `EuiIconTip` only as a last resort.
+
+### Content
+
+Keep content to short, plain text. Use a [popover](/docs/components/popover/) for interactive content. See the [tooltip accessibility requirements](/docs/components/tooltip/#accessibility-requirements).
 
 ## API
 

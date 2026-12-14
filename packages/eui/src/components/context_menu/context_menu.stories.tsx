@@ -14,7 +14,7 @@ import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { within } from '../../../.storybook/test';
 import { logicalCSS, useEuiScrollBar } from '../../global_styling';
 import { EuiPopover } from '../popover';
-import { EuiButton } from '../button';
+import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiIcon } from '../icon';
 import { EuiPanel } from '../panel';
 import { EuiSpacer } from '../spacer';
@@ -22,6 +22,8 @@ import { EuiText } from '../text';
 
 import { EuiContextMenu, EuiContextMenuProps } from './context_menu';
 import { EuiContextMenuPanelTitle } from './context_menu_panel_title';
+import { EuiContextMenuPanel } from './context_menu_panel';
+import { EuiContextMenuItem } from './context_menu_item';
 
 const meta: Meta<EuiContextMenuProps> = {
   title: 'Navigation/EuiContextMenu/EuiContextMenu',
@@ -383,6 +385,51 @@ export const DocumentationCustomContent: Story = {
         anchorPosition="downLeft"
       >
         <EuiContextMenu initialPanelId={0} panels={panels} />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SinglePanel: Story = {
+  render: function Render(_args: EuiContextMenuProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [rowSize, setRowSize] = useState(50);
+    const closePopover = () => setIsPopoverOpen(false);
+
+    const items = [10, 20, 50, 100].map((size) => (
+      <EuiContextMenuItem
+        key={size}
+        icon={size === rowSize ? 'check' : 'empty'}
+        aria-current={size === rowSize ? 'true' : undefined}
+        onClick={() => {
+          closePopover();
+          setRowSize(size);
+        }}
+      >
+        {size} rows
+      </EuiContextMenuItem>
+    ));
+
+    return (
+      <EuiPopover
+        aria-label="Rows per page"
+        button={
+          <EuiButtonEmpty
+            size="s"
+            iconType="chevronSingleDown"
+            iconSide="right"
+            onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+          >
+            Rows per page: {rowSize}
+          </EuiButtonEmpty>
+        }
+        isOpen={isPopoverOpen}
+        closePopover={closePopover}
+        panelPaddingSize="none"
+        anchorPosition="downLeft"
+      >
+        <EuiContextMenuPanel items={items} />
       </EuiPopover>
     );
   },

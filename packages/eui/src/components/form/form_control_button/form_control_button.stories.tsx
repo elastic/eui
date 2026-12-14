@@ -13,11 +13,14 @@ import {
   enableFunctionToggleControls,
   hideStorybookControls,
 } from '../../../../.storybook/utils';
+import { EuiBadge } from '../../badge';
 import { EuiFlexGroup } from '../../flex';
 import { EuiInputPopover } from '../../popover';
 import { EuiSelectable, type EuiSelectableOption } from '../../selectable';
 import { EuiSpacer } from '../../spacer';
+import { EuiForm } from '../form';
 import { EuiFormControlLayout } from '../form_control_layout';
+import { EuiFormRow } from '../form_row';
 import {
   EuiFormControlButton,
   EuiFormControlButtonProps,
@@ -110,6 +113,7 @@ export const DocumentationPopover: Story = {
               aria-expanded={isPopoverOpen}
               onClick={() => setIsPopoverOpen(!isPopoverOpen)}
               placeholder="Select moons"
+              role="combobox"
               value={selectedLabels}
             />
           }
@@ -127,6 +131,31 @@ export const DocumentationPopover: Story = {
       </EuiFormControlLayout>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationContent: Story = {
+  render: () => (
+    <EuiForm>
+      <EuiFormRow label="Placeholder only">
+        <EuiFormControlLayout isDropdown>
+          <EuiFormControlButton placeholder="Placeholder text" />
+        </EuiFormControlLayout>
+      </EuiFormRow>
+      <EuiFormRow label="Value only">
+        <EuiFormControlLayout isDropdown>
+          <EuiFormControlButton value="Button value" />
+        </EuiFormControlLayout>
+      </EuiFormRow>
+      <EuiFormRow label="Value with icon and additional content">
+        <EuiFormControlLayout isDropdown>
+          <EuiFormControlButton iconType="gear" value="Button value">
+            <EuiBadge>Active</EuiBadge>
+          </EuiFormControlButton>
+        </EuiFormControlLayout>
+      </EuiFormRow>
+    </EuiForm>
+  ),
   parameters: { vrt: { skip: true } },
 };
 

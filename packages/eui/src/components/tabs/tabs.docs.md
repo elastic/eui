@@ -18,33 +18,51 @@ Use `EuiTabs` when you control the content and state yourself, with `isSelected`
 
 ### Tabs and content
 
-`EuiTabs` needs `EuiTab` components as direct children. Use `prepend` and `append` on `EuiTab` to add content before and after the label.
+`EuiTabs` is a wrapper that needs `EuiTab` components as direct children. You control the displayed content and the current state with props on `EuiTab`, such as `isSelected` and `onClick`.
 
-### Size
+### Prepend and append
 
-Use the default (medium) `size` in most cases. Use `s` inside popovers or small containers. Use `l` for primary page navigation, such as in `EuiPageHeader`.
+Use `prepend` and `append` on `EuiTab` to add content before and after the label, such as an icon or a notification badge. This content is excluded from the tab's interactive effects. A tab can also be `disabled`.
 
-### Width and border
+<!-- eui-story id="navigation-euitabs-euitabs--tabs-with-icon-and-badge" label="EuiTabs prepend and append" height="68" -->
 
-Use `expand` to stretch tabs evenly across the width. `bottomBorder` is on by default. Set `bottomBorder={false}` when the container already has a border, such as a flyout header.
+### Tab sizes
+
+Use the default (medium) `size` in most cases. The small size (`s`) is best inside popovers or other small containers. Reserve the large size (`l`) for primary page navigation, such as inside `EuiPageHeader`.
+
+### Expand
+
+Set `expand` to stretch each tab evenly across the horizontal space. It works well with small tabs in a narrow container, such as a popover.
+
+### Bottom border
+
+`bottomBorder` separates the tab group from the content below and is on by default. Some components, such as flyouts, already provide a border that acts as the divider. In that case set `bottomBorder={false}`.
 
 ### Spacing
 
-Add a spacer between the tabs and the content, the same size as the surrounding padding.
+Add a spacer between the tabs and the content. Use the same size as the surrounding padding.
 
 ## Guidelines
 
-### Scope
+### Use tabs to organize in-page content
 
-Use tabs to organize in-page content. Each tab holds a segment of information for the current subject.
+Each tab should hold a segment of information relevant to the current subject. For more tips, see the Nielsen Norman Group article ["Tabs, Used Right"](https://www.nngroup.com/articles/tabs-used-right/).
 
-Don't use tabs to change global navigation. Breadcrumbs and main navigation should not change. Only the URL hash should change.
+### Do not use tabs to update global navigation
 
-### URL hash
+Tabs keep users on the same page, visually, and do not change the higher-level navigation, logically. Users stay at the same place in the application. Breadcrumbs and main navigation should not change. Only the URL hash should change.
 
-For primary page content, set `href` on `EuiTab` to change the URL hash. This keeps the selection in the browser history and works with the back button. When a page loads with a URL hash for a tab, show that tab by setting `isSelected` from it.
+### Sync the selected tab with the URL
 
-Don't set `href` when a page has more than one set of tabs, or for non-primary content.
+When a page loads with a URL hash for a tab, as set by the `href` prop, show that tab. Set `isSelected` from the hash. With [Tabbed content](/docs/components/tabbed-content/), use `selectedTab`.
+
+### Use `href` for primary page content
+
+For tabs that show primary page content, set `href` on `EuiTab` to change the URL hash. This keeps the selection in the browser history and makes it work with the back button.
+
+### Do not update the URL with multiple sets of tabs
+
+Do not set `href` when a page has more than one set of `EuiTabs`, or for non-primary content.
 
 ## API
 

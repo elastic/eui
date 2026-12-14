@@ -6,33 +6,29 @@ docs_path: skeleton-loading
 
 # Skeleton loading
 
-`EuiSkeletonLoading` is a light wrapper that flips between skeleton content and loaded content. It handles the loading accessibility for the whole group.
+`EuiSkeletonLoading` is a light wrapper around the [EuiSkeleton](/docs/components/skeleton/) components. It handles loading accessibility and flips between skeleton content and loaded content.
 
 <!-- eui-story id="display-euiskeletonloading-euiskeletonloading--documentation" label="EuiSkeletonLoading" height="136" controls="isLoading" -->
 
 ## Usage
 
-### Grouping skeletons
+### Combining multiple skeletons
 
-Use it when several skeletons load together. Toggling each skeleton on its own queues one screen reader announcement per skeleton.
+When you toggle several skeletons to their loaded state at the same time, each one queues its own screen reader announcement. This can be annoying for screen reader users.
 
-### Loading and loaded content
-
-Control one parent-level `isLoading`. Pass the skeletons as `loadingContent` and the real content as `loadedContent`. Skeletons inside `loadingContent` must not have their own `isLoading` or children.
+To avoid this, use `EuiSkeletonLoading` with one parent-level `isLoading`. Pass the skeletons as `loadingContent` and the real content as `loadedContent`. The `EuiSkeleton` children in `loadingContent` must not have their own `isLoading` prop or children.
 
 ## Guidelines
 
 ### Accessible names
 
 :::{accessibility}
-Set `contentAriaLabel` to describe what is loading. Screen readers read "Loading ..." and "Loaded ...".
+Set `contentAriaLabel` to describe what is loading. Screen readers read "Loading ..." and "Loaded ...". Without it, a page with several loading sections announces unhelpful messages.
 :::
 
 ### Announcements
 
-The default is `announceLoadedStatus` on and `announceLoadingStatus` off, for a page that starts as loading.
-
-If content switches back to loading, set `announceLoadingStatus` to `true`. Set `announceLoadedStatus` to `false` to skip the loaded message. `ariaLiveProps` passes any `EuiScreenReaderLive` props to the announcement region.
+The default is `announceLoadedStatus` on and `announceLoadingStatus` off, for a page that starts as loading. To change this, see [customizing screen reader announcements](/docs/components/skeleton/) on the skeleton page. The same props, `announceLoadingStatus`, `announceLoadedStatus` and `ariaLiveProps`, work here.
 
 ## API
 

@@ -16,25 +16,23 @@ docs_path: switch
 
 Control it with `checked` and `onChange`.
 
-### Labels
-
-Always pass a `label`. It enlarges the clickable area and screen readers read it on focus. Hide the visible label with `showLabel={false}` when another element describes the switch, for example `EuiFormRow`. `label` must then be a string.
-
 ### Size
 
 Use `compressed` for a smaller switch.
 
-## Guidelines
+### Labels
 
-### Label text
+Always pass a `label`. It gives a larger clickable area and screen readers read it when the switch has focus.
 
-Keep the label static and action-oriented. Describe the setting, for example "Malware protection". Avoid starting with "If true" or "If enabled".
+### Hidden label
 
-If the label starts with a verb ("Use A", "Show B"), add help text with more detail. Do not use only a verb, such as "Enable".
+When the switch is described another way, for example by an `EuiFormRow` label, hide the visible label with `showLabel={false}`. `label` must then be a string. It is still used as the accessible name.
 
-### Showing the state
+<!-- eui-story id="forms-euiswitch--documentation-hidden-label" label="EuiSwitch hidden label" height="45" -->
 
-Do not change the label to match the current state. If the label shows the state, such as "on" or "off", the example below uses `EuiFormRow` to describe the switch.
+### Showing the state in the label
+
+You can also use the label to describe the state, for example "on" and "off", next to a form row label that names the setting.
 
 :::{accessibility} Accessibility requirement
 When providing the state as the label, you'll need to provide an `aria-describedby` with the label's `id` to associate it with the switch.
@@ -42,10 +40,21 @@ When providing the state as the label, you'll need to provide an `aria-described
 
 <!-- eui-story id="forms-euiswitch--documentation-state-label" label="EuiSwitch state label" height="45" -->
 
+## Guidelines
 
-### Lists
+### Labels
 
-In a list of created items, use the past tense, for example a table column named "Enabled".
+The label should be static, action-oriented and describe the feature. Describe the setting, for example "Malware protection". Avoid verbs that are less conversational, such as "enable", unless they are your only option.
+
+Do not start with statements such as "If true" or "If enabled".
+
+If the label starts with a verb ("Use A", "Show B"), add help text with more detail, for example with `EuiFormRow` and its `helpText`. Do not use only a verb, such as "Enable". Generic verbs alone make options unclear.
+
+### Past tense
+
+Use past tense only when labelling a list of previously created items, like in a table header. For example, a column of switches named "Enabled".
+
+Do not change the label to represent the current state of the switch, for example "Log enabled".
 
 ## API
 

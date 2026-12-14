@@ -89,6 +89,19 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const DocumentationPlugins: Story = {
+  render: function Render() {
+    return (
+      <EuiMarkdownFormat>
+        {
+          'Emojis: :smile:\n\nTooltips: !{tooltip[like this](Helpful tooltip content)}\n\nCheckboxes:\n\n- [ ] Empty\n- [x] Filled'
+        }
+      </EuiMarkdownFormat>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const DocumentationLinks: Story = {
   render: function Render() {
     return (

@@ -6,39 +6,74 @@ docs_path: context-menu
 
 # Context menu
 
-`EuiContextMenu` is a nested menu for navigating complex trees. Use `EuiContextMenuPanel` for a simple menu with no nesting and no title.
+`EuiContextMenu` is a nested menu system for navigating complicated trees. It lives inside an `EuiPopover`, which can wrap any component, such as a button.
 
 <!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation" label="EuiContextMenu" height="320" -->
+
+## Types
+
+- `EuiContextMenu` builds a menu from a `panels` array. Panels can nest and can hold custom content.
+- `EuiContextMenuPanel` is a single panel. Use it for a simple menu with no nesting and no title.
+- `EuiContextMenuItem` is one item in a panel. `EuiContextMenu` creates items from the `items` of each panel. Use it directly as a child of `EuiContextMenuPanel`.
 
 ## Usage
 
 ### Nested panels
 
-Give each panel an `id` in `panels`, and set `initialPanelId` to the panel to show first. Open a nested panel with an item that sets `panel` to that panel's `id`.
+Give each panel an `id` in `panels`, and set `initialPanelId` to the panel to show first. Open a nested panel with an item that sets `panel` to that panel's `id`. Give a panel a `title` to show a header that also takes the user back to the previous panel.
 
-### Custom content
+Set `initialFocusedItemIndex` on a panel to choose which item gets focus when the panel opens. Use `onPanelChange` to react to every panel change.
 
-Use `content` instead of `items` to show custom content in a panel. Set `width` to control the panel width. You can also pass React elements as children to `EuiContextMenuPanel`. To change how an item looks, use `renderItem`.
+### Item options
 
-The example below shows a panel with custom content.
+Items in a panel support these options:
 
-<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation-custom-content" label="EuiContextMenu custom content" height="340" -->
+- `onClick` runs a handler.
+- `href` (with `target` and `rel`) turns the item into a link. `target="_blank"` also shows an external link icon.
+- `icon` takes an icon type, an app icon type or an `EuiIcon` element, which lets you customize its size and color.
+- `toolTipContent` adds a tooltip. Pass `toolTipProps` to configure the underlying `EuiToolTip`.
+- `disabled` disables the item. Pair it with a tooltip to explain why.
+- `panel` opens a nested panel.
 
-### Separators
+### Single panel
 
-Set `{ isSeparator: true }` on an item to add a separator. Other props on that item are passed to `EuiHorizontalRule`.
+Use `EuiContextMenuPanel` for simple, non-nested menus. Pass `EuiContextMenuItem` elements as `items`. The example below is a pagination menu with no nesting and no title.
+
+:::{accessibility}
+Set `aria-current="true"` on the selected item. It tells screen readers which item is selected.
+:::
+
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--single-panel" label="EuiContextMenuPanel" height="320" -->
 
 ### Scrolling
 
-Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the items scroll. The title and any content outside the scroll area stay fixed.
+Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the panel scrollable. The title and any content outside the scroll area stay fixed. The items scroll.
+
+### Custom elements
+
+When you have custom content instead of a list of options, pass React elements as children of `EuiContextMenuPanel`. You can mix `EuiContextMenuItem` elements, an `EuiHorizontalRule` and other components, such as an `EuiSelectable` in an `EuiPanel`.
+
+### Panels with mixed items and content
+
+#### Custom panels
+
+Pass React elements to a panel's `content` instead of `items`. The panel shows your content without changes.
+
+If the contents of your panels have different widths, or a panel needs a specific width, set `width` on that panel in the panel tree. It takes a number of pixels.
+
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation-custom-content" label="EuiContextMenu custom content" height="340" -->
+
+#### Custom items
+
+Set `{ isSeparator: true }` on an item to add a separator line. The other properties of that item go to an `EuiHorizontalRule`.
+
+To render an item completely your own way, use `renderItem`. It takes a component or any function that returns a JSX node.
 
 ## Guidelines
 
-Place the menu in an `EuiPopover`.
+### Place the menu in a popover
 
-:::{accessibility}
-Set `aria-current="true"` on the selected item in `EuiContextMenuPanel`. It tells screen readers which item is selected.
-:::
+Wrap the menu in an `EuiPopover` and set `panelPaddingSize="none"` on the popover, so the menu fills it edge to edge.
 
 ## API
 

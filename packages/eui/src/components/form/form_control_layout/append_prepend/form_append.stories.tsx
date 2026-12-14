@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -15,7 +15,10 @@ import {
 } from '../../../../../.storybook/utils';
 
 import { EuiFieldText } from '../../field_text';
+import { EuiSpacer } from '../../../spacer';
 import { EuiNotificationBadge } from '../../../badge';
+import { EuiPopover } from '../../../popover';
+import { EuiToolTip } from '../../../tool_tip';
 import { EuiFormAppend, type EuiFormAppendProps } from './form_append_prepend';
 
 const meta: Meta<EuiFormAppendProps> = {
@@ -89,5 +92,52 @@ export const Documentation: Story = {
       placeholder="Text field"
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationWrapped: Story = {
+  render: function Render() {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+    return (
+      <>
+        <EuiFieldText
+          append={
+            <EuiToolTip content="Tooltip content">
+              <EuiFormAppend
+                element="button"
+                label="Tooltip"
+                onClick={() => {}}
+              />
+            </EuiToolTip>
+          }
+          aria-label="Field with a tooltip"
+          placeholder="Text field"
+        />
+        <EuiSpacer />
+        <EuiFieldText
+          append={
+            <EuiPopover
+              aria-label="Popover example"
+              button={
+                <EuiFormAppend
+                  element="button"
+                  iconRight="chevronSingleDown"
+                  label="Popover"
+                  onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+                />
+              }
+              closePopover={() => setIsPopoverOpen(false)}
+              isOpen={isPopoverOpen}
+            >
+              Popover content
+            </EuiPopover>
+          }
+          aria-label="Field with a popover"
+          placeholder="Text field"
+        />
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

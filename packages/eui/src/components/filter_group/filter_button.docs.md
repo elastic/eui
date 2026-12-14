@@ -12,29 +12,35 @@ docs_path: filter-button
 
 ## Usage
 
-### Active state
+### Active filters
 
-Set `hasActiveFilters` when the filter is active. Use `numFilters` for the total number of filters and `numActiveFilters` for the active ones. `numActiveFilters` takes an integer. Pass a percentage string only when the UX needs it.
+Set `hasActiveFilters` to `true` when the filter is active, to visually indicate it.
 
-### Toggles and popover triggers
+### Indicating number of filters
 
-Use `isToggle` to render a toggle button instead of a regular button. Set `isSelected` to show the selected state.
+Use `numFilters` for the total number of filters available. It shows a subdued notification badge. Use `numActiveFilters` for the number of currently active filters. It shows a bright notification badge. Pass `hasActiveFilters` to visually indicate that there are active filters.
+
+`numActiveFilters` takes an integer. In special cases, pass a percentage as a string if the UX justifies it.
+
+### Toggle buttons
+
+Use `isToggle` to change the visual and functional type of the rendered button from a regular button to a toggle button. Set `isSelected` to show the selected state.
 
 Without `isToggle`, `isSelected` marks a trigger button, such as a chevron that opens a popover, as expanded.
 
 ### Grouping
 
-Use `withNext` to remove the border between this button and the next one. This groups similar or opposite filters.
+Add `withNext` to remove the border between this button and the next one. This visually groups similar or opposite style filters.
 
-### Long lists
+### Multi-select
 
-For a long list of filters, wrap the button in an `EuiPopover` and show a searchable `EuiSelectable`. The example below does this.
+For a long list of grouped filters, wrap the button in an `EuiPopover` and pass the items to a searchable `EuiSelectable`.
 
 <!-- eui-story id="forms-euifilterbutton--documentation-long-list" label="EuiFilterButton long list" height="320" -->
 
-### Sizing
+### Layout
 
-In a full-width `EuiFilterGroup`, buttons grow. Set `grow={false}` to stop that.
+In a full-width `EuiFilterGroup`, each button grows to fill the space. Set `grow={false}` if you do not want a button to grow.
 
 ## API
 

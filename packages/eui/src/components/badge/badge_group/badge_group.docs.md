@@ -14,11 +14,13 @@ docs_path: badge-group
 
 ### Spacing
 
-Use `gutterSize` to set the space between badges.
+Use `gutterSize` to set the space between badges: `none`, `xs` (default) or `s`.
 
 ### Wrapping and truncation
 
-Each badge stays on one line. Text that is wider than the parent is truncated, and the full text shows in the `title` attribute. The example below shows truncation in a narrow container.
+Badges space themselves automatically when used repeatedly, but it is best practice to wrap them in `EuiBadgeGroup`. It makes them wrap properly when space is limited.
+
+Each badge stays on a single line. Text that is wider than the parent is truncated, and badges set their inner text as the `title` attribute so the browser shows the full text. This works for plain badges, badges with icons, and badges with `onClick` or `iconOnClick`. The example below shows truncation in a narrow container.
 
 <!-- eui-story id="display-euibadge-euibadgegroup--documentation-truncation" label="EuiBadgeGroup truncation" height="112" -->
 

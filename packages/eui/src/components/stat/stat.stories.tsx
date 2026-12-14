@@ -9,6 +9,10 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiIcon } from '../icon';
+import { EuiPanel } from '../panel';
+import { EuiTextColor } from '../text';
 import { TITLE_SIZES } from '../title/title';
 
 import { ALIGNMENTS, EuiStat, EuiStatProps } from './stat';
@@ -57,6 +61,30 @@ export const Documentation: Story = {
       title="7,600 mm"
       titleSize={titleSize}
     />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationTrend: Story = {
+  render: (_args: EuiStatProps) => (
+    <EuiPanel hasBorder>
+      <EuiFlexGroup responsive={false}>
+        <EuiFlexItem>
+          <EuiStat description="Successes" title="22,550" titleColor="success">
+            <EuiTextColor color="success">
+              <EuiIcon type="sortUp" aria-hidden={true} /> 27,83%
+            </EuiTextColor>
+          </EuiStat>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiStat description="Errors" title="1,554" titleColor="danger">
+            <EuiTextColor color="danger">
+              <EuiIcon type="sortDown" aria-hidden={true} /> 66,55%
+            </EuiTextColor>
+          </EuiStat>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    </EuiPanel>
   ),
   parameters: { vrt: { skip: true } },
 };

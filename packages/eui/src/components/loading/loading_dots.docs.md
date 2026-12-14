@@ -28,7 +28,9 @@ Set `isIndeterminate` to show only the animated dot grid, with no settled state.
 
 Set `dotsDuration` to change how long the grid stays up on each loop.
 
-## Accessibility
+## Guidelines
+
+### Accessibility
 
 While loading, the loader has the `progressbar` role. Screen readers hear when it finishes.
 

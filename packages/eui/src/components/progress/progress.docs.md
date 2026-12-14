@@ -12,30 +12,46 @@ docs_path: progress
 
 ## Types
 
-Without `max` and `value`, the bar is indeterminate and renders as a single `div`. Use it when you do not know how long the task takes.
+### Indeterminate
+
+By default, `EuiProgress` is in an indeterminate loading state and renders as a single `div`, until you set `max` and `value`. Use it when you do not know how long the task takes.
 
 <!-- eui-story id="display-euiprogress--documentation-indeterminate" label="EuiProgress nested" height="36" -->
 
-With `max` and `value`, the bar is determinate and renders an HTML5 `progress` tag. Use it when you know how far the task has come.
+### Determinate
+
+Once `max` and `value` are set, the bar is determinate and renders an HTML5 `progress` tag. Use it when you know how far the task has come.
 
 ## Usage
 
-### Size and color
+### Sizes
 
-`size` sets the bar height. `color` takes a basic color, a `vis` color, or any valid color string.
+`size` sets the vertical height of both determinate and indeterminate bars: `xs`, `s`, `m` or `l`. The bar always stretches to 100% of the width of its container.
 
-### Labels
+### Colors
 
-Use `label` and `valueText` to show the data of each bar. `valueText` renders in a high contrast version of the color. Pass `valueText={true}` to add a % sign, or pass a node for custom text.
+`color` accepts any basic color (`primary`, `success`, `warning`, `danger`, `subdued`, `accent`, `accentSecondary`) or a visualization palette color (`vis0` through `vis9`). To learn more about color usage, see the [Colors](/docs/getting-started/theming/tokens/colors/) page.
+
+You can also pass any valid CSS color string, like a hex value or a named color. Each `valueText` renders in a high contrast version of the color.
+
+### Progress for charts
+
+A determinate bar works as a simple bar chart. Use `label` and `valueText` to show the data for each bar.
+
+<!-- eui-story id="display-euiprogress--documentation-chart" label="EuiProgress nested" height="104" -->
+
+`valueText={true}` adds a % sign next to the `value`. To show custom text, pass a node as `valueText` instead.
 
 ### Position
 
-`position="fixed"` or `"absolute"` removes the base bar background. For `absolute`, the parent needs `position: relative`.
+`position` can align the bar to be `fixed` or `absolute`. With both, the background color of the base bar is dropped, because the wrapping element already sets the width. For `absolute`, the wrapping element needs `position: relative`.
 
 ## Guidelines
 
+### Progress bars over fixed headers
+
 :::{warning} Progress bars over fixed headers
-Using the `fixed` position may hide **EuiProgress** behind another fixed element with a higher `z-index`, such as **EuiHeader**. Wrap it in **EuiPortal** to avoid this.
+Using the `fixed` position may hide `EuiProgress` behind another fixed element when its parent wrapper has a lower `z-index`, such as `EuiHeader`. In that case, wrap `EuiProgress` in an `EuiPortal`.
 :::
 
 ## API

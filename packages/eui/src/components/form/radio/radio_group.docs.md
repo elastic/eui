@@ -10,6 +10,10 @@ docs_path: radio-group
 
 <!-- eui-story id="forms-euiradiogroup--documentation" label="EuiRadioGroup" height="132" controls="compressed,disabled" -->
 
+## Types
+
+`EuiRadioGroup` generates the radios from an array of `options`. To build one radio yourself, use [radio](/docs/components/radio/). Radios suit a short list of options. For longer lists, use a [dropdown selection component](/docs/patterns/selection-controls/).
+
 ## Usage
 
 ### Options and selection
@@ -18,7 +22,7 @@ Pass `options`, each with an `id` and a `label`. Pass one `name` to define the g
 
 ### Legend
 
-Add a `legend` when the option labels don't describe the group on their own.
+When the labels of the individual radios don't describe the group on their own, pass a `legend`.
 
 ### Spacing and disabled options
 
@@ -26,15 +30,44 @@ Use `compressed` to tighten the spacing between rows. `disabled` applies to all 
 
 ## Guidelines
 
-### Option labels
+### Labels
 
-Keep labels to one or two descriptive words so users can scan them. Don't repeat the same words in every label. Use positive, active wording. Avoid negatives like "Do not include logs". Use sentence case.
+Make labels succinct, short and descriptive, so users can scan the options.
 
-Use one label structure in a group: all fragments or all sentences. Start all with a verb, a noun or a number. Don't end labels with punctuation. A question mark is fine if it adds clarity.
+#### Short labels
 
-### Legend
+Use one or two descriptive words. Don't repeat the same words in every label, because that makes the labels hard to scan.
 
-Make the legend a noun that describes the choice, like "Data to ship". Don't repeat the options or phrase it as an instruction.
+- Do: "Canceled", "In progress", "On hold", "Resolved".
+- Don't: "Case is canceled", "Case is in progress", "Case is on hold", "Case is resolved".
+
+#### Positive and active wording
+
+Tell users what happens when the option is selected. Don't use negatives, which are unnatural and confusing.
+
+- Do: "Use logs", "Use metrics".
+- Don't: "Do not include logs", "Do not include metrics".
+
+#### Sentence case
+
+Capitalize the first word only. Sentence case is easier to read, and title case can feel more cluttered.
+
+- Do: "Read access", "Write access".
+- Don't: "Read Access", "Write Access".
+
+#### Consistent structure
+
+Use the same label structure for all options in a group.
+
+- Use sentences only or fragments only. Don't mix them, like "Use Logs" with "Metric".
+- Start all labels with a verb, all with a noun, or all with a number, like "1 zone", "2 zones", "3 zones".
+- Don't use ending punctuation, like "2 zones.". Question marks can be used if they add clarity.
+
+### Legends
+
+For groups of options, add a legend that gives meaning to the options. The legend appears like a title.
+
+Use a noun that describes the choice to make, like "Data to ship" for the options "Logs" and "Metrics". Don't repeat the choices or use the title as an instruction.
 
 ## API
 

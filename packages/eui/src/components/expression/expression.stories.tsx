@@ -70,6 +70,33 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const ColumnGroup: Story = {
+  render: () => (
+    <>
+      <EuiExpression
+        description="indices"
+        descriptionWidth="30%"
+        display="columns"
+        value=".kibana_task_manager, kibana_sample_data_ecommerce"
+      />
+      <EuiExpression
+        description="when"
+        descriptionWidth="30%"
+        display="columns"
+        value="count()"
+      />
+      <EuiExpression
+        description="except"
+        descriptionWidth="30%"
+        display="columns"
+        isInvalid
+        value="kibana_sample_data_ky_counties"
+      />
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
 export const DocumentationWithPopover: Story = {
   render: function Render(_args: EuiExpressionProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);

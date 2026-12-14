@@ -12,17 +12,29 @@ docs_path: field-password
 
 ## Types
 
-`type` sets how the input hides text: `password` (default) always hides it. `text` always shows it. `dual` adds a toggle so users can show or hide it. For plain text, use [field text](/docs/components/field-text/).
+`EuiFieldPassword` renders a basic HTML `<input type="password">` element, where the content is obfuscated. When users type in the field, the characters show as asterisks.
+
+`type` sets how the input hides text:
+
+- `password` (default) always hides it.
+- `text` always shows it, for manual handling of obfuscation.
+- `dual` adds a toggle so users can show or hide it.
+
+For plain text, use [field text](/docs/components/field-text/).
 
 ## Usage
 
 ### Labels and help text
 
-Wrap it in `EuiFormRow` for a label, help text and error text. `EuiFormRow` sets the `id` of its child. With no visible label, set `aria-label`.
+:::{tip} Wrap your form controls in a form row
+Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a label, help text and error text. `EuiFormRow` controls the `id` of its wrapped child to link them.
+:::
 
-### Show and hide toggle
+With no visible label, set `aria-label` on the field.
 
-Set `type="dual"` to let users toggle between showing and hiding the password. This is easier to use and more accessible. Use `dualToggleProps` to customize the toggle button.
+### Showing passwords
+
+Let users switch between showing and obfuscating the password with `type="dual"`. This makes the experience more user-friendly and accessible. The toggle is an icon button added as the first `append` element. Use `dualToggleProps` to customize it, as it extends `EuiButtonIcon`.
 
 ### Attached content
 
@@ -34,9 +46,7 @@ Use `isInvalid` for error styles, `fullWidth` to fill the container and `compres
 
 ## Guidelines
 
-Keep labels short and clear. Put extra detail in help text, outside the field.
-
-Use `placeholder` in addition to the label, not as a replacement.
+Labels, hint text and placeholder text follow the same rules as [field text](/docs/components/field-text/).
 
 ## API
 

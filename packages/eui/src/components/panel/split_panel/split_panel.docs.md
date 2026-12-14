@@ -12,13 +12,15 @@ docs_path: split-panel
 
 ## Types
 
+`EuiSplitPanel` is a namespaced component. Use `EuiSplitPanel.Outer` for the container and `EuiSplitPanel.Inner` for each part.
+
 `direction` sets the layout. `column` (default) stacks the inner panels on top of each other. `row` puts them side by side.
 
 ## Usage
 
 ### Props
 
-`Outer` and `Inner` accept the same props as `EuiPanel`, except a few that would break the layout. `Outer` has no `paddingSize`.
+`Outer` and `Inner` accept the same props as [`EuiPanel`](/docs/components/panel/), except a few that would break the visual layout. `Outer` has no `paddingSize`.
 
 ### Responsive row
 
@@ -26,7 +28,9 @@ A `row` stacks on small screens. Pass breakpoint names, such as `['xs', 's']`, t
 
 ### Sizing and color
 
-Panels grow to fill the space. Set `grow={false}` on `Outer` or on an `Inner` to stop that. Use `color` on `Inner` to shade one part, for example `subdued`.
+`Outer` does not grow by default. Set `grow` on it to fill the height of its `EuiFlexItem`. `Inner` panels grow to share the space of the outer panel. Set `grow={false}` on an `Inner` to size it to its content. Use `color` on `Inner` to shade one part, for example `subdued`.
+
+<!-- eui-story id="layout-euisplitpanel--documentation-grow" label="EuiSplitPanel nested" height="175" -->
 
 ## API
 

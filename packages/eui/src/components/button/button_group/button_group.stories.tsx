@@ -11,9 +11,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { disableStorybookControls } from '../../../../.storybook/utils';
 
 import { VRT_SELECTORS } from '../../../../.storybook/vrt';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiSpacer } from '../../spacer';
+import { EuiToolTip } from '../../tool_tip';
 import { EuiButton } from '../button';
 import { EuiButtonEmpty } from '../button_empty';
+import { EuiButtonIcon } from '../button_icon';
 import {
   EuiButtonGroup,
   BUTTON_GROUP_GUTTER_SIZES,
@@ -161,6 +164,58 @@ export const DocumentationSelection: StoryObj<EuiButtonGroupChildrenProps> = {
         <EuiButton id="list">List</EuiButton>
         <EuiButton id="table">Table</EuiButton>
       </EuiButtonGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSegmented: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: (_args: EuiButtonGroupChildrenProps) => (
+    <EuiFlexGroup alignItems="flexStart" gutterSize="l" responsive={false}>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup legend="Row actions" showDividers variant="segmented">
+          <EuiButton>Delete</EuiButton>
+          <EuiButton>Rename</EuiButton>
+          <EuiButton>Duplicate</EuiButton>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup
+          layout="vertical"
+          legend="Zoom"
+          showDividers
+          variant="segmented"
+        >
+          <EuiToolTip content="Zoom in" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom in" iconType="plusCircle" />
+          </EuiToolTip>
+          <EuiToolTip content="Zoom out" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom out" iconType="minusCircle" />
+          </EuiToolTip>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationCompressed: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        buttonSize="compressed"
+        idSelected={idSelected}
+        isFullWidth
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', label: 'List' },
+          { id: 'grid', label: 'Grid' },
+          { id: 'table', label: 'Table' },
+        ]}
+      />
     );
   },
   parameters: { vrt: { skip: true } },

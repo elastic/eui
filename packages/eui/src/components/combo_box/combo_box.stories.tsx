@@ -27,6 +27,7 @@ import { EuiCode } from '../code';
 import { EuiCopy } from '../copy';
 import { EuiFlexItem } from '../flex';
 import { EuiFormAppend, EuiFormRow, EuiRange } from '../form';
+import { EuiIcon } from '../icon';
 import { EuiLink } from '../link';
 
 import { EuiComboBoxOptionMatcher, EuiComboBoxOptionOption } from './types';
@@ -301,6 +302,63 @@ export const DocumentationGroups: Story = {
         options={options}
         selectedOptions={selectedOptions}
         onChange={setSelectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSingleSelection: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([{ label: 'Titan' }]);
+    const options = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Choose a moon"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+        singleSelection={{ asPlainText: true }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationOptions: Story = {
+  render: function Render() {
+    const options = [
+      {
+        label: 'Titan',
+        prepend: <EuiIcon size="s" type="bell" aria-hidden={true} />,
+        toolTipContent: 'The largest moon of Saturn',
+      },
+      {
+        label: 'Enceladus',
+        append: <EuiIcon size="s" type="bolt" aria-hidden={true} />,
+        color: '#6092C0',
+      },
+      { label: 'Mimas', color: 'accent' },
+      { label: 'Dione is disabled', disabled: true },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([options[0], options[1]]);
+
+    return (
+      <EuiComboBox
+        aria-label="Moons with extra content"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
       />
     );
   },

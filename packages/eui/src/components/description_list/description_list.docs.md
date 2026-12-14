@@ -12,25 +12,49 @@ docs_path: description-list
 
 ## Types
 
-`row` (default) and `column` set how each title and description is laid out. `inline` is a compact, blob-like list, for example for JSON content. `responsiveColumn` uses columns on large screens and returns to rows on small ones.
+### Row
+
+`row` is the default. Each title is followed by its description, stacked vertically.
+
+### Column
+
+`column` shows titles and descriptions in two columns. Set `columnWidths`, `columnGutterSize` and `rowGutterSize` to adjust the layout (see [Column widths](#column-widths) and [Spacing](#spacing)).
+
+### Responsive column
+
+`responsiveColumn` uses the column layout on large screens and returns to rows on small screens.
+
+### Inline
+
+`inline` is a compact, blob-like list, for example for JSON content. Inline lists are smaller than other types because of their compact nature.
 
 ## Usage
 
 ### Items
 
-Pass `listItems` as `{ title, description }` objects, or nest `EuiDescriptionListTitle` and `EuiDescriptionListDescription` as children. To add a `className` or other props to the items from `listItems`, use `titleProps` and `descriptionProps`.
+Pass `listItems` as `{ title, description }` objects, or nest `EuiDescriptionListTitle` and `EuiDescriptionListDescription` as children to build the list by hand.
+
+### Reverse style
+
+Set `textStyle="reverse"` to swap the text styles of the title and description, so the description is more prominent. It works best for key/value content. It does nothing on `inline` lists.
 
 ### Column widths
 
-Set `columnWidths` for `column` lists. Strings are CSS widths, such as `['100px', '200px']`. Numbers are a ratio, so `[1, 3]` gives the description 3x the title width.
+`columnWidths` applies to `column` and `responsiveColumn` lists. The first value is the title column and the second is the description column.
 
-### Text style
+Strings are CSS widths, such as `['100px', '200px']`. Numbers are a ratio, so `[1, 3]` gives the title 25% and the description 75% of the width. Strings also accept [CSS grid special units, sizing, keywords and sizing functions](https://css-tricks.com/snippets/css/complete-guide-grid/#aa-special-units-functions).
 
-Set `textStyle="reverse"` to make the description more prominent. It works best for key/value content and does nothing on `inline` lists.
+### Spacing
 
-### Spacing and alignment
+`rowGutterSize` sets the vertical spacing between items and does not affect `inline` lists. `columnGutterSize` sets the horizontal space between the title and the description and does not affect `inline` or `row` lists.
 
-Use `align` and `compressed` with `column` and `inline` types. `rowGutterSize` sets vertical spacing and does not affect `inline` lists. `columnGutterSize` sets the space between title and description and does not affect `inline` or `row` lists.
+### Alignment and compression
+
+`compressed` works with every `type` and reduces the text size. `align` is meant for `column` and `inline` lists.
+
+### Passing className
+
+To add a `className` or other props to the items created from `listItems`, use `titleProps` and `descriptionProps`.
 
 ## API
 

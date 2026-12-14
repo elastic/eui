@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import { EuiButton } from '../../button';
+import { EuiIcon } from '../../icon';
 import { EuiPageHeader, EuiPageHeaderProps } from '../page_header';
 
 const meta: Meta<EuiPageHeaderProps> = {
@@ -108,6 +109,32 @@ export const DocumentationTabs: Story = {
       <EuiPageHeader
         description="Describes the selected tab."
         tabs={[{ label: 'Tab 1', isSelected: true }, { label: 'Tab 2' }]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationBreadcrumbs: Story = {
+  render: function Render() {
+    return (
+      <EuiPageHeader
+        breadcrumbs={[
+          {
+            text: (
+              <>
+                <EuiIcon size="s" type="chevronSingleLeft" aria-hidden={true} />{' '}
+                Return
+              </>
+            ),
+            color: 'primary',
+            'aria-current': false,
+            href: '#',
+            onClick: (e) => e.preventDefault(),
+          },
+        ]}
+        description="Describes the current page."
+        pageTitle="Page title"
       />
     );
   },

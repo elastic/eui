@@ -6,13 +6,16 @@ docs_path: button-group
 
 # Button group
 
-`EuiButtonGroup` groups related buttons in a row. Use it for related actions or for radio-like and checkbox-like toggles.
+`EuiButtonGroup` groups related buttons together. Use it for related actions or for radio-like and checkbox-like toggles.
 
 <!-- eui-story id="navigation-euibuttongroup--documentation" label="EuiButtonGroup" height="60" controls="gutterSize,isFullWidth" -->
 
 ## Types
 
-`EuiButtonGroup` has two APIs. The children API takes `EuiButton`, `EuiButtonEmpty` or `EuiButtonIcon` as `children`. It also supports `EuiToolTip`, `EuiPopover` and `EuiCopy` wrappers. The options API takes an `options` array for radio or checkbox semantics. It is deprecated, so prefer the children API.
+`EuiButtonGroup` has two APIs.
+
+- **Children API**: pass `EuiButton`, `EuiButtonEmpty` or `EuiButtonIcon` directly as `children`. It supports several `variant` values for different visual layouts.
+- **Options API**: pass an `options` array when buttons need radio or checkbox semantics (`type="single"` or `"multi"`). It is deprecated, so prefer the children API.
 
 The children API has three `variant` values:
 
@@ -22,45 +25,11 @@ The children API has three `variant` values:
 
 ## Usage
 
-:::{accessibility}
-The `legend` prop is required on both APIs. In the children API, it is rendered as an `aria-label` on the group wrapper (`role="group"`). In the options API, it is visibly hidden inside a `<fieldset>`.
-:::
+### Children API
 
-### Shared props
+The children API arranges buttons in a row and passes certain props (`buttonSize`, `isDisabled` and `hasAriaDisabled`) to all children to ensure a cohesive output.
 
-`buttonSize`, `isDisabled` and `hasAriaDisabled` are passed to all children.
-
-### Selection
-
-For `single` selection, use `idSelected`. For `multi` selection, use `idToSelectedMap`. Both fire `onChange` with the button `id`. The example below uses single selection with `variant="selection"`.
-
-<!-- eui-story id="navigation-euibuttongroup--documentation-selection" label="EuiButtonGroup nested" height="60" -->
-
-Set `type` to `single` (default) or `multi` on the options API.
-
-`display` styles selection groups: `regular` (default), `highlighted` or `inverse`.
-
-### Layout
-
-Use `wrap={false}` on a `segmented` group to stop it from wrapping.
-
-### Icon-only options
-
-Use `isIconOnly` for icon-only options.
-
-### Option tooltips
-
-Set `toolTipContent` and `toolTipProps` on an option. Without them, the browser shows the `label` as a title.
-
-:::{note} Beta feature: Showing tooltips on disabled **EuiButtonGroup**
-If you need disabled buttons to show tooltips, add the `hasAriaDisabled` prop to switch from native to custom disabled behavior, which preserves focusability. Read more about [custom disabled behavior](/docs/components/button/).
-:::
-
-## Guidelines
-
-### Segmented children
-
-`segmented` accepts only `EuiButton` or `EuiButtonIcon`, not `EuiButtonEmpty`. All `segmented` children must be the same type: all `EuiButton` or all `EuiButtonIcon`.
+Pass any combination of `EuiButton`, `EuiButtonEmpty` and `EuiButtonIcon` as `children`. A selection of composable wrappers around those buttons is also supported: `EuiToolTip`, `EuiPopover` and `EuiCopy`.
 
 ### Gutter size
 
@@ -68,9 +37,85 @@ If you need disabled buttons to show tooltips, add the `hasAriaDisabled` prop to
 The `gutterSize` prop is only available for the children API when used with `variant="default"`.
 :::
 
-### Compressed forms
+Control the gap between children with `gutterSize`. The default is `s`. Use `none` to remove the gap entirely.
 
-In compressed forms, use `buttonSize="compressed"` and `isFullWidth`, unless the group is icon only.
+### Segmented
+
+Use `variant="segmented"` for a visually unified row where all buttons are treated as one connected control. The buttons sit flush against each other with no gap, so the group renders as one element.
+
+Unlike the default variant, segmented groups have two constraints:
+
+- Only `EuiButton` or `EuiButtonIcon` are accepted. `EuiButtonEmpty` is not supported.
+- All children must be the same button type: either all `EuiButton` or all `EuiButtonIcon`, not a mix of both.
+
+Add `showDividers` to render a separator line between buttons.
+
+By default the segmented group wraps depending on the available space. Use `wrap={false}` to prevent wrapping.
+
+The example below shows a segmented group with dividers, and a vertical one.
+
+<!-- eui-story id="navigation-euibuttongroup--documentation-segmented" label="EuiButtonGroup segmented" height="89" -->
+
+#### Vertical layout
+
+Use `layout="vertical"` to stack buttons in a column instead of a row. Use this layout only with `EuiButtonIcon` children.
+
+### Selection
+
+Use `variant="selection"` to give buttons toggle behavior. Clicks fire `onChange` with the button's `id`, and the selected state is reflected with `aria-pressed` on each button.
+
+Every child button must have a unique `id` so the group can track and communicate selection state.
+
+- **Single selection** (`type="single"`, the default): at most one button is selected at a time. Pass the selected button's `id` as `idSelected`.
+- **Multi selection** (`type="multi"`): any number of buttons can be selected at once. Pass a map of `id` to boolean as `idToSelectedMap`.
+
+The example below uses single selection with `variant="selection"`.
+
+<!-- eui-story id="navigation-euibuttongroup--documentation-selection" label="EuiButtonGroup nested" height="60" -->
+
+Use `display` to change the visual style of a selection group:
+
+- `regular` (default): a subdued toggle state on a light background.
+- `highlighted`: a prominent toggle state on a light background. Use it when you have more than one segmented control and want to highlight one over the others.
+- `inverse`: a light toggle state on a subdued, tinted background.
+
+### Options API
+
+Use the `options` array when buttons need radio or checkbox semantics. Set `type="single"` (default) for radio-like single selection, or `type="multi"` for multi-selection.
+
+:::{accessibility}
+For groups to be read as groups with a title, the `legend` prop is required. It is for accessibility only, so it is visibly hidden.
+:::
+
+### Icon only button group
+
+Use `isIconOnly` when displaying a group of icon-only options.
+
+### Button group tooltips
+
+By default, a button in the group shows the browser's tooltip with its `label` text. Customize it, or unset it with an empty string, using `title` in the option.
+
+To show an `EuiToolTip` around a button instead, set `toolTipContent` on the option. Use `toolTipProps` to customize the tooltip placement, title and any other prop that [EuiToolTip](/docs/components/tooltip/) accepts.
+
+:::{note} Beta feature: Showing tooltips on disabled **EuiButtonGroup**
+If you need disabled buttons to show tooltips, add the `hasAriaDisabled` prop to switch from native to custom disabled behavior, which preserves focusability. Read more about [custom disabled behavior](/docs/components/button/#disabled-and-focusable).
+:::
+
+## Guidelines
+
+### Accessibility
+
+:::{accessibility} Accessibility recommendation
+The `legend` prop is required on both APIs. In the children API, it is rendered as an `aria-label` on the group wrapper (`role="group"`). In the options API, it is visibly hidden inside a `<fieldset>`.
+:::
+
+### Button group in forms
+
+This is a pattern for button groups inside compressed forms. Match the form elements by setting `buttonSize="compressed"`. Compressed groups should always be `isFullWidth`, so they line up in their small container, unless they are icon only.
+
+The example below shows an options API group in a compressed form. For a more detailed example, see the "Complex example" on the [compressed forms](/docs/patterns/compressed-forms/) page.
+
+<!-- eui-story id="navigation-euibuttongroup--documentation-compressed" label="EuiButtonGroup compressed" height="60" -->
 
 ## API
 

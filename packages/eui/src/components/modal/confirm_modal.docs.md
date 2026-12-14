@@ -6,7 +6,7 @@ docs_path: confirm-modal
 
 # Confirm modal
 
-`EuiConfirmModal` is a wrapper around `EuiModal` that fills in the title, body and confirm and cancel buttons. Use it to ask users to confirm an action.
+`EuiConfirmModal` asks the user to confirm a decision. It is a contextual wrapper around [`EuiModal`](/docs/components/modal/) that provides helpful props for filling in common modal pieces: the title, the body and the confirm and cancel buttons.
 
 <!-- eui-story id="layout-euiconfirmmodal--documentation" label="EuiConfirmModal" height="400" controls="buttonColor,confirmButtonDisabled,isLoading" -->
 
@@ -26,43 +26,79 @@ Set `aria-labelledby` and the same id in `titleProps` so screen readers announce
 
 ### Destructive actions
 
-Set `buttonColor="danger"` for destructive actions.
+By default, the confirm button color indicates a positive or neutral action. Set `buttonColor="danger"` to indicate a destructive action.
 
 ### Focus
 
-`defaultFocusedButton` focuses the `confirm` or `cancel` button on open.
+`defaultFocusedButton` focuses the `confirm` or `cancel` button on open. It takes precedence over `initialFocus`.
 
 :::{warning} Manually return focus when the trigger element is removed
 If the trigger element is removed from the DOM before the modal closes, focus will be "lost" to the document body. In this case, manually return focus to an appropriate element using `focusTrapProps.returnFocus`.
 :::
 
-### Loading and disabled states
+### Loading and disabling confirm button
 
-`confirmButtonDisabled` disables the confirm button, for example until the user types a word. `isLoading` shows a loading state on it.
+`confirmButtonDisabled` and `isLoading` apply a disabled and a loading state to the confirm button. Use them to show that data is being fetched, or to wait for user input before enabling the confirm action.
 
 The example below enables the confirm button after the user types `delete`.
 
 <!-- eui-story id="layout-euiconfirmmodal--documentation-type-to-confirm" label="EuiConfirmModal nested" height="400" -->
 
+### Other modal props
+
 Other `EuiModal` props, such as `role`, `maxWidth`, `initialFocus` and `style`, also work.
 
 ## Guidelines
 
-### Title
+Use a confirm modal when the user might lose data, or before an action that is hard to undo. It should start with a question, give users enough information to make a decision, and restate the action in the button label.
 
-Write the title as a question about the action. Avoid "Are you sure?". Use the same verb in the title and the confirm button, such as "Refresh field list?" and "Refresh".
+Don't use it for messages. Use a toast for success messages. Error and warning messages often appear directly on the page.
 
-Name the item in the title for a single action. Include the count for bulk actions. Avoid long or user-entered text in the title.
+### Confirming an action
 
-### Body
+A confirmation has a title, a body and calls to action.
 
-In the body, say what happens if users continue. Don't repeat the title. Omit the body if the title and buttons are enough.
+**Title** (mandatory)
 
-State clearly what can't be recovered after a destructive action. Optionally ask users to type a word such as "delete".
+- Frame it as a question that gives context for the action. Don't use "Are you sure?".
+- Focus the question on what matters to the user, and assume intent from them. For example, "Discard 7 changes?" instead of "Exit without saving?".
+- Avoid text variables in the title, especially for things users can enter without a character limit, like object labels. For example, "Apply configuration changes?" instead of naming a long deployment.
 
-### Buttons
+**Body** (mandatory)
 
-Always give a cancel button. Make each button label explicit.
+- Cause (optional): add the context if it is important to know.
+- Consequences (mandatory): say what happens if users continue. If possible, list the objects that may be affected. Use one to two short sentences. Don't repeat the title.
+- More information (optional): to anticipate questions, link to a relevant source such as the docs.
+
+**Calls to action** (mandatory)
+
+- The main action confirms the question in the title.
+- If there is space and it is relevant, include the number of affected objects and their noun. For example, "Invite 3 users" instead of "Send invite".
+- Always give a secondary action that lets users leave without acting.
+- Not all choices are binary. Add a third action when it fits a common user need.
+- Make each label explicit and not ambiguous with the other labels next to it.
+
+### State the action in both the title and button text
+
+Use the same action verb in the title and the confirm button. If the title is "Refresh this field?", the button text is "Refresh". Don't use a vague title like "Are you sure?" or the labels "Yes" and "No".
+
+### Separate confirmations for single and bulk actions
+
+Create separate confirmations for single and bulk actions. It avoids the awkwardness of "Delete 1 pipeline(s)" and improves readability.
+
+For a single item, include the item name in the title if possible. Use single quotes around the name if it clarifies the meaning, like "Delete pipeline 'MyPipeline'?". For bulk actions, include the number of items, like "Delete 6 pipelines?".
+
+### Sometimes a title and buttons are enough
+
+Omit the body if users understand the decision from the title and button text alone, such as "Remove index pattern?" when no data is lost. Don't write body text that only repeats the title.
+
+### Confirming a destructive action
+
+Confirming a delete or remove action follows the same principles, with these additions:
+
+- Make the main action clear about what is about to be deleted, with a clear noun and the danger color.
+- Make the body unambiguous about what can't be recovered after the action.
+- For important destructive actions, you can ask for an extra confirmation in the body. Use a generic word, like "delete", that users can copy easily and that reminds them what they are deleting.
 
 ## API
 

@@ -20,7 +20,7 @@ Pass `className` to a node to style it on its own.
 
 ### Icons
 
-Use `icon` for an `EuiIcon` or `EuiToken`. Use `iconWhenExpanded` for a different icon when the node is open.
+Use `icon` for any icon or `EuiToken`. Use `iconWhenExpanded` for a different icon when the node is open.
 
 ### Expansion
 

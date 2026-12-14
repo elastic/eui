@@ -12,9 +12,13 @@ docs_path: text-color
 
 ## Usage
 
+### Coloring text
+
+There are two ways to color text. Wrap individual pieces of text in `EuiTextColor`, or pass `color` to `EuiText` to color all of its text. `EuiTextColor` also works inside a title.
+
 ### Color values
 
-Set `color` to `default`, `subdued`, `success`, `accent`, `accentSecondary`, `danger`, `warning`, `ghost` or `inherit`. `color` also accepts a `hex`, `rgb` or `rgba` value.
+Set `color` to `default`, `subdued`, `success`, `accent`, `accentSecondary`, `danger`, `warning`, `ghost` or `inherit`. `color` also accepts a `hex`, `rgb` or `rgba` value for a custom color.
 
 `ghost` is always white, whatever the theme. Use it on dark backgrounds.
 

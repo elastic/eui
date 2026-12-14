@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -15,6 +15,8 @@ import {
 } from '../../../../.storybook/utils';
 import { EuiFieldSearch, EuiFieldSearchProps } from './field_search';
 import { EuiFormAppend, EuiFormPrepend } from '../form_control_layout';
+import { EuiFormRow } from '../form_row';
+import { EuiSpacer } from '../../spacer';
 
 const meta: Meta<EuiFieldSearchProps> = {
   title: 'Forms/EuiFieldSearch',
@@ -91,5 +93,32 @@ export const Documentation: Story = {
       placeholder="Search this"
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DocumentationSearching: Story = {
+  args: { incremental: false },
+  argTypes: { incremental: { control: 'boolean' } },
+  render: function Render({ incremental }: EuiFieldSearchProps) {
+    const [searchValue, setSearchValue] = useState('');
+
+    return (
+      <>
+        <EuiFormRow label="Search widgets">
+          <EuiFieldSearch
+            incremental={incremental}
+            onSearch={setSearchValue}
+            placeholder="Widget 22A"
+          />
+        </EuiFormRow>
+        <EuiSpacer />
+        {searchValue && (
+          <>
+            Searched for: <strong>{searchValue}</strong>
+          </>
+        )}
+      </>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

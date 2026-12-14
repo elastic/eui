@@ -12,19 +12,25 @@ docs_path: facet-group
 
 ## Usage
 
-### Layout
+Use `EuiFacetGroup` as the wrapper that lays out several [EuiFacetButton](/docs/components/facet-button/) components correctly.
 
-Use `layout="vertical"` (default) or `layout="horizontal"`. Put a vertical group in a narrow container, or give it a `max-width`.
+### Facet layout
+
+`layout` is `vertical` (default) or `horizontal`. Contain a vertical group in a narrow container or give it a `max-width`.
 
 ### Spacing
 
-Use `gutterSize` to change the space between buttons. A horizontal layout always has more space between buttons.
+Use `gutterSize` to change the space between buttons. A horizontal layout always adds more distance horizontally between buttons, so a horizontal group with a large `gutterSize` is widely spaced.
 
 ## Guidelines
 
 ### Icons
 
-Use the same kind of icon for every facet in a group. For example, all avatars or all color dots.
+Each facet group should display similarly. Use the same kind of icon for every facet in a group, or no icons at all. For example, all avatars or all color dots.
+
+### Selection mode
+
+It is up to you whether each group allows a single selection or several.
 
 ## API
 
