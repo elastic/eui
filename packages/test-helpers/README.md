@@ -92,6 +92,8 @@ their own version at runtime.
 | `EuiBadgeObject` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `EuiNotificationBadgeObject` | [src/components/badge/notification_badge/README.md](src/components/badge/notification_badge/README.md) |
 | `EuiHealthObject` | [src/components/health/README.md](src/components/health/README.md) |
+| `EuiStatObject` | [src/components/stat/README.md](src/components/stat/README.md) |
+| `EuiDescriptionListObject` | [src/components/description_list/README.md](src/components/description_list/README.md) |
 
 ### Selectors
 
