@@ -327,7 +327,7 @@ export const StoryPreview = ({
           <div css={styles.codeActions}>
             <EuiButtonEmpty
               size="xs"
-              iconType="popout"
+              iconType="external"
               iconSide="right"
               isLoading={isOpeningSandbox}
               onClick={openSandbox}
