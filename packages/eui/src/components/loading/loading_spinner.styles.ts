@@ -133,13 +133,19 @@ export const euiLoadingSpinnerStyles = (euiThemeContext: UseEuiTheme) => {
       position: absolute;
       inset-block: 0;
       inset-inline-start: 0;
-      inline-size: 200%;
-      block-size: 100%;
       overflow: visible;
       fill: none;
       stroke-width: var(--euiLoadingSpinnerWeight);
       /* Rest pose, without motion */
       transform: rotate(60deg);
+
+      /* The ring must be exactly twice as wide as its clip box, or it is off
+      center and wobbles. Uses increased specificity to protect against too broad
+      descendant svg rules. */
+      && {
+        inline-size: 200%;
+        block-size: 100%;
+      }
 
       ${euiCanAnimate} {
         animation: ${_spinnerHalf} ${cycle} linear infinite;
