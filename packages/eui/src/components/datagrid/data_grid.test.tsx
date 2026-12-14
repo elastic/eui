@@ -1344,6 +1344,7 @@ describe('EuiDataGrid', () => {
         { id: 'ColumnA', direction: 'desc' },
       ]);
 
+      openColumnSorter(container);
       const [, sortDirection] = getColumnSortDirection(container, 'ColumnA');
       expect(sortDirection).toBe('desc');
     });
