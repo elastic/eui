@@ -9,6 +9,7 @@ const NOTICE = '<!-- GENERATED FILE. DO NOT EDIT. -->';
 const DOCSET = `project: 'Elastic UI'
 registry: internal
 toc:
+  - file: index.md
   - folder: components
 `;
 const DOCGEN_ROOT = 'packages/eui-docgen/dist/components';
@@ -74,6 +75,7 @@ const parseDefinitions = (definitions) =>
 
 const cell = (value) =>
   value
+    .replace(/\[([^\]]+)\]\(#[^)]*\)/g, '$1')
     .replace(/\|/g, '\\|')
     .replace(/\r?\n+/g, ' ')
     .trim();
@@ -203,6 +205,23 @@ ${page}
 `;
 };
 
+export const toIndexMarkdown = (documents) => `---
+description: Guidance and props for EUI components.
+navigation_title: Elastic UI
+---
+
+# Elastic UI (EUI)
+
+React components for Elastic products. Each page has guidance, a usage example and the props table.
+
+${documents
+  .map(
+    ({ metadata }) =>
+      `- [${metadata.title}](components/${metadata.slug}.md): ${metadata.description}`
+  )
+  .join('\n')}
+`;
+
 export const toLlmsTxt = (documents) => `# Elastic UI (EUI)
 
 > React components for Elastic products. Each page has a plain-Markdown version with guidance and props tables. Only migrated components are listed; see ${SITE_URL}/docs/ for the rest.
@@ -305,6 +324,7 @@ ${documents.map(({ metadata }) => `/${metadata.docsPath}.mdx`).join('\n')}
   );
   write(path.join(website, 'static/llms.txt'), toLlmsTxt(documents));
   write(path.join(website, 'static/docs/docset.yml'), DOCSET);
+  write(path.join(website, 'static/docs/index.md'), toIndexMarkdown(documents));
 
   return documents;
 };

@@ -158,6 +158,7 @@ test('generates the Codex, website and agent-facing files', () => {
 
   for (const file of [
     'packages/website/static/docs/docset.yml',
+    'packages/website/static/docs/index.md',
     'packages/website/docs/components/navigation/buttons/button.mdx',
     'packages/website/static/docs/components/button.md',
     'packages/website/static/llms.txt',
@@ -194,4 +195,23 @@ test('removes the pages it generated last time', () => {
   generatePrototype({ repoRoot: root });
 
   assert.ok(!fs.existsSync(path.join(components, 'old.mdx')));
+});
+
+test('turns in-page links in prop descriptions into plain text', () => {
+  const markdown = renderApiMarkdown([
+    {
+      displayName: 'EuiX',
+      props: {
+        a: {
+          name: 'a',
+          type: { name: 'boolean' },
+          isRequired: false,
+          description:
+            'Needs [`scrollable`](#scrollable) and [docs](https://x.y).',
+        },
+      },
+    },
+  ]);
+
+  assert.match(markdown, /Needs `scrollable` and \[docs\]\(https:\/\/x\.y\)\./);
 });

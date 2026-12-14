@@ -30,4 +30,4 @@ Generated files are git-ignored. The website `start` and `build` scripts run the
 - The snippet shows only what the story's render function contains. Data defined outside it appears as a bare name.
 - The preview needs a deployed Storybook. `STORYBOOK_BASE_URL` must be set for the website build, as it is for the Storybook build.
 - Frontmatter is read with regexes, so only flat values are supported. There is no link validation in the Markdown export.
-- docs-builder is not installed or invoked. The docset relies on docs-builder taking a `folder:` entry without `children` to include every file in it, which its docs imply but I did not run.
+- `docs-builder` 1.91 builds the Markdown twin docset with 0 errors and 0 warnings (run on a copy in a temporary git repo, `docs-builder --path <copy>/docs`). The CI route to Elastic Internal Docs is not set up: the stock `codex-preview.yml` has no pre-build step, so the generated files would need to be committed or built by a custom workflow.
