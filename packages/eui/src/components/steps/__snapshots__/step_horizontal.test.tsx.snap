@@ -276,7 +276,64 @@ exports[`EuiStepHorizontal props status loading is rendered 1`] = `
       aria-label="Loading"
       class="euiLoadingSpinner euiStepNumber__loader emotion-euiLoadingSpinner-xl"
       role="progressbar"
-    />
+    >
+      <span
+        aria-hidden="true"
+        class="css-my7xpd-clip"
+      >
+        <svg
+          class="css-g3sc58-arc"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="euiLoadingSpinner__track"
+            cx="12"
+            cy="12"
+            pathLength="360"
+            r="9.5"
+            stroke-dasharray="210 150"
+            stroke-dashoffset="-285"
+          />
+          <circle
+            class="euiLoadingSpinner__arc"
+            cx="12"
+            cy="12"
+            pathLength="360"
+            r="9.5"
+            stroke-dasharray="150 210"
+            stroke-dashoffset="-135"
+          />
+        </svg>
+      </span>
+      <span
+        aria-hidden="true"
+        class="css-my7xpd-clip"
+      >
+        <svg
+          class="css-g3sc58-arc"
+          viewBox="0 0 24 24"
+        >
+          <circle
+            class="euiLoadingSpinner__track"
+            cx="12"
+            cy="12"
+            pathLength="360"
+            r="9.5"
+            stroke-dasharray="210 150"
+            stroke-dashoffset="-285"
+          />
+          <circle
+            class="euiLoadingSpinner__arc"
+            cx="12"
+            cy="12"
+            pathLength="360"
+            r="9.5"
+            stroke-dasharray="150 210"
+            stroke-dashoffset="-135"
+          />
+        </svg>
+      </span>
+    </span>
   </span>
   <span
     class="euiStepHorizontal__title emotion-euiStepHorizontal__title"

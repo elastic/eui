@@ -6,20 +6,191 @@ exports[`EuiLoadingSpinner custom colors 1`] = `
     aria-label="Loading"
     class="euiLoadingSpinner emotion-euiLoadingSpinner-m"
     role="progressbar"
-    style="border-color: #0b64dd white white white;"
-  />
+    style="--euiLoadingSpinnerTrack: white;"
+  >
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+  </span>
   <span
     aria-label="Loading"
     class="euiLoadingSpinner emotion-euiLoadingSpinner-m"
     role="progressbar"
-    style="border-color: black #cad3e2 #cad3e2 #cad3e2;"
-  />
+    style="--euiLoadingSpinnerArc: black;"
+  >
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+  </span>
   <span
     aria-label="Loading"
     class="euiLoadingSpinner emotion-euiLoadingSpinner-m"
     role="progressbar"
-    style="color: red; border-color: black white white white;"
-  />
+    style="color: red; --euiLoadingSpinnerArc: black; --euiLoadingSpinnerTrack: white;"
+  >
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+  </span>
 </div>
 `;
 
@@ -29,7 +200,64 @@ exports[`EuiLoadingSpinner is rendered 1`] = `
   class="euiLoadingSpinner testClass1 testClass2 emotion-euiLoadingSpinner-m-euiTestCss"
   data-test-subj="test subject string"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;
 
 exports[`EuiLoadingSpinner size l is rendered 1`] = `
@@ -37,7 +265,64 @@ exports[`EuiLoadingSpinner size l is rendered 1`] = `
   aria-label="Loading"
   class="euiLoadingSpinner emotion-euiLoadingSpinner-l"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;
 
 exports[`EuiLoadingSpinner size m is rendered 1`] = `
@@ -45,7 +330,64 @@ exports[`EuiLoadingSpinner size m is rendered 1`] = `
   aria-label="Loading"
   class="euiLoadingSpinner emotion-euiLoadingSpinner-m"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;
 
 exports[`EuiLoadingSpinner size s is rendered 1`] = `
@@ -53,7 +395,64 @@ exports[`EuiLoadingSpinner size s is rendered 1`] = `
   aria-label="Loading"
   class="euiLoadingSpinner emotion-euiLoadingSpinner-s"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;
 
 exports[`EuiLoadingSpinner size xl is rendered 1`] = `
@@ -61,7 +460,64 @@ exports[`EuiLoadingSpinner size xl is rendered 1`] = `
   aria-label="Loading"
   class="euiLoadingSpinner emotion-euiLoadingSpinner-xl"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;
 
 exports[`EuiLoadingSpinner size xxl is rendered 1`] = `
@@ -69,5 +525,62 @@ exports[`EuiLoadingSpinner size xxl is rendered 1`] = `
   aria-label="Loading"
   class="euiLoadingSpinner emotion-euiLoadingSpinner-xxl"
   role="progressbar"
-/>
+>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+  <span
+    aria-hidden="true"
+    class="css-my7xpd-clip"
+  >
+    <svg
+      class="css-g3sc58-arc"
+      viewBox="0 0 24 24"
+    >
+      <circle
+        class="euiLoadingSpinner__track"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="210 150"
+        stroke-dashoffset="-285"
+      />
+      <circle
+        class="euiLoadingSpinner__arc"
+        cx="12"
+        cy="12"
+        pathLength="360"
+        r="9.5"
+        stroke-dasharray="150 210"
+        stroke-dashoffset="-135"
+      />
+    </svg>
+  </span>
+</span>
 `;

@@ -258,8 +258,64 @@ exports[`EuiButtonIcon props isLoading is rendered 1`] = `
     aria-label="Loading"
     class="euiLoadingSpinner emotion-euiLoadingSpinner-m"
     role="progressbar"
-    style="border-color: #0b64dd currentcolor currentcolor currentcolor;"
-  />
+  >
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+    <span
+      aria-hidden="true"
+      class="css-my7xpd-clip"
+    >
+      <svg
+        class="css-g3sc58-arc"
+        viewBox="0 0 24 24"
+      >
+        <circle
+          class="euiLoadingSpinner__track"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="210 150"
+          stroke-dashoffset="-285"
+        />
+        <circle
+          class="euiLoadingSpinner__arc"
+          cx="12"
+          cy="12"
+          pathLength="360"
+          r="9.5"
+          stroke-dasharray="150 210"
+          stroke-dashoffset="-135"
+        />
+      </svg>
+    </span>
+  </span>
 </button>
 `;
 
