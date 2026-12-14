@@ -31,7 +31,7 @@ import { IconType, EuiIcon, IconSize, IconColor } from '../icon';
 import { EuiToolTip } from '../tool_tip';
 
 import { euiAvatarStyles } from './avatar.styles';
-import { EuiAvatarGroupContext } from './avatar_group/avatar_group_context';
+import { EuiAvatarContext } from './avatar_context';
 
 export const SIZES = ['s', 'm', 'l', 'xl'] as const;
 export type EuiAvatarSize = (typeof SIZES)[number];
@@ -148,9 +148,7 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
   style,
   ...props
 }) => {
-  const { size: groupSize, type: groupType } = useContext(
-    EuiAvatarGroupContext
-  );
+  const { size: groupSize, type: groupType } = useContext(EuiAvatarContext);
   const size = sizeProp ?? groupSize ?? 'm';
   const type = typeProp ?? groupType ?? 'user';
 

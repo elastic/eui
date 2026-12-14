@@ -8,13 +8,13 @@
 
 import { createContext } from 'react';
 
-import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
+import type { EuiAvatarSize, EuiAvatarType } from './avatar';
 
 /**
  * Cascades `size` and `type` from `EuiAvatarGroup` to descendant `EuiAvatar`s.
  * Explicit avatar props still win over context.
  */
-export const EuiAvatarGroupContext = createContext<{
+export const EuiAvatarContext = createContext<{
   size?: EuiAvatarSize;
   type?: EuiAvatarType;
 }>({});

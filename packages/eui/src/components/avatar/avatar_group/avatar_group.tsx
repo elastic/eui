@@ -23,7 +23,7 @@ import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
 
 import { euiAvatarSizes } from '../avatar.styles';
 
-import { EuiAvatarGroupContext } from './avatar_group_context';
+import { EuiAvatarContext } from '../avatar_context';
 import {
   euiAvatarGroupOverlapAmount,
   euiAvatarGroupStyles,
@@ -155,7 +155,7 @@ export const EuiAvatarGroup = forwardRef(
     const contextValue = useMemo(() => ({ size, type }), [size, type]);
 
     return (
-      <EuiAvatarGroupContext.Provider value={contextValue}>
+      <EuiAvatarContext.Provider value={contextValue}>
         <div
           ref={ref}
           className={classes}
@@ -202,7 +202,7 @@ export const EuiAvatarGroup = forwardRef(
             )}
           </div>
         </div>
-      </EuiAvatarGroupContext.Provider>
+      </EuiAvatarContext.Provider>
     );
   }
 );
