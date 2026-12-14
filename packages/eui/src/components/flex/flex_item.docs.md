@@ -8,7 +8,7 @@ docs_path: flex-item
 
 `EuiFlexItem` is the child of `EuiFlexGroup` and `EuiFlexGrid`. It sets how an item grows inside its parent.
 
-<!-- eui-story id="layout-euiflexitem--documentation" label="EuiFlexItem" height="108" -->
+<!-- eui-story id="layout-euiflexitem--documentation" label="EuiFlexItem" height="108" controls="grow" -->
 
 ## Usage
 

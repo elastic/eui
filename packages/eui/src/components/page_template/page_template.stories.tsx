@@ -189,8 +189,12 @@ export const DarkMode: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPageTemplateProps) => (
-    <EuiPageTemplate>
+  args: { restrictWidth: true },
+  argTypes: {
+    restrictWidth: { control: 'select', options: [true, false, 900, '75%'] },
+  },
+  render: ({ restrictWidth }: EuiPageTemplateProps) => (
+    <EuiPageTemplate restrictWidth={restrictWidth}>
       <EuiPageTemplate.Header
         pageTitle="Page title"
         description="Header description."

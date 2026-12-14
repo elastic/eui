@@ -8,7 +8,7 @@ docs_path: title
 
 `EuiTitle` styles the page, section and content headings used in Kibana. Unlike `EuiText`, it is margin neutral and better suited to layout design.
 
-<!-- eui-story id="display-euititle--documentation" label="EuiTitle" height="56" -->
+<!-- eui-story id="display-euititle--documentation" label="EuiTitle" height="56" controls="size" -->
 
 ## Usage
 

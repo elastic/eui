@@ -200,7 +200,11 @@ I also found something suspicious: Update.exe`}
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCommentListProps) => (
+  args: { gutterSize: 'm' },
+  argTypes: {
+    gutterSize: { control: 'select', options: ['m', 'l', 'xl'] },
+  },
+  render: ({ gutterSize }: EuiCommentListProps) => (
     <EuiCommentList
       aria-label="Comment list example"
       comments={[
@@ -219,6 +223,7 @@ export const Documentation: Story = {
           timestamp: 'on Jan 3, 2020',
         },
       ]}
+      gutterSize={gutterSize}
     />
   ),
   parameters: { vrt: { skip: true } },

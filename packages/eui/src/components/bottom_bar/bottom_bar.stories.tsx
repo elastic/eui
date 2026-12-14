@@ -48,8 +48,12 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBottomBarProps) => (
-    <EuiBottomBar>
+  args: { paddingSize: 'm' },
+  argTypes: {
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
+  },
+  render: ({ paddingSize }: EuiBottomBarProps) => (
+    <EuiBottomBar paddingSize={paddingSize}>
       <EuiFlexGroup justifyContent="flexEnd" gutterSize="s">
         <EuiFlexItem grow={false}>
           <EuiButtonEmpty color="text" size="s" iconType="cross">

@@ -8,7 +8,7 @@ docs_path: form
 
 `EuiForm` groups `EuiFormRow` components. It renders a `div` by default. Pass `component="form"` to render a `form` element.
 
-<!-- eui-story id="forms-euiform--documentation" label="EuiForm" height="108" -->
+<!-- eui-story id="forms-euiform--documentation" label="EuiForm" height="108" controls="fullWidth" -->
 
 ## Usage
 

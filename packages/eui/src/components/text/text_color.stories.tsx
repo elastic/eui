@@ -13,7 +13,7 @@ import { faker } from '@faker-js/faker';
 faker.seed(42);
 
 import { hideStorybookControls } from '../../../.storybook/utils';
-import { EuiTextColor, EuiTextColorProps } from './text_color';
+import { COLORS, EuiTextColor, EuiTextColorProps } from './text_color';
 
 const meta: Meta<EuiTextColorProps> = {
   title: 'Display/EuiText/EuiTextColor',
@@ -53,8 +53,12 @@ export const CloneElement: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTextColorProps) => (
-    <EuiTextColor color="success">Success text</EuiTextColor>
+  args: { color: 'success' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+  },
+  render: ({ color }: EuiTextColorProps) => (
+    <EuiTextColor color={color}>Example text</EuiTextColor>
   ),
   parameters: { vrt: { skip: true } },
 };

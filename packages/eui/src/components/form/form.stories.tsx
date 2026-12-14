@@ -64,8 +64,12 @@ export const Error: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFormProps) => (
-    <EuiForm component="form">
+  args: { fullWidth: false },
+  argTypes: {
+    fullWidth: { control: 'boolean' },
+  },
+  render: ({ fullWidth }: EuiFormProps) => (
+    <EuiForm component="form" fullWidth={fullWidth}>
       <EuiFormRow label="Name" helpText="Your full name.">
         <EuiFieldText name="name" />
       </EuiFormRow>

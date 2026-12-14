@@ -15,6 +15,7 @@ import { EuiStepHorizontalProps } from './step_horizontal';
 import {
   EuiStepsHorizontal,
   EuiStepsHorizontalProps,
+  SIZES,
 } from './steps_horizontal';
 
 const onClick = action('onClick');
@@ -80,8 +81,13 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiStepsHorizontalProps) => (
+  args: { size: 'm' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiStepsHorizontalProps) => (
     <EuiStepsHorizontal
+      size={size}
       steps={[
         { title: 'Completed step 1', status: 'complete', onClick: () => {} },
         { title: 'Selected step 2', status: 'current', onClick: () => {} },

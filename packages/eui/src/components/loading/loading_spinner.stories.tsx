@@ -9,7 +9,11 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingSpinner, EuiLoadingSpinnerProps } from './loading_spinner';
+import {
+  EuiLoadingSpinner,
+  EuiLoadingSpinnerProps,
+  SIZES,
+} from './loading_spinner';
 
 const meta: Meta<EuiLoadingSpinnerProps> = {
   title: 'Display/EuiLoadingSpinner',
@@ -31,6 +35,12 @@ export const CustomColor: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiLoadingSpinnerProps) => <EuiLoadingSpinner size="l" />,
+  args: { size: 'l' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiLoadingSpinnerProps) => (
+    <EuiLoadingSpinner size={size} />
+  ),
   parameters: { vrt: { skip: true } },
 };

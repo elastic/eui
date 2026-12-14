@@ -80,13 +80,31 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCommentProps) => (
+  args: { eventColor: 'subdued' },
+  argTypes: {
+    eventColor: {
+      control: 'select',
+      options: [
+        'subdued',
+        'transparent',
+        'plain',
+        'highlighted',
+        'warning',
+        'danger',
+        'success',
+        'primary',
+        'accent',
+      ],
+    },
+  },
+  render: ({ eventColor }: EuiCommentProps) => (
     <EuiCommentList aria-label="Comment example">
       <EuiComment
-        username="janed"
-        timelineAvatarAriaLabel="Jane Doe"
         event="added a comment"
+        eventColor={eventColor}
+        timelineAvatarAriaLabel="Jane Doe"
         timestamp="on Jan 1, 2020"
+        username="janed"
       >
         Phishing emails have been on the rise since February
       </EuiComment>

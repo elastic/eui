@@ -43,8 +43,12 @@ export const SplitPanelOuter: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: _EuiSplitPanelOuterProps) => (
-    <EuiSplitPanel.Outer direction="row">
+  args: { direction: 'row' },
+  argTypes: {
+    direction: { control: 'select', options: ['column', 'row'] },
+  },
+  render: ({ direction }: _EuiSplitPanelOuterProps) => (
+    <EuiSplitPanel.Outer direction={direction}>
       <EuiSplitPanel.Inner>Left panel</EuiSplitPanel.Inner>
       <EuiSplitPanel.Inner color="subdued">Right panel</EuiSplitPanel.Inner>
     </EuiSplitPanel.Outer>

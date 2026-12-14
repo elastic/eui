@@ -2,7 +2,10 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { snippetForStory } from './story_snippets.mjs';
+import {
+  renderSnippetTemplate,
+  snippetPartsForStory,
+} from './story_snippets.mjs';
 
 const SITE_URL = 'https://eui.elastic.co';
 const NOTICE = '<!-- GENERATED FILE. DO NOT EDIT. -->';
@@ -155,7 +158,7 @@ const renderRelatedCards = (list, describe) => {
 };
 
 export const toWebsiteMdx = (
-  { body, metadata },
+  { body, metadata, snippetParts = {} },
   snippets,
   describe = () => ''
 ) => {
@@ -174,9 +177,19 @@ export const toWebsiteMdx = (
         names.length && firstDefinition
           ? ` definition={docgen0.${firstDefinition.displayName}}`
           : '';
+      const { template, args } = snippetParts[id] ?? {};
+      // Controls change the snippet, so the page fills it in from a template
+      const templateProps =
+        names.length && template
+          ? ` snippetTemplate={${JSON.stringify(
+              template
+            )}} snippetArgs={${JSON.stringify(args)}}`
+          : '';
       return `<StoryPreview id="${id}" label="${label}" height={${height}} controls={${JSON.stringify(
         names
-      )}}${definition} snippet={${JSON.stringify(snippets[id])}} />`;
+      )}}${definition}${templateProps} snippet={${JSON.stringify(
+        snippets[id]
+      )}} />`;
     })
     .replace(API_MARKER, (_, definitions) =>
       parseDefinitions(definitions)
@@ -266,13 +279,19 @@ export const generatePrototype = ({ repoRoot }) => {
       fs.readFileSync(sourcePath, 'utf8'),
       sourcePath
     );
-    const snippets = Object.fromEntries(
+    const snippetParts = Object.fromEntries(
       extractStoryReferences(document.body).map(({ id }) => [
         id,
-        snippetForStory(componentsRoot, id),
+        snippetPartsForStory(componentsRoot, id),
       ])
     );
-    return { ...document, snippets };
+    const snippets = Object.fromEntries(
+      Object.entries(snippetParts).map(([id, { template, args }]) => [
+        id,
+        renderSnippetTemplate(template, args),
+      ])
+    );
+    return { ...document, snippets, snippetParts };
   });
 
   const website = path.join(repoRoot, 'packages/website');

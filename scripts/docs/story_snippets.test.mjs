@@ -4,7 +4,12 @@ import os from 'node:os';
 import path from 'node:path';
 import test from 'node:test';
 
-import { extractSnippet, findStory } from './story_snippets.mjs';
+import {
+  extractSnippet,
+  extractSnippetParts,
+  findStory,
+  renderSnippetTemplate,
+} from './story_snippets.mjs';
 
 test('takes the JSX of an expression render function', () => {
   const source = `export const Documentation = {
@@ -109,5 +114,24 @@ test('fills in the story args for props the render function reads', () => {
     `<EuiButton fill size="m" isLoading={false} rows={3}>
   Save
 </EuiButton>`
+  );
+});
+
+test('keeps a template that the page can fill in when a control changes', () => {
+  const source = `export const Documentation = {
+  args: { fill: true, size: 'm' },
+  render: ({ fill, size }) => <EuiButton fill={fill} size={size}>Save</EuiButton>,
+};`;
+
+  const { template, args } = extractSnippetParts(source, 'Documentation');
+
+  assert.deepEqual(args, { fill: true, size: 'm' });
+  assert.equal(
+    renderSnippetTemplate(template, { fill: false, size: 's' }),
+    '<EuiButton fill={false} size="s">Save</EuiButton>'
+  );
+  assert.equal(
+    renderSnippetTemplate(template, { size: 'm' }),
+    '<EuiButton size="m">Save</EuiButton>'
   );
 });

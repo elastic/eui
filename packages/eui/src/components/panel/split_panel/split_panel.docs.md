@@ -8,7 +8,7 @@ docs_path: split-panel
 
 `EuiSplitPanel` joins one outer and several inner [panels](/docs/components/panel/). Use `EuiSplitPanel.Outer` and `EuiSplitPanel.Inner`.
 
-<!-- eui-story id="layout-euisplitpanel--documentation" label="EuiSplitPanel" height="124" -->
+<!-- eui-story id="layout-euisplitpanel--documentation" label="EuiSplitPanel" height="124" controls="direction" -->
 
 ## Types
 

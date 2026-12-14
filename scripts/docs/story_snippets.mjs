@@ -2,6 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import ts from 'typescript';
 
+import {
+  renderSnippetTemplate,
+  snippetMarker,
+} from '../../packages/website/src/components/story_preview/snippet_template.cjs';
+
+export { renderSnippetTemplate };
+
 const slug = (value) =>
   value
     .trim()
@@ -109,20 +116,23 @@ const literalValue = (node) =>
     : undefined;
 
 /**
- * Renders the JSX with the story's `args` filled in for props that read them,
- * so `fill={fill}` becomes `fill` and `size={size}` becomes `size="m"`.
- * Props the story does not set are dropped. This matches the code-snippet addon.
+ * The JSX with a marker for every attribute that reads a story arg, such as
+ * `fill={fill}`, and the values the story's `args` give those props. The page
+ * fills the markers in again when a reader changes a control.
  */
-const withArgValues = (result, render, args, text) => {
+const withArgMarkers = (result, render, args, text) => {
   const param = render.parameters?.[0]?.name;
-  if (!param || !ts.isObjectBindingPattern(param)) return text(result);
+  if (!param || !ts.isObjectBindingPattern(param)) {
+    return { template: text(result), args: {} };
+  }
 
-  const values = new Map(
+  const bound = new Set(param.elements.map((e) => e.name.getText()));
+  const values = Object.fromEntries(
     (args?.properties ?? [])
       .filter(ts.isPropertyAssignment)
       .map((p) => [p.name.getText(), literalValue(p.initializer)])
+      .filter(([name, value]) => bound.has(name) && value !== undefined)
   );
-  const bound = new Set(param.elements.map((e) => e.name.getText()));
   const edits = [];
 
   const visit = (node) => {
@@ -135,28 +145,17 @@ const withArgValues = (result, render, args, text) => {
       ts.isIdentifier(expression) &&
       bound.has(expression.text)
     ) {
-      const name = node.name.getText();
-      const value = values.get(expression.text);
-      const isDropped = value === undefined;
       edits.push({
-        start: isDropped ? node.getFullStart() : node.getStart(),
+        start: node.getStart(),
         end: node.end,
-        text: isDropped
-          ? ''
-          : value === true
-          ? name
-          : value === false
-          ? `${name}={false}`
-          : typeof value === 'number'
-          ? `${name}={${value}}`
-          : `${name}="${value}"`,
+        text: snippetMarker(node.name.getText(), expression.text),
       });
     }
     ts.forEachChild(node, visit);
   };
   visit(result);
 
-  return text(result, edits);
+  return { template: text(result, edits), args: values };
 };
 
 /**
@@ -164,7 +163,7 @@ const withArgValues = (result, render, args, text) => {
  * one, otherwise the JSX its `render` function returns, with the statements
  * before the return (for example `useState`).
  */
-export const extractSnippet = (source, exportName) => {
+export const extractSnippetParts = (source, exportName) => {
   const file = parse(source);
   const text = (node, edits = []) => {
     const { character } = file.getLineAndCharacterOfPosition(node.getStart());
@@ -194,7 +193,9 @@ export const extractSnippet = (source, exportName) => {
     property(property(story, 'parameters'), 'codeSnippet'),
     'snippet'
   );
-  if (manual && ts.isStringLiteralLike(manual)) return manual.text.trim();
+  if (manual && ts.isStringLiteralLike(manual)) {
+    return { template: manual.text.trim(), args: {} };
+  }
 
   const render = property(story, 'render');
   const body = render && (ts.isBlock(render.body) ? render.body : null);
@@ -223,11 +224,27 @@ export const extractSnippet = (source, exportName) => {
     );
   }
 
-  const jsx = withArgValues(result, render, property(story, 'args'), text);
-  return [...statements.map((statement) => text(statement)), jsx].join('\n\n');
+  const jsx = withArgMarkers(result, render, property(story, 'args'), text);
+  return {
+    template: [
+      ...statements.map((statement) => text(statement)),
+      jsx.template,
+    ].join('\n\n'),
+    args: jsx.args,
+  };
+};
+
+export const extractSnippet = (source, exportName) => {
+  const { template, args } = extractSnippetParts(source, exportName);
+  return renderSnippetTemplate(template, args);
 };
 
 export const snippetForStory = (componentsRoot, id) => {
   const { source, exportName } = findStory(componentsRoot, id);
   return extractSnippet(source, exportName);
+};
+
+export const snippetPartsForStory = (componentsRoot, id) => {
+  const { source, exportName } = findStory(componentsRoot, id);
+  return extractSnippetParts(source, exportName);
 };

@@ -41,8 +41,12 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTitleProps) => (
-    <EuiTitle size="m">
+  args: { size: 'm' },
+  argTypes: {
+    size: { control: 'select', options: TITLE_SIZES },
+  },
+  render: ({ size }: EuiTitleProps) => (
+    <EuiTitle size={size}>
       <h2>Section title</h2>
     </EuiTitle>
   ),

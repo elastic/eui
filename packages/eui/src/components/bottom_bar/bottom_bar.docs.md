@@ -8,7 +8,7 @@ docs_path: bottom-bar
 
 `EuiBottomBar` affixes a dark bar, usually filled with buttons, to the bottom of the page. Use it for very long pages or complicated multi-page forms.
 
-<!-- eui-story id="layout-euibottombar--documentation" label="EuiBottomBar" height="120" -->
+<!-- eui-story id="layout-euibottombar--documentation" label="EuiBottomBar" height="120" controls="paddingSize" -->
 
 ## Usage
 

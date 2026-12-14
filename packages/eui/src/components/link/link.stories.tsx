@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLink, EuiLinkProps } from './link';
+import { COLORS, EuiLink, EuiLinkProps } from './link';
 
 const meta: Meta<EuiLinkProps> = {
   title: 'Navigation/EuiLink',
@@ -37,8 +37,18 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiLinkProps) => (
-    <EuiLink href="https://www.elastic.co" target="_blank">
+  args: { color: 'text', external: true },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    external: { control: 'boolean' },
+  },
+  render: ({ color, external }: EuiLinkProps) => (
+    <EuiLink
+      color={color}
+      external={external}
+      href="https://www.elastic.co"
+      target="_blank"
+    >
       Elastic website
     </EuiLink>
   ),

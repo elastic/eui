@@ -8,7 +8,7 @@ docs_path: steps-horizontal
 
 `EuiStepsHorizontal` shows progress through a form or setup flow split into multiple pages. Each step is one page.
 
-<!-- eui-story id="navigation-euisteps-euistepshorizontal--documentation" label="EuiStepsHorizontal" height="100" -->
+<!-- eui-story id="navigation-euisteps-euistepshorizontal--documentation" label="EuiStepsHorizontal" height="100" controls="size" -->
 
 ## Usage
 

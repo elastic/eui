@@ -8,7 +8,7 @@ docs_path: modal
 
 `EuiModal` interrupts the current task and blocks the content below it with an overlay mask. Use it for a short, focused task or a decision. For complex or long tasks, use a flyout.
 
-<!-- eui-story id="layout-euimodal-euimodal--documentation" label="EuiModal" height="400" -->
+<!-- eui-story id="layout-euimodal-euimodal--documentation" label="EuiModal" height="400" controls="maxWidth" -->
 
 ## Types
 

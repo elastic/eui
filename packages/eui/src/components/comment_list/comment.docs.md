@@ -8,7 +8,7 @@ docs_path: comment
 
 `EuiComment` is one entry in an `EuiCommentList`. It adapts its design to the props you pass.
 
-<!-- eui-story id="display-euicomment-euicomment--documentation" label="EuiComment" height="95" -->
+<!-- eui-story id="display-euicomment-euicomment--documentation" label="EuiComment" height="95" controls="eventColor" -->
 
 ## Types
 

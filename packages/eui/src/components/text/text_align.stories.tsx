@@ -13,7 +13,7 @@ import { faker } from '@faker-js/faker';
 faker.seed(42);
 
 import { hideStorybookControls } from '../../../.storybook/utils';
-import { EuiTextAlign, EuiTextAlignProps } from './text_align';
+import { ALIGNMENTS, EuiTextAlign, EuiTextAlignProps } from './text_align';
 
 const meta: Meta<EuiTextAlignProps> = {
   title: 'Display/EuiText/EuiTextAlign',
@@ -50,9 +50,13 @@ export const CloneElement: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTextAlignProps) => (
-    <EuiTextAlign textAlign="center">
-      <p>Center aligned paragraph.</p>
+  args: { textAlign: 'center' },
+  argTypes: {
+    textAlign: { control: 'select', options: ALIGNMENTS },
+  },
+  render: ({ textAlign }: EuiTextAlignProps) => (
+    <EuiTextAlign textAlign={textAlign}>
+      <p>Aligned paragraph.</p>
     </EuiTextAlign>
   ),
   parameters: { vrt: { skip: true } },

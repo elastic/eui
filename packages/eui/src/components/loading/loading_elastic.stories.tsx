@@ -9,7 +9,11 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingElastic, EuiLoadingElasticProps } from './loading_elastic';
+import {
+  EuiLoadingElastic,
+  EuiLoadingElasticProps,
+  SIZES,
+} from './loading_elastic';
 
 const meta: Meta<EuiLoadingElasticProps> = {
   title: 'Display/EuiLoadingElastic',
@@ -25,6 +29,12 @@ type Story = StoryObj<EuiLoadingElasticProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiLoadingElasticProps) => <EuiLoadingElastic size="xl" />,
+  args: { size: 'xl' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiLoadingElasticProps) => (
+    <EuiLoadingElastic size={size} />
+  ),
   parameters: { vrt: { skip: true } },
 };

@@ -8,7 +8,7 @@ docs_path: spacer
 
 `EuiSpacer` adds vertical space between items. Use it in place of the `<br />` tag.
 
-<!-- eui-story id="layout-euispacer--documentation" label="EuiSpacer" height="92" -->
+<!-- eui-story id="layout-euispacer--documentation" label="EuiSpacer" height="92" controls="size" -->
 
 ## Usage
 

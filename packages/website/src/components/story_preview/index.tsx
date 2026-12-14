@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { createSandbox, getSandboxFiles } from './code_sandbox';
+import { renderSnippetTemplate } from './snippet_template.cjs';
 import { css } from '@emotion/react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
@@ -27,12 +28,15 @@ type Props = {
   controls?: string[];
   /** Docgen of the component, the source of the controls' descriptions */
   definition?: { props?: Record<string, { description?: string }> };
+  /** The snippet with a marker for each attribute a control changes */
+  snippetTemplate?: string;
+  /** The initial values of the props the markers stand for */
+  snippetArgs?: Record<string, unknown>;
   /** Snippet taken from the story source, shown until Storybook sends its own */
   snippet: string;
 };
 
 const STORY_PREPARED_EVENT = 'storyPrepared';
-const SNIPPET_EVENT = 'storybook/code-snippet/snippet-rendered';
 const STORY_RENDERED_EVENT = 'storyRendered';
 /** Stop showing the loader if Storybook never reports the story as rendered */
 const LOADER_TIMEOUT_MS = 15000;
@@ -119,7 +123,7 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
 type Control = {
   name: string;
   type: 'boolean' | 'select' | 'text' | 'number';
-  options: string[];
+  options: unknown[];
   value: unknown;
 };
 
@@ -139,9 +143,7 @@ const readControls = (payload: unknown, names: string[]): Control[] => {
     const control = isRecord(argType.control)
       ? argType.control.type
       : argType.control;
-    const options = Array.isArray(argType.options)
-      ? argType.options.map(String)
-      : [];
+    const options = Array.isArray(argType.options) ? argType.options : [];
 
     if (control === 'boolean' || control === 'text' || control === 'number') {
       return [{ name, type: control, options, value: values[name] }];
@@ -186,13 +188,15 @@ export const StoryPreview = ({
   label,
   height,
   snippet,
+  snippetTemplate,
+  snippetArgs = {},
   controls = [],
   definition,
 }: Props) => {
   const { siteConfig } = useDocusaurusContext();
   const { colorMode } = useEuiTheme();
   const styles = useEuiMemoizedStyles(getStyles);
-  const [runtimeSnippet, setRuntimeSnippet] = useState<string>();
+  const [argValues, setArgValues] = useState(snippetArgs);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isOpeningSandbox, setIsOpeningSandbox] = useState(false);
   const [controlList, setControlList] = useState<Control[]>([]);
@@ -230,18 +234,6 @@ export const StoryPreview = ({
       if (channelEvent?.type === STORY_RENDERED_EVENT && payload === id) {
         setIsLoaded(true);
       }
-      if (
-        channelEvent?.type === SNIPPET_EVENT &&
-        typeof payload === 'object' &&
-        payload !== null &&
-        'id' in payload &&
-        payload.id === id &&
-        'source' in payload &&
-        typeof payload.source === 'string' &&
-        payload.source.trim()
-      ) {
-        setRuntimeSnippet(payload.source.trim());
-      }
     };
 
     window.addEventListener('message', onMessage);
@@ -257,8 +249,12 @@ export const StoryPreview = ({
 
   if (!src) return null;
 
+  const code = snippetTemplate
+    ? renderSnippetTemplate(snippetTemplate, argValues)
+    : snippet;
+
   const sandboxFiles = getSandboxFiles({
-    code: runtimeSnippet ?? snippet,
+    code,
     colorMode,
     euiVersion: typeof euiVersion === 'string' ? euiVersion : 'latest',
   });
@@ -279,6 +275,7 @@ export const StoryPreview = ({
   };
 
   const updateArg = (name: string, value: unknown) => {
+    setArgValues((values) => ({ ...values, [name]: value }));
     setControlList((list) =>
       list.map((control) =>
         control.name === name ? { ...control, value } : control
@@ -321,7 +318,7 @@ export const StoryPreview = ({
           paddingSize="m"
           transparentBackground
         >
-          {runtimeSnippet ?? snippet}
+          {code}
         </EuiCodeBlock>
         {sandboxFiles && (
           <div css={styles.codeActions}>
@@ -383,6 +380,9 @@ const ControlField = ({
   onChange: (name: string, value: unknown) => void;
 }) => {
   const { name, type, options, value } = control;
+  /** Options can be booleans or numbers, so send the original value back */
+  const fromLabel = (label: string) =>
+    options.find((option) => String(option) === label) ?? label;
 
   if (type === 'boolean') {
     return (
@@ -401,9 +401,12 @@ const ControlField = ({
       <EuiButtonGroup
         legend={name}
         buttonSize="compressed"
-        options={options.map((option) => ({ id: option, label: option }))}
+        options={options.map((option) => ({
+          id: String(option),
+          label: String(option),
+        }))}
         idSelected={String(value ?? '')}
-        onChange={(id) => onChange(name, id)}
+        onChange={(id) => onChange(name, fromLabel(id))}
       />
     );
   }
@@ -413,9 +416,12 @@ const ControlField = ({
       <EuiSelect
         compressed
         aria-label={name}
-        options={options.map((option) => ({ value: option, text: option }))}
+        options={options.map((option) => ({
+          value: String(option),
+          text: String(option),
+        }))}
         value={String(value ?? '')}
-        onChange={(event) => onChange(name, event.target.value)}
+        onChange={(event) => onChange(name, fromLabel(event.target.value))}
       />
     );
   }

@@ -62,17 +62,21 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiSkeletonLoadingProps) => (
+  args: { isLoading: true },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+  },
+  render: ({ isLoading }: EuiSkeletonLoadingProps) => (
     <EuiSkeletonLoading
-      isLoading
       contentAriaLabel="Article"
+      isLoading={isLoading}
+      loadedContent={<span>Content was loaded</span>}
       loadingContent={
         <>
           <EuiSkeletonTitle size="l" />
           <EuiSkeletonText lines={3} />
         </>
       }
-      loadedContent={<span>Content was loaded</span>}
     />
   ),
   parameters: { vrt: { skip: true } },

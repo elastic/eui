@@ -8,7 +8,7 @@ docs_path: badge-group
 
 `EuiBadgeGroup` wraps several `EuiBadge` components. It handles spacing, wrapping and truncation when space is limited.
 
-<!-- eui-story id="display-euibadge-euibadgegroup--documentation" label="EuiBadgeGroup" height="48" -->
+<!-- eui-story id="display-euibadge-euibadgegroup--documentation" label="EuiBadgeGroup" height="48" controls="gutterSize" -->
 
 ## Usage
 

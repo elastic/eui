@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiTimeline, EuiTimelineProps } from './timeline';
+import { EuiTimeline, EuiTimelineProps, GUTTER_SIZES } from './timeline';
 
 const meta: Meta<EuiTimelineProps> = {
   title: 'Display/EuiTimeline/EuiTimeline',
@@ -46,9 +46,14 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiTimelineProps) => (
+  args: { gutterSize: 'xl' },
+  argTypes: {
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
+  },
+  render: ({ gutterSize }: EuiTimelineProps) => (
     <EuiTimeline
       aria-label="Project timeline"
+      gutterSize={gutterSize}
       items={[
         {
           icon: 'mail',

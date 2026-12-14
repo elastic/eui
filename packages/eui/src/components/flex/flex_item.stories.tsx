@@ -47,10 +47,14 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiFlexItemProps) => (
+  args: { grow: 2 },
+  argTypes: {
+    grow: { control: 'select', options: [false, true, 0, 1, 2, 3] },
+  },
+  render: ({ grow }: EuiFlexItemProps) => (
     <EuiFlexGroup>
       <EuiFlexItem grow={false}>Does not grow</EuiFlexItem>
-      <EuiFlexItem grow={2}>Grows twice as much</EuiFlexItem>
+      <EuiFlexItem grow={grow}>Controlled item</EuiFlexItem>
       <EuiFlexItem>Grows</EuiFlexItem>
     </EuiFlexGroup>
   ),

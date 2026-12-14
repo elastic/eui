@@ -8,7 +8,7 @@ docs_path: loading-elastic
 
 `EuiLoadingElastic` is for full page or Elastic product loading screens.
 
-<!-- eui-story id="display-euiloadingelastic--documentation" label="EuiLoadingElastic" height="60" -->
+<!-- eui-story id="display-euiloadingelastic--documentation" label="EuiLoadingElastic" height="60" controls="size" -->
 
 ## Usage
 

@@ -8,7 +8,7 @@ docs_path: loading-chart
 
 `EuiLoadingChart` shows that a visualization is loading.
 
-<!-- eui-story id="display-euiloadingchart--documentation" label="EuiLoadingChart" height="55" -->
+<!-- eui-story id="display-euiloadingchart--documentation" label="EuiLoadingChart" height="55" controls="size" -->
 
 ## Usage
 

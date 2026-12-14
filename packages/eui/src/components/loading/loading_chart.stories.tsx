@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingChart, EuiLoadingChartProps } from './loading_chart';
+import { EuiLoadingChart, EuiLoadingChartProps, SIZES } from './loading_chart';
 
 const meta: Meta<EuiLoadingChartProps> = {
   title: 'Display/EuiLoadingChart',
@@ -25,6 +25,10 @@ type Story = StoryObj<EuiLoadingChartProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiLoadingChartProps) => <EuiLoadingChart size="l" />,
+  args: { size: 'l' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiLoadingChartProps) => <EuiLoadingChart size={size} />,
   parameters: { vrt: { skip: true } },
 };

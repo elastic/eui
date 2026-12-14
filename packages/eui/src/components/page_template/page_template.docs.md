@@ -8,7 +8,7 @@ docs_path: page-template
 
 `EuiPageTemplate` builds common page layouts. It places its child parts for you and shares settings like `paddingSize` and `restrictWidth`.
 
-<!-- eui-story id="templates-euipagetemplate--documentation" label="EuiPageTemplate" height="460" -->
+<!-- eui-story id="templates-euipagetemplate--documentation" label="EuiPageTemplate" height="460" controls="restrictWidth" -->
 
 ## Usage
 

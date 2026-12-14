@@ -10,7 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiBadge } from '../badge';
-import { EuiBadgeGroup, EuiBadgeGroupProps } from './badge_group';
+import { EuiBadgeGroup, EuiBadgeGroupProps, GUTTER_SIZES } from './badge_group';
 
 const meta: Meta<EuiBadgeGroupProps> = {
   title: 'Display/EuiBadge/EuiBadgeGroup',
@@ -37,8 +37,12 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBadgeGroupProps) => (
-    <EuiBadgeGroup gutterSize="s">
+  args: { gutterSize: 's' },
+  argTypes: {
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
+  },
+  render: ({ gutterSize }: EuiBadgeGroupProps) => (
+    <EuiBadgeGroup gutterSize={gutterSize}>
       <EuiBadge>Production</EuiBadge>
       <EuiBadge color="primary">Logs</EuiBadge>
       <EuiBadge color="success">Healthy</EuiBadge>

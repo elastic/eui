@@ -67,8 +67,16 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiModalProps) => (
-    <EuiModal aria-labelledby="modalTitleId" onClose={() => {}}>
+  args: { maxWidth: true },
+  argTypes: {
+    maxWidth: { control: 'select', options: [true, false, 400, 800] },
+  },
+  render: ({ maxWidth }: EuiModalProps) => (
+    <EuiModal
+      aria-labelledby="modalTitleId"
+      maxWidth={maxWidth}
+      onClose={() => {}}
+    >
       <EuiModalHeader>
         <EuiModalHeaderTitle id="modalTitleId">
           Save dashboard
