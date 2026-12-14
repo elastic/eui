@@ -63,6 +63,7 @@ const config: Config = {
 
   customFields: {
     storybookBaseUrl,
+    euiVersion: require('@elastic/eui/package.json').version,
   },
 
   // SWC ignores `babel.config.js`; keep Rspack but use Emotion's JSX runtime.

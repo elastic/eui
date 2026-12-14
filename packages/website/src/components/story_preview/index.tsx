@@ -1,8 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+import { createSandbox, getSandboxFiles } from './code_sandbox';
 import { css } from '@emotion/react';
 import useDocusaurusContext from '@docusaurus/useDocusaurusContext';
 import {
   EuiCodeBlock,
+  EuiButtonEmpty,
   EuiButtonGroup,
   EuiFieldNumber,
   EuiFieldText,
@@ -102,6 +104,11 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
         inline-size: 1%;
       }
     `,
+    codeActions: css`
+      display: flex;
+      justify-content: flex-end;
+      padding: 0 ${euiTheme.size.s} ${euiTheme.size.xs};
+    `,
     code: css`
       border-block-start: ${euiTheme.border.thin};
       background-color: ${euiTheme.colors.backgroundBaseSubdued};
@@ -187,9 +194,11 @@ export const StoryPreview = ({
   const styles = useEuiMemoizedStyles(getStyles);
   const [runtimeSnippet, setRuntimeSnippet] = useState<string>();
   const [isLoaded, setIsLoaded] = useState(false);
+  const [isOpeningSandbox, setIsOpeningSandbox] = useState(false);
   const [controlList, setControlList] = useState<Control[]>([]);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const baseUrl = siteConfig.customFields?.storybookBaseUrl;
+  const euiVersion = siteConfig.customFields?.euiVersion;
 
   const params = new URLSearchParams({
     id,
@@ -248,6 +257,27 @@ export const StoryPreview = ({
 
   if (!src) return null;
 
+  const sandboxFiles = getSandboxFiles({
+    code: runtimeSnippet ?? snippet,
+    colorMode,
+    euiVersion: typeof euiVersion === 'string' ? euiVersion : 'latest',
+  });
+
+  const openSandbox = async () => {
+    if (!sandboxFiles) return;
+    // Open the tab on the click, so the browser does not block it
+    const tab = window.open('', '_blank');
+    setIsOpeningSandbox(true);
+    try {
+      const url = await createSandbox(sandboxFiles);
+      if (tab) tab.location.href = url;
+    } catch {
+      tab?.close();
+    } finally {
+      setIsOpeningSandbox(false);
+    }
+  };
+
   const updateArg = (name: string, value: unknown) => {
     setControlList((list) =>
       list.map((control) =>
@@ -293,6 +323,19 @@ export const StoryPreview = ({
         >
           {runtimeSnippet ?? snippet}
         </EuiCodeBlock>
+        {sandboxFiles && (
+          <div css={styles.codeActions}>
+            <EuiButtonEmpty
+              size="xs"
+              iconType="popout"
+              iconSide="right"
+              isLoading={isOpeningSandbox}
+              onClick={openSandbox}
+            >
+              Open in CodeSandbox
+            </EuiButtonEmpty>
+          </div>
+        )}
       </div>
       {controlList.length > 0 && (
         <div css={styles.controls}>
