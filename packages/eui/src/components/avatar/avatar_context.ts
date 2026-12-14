@@ -12,7 +12,7 @@ import type { EuiAvatarSize, EuiAvatarType } from './avatar';
 
 /**
  * Cascades `size` and `type` from `EuiAvatarGroup` to descendant `EuiAvatar`s.
- * Explicit avatar props still win over context.
+ * The group controls size. An explicit avatar type takes precedence over the group type.
  */
 export const EuiAvatarContext = createContext<{
   size?: EuiAvatarSize;

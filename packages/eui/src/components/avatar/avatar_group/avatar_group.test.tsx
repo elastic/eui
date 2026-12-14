@@ -65,16 +65,26 @@ describe('EuiAvatarGroup', () => {
       expect(container.querySelector('.euiAvatar--s')).toBeTruthy();
     });
 
-    it('does not override an explicit child size', () => {
-      const { container } = render(
-        <EuiAvatarGroup legend="People" size="s">
-          <EuiAvatar name="Raphael" size="l" />
-        </EuiAvatarGroup>
-      );
+    it.each([
+      { groupSize: 's' as const, expectedSize: 's' },
+      { groupSize: undefined, expectedSize: 'm' },
+    ])(
+      'uses the group size ($expectedSize) for an avatar with its own size and the surplus',
+      ({ groupSize, expectedSize }) => {
+        const { getByRole } = render(
+          <EuiAvatarGroup legend="People" size={groupSize} total={2}>
+            <EuiAvatar name="Raphael" size="l" />
+          </EuiAvatarGroup>
+        );
 
-      expect(container.querySelector('.euiAvatar--l')).toBeTruthy();
-      expect(container.querySelector('.euiAvatar--s')).toBeFalsy();
-    });
+        expect(getByRole('img', { name: 'Raphael' })).toHaveClass(
+          `euiAvatar--${expectedSize}`
+        );
+        expect(getByRole('img', { name: '1 more' })).toHaveClass(
+          `euiAvatar--${expectedSize}`
+        );
+      }
+    );
   });
 
   describe('type', () => {

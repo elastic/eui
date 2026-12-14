@@ -55,7 +55,7 @@ export type EuiAvatarGroupProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
      * `EuiAvatar` children to stack. Fragments are flattened.
-     * Size and type inherit from the group unless set on the avatar.
+     * The group sets their size and provides a default type.
      */
     children?: ReactNode;
     /**
@@ -64,7 +64,8 @@ export type EuiAvatarGroupProps = CommonProps &
      */
     legend: string;
     /**
-     * Size applied to every avatar (and the surplus) that does not set its own `size`.
+     * Size of every avatar in the group, including the surplus indicator.
+     * Takes precedence over `size` set on individual avatars.
      * @default m
      */
     size?: EuiAvatarSize;

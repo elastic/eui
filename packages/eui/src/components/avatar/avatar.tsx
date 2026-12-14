@@ -107,9 +107,8 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
      */
     type?: EuiAvatarType;
     /**
+     * The size of the avatar. Inside {@link EuiAvatarGroup}, the group's size takes precedence.
      * @default m
-     *
-     * Inherits from {@link EuiAvatarGroup} when unset.
      */
     size?: EuiAvatarSize;
 
@@ -147,7 +146,7 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
   ...props
 }) => {
   const { size: groupSize, type: groupType } = useContext(EuiAvatarContext);
-  const size = sizeProp ?? groupSize ?? 'm';
+  const size = groupSize ?? sizeProp ?? 'm';
   const type = typeProp ?? groupType ?? 'user';
 
   checkValidInitials(initials);
