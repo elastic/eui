@@ -10,7 +10,7 @@ jobs:
   author:
     name: Check PR author
     # Edits only matter for reopening a pull request this workflow closed
-    if: ${{ github.event.action != 'edited' || (github.event.pull_request.state == 'closed' && !github.event.pull_request.merged) }}
+    if: ${{ github.event.pull_request.user.type != 'Bot' && (github.event.action != 'edited' || (github.event.pull_request.state == 'closed' && !github.event.pull_request.merged)) }}
     permissions:
       id-token: write # Required for OIDC (Vault ephemeral token)
     uses: $/.github/workflows/check_pr_author.yml
@@ -40,7 +40,6 @@ jobs:
           GH_REPO: ${{ github.repository }}
           ACTION: ${{ github.event.action }}
           SENDER_LOGIN: ${{ github.event.sender.login }}
-          USER_TYPE: ${{ github.event.pull_request.user.type }}
         run: |
           set -euo pipefail
 
@@ -104,8 +103,7 @@ jobs:
           fi
 
           # Only the author or someone with write access can reopen, so a reopen by anyone else is a maintainer override.
-          # Bot pull requests don't link issues, so they're never closed.
-          if [[ "$USER_TYPE" == Bot || ( "$ACTION" == reopened && "$SENDER_LOGIN" != "$USER_LOGIN" ) ]]; then
+          if [[ "$ACTION" == reopened && "$SENDER_LOGIN" != "$USER_LOGIN" ]]; then
             has_help_wanted=true
           fi
 
