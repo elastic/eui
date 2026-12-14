@@ -24,6 +24,8 @@ CI_CHECK_NAME="${CI_CHECK_NAME:-kibana-ci}"
 POLL_INTERVAL_SECONDS="${POLL_INTERVAL_SECONDS:-180}"
 deadline=$((SECONDS + MAX_MINUTES * 60))
 buildkite_url=''
+gh_error_file="$(mktemp)"
+trap 'rm -f "$gh_error_file"' EXIT
 
 while true; do
   # Errors are expected to be temporary, so they count as pending
@@ -40,7 +42,8 @@ while true; do
     fi
   fi
 
-  status_json="$(gh pr checks "$PR_URL" --required --json name,link,bucket 2> /dev/null || true)"
+  # Keep the error of the latest poll, so a persistent one (for example a bad token) is not lost
+  status_json="$(gh pr checks "$PR_URL" --required --json name,link,bucket 2> "$gh_error_file" || true)"
   if jq -e 'type == "array" and length > 0' > /dev/null <<< "$status_json"; then
     all_num="$(jq length <<< "$status_json")"
     pending_num="$(jq '[.[] | select(.bucket == "pending")] | length' <<< "$status_json")"
@@ -68,6 +71,10 @@ while true; do
 
   if [[ "$SECONDS" -ge "$deadline" ]]; then
     echo "pending=true" >> "$GITHUB_OUTPUT"
+    if [[ -s "$gh_error_file" ]]; then
+      echo "The last poll failed with:" >&2
+      cat "$gh_error_file" >&2
+    fi
     echo "CI checks are still pending after $MAX_MINUTES minutes"
     exit 0
   fi

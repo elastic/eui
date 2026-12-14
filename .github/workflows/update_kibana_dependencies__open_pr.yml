@@ -354,7 +354,7 @@ jobs:
     if: >-
       !cancelled() &&
       (inputs.source_pr_number || inputs.nightly) &&
-      needs.check_ci_status.result == 'success'
+      contains(fromJSON('["success", "failure", "cancelled"]'), needs.check_ci_status.result)
     steps:
       - name: Checkout trusted comment action
         if: ${{ inputs.source_pr_number }}
@@ -367,6 +367,8 @@ jobs:
         env:
           KIBANA_PR_URL: ${{ needs.open_pr.outputs.pr_url }}
           PR_HEAD: ${{ inputs.pr_head }}
+          CHECK_RESULT: ${{ needs.check_ci_status.result }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           FAILED: ${{ needs.check_ci_status.outputs.failed }}
           PENDING: ${{ needs.check_ci_status.outputs.pending }}
           NIGHTLY: ${{ inputs.nightly }}
@@ -375,7 +377,11 @@ jobs:
           BUILDKITE_URL: ${{ needs.check_ci_status.outputs.buildkite_url }}
         # language=bash
         run: |
-          if [[ "$FAILED" == "true" ]]; then
+          if [[ "$CHECK_RESULT" != "success" ]]; then
+            outcome=unchecked
+            status=':warning: Could not check Kibana CI'
+            details="The job that checks Kibana CI ended with \`$CHECK_RESULT\`, so the result is unknown. Please check Kibana CI and the [workflow run]($RUN_URL)."
+          elif [[ "$FAILED" == "true" ]]; then
             outcome=failed
             status=':broken_heart: Kibana CI failed'
             details='Please check Kibana CI logs for details.'
@@ -404,7 +410,8 @@ jobs:
             echo 'COMMENT_DELIMITER'
           } >> "$GITHUB_OUTPUT"
 
-          if [[ "$NIGHTLY" == "true" ]]; then
+          # An unchecked nightly is reported by the `notify_nightly_failure` job
+          if [[ "$NIGHTLY" == "true" && "$outcome" != "unchecked" ]]; then
             case "$outcome" in
               passed) slack_status=':large_green_circle: EUI nightly passed Kibana CI' ;;
               pending) slack_status=':hourglass_flowing_sand: EUI nightly: Kibana CI is still running after 5 hours, result not checked' ;;
@@ -454,7 +461,7 @@ jobs:
           comment_author: 'github-actions[bot]'
           comment_body: ${{ steps.compose_comment_body.outputs.comment_body }}
       - name: Notify Slack
-        if: ${{ inputs.nightly }}
+        if: ${{ inputs.nightly && needs.check_ci_status.result == 'success' }}
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.KIBANA_NIGHTLY_SLACK_WEBHOOK }}
           SLACK_PAYLOAD: ${{ steps.compose_comment_body.outputs.slack_payload }}
