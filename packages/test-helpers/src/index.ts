@@ -61,5 +61,6 @@ export {
   EuiDescriptionListObject,
   type EuiDescriptionListEntry,
 } from './playwright/components/description_list/object';
+export { EuiInlineEditObject } from './playwright/components/inline_edit/object';
 
 export { selectors } from './selectors';
