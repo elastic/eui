@@ -100,7 +100,7 @@ export const KitchenSink: Story = {
     },
   },
   render: (args) => (
-    <>
+    <div>
       <EuiFlexGroup gutterSize="s" alignItems="center" wrap responsive={false}>
         <EuiLoadingSpinner {...args} size="s" />
         <EuiLoadingSpinner {...args} size="m" />
@@ -110,6 +110,18 @@ export const KitchenSink: Story = {
       </EuiFlexGroup>
       <EuiSpacer size="xl" />
       <CurrentColorExamples />
-    </>
+    </div>
   ),
+};
+
+export const KitchenSinkDark: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { colorMode: 'DARK' },
+};
+
+export const KitchenSinkHighContrast: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { colorMode: 'LIGHT', highContrastMode: true },
 };
