@@ -100,7 +100,7 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('overflow', () => {
-    it('shows 3 avatars and a +N surplus when there are more than 4 people', () => {
+    it('shows 3 avatars and a +N surplus when there are more than 4 avatars', () => {
       const { getAllByRole, getByTestSubject } = render(
         <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
       );
@@ -149,7 +149,19 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('total', () => {
-    it('adds extra people to the surplus beyond the rendered children', () => {
+    it('renders only the surplus when a group without children has a positive total', () => {
+      const { container, getByRole, rerender } = render(
+        <EuiAvatarGroup legend="People" />
+      );
+
+      expect(container).toBeEmptyDOMElement();
+
+      rerender(<EuiAvatarGroup legend="People" total={3} />);
+
+      expect(getByRole('img', { name: '3 more' })).toHaveTextContent('+3');
+    });
+
+    it('adds extra avatars to the surplus beyond the rendered children', () => {
       const { getByTestSubject } = render(
         <EuiAvatarGroup legend="People" total={10}>
           {avatars}

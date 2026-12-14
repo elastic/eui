@@ -56,11 +56,12 @@ export type EuiAvatarGroupProps = CommonProps &
     /**
      * `EuiAvatar` children to stack. Fragments are flattened.
      * The group sets their size and provides a default type.
+     * When there are no avatars and no surplus, the group renders nothing.
      */
     children?: ReactNode;
     /**
      * Accessible name for the group (`aria-label`).
-     * Describe who the avatars represent, e.g. `"Assignees"`.
+     * Describe what the avatars represent, e.g. `"Assignees"`.
      */
     legend: string;
     /**
@@ -75,14 +76,14 @@ export type EuiAvatarGroupProps = CommonProps &
      */
     type?: EuiAvatarType;
     /**
-     * Total number of people in the group when you are not passing every avatar
-     * as a child. If smaller than the number of children, the number of
-     * children is used.
+     * Total number of avatars represented by the group, including those omitted
+     * from `children`. Defaults to the number of children and cannot be lower
+     * than that count.
      */
     total?: number;
     /**
      * Maximum number of slots, including the `+N` surplus. When there are more
-     * people than slots, the last slot shows the remaining count.
+     * avatars than slots, the last slot shows the remaining count.
      * Values below 2 are treated as 2.
      * @default 4
      */
@@ -154,6 +155,10 @@ export const EuiAvatarGroup = forwardRef(
     } as CSSProperties;
 
     const contextValue = useMemo(() => ({ size, type }), [size, type]);
+
+    if (itemCount === 0) {
+      return null;
+    }
 
     return (
       <EuiAvatarContext.Provider value={contextValue}>
