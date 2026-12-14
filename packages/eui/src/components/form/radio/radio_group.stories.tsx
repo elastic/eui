@@ -70,37 +70,31 @@ const StatefulRadioGroup = ({
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [idSelected, setIdSelected] = useState('logs');
-
-<EuiRadioGroup
-  name="data-type"
-  legend={{ children: 'Data to ship' }}
-  options={[
-    { id: 'logs', label: 'Logs' },
-    { id: 'metrics', label: 'Metrics' },
-    { id: 'traces', label: 'Traces' },
-  ]}
-  idSelected={idSelected}
-  onChange={setIdSelected}
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, disabled: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
-  render: (_args: EuiRadioGroupProps) => (
-    <StatefulRadioGroup
-      name="data-type"
-      legend={{ children: 'Data to ship' }}
-      options={[
-        { id: 'logs', label: 'Logs' },
-        { id: 'metrics', label: 'Metrics' },
-        { id: 'traces', label: 'Traces' },
-      ]}
-      idSelected="logs"
-      onChange={() => {}}
-    />
-  ),
+  render: function Render({ compressed, disabled }: EuiRadioGroupProps) {
+    const [idSelected, setIdSelected] = useState('logs');
+
+    return (
+      <EuiRadioGroup
+        compressed={compressed}
+        disabled={disabled}
+        idSelected={idSelected}
+        legend={{ children: 'Data to ship' }}
+        name="data-type"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'logs', label: 'Logs' },
+          { id: 'metrics', label: 'Metrics' },
+          { id: 'traces', label: 'Traces' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const HighContrast: Story = {

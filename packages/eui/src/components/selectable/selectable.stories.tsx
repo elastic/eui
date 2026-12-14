@@ -115,41 +115,37 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [options, setOptions] = useState([
-  { label: 'Titan' },
-  { label: 'Mimas', checked: 'on' },
-  { label: 'Dione' },
-]);
-
-<EuiSelectable
-  aria-label="Choose moons"
-  searchable
-  options={options}
-  onChange={setOptions}
->
-  {(list, search) => (
-    <>
-      {search}
-      {list}
-    </>
-  )}
-</EuiSelectable>`,
-    },
-    vrt: { skip: true },
+  args: { isInvalid: false, isLoading: false },
+  argTypes: {
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
-  render: (_args: EuiSelectableProps) => (
-    <StatefulSelectable
-      aria-label="Choose moons"
-      searchable
-      options={[
-        { label: 'Titan' },
-        { label: 'Mimas', checked: 'on' },
-        { label: 'Dione' },
-      ]}
-    />
-  ),
+  render: function Render({ isInvalid, isLoading }: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={setOptions}
+        options={options}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const WithSearch: Story = {

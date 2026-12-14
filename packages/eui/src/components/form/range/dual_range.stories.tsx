@@ -111,31 +111,33 @@ moveStorybookControlsToCategory(
 );
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [value, setValue] = useState([25, 75]);
-
-<EuiDualRange
-  min={0}
-  max={100}
-  value={value}
-  onChange={setValue}
-  showLabels
-  aria-label="Choose a range"
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, disabled: false, showLabels: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    showLabels: { control: 'boolean' },
   },
-  render: () => (
-    <StatefulPlayground
-      min={0}
-      max={100}
-      value={[25, 75]}
-      onChange={() => {}}
-      showLabels
-      aria-label="Choose a range"
-    />
-  ),
+  render: function Render({
+    compressed,
+    disabled,
+    showLabels,
+  }: EuiDualRangeProps) {
+    const [value, setValue] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        compressed={compressed}
+        disabled={disabled}
+        max={100}
+        min={0}
+        onChange={(values) => setValue(values)}
+        showLabels={showLabels}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const Ticks: Story = {

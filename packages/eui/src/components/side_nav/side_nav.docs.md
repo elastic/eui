@@ -8,7 +8,7 @@ docs_path: side-nav
 
 `EuiSideNav` is a menu that sits on the side of a page layout. It fills the width of its container. On small screens it becomes an accordion behind a toggle button.
 
-<!-- eui-story id="navigation-euisidenav--documentation" label="EuiSideNav" height="81" -->
+<!-- eui-story id="navigation-euisidenav--documentation" label="EuiSideNav" height="81" controls="heading" -->
 
 ## Usage
 

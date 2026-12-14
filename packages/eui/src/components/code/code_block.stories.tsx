@@ -15,7 +15,12 @@ import { within } from '../../../.storybook/test';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { mathWithUnits } from '../../global_styling';
 
-import { EuiCodeBlock, EuiCodeBlockProps } from './code_block';
+import {
+  EuiCodeBlock,
+  EuiCodeBlockProps,
+  FONT_SIZES,
+  PADDING_SIZES,
+} from './code_block';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
@@ -53,21 +58,37 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiCodeBlockProps) => (
-    <EuiCodeBlock language="html" isCopyable lineNumbers>
-      {htmlCode}
+  args: {
+    fontSize: 's',
+    isCopyable: true,
+    lineNumbers: true,
+    paddingSize: 'l',
+  },
+  argTypes: {
+    fontSize: { control: 'select', options: FONT_SIZES },
+    isCopyable: { control: 'boolean' },
+    lineNumbers: { control: 'boolean' },
+    paddingSize: { control: 'select', options: PADDING_SIZES },
+  },
+  render: ({
+    fontSize,
+    isCopyable,
+    lineNumbers,
+    paddingSize,
+  }: EuiCodeBlockProps) => (
+    <EuiCodeBlock
+      fontSize={fontSize}
+      isCopyable={isCopyable}
+      language="html"
+      lineNumbers={lineNumbers}
+      paddingSize={paddingSize}
+    >
+      {`<p>
+  <!-- Hello world -->
+</p>`}
     </EuiCodeBlock>
   ),
-  parameters: {
-    codeSnippet: {
-      snippet: `<EuiCodeBlock language="html" isCopyable lineNumbers>
-  {\`<p>
-  <!-- Hello world -->
-</p>\`}
-</EuiCodeBlock>`,
-    },
-    vrt: { skip: true },
-  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const StartValue: Story = {

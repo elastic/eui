@@ -16,6 +16,8 @@ import { EuiButton } from '../button';
 import { EuiButtonEmpty } from '../button_empty';
 import {
   EuiButtonGroup,
+  BUTTON_GROUP_GUTTER_SIZES,
+  EuiButtonGroupChildrenProps,
   EuiButtonGroupProps,
   EuiButtonGroupOptionProps,
 } from './button_group';
@@ -125,9 +127,18 @@ export const MultiSelection: Story = {
   render: ({ ...args }) => <StatefulEuiButtonGroupMulti {...args} />,
 };
 
-export const Documentation: Story = {
-  render: (_args: EuiButtonGroupProps) => (
-    <EuiButtonGroup legend="Document actions">
+export const Documentation: StoryObj<EuiButtonGroupChildrenProps> = {
+  args: { gutterSize: 's', isFullWidth: false },
+  argTypes: {
+    gutterSize: { control: 'select', options: BUTTON_GROUP_GUTTER_SIZES },
+    isFullWidth: { control: 'boolean' },
+  },
+  render: ({ gutterSize, isFullWidth }: EuiButtonGroupChildrenProps) => (
+    <EuiButtonGroup
+      gutterSize={gutterSize}
+      isFullWidth={isFullWidth}
+      legend="Document actions"
+    >
       <EuiButton fill>Save</EuiButton>
       <EuiButtonEmpty color="text">Cancel</EuiButtonEmpty>
     </EuiButtonGroup>

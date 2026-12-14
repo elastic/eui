@@ -8,7 +8,7 @@ docs_path: dual-range
 
 `EuiDualRange` is a slider for choosing a lower and an upper value. Like `EuiRange`, use it only when the precise values are not important.
 
-<!-- eui-story id="forms-euidualrange--documentation" label="EuiDualRange" height="68" -->
+<!-- eui-story id="forms-euidualrange--documentation" label="EuiDualRange" height="68" controls="compressed,disabled,showLabels" -->
 
 ## Usage
 

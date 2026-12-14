@@ -57,25 +57,24 @@ const StatefulSwitch = ({ checked, onChange, ...rest }: EuiSwitchProps) => {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [checked, setChecked] = useState(false);
-
-<EuiSwitch
-  label="Malware protection"
-  checked={checked}
-  onChange={(e) => setChecked(e.target.checked)}
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, label: 'Malware protection' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    label: { control: 'text' },
   },
-  render: (_args: EuiSwitchProps) => (
-    <StatefulSwitch
-      checked={false}
-      label="Malware protection"
-      onChange={() => {}}
-    />
-  ),
+  render: function Render({ compressed, label }: EuiSwitchProps) {
+    const [checked, setChecked] = useState(false);
+
+    return (
+      <EuiSwitch
+        checked={checked}
+        compressed={compressed}
+        label={label}
+        onChange={(event) => setChecked(event.target.checked)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 // adding a specific story for VRT permutation testing, excluded

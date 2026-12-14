@@ -106,40 +106,47 @@ export const RestrictedSelection: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiDatePickerRangeProps) => (
-    <StatefulPlayground
-      startDateControl={<EuiDatePicker aria-label="Start date" />}
-      endDateControl={<EuiDatePicker aria-label="End date" />}
-    />
-  ),
-  parameters: {
-    codeSnippet: {
-      snippet: `const [startDate, setStartDate] = useState(moment());
-const [endDate, setEndDate] = useState(moment().add(11, 'd'));
-
-<EuiDatePickerRange
-  startDateControl={
-    <EuiDatePicker
-      aria-label="Start date"
-      selected={startDate}
-      onChange={(date) => date && setStartDate(date)}
-      startDate={startDate}
-      endDate={endDate}
-    />
-  }
-  endDateControl={
-    <EuiDatePicker
-      aria-label="End date"
-      selected={endDate}
-      onChange={(date) => date && setEndDate(date)}
-      startDate={startDate}
-      endDate={endDate}
-    />
-  }
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, fullWidth: false, isInvalid: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
   },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isInvalid,
+  }: EuiDatePickerRangeProps) {
+    const [startDate, setStartDate] = useState(moment('01/01/1970'));
+    const [endDate, setEndDate] = useState(moment('01/07/1970'));
+
+    return (
+      <EuiDatePickerRange
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isInvalid={isInvalid}
+        endDateControl={
+          <EuiDatePicker
+            aria-label="End date"
+            endDate={endDate}
+            onChange={(date) => date && setEndDate(date)}
+            selected={endDate}
+            startDate={startDate}
+          />
+        }
+        startDateControl={
+          <EuiDatePicker
+            aria-label="Start date"
+            endDate={endDate}
+            onChange={(date) => date && setStartDate(date)}
+            selected={startDate}
+            startDate={startDate}
+          />
+        }
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 /**

@@ -215,8 +215,12 @@ export const CollapsiblePanels: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiResizableContainerProps) => (
-    <EuiResizableContainer style={{ height: '200px' }}>
+  args: { direction: 'horizontal' },
+  argTypes: {
+    direction: { control: 'select', options: ['horizontal', 'vertical'] },
+  },
+  render: ({ direction }: EuiResizableContainerProps) => (
+    <EuiResizableContainer direction={direction} style={{ height: '200px' }}>
       {(EuiResizablePanel, EuiResizableButton) => (
         <>
           <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
@@ -236,29 +240,5 @@ export const Documentation: Story = {
       )}
     </EuiResizableContainer>
   ),
-  parameters: {
-    codeSnippet: {
-      skip: false,
-      snippet: `<EuiResizableContainer style={{ height: '200px' }}>
-  {(EuiResizablePanel, EuiResizableButton) => (
-    <>
-      <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
-        <EuiText>
-          <p>First panel</p>
-        </EuiText>
-      </EuiResizablePanel>
-
-      <EuiResizableButton />
-
-      <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
-        <EuiText>
-          <p>Second panel</p>
-        </EuiText>
-      </EuiResizablePanel>
-    </>
-  )}
-</EuiResizableContainer>`,
-    },
-    vrt: { skip: true },
-  },
+  parameters: { vrt: { skip: true } },
 };

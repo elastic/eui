@@ -8,7 +8,7 @@ docs_path: breadcrumbs
 
 `EuiBreadcrumbs` lets the user track their progress within a flow and go back out of it. Use it for lower page-level flows. For application-wide navigation, use `EuiHeaderBreadcrumbs`.
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation" label="EuiBreadcrumbs" height="52" -->
+<!-- eui-story id="navigation-euibreadcrumbs--documentation" label="EuiBreadcrumbs" height="52" controls="type" -->
 
 ## Usage
 

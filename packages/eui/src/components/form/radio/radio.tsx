@@ -26,6 +26,9 @@ export interface RadioProps {
   name?: string;
   value?: string;
   checked?: boolean;
+  /**
+   * Prevents interaction and dims the radio
+   */
   disabled?: boolean;
   onChange: ChangeEventHandler<HTMLInputElement>;
   /**

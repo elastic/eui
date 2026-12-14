@@ -55,7 +55,11 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiBreadcrumbsProps) => (
+  args: { type: 'page' },
+  argTypes: {
+    type: { control: 'select', options: ['page', 'application'] },
+  },
+  render: ({ type }: EuiBreadcrumbsProps) => (
     <EuiBreadcrumbs
       aria-label="Breadcrumbs example"
       breadcrumbs={[
@@ -63,6 +67,7 @@ export const Documentation: Story = {
         { text: 'Reptiles', href: '#' },
         { text: 'Boa constrictor' },
       ]}
+      type={type}
     />
   ),
   parameters: { vrt: { skip: true } },

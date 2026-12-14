@@ -8,7 +8,7 @@ docs_path: resizable-container
 
 `EuiResizableContainer` lays out resizable panels. It uses a render prop that gives you `EuiResizablePanel` and `EuiResizableButton`. Put a button between two panels.
 
-<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--documentation" label="EuiResizableContainer" height="228" -->
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--documentation" label="EuiResizableContainer" height="228" controls="direction" -->
 
 ## Types
 

@@ -31,6 +31,9 @@ export interface EuiCheckboxProps
   onChange: ChangeEventHandler<HTMLInputElement>; // overriding to make it required
   inputRef?: Ref<HTMLInputElement> | ((element: HTMLInputElement) => void);
   label?: ReactNode;
+  /**
+   * Prevents interaction and dims the checkbox
+   */
   disabled?: boolean;
   indeterminate?: boolean;
   /**

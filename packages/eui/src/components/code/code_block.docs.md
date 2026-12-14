@@ -8,7 +8,7 @@ docs_path: code-block
 
 `EuiCodeBlock` renders multi-line code with configurable font and padding sizes.
 
-<!-- eui-story id="editors-syntax-euicodeblock--documentation" label="EuiCodeBlock" height="124" -->
+<!-- eui-story id="editors-syntax-euicodeblock--documentation" label="EuiCodeBlock" height="124" controls="fontSize,isCopyable,lineNumbers,paddingSize" -->
 
 ## Types
 

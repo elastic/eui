@@ -8,7 +8,7 @@ docs_path: input-popover
 
 `EuiInputPopover` is a popover for form elements. The panel is attached to the input and matches its width.
 
-<!-- eui-story id="layout-euiinputpopover--documentation" label="EuiInputPopover" height="200" -->
+<!-- eui-story id="layout-euiinputpopover--documentation" label="EuiInputPopover" height="200" controls="anchorPosition,fullWidth" -->
 
 ## Usage
 

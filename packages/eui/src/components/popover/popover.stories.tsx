@@ -168,42 +168,46 @@ export const HighContrastMode: Story = {
   render: (args) => <StatefulPopover {...args} />,
 };
 
-const DocumentationPopover = (_args: EuiPopoverProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <EuiPopover
-      button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
-      isOpen={isOpen}
-      closePopover={() => setIsOpen(false)}
-      aria-label="Example popover"
-    >
-      <EuiPopoverTitle>Popover title</EuiPopoverTitle>
-      <EuiText style={{ width: 240 }}>
-        <p>Popover content</p>
-      </EuiText>
-    </EuiPopover>
-  );
-};
-
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isOpen, setIsOpen] = useState(false);
-
-<EuiPopover
-  button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
-  isOpen={isOpen}
-  closePopover={() => setIsOpen(false)}
-  aria-label="Example popover"
->
-  <EuiPopoverTitle>Popover title</EuiPopoverTitle>
-  <EuiText style={{ width: 240 }}>
-    <p>Popover content</p>
-  </EuiText>
-</EuiPopover>`,
+  args: { anchorPosition: 'downLeft', panelPaddingSize: 'm' },
+  argTypes: {
+    anchorPosition: {
+      control: 'select',
+      options: [
+        'upCenter',
+        'downLeft',
+        'downCenter',
+        'downRight',
+        'leftCenter',
+        'rightCenter',
+      ],
     },
-    vrt: { skip: true },
+    panelPaddingSize: {
+      control: 'select',
+      options: ['none', 's', 'm', 'l'],
+    },
   },
-  render: (args) => <DocumentationPopover {...args} />,
+  render: function Render({
+    anchorPosition,
+    panelPaddingSize,
+  }: EuiPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        anchorPosition={anchorPosition}
+        aria-label="Example popover"
+        button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+        closePopover={() => setIsOpen(false)}
+        isOpen={isOpen}
+        panelPaddingSize={panelPaddingSize}
+      >
+        <EuiPopoverTitle>Popover title</EuiPopoverTitle>
+        <EuiText style={{ width: 240 }}>
+          <p>Popover content</p>
+        </EuiText>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

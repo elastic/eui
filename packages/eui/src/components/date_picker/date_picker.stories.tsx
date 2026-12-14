@@ -207,21 +207,31 @@ export const RestrictedDaySelect: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiDatePickerProps) => (
-    <StatefulDatePicker aria-label="Date" />
-  ),
-  parameters: {
-    codeSnippet: {
-      snippet: `const [selected, setSelected] = useState(moment());
-
-<EuiDatePicker
-  aria-label="Date"
-  selected={selected}
-  onChange={(date) => date && setSelected(date)}
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, fullWidth: false, isInvalid: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
   },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isInvalid,
+  }: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiDatePicker
+        aria-label="Date"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isInvalid={isInvalid}
+        onChange={(date) => date && setSelected(date)}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const HighContrast: Story = {

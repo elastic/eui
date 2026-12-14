@@ -40,51 +40,33 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [selected, setSelected] = useState('small');
-
-<>
-  <EuiRadio
-    id="documentation-radio-small"
-    name="size"
-    label="Small"
-    checked={selected === 'small'}
-    onChange={() => setSelected('small')}
-  />
-  <EuiRadio
-    id="documentation-radio-large"
-    name="size"
-    label="Large"
-    checked={selected === 'large'}
-    onChange={() => setSelected('large')}
-  />
-</>`,
-    },
-    vrt: { skip: true },
+  args: { disabled: false },
+  argTypes: {
+    disabled: { control: 'boolean' },
   },
-  render: (_args: EuiRadioProps) => <DocumentationRadios />,
-};
+  render: function Render({ disabled }: EuiRadioProps) {
+    const [selected, setSelected] = useState('small');
 
-const DocumentationRadios = () => {
-  const [selected, setSelected] = useState('small');
-
-  return (
-    <>
-      <EuiRadio
-        id="documentation-radio-small"
-        name="size"
-        label="Small"
-        checked={selected === 'small'}
-        onChange={() => setSelected('small')}
-      />
-      <EuiRadio
-        id="documentation-radio-large"
-        name="size"
-        label="Large"
-        checked={selected === 'large'}
-        onChange={() => setSelected('large')}
-      />
-    </>
-  );
+    return (
+      <>
+        <EuiRadio
+          checked={selected === 'small'}
+          disabled={disabled}
+          id="documentation-radio-small"
+          label="Small"
+          name="size"
+          onChange={() => setSelected('small')}
+        />
+        <EuiRadio
+          checked={selected === 'large'}
+          disabled={disabled}
+          id="documentation-radio-large"
+          label="Large"
+          name="size"
+          onChange={() => setSelected('large')}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

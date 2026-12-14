@@ -10,7 +10,7 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
-import { OnRefreshChangeProps, REFRESH_UNIT_OPTIONS } from '../types';
+import { REFRESH_UNIT_OPTIONS } from '../types';
 
 import {
   EuiRefreshInterval,
@@ -40,39 +40,20 @@ type Story = StoryObj<EuiRefreshIntervalProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiRefreshIntervalProps) => <StatefulRefreshInterval />,
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isPaused, setIsPaused] = useState(true);
-const [refreshInterval, setRefreshInterval] = useState(1000);
+  render: function Render(_args: EuiRefreshIntervalProps) {
+    const [isPaused, setIsPaused] = useState(true);
+    const [refreshInterval, setRefreshInterval] = useState(1000);
 
-<EuiRefreshInterval
-  isPaused={isPaused}
-  refreshInterval={refreshInterval}
-  onRefreshChange={(props) => {
-    setIsPaused(props.isPaused);
-    setRefreshInterval(props.refreshInterval);
-  }}
-/>`,
-    },
-    vrt: { skip: true },
+    return (
+      <EuiRefreshInterval
+        isPaused={isPaused}
+        refreshInterval={refreshInterval}
+        onRefreshChange={(props) => {
+          setIsPaused(props.isPaused);
+          setRefreshInterval(props.refreshInterval);
+        }}
+      />
+    );
   },
-};
-
-const StatefulRefreshInterval = () => {
-  const [isPaused, setIsPaused] = useState(true);
-  const [refreshInterval, setRefreshInterval] = useState(1000);
-
-  const onRefreshChange = (props: OnRefreshChangeProps) => {
-    setIsPaused(props.isPaused);
-    setRefreshInterval(props.refreshInterval);
-  };
-
-  return (
-    <EuiRefreshInterval
-      isPaused={isPaused}
-      refreshInterval={refreshInterval}
-      onRefreshChange={onRefreshChange}
-    />
-  );
+  parameters: { vrt: { skip: true } },
 };

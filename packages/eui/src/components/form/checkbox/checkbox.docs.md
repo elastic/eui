@@ -8,7 +8,7 @@ docs_path: checkbox
 
 `EuiCheckbox` renders an `<input type="checkbox">`. Use it to let users select several options from a small list.
 
-<!-- eui-story id="forms-euicheckbox--documentation" label="EuiCheckbox" height="52" -->
+<!-- eui-story id="forms-euicheckbox--documentation" label="EuiCheckbox" height="52" controls="disabled,label" -->
 
 ## Types
 

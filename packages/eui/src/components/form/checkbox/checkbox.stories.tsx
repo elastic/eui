@@ -42,26 +42,25 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [checked, setChecked] = useState(false);
-
-<EuiCheckbox
-  id="documentation-checkbox"
-  label="Send me product updates"
-  checked={checked}
-  onChange={(e) => setChecked(e.target.checked)}
-/>`,
-    },
-    vrt: { skip: true },
+  args: { disabled: false, label: 'Send me product updates' },
+  argTypes: {
+    disabled: { control: 'boolean' },
+    label: { control: 'text' },
   },
-  render: (_args: EuiCheckboxProps) => (
-    <StatefulCheckbox
-      id="documentation-checkbox"
-      label="Send me product updates"
-      onChange={() => {}}
-    />
-  ),
+  render: function Render({ disabled, label }: EuiCheckboxProps) {
+    const [checked, setChecked] = useState(false);
+
+    return (
+      <EuiCheckbox
+        checked={checked}
+        disabled={disabled}
+        id="documentation-checkbox"
+        label={label}
+        onChange={(event) => setChecked(event.target.checked)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 const StatefulCheckbox = ({ checked, onChange, ...rest }: EuiCheckboxProps) => {

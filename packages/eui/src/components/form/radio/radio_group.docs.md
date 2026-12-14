@@ -8,7 +8,7 @@ docs_path: radio-group
 
 `EuiRadioGroup` generates a group of radios from `options`. Use it to let users choose one option out of a small list.
 
-<!-- eui-story id="forms-euiradiogroup--documentation" label="EuiRadioGroup" height="132" -->
+<!-- eui-story id="forms-euiradiogroup--documentation" label="EuiRadioGroup" height="132" controls="compressed,disabled" -->
 
 ## Usage
 

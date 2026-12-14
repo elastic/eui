@@ -125,33 +125,45 @@ const StatefulPlayground = ({
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const options = [
-  { value: 'option-1', inputDisplay: 'Option 1' },
-  { value: 'option-2', inputDisplay: 'Option 2' },
-  { value: 'option-3', inputDisplay: 'Option 3' },
-];
-const [value, setValue] = useState('option-1');
-
-<EuiSuperSelect
-  options={options}
-  valueOfSelected={value}
-  onChange={setValue}
-/>`,
-    },
-    vrt: { skip: true },
+  args: {
+    compressed: false,
+    fullWidth: false,
+    isInvalid: false,
+    isLoading: false,
   },
-  render: (_args: EuiSuperSelectProps) => (
-    <StatefulPlayground
-      valueOfSelected="option-1"
-      options={[
-        { value: 'option-1', inputDisplay: 'Option 1' },
-        { value: 'option-2', inputDisplay: 'Option 2' },
-        { value: 'option-3', inputDisplay: 'Option 3' },
-      ]}
-    />
-  ),
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isInvalid,
+    isLoading,
+  }: EuiSuperSelectProps) {
+    const options = [
+      { value: 'option-1', inputDisplay: 'Option 1' },
+      { value: 'option-2', inputDisplay: 'Option 2' },
+      { value: 'option-3', inputDisplay: 'Option 3' },
+    ];
+    const [value, setValue] = useState('option-1');
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={setValue}
+        options={options}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 /* VRT */

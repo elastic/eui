@@ -129,54 +129,43 @@ export const Playground: Story = {
   render: ({ ...args }) => <StatefulFlyout {...args} />,
 };
 
-const DocumentationFlyout = () => {
-  const [isOpen, setIsOpen] = useState(false);
-  const titleId = useGeneratedHtmlId({ prefix: 'documentationFlyoutTitle' });
-
-  return (
-    <>
-      <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
-      {isOpen && (
-        <EuiFlyout onClose={() => setIsOpen(false)} aria-labelledby={titleId}>
-          <EuiFlyoutHeader hasBorder>
-            <EuiTitle size="m">
-              <h2 id={titleId}>Flyout title</h2>
-            </EuiTitle>
-          </EuiFlyoutHeader>
-          <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
-          <EuiFlyoutFooter>
-            <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
-          </EuiFlyoutFooter>
-        </EuiFlyout>
-      )}
-    </>
-  );
-};
-
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isOpen, setIsOpen] = useState(false);
-const titleId = useGeneratedHtmlId();
-
-<EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
-{isOpen && (
-  <EuiFlyout onClose={() => setIsOpen(false)} aria-labelledby={titleId}>
-    <EuiFlyoutHeader hasBorder>
-      <EuiTitle size="m">
-        <h2 id={titleId}>Flyout title</h2>
-      </EuiTitle>
-    </EuiFlyoutHeader>
-    <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
-    <EuiFlyoutFooter>
-      <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
-    </EuiFlyoutFooter>
-  </EuiFlyout>
-)}`,
-    },
-    vrt: { skip: true },
+  args: { side: 'right', size: 'm', type: 'overlay' },
+  argTypes: {
+    side: { control: 'select', options: ['left', 'right'] },
+    size: { control: 'select', options: ['s', 'm', 'l', 'fill'] },
+    type: { control: 'select', options: ['push', 'overlay'] },
   },
-  render: (_args: EuiFlyoutProps) => <DocumentationFlyout />,
+  render: function Render({ side, size, type }: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'documentationFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            onClose={() => setIsOpen(false)}
+            side={side}
+            size={size}
+            type={type}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+            <EuiFlyoutFooter>
+              <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+            </EuiFlyoutFooter>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const WithBanner: Story = {

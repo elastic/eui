@@ -8,7 +8,7 @@ docs_path: color-picker
 
 `EuiColorPicker` is a color input with text entry, swatches and a spatial (HSV) picker. Text entry accepts hex and RGB(a).
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation" label="EuiColorPicker" height="320" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation" label="EuiColorPicker" height="320" controls="display,showAlpha" -->
 
 ## Types
 

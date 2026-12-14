@@ -8,7 +8,7 @@ docs_path: color-palette-picker
 
 `EuiColorPalettePicker` lets users select a palette for data visualizations like maps and charts. It opens a popover with the palette options.
 
-<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--documentation" label="EuiColorPalettePicker" height="320" -->
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--documentation" label="EuiColorPalettePicker" height="320" controls="compressed,fullWidth,selectionDisplay" -->
 
 ## Types
 

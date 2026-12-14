@@ -8,7 +8,7 @@ docs_path: selectable
 
 `EuiSelectable` is a list of options, with or without search. It is the same concept used in `EuiComboBox` and `EuiFilterGroup`.
 
-<!-- eui-story id="forms-euiselectable--documentation" label="EuiSelectable" height="156" -->
+<!-- eui-story id="forms-euiselectable--documentation" label="EuiSelectable" height="156" controls="isInvalid,isLoading" -->
 
 ## Types
 

@@ -8,7 +8,7 @@ docs_path: date-picker-range
 
 `EuiDatePickerRange` joins two `EuiDatePicker` components into one date range control. Pass them as `startDateControl` and `endDateControl`.
 
-<!-- eui-story id="forms-euidatepickerrange--documentation" label="EuiDatePickerRange" height="340" -->
+<!-- eui-story id="forms-euidatepickerrange--documentation" label="EuiDatePickerRange" height="340" controls="compressed,fullWidth,isInvalid" -->
 
 ## Usage
 

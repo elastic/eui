@@ -47,49 +47,34 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [idToSelectedMap, setIdToSelectedMap] = useState({
-  logs: true,
-});
-
-<EuiCheckboxGroup
-  legend={{ children: 'Data to ship' }}
-  options={[
-    { id: 'logs', label: 'Logs' },
-    { id: 'metrics', label: 'Metrics' },
-    { id: 'traces', label: 'Traces' },
-  ]}
-  idToSelectedMap={idToSelectedMap}
-  onChange={(id) =>
-    setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
-  }
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, disabled: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
   },
-  render: (_args: EuiCheckboxGroupProps) => <DocumentationCheckboxGroup />,
-};
+  render: function Render({ compressed, disabled }: EuiCheckboxGroupProps) {
+    const [idToSelectedMap, setIdToSelectedMap] = useState<
+      Record<string, boolean>
+    >({ logs: true });
 
-const DocumentationCheckboxGroup = () => {
-  const [idToSelectedMap, setIdToSelectedMap] = useState<
-    Record<string, boolean>
-  >({ logs: true });
-
-  return (
-    <EuiCheckboxGroup
-      legend={{ children: 'Data to ship' }}
-      options={[
-        { id: 'logs', label: 'Logs' },
-        { id: 'metrics', label: 'Metrics' },
-        { id: 'traces', label: 'Traces' },
-      ]}
-      idToSelectedMap={idToSelectedMap}
-      onChange={(id) =>
-        setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
-      }
-    />
-  );
+    return (
+      <EuiCheckboxGroup
+        compressed={compressed}
+        disabled={disabled}
+        idToSelectedMap={idToSelectedMap}
+        legend={{ children: 'Data to ship' }}
+        onChange={(id) =>
+          setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
+        }
+        options={[
+          { id: 'logs', label: 'Logs' },
+          { id: 'metrics', label: 'Metrics' },
+          { id: 'traces', label: 'Traces' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const HighContrast: Story = {

@@ -8,7 +8,7 @@ docs_path: super-select
 
 `EuiSuperSelect` is an alternative to `EuiSelect` that lets you customize how the input and the options look. It renders a select-style button that opens a popover with selectable items.
 
-<!-- eui-story id="forms-euisuperselect--documentation" label="EuiSuperSelect" height="320" -->
+<!-- eui-story id="forms-euisuperselect--documentation" label="EuiSuperSelect" height="320" controls="compressed,fullWidth,isInvalid,isLoading" -->
 
 ## Usage
 

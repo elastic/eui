@@ -8,7 +8,7 @@ docs_path: expression
 
 `EuiExpression` shows a `description` (left) and a `value` (right). Use it to show a rule or query clause that users can read and edit.
 
-<!-- eui-story id="forms-euiexpression--documentation" label="EuiExpression" height="58" -->
+<!-- eui-story id="forms-euiexpression--documentation" label="EuiExpression" height="58" controls="color,display,uppercase" -->
 
 ## Usage
 

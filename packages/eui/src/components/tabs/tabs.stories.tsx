@@ -75,43 +75,33 @@ const StatefulTabs: FunctionComponent<EuiTabsProps> = (args) => {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [selectedId, setSelectedId] = useState('cobalt');
-
-<EuiTabs>
-  <EuiTab isSelected={selectedId === 'cobalt'} onClick={() => setSelectedId('cobalt')}>
-    Cobalt
-  </EuiTab>
-  <EuiTab isSelected={selectedId === 'dextrose'} onClick={() => setSelectedId('dextrose')}>
-    Dextrose
-  </EuiTab>
-</EuiTabs>`,
-    },
-    vrt: { skip: true },
+  args: { bottomBorder: true, expand: false, size: 'm' },
+  argTypes: {
+    bottomBorder: { control: 'boolean' },
+    expand: { control: 'boolean' },
+    size: { control: 'select', options: ['s', 'm', 'l'] },
   },
-  render: (_args: EuiTabsProps) => <StatefulDocumentationTabs />,
-};
+  render: function Render({ bottomBorder, expand, size }: EuiTabsProps) {
+    const [selectedId, setSelectedId] = useState('cobalt');
 
-const StatefulDocumentationTabs: FunctionComponent = () => {
-  const [selectedId, setSelectedId] = useState('cobalt');
-
-  return (
-    <EuiTabs>
-      <EuiTab
-        isSelected={selectedId === 'cobalt'}
-        onClick={() => setSelectedId('cobalt')}
-      >
-        Cobalt
-      </EuiTab>
-      <EuiTab
-        isSelected={selectedId === 'dextrose'}
-        onClick={() => setSelectedId('dextrose')}
-      >
-        Dextrose
-      </EuiTab>
-    </EuiTabs>
-  );
+    return (
+      <EuiTabs bottomBorder={bottomBorder} expand={expand} size={size}>
+        <EuiTab
+          isSelected={selectedId === 'cobalt'}
+          onClick={() => setSelectedId('cobalt')}
+        >
+          Cobalt
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'dextrose'}
+          onClick={() => setSelectedId('dextrose')}
+        >
+          Dextrose
+        </EuiTab>
+      </EuiTabs>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const LongTabContent: Story = {

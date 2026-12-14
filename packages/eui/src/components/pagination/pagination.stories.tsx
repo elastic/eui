@@ -36,26 +36,25 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiPaginationProps) => (
-    <StatefulPagination
-      aria-label="Many pages example"
-      activePage={0}
-      pageCount={22}
-    />
-  ),
-  parameters: {
-    codeSnippet: {
-      snippet: `const [activePage, setActivePage] = useState(0);
-
-<EuiPagination
-  aria-label="Many pages example"
-  pageCount={22}
-  activePage={activePage}
-  onPageClick={setActivePage}
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, pageCount: 22 },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    pageCount: { control: 'number' },
   },
+  render: function Render({ compressed, pageCount }: EuiPaginationProps) {
+    const [activePage, setActivePage] = useState(0);
+
+    return (
+      <EuiPagination
+        activePage={activePage}
+        aria-label="Many pages example"
+        compressed={compressed}
+        onPageClick={setActivePage}
+        pageCount={pageCount}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 const StatefulPagination: FunctionComponent<EuiPaginationProps> = ({

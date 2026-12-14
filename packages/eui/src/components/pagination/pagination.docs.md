@@ -8,7 +8,7 @@ docs_path: pagination
 
 `EuiPagination` moves between pages of a custom list or table. Some components, like `EuiBasicTable`, have pagination built in.
 
-<!-- eui-story id="navigation-euipagination-euipagination--documentation" label="EuiPagination" height="52" -->
+<!-- eui-story id="navigation-euipagination-euipagination--documentation" label="EuiPagination" height="52" controls="compressed,pageCount" -->
 
 ## Types
 

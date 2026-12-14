@@ -147,38 +147,43 @@ export const AppendedTitles: Story = {
 };
 
 export const Documentation: Story = {
-  render: function Render(_args: EuiColorPalettePickerProps<string>) {
+  args: { compressed: false, fullWidth: false, selectionDisplay: 'palette' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    selectionDisplay: { control: 'select', options: ['palette', 'title'] },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    selectionDisplay,
+  }: EuiColorPalettePickerProps<string>) {
     const [value, setValue] = useState('palette1');
+    const palettes: EuiColorPalettePickerPaletteProps[] = [
+      {
+        value: 'palette1',
+        title: 'EUI color blind',
+        palette: euiPaletteColorBlind(),
+        type: 'fixed',
+      },
+      {
+        value: 'palette2',
+        title: 'EUI palette for status',
+        palette: euiPaletteForStatus(10),
+        type: 'gradient',
+      },
+    ];
 
     return (
       <EuiColorPalettePicker
-        palettes={getInitialPalettes()}
+        compressed={compressed}
+        fullWidth={fullWidth}
         onChange={setValue}
+        palettes={palettes}
+        selectionDisplay={selectionDisplay}
         valueOfSelected={value}
       />
     );
   },
-  parameters: {
-    codeSnippet: {
-      snippet: `<EuiColorPalettePicker
-  palettes={[
-    {
-      value: 'palette1',
-      title: 'EUI color blind',
-      palette: euiPaletteColorBlind(),
-      type: 'fixed',
-    },
-    {
-      value: 'palette2',
-      title: 'EUI palette for status',
-      palette: euiPaletteForStatus(10),
-      type: 'gradient',
-    },
-  ]}
-  onChange={setValue}
-  valueOfSelected={value}
-/>`,
-    },
-    vrt: { skip: true },
-  },
+  parameters: { vrt: { skip: true } },
 };

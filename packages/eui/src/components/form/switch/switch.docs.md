@@ -8,7 +8,7 @@ docs_path: switch
 
 `EuiSwitch` is a toggle for a setting that is on or off. Use it in place of `EuiCheckbox` when the label describes a true on/off state.
 
-<!-- eui-story id="forms-euiswitch--documentation" label="EuiSwitch" height="48" -->
+<!-- eui-story id="forms-euiswitch--documentation" label="EuiSwitch" height="48" controls="compressed,label" -->
 
 ## Usage
 

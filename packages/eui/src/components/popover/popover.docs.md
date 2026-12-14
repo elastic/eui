@@ -8,7 +8,7 @@ docs_path: popover
 
 `EuiPopover` hides controls or options behind a clickable element. Keep popover tasks simple and narrowly focused.
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation" label="EuiPopover" height="320" -->
+<!-- eui-story id="layout-euipopover-euipopover--documentation" label="EuiPopover" height="320" controls="anchorPosition,panelPaddingSize" -->
 
 ## Types
 

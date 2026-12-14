@@ -10,7 +10,7 @@ import React, { FunctionComponent, useState, useEffect } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 
-import { euiPaletteColorBlind } from '../../services';
+import { euiPaletteColorBlind, useColorPickerState } from '../../services';
 import { EuiButton } from '../button';
 import { EuiFormRow } from '../form';
 import { EuiColorPicker, EuiColorPickerProps } from './color_picker';
@@ -48,21 +48,27 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [color, setColor, errors] = useColorPickerState('#D36086');
-
-<EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
-  <EuiColorPicker onChange={setColor} color={color} isInvalid={!!errors} />
-</EuiFormRow>`,
-    },
-    vrt: { skip: true },
+  args: { display: 'default', showAlpha: false },
+  argTypes: {
+    display: { control: 'select', options: ['default', 'inline'] },
+    showAlpha: { control: 'boolean' },
   },
-  render: () => (
-    <EuiFormRow label="Pick a color">
-      <StatefulColorPicker color="#D36086" onChange={() => {}} />
-    </EuiFormRow>
-  ),
+  render: function Render({ display, showAlpha }: EuiColorPickerProps) {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+        <EuiColorPicker
+          color={color}
+          display={display}
+          isInvalid={!!errors}
+          onChange={setColor}
+          showAlpha={showAlpha}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const InFormRow: Story = {

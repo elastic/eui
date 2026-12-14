@@ -8,7 +8,7 @@ docs_path: range
 
 `EuiRange` is a slider for choosing one value between `min` and `max`. Use it only when the precise value is not important. If it matters, add `showInput` or use `EuiFieldNumber`.
 
-<!-- eui-story id="forms-euirange--documentation" label="EuiRange" height="68" -->
+<!-- eui-story id="forms-euirange--documentation" label="EuiRange" height="68" controls="compressed,disabled,showLabels" -->
 
 ## Types
 

@@ -143,54 +143,32 @@ export const Playground: Story = {
   },
 };
 
-const DocumentationSideNav = () => {
-  const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
-
-  return (
-    <EuiSideNav
-      heading="Elastic"
-      toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
-      isOpenOnMobile={isOpenOnMobile}
-      items={[
-        { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
-        {
-          id: 'data',
-          name: 'Data',
-          items: [
-            { id: 'indices', name: 'Indices', onClick: () => {} },
-            { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
-          ],
-        },
-      ]}
-    />
-  );
-};
-
 export const Documentation: Story = {
-  render: (_args: EuiSideNavProps) => <DocumentationSideNav />,
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+  args: { heading: 'Elastic' },
+  argTypes: { heading: { control: 'text' } },
+  render: function Render({ heading }: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
 
-<EuiSideNav
-  heading="Elastic"
-  toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
-  isOpenOnMobile={isOpenOnMobile}
-  items={[
-    { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
-    {
-      id: 'data',
-      name: 'Data',
-      items: [
-        { id: 'indices', name: 'Indices', onClick: () => {} },
-        { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
-      ],
-    },
-  ]}
-/>`,
-    },
-    vrt: { skip: true },
+    return (
+      <EuiSideNav
+        heading={heading}
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
+          {
+            id: 'data',
+            name: 'Data',
+            items: [
+              { id: 'indices', name: 'Indices', onClick: () => {} },
+              { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
+            ],
+          },
+        ]}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
   },
+  parameters: { vrt: { skip: true } },
 };
 
 export const MobileSideNav: Story = {

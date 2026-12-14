@@ -58,27 +58,21 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [value, setValue] = useState('## Hello world!');
+  args: { height: 250 },
+  argTypes: { height: { control: 'number' } },
+  render: function Render({ height }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Hello world!');
 
-<EuiMarkdownEditor
-  aria-label="Markdown editor"
-  value={value}
-  onChange={setValue}
-  height={250}
-/>`,
-    },
-    vrt: { skip: true },
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={height}
+        onChange={setValue}
+        value={value}
+      />
+    );
   },
-  render: (_args: EuiMarkdownEditorProps) => (
-    <StatefulMarkdownEditor
-      aria-label="Markdown editor"
-      value="## Hello world!"
-      height={250}
-      onChange={() => {}}
-    />
-  ),
+  parameters: { vrt: { skip: true } },
 };
 
 export const ViewMode: Story = {

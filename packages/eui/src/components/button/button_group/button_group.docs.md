@@ -8,7 +8,7 @@ docs_path: button-group
 
 `EuiButtonGroup` groups related buttons in a row. Use it for related actions or for radio-like and checkbox-like toggles.
 
-<!-- eui-story id="navigation-euibuttongroup--documentation" label="EuiButtonGroup" height="60" -->
+<!-- eui-story id="navigation-euibuttongroup--documentation" label="EuiButtonGroup" height="60" controls="gutterSize,isFullWidth" -->
 
 ## Types
 

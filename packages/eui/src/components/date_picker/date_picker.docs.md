@@ -8,7 +8,7 @@ docs_path: date-picker
 
 `EuiDatePicker` is the base of EUI's date and time controls. It uses `moment` for formatting and a fork of `react-datepicker` for accessibility. It needs `selected` and `onChange`.
 
-<!-- eui-story id="forms-euidatepicker--documentation" label="EuiDatePicker" height="340" -->
+<!-- eui-story id="forms-euidatepicker--documentation" label="EuiDatePicker" height="340" controls="compressed,fullWidth,isInvalid" -->
 
 ## Types
 

@@ -8,7 +8,7 @@ docs_path: radio
 
 `EuiRadio` renders a single `<input type="radio">`. Use radios to let users choose one option out of a short list.
 
-<!-- eui-story id="forms-euiradio--documentation" label="EuiRadio" height="76" -->
+<!-- eui-story id="forms-euiradio--documentation" label="EuiRadio" height="76" controls="disabled" -->
 
 ## Types
 

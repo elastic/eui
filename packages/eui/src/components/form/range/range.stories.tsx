@@ -145,30 +145,29 @@ moveStorybookControlsToCategory(
 );
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [value, setValue] = useState('50');
-
-<EuiRange
-  min={0}
-  max={100}
-  value={value}
-  onChange={(e) => setValue(e.currentTarget.value)}
-  showLabels
-  aria-label="Choose a value"
-/>`,
-    },
-    vrt: { skip: true },
+  args: { compressed: false, disabled: false, showLabels: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    showLabels: { control: 'boolean' },
   },
-  render: () => (
-    <StatefulPlayground
-      min={0}
-      max={100}
-      value="50"
-      showLabels
-      aria-label="Choose a value"
-    />
-  ),
+  render: function Render({ compressed, disabled, showLabels }: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        compressed={compressed}
+        disabled={disabled}
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showLabels={showLabels}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const ValueTooltip: Story = {

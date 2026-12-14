@@ -12,7 +12,7 @@ docs_path: combo-box
 - users need to select more than one option, or
 - users may add their own value.
 
-<!-- eui-story id="forms-euicombobox--documentation" label="EuiComboBox" height="320" -->
+<!-- eui-story id="forms-euicombobox--documentation" label="EuiComboBox" height="320" controls="compressed,fullWidth,isClearable,isInvalid" -->
 
 ## Single and multiple selection
 

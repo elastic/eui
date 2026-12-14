@@ -57,7 +57,11 @@ type Story = StoryObj<EuiHeaderProps>;
 export const Playground: Story = {};
 
 export const Documentation: Story = {
-  render: (_args: EuiHeaderProps) => (
+  args: { theme: 'default' },
+  argTypes: {
+    theme: { control: 'select', options: ['default', 'dark'] },
+  },
+  render: ({ theme }: EuiHeaderProps) => (
     <EuiHeader
       sections={[
         {
@@ -73,6 +77,7 @@ export const Documentation: Story = {
           ],
         },
       ]}
+      theme={theme}
     />
   ),
   parameters: { vrt: { skip: true } },

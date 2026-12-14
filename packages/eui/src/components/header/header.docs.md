@@ -8,7 +8,7 @@ docs_path: header
 
 `EuiHeader` is the top bar of an app, for global navigation. Build it from sections, logo, link, breadcrumb and button parts.
 
-<!-- eui-story id="layout-euiheader-euiheader--documentation" label="EuiHeader" height="76" -->
+<!-- eui-story id="layout-euiheader-euiheader--documentation" label="EuiHeader" height="76" controls="theme" -->
 
 ## Types
 

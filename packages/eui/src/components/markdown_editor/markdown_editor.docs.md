@@ -8,7 +8,7 @@ docs_path: markdown-editor
 
 `EuiMarkdownEditor` is for writing technical content in markdown: text, code and images. It has a toolbar, a text area and an optional drop zone for files. A preview mode renders the content with `EuiMarkdownFormat`.
 
-<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation" label="EuiMarkdownEditor" height="370" -->
+<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation" label="EuiMarkdownEditor" height="370" controls="height" -->
 
 ## Types
 

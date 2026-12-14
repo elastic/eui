@@ -89,31 +89,47 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const options = [
-  { label: 'Apple' },
-  { label: 'Banana' },
-  { label: 'Cherry' },
-];
-const [selectedOptions, setSelectedOptions] = useState([]);
-
-<EuiComboBox
-  aria-label="Choose fruits"
-  options={options}
-  selectedOptions={selectedOptions}
-  onChange={setSelectedOptions}
-/>`,
-    },
-    vrt: { skip: true },
+  args: {
+    compressed: false,
+    fullWidth: false,
+    isClearable: true,
+    isInvalid: false,
   },
-  render: () => (
-    <StatefulComboBox
-      aria-label="Choose fruits"
-      options={[{ label: 'Apple' }, { label: 'Banana' }, { label: 'Cherry' }]}
-      selectedOptions={[]}
-    />
-  ),
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isClearable,
+    isInvalid,
+  }: EuiComboBoxProps<{}>) {
+    const options = [
+      { label: 'Apple' },
+      { label: 'Banana' },
+      { label: 'Cherry' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose fruits"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isClearable={isClearable}
+        isInvalid={isInvalid}
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const MultipleInstances: Story = {

@@ -75,7 +75,13 @@ interface LineNumbersConfig {
 }
 
 export type EuiCodeBlockProps = EuiCodeSharedProps & {
+  /**
+   * Sets the padding inside the code block.
+   */
   paddingSize?: EuiCodeBlockPaddingSize;
+  /**
+   * Sets the font size of the code.
+   */
   fontSize?: EuiCodeBlockFontSize;
 
   /**

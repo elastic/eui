@@ -9,7 +9,7 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiExpression, EuiExpressionProps } from './expression';
+import { COLORS, EuiExpression, EuiExpressionProps } from './expression';
 
 const meta: Meta<EuiExpressionProps> = {
   title: 'Forms/EuiExpression',
@@ -37,11 +37,27 @@ export const Playground: Story = {
 };
 
 export const Documentation: Story = {
-  render: (_args: EuiExpressionProps) => (
+  args: { color: 'success', display: 'inline', uppercase: true },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    display: { control: 'select', options: ['inline', 'columns'] },
+    uppercase: { control: 'boolean' },
+  },
+  render: ({ color, display, uppercase }: EuiExpressionProps) => (
     <>
-      <EuiExpression description="Select" value="count(*)" onClick={() => {}} />
       <EuiExpression
+        color={color}
+        description="Select"
+        display={display}
+        onClick={() => {}}
+        uppercase={uppercase}
+        value="count(*)"
+      />
+      <EuiExpression
+        color={color}
         description="From"
+        display={display}
+        uppercase={uppercase}
         value="kibana_sample_data_ky_counties"
       />
     </>

@@ -197,46 +197,35 @@ export const InteractiveChildren: Story = {
   }),
 };
 
-const DocumentationInputPopover = (_args: EuiInputPopoverProps) => {
-  const [isOpen, setIsOpen] = useState(false);
-
-  return (
-    <EuiInputPopover
-      isOpen={isOpen}
-      closePopover={() => setIsOpen(false)}
-      input={
-        <EuiFieldText
-          aria-label="Focus to open the popover"
-          placeholder="Focus me"
-          onFocus={() => setIsOpen(true)}
-        />
-      }
-    >
-      Popover content
-    </EuiInputPopover>
-  );
-};
-
 export const Documentation: Story = {
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isOpen, setIsOpen] = useState(false);
-
-<EuiInputPopover
-  isOpen={isOpen}
-  closePopover={() => setIsOpen(false)}
-  input={
-    <EuiFieldText
-      aria-label="Focus to open the popover"
-      placeholder="Focus me"
-      onFocus={() => setIsOpen(true)}
-    />
-  }
->
-  Popover content
-</EuiInputPopover>`,
+  args: { anchorPosition: 'downLeft', fullWidth: false },
+  argTypes: {
+    anchorPosition: {
+      control: 'select',
+      options: ['downLeft', 'downCenter', 'downRight'],
     },
-    vrt: { skip: true },
+    fullWidth: { control: 'boolean' },
   },
-  render: (args) => <DocumentationInputPopover {...args} />,
+  render: function Render({ anchorPosition, fullWidth }: EuiInputPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiInputPopover
+        anchorPosition={anchorPosition}
+        closePopover={() => setIsOpen(false)}
+        fullWidth={fullWidth}
+        input={
+          <EuiFieldText
+            aria-label="Focus to open the popover"
+            placeholder="Focus me"
+            onFocus={() => setIsOpen(true)}
+          />
+        }
+        isOpen={isOpen}
+      >
+        Popover content
+      </EuiInputPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
