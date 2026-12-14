@@ -15,11 +15,18 @@ import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiSpacer } from '../spacer';
 import { EuiText } from '../text';
 
-import { EuiLoadingSpinner, EuiLoadingSpinnerProps } from './loading_spinner';
+import {
+  EuiLoadingSpinner,
+  EuiLoadingSpinnerProps,
+  SIZES,
+} from './loading_spinner';
 
 const meta: Meta<EuiLoadingSpinnerProps> = {
   title: 'Display/EuiLoadingSpinner',
   component: EuiLoadingSpinner,
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
   args: {
     size: 'm',
   },
@@ -42,7 +49,7 @@ const CurrentColorExamples = () => (
       <p>In a badge, the ring uses the badge text color.</p>
     </EuiText>
     <EuiSpacer size="s" />
-    <EuiFlexGroup gutterSize="s" alignItems="center" wrap>
+    <EuiFlexGroup gutterSize="s" alignItems="center" wrap responsive={false}>
       {badgeColors.map((color) => (
         <EuiFlexItem key={color} grow={false}>
           <EuiBadge color={color}>
@@ -75,18 +82,34 @@ const CurrentColorExamples = () => (
   </>
 );
 
-export const Playground: Story = {
-  render: (args) => (
-    <>
-      <EuiLoadingSpinner {...args} />
-      <EuiSpacer size="xl" />
-      <CurrentColorExamples />
-    </>
-  ),
-};
+export const Playground: Story = {};
 
 export const CustomColor: Story = {
   args: {
     color: { border: 'pink', highlight: 'purple' },
   },
+};
+
+/** VRT only */
+
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      exclude: ['size'],
+    },
+  },
+  render: (args) => (
+    <>
+      <EuiFlexGroup gutterSize="s" alignItems="center" wrap responsive={false}>
+        <EuiLoadingSpinner {...args} size="s" />
+        <EuiLoadingSpinner {...args} size="m" />
+        <EuiLoadingSpinner {...args} size="l" />
+        <EuiLoadingSpinner {...args} size="xl" />
+        <EuiLoadingSpinner {...args} size="xxl" />
+      </EuiFlexGroup>
+      <EuiSpacer size="xl" />
+      <CurrentColorExamples />
+    </>
+  ),
 };
