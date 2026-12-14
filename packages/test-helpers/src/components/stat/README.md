@@ -23,4 +23,4 @@ Set `data-test-subj` on `<EuiStat>`. EUI spreads it onto the wrapper `<div>`, wh
 
 ## Deliberately excluded
 
-`isLoading`. EUI replaces the value with `--` and adds an `aria-label`, both of which `getTitle()` already exposes. `titleColor` and `textAlign` are Emotion styles with no stable attribute.
+`isLoading`. EUI replaces the value with `--`, which `getTitle()` exposes. `titleColor` and `textAlign` are Emotion styles with no stable attribute.
