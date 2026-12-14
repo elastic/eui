@@ -26,7 +26,7 @@ const PATH_LENGTH = 360;
 const ringProps = {
   cx: 12,
   cy: 12,
-  r: 9.5,
+  r: 11,
   pathLength: PATH_LENGTH,
 };
 
