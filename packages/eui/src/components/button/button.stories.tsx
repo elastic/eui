@@ -56,7 +56,7 @@ export const Playground: Story = {
 disableStorybookControls(Playground, ['buttonRef']);
 
 export const Documentation: Story = {
-  args: { fill: true, color: 'primary', size: 'm', isLoading: false },
+  args: { fill: true, color: 'primary', size: 'm' },
   argTypes: {
     fill: { control: 'boolean' },
     color: { control: 'select', options: EXTENDED_BUTTON_COLORS },
