@@ -294,10 +294,10 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const [openPosition, setOpenPosition] = useState<EuiPopoverPosition | null>(
       null
     );
-    // Outside clicks are ignored for one frame after opening. Events of the gesture that opened
-    // the popover (e.g. a mousedown re-dispatched by a wrapper) must not close it.
+    // The focus trap is enabled one frame after opening, like before. This keeps the order in which
+    // nested focus traps (e.g. in `EuiInputPopover`) activate, and ignores events of the gesture
+    // that opened the popover (e.g. a mousedown re-dispatched by a wrapper).
     const [isOpenStable, setIsOpenStable] = useState(false);
-    const isOpenStableRef = useLatest(isOpenStable);
 
     const getFocusableToggleButton = useCallback(() => {
       if (buttonRef.current) {
@@ -347,14 +347,21 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
       });
     }, [getFocusableToggleButton]);
 
+    // The focus trap is only enabled a frame after opening, so Escape is also handled on the
+    // wrapper. A keypress can reach both, so each native event is only handled once.
+    const handledEscapeEvents = useRef(new WeakSet<Event>());
+
     const onEscapeKey = useCallback(
-      (event: Event) => {
-        if (isOpen) {
-          event.preventDefault();
-          event.stopPropagation();
-          closePopover();
-          handleStrandedFocus();
-        }
+      (event: Event | KeyboardEvent) => {
+        const nativeEvent = 'nativeEvent' in event ? event.nativeEvent : event;
+
+        if (!isOpen || handledEscapeEvents.current.has(nativeEvent)) return;
+        handledEscapeEvents.current.add(nativeEvent);
+
+        event.preventDefault();
+        event.stopPropagation();
+        closePopover();
+        handleStrandedFocus();
       },
       [closePopover, handleStrandedFocus, isOpen]
     );
@@ -362,7 +369,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const onKeyDown = useCallback(
       (event: KeyboardEvent) => {
         if (event.key === keys.ESCAPE) {
-          onEscapeKey(event as unknown as Event);
+          onEscapeKey(event);
         }
       },
       [onEscapeKey]
@@ -370,8 +377,6 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
 
     const onClickOutside = useCallback(
       (event: Event) => {
-        if (!isOpenStableRef.current) return;
-
         if (
           buttonRef.current &&
           !buttonRef.current.contains(event.target as Node)
@@ -379,7 +384,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
           closePopover();
         }
       },
-      [closePopover, isOpenStableRef]
+      [closePopover]
     );
 
     const positionPopover = useCallback(
@@ -740,12 +745,12 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
       panel = (
         <EuiPortal {...(insert && { insert })}>
           <EuiFocusTrap
-            clickOutsideDisables={isOpenStable}
+            clickOutsideDisables={true}
             onClickOutside={onClickOutside}
             returnFocus={isOpen ? returnFocusConfig : false}
             initialFocus={initialFocus}
             onEscapeKey={onEscapeKey}
-            disabled={!ownFocus || !isOpen}
+            disabled={!ownFocus || !isOpen || !isOpenStable}
             {...focusTrapProps}
           >
             <EuiButtonResetProvider>
@@ -798,7 +803,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
         css={popoverStyles}
         className={classes}
         ref={setPopoverRef}
-        {...(!ownFocus && { onKeyDown })}
+        onKeyDown={onKeyDown}
         {...rest}
       >
         {typeof HTMLElement !== 'undefined' && button instanceof HTMLElement

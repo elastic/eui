@@ -231,6 +231,8 @@ describe('EuiPopover', () => {
           />
         );
 
+        await waitForEuiPopoverOpen();
+
         fireEvent.keyDown(container, {
           key: keys.ESCAPE,
         });

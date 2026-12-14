@@ -291,4 +291,59 @@ describe('EuiPopover', () => {
       cy.get('[data-popover-panel]').should('exist');
     });
   });
+
+  describe('when another popover is opened', () => {
+    const TwoPopovers = () => {
+      const [isFirstOpen, setIsFirstOpen] = useState(false);
+      const [isSecondOpen, setIsSecondOpen] = useState(false);
+
+      return (
+        <>
+          <EuiInputPopover
+            ownFocus
+            isOpen={isFirstOpen}
+            closePopover={() => setIsFirstOpen(false)}
+            input={
+              <button
+                data-test-subj="firstToggle"
+                onClick={() => setIsFirstOpen(!isFirstOpen)}
+              >
+                First
+              </button>
+            }
+          >
+            <div data-test-subj="firstContent">First content</div>
+          </EuiInputPopover>
+          <div style={{ height: 200 }} />
+          <EuiInputPopover
+            ownFocus
+            isOpen={isSecondOpen}
+            closePopover={() => setIsSecondOpen(false)}
+            input={
+              <button
+                data-test-subj="secondToggle"
+                onClick={() => setIsSecondOpen(!isSecondOpen)}
+              >
+                Second
+              </button>
+            }
+          >
+            <div data-test-subj="secondContent">Second content</div>
+          </EuiInputPopover>
+        </>
+      );
+    };
+
+    it('closes the first popover when it has a focus trap', () => {
+      cy.mount(<TwoPopovers />);
+
+      cy.get('[data-test-subj="firstToggle"]').realClick();
+      cy.get('[data-test-subj="firstContent"]').should('exist');
+      cy.wait(100); // Wait for the popover's focus trap to become active
+
+      cy.get('[data-test-subj="secondToggle"]').realClick();
+      cy.get('[data-test-subj="secondContent"]').should('exist');
+      cy.get('[data-test-subj="firstContent"]').should('not.exist');
+    });
+  });
 });
