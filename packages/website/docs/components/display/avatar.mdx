@@ -229,16 +229,28 @@ Use `legend` to name the group for assistive technology. An expandable group add
 
 ```tsx interactive
 import React from 'react';
-import { EuiAvatar, EuiAvatarGroup } from '@elastic/eui';
+import { EuiAvatar, EuiAvatarGroup, EuiSpacer, EuiTitle } from '@elastic/eui';
 
 export default () => (
-  <EuiAvatarGroup legend="Assignees" max={4} total={12}>
-    <EuiAvatar name="Raphael" />
-    <EuiAvatar name="Donatello" />
-    <EuiAvatar name="Leonardo" />
-    <EuiAvatar name="Michelangelo" />
-    <EuiAvatar name="Splinter" />
-  </EuiAvatarGroup>
+  <div>
+    <EuiAvatarGroup legend="Assignees" max={4} total={12}>
+      <EuiAvatar name="Raphael" />
+      <EuiAvatar name="Donatello" />
+      <EuiAvatar name="Leonardo" />
+      <EuiAvatar name="Michelangelo" />
+      <EuiAvatar name="Splinter" />
+    </EuiAvatarGroup>
+    <EuiSpacer />
+    <EuiTitle size="xs">
+      <h3>With image</h3>
+    </EuiTitle>
+    <EuiSpacer />
+    <EuiAvatarGroup legend="Photo collections" max={4} total={120}>
+      <EuiAvatar name="Cats" imageUrl="https://picsum.photos/id/40/64" />
+      <EuiAvatar name="Nature" imageUrl="https://picsum.photos/id/13/64" />
+      <EuiAvatar name="Travel" imageUrl="https://picsum.photos/id/57/64" />
+    </EuiAvatarGroup>
+  </div>
 );
 ```
 
