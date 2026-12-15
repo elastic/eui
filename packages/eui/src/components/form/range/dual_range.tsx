@@ -7,12 +7,13 @@
  */
 
 import React, {
+  forwardRef,
   useCallback,
   useRef,
   useState,
   type ChangeEvent,
   type FocusEvent,
-  type FunctionComponent,
+  type ForwardedRef,
   type KeyboardEvent,
   type MouseEvent,
 } from 'react';
@@ -20,6 +21,7 @@ import classNames from 'classnames';
 
 import {
   keys,
+  useCombinedRefs,
   useEuiMemoizedStyles,
   useEuiTheme,
   useGeneratedHtmlId,
@@ -55,39 +57,42 @@ type ChangeSourceEvent =
   | KeyboardEvent<HTMLInputElement>
   | KeyboardEvent<HTMLDivElement>;
 
-export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
-  min = 0,
-  max = 100,
-  step = 1,
-  compressed = false,
-  isLoading = false,
-  showLabels = false,
-  showInput = false,
-  showRange = true,
-  showTicks = false,
-  levels = [],
-  className,
-  css: customCss,
-  disabled,
-  fullWidth: _fullWidth,
-  readOnly,
-  id: propsId,
-  name,
-  tickInterval,
-  ticks,
-  onBlur,
-  onChange,
-  onFocus,
-  value,
-  isInvalid,
-  append,
-  prepend,
-  minInputProps,
-  maxInputProps,
-  inputPopoverProps,
-  isDraggable,
-  ...rest
-}) => {
+const EuiDualRangeInner = (
+  {
+    min = 0,
+    max = 100,
+    step = 1,
+    compressed = false,
+    isLoading = false,
+    showLabels = false,
+    showInput = false,
+    showRange = true,
+    showTicks = false,
+    levels = [],
+    className,
+    css: customCss,
+    disabled,
+    fullWidth: _fullWidth,
+    readOnly,
+    id: propsId,
+    name,
+    tickInterval,
+    ticks,
+    onBlur,
+    onChange,
+    onFocus,
+    value,
+    isInvalid,
+    append,
+    prepend,
+    minInputProps,
+    maxInputProps,
+    inputPopoverProps,
+    isDraggable,
+    ...rest
+  }: EuiDualRangeProps,
+  ref: ForwardedRef<HTMLDivElement>
+) => {
   const theme = useEuiTheme();
   const rangeStyles = useEuiMemoizedStyles(euiRangeStyles);
   const { defaultFullWidth } = useFormContext();
@@ -375,6 +380,7 @@ export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
   );
 
   const showInputOnly = isInPopover;
+  const popoverRef = useCombinedRefs([ref, inputPopoverProps?.inputRef]);
   const canShowDropdown = showInputOnly && !readOnly && !disabled;
 
   const minInput = !!showInput ? (
@@ -523,6 +529,7 @@ export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
 
   const theRange = (
     <EuiRangeWrapper
+      ref={showInputOnly ? undefined : ref}
       css={cssStyles}
       className={classes}
       fullWidth={fullWidth}
@@ -680,6 +687,7 @@ export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
         'euiDualRange__popover',
         inputPopoverProps?.className
       )}
+      inputRef={popoverRef}
       input={
         <EuiFormControlLayoutDelimited
           startControl={minInput!}
@@ -706,5 +714,9 @@ export const EuiDualRange: FunctionComponent<EuiDualRangeProps> = ({
 
   return thePopover || theRange;
 };
+
+export const EuiDualRange = forwardRef<HTMLDivElement, EuiDualRangeProps>(
+  EuiDualRangeInner
+);
 
 EuiDualRange.displayName = 'EuiDualRange';

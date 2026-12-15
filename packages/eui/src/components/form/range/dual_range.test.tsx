@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
+import React, { createRef, useState } from 'react';
 import { act, fireEvent } from '@testing-library/react';
 import { requiredProps } from '../../../test';
 import { shouldRenderCustomStyles } from '../../../test/internal';
@@ -76,6 +76,33 @@ describe('EuiDualRange', () => {
     );
 
     expect(container.firstChild).toMatchSnapshot();
+  });
+
+  describe('ref', () => {
+    it('is forwarded to the range wrapper', () => {
+      const ref = createRef<HTMLDivElement>();
+      const { container } = render(<EuiDualRange {...props} ref={ref} />);
+
+      expect(ref.current).toBe(container.firstChild);
+      expect(ref.current).toHaveClass('euiDualRange');
+    });
+
+    it('is forwarded to the popover wrapper with `inputWithPopover`', () => {
+      const ref = createRef<HTMLDivElement>();
+      const inputRef = createRef<HTMLDivElement>();
+      const { container } = render(
+        <EuiDualRange
+          {...props}
+          showInput="inputWithPopover"
+          inputPopoverProps={{ inputRef }}
+          ref={ref}
+        />
+      );
+
+      expect(ref.current).toBe(container.firstChild);
+      expect(ref.current).toHaveClass('euiDualRange__popover');
+      expect(inputRef.current).toBe(ref.current);
+    });
   });
 
   describe('props', () => {
