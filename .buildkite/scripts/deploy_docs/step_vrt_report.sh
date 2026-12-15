@@ -13,6 +13,71 @@ source .buildkite/scripts/common/utils.sh
 export GH_TOKEN="${VAULT_GITHUB_TOKEN}"
 
 ############################################################
+#         One PR comment, updated on every build           #
+############################################################
+
+VRT_COMMENT_MARKER='<!-- vrt-diff-report -->'
+VRT_MAX_PREVIOUS_BUILDS=10
+
+# Print the id of the existing VRT report comment, or nothing.
+find_vrt_comment_id() {
+  gh api "repos/elastic/eui/issues/${BUILDKITE_PULL_REQUEST}/comments" --paginate \
+    --jq "[.[] | select(.body | contains(\"${VRT_COMMENT_MARKER}\"))] | last | .id // empty" \
+    2>/dev/null | tail -n 1
+}
+
+# Print the "Previous builds" section for the new comment.
+# The old comment's current build moves to the top of the list.
+# $1: body of the existing comment (may be empty)
+make_previous_builds_html() {
+  local old_body="$1"
+  local entries="" current num url summary
+
+  current="$(sed -n 's/^<!-- vrt-current: \(.*\) -->$/\1/p' <<< "${old_body}" | head -n 1)"
+  if [[ -n "${current}" ]]; then
+    IFS='|' read -r num url summary <<< "${current}"
+    entries="- [Build #${num}](${url}) - ${summary}"$'\n'
+  fi
+  entries+="$(grep '^- \[Build #' <<< "${old_body}" || true)"
+  entries="$(head -n "${VRT_MAX_PREVIOUS_BUILDS}" <<< "${entries}" | sed '/^$/d')"
+
+  [[ -n "${entries}" ]] || return 0
+  printf '\n<details>\n<summary>Previous builds</summary>\n<br>\n\n%s\n\n</details>\n' "${entries}"
+}
+
+# Create the VRT report comment, or update it in place.
+# Sets the `vrt_comment_url` meta-data when the comment is posted.
+# $1: report body (markdown/html)
+# $2: one-line summary of this build, e.g. "10 visual differences"
+upsert_vrt_comment() {
+  local report="$1" summary="$2"
+  local comment_id old_body body url
+
+  comment_id="$(find_vrt_comment_id || true)"
+  old_body=""
+  if [[ -n "${comment_id}" ]]; then
+    old_body="$(gh api "repos/elastic/eui/issues/comments/${comment_id}" --jq .body 2>/dev/null || true)"
+  fi
+
+  body="${VRT_COMMENT_MARKER}"$'\n'
+  body+="<!-- vrt-current: ${BUILDKITE_BUILD_NUMBER}|${BUILDKITE_BUILD_URL}|${summary} -->"$'\n'
+  body+="${report}"
+  body+="$(make_previous_builds_html "${old_body}")"
+
+  if [[ -n "${comment_id}" ]] && url="$(jq -n --arg body "${body}" '{body: $body}' \
+    | gh api -X PATCH "repos/elastic/eui/issues/comments/${comment_id}" --input - --jq .html_url 2>/dev/null)"; then
+    :
+  elif url="$(gh pr comment "${BUILDKITE_PULL_REQUEST}" --repo elastic/eui \
+    --body-file <(printf '%s' "${body}") 2>/dev/null)"; then
+    :
+  else
+    echo "Failed to post PR comment (GH_TOKEN missing or gh CLI error); skipping"
+    return 0
+  fi
+  buildkite-agent meta-data set vrt_comment_url "${url}"
+}
+
+############################################################
 #              Aggregate per-variant results               #
 ############################################################
 
@@ -67,6 +132,10 @@ fi
 
 if [[ "${any_failed}" == "false" ]]; then
   buildkite-agent meta-data set vrt_passed "true"
+  # Don't leave an outdated diff table behind
+  if [[ -n "$(find_vrt_comment_id || true)" ]]; then
+    upsert_vrt_comment "## :white_check_mark: Visual regression tests passed" "passed"
+  fi
   exit 0
 fi
 
@@ -182,12 +251,6 @@ if [[ "${#pr_comment_body}" -gt 60000 ]]; then
   pr_comment_body="${truncated}"$'\n</tbody>\n</table>\n</details>\n\n_Table truncated - see the [Buildkite annotation]('"${BUILDKITE_BUILD_URL}"') for the full diff._'
 fi
 
-if vrt_comment_url="$(gh pr comment "${BUILDKITE_PULL_REQUEST}" \
-  --repo elastic/eui \
-  --body-file <(printf '%s' "${pr_comment_body}") 2>/dev/null)"; then
-  buildkite-agent meta-data set vrt_comment_url "${vrt_comment_url}"
-else
-  echo "Failed to post PR comment (GH_TOKEN missing or gh CLI error); skipping"
-fi
+upsert_vrt_comment "${pr_comment_body}" "${total_count} visual difference$([ "${total_count}" -ne 1 ] && echo s)"
 
 exit 1
