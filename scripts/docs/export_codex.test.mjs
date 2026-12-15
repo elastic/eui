@@ -6,6 +6,7 @@ import test from 'node:test';
 
 import {
   discoverDocs,
+  extractStoryReferences,
   generatePrototype,
   parseDocument,
   renderApiMarkdown,
@@ -278,6 +279,7 @@ test('writes consecutive Do and Dont markers as one row of guidelines', () => {
       '',
       `<!-- eui-do id="${id}" text="Use a filled button for the main action." height="80" -->`,
       `<!-- eui-dont id="${id}" text="Do not fill every button." -->`,
+      '## After',
     ].join('\n'),
   };
 
@@ -295,6 +297,7 @@ test('writes consecutive Do and Dont markers as one row of guidelines', () => {
   assert.match(codex, /\*\*Don't:\*\* Do not fill every button\./);
   assert.match(codex, /```tsx\n<EuiButton fill>Save changes<\/EuiButton>\n```/);
   assert.doesNotMatch(codex, /eui-do|eui-dont/);
+  assert.match(codex, /documentation\)\n\n## After/);
 });
 
 test('marks a beta or deprecated page in the sidebar and with a note', () => {
@@ -319,4 +322,62 @@ test('marks a beta or deprecated page in the sidebar and with a note', () => {
       ),
     /status must be one of beta, deprecated/
   );
+});
+
+test('gives a related guidance card the screenshot of its page when there is one', () => {
+  const document = {
+    metadata: { title: 'X', description: 'x', docsPath: 'x', slug: 'x' },
+    body: [
+      '# X',
+      '',
+      '## Related guidance',
+      '',
+      '- [Badge](/docs/components/badge/)',
+      '- [Tabs](/docs/components/tabs/)',
+    ].join('\n'),
+  };
+
+  const website = toWebsiteMdx(
+    document,
+    {},
+    () => 'A description.',
+    (href) =>
+      href.includes('badge')
+        ? '@site/static/img/components/badge.png'
+        : undefined
+  );
+
+  assert.match(
+    website,
+    /\{ label: "Badge", href: "\/docs\/components\/badge\/", description: "A description\.", image: require\("@site\/static\/img\/components\/badge\.png"\)\.default \}/
+  );
+  assert.match(
+    website,
+    /\{ label: "Tabs", href: "\/docs\/components\/tabs\/", description: "A description\." \}/
+  );
+});
+
+test('writes a Do or Dont that only exists as an image', () => {
+  const document = {
+    metadata: { title: 'X', description: 'x', docsPath: 'x', slug: 'x' },
+    body: [
+      '# X',
+      '',
+      '<!-- eui-do image="/img/guidelines/x/do.png" alt="Good layout" text="Center the empty state." -->',
+      '<!-- eui-dont image="/img/guidelines/x/dont.png" alt="Bad layout" text="Do not align it left." -->',
+    ].join('\n'),
+  };
+
+  const website = toWebsiteMdx(document, {});
+  assert.match(
+    website,
+    /<GuidelineStory type="do" image="\/img\/guidelines\/x\/do\.png" alt="Good layout" text="Center the empty state\." \/>/
+  );
+
+  const codex = toMarkdown(document, {}, renderApi);
+  assert.match(
+    codex,
+    /\*\*Do:\*\* Center the empty state\.\n\n!\[Good layout\]\(https:\/\/eui\.elastic\.co\/img\/guidelines\/x\/do\.png\)/
+  );
+  assert.deepEqual(extractStoryReferences(document.body), []);
 });

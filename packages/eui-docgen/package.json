@@ -6,7 +6,8 @@
     "clear": "rimraf dist/ lib/",
     "generate": "ts-node src/main.ts",
     "build": "tsc && yarn generate && yarn typedoc",
-    "typedoc": "typedoc"
+    "typedoc": "typedoc",
+    "test": "node --require ts-node/register --test \"src/**/*.test.ts\""
   },
   "repository": {
     "type": "git",

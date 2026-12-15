@@ -82,48 +82,6 @@ const propsTypeOf = (
   return undefined;
 };
 
-export interface FoundProp {
-  symbol: ts.Symbol;
-  optionalInUnion: boolean;
-}
-
-/**
- * The props of a props type.
- * - A union has the props all its members share, then the props of single
- *   members, which are optional as a whole.
- * - An intersection with a deferred conditional type, as in a generic
- *   component, has no properties as a whole, so its members are read one by one.
- */
-export const propsOf = (
-  checker: ts.TypeChecker,
-  type: ts.Type
-): FoundProp[] => {
-  const nonNullable = checker.getNonNullableType(type);
-  const found = new Map<string, FoundProp>();
-  const add = (symbol: ts.Symbol, optionalInUnion: boolean) => {
-    if (!found.has(symbol.name))
-      found.set(symbol.name, { symbol, optionalInUnion });
-  };
-
-  for (const symbol of checker.getPropertiesOfType(nonNullable)) {
-    add(symbol, false);
-  }
-
-  if (nonNullable.isUnion()) {
-    for (const member of nonNullable.types) {
-      for (const { symbol } of propsOf(checker, member)) add(symbol, true);
-    }
-  } else if (found.size === 0 && nonNullable.isIntersection()) {
-    for (const member of nonNullable.types) {
-      if (member.flags & ts.TypeFlags.Conditional) continue;
-      for (const prop of propsOf(checker, member)) {
-        add(prop.symbol, prop.optionalInUnion);
-      }
-    }
-  }
-  return [...found.values()];
-};
-
 /**
  * Exported interfaces and type aliases by name. They are documented like
  * components, with their properties as props, so that a props table can show

@@ -1,4 +1,6 @@
 import { PropsWithChildren } from 'react';
+import useBaseUrl from '@docusaurus/useBaseUrl';
+import { css } from '@emotion/react';
 import { EuiFlexGroup } from '@elastic/eui';
 import { Guideline } from '@elastic/eui-docusaurus-theme/lib/components/guideline';
 
@@ -7,22 +9,48 @@ import { StoryPreview } from '../story_preview';
 type Props = {
   type: 'do' | 'dont';
   text: string;
-  id: string;
-  label: string;
-  height: number;
-  width?: number;
-};
+} & (
+  | {
+      /** A Storybook story ID */
+      id: string;
+      label: string;
+      height: number;
+      width?: number;
+    }
+  | {
+      /** A path in the website `static` folder, for guidelines that only exist as an image */
+      image: string;
+      alt: string;
+    }
+);
 
-export const GuidelineStory = ({
-  type,
-  text,
-  id,
-  label,
-  height,
-  width,
-}: Props) => (
-  <Guideline type={type} text={text}>
-    <StoryPreview bare id={id} label={label} height={height} width={width} />
+const imageStyles = css`
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+`;
+
+const GuidelineImage = ({ image, alt }: { image: string; alt: string }) => (
+  <img css={imageStyles} src={useBaseUrl(image)} alt={alt} />
+);
+
+export const GuidelineStory = (props: Props) => (
+  <Guideline
+    type={props.type}
+    text={props.text}
+    panelPadding={'image' in props ? 'none' : 'm'}
+  >
+    {'image' in props ? (
+      <GuidelineImage image={props.image} alt={props.alt} />
+    ) : (
+      <StoryPreview
+        bare
+        id={props.id}
+        label={props.label}
+        height={props.height}
+        width={props.width}
+      />
+    )}
   </Guideline>
 );
 

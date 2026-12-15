@@ -108,13 +108,17 @@ export const extractStoryReferences = (body) => [
     }
     return reference;
   }),
-  ...[...body.matchAll(GUIDELINE_MARKER)].map(([, type, source]) => {
-    const reference = attributes(source);
-    if (!reference.id || !reference.text) {
-      throw new Error(`eui-${type} requires "id" and "text"`);
-    }
-    return { label: reference.text, ...reference };
-  }),
+  ...[...body.matchAll(GUIDELINE_MARKER)]
+    .map(([, type, source]) => {
+      const reference = attributes(source);
+      if (!reference.text || !(reference.id || reference.image)) {
+        throw new Error(
+          `eui-${type} requires "text" and an "id" or an "image"`
+        );
+      }
+      return { label: reference.text, ...reference };
+    })
+    .filter((reference) => reference.id),
 ];
 
 const parseDefinitions = (definitions) =>
@@ -164,7 +168,12 @@ ${toDocsBuilderAdmonitions(withStatusNote(body, metadata.status))
   .replace(GUIDELINE_RUN, (run) =>
     [...run.matchAll(GUIDELINE_MARKER)]
       .map(([, type, source]) => {
-        const { id, text } = attributes(source);
+        const { id, text, image, alt = '' } = attributes(source);
+        if (image) {
+          return `**${
+            type === 'do' ? 'Do' : "Don't"
+          }:** ${text}\n\n![${alt}](${SITE_URL}${image})`;
+        }
         const storyUrl = `${SITE_URL}/storybook/index.html?path=/story/${encodeURIComponent(
           id
         )}`;
@@ -173,6 +182,7 @@ ${toDocsBuilderAdmonitions(withStatusNote(body, metadata.status))
         )}\n\n[Story in Storybook](${storyUrl})`;
       })
       .join('\n\n')
+      .concat('\n\n')
   )
   .replace(STORY_MARKER, (_, source) => {
     const { id, label } = attributes(source);
@@ -210,19 +220,27 @@ export const describePage = (docsRoot, route) => {
 
 const RELATED_SECTION = /^## Related guidance\n+((?:- .*\n?)+)/m;
 
-const renderRelatedCards = (list, describe) => {
+const renderRelatedCards = (list, describe, imageFor) => {
   const items = [...list.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)].map(
-    ([, label, href]) => ({ label, href, description: describe(href) })
+    ([, label, href]) => {
+      const image = imageFor(href);
+      return `{ label: ${JSON.stringify(label)}, href: ${JSON.stringify(
+        href
+      )}, description: ${JSON.stringify(describe(href))}${
+        image ? `, image: require(${JSON.stringify(image)}).default` : ''
+      } }`;
+    }
   );
-  return `## Related guidance\n\n<OverviewLinkCards items={${JSON.stringify(
-    items
-  )}} />\n`;
+  return `## Related guidance\n\n<OverviewLinkCards items={[${items.join(
+    ', '
+  )}]} />\n`;
 };
 
 export const toWebsiteMdx = (
   { body, metadata, snippetParts = {} },
   snippets,
-  describe = () => ''
+  describe = () => '',
+  imageFor = () => undefined
 ) => {
   const imports = [];
   const firstApi = body
@@ -230,7 +248,9 @@ export const toWebsiteMdx = (
     .match(/definitions="([^"]+)"/)?.[1];
   const firstDefinition = firstApi && parseDefinitions(firstApi)[0];
   const page = toWebsiteAdmonitions(withStatusNote(body, metadata.status))
-    .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
+    .replace(RELATED_SECTION, (_, list) =>
+      renderRelatedCards(list, describe, imageFor)
+    )
     .replace(
       GUIDELINE_RUN,
       (run) =>
@@ -238,11 +258,18 @@ export const toWebsiteMdx = (
           .map(([, type, source]) => {
             const {
               id,
+              image,
+              alt = '',
               text,
               label = text,
               height = 200,
               width,
             } = attributes(source);
+            if (image) {
+              return `<GuidelineStory type="${type}" image=${JSON.stringify(
+                image
+              )} alt=${JSON.stringify(alt)} text=${JSON.stringify(text)} />`;
+            }
             return `<GuidelineStory type="${type}" id="${id}" text=${JSON.stringify(
               text
             )} label=${JSON.stringify(label)} height={${height}}${
@@ -454,6 +481,19 @@ export const generatePrototype = ({ repoRoot }) => {
       metadata.description,
     ])
   );
+  // A card image is a screenshot of the target page's first example
+  const imageFor = (href) => {
+    const slug = href
+      .replace(/[#?].*$/, '')
+      .replace(/\/$/, '')
+      .split('/')
+      .pop();
+    return fs.existsSync(
+      path.join(website, `static/img/components/${slug}.png`)
+    )
+      ? `@site/static/img/components/${slug}.png`
+      : undefined;
+  };
   const describe = (href) => {
     const route = href.replace(/[#?].*$/, '').replace(/\/$/, '');
     return (
@@ -470,7 +510,7 @@ export const generatePrototype = ({ repoRoot }) => {
     );
     write(
       path.join(website, `docs/components/${docsPath}.mdx`),
-      toWebsiteMdx(document, snippets, describe)
+      toWebsiteMdx(document, snippets, describe, imageFor)
     );
   }
 

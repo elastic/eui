@@ -4,9 +4,6 @@ import type { ProcessedComponentPropType } from './process_component';
 const reactElementTypeExpanded =
   'ReactElement<any, string | JSXElementConstructor<any>>';
 
-const reactNodeTypeExpanded =
-  /(string \| number \| boolean \| {} \| ReactElement \| ReactNodeArray \| ReactPortal)( \| \({} & string\).+\(ReactPortal & string\))?/g;
-
 // The first few keys of `keyof HTMLElementTagNameMap`. When all appear in a
 // union, it is the list of HTML elements, which is too long to show.
 const intrinsicValues = [
@@ -25,6 +22,14 @@ const intrinsicValues = [
 const flags =
   ts.TypeFormatFlags.NoTruncation |
   ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope;
+
+const isHtmlElementList = (checker: ts.TypeChecker, type: ts.Type) => {
+  if (!type.isUnion()) return false;
+  const members = new Set(
+    type.types.map((member) => checker.typeToString(member, undefined, flags))
+  );
+  return intrinsicValues.every((value) => members.has(value));
+};
 
 const unwrapParens = (text: string) => {
   if (!text.startsWith('(') || !text.endsWith(')')) return text;
@@ -92,20 +97,9 @@ export const formatType = (
       .replace(/^undefined \| /, '');
     name = stripped === name ? name : unwrapParens(stripped);
   }
-  const parts = type.isUnion()
-    ? type.types.map((member) => checker.typeToString(member, undefined, flags))
-    : [name];
+  name = name.replace(reactElementTypeExpanded, 'ReactElement');
 
-  if (name === 'ReactText') name = 'string | number';
-  if (name === 'Primitive') name = 'boolean | number | string';
-
-  name = name
-    .replace(reactElementTypeExpanded, 'ReactElement')
-    .replace(reactNodeTypeExpanded, 'ReactNode');
-
-  if (intrinsicValues.every((value) => parts.includes(value))) {
-    name = 'any HTML Element';
-  }
+  if (isHtmlElementList(checker, type)) name = 'any HTML Element';
 
   return { name };
 };
