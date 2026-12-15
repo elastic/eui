@@ -1,3 +1,7 @@
+## [`v2.7.0`](https://github.com/elastic/eui/releases/v124.1.0)
+
+- Added `EuiStepsObject` with `step(title)`, `content(title)`, `getSteps()` and `getStatus(title)` ([#10417](https://github.com/elastic/eui/pull/10417))
+
 ## [`v2.6.0`](https://github.com/elastic/eui/releases/v124.0.0)
 
 - Added `EuiBadgeObject` with `iconButton`, `getText()`, `click()` and `clickIcon()` ([#10387](https://github.com/elastic/eui/pull/10387))
