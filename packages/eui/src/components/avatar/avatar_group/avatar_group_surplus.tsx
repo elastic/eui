@@ -35,7 +35,8 @@ export const EuiAvatarGroupSurplus: FunctionComponent<
       count,
     }
   );
-  const displayCount = `+${Math.min(count, MAX_SURPLUS_DISPLAY)}`;
+  const displayCount =
+    count > MAX_SURPLUS_DISPLAY ? `${MAX_SURPLUS_DISPLAY}+` : `+${count}`;
 
   return (
     <EuiAvatarDisplay

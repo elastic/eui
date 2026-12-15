@@ -429,20 +429,23 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('surplus', () => {
-    it('caps the visible count at +99', () => {
-      const { getByTestSubject } = render(
-        <EuiAvatarGroup legend="People" total={150}>
-          <EuiAvatar name="Raphael" />
-        </EuiAvatarGroup>
-      );
+    it.each([
+      [99, '+99'],
+      [100, '99+'],
+    ])(
+      'formats the overflow badge for %i remaining avatars',
+      (count, label) => {
+        const { getByTestSubject } = render(
+          <EuiAvatarGroup legend="People" total={count + 1}>
+            <EuiAvatar name="Raphael" />
+          </EuiAvatarGroup>
+        );
+        const badge = getByTestSubject('euiAvatarGroup-surplus');
 
-      expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveTextContent(
-        '+99'
-      );
-      expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveAccessibleName(
-        '149 more'
-      );
-    });
+        expect(badge).toHaveTextContent(label);
+        expect(badge).toHaveAccessibleName(`${count} more`);
+      }
+    );
 
     it('exposes the remaining count to assistive technology', () => {
       const { getByTestSubject } = render(
