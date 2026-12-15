@@ -13,7 +13,9 @@ import { storyUrl } from '../../../storybook';
 
 /**
  * Validates `EuiDescriptionListObject` against the live component in EUI
- * Storybook. The Playground story renders three seeded faker entries.
+ * Storybook. The Playground story renders three seeded faker entries through
+ * `listItems`. The Children story renders fixed title and description
+ * children, with two titles that share a prefix.
  */
 
 const TEST_SUBJ = 'testDescriptionList';
@@ -23,35 +25,57 @@ const PLAYGROUND_URL = storyUrl(
   `data-test-subj:${TEST_SUBJ}`
 );
 
+const CHILDREN_URL = storyUrl(
+  'display-euidescriptionlist--children',
+  `data-test-subj:${TEST_SUBJ}`
+);
+
+const CHILDREN_ENTRIES = [
+  { title: 'Name', description: 'First' },
+  { title: 'Name 2', description: 'Second' },
+  { title: 'Other', description: 'Third' },
+];
+
 test.describe('EuiDescriptionListObject', () => {
-  test('getEntries reads every title and description in order', async ({
-    page,
-  }) => {
+  test('getEntries reads listItems entries in order', async ({ page }) => {
     await page.goto(PLAYGROUND_URL);
     const list = new EuiDescriptionListObject(page, TEST_SUBJ);
+    const root = page.getByTestId(TEST_SUBJ);
+    await root.waitFor();
 
-    const entries = await list.getEntries();
-    expect(entries).toHaveLength(3);
-    for (const { title, description } of entries) {
-      expect(title).not.toBe('');
-      expect(description).not.toBe('');
-    }
-    expect(new Set(entries.map(({ title }) => title)).size).toBe(3);
+    const titles = await root.locator('dt').allInnerTexts();
+    const descriptions = await root.locator('dd').allInnerTexts();
+    const expected = titles.map((title, index) => ({
+      title,
+      description: descriptions[index],
+    }));
+
+    expect(expected).toHaveLength(3);
+    expect(await list.getEntries()).toEqual(expected);
+  });
+
+  test('getEntries reads title and description children in order', async ({
+    page,
+  }) => {
+    await page.goto(CHILDREN_URL);
+    const list = new EuiDescriptionListObject(page, TEST_SUBJ);
+
+    expect(await list.getEntries()).toEqual(CHILDREN_ENTRIES);
   });
 
   test('description and getDescription match the exact title', async ({
     page,
   }) => {
-    await page.goto(PLAYGROUND_URL);
+    await page.goto(CHILDREN_URL);
     const list = new EuiDescriptionListObject(page, TEST_SUBJ);
 
-    const [first, second] = await list.getEntries();
-    await expect(list.description(second.title)).toHaveText(second.description);
-    expect(await list.getDescription(first.title)).toBe(first.description);
+    await expect(list.description('Name')).toHaveText('First');
+    expect(await list.getDescription('Name')).toBe('First');
+    expect(await list.getDescription('Name 2')).toBe('Second');
   });
 
   test('works from a Locator scope', async ({ page }) => {
-    await page.goto(PLAYGROUND_URL);
+    await page.goto(CHILDREN_URL);
     const list = new EuiDescriptionListObject(
       page.locator('#storybook-root'),
       TEST_SUBJ
