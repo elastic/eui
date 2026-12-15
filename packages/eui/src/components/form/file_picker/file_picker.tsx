@@ -35,15 +35,30 @@ import { EuiFormControlLayoutClearButton } from '../form_control_layout/form_con
 import { euiFilePickerStyles } from './file_picker.styles';
 
 export interface EuiFilePickerRef {
+  /**
+   * Clears the selected files and calls `onChange` with `null`
+   */
   removeFiles: () => void;
+  /**
+   * The underlying `<input type="file">` element
+   */
   input: HTMLInputElement | null;
 }
 
 export interface EuiFilePickerProps
   extends CommonProps,
     Omit<InputHTMLAttributes<HTMLInputElement>, 'onChange'> {
+  /**
+   * Sets the `id` of the file input. Also used to build the `id` of the prompt that describes it.
+   */
   id?: string;
+  /**
+   * Sets the `name` attribute of the file input, used when submitting a form.
+   */
   name?: string;
+  /**
+   * Adds a class to the wrapper element, next to `euiFilePicker`.
+   */
   className?: string;
   /**
    * The content that appears in the dropzone if no file is attached
@@ -51,18 +66,11 @@ export interface EuiFilePickerProps
    */
   initialPromptText?: ReactNode;
   /**
-   * Use as a callback to access the HTML FileList API
+   * Called when the selection changes, including when it is cleared, with the input's `FileList`, or `null` when no file is selected.
    */
   onChange?: (files: FileList | null) => void;
   /**
-   * Optionally pass a `File[]` array to maintain the file picker's displayed
-   * state between re-renders. Useful for multi-step forms where the component
-   * may unmount and remount while the file data is still stored in context.
-   *
-   * Note: Due to browser security restrictions, the actual file input
-   * cannot be programmatically set with files. This prop only controls
-   * the displayed state (file names in the prompt). The actual file data
-   * should be stored and managed separately in your application state.
+   * Sets the file names shown in the prompt, for example to restore the display when the component remounts in a multi-step form. Browsers do not allow setting the input's files, so keep the actual files in your own state.
    */
   files?: File[] | null;
   /**
@@ -83,8 +91,17 @@ export interface EuiFilePickerProps
    * @default false
    */
   fullWidth?: boolean;
+  /**
+   * Applies invalid styling, a warning icon, and sets `aria-invalid` on the input.
+   */
   isInvalid?: boolean;
+  /**
+   * Shows a loading indicator. With `display="default"` it replaces the clear button with a spinner, otherwise it shows a progress bar.
+   */
   isLoading?: boolean;
+  /**
+   * Disables the file input and its drop zone, and hides the clear button.
+   */
   disabled?: boolean;
 }
 
@@ -105,7 +122,14 @@ const getPromptTextFromFileList = (files: File[] | null): ReactNode | null => {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/other/file-picker/|EuiFilePicker documentation}
+ * A styled file input that supports drag and drop as well as click to select.
+ *
+ * @example
+ * ```tsx
+ * <EuiFilePicker />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/file-picker/|EuiFilePicker documentation}
+ * @see {@link https://eui.elastic.co/docs/components/file-picker.md|EuiFilePicker documentation as Markdown, for agents}
  */
 export const EuiFilePicker = forwardRef<EuiFilePickerRef, EuiFilePickerProps>(
   (props, ref) => {

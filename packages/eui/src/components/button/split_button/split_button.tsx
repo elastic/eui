@@ -43,9 +43,21 @@ import {
 } from './split_button.styles';
 
 type EuiSplitButtonCommonProps = EuiDisabledProps & {
+  /**
+   * Size of both actions.
+   */
   size?: Exclude<EuiButtonProps['size'], 'xs'>;
+  /**
+   * Color of both actions and the divider between them.
+   */
   color?: EuiButtonProps['color'];
+  /**
+   * Fills both actions with a solid color.
+   */
   fill?: EuiButtonProps['fill'];
+  /**
+   * Shows a loading spinner in both actions and disables them.
+   */
   isLoading?: EuiButtonProps['isLoading'];
 };
 
@@ -185,6 +197,23 @@ export const _EuiSplitButton: FunctionComponent<EuiSplitButtonProps> = ({
   );
 };
 
+/**
+ * Two joined actions: a primary action and a secondary one, often a menu trigger.
+ * Pass `EuiSplitButton.ActionPrimary` and `EuiSplitButton.ActionSecondary` as the two children.
+ *
+ * @example
+ * ```tsx
+ * <EuiSplitButton>
+ *   <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
+ *   <EuiSplitButton.ActionSecondary
+ *     iconType="chevronSingleDown"
+ *     aria-label="More save options"
+ *   />
+ * </EuiSplitButton>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/split-button/|EuiSplitButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/split-button.md|EuiSplitButton documentation as Markdown, for agents}
+ */
 export const EuiSplitButton = Object.assign(_EuiSplitButton, {
   ActionPrimary: EuiSplitButtonActionPrimary,
   ActionSecondary: EuiSplitButtonActionSecondary,

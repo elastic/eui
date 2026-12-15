@@ -33,29 +33,39 @@ export interface EuiPinnableListGroupProps
   extends CommonProps,
     EuiListGroupProps {
   /**
-   * Extends `EuiListGroupItemProps`, at the very least, expecting a `label`.
-   * See {@link EuiPinnableListGroupItemProps}
+   * Items to render. Each is an `EuiListGroupItemProps` object, which needs a `label`, plus the pin props. See {@link EuiPinnableListGroupItemProps}
    */
   listItems: EuiPinnableListGroupItemProps[];
   /**
-   * Shows the pin icon and calls this function on click.
-   * Returns `item: EuiPinnableListGroupItemProps`
+   * Called with the item when the user clicks its pin button. Items get the button unless they set `pinnable` to `false` or their own `extraAction`.
    */
   onPinClick: (item: EuiPinnableListGroupItemProps) => void;
   /**
-   * The pin icon needs a title/aria-label for accessibility.
-   * It is a function that passes the item back and must return a string `(item) => string`.
-   * Default is `"Pin item"`
+   * Returns the `title` and `aria-label` of the pin button for an item. Called with the item. Defaults to `"Pin item"`.
    */
   pinTitle?: (item: EuiPinnableListGroupItemProps) => string;
   /**
-   * The unpin icon needs a title/aria-label for accessibility.
-   * It is a function that passes the item back and must return a string `(item) => string`.
-   * Default is `"Unpin item"`
+   * Returns the `title` and `aria-label` of the unpin button for a pinned item. Called with the item. Defaults to `"Unpin item"`.
    */
   unpinTitle?: (item: EuiPinnableListGroupItemProps) => string;
 }
 
+/**
+ * An `EuiListGroup` whose items can be pinned and unpinned with a button on each item.
+ *
+ * @example
+ * ```tsx
+ * <EuiPinnableListGroup
+ *   listItems={[
+ *     { id: '1', label: 'Pinned item', pinned: true },
+ *     { id: '2', label: 'Unpinned item', pinned: false },
+ *   ]}
+ *   onPinClick={() => {}}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/pinnable-list-group/|EuiPinnableListGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/pinnable-list-group.md|EuiPinnableListGroup documentation as Markdown, for agents}
+ */
 export const EuiPinnableListGroup: FunctionComponent<
   EuiPinnableListGroupProps
 > = ({ className, listItems, pinTitle, unpinTitle, onPinClick, ...rest }) => {

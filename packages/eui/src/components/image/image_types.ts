@@ -33,10 +33,16 @@ type _EuiImageSrcOrUrl = ExclusiveUnion<
     src: string;
   },
   {
+    /**
+     * Image source. Use `src` instead, which takes precedence if both are provided.
+     */
     url: string;
   }
 >;
 
+/**
+ * Image with optional caption, shadow, sizing and a full screen view.
+ */
 export type EuiImageProps = CommonProps &
   Omit<ImgHTMLAttributes<HTMLImageElement>, 'src' | 'alt'> &
   _EuiImageSrcOrUrl & {
@@ -50,42 +56,40 @@ export type EuiImageProps = CommonProps &
      */
     alt: string;
     /**
-     * Provides a visible caption to the image
+     * Visible caption shown below the image. Its text also labels the wrapping `<figure>`.
      */
     caption?: ReactNode;
     /**
-     * Accepts `s` / `m` / `l` / `xl` / `original` / `fullWidth` / or a CSS size of `number` or `string`.
-     * `fullWidth` will set the figure to stretch to 100% of its container.
-     * `string` and `number` types will max both the width or height, whichever is greater.
+     * Predefined size, or a custom size as a number (pixels) or CSS string that caps both the width and height of the image. `original` keeps the image size, `fullWidth` stretches the figure to its container.
      */
     size?: EuiImageSize | number | string;
     /**
-     * Float the image to the left or right. Useful in large text blocks.
+     * Floats the figure to the left or right so text wraps around it.
      */
     float?: EuiImageWrapperFloat;
     /**
-     * Margin around the image.
+     * Adds margin around the figure.
      */
     margin?: EuiImageWrapperMargin;
     /**
-     * When set to `true` (default) will apply a slight shadow to the image
+     * Adds a slight shadow to the image.
      */
     hasShadow?: boolean;
     /**
-     * When set to `true` will make the image clickable to a larger version
+     * Makes the image a button that opens a larger version in a full screen overlay.
      */
     allowFullScreen?: boolean;
     /**
-     * Callback when the image is clicked and `allowFullScreen` is `true`
+     * Called with `true` when the full screen view opens and `false` when it closes. Needs `allowFullScreen`.
      */
     onFullScreen?: (isFullScreen: boolean) => void;
     /**
-     * Changes the color of the icon that floats above the image when it can be clicked to fullscreen.
-     * The default value of `light` is fine unless your image has a white background, in which case you should change it to `dark`.
+     * Color of the full screen icon shown over the image. Use `dark` for images with a light background. Needs `allowFullScreen`.
+     * @default 'light'
      */
     fullScreenIconColor?: EuiImageButtonIconColor;
     /**
-     * Props to add to the wrapping figure element
+     * Props passed to the wrapping `<figure>` element. In full screen view they also apply to the overlay wrapper.
      */
     wrapperProps?: CommonProps & HTMLAttributes<HTMLDivElement>;
   };

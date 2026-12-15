@@ -14,8 +14,17 @@ import { EuiFilterGroup } from '../filter_group';
 export type { SearchFilterConfig } from './filters';
 
 export interface EuiSearchBarFiltersProps {
+  /**
+   * The current query, used to show which filters are active.
+   */
   query: Query;
+  /**
+   * Called with the updated query when the user changes a filter.
+   */
   onChange: (query: Query) => void;
+  /**
+   * The filters to render. Filters whose `available` function returns `false` are skipped.
+   */
   filters: SearchFilterConfig[];
   /**
    * When `true`, creates a shorter height filter group
@@ -23,6 +32,12 @@ export interface EuiSearchBarFiltersProps {
   compressed?: boolean;
 }
 
+/**
+ * Renders the filter buttons of an `EuiSearchBar` as a filter group.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/search-bar/|EuiSearchBarFilters documentation}
+ * @see {@link https://eui.elastic.co/docs/components/search-bar.md|EuiSearchBarFilters documentation as Markdown, for agents}
+ */
 export const EuiSearchBarFilters: FunctionComponent<
   EuiSearchBarFiltersProps
 > = ({ filters = [], query, onChange, compressed }) => {

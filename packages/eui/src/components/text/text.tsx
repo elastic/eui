@@ -27,11 +27,30 @@ export type EuiTextProps = SharedTextProps &
      * @default 's'
      */
     size?: TextSize;
+    /**
+     * When `false`, limits the text width to `max(64ch, 75%)` to keep lines readable. By default the text fills its container.
+     */
     grow?: boolean;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/text/|EuiText documentation}
+ * Wrapper that applies EUI typography styles to the text and markup inside it.
+ *
+ * @example
+ * ```tsx
+ * <EuiText>
+ *   <h2>Heading</h2>
+ *   <p>
+ *     A paragraph with a <a href="#">link</a> and <code>inline code</code>.
+ *   </p>
+ *   <ul>
+ *     <li>List item one</li>
+ *     <li>List item two</li>
+ *   </ul>
+ * </EuiText>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/text/|EuiText documentation}
+ * @see {@link https://eui.elastic.co/docs/components/text.md|EuiText documentation as Markdown, for agents}
  */
 export const EuiText: FunctionComponent<EuiTextProps> = ({
   component = 'div',

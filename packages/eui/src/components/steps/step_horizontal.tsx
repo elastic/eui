@@ -40,22 +40,29 @@ import {
 export interface EuiStepHorizontalProps
   extends Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'>,
     CommonProps {
+  /**
+   * Called when the step is clicked. Not called while the step is disabled.
+   */
   onClick: MouseEventHandler<HTMLButtonElement>;
   /**
-   * Makes the whole step button disabled.
+   * Disables the step button with the native `disabled` attribute and sets `status` to `disabled`.
    */
   disabled?: boolean;
   /**
-   * The number of the step in the list of steps
+   * Number shown in the step indicator and used in the generated accessible label. Set automatically by `EuiStepsHorizontal` from the position of the step.
    */
   step?: number;
+  /**
+   * Title shown next to the step number. Also included in the generated accessible label.
+   */
   title?: string;
   /**
-   * Visual representation of the step number indicator.
-   * May replace the number provided in props.step with alternate styling.
-   * The `disabled` prop will override this.
+   * Visual state of the step indicator. It may replace the step number with an icon and sets the generated accessible label. The `disabled` prop overrides it.
    */
   status?: EuiStepStatus;
+  /**
+   * Size of the step number and title. `xs` hides the step number.
+   */
   size?: EuiStepsHorizontalSizes;
 }
 
@@ -66,6 +73,12 @@ const stepNumberSizeMap: Record<string, EuiStepNumberProps['titleSize']> = {
   m: 'm',
 };
 
+/**
+ * A single clickable step of `EuiStepsHorizontal`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/steps-horizontal/|EuiStepHorizontal documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps-horizontal.md|EuiStepHorizontal documentation as Markdown, for agents}
+ */
 export const EuiStepHorizontal: FunctionComponent<EuiStepHorizontalProps> = ({
   className,
   step = 1,

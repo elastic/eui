@@ -32,10 +32,23 @@ export type EuiTableHeaderCellCheckboxScope =
 
 export interface EuiTableHeaderCellCheckboxProps
   extends EuiTableSharedWidthProps {
+  /**
+   * Sets the `scope` attribute of the cell.
+   * @default 'col'
+   */
   scope?: EuiTableHeaderCellCheckboxScope;
+  /**
+   * Content rendered after the cell content wrapper, outside of it. Useful for screen reader text.
+   */
   append?: ReactNode;
 }
 
+/**
+ * Renders a `<th>` header cell for a column of row checkboxes. Pass the select-all checkbox as children.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableHeaderCellCheckbox documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableHeaderCellCheckbox documentation as Markdown, for agents}
+ */
 export const EuiTableHeaderCellCheckbox: FunctionComponent<
   CommonProps &
     Omit<ThHTMLAttributes<HTMLTableCellElement>, 'width'> &

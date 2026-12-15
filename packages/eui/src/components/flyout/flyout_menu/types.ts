@@ -92,11 +92,11 @@ type EuiFlyoutMenuOwnedActionProps =
 
 type EuiFlyoutMenuActionProps = DataAttributeProps & {
   /**
-   * Aria label for the action button
+   * Accessible name of the icon-only action button.
    */
   'aria-label': string;
   /**
-   * onClick handler for the action button
+   * Called when the user clicks the action button.
    */
   onClick?: MouseEventHandler<HTMLElement>;
   /**
@@ -135,16 +135,7 @@ export type EuiFlyoutMenuAction =
 export type EuiFlyoutMenuProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
-     * An id to use for the title element. Useful for setting aria-labelledby on the flyout.
-     * Example:
-     * ```jsx
-     * <EuiFlyout
-     *   aria-labelledby="myMenuTitleId"
-     *   flyoutMenuProps={{ title: 'Menu title', titleId: 'myMenuTitleId' }
-     * >
-     *  ...
-     * </EuiFlyout>
-     * ```
+     * Sets the `id` of the title element, so you can point `aria-labelledby` of the flyout at it (for example `aria-labelledby` on `EuiFlyout` set to the same value).
      */
     titleId?: string;
     /**
@@ -152,7 +143,7 @@ export type EuiFlyoutMenuProps = CommonProps &
      */
     title?: React.ReactNode;
     /**
-     * An optional icon to display next to the session title in the history menu
+     * Icon shown next to this flyout's title in the history popover. Only used in managed session flyouts.
      */
     iconType?: IconType;
     /**
@@ -163,12 +154,12 @@ export type EuiFlyoutMenuProps = CommonProps &
      */
     hideTitle?: boolean;
     /**
-     * Hides the close button in the menu component
+     * Removes the close button from the menu bar.
      * @default false
      */
     hideCloseButton?: boolean;
     /**
-     * Shows a back button in the menu component
+     * Shows a back button at the start of the menu bar. Not shown while `pagination` is set. Managed flyouts set it from the session history.
      * @default false
      */
     showBackButton?: boolean;
@@ -184,7 +175,7 @@ export type EuiFlyoutMenuProps = CommonProps &
      */
     onMaximizeChange?: (isMaximized: boolean) => void;
     /**
-     * Props to pass to the back button, such as `onClick` handler
+     * Sets `onClick`, `aria-label` and `data-test-subj` on the back button. Managed flyouts replace this with their own back navigation.
      */
     backButtonProps?: EuiFlyoutMenuBackButtonProps;
     /**
@@ -202,7 +193,7 @@ export type EuiFlyoutMenuProps = CommonProps &
      */
     trailingActions?: EuiFlyoutMenuAction[];
     /**
-     * List of custom action items for the menu component
+     * Icon-button actions rendered at the end of the menu bar, before the close button.
      * @deprecated Use `trailingActions` instead. If both are supplied, `trailingActions` takes precedence.
      */
     customActions?: EuiFlyoutMenuCustomAction[];
@@ -219,7 +210,16 @@ export type EuiFlyoutMenuProps = CommonProps &
  * @internal
  */
 export interface EuiFlyoutMenuMaximizeState {
+  /**
+   * Whether the flyout is currently maximized. Switches the button between the maximize and restore icons and labels.
+   */
   isMaximized?: boolean;
+  /**
+   * Whether the maximize button can be shown. Needs `showMaximizeButton` and a flyout that is not a child flyout.
+   */
   canMaximize?: boolean;
+  /**
+   * Called when the user clicks the maximize or restore button.
+   */
   onToggleMaximize?: () => void;
 }

@@ -9,6 +9,12 @@
 import React, { FunctionComponent, PropsWithChildren } from 'react';
 import { CommonProps } from '../common';
 
+/**
+ * Renders the `<tfoot>` of an `EuiTable` with a single `<tr>` wrapping its children, which should be `EuiTableFooterCell` elements.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableFooter documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableFooter documentation as Markdown, for agents}
+ */
 export const EuiTableFooter: FunctionComponent<
   PropsWithChildren & CommonProps
 > = ({ children, className, ...rest }) => {

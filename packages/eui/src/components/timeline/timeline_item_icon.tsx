@@ -15,17 +15,25 @@ import { EuiTimelineItemVerticalAlign } from './timeline_item';
 
 export interface EuiTimelineItemIconProps {
   /**
-   * Any `ReactNode`, but preferably `EuiAvatar`, or a `string` as an `EuiIcon['type']`.
+   * Any `ReactNode`, but preferably `EuiAvatar`, or an `IconType` such as a `string`. An icon type is rendered inside a subdued `EuiAvatar`.
    */
   icon: ReactNode | IconType;
+  /**
+   * Aligns the icon vertically against the event: `top` or `center`.
+   */
   verticalAlign?: EuiTimelineItemVerticalAlign;
   /**
-   * Specify an `aria-label` for the icon when passed as an `IconType`.
-   * If no `aria-label` is passed we assume the icon is purely decorative.
+   * Accessible name for the icon, used only when `icon` is an `IconType`. Used as the avatar's `name`, so set it when the icon conveys meaning.
    */
   iconAriaLabel?: string;
 }
 
+/**
+ * The icon of an `EuiTimelineItem`, placed beside the event.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/timeline/|EuiTimelineItemIcon documentation}
+ * @see {@link https://eui.elastic.co/docs/components/timeline.md|EuiTimelineItemIcon documentation as Markdown, for agents}
+ */
 export const EuiTimelineItemIcon: FunctionComponent<
   EuiTimelineItemIconProps
 > = ({ icon, verticalAlign = 'center', iconAriaLabel }) => {

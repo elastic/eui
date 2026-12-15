@@ -26,15 +26,33 @@ import { euiCheckboxStyles } from './checkbox.styles';
 export interface EuiCheckboxProps
   extends CommonProps,
     InputHTMLAttributes<HTMLInputElement> {
+  /**
+   * Required. Sets the input `id` and links the `label` to it through `htmlFor`.
+   */
   id: string;
+  /**
+   * Whether the checkbox is checked. Use together with `onChange` to control it.
+   */
   checked?: boolean;
+  /**
+   * Called with the change event when the user toggles the checkbox. Required.
+   */
   onChange: ChangeEventHandler<HTMLInputElement>; // overriding to make it required
+  /**
+   * Ref to the underlying `input` element. Accepts a ref object or a callback ref.
+   */
   inputRef?: Ref<HTMLInputElement> | ((element: HTMLInputElement) => void);
+  /**
+   * Content of the `label` element shown next to the checkbox. No label is rendered when unset.
+   */
   label?: ReactNode;
   /**
    * Prevents interaction and dims the checkbox
    */
   disabled?: boolean;
+  /**
+   * Shows a dash instead of a check and sets the input's `indeterminate` property. Takes visual precedence over `checked`.
+   */
   indeterminate?: boolean;
   /**
    * Object of props passed to the `label` element
@@ -43,7 +61,21 @@ export interface EuiCheckboxProps
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/selection/checkbox-and-checkbox-group/|EuiCheckbox documentation}
+ * A styled checkbox input with an optional label.
+ *
+ * @example
+ * ```tsx
+ * const [checked, setChecked] = useState(false);
+ *
+ * <EuiCheckbox
+ *   checked={checked}
+ *   id="basic-checkbox"
+ *   label="Send me product updates"
+ *   onChange={(event) => setChecked(event.target.checked)}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/checkbox/|EuiCheckbox documentation}
+ * @see {@link https://eui.elastic.co/docs/components/checkbox.md|EuiCheckbox documentation as Markdown, for agents}
  */
 export const EuiCheckbox: FunctionComponent<EuiCheckboxProps> = ({
   className,

@@ -16,10 +16,22 @@ import { euiHeaderSectionStyles } from './header_section.styles';
 
 export type EuiHeaderSectionProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
+    /**
+     * Pushes the section to one side of the header. `right` adds an auto start margin. `left` adds nothing, as sections align left by default.
+     */
     side?: 'left' | 'right';
+    /**
+     * Lets the section take up the remaining space in the header instead of only its content width.
+     */
     grow?: boolean;
   };
 
+/**
+ * Flex container that groups {@link EuiHeaderSectionItem}s on one side of an `EuiHeader`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderSection documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderSection documentation as Markdown, for agents}
+ */
 export const EuiHeaderSection: FunctionComponent<EuiHeaderSectionProps> = ({
   side,
   children,

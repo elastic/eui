@@ -32,18 +32,16 @@ export type EuiButtonDisplayContentType = HTMLAttributes<HTMLSpanElement>;
 export interface EuiButtonDisplayContentProps extends CommonProps {
   size?: EuiButtonDisplaySizes;
   /**
-   * Any `type` accepted by EuiIcon
+   * Icon shown beside the text and hidden from screen readers. Accepts any `type` that EuiIcon accepts.
    */
   iconType?: IconType;
   /**
-   * Can only be one side `left` or `right`
+   * Side of the text where the icon or loading spinner is shown.
    */
   iconSide?: ButtonContentIconSide;
   isLoading?: boolean;
   /**
-   * Object of props passed to the `<span>` wrapping the content's text/children only (not icon)
-   *
-   * This span wrapper can be removed by passing `textProps={false}`.
+   * Props passed to the `<span>` that wraps the text (not the icon). Pass `false` to remove this wrapper.
    */
   textProps?:
     | (HTMLAttributes<HTMLSpanElement> &
@@ -52,7 +50,13 @@ export interface EuiButtonDisplayContentProps extends CommonProps {
           'data-text'?: string;
         })
     | false;
+  /**
+   * Size of the icon or loading spinner.
+   */
   iconSize?: ButtonContentIconSize;
+  /**
+   * Disables the button with the native `disabled` attribute, removing it from the tab order. `isLoading` also disables it. Use `hasAriaDisabled` to keep it focusable.
+   */
   isDisabled?: boolean;
 }
 

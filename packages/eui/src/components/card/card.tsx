@@ -74,73 +74,93 @@ export type EuiCardProps = Omit<CommonProps, 'aria-label'> &
   Omit<HTMLAttributes<HTMLDivElement>, 'color' | 'title' | 'onClick'> &
   EuiCardPropsLayout & {
     /**
-     * Cards are required to have at least a title and a description and/or children
+     * Card title, always required. It becomes a link when `href` is set, or a button when `onClick` is set.
      */
     title: NonNullable<ReactNode>;
 
     /**
-     * Determines the title's heading element
+     * HTML element that wraps the title. Use a heading level that fits the page outline.
      */
     titleElement?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span' | 'p';
 
     /**
-     * Determines the title's size, matching that of EuiTitle.
-     * Though, card titles can't be too large or small relative to the description text.
+     * Size of the title, matching the sizes of `EuiTitle`. Only the two smallest are allowed.
      */
     titleSize?: 's' | 'xs';
 
     /**
-     * Placed within a small EuiText `<p>` tag
+     * Description text, rendered in a `<p>` inside a small `EuiText`. Use `children` for other content.
      */
     description?: NonNullable<ReactNode>;
 
     /**
-     * Accepts an `<EuiIcon>` node or `null`
+     * An `<EuiIcon>` element shown above the title, or beside the content when `layout` is `horizontal`.
      */
     icon?: ReactElement<EuiIconProps> | null;
 
     /**
-     * Custom children
+     * Custom content rendered below the description.
      */
     children?: ReactNode;
 
     /**
-     * Use only if you want to forego a button in the footer and make the whole card clickable
+     * Makes the whole card clickable and turns the title into a button. Called with the click event. Use instead of a button in the footer.
      */
     onClick?:
       | React.MouseEventHandler<HTMLButtonElement>
       | React.MouseEventHandler<HTMLAnchorElement>;
+    /**
+     * Disables the card and its title and subdues its styling. Also disables `selectable` unless it sets its own `isDisabled`. An invalid `href` disables the card too.
+     */
     isDisabled?: boolean;
+    /**
+     * Turns the title into a link to this URL and makes the whole card clickable. Ignored when the card is disabled.
+     */
     href?: string;
+    /**
+     * Where to open the link, such as `_blank`. Only applies when `href` is set.
+     */
     target?: string;
+    /**
+     * Link `rel` attribute. `noreferrer` is always added, and `noopener` is added for `_blank` targets. Only applies when `href` is set.
+     */
     rel?: string;
     /**
-     * Adds a badge to top of the card to label it as "Beta" or other non-GA state.
-     * Accepts all the props of [EuiBetaBadge](#/display/badge#beta-badge-type), where `label` is required.
+     * Adds a badge at the top of the card to label it as "Beta" or another non-GA state. Accepts the props of `EuiBetaBadge`. The badge renders only when `label` is set.
      */
     betaBadgeProps?: EuiBetaBadgeProps;
     /**
-     * Matches to the color property of EuiPanel. If defined, removes any border & shadow.
-     * Leave as `undefined` to display as a default panel.
-     * Selectable cards will always display as a default panel.
+     * Sets the `color` of the underlying `EuiPanel` and removes the default shadow. Leave unset for the default plain panel with a shadow. Disabled cards are always subdued.
      */
     display?: EuiPanelProps['color'];
     /**
-     * Padding applied around the content of the card
+     * Padding around the card content. Also sets the space above the `selectable` button.
      */
     paddingSize?: EuiPanelProps['paddingSize'];
     /**
-     * Adds a button to the bottom of the card to allow for in-place selection
+     * Adds a toggle button at the bottom of the card and makes the whole card clickable to trigger it. Accepts `EuiButton` props: `isSelected` sets its state and `children` replaces its label.
      */
     selectable?: EuiCardSelectProps;
     /**
-     * Use a border style of card instead of shadow
+     * Replaces the shadow with a border. Only applies to plain or transparent panels, so not to disabled cards or other `display` colors.
      */
     hasBorder?: EuiPanelProps['hasBorder'];
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/card/|EuiCard documentation}
+ * A content card with a title, description and icon or image. Can be static, clickable or selectable.
+ *
+ * @example
+ * ```tsx
+ * <EuiCard
+ *   description="Example of a card's description. Stick to one or two sentences."
+ *   icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+ *   onClick={() => {}}
+ *   title="Elastic"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/card/|EuiCard documentation}
+ * @see {@link https://eui.elastic.co/docs/components/card.md|EuiCard documentation as Markdown, for agents}
  */
 export const EuiCard: FunctionComponent<EuiCardProps> = ({
   className,

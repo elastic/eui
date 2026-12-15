@@ -25,20 +25,57 @@ import SvgElasticLogoFull from './elastic_logo_full';
 
 export type EuiHeaderLogoProps = CommonProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'children'> & {
+    /**
+     * URL the logo links to. Invalid or unsafe URLs are replaced with an empty `href`.
+     */
     href?: string;
+    /**
+     * Link `rel` attribute. `noreferrer` is always added, plus `noopener` for `target="_blank"`.
+     */
     rel?: string;
+    /**
+     * Where the link opens, for example `_blank`.
+     */
     target?: string;
+    /**
+     * Accessible name of the logo, used as the icon label or SVG title. Defaults to `Elastic`.
+     */
     iconTitle?: string;
     /**
-     * Whether to use the monochromatic outlined version of the logo.
+     * Renders the single-color outlined version of the logo.
      */
     logoMono?: boolean;
     /**
-     * Only symbol or horizontal logo version with trademark.
+     * `glyph` renders the symbol only. `horizontal` renders the symbol with the Elastic wordmark.
      */
     logoType?: 'glyph' | 'horizontal';
   };
 
+/**
+ * Elastic logo link for the start of an `EuiHeader`.
+ *
+ * @example
+ * ```tsx
+ * <EuiHeader
+ *   sections={[
+ *     {
+ *       items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+ *       breadcrumbs: [{ text: 'Management', href: '#' }, { text: 'Users' }],
+ *     },
+ *     {
+ *       items: [
+ *         <EuiHeaderLinks>
+ *           <EuiHeaderLink>Docs</EuiHeaderLink>
+ *           <EuiHeaderLink>Support</EuiHeaderLink>
+ *         </EuiHeaderLinks>,
+ *       ],
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderLogo documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderLogo documentation as Markdown, for agents}
+ */
 export const EuiHeaderLogo = ({
   iconTitle = 'Elastic',
   href,

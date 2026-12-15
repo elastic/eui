@@ -19,15 +19,20 @@ import { CommonProps, ExclusiveUnion } from '../../common';
 import { euiFormLabelStyles } from './form_label.styles';
 
 interface EuiFormLabelCommonProps {
+  /**
+   * Adds the `euiFormLabel-isFocused` class, which has no built-in styles. Use it as a hook for custom styles.
+   */
   isFocused?: boolean;
+  /**
+   * Shows the label text in the `danger` color.
+   */
   isInvalid?: boolean;
   /**
-   * Changes `cursor` to `default`.
+   * Keeps the default cursor instead of the pointer shown on labels with `htmlFor`.
    */
   isDisabled?: boolean;
   /**
-   * Default type is a `label` but can be changed to a `legend`
-   * if using inside a `fieldset`.
+   * Element to render. Use `legend` as the first child of a `fieldset`, and `span` for text that is not tied to a control. A `label` without `htmlFor` renders as a `span`.
    */
   type?: 'label' | 'legend' | 'span';
 }
@@ -56,7 +61,14 @@ export type EuiFormLabelProps = ExclusiveUnion<
 >;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/layouts/label/|EuiFormLabel documentation}
+ * Text label for a form control, rendered as a `label`, `legend` or `span`.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormLabel>form label</EuiFormLabel>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-label/|EuiFormLabel documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-label.md|EuiFormLabel documentation as Markdown, for agents}
  */
 export const EuiFormLabel: FunctionComponent<EuiFormLabelProps> = ({
   type = 'label',

@@ -16,7 +16,7 @@ export interface EuiTableSortMobileItemProps
   extends PropsWithChildren,
     CommonProps {
   /**
-   * Callback to know when an item has been clicked
+   * Called when the item is clicked.
    */
   onSort?: () => void;
   /**
@@ -27,10 +27,18 @@ export interface EuiTableSortMobileItemProps
    * Indicates which direction the current column is sorted on
    */
   isSortAscending?: boolean;
-
+  /**
+   * Column name used in the item's `aria-label` ("Sort {name} ascending/descending") instead of the children.
+   */
   ariaLabel?: string;
 }
 
+/**
+ * A menu item in `EuiTableSortMobile` that sorts by one column, showing the current sort direction as an icon.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableSortMobileItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableSortMobileItem documentation as Markdown, for agents}
+ */
 export const EuiTableSortMobileItem: FunctionComponent<
   EuiTableSortMobileItemProps
 > = ({

@@ -22,14 +22,29 @@ import { EuiIcon } from '../../icon';
 import { euiRadioStyles } from './radio.styles';
 
 export interface RadioProps {
+  /**
+   * Focuses the radio input when it mounts.
+   */
   autoFocus?: boolean;
+  /**
+   * Sets the `name` of the radio input. Radios with the same `name` form a group where only one can be checked.
+   */
   name?: string;
+  /**
+   * Sets the `value` of the radio input.
+   */
   value?: string;
+  /**
+   * Whether the radio is selected. The component is controlled, so update it in `onChange`.
+   */
   checked?: boolean;
   /**
    * Prevents interaction and dims the radio
    */
   disabled?: boolean;
+  /**
+   * Called with the change event when the user selects the radio.
+   */
   onChange: ChangeEventHandler<HTMLInputElement>;
   /**
    * Object of props passed to the `label` element
@@ -38,11 +53,20 @@ export interface RadioProps {
 }
 
 interface idWithLabel extends RadioProps {
+  /**
+   * Content of the label rendered next to the radio. Requires `id`, which links the label to the input.
+   */
   label: ReactNode;
+  /**
+   * Sets the `id` of the radio input. Required with `label`, which references it through `htmlFor`.
+   */
   id: string;
 }
 
 interface withId extends RadioProps {
+  /**
+   * Sets the `id` of the radio input.
+   */
   id: string;
 }
 
@@ -51,7 +75,31 @@ export type EuiRadioProps = CommonProps &
   ExclusiveUnion<ExclusiveUnion<RadioProps, idWithLabel>, withId>;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/selection/radio-and-radio-group/|EuiRadio documentation}
+ * A single radio input with an optional label, for choosing one option from a set.
+ *
+ * @example
+ * ```tsx
+ * const [selected, setSelected] = useState('small');
+ *
+ * <>
+ *   <EuiRadio
+ *     checked={selected === 'small'}
+ *     id="documentation-radio-small"
+ *     label="Small"
+ *     name="size"
+ *     onChange={() => setSelected('small')}
+ *   />
+ *   <EuiRadio
+ *     checked={selected === 'large'}
+ *     id="documentation-radio-large"
+ *     label="Large"
+ *     name="size"
+ *     onChange={() => setSelected('large')}
+ *   />
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/radio/|EuiRadio documentation}
+ * @see {@link https://eui.elastic.co/docs/components/radio.md|EuiRadio documentation as Markdown, for agents}
  */
 export const EuiRadio: FunctionComponent<EuiRadioProps> = ({
   className,

@@ -15,6 +15,12 @@ import { CommonProps } from '../common';
 import { useEuiTableIsResponsive } from './mobile/responsive_context';
 import { euiTableCellCheckboxStyles } from './table_cells_shared.styles';
 
+/**
+ * Renders a `<td>` cell holding the checkbox that selects a row.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableRowCellCheckbox documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableRowCellCheckbox documentation as Markdown, for agents}
+ */
 export const EuiTableRowCellCheckbox: FunctionComponent<
   CommonProps & TdHTMLAttributes<HTMLTableCellElement> & { append?: ReactNode }
 > = ({ children, className, append, ...rest }) => {

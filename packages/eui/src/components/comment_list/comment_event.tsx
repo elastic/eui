@@ -40,7 +40,7 @@ export interface EuiCommentEventProps extends CommonProps {
    */
   actions?: ReactNode | ReactNode[];
   /**
-   * Accepts any ReactNode. Renders in a panel within the comment event.
+   * Content of the comment, rendered in a panel below the header. Without `children` the comment renders as a compact update.
    */
   children?: ReactNode;
 
@@ -54,7 +54,7 @@ export interface EuiCommentEventProps extends CommonProps {
    */
   eventIconAriaLabel?: string;
   /**
-   * Background color for the comment's header.
+   * Background color of the comment header. Defaults to `highlighted` when the comment has `children` and to `transparent` otherwise. Has no effect when none of `event`, `timestamp`, `actions` or `eventIcon` is set.
    */
   eventColor?: EuiPanelProps['color'];
 }

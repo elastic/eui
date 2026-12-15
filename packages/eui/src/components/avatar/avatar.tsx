@@ -58,7 +58,7 @@ type _EuiAvatarContent = ExclusiveUnion<
     },
     {
       /**
-       * Path to an image to display instead of initials
+       * URL of an image shown as the avatar background instead of initials or an icon. The `color` background is not applied.
        */
       imageUrl: string;
     }
@@ -69,11 +69,11 @@ type _EuiAvatarContent = ExclusiveUnion<
      */
     iconType: IconType;
     /**
-     * Manually change icon size
+     * Size of the icon. Defaults to the avatar `size`.
      */
     iconSize?: IconSize;
     /**
-     * Manually change icon color
+     * Color of the icon. Pass `null` to keep the icon's own colors. Defaults to a text color with enough contrast against the avatar background.
      */
     iconColor?: IconColor | null;
   }
@@ -83,8 +83,8 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
   CommonProps &
   _EuiAvatarContent & {
     /**
-     * Full name of the avatar. Used as the accessible label (`aria-label`),
-     * tooltip content and used to derive initials when `initials` is not provided.
+     * Full name of the avatar. Used as the accessible label (`aria-label`, not set when `isDisabled`),
+     * as tooltip content and to derive initials when `initials` is not provided.
      */
     name: string;
 
@@ -95,11 +95,12 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
     color?: string | 'plain' | 'subdued' | null;
 
     /**
-     * The type of avatar mainly controlling the shape.
-     * `user` = circle
-     * `space` = rounded square
+     * Controls the shape and the default `casing`: `user` is a circle, `space` is a rounded square.
      */
     type?: EuiAvatarType;
+    /**
+     * Size of the avatar. Also the default size of the `iconType` icon.
+     */
     size?: EuiAvatarSize;
 
     /**
@@ -111,13 +112,20 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
     casing?: EuiAvatarCasing;
 
     /**
-     * Grays out the avatar to simulate being disabled
+     * Grays out the avatar and removes its `img` role and accessible name, so assistive technology ignores it.
      */
     isDisabled?: boolean;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/avatar/|EuiAvatar documentation}
+ * Displays a user or space as initials, an image or an icon in a colored circle or rounded square.
+ *
+ * @example
+ * ```tsx
+ * <EuiAvatar name="Hello World" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/avatar/|EuiAvatar documentation}
+ * @see {@link https://eui.elastic.co/docs/components/avatar.md|EuiAvatar documentation as Markdown, for agents}
  */
 export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
   className,

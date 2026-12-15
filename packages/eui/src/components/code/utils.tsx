@@ -41,10 +41,13 @@ register(esqlLanguage as RefractorSyntax);
 export type EuiCodeSharedProps = CommonProps &
   HTMLAttributes<HTMLElement> & {
     /**
-     * Sets the syntax highlighting for a specific language
+     * Language used for syntax highlighting. An unsupported language falls back to plain `text`, without highlighting.
      * @see [https://prismjs.com/#supported-languages](https://prismjs.com/#supported-languages) for options
      */
     language?: string;
+    /**
+     * Removes the background color so the code blends into its surroundings.
+     */
     transparentBackground?: boolean;
   };
 

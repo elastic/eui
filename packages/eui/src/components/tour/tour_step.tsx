@@ -45,11 +45,12 @@ type ExtendedEuiPopoverProps = Omit<_EuiPopoverProps, _PopoverOverrides> &
 export type EuiTourStepAnchorProps = ExclusiveUnion<
   {
     /**
-     * Element to which the tour step popover attaches when open
+     * Element the tour step popover attaches to. Use instead of `anchor`.
      */
     children: ReactElement;
     /**
-     * Selector or reference to the element to which the tour step popover attaches when open
+     * Selector or ref of an existing element to attach the popover to. Use instead of `children`.
+     * The step renders nothing until the element is found.
      */
     anchor?: never;
   },
@@ -63,37 +64,38 @@ export type EuiTourStepProps = CommonProps &
   ExtendedEuiPopoverProps &
   EuiTourStepAnchorProps & {
     /**
-     * Contents of the tour step popover
+     * Body of the step popover, rendered between the header and the footer.
      */
     content: ReactNode;
 
     /**
-     * Step will display if set to `true`
+     * Opens the step popover. When using `EuiTour` or `useEuiTour`, it is set from the current step.
      */
     isStepOpen?: boolean;
 
     /**
-     * Change the default min width of the popover panel
+     * Minimum width of the step content. Numbers are treated as pixels.
      */
     minWidth?: CSSProperties['minWidth'];
 
     /**
-     * Change the default max width of the popover panel
+     * Maximum width of the step content. Numbers are treated as pixels.
      */
     maxWidth?: CSSProperties['maxWidth'];
 
     /**
-     * Function to call for 'Skip tour' and 'End tour' actions
+     * Called when the user clicks the default footer button ('Skip tour', 'End tour' or 'Close tour').
+     * Not called when `footerAction` replaces that button.
      */
     onFinish: NoArgCallback<void>;
 
     /**
-     * The number of the step within the parent tour. 1-based indexing.
+     * Position of this step within the tour, starting at 1. Marks the active step in the footer indicators; `0` logs a warning.
      */
     step: number;
 
     /**
-     * The total number of steps in the tour
+     * Total number of steps. With 1 or fewer, the step indicators are hidden and the default button reads 'Close tour'.
      */
     stepsTotal: number;
 
@@ -108,8 +110,7 @@ export type EuiTourStepProps = CommonProps &
     title: ReactNode;
 
     /**
-     * Extra visual indication of step location.
-     * It does not apply when `hasArrow=false`
+     * Shows an `EuiBeacon` on the popover arrow with `beacon`. Has no effect when `hasArrow` is `false`.
      */
     decoration?: 'none' | 'beacon';
 
@@ -120,6 +121,27 @@ export type EuiTourStepProps = CommonProps &
     footerAction?: ReactNode | ReactNode[];
   };
 
+/**
+ * Showcase items on a page in an ordered manner with popover steps.
+ *
+ * @example
+ * ```tsx
+ * <EuiTourStep
+ *   anchorPosition="downLeft"
+ *   content="Tour step content"
+ *   isStepOpen
+ *   onFinish={() => {}}
+ *   step={1}
+ *   stepsTotal={3}
+ *   subtitle="Product tour"
+ *   title="Welcome!"
+ * >
+ *   <EuiButton>Target element</EuiButton>
+ * </EuiTourStep>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tour/|EuiTourStep documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tour.md|EuiTourStep documentation as Markdown, for agents}
+ */
 export const EuiTourStep: FunctionComponent<EuiTourStepProps> = ({
   anchorPosition = 'leftUp',
   anchor,

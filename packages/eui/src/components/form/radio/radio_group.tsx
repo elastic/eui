@@ -32,28 +32,60 @@ export type EuiRadioGroupChangeCallback = (id: string, value?: string) => void;
 type AsDivProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>;
 type WithLegendProps = Omit<EuiFormFieldsetProps, 'onChange'> & {
   /**
-   * If the individual labels for each radio do not provide a sufficient description, add a legend.
-   * Wraps the group in a `EuiFormFieldset` which adds an `EuiLegend` for titling the whole group.
-   * Accepts an `EuiFormLegendProps` shape.
+   * Adds a legend that titles the whole group, for when the radio labels alone do not describe it. Wraps the group in an `EuiFormFieldset` and takes `EuiFormLegendProps`.
    */
   legend?: EuiFormLegendProps;
 };
 
 export type EuiRadioGroupProps = CommonProps & {
   /**
-   * Passed down to all child `EuiCheckbox`es
+   * Disables every radio in the group. A single option can also be disabled through its own `disabled` property.
    */
   disabled?: boolean;
   /**
-   * Tightens up the spacing between radio rows
+   * Tightens up the spacing between radio rows. Also passed to the `legend`.
    */
   compressed?: boolean;
+  /**
+   * Sets the `name` attribute on every radio input in the group.
+   */
   name?: string;
+  /**
+   * The radios to render. Each option needs a unique `id`, and the other `EuiRadio` props, such as `label`, `value` and `disabled`, are passed to its radio.
+   */
   options: EuiRadioGroupOption[];
+  /**
+   * The `id` of the option that is selected. No radio is checked when unset or when no option matches.
+   */
   idSelected?: string;
+  /**
+   * Called with the `id` and `value` of the option when the user selects a radio. Update `idSelected` from it, as the group does not keep its own selection.
+   */
   onChange: EuiRadioGroupChangeCallback;
 } & ExclusiveUnion<AsDivProps, WithLegendProps>;
 
+/**
+ * A group of radio buttons built from an `options` array, where only one can be selected.
+ *
+ * @example
+ * ```tsx
+ * const [idSelected, setIdSelected] = useState('logs');
+ *
+ * <EuiRadioGroup
+ *   idSelected={idSelected}
+ *   legend={{ children: 'Data to ship' }}
+ *   name="data-type"
+ *   onChange={(id) => setIdSelected(id)}
+ *   options={[
+ *     { id: 'logs', label: 'Logs' },
+ *     { id: 'metrics', label: 'Metrics' },
+ *     { id: 'traces', label: 'Traces' },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/radio-group/|EuiRadioGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/radio-group.md|EuiRadioGroup documentation as Markdown, for agents}
+ */
 export const EuiRadioGroup: FunctionComponent<EuiRadioGroupProps> = ({
   options = [],
   idSelected,

@@ -23,9 +23,13 @@ import {
 export type EuiMarkdownFormatProps = CommonProps &
   Omit<EuiTextProps, 'size'> & {
     children: string;
-    /** array of unified plugins to parse content into an AST */
+    /**
+     * Unified plugins that parse the Markdown string into an AST. Replaces the default list, so start from `getDefaultEuiMarkdownParsingPlugins()` to extend it.
+     */
     parsingPluginList?: PluggableList;
-    /** array of unified plugins to convert the AST into a ReactNode */
+    /**
+     * Unified plugins that convert the AST into React elements. Replaces the default list, so start from `getDefaultEuiMarkdownProcessingPlugins()` to extend it.
+     */
     processingPluginList?: PluggableList;
     /**
      * Determines the text size. Choose `relative` to control the `font-size` based on the value of a parent container.
@@ -34,7 +38,16 @@ export type EuiMarkdownFormatProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/editors-and-syntax/markdown/format/|EuiMarkdownFormat documentation}
+ * Renders a Markdown string as formatted, styled text.
+ *
+ * @example
+ * ```tsx
+ * <EuiMarkdownFormat color="default">
+ *   {'## Hello world!\n\nSome **bold** text and an emoji :smile:'}
+ * </EuiMarkdownFormat>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/markdown-format/|EuiMarkdownFormat documentation}
+ * @see {@link https://eui.elastic.co/docs/components/markdown-format.md|EuiMarkdownFormat documentation as Markdown, for agents}
  */
 export const EuiMarkdownFormat: FunctionComponent<EuiMarkdownFormatProps> = ({
   children,

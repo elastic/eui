@@ -29,6 +29,9 @@ export interface EuiDraggableProps
    * ReactNode to render as this component's content
    */
   children: ReactElement | DraggableProps['children'];
+  /**
+   * Adds a custom class name to the draggable element.
+   */
   className?: string;
   /**
    * Whether the `children` will provide and set up its own drag handle.
@@ -43,7 +46,7 @@ export interface EuiDraggableProps
    */
   hasInteractiveChildren?: boolean;
   /**
-   * Whether the item is currently in a position to be removed
+   * Removes the drop animation so the item disappears immediately when dropped, for drop-to-remove interactions.
    */
   isRemovable?: boolean;
   /**
@@ -56,12 +59,47 @@ export interface EuiDraggableProps
    */
   usePortal?: boolean;
   /**
-   * Adds padding to the draggable item
+   * Sets the padding of the draggable item.
    */
   spacing?: (typeof SPACINGS)[number];
+  /**
+   * Adds inline styles to the draggable element. Merged with the styles applied while dragging.
+   */
   style?: CSSProperties;
 }
 
+/**
+ * An item that can be dragged within or between `EuiDroppable` areas. Accepts the props of `Draggable` from `@hello-pangea/dnd`.
+ *
+ * @example
+ * ```tsx
+ * const [list, setList] = useState([
+ *   { id: 'item-1', content: 'Item 1' },
+ *   { id: 'item-2', content: 'Item 2' },
+ *   { id: 'item-3', content: 'Item 3' },
+ * ]);
+ *
+ * const onDragEnd = ({ source, destination }) => {
+ *   if (source && destination) {
+ *     setList(euiDragDropReorder(list, source.index, destination.index));
+ *   }
+ * };
+ *
+ * <EuiDragDropContext onDragEnd={onDragEnd}>
+ *   <EuiDroppable droppableId="droppable-area" spacing="m" withPanel>
+ *     {list.map(({ id, content }, index) => (
+ *       <EuiDraggable key={id} index={index} draggableId={id} spacing="m">
+ *         {(_, state) => (
+ *           <EuiPanel hasShadow={state.isDragging}>{content}</EuiPanel>
+ *         )}
+ *       </EuiDraggable>
+ *     ))}
+ *   </EuiDroppable>
+ * </EuiDragDropContext>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop/|EuiDraggable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop.md|EuiDraggable documentation as Markdown, for agents}
+ */
 export const EuiDraggable: FunctionComponent<EuiDraggableProps> = ({
   customDragHandle = false,
   draggableId,

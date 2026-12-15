@@ -83,7 +83,7 @@ export const euiContainerCSS = (
 };
 
 /**
- * Get a @container rule for given conditions and an optional container name.
+ * Get a `@container` rule for given conditions and an optional container name.
  *
  * Container queries can be used to apply conditional styles based on container
  * size, its scroll state or even its styles.

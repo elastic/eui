@@ -285,6 +285,13 @@ const useLoadingDotsPhase = (
  * Loading indicator for agent activity.
  * The dot grid is the loading state. The Elastic logo, or `children` for
  * `type="default"`, is the settled state.
+ *
+ * @example
+ * ```tsx
+ * <EuiLoadingDots aria-label="Agent" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/loading-dots/|EuiLoadingDots documentation}
+ * @see {@link https://eui.elastic.co/docs/components/loading-dots.md|EuiLoadingDots documentation as Markdown, for agents}
  */
 export const EuiLoadingDots: FunctionComponent<EuiLoadingDotsProps> = ({
   type = 'elastic',

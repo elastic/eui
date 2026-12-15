@@ -39,19 +39,19 @@ type _BottomBarExclusivePositions = ExclusiveUnion<
   {
     position?: 'fixed';
     /**
-     * Whether to wrap in an EuiPortal which appends the component to the body element.
-     * Only works if `position` is `fixed`.
+     * Renders the bar in an `EuiPortal` appended to the document body. Pass an object to forward props to the portal.
+     * Only works if `position` is `fixed`; other positions never use a portal.
      */
     usePortal?: boolean | EuiPortalProps;
     /**
-     * Whether the component should apply padding on the document body element to afford for its own displacement height.
+     * Adds bottom padding to the document body equal to the bar height so the bar does not cover page content. Also sets the `--euiBottomBarOffset` CSS variable.
      * Only works if `usePortal` is true and `position` is `fixed`.
      */
     affordForDisplacement?: boolean;
   },
   {
     /**
-     * How to position the bottom bar against its parent.
+     * CSS positioning of the bar. `static` and `sticky` keep it in the page flow, so `usePortal` and `affordForDisplacement` are ignored.
      */
     position: 'static' | 'sticky';
   }
@@ -60,39 +60,37 @@ export type EuiBottomBarProps = CommonProps &
   HTMLAttributes<HTMLElement> &
   _BottomBarExclusivePositions & {
     /**
-     * Padding applied to the bar. Default is 'm'.
+     * Padding inside the bar. Default is 'm'.
      */
     paddingSize?: BottomBarPaddingSize;
     /**
-     * Optional class applied to the body element on mount.
+     * Class added to the document body while the bar is mounted and removed on unmount.
      */
     bodyClassName?: string;
     /**
-     * Customize the screen reader heading that helps users find this control.
+     * Replaces the landmark label, the screen reader heading and the announcement shown when the bar mounts. Use a short description of the controls.
      *
      * @default Page level controls
      */
     landmarkHeading?: string;
     /**
-     * Starting vertical position when `fixed` position.
-     * Offset from the top of the window when `sticky` position.
-     * Has no affect on `static` positions.
+     * Distance from the top edge when `fixed`, or the offset from the top of the window at which it sticks when `sticky`. Unset by default.
+     * Has no effect on `static` positions.
      */
     top?: CSSProperties['top'];
     /**
-     * Ending horizontal position when `fixed` position.
-     * Has no affect on `static` or `sticky` positions.
+     * Distance from the right edge when `fixed`.
+     * Has no effect on `static` or `sticky` positions.
      */
     right?: CSSProperties['right'];
     /**
-     * Starting vertical position when `fixed` position.
-     * Offset from the bottom of the window when `sticky` position.
-     * Has no affect on `static` positions.
+     * Distance from the bottom edge when `fixed`, or the offset from the bottom of the window at which it sticks when `sticky`.
+     * Has no effect on `static` positions.
      */
     bottom?: CSSProperties['bottom'];
     /**
-     * Starting horizontal position when `fixed` position.
-     * Has no affect on `static` or `sticky` positions.
+     * Distance from the left edge when `fixed`.
+     * Has no effect on `static` or `sticky` positions.
      */
     left?: CSSProperties['left'];
   };
@@ -246,7 +244,14 @@ const _EuiBottomBar = forwardRef<
 );
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/bottom-bar/|EuiBottomBar documentation}
+ * Dark bar of page-level actions pinned to the bottom of the page or its parent.
+ *
+ * @example
+ * ```tsx
+ * <EuiBottomBar>Bottom bar content</EuiBottomBar>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/bottom-bar/|EuiBottomBar documentation}
+ * @see {@link https://eui.elastic.co/docs/components/bottom-bar.md|EuiBottomBar documentation as Markdown, for agents}
  */
 export const EuiBottomBar = forwardRef<HTMLElement, EuiBottomBarProps>(
   (props, ref) => {

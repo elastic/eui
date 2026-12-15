@@ -52,34 +52,44 @@ export interface CommonEuiButtonEmptyProps
     EuiDisabledProps,
     CommonProps {
   /**
-   * Any of the named color palette options.
-   *
-   * Do not use the following colors for standalone buttons directly,
-   * they exist to serve other components:
-   *  - accent
-   *  - warning
-   *  - neutral
-   *  - risk
+   * Sets the text color. `accent`, `warning`, `neutral` and `risk` exist for other components, so avoid them on standalone buttons.
    */
   color?: _EuiExtendedButtonColor;
+  /**
+   * Sets the button height, font size and padding. The `xs` size also forces a small icon.
+   */
   size?: EuiButtonEmptySizes;
   /**
-   * Ensure the text of the button sits flush to the left, right, or both sides of its container
+   * Removes the horizontal padding so the text lines up with the container edge. Underlines the text on hover and focus.
    */
   flush?: EuiButtonEmptyFlush;
   /**
-   * Force disables the button and changes the icon to a loading spinner
+   * Replaces the icon with a loading spinner and disables the button.
    */
   isLoading?: boolean;
   /**
-   * Applies the boolean state as the `aria-pressed` property to create a toggle button.
-   * *Only use when the readable text does not change between states.*
+   * Sets `aria-pressed` to create a toggle button. Only use when the visible text does not change between states. Not applied when `href` renders a link.
    */
   isSelected?: boolean;
+  /**
+   * Renders the button as a link (`<a>`). An unsafe or invalid URL, or a disabled button, renders a `<button>` instead.
+   */
   href?: string;
+  /**
+   * Link target, for example `_blank`. Only applies to links rendered with `href`.
+   */
   target?: string;
+  /**
+   * Link `rel` attribute. `noreferrer` is always added, and `noopener` is added for `_blank` targets.
+   */
   rel?: string;
+  /**
+   * The native button `type`. Only applies when no `href` link is rendered.
+   */
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
+  /**
+   * Ref to the underlying `<button>` or `<a>` element.
+   */
   buttonRef?: Ref<HTMLButtonElement | HTMLAnchorElement>;
   /**
    * Object of props passed to the `<span>` wrapping the button's content
@@ -98,6 +108,16 @@ export type EuiButtonEmptyProps = ExclusiveUnion<
   EuiButtonEmptyPropsForButton
 >;
 
+/**
+ * Low-prominence actions that should not compete with a primary or secondary action.
+ *
+ * @example
+ * ```tsx
+ * <EuiButtonEmpty>Tertiary action</EuiButtonEmpty>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/button-empty/|EuiButtonEmpty documentation}
+ * @see {@link https://eui.elastic.co/docs/components/button-empty.md|EuiButtonEmpty documentation as Markdown, for agents}
+ */
 export const EuiButtonEmpty: FunctionComponent<EuiButtonEmptyProps> = ({
   children,
   className,

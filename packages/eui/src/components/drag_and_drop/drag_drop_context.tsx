@@ -28,7 +28,36 @@ export const EuiDragDropContextContext = createContext<EuiDragDropContextProps>(
 );
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/drag-and-drop/|EuiDragDropContext documentation}
+ * Wraps the draggable and droppable areas and tracks the drag state. Accepts the props of `DragDropContext` from `@hello-pangea/dnd`.
+ *
+ * @example
+ * ```tsx
+ * const [list, setList] = useState([
+ *   { id: 'item-1', content: 'Item 1' },
+ *   { id: 'item-2', content: 'Item 2' },
+ *   { id: 'item-3', content: 'Item 3' },
+ * ]);
+ *
+ * const onDragEnd = ({ source, destination }) => {
+ *   if (source && destination) {
+ *     setList(euiDragDropReorder(list, source.index, destination.index));
+ *   }
+ * };
+ *
+ * <EuiDragDropContext onDragEnd={onDragEnd}>
+ *   <EuiDroppable droppableId="droppable-area" spacing="m" withPanel>
+ *     {list.map(({ id, content }, index) => (
+ *       <EuiDraggable key={id} index={index} draggableId={id} spacing="m">
+ *         {(_, state) => (
+ *           <EuiPanel hasShadow={state.isDragging}>{content}</EuiPanel>
+ *         )}
+ *       </EuiDraggable>
+ *     ))}
+ *   </EuiDroppable>
+ * </EuiDragDropContext>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop/|EuiDragDropContext documentation}
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop.md|EuiDragDropContext documentation as Markdown, for agents}
  */
 export const EuiDragDropContext: FunctionComponent<DragDropContextProps> = ({
   onBeforeDragStart,

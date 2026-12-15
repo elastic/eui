@@ -23,9 +23,29 @@ export interface EuiStepsHorizontalProps
    * An array of `EuiStepHorizontal` objects excluding the `step` prop
    */
   steps: Array<Omit<EuiStepHorizontalProps, 'step'>>;
+  /**
+   * Size of the step number and title. `xs` hides the step number. Passed to every step unless the step sets its own `size`.
+   */
   size?: EuiStepsHorizontalSizes;
 }
 
+/**
+ * A horizontal list of numbered steps that can be clicked to navigate between them.
+ *
+ * @example
+ * ```tsx
+ * <EuiStepsHorizontal
+ *   steps={[
+ *     { title: 'Completed step 1', status: 'complete', onClick: () => {} },
+ *     { title: 'Selected step 2', status: 'current', onClick: () => {} },
+ *     { title: 'Incomplete step 3', onClick: () => {} },
+ *     { title: 'Disabled step 4', status: 'disabled', onClick: () => {} },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/steps-horizontal/|EuiStepsHorizontal documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps-horizontal.md|EuiStepsHorizontal documentation as Markdown, for agents}
+ */
 export const EuiStepsHorizontal: FunctionComponent<EuiStepsHorizontalProps> = ({
   className,
   steps,

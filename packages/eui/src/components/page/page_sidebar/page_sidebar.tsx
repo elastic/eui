@@ -36,7 +36,7 @@ export interface EuiPageSidebarProps
    */
   hasEmbellish?: boolean;
   /**
-   * Adds `position: sticky` and affords for any fixed position headers.
+   * Makes the sidebar stick below fixed headers while the page scrolls. Not applied within the `responsive` breakpoints. Without `offset` it uses `--euiFixedHeadersOffset`.
    */
   sticky?:
     | boolean
@@ -58,6 +58,21 @@ export interface EuiPageSidebarProps
   responsive?: _EuiThemeBreakpoint[];
 }
 
+/**
+ * Side column of a page layout with a minimum width that can stick while the page scrolls.
+ *
+ * @example
+ * ```tsx
+ * <EuiPage>
+ *   <EuiPageSidebar>
+ *     Sidebar content
+ *   </EuiPageSidebar>
+ *   <EuiPageSection>Page content</EuiPageSection>
+ * </EuiPage>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page-sidebar/|EuiPageSidebar documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-sidebar.md|EuiPageSidebar documentation as Markdown, for agents}
+ */
 export const EuiPageSidebar: FunctionComponent<EuiPageSidebarProps> = ({
   children,
   className,

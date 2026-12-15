@@ -74,53 +74,59 @@ export const getToggleOptions = (mode?: ModeOptions) =>
     : defaultToggleOptions;
 
 export interface EuiResizablePanelControls {
+  /**
+   * Set by `EuiResizableContainer` from its `direction`. Do not pass it manually.
+   */
   isHorizontal: boolean;
+  /**
+   * Set by `EuiResizableContainer` to register the panel's size and mode. Do not pass it manually.
+   */
   registration: {
     register: (panel: EuiResizablePanelController) => void;
     deregister: (panelId: EuiResizablePanelController['id']) => void;
   };
   /**
-   * See {@link ToggleCollapseCallback}
+   * Called after a user toggles this panel with its toggle button, with the panel ID and `{ direction }`.
+   * Takes precedence over the `onToggleCollapsed` of the container.
    */
   onToggleCollapsed?: ToggleCollapseCallback;
+  /**
+   * Set by `EuiResizableContainer` to collapse or expand the panel. Do not pass it manually.
+   */
   onToggleCollapsedInternal: ToggleCollapseCallback;
 }
 
+/**
+ * A panel inside `EuiResizableContainer`, taken from the render function of the container.
+ */
 export interface EuiResizablePanelProps
   extends _EuiPanelProps,
     CommonProps,
     Partial<EuiResizablePanelControls> {
   /**
-   * Specify a desired minimum panel size in pixels or percents,
-   * for example "300px" or "30%"
-   * The actual minimum size will be calculated,
-   * using the larger of this prop and the panelProps.paddingSize
+   * Minimum panel size in pixels or percent, for example `300px` or `30%`.
+   * The larger of this value and the panel `paddingSize` applies. Other units are ignored.
    */
   minSize?: string;
   /**
-   * Specify id of panel if you want to track panel size in "onPanelWidthChange" callback
+   * ID of the panel. Needed to identify the panel in the `onPanelWidthChange` callback of the container. Generated when unset.
    */
   id?: string;
   /**
-   * Initial size of the panel in percents
-   * Specify this prop if you don't need to handle the panel size from outside
+   * Initial panel size in percent. The container then manages the size as the user resizes.
    */
   initialSize?: number;
   /**
-   * Size of the panel in percents.
-   * Specify this prop if you want to control the size from outside, the panel will ignore the "initialSize"
+   * Panel size in percent. Use it to control the size from outside; takes precedence over `initialSize`.
    */
   size?: number;
   /**
-   * Add Eui scroll and overflow for the panel
+   * Makes the panel content scroll with EUI scrollbars when it overflows.
    */
   scrollable?: boolean;
-  /*
-   * For use with collapsible panels.
-   * Specify either `'collapsible'`, `'main'`, or `'custom'`.
-   * `'collapsible'` also accepts an array where
-   * the second item is attributes for the toggle button:
-   * `['collapsible', {'data-test-subj'?: string, className?: string;}]
+  /**
+   * Role of the panel: `collapsible` adds a toggle button, `main` marks the panel that takes the space, `custom` is for your own toggle.
+   * A container with a `collapsible` panel needs a `main` panel. Pass `[mode, options]` to set the toggle button `position`, `className` or `data-test-subj`.
    */
   mode?: ModeOptions;
 
@@ -129,20 +135,19 @@ export interface EuiResizablePanelProps
    */
   children: ReactNode;
   /**
-   * Custom CSS properties applied to the wrapping `.euiResizablePanel` div
+   * Inline styles applied to the inner `.euiResizablePanel__content` panel. Use `wrapperProps.style` for the wrapping div, whose size is set by the container.
    */
   style?: CSSProperties;
   /**
-   * tabIndex={0} provides full keyboard access when content overflows `<EuiResizablePanel />`
+   * Set to `0` so keyboard users can focus and scroll the panel when its content overflows.
    */
   tabIndex?: number;
   /**
-   * Props to add to the wrapping `.euiResizablePanel` div
+   * Props applied to the wrapping `.euiResizablePanel` div. The other props go to the inner panel, which `className` also targets.
    */
   wrapperProps?: CommonProps & HTMLAttributes<HTMLDivElement>;
   /**
-   * Padding to add directly to the wrapping `.euiResizablePanel` div
-   * Gives space around the actual panel.
+   * Padding on the wrapping `.euiResizablePanel` div, which adds space around the inner panel.
    */
   wrapperPadding?: PanelPaddingSize;
 }
@@ -157,6 +162,34 @@ const getPosition = (ref: HTMLDivElement) => {
   return position;
 };
 
+/**
+ * A panel inside `EuiResizableContainer`. Its size changes when the user drags the `EuiResizableButton` next to it.
+ *
+ * @example
+ * ```tsx
+ * <EuiResizableContainer style={{ height: '200px' }}>
+ *   {(EuiResizablePanel, EuiResizableButton) => (
+ *     <>
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>First panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *
+ *       <EuiResizableButton />
+ *
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>Second panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *     </>
+ *   )}
+ * </EuiResizableContainer>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container/|EuiResizablePanel documentation}
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container.md|EuiResizablePanel documentation as Markdown, for agents}
+ */
 export const EuiResizablePanel: FunctionComponent<EuiResizablePanelProps> = ({
   children,
   className,

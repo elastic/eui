@@ -47,7 +47,13 @@ export type EuiFormControlLayoutProps = CommonProps &
      * `string` | `ReactElement` or an array of these
      */
     append?: PrependAppendType;
+    /**
+     * The form control to wrap, such as an input or a select.
+     */
     children?: ReactNode;
+    /**
+     * Icon shown inside the control. Pass an icon type, or an object with `type` and `side` (`left` by default, or `right`) to place it.
+     */
     icon?: EuiFormControlLayoutIconsProps['icon'];
     /**
      * Determines whether icons are absolutely or statically rendered. For single inputs,
@@ -55,6 +61,9 @@ export type EuiFormControlLayoutProps = CommonProps &
      * @default absolute
      */
     iconsPosition?: EuiFormControlLayoutIconsProps['iconsPosition'];
+    /**
+     * Shows a clear button on the right side of the control. Accepts button props such as `onClick` to handle the click.
+     */
     clear?: EuiFormControlLayoutIconsProps['clear'];
     /**
      * Expand to fill 100% of the parent.
@@ -62,11 +71,29 @@ export type EuiFormControlLayoutProps = CommonProps &
      * @default false
      */
     fullWidth?: boolean;
+    /**
+     * Shows a loading spinner on the right side of the control.
+     */
     isLoading?: boolean;
+    /**
+     * Applies disabled styling to the control and its prepend and append nodes, and hides the dropdown icon. Disable the wrapped control separately.
+     */
     isDisabled?: boolean;
+    /**
+     * Adds a class to the layout's root element.
+     */
     className?: string;
+    /**
+     * Reduces the height of the control and its prepend and append nodes.
+     */
     compressed?: boolean;
+    /**
+     * Applies read-only styling to the control and its prepend and append nodes, and hides the dropdown icon. Make the wrapped control read-only separately.
+     */
     readOnly?: boolean;
+    /**
+     * Shows an invalid icon on the right side of the control.
+     */
     isInvalid?: boolean;
     /**
      * Controls the adding of and visibility of a down arrow icon. Pass an object
@@ -74,7 +101,7 @@ export type EuiFormControlLayoutProps = CommonProps &
      */
     isDropdown?: EuiFormControlLayoutIconsProps['isDropdown'];
     /**
-     * Connects the prepend and append labels to the input
+     * The `id` of the input. String `prepend` and `append` labels use it as their `htmlFor`.
      */
     inputId?: string;
     /**
@@ -84,11 +111,34 @@ export type EuiFormControlLayoutProps = CommonProps &
   };
 
 /**
+ * Wraps a form control to add icons, a clear button, loading and invalid states, and prepend or append nodes.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormControlLayout
+ *   icon={{
+ *     type: 'faceHappy',
+ *     side: 'right',
+ *   }}
+ *   clear={{
+ *     size: 'm',
+ *   }}
+ * >
+ *   <EuiFieldText
+ *     controlOnly
+ *     aria-label="EuiFormControlLayout icon and clear API demo"
+ *   />
+ * </EuiFormControlLayout>
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/form-control-layout/|EuiFormControlLayout documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-control-layout.md|EuiFormControlLayout documentation as Markdown, for agents}
  */
 export const EuiFormControlLayout: FunctionComponent<
   EuiFormControlLayoutProps & {
-    // Internal prop used by EuiFormControlLayoutDelimited
+    /**
+     * Internal prop used by `EuiFormControlLayoutDelimited`. Renders the layout as a group.
+     * @internal
+     */
     isDelimited?: boolean;
   }
 > = (props) => {

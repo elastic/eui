@@ -23,14 +23,24 @@ export interface EuiHorizontalRuleProps
   extends CommonProps,
     HTMLAttributes<HTMLHRElement> {
   /**
-   * Defines the width of the HR.
+   * Width of the rule relative to its container. `half` and `quarter` are centered horizontally.
    */
   size?: EuiHorizontalRuleSize;
+  /**
+   * Space added above and below the rule. `none` removes it.
+   */
   margin?: EuiHorizontalRuleMargin;
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/horizontal-rule/|EuiHorizontalRule documentation}
+ * Renders a thematic break line that visually separates content.
+ *
+ * @example
+ * ```tsx
+ * <EuiHorizontalRule />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/horizontal-rule/|EuiHorizontalRule documentation}
+ * @see {@link https://eui.elastic.co/docs/components/horizontal-rule.md|EuiHorizontalRule documentation as Markdown, for agents}
  */
 export const EuiHorizontalRule: FunctionComponent<EuiHorizontalRuleProps> = ({
   className,

@@ -32,15 +32,24 @@ export type EuiSwitchEvent = React.BaseSyntheticEvent<
 export type EuiSwitchProps = CommonProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onChange' | 'disabled'> & {
     /**
-     * Whether to render the text label
+     * Set to `false` to hide the visible label. `label` is then used as the `aria-label` of the switch.
      */
     showLabel?: boolean;
     /**
-     * Must be a string if `showLabel` prop is false
+     * Text next to the switch, which also names it for screen readers. Must be a string when `showLabel` is `false`.
      */
     label: ReactNode | string;
+    /**
+     * Whether the switch is on. The component is controlled, so update it in `onChange`.
+     */
     checked: boolean;
+    /**
+     * Called when the switch or its label is clicked, unless disabled. `event.target.checked` holds the new value.
+     */
     onChange: (event: EuiSwitchEvent) => void;
+    /**
+     * Disables the switch and its label so clicks are ignored.
+     */
     disabled?: boolean;
     /**
      * Compressed switches are smaller and contain no icon signifiers
@@ -53,7 +62,20 @@ export type EuiSwitchProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/selection/switch/|EuiSwitch documentation}
+ * A toggle for turning a single setting on or off.
+ *
+ * @example
+ * ```tsx
+ * const [checked, setChecked] = useState(false);
+ *
+ * <EuiSwitch
+ *   checked={checked}
+ *   label="Malware protection"
+ *   onChange={(event) => setChecked(event.target.checked)}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/switch/|EuiSwitch documentation}
+ * @see {@link https://eui.elastic.co/docs/components/switch.md|EuiSwitch documentation as Markdown, for agents}
  */
 export const EuiSwitch: FunctionComponent<
   EuiSwitchProps & {

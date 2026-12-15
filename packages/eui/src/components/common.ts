@@ -21,9 +21,21 @@ import { Interpolation, Theme } from '@emotion/react';
 export type { RecursivePartial, ValueOf } from '@elastic/eui-theme-common';
 
 export interface CommonProps {
+  /**
+   * Adds CSS classes to the component's root element, alongside the built-in `eui*` classes.
+   */
   className?: string;
+  /**
+   * Accessible name for the element. Needed when there is no visible text label.
+   */
   'aria-label'?: string;
+  /**
+   * Adds a `data-test-subj` attribute to the element, used to find it in tests.
+   */
   'data-test-subj'?: string;
+  /**
+   * Emotion CSS applied to the element. Merged with the component's own styles.
+   */
   css?: Interpolation<Theme>;
 }
 
@@ -194,12 +206,21 @@ export type ExclusiveUnion<T, U> = T | U extends object // if there are any shar
  * const Component: FunctionComponent<ComponentProps> ...
  */
 export type PropsForAnchor<T, P = {}> = T & {
+  /**
+   * Renders a link to this URL instead of a button. An unsafe URL disables the element.
+   */
   href?: string;
+  /**
+   * Called with the click event when the link is clicked.
+   */
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 } & AnchorHTMLAttributes<HTMLAnchorElement> &
   P;
 
 export type PropsForButton<T, P = {}> = T & {
+  /**
+   * Called with the click event when the button is clicked.
+   */
   onClick?: MouseEventHandler<HTMLButtonElement>;
 } & ButtonHTMLAttributes<HTMLButtonElement> &
   P;

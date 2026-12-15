@@ -14,6 +14,38 @@ import { euiFlyoutFooterStyles } from './flyout_footer.styles';
 
 export type EuiFlyoutFooterProps = HTMLAttributes<HTMLDivElement> & CommonProps;
 
+/**
+ * Footer section of a flyout, usually holding the actions.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+ *   {isOpen && (
+ *     <EuiFlyout
+ *       aria-labelledby={titleId}
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiFlyoutHeader hasBorder>
+ *         <EuiTitle size="m">
+ *           <h2 id={titleId}>Flyout title</h2>
+ *         </EuiTitle>
+ *       </EuiFlyoutHeader>
+ *       <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+ *       <EuiFlyoutFooter>
+ *         <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+ *       </EuiFlyoutFooter>
+ *     </EuiFlyout>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flyout/|EuiFlyoutFooter documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flyout.md|EuiFlyoutFooter documentation as Markdown, for agents}
+ */
 export const EuiFlyoutFooter = forwardRef<HTMLDivElement, EuiFlyoutFooterProps>(
   ({ children, className, ...rest }, ref) => {
     const classes = classNames('euiFlyoutFooter', className);

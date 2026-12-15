@@ -28,9 +28,21 @@ import { useEuiMemoizedStyles } from '../../../services';
 import { euiCheckableCardStyles } from './checkable_card.styles';
 
 interface EuiCheckableCardBaseProps {
+  /**
+   * Required. Set on the input, linked to the label with `htmlFor`, and used for the `${id}-details` element that describes the card.
+   */
   id: string;
+  /**
+   * Label content next to the control. Clicking it selects the card.
+   */
   label: ReactNode;
+  /**
+   * Adds a shadow to the card. Only applies when `hasBorder` is `false`.
+   */
   hasShadow?: _EuiSplitPanelOuterProps['hasShadow'];
+  /**
+   * Adds a slight 1px border around the card. Set to `false` to use `hasShadow` instead.
+   */
   hasBorder?: _EuiSplitPanelOuterProps['hasBorder'];
 }
 
@@ -38,7 +50,7 @@ interface EuiCheckableCardBaseProps {
 interface EuiCheckableCardAsRadioProps
   extends Omit<EuiRadioProps, 'compressed'> {
   /**
-   * Whether the control is a radio button or checkbox
+   * Renders the card as a radio button (default) or a checkbox. The other props then follow `EuiRadio` or `EuiCheckbox`.
    */
   checkableType?: 'radio';
 }
@@ -46,6 +58,9 @@ interface EuiCheckableCardAsRadioProps
 // if `checkableType` is set to 'checkbox', use EuiCheckboxProps
 interface EuiCheckableCardAsCheckboxProps
   extends Omit<EuiCheckboxProps, 'compressed'> {
+  /**
+   * Renders the card as a radio button (default) or a checkbox. The other props then follow `EuiRadio` or `EuiCheckbox`.
+   */
   checkableType: 'checkbox';
 }
 
@@ -54,6 +69,22 @@ export type EuiCheckableCardProps = Omit<
   'label' | 'id'
 > &
   EuiCheckableCardBaseProps;
+/**
+ * A card with a radio button or checkbox that selects it when clicked.
+ *
+ * @example
+ * ```tsx
+ * <EuiCheckableCard
+ *   checkableType="checkbox"
+ *   id="checkable-card-documentation"
+ *   label="Example option"
+ *   onChange={() => {}}
+ *   value="checkbox1"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/checkable-card/|EuiCheckableCard documentation}
+ * @see {@link https://eui.elastic.co/docs/components/checkable-card.md|EuiCheckableCard documentation as Markdown, for agents}
+ */
 export const EuiCheckableCard: FunctionComponent<EuiCheckableCardProps> = ({
   children,
   className,

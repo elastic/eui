@@ -20,6 +20,26 @@ export interface EuiCommentProps
     EuiCommentTimelineProps,
     Omit<EuiTimelineItemProps, 'children' | 'icon' | 'iconAriaLabel'> {}
 
+/**
+ * Renders a user comment or an update event as an item of an `EuiCommentList`.
+ *
+ * @example
+ * ```tsx
+ * <EuiCommentList aria-label="Comment example">
+ *   <EuiComment
+ *     event="added a comment"
+ *     eventColor="subdued"
+ *     timelineAvatarAriaLabel="Jane Doe"
+ *     timestamp="on Jan 1, 2020"
+ *     username="janed"
+ *   >
+ *     Phishing emails have been on the rise since February
+ *   </EuiComment>
+ * </EuiCommentList>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/comment/|EuiComment documentation}
+ * @see {@link https://eui.elastic.co/docs/components/comment.md|EuiComment documentation as Markdown, for agents}
+ */
 export const EuiComment: FunctionComponent<EuiCommentProps> = ({
   children,
   className,

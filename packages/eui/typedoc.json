@@ -1,5 +1,10 @@
 {
   "$schema": "https://typedoc.org/schema.json",
   "entryPoints": ["./src/index.ts"],
-  "exclude": ["**/node_modules/**"]
+  "exclude": ["**/node_modules/**"],
+  "readme": "none",
+  "suppressCommentWarningsInDeclarationFiles": true,
+  "validation": {
+    "notExported": false
+  }
 }

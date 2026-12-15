@@ -35,18 +35,33 @@ export interface EuiPageHeaderProps
     _EuiPageRestrictWidth,
     _EuiPageBottomBorder {
   /**
-   * Adjust the overall padding.
+   * Sets the horizontal padding of the header. The content inside uses the same size for its vertical padding.
    */
   paddingSize?: EuiPaddingSize;
   /**
-   * Define the header background color
+   * Sets the header background to the plain page color or leaves it transparent.
    * @default 'transparent'
    */
   color?: 'plain' | 'transparent';
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/page-header/|EuiPageHeader documentation}
+ * Top section of a page with a title, tabs, description and actions, and optional breadcrumbs and icon.
+ *
+ * @example
+ * ```tsx
+ * <EuiPageHeader
+ *   bottomBorder
+ *   description="Describes the current page."
+ *   pageTitle="Page title"
+ *   rightSideItems={[
+ *     <EuiButton fill>Add something</EuiButton>,
+ *     <EuiButton>Do something</EuiButton>,
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page-header/|EuiPageHeader documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-header.md|EuiPageHeader documentation as Markdown, for agents}
  */
 export const EuiPageHeader: FunctionComponent<EuiPageHeaderProps> = ({
   className,

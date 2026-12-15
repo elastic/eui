@@ -64,20 +64,20 @@ export interface EuiColorPickerOutput {
 
 interface HTMLDivElementOverrides {
   /**
-   * hex (string)
-   * RGB (as comma separated string)
-   * RGBa (as comma separated string)
-   * Empty string will register as 'transparent'
+   * The current color, as a hex string or a comma separated RGB or RGBa string. An empty string or `null` is treated as transparent.
    */
   color?: string | null;
+  /**
+   * Called when the input loses focus while the popover is closed, and when the popover closes.
+   */
   onBlur?: () => void;
   /**
-   * text (string, as entered or selected)
-   * hex (8-digit hex if alpha < 1, otherwise 6-digit hex)
-   * RGBa (as array; values of NaN if color is invalid)
-   * isValid (boolean signifying if the input text is a valid color)
+   * Called when the color changes. Receives the entered or selected text and an output object with `hex` (8-digit if alpha < 1), `rgba` (array, `NaN` values if invalid) and `isValid`.
    */
   onChange: (text: string, output: EuiColorPickerOutput) => void;
+  /**
+   * Called when the color selection popover opens.
+   */
   onFocus?: () => void;
 }
 export interface EuiColorPickerProps
@@ -85,19 +85,31 @@ export interface EuiColorPickerProps
     Omit<HTMLAttributes<HTMLDivElement>, keyof HTMLDivElementOverrides>,
     HTMLDivElementOverrides {
   /**
-   *  Custom element to use instead of text input
+   * Custom element to use instead of the text input. Its `onClick`, `id`, `disabled` and `data-test-subj` props are overridden, and it toggles the popover.
    */
   button?: ReactElement;
   /**
-   *  Use the compressed style for EuiFieldText
+   * Uses the compressed (shorter) style for the input.
    */
   compressed?: boolean;
+  /**
+   * With `default`, the picker opens in a popover from an input. With `inline`, the picker is always shown in place and no input, `prepend` or `append` is rendered.
+   */
   display?: EuiColorPickerDisplay;
+  /**
+   * Disables the input and the clear button.
+   */
   disabled?: boolean;
+  /**
+   * Stretches the input to fill the width of its container.
+   */
   fullWidth?: boolean;
+  /**
+   * Id of the input, so that a label can reference it with `htmlFor`. When set, no fallback `aria-label` is added.
+   */
   id?: string;
   /**
-   *  Custom validation flag
+   * Styles the input as invalid. Not set automatically from the entered value.
    */
   isInvalid?: boolean;
   /**
@@ -105,12 +117,15 @@ export interface EuiColorPickerProps
    */
   mode?: EuiColorPickerMode;
   /**
-   *  Custom z-index for the popover
+   * Custom z-index for the popover.
    */
   popoverZIndex?: number;
+  /**
+   * Makes the input read-only and prevents the popover from opening.
+   */
   readOnly?: boolean;
   /**
-   *  Array of hex strings (3 or 6 character) to use as swatch options. Defaults to EUI visualization colors
+   * Array of hex strings (3 or 6 character) to use as swatch options. Defaults to the EUI color blind palette.
    */
   swatches?: string[];
 
@@ -188,7 +203,22 @@ const getHsv = (hsv?: number[], fallback: number = 0) => {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/other/color-picker/|EuiColorPicker documentation}
+ * Let users enter or pick a color with a text input, swatches and a gradient map.
+ *
+ * @example
+ * ```tsx
+ * const [color, setColor, errors] = useColorPickerState('#D36086');
+ *
+ * <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+ *   <EuiColorPicker
+ *     color={color}
+ *     isInvalid={!!errors}
+ *     onChange={setColor}
+ *   />
+ * </EuiFormRow>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/color-picker/|EuiColorPicker documentation}
+ * @see {@link https://eui.elastic.co/docs/components/color-picker.md|EuiColorPicker documentation as Markdown, for agents}
  */
 export const EuiColorPicker: FunctionComponent<EuiColorPickerProps> = ({
   button,

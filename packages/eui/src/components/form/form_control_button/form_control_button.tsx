@@ -27,20 +27,19 @@ import { EuiFormControlLayoutContext } from '../form_control_layout/form_control
 
 export type EuiFormControlButtonInputProps = {
   /**
-   * Placeholder value to be shown when no `value` is passed
+   * Text shown in placeholder styling when no `value` is passed.
    */
   placeholder?: EuiFieldTextProps['placeholder'];
   /**
-   * When `true`, it renders a shorter height element
+   * Renders a shorter button. Defaults to the `compressed` state of a parent `EuiFormControlLayout`.
    */
   compressed?: EuiFieldTextProps['compressed'];
   /**
-   * Defines invalid state styling
+   * Applies the invalid state styling. Defaults to the invalid state of a parent `EuiFormControlLayout`.
    */
   isInvalid?: EuiFieldTextProps['isInvalid'];
   /**
-   * Expand to fill 100% of the parent.
-   * Defaults to `fullWidth` prop of `<EuiForm>`.
+   * Expands the button to 100% of its parent. When `false`, uses the standard form control width.
    * @default true
    */
   fullWidth?: boolean;
@@ -51,11 +50,23 @@ export type EuiFormControlButtonProps = EuiFormControlButtonInputProps &
     'value' | 'color' | 'size' | 'flush' | 'isSelected'
   > & {
     /**
-     * Defines the button label when used like an input in combination with `placeholder`
+     * Label shown like an input value, in place of `placeholder`. For plain text, also sets the native `value` of the button.
      */
     value?: ReactNode;
   };
 
+/**
+ * A button styled like a form input, used to open a popover or dialog for choosing a value.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormControlLayout isDropdown>
+ *   <EuiFormControlButton placeholder="Placeholder text" />
+ * </EuiFormControlLayout>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-control-button/|EuiFormControlButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-control-button.md|EuiFormControlButton documentation as Markdown, for agents}
+ */
 export const EuiFormControlButton: FunctionComponent<
   EuiFormControlButtonProps
 > = ({

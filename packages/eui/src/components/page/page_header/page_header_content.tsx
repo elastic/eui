@@ -47,41 +47,38 @@ type Tab = EuiTabProps & {
 
 export interface EuiPageHeaderContentTitle {
   /**
-   * Wrapped in an `H1` so choose appropriately.
-   * A simple string is best
+   * Title rendered inside an `h1`, so keep it short. A plain string works best.
    */
   pageTitle?: ReactNode;
   /**
-   * Additional props to pass to the EuiTitle
+   * Extra props passed to the `EuiTitle` wrapping the title. `size` is always `l`.
    */
   pageTitleProps?: Omit<EuiTitleProps, 'children' | 'size'>;
   /**
-   * Optional icon to place to the left of the title
+   * Icon rendered to the left of the title inside the `h1`. Needs `pageTitle`.
    */
   iconType?: IconType;
   /**
-   * Additional EuiIcon props to apply to the optional icon
+   * Extra props passed to the title icon, for example `color`. The icon `size` is `xl` unless set here. Needs `iconType`.
    */
   iconProps?: Partial<Omit<EuiIconProps, 'type'>>;
   /**
-   * Optional array breadcrumbs that render before the `pageTitle`
+   * Breadcrumbs rendered above the title and the rest of the header content.
    */
   breadcrumbs?: EuiBreadcrumbsProps['breadcrumbs'];
   /**
-   * Adjust the props of [EuiBreadcrumbs](#/navigation/breadcrumbs)
+   * Extra props passed to the `EuiBreadcrumbs` rendered from `breadcrumbs`.
    */
   breadcrumbProps?: Partial<Omit<EuiBreadcrumbsProps, 'breadcrumbs'>>;
 }
 
 export interface EuiPageHeaderContentTabs {
   /**
-   * In-app navigation presented as large borderless tabs.
-   * Accepts an array of `EuiTab` objects;
+   * Tabs rendered as large borderless tabs. Each item takes `EuiTab` props plus a `label`. Without `pageTitle`, the tabs act as the title.
    */
   tabs?: Tab[];
   /**
-   * Any extras to apply to the outer tabs container.
-   * Extends `EuiTabs`
+   * Extra props passed to the `EuiTabs` container. `size` and `expand` are not configurable.
    */
   tabsProps?: Omit<EuiTabsProps, 'size' | 'expand'>;
 }
@@ -95,8 +92,7 @@ interface EuiPageHeaderContentLeft
   extends EuiPageHeaderContentTitle,
     EuiPageHeaderContentTabs {
   /**
-   * Position is dependent on existing with a `pageTitle` or `tabs`
-   * Automatically get wrapped in a single paragraph tag inside an EuiText block
+   * Text shown below the title or tabs, wrapped in a single `p` inside an `EuiText`.
    */
   description?: string | ReactNode;
 }
@@ -105,33 +101,27 @@ export interface _EuiPageHeaderContentProps
   extends EuiPageHeaderContentLeft,
     _EuiPageRestrictWidth {
   /**
-   * If not set, defaults to true if `tabs` are passed and render at the bottom of the page.
-   * Otherwise, defaults to false.
+   * Adds a border below the content. Unset, it is shown only when `pageTitle` and `tabs` are both passed.
    */
   bottomBorder?: boolean;
   /**
-   * Adjust the padding.
-   * When using this setting it's best to be consistent throughout all similar usages
+   * Sets the vertical padding of the content. Padding is removed when only `tabs` are passed.
    */
   paddingSize?: (typeof PADDING_SIZES)[number];
   /**
-   * Set to false if you don't want the children to stack at small screen sizes.
-   * Set to `reverse` to display the right side content first for the sake of hierarchy (like global time)
+   * When `false`, the left and right sides do not stack on small screens. `reverse` stacks them with the right side first.
    */
   responsive?: boolean | 'reverse';
   /**
-   * Vertical alignment of the left and right side content;
-   * Default is `center` for custom content, but `top` for when `pageTitle` or `tabs` are included
+   * Vertical alignment of the left and right side content. Unset, it is `stretch`, or `center` when only `children` are passed.
    */
   alignItems?: (typeof ALIGN_ITEMS)[number];
   /**
-   * Pass custom an array of content to this side usually up to 3 buttons.
-   * The first button should be primary, usually with `fill`. At larger breakpoints, items will
-   * render from right to left, but will collapse vertically and render left to right on smaller mobile screens.
+   * Items such as buttons rendered on the right side, usually up to 3. The first should be the primary action. Items render in reverse order on larger screens.
    */
   rightSideItems?: ReactNode[];
   /**
-   * Additional EuiFlexGroup props to pass to the container of the `rightSideItems`
+   * Extra props passed to the `EuiFlexGroup` wrapping the `rightSideItems`.
    */
   rightSideGroupProps?: Partial<EuiFlexGroupProps>;
   /**
@@ -145,6 +135,12 @@ export interface EuiPageHeaderContentProps
     HTMLAttributes<HTMLDivElement>,
     _EuiPageHeaderContentProps {}
 
+/**
+ * Content of a page header: title, tabs, description, breadcrumbs and right side items. Use `EuiPageHeader` for the full header.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/page-header/|EuiPageHeaderContent documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-header.md|EuiPageHeaderContent documentation as Markdown, for agents}
+ */
 export const EuiPageHeaderContent: FunctionComponent<
   EuiPageHeaderContentProps
 > = ({

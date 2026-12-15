@@ -24,43 +24,55 @@ import { euiListGroupStyles } from './list_group.styles';
 export type EuiListGroupProps = CommonProps &
   Omit<HTMLAttributes<HTMLUListElement>, 'color'> & {
     /**
-     * Add a border to the list container
+     * Adds a border around the list.
      */
     bordered?: boolean;
 
     /**
-     * Items to display in this group. See {@link EuiListGroupItem}
+     * Items to render in the group, each an {@link EuiListGroupItem} props object. Takes precedence over `children`.
      */
     listItems?: EuiListGroupItemProps[];
 
     /**
-     * Change the colors of all `listItems` at once
+     * Default color for all items. Items inherit it unless they set their own `color`.
      * @default text
      */
     color?: EuiListGroupItemProps['color'];
 
     /**
-     * Sets the max-width of the page.
-     * Set to `true` to use the default size,
-     * set to `false` to not restrict the width,
-     * or set to a number/string for a custom CSS width/measurement.
+     * Sets the max-width of the list. Use `true` for the default width, `false` for no limit, or a number or CSS string for a custom width.
      */
     maxWidth?: boolean | CSSProperties['maxWidth'];
 
     /**
-     * Display tooltips on all list items
+     * Shows a tooltip with the item label on every item. Items can override it with their own `showToolTip`.
      */
     showToolTips?: boolean;
 
     /**
-     * Allow link text to wrap vs truncated
+     * Wraps long item labels onto multiple lines instead of truncating them. Applies to `listItems` only.
      */
     wrapText?: boolean;
+    /**
+     * Sets `aria-labelledby` on the list to the ID of the element that labels it.
+     */
     ariaLabelledby?: string;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/list-group/|EuiListGroup documentation}
+ * A vertical list of text, link or button items, optionally with icons and extra actions.
+ *
+ * @example
+ * ```tsx
+ * <EuiListGroup>
+ *   <EuiListGroupItem label="First item" />
+ *   <EuiListGroupItem label="Second item" />
+ *   <EuiListGroupItem label="Third item" isActive />
+ *   <EuiListGroupItem label="Fourth item" isDisabled />
+ * </EuiListGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/list-group/|EuiListGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/list-group.md|EuiListGroup documentation as Markdown, for agents}
  */
 export const EuiListGroup: FunctionComponent<EuiListGroupProps> = ({
   children,

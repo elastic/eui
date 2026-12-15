@@ -22,11 +22,27 @@ import {
 export const SIZES = ['m', 'l', 'xl'] as const;
 export type EuiLoadingChartSize = (typeof SIZES)[number];
 
+/**
+ * Animated bars that indicate a chart or other visualization is loading.
+ */
 export type EuiLoadingChartProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
+    /**
+     * Size of the animated bars.
+     */
     size?: EuiLoadingChartSize;
   };
 
+/**
+ * A loading indicator for visualizations.
+ *
+ * @example
+ * ```tsx
+ * <EuiLoadingChart />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/loading-chart/|EuiLoadingChart documentation}
+ * @see {@link https://eui.elastic.co/docs/components/loading-chart.md|EuiLoadingChart documentation as Markdown, for agents}
+ */
 export const EuiLoadingChart: FunctionComponent<EuiLoadingChartProps> = ({
   size = 'm',
   className,

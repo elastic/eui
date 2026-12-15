@@ -32,9 +32,15 @@ import {
   isButtonDisabled,
 } from '../button/button_display/_button_display';
 
+/**
+ * A button for a facet in a filter list, showing a label with an optional icon and quantity.
+ */
 export interface EuiFacetButtonProps
   extends EuiButtonDisplayCommonProps,
     HTMLAttributes<HTMLButtonElement> {
+  /**
+   * Callback ref that receives the underlying button element.
+   */
   buttonRef?: RefCallback<HTMLButtonElement>;
   /**
    * ReactNode to render as this component's content
@@ -44,23 +50,33 @@ export interface EuiFacetButtonProps
    * Any node, but preferably a `EuiIcon` or `EuiAvatar`
    */
   icon?: ReactNode;
+  /**
+   * Disables the button and dims its icon and quantity badge.
+   */
   isDisabled?: boolean;
   /**
-   * Adds/swaps for loading spinner & disables
+   * Replaces the quantity badge with a loading spinner and disables the button.
    */
   isLoading?: boolean;
   /**
-   * Changes visual of button to indicate it's currently selected
+   * Styles the label as selected and, when enabled, gives the quantity badge the accent color. Does not set `aria-pressed`.
    */
   isSelected?: boolean;
   /**
-   * Adds a notification indicator for displaying the quantity provided
+   * Shows the number in a notification badge after the label. Any number, including `0`, renders a badge.
    */
   quantity?: number;
 }
 
 /**
+ * A filter option in a facet list, with an optional icon and quantity.
+ *
+ * @example
+ * ```tsx
+ * <EuiFacetButton quantity={0}>Facet button</EuiFacetButton>
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/facet-button/|EuiFacetButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/facet-button.md|EuiFacetButton documentation as Markdown, for agents}
  */
 export const EuiFacetButton: FunctionComponent<EuiFacetButtonProps> = ({
   children,

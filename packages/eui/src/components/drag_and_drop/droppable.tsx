@@ -31,22 +31,28 @@ export interface EuiDroppableProps
    * ReactNode to render as this component's content
    */
   children: ReactElement | ReactElement[] | DroppableProps['children'];
+  /**
+   * Adds a custom class name to the droppable element.
+   */
   className?: string;
   /**
-   * Makes its items immutable. Dragging creates cloned items that can be dropped elsewhere.
+   * Keeps the items in place and drags clones of them instead. Also disables dropping into this area.
    */
   cloneDraggables?: boolean;
+  /**
+   * Adds inline styles to the droppable element.
+   */
   style?: CSSProperties;
   /**
-   * Adds padding to the droppable area
+   * Sets the padding of the droppable area.
    */
   spacing?: (typeof SPACINGS)[number];
   /**
-   * Adds an EuiPanel style to the droppable area
+   * Renders the droppable area as an `EuiPanel` with a shadow and no padding of its own.
    */
   withPanel?: boolean;
   /**
-   * Allow the panel to flex-grow?
+   * Makes the droppable area grow to fill the available space in a flex container. Otherwise it does not grow.
    */
   grow?: boolean;
 }
@@ -55,6 +61,38 @@ export const EuiDroppableContext = React.createContext({
   cloneItems: false,
 });
 
+/**
+ * The area that `EuiDraggable` items can be dropped into. Accepts the props of `Droppable` from `@hello-pangea/dnd`.
+ *
+ * @example
+ * ```tsx
+ * const [list, setList] = useState([
+ *   { id: 'item-1', content: 'Item 1' },
+ *   { id: 'item-2', content: 'Item 2' },
+ *   { id: 'item-3', content: 'Item 3' },
+ * ]);
+ *
+ * const onDragEnd = ({ source, destination }) => {
+ *   if (source && destination) {
+ *     setList(euiDragDropReorder(list, source.index, destination.index));
+ *   }
+ * };
+ *
+ * <EuiDragDropContext onDragEnd={onDragEnd}>
+ *   <EuiDroppable droppableId="droppable-area" spacing="m" withPanel>
+ *     {list.map(({ id, content }, index) => (
+ *       <EuiDraggable key={id} index={index} draggableId={id} spacing="m">
+ *         {(_, state) => (
+ *           <EuiPanel hasShadow={state.isDragging}>{content}</EuiPanel>
+ *         )}
+ *       </EuiDraggable>
+ *     ))}
+ *   </EuiDroppable>
+ * </EuiDragDropContext>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop/|EuiDroppable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/drag-and-drop.md|EuiDroppable documentation as Markdown, for agents}
+ */
 export const EuiDroppable: FunctionComponent<EuiDroppableProps> = ({
   droppableId,
   direction,

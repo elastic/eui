@@ -37,6 +37,9 @@ export type _EuiSplitPanelInnerProps = HTMLAttributes<HTMLDivElement> &
 /**
  * Consumed via `EuiSplitPanel.Inner`.
  * Extends most `EuiPanelProps`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/split-panel/|_EuiSplitPanelInner documentation}
+ * @see {@link https://eui.elastic.co/docs/components/split-panel.md|_EuiSplitPanelInner documentation as Markdown, for agents}
  */
 export const _EuiSplitPanelInner: FunctionComponent<
   _EuiSplitPanelInnerProps
@@ -72,16 +75,15 @@ export const _EuiSplitPanelInner: FunctionComponent<
 
 export type _EuiSplitPanelOuterProps = HTMLAttributes<HTMLDivElement> & {
   /**
-   * Any number of _EuiSplitPanelInner components
+   * Any number of `EuiSplitPanel.Inner` panels
    */
   children?: ReactNode;
   /**
-   * Changes the flex-direction
+   * Sets how the inner panels are laid out: `column` stacks them vertically and `row` places them side by side.
    */
   direction?: 'column' | 'row';
   /**
-   * Stacks row display on small screens.
-   * Remove completely with `false` or provide your own list of breakpoint sizes to stack on.
+   * Stacks a `row` layout vertically while the viewport is within the listed breakpoints (`xs` and `s` by default). Pass `false` to never stack.
    */
   responsive?: false | EuiBreakpointSize[];
 } & Omit<_EuiPanelProps, 'paddingSize'>;
@@ -89,6 +91,9 @@ export type _EuiSplitPanelOuterProps = HTMLAttributes<HTMLDivElement> & {
 /**
  * Consumed via `EuiSplitPanel.Outer`.
  * Extends most `EuiPanelProps`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/split-panel/|_EuiSplitPanelOuter documentation}
+ * @see {@link https://eui.elastic.co/docs/components/split-panel.md|_EuiSplitPanelOuter documentation as Markdown, for agents}
  */
 export const _EuiSplitPanelOuter: FunctionComponent<
   _EuiSplitPanelOuterProps

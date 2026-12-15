@@ -61,19 +61,19 @@ export type EuiIconProps = CommonProps &
      */
     color?: IconColor;
     /**
-     * Note that every size other than `original` assumes the provided SVG sits on a square viewbox.
+     * Sets the icon width and height. `original` keeps the SVG's own size, and every other size assumes the SVG sits on a square viewbox.
      */
     size?: IconSize;
     /**
-     * Descriptive title for naming the icon based on its use
+     * Accessible name of the icon, rendered as the SVG `<title>` (or the image `alt`). Without `title`, `aria-label` or `aria-labelledby`, the icon is decorative and gets `role="presentation"`.
      */
     title?: string;
     /**
-     * A unique identifier for the title element
+     * Sets the `id` of the `<title>` element. Generated when `title` is set. Not used when `aria-label` or `aria-labelledby` is passed.
      */
     titleId?: string;
     /**
-     * Its value should be one or more element IDs
+     * Space-separated ids of the elements that name the icon. Makes the icon meaningful (`role="img"`).
      */
     'aria-labelledby'?: string;
     /**
@@ -345,7 +345,14 @@ export class EuiIconClass extends PureComponent<
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/icons/|EuiIcon documentation}
+ * Renders a named EUI icon, or a custom SVG, image URL or React component, at a standard size and color.
+ *
+ * @example
+ * ```tsx
+ * <EuiIcon color="primary" title="Grid" type="grid" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/icon/|EuiIcon documentation}
+ * @see {@link https://eui.elastic.co/docs/components/icon.md|EuiIcon documentation as Markdown, for agents}
  */
 export const EuiIcon = withEuiStylesMemoizer<EuiIconProps>(EuiIconClass);
 EuiIcon.displayName = 'EuiIcon';

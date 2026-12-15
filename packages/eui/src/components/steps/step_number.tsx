@@ -47,9 +47,12 @@ export interface EuiStepNumberProps
   extends CommonProps,
     HTMLAttributes<HTMLDivElement> {
   /**
-   * May replace the number provided in props.number with alternate styling
+   * Changes the indicator and its screen reader text. `loading` shows a spinner, `complete`, `warning` and `danger` show an icon.
    */
   status?: EuiStepStatus;
+  /**
+   * The step number. Shown unless `titleSize` is `none` or `status` shows an icon or spinner. Always used in the screen reader text.
+   */
   number?: number;
   /**
    * Title sizing equivalent to EuiTitle, but only `m`, `s`, `xs`.
@@ -59,6 +62,12 @@ export interface EuiStepNumberProps
   titleSize?: Extract<EuiTitleProps['size'], 'xs' | 's' | 'm'> | 'none';
 }
 
+/**
+ * The circular number indicator of a step.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/steps/|EuiStepNumber documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps.md|EuiStepNumber documentation as Markdown, for agents}
+ */
 export const EuiStepNumber: FunctionComponent<EuiStepNumberProps> = ({
   className,
   status,

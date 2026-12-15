@@ -89,8 +89,17 @@ export type EuiCallOutProps = CommonProps &
      * When no `iconType` is set, a default icon will be used based on the `color` of the callout.
      */
     iconType?: IconType;
+    /**
+     * Sets the color of the callout, its default icon and its action buttons. Unknown values fall back to `primary`.
+     */
     color?: EuiCallOutColor;
+    /**
+     * Use `s` for a compact callout with smaller padding, icon and title text.
+     */
     size?: EuiCallOutSize;
+    /**
+     * Element that wraps the `title`. Choose the heading level that fits the page outline, or `p` for no heading semantics. Only used when `title` is set.
+     */
     heading?: EuiCallOutHeading;
     /**
      * Passing an `onDismiss` callback will render a cross in the top right hand corner
@@ -102,7 +111,7 @@ export type EuiCallOutProps = CommonProps &
     onDismiss?: () => void;
 
     /**
-     * Useful for passing additional props to the dismiss button e.g. data attributes
+     * Props passed to the dismiss button, e.g. data attributes or `aria-label`. `iconType`, `color`, `size` and `onClick` cannot be overridden. Only used with `onDismiss`.
      */
     dismissButtonProps?: Partial<EuiButtonIconPropsForButton> &
       DataAttributeProps;
@@ -115,7 +124,7 @@ export type EuiCallOutProps = CommonProps &
      */
     announceOnMount?: boolean;
     /**
-     * Props for primary and secondary actions within the callout.
+     * Props for the primary and secondary action buttons at the bottom of the callout. Both take the callout `color`.
      */
     actionProps?: {
       primary?: EuiCallOutActionPrimaryProps;
@@ -124,7 +133,22 @@ export type EuiCallOutProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/callout/|EuiCallOut documentation}
+ * Important messages directly related to content on the page.
+ *
+ * @example
+ * ```tsx
+ * <EuiCallOut
+ *   actionProps={{
+ *     primary: { children: 'Update now', onClick: () => {} },
+ *     secondary: { children: 'Learn more', href: '#' },
+ *   }}
+ *   color="warning"
+ *   text="This operation may take a few minutes. You can continue using the app while it runs."
+ *   title="Your index needs to be updated"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/callout/|EuiCallOut documentation}
+ * @see {@link https://eui.elastic.co/docs/components/callout.md|EuiCallOut documentation as Markdown, for agents}
  */
 export const EuiCallOut = forwardRef<HTMLDivElement, EuiCallOutProps>(
   (

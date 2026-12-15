@@ -71,103 +71,107 @@ type UnsupportedProps = (typeof unsupportedProps)[number];
 interface EuiExtendedDatePickerProps
   extends Omit<ReactDatePickerProps, UnsupportedProps> {
   /**
-   * Applies classes to the numbered days provided. Check docs for example.
+   * Called with each day as a Moment. Return a class name to add to that day, or `null` for none.
    */
   dayClassName?: (date: Moment) => string | null;
 
   /**
-   * Renders the input as full width
+   * Stretches the input to the width of its container. Ignored when `inline` is set.
    */
   fullWidth?: boolean;
   /**
-   * Renders the input with compressed height and sizing
+   * Renders the input with a compressed height. Ignored when `inline` is set.
    */
   compressed?: boolean;
 
   /**
-   * ref for the ReactDatePicker instance
+   * Ref to the underlying react-datepicker instance. Its `input` property is the input element.
    */
   inputRef?: Ref<Component<ReactDatePickerProps, any, any>>;
 
   /**
-   * Provides styling to the input when invalid
+   * Marks the input as invalid and applies error styling. Also set when `selected` is an invalid Moment.
    */
   isInvalid?: boolean;
 
   /**
-   * Provides styling to the input when loading
+   * Shows a loading spinner in the input. Has no effect with `controlOnly`.
    */
   isLoading?: boolean;
 
   /**
-   * What to do when the input is cleared by the x icon
+   * Called when the clear icon is clicked. The icon shows only when `selected` is set and the picker is not `disabled`. Reset `selected` in the handler.
    */
   onClear?: MouseEventHandler<HTMLButtonElement>;
 
   /**
-   * Opens to this date (in moment format) on first press, regardless of selection
+   * Date the calendar shows when opened, instead of the month of `selected` or the current month.
    */
   openToDate?: Moment;
 
   /**
-   * Shows only when no date is selected
+   * Placeholder text shown in the input while it is empty.
    */
   placeholder?: string;
 
   /**
-   * Displays the date picker calendar on directly on the page.
-   * Will not render `iconType` or `fullWidth`.
+   * Renders the calendar directly on the page instead of in a popover. Ignores `iconType`, `fullWidth`, `compressed`, `prepend` and `append`.
    */
   inline?: boolean;
 
   /**
-   * Allows turning the shadow off if using the `inline` prop
+   * Shows a shadow around the inline calendar. Only applies with `inline`.
    */
   shadow?: boolean;
 
   /**
-   * Show the icon in input
+   * Shows an icon in the input. Not shown with `inline` or `customInput`.
    */
   showIcon?: boolean;
 
   /**
-   * Pass an icon type to change the default `calendar` or `clock` icon
+   * Replaces the default `calendar` icon, or `clock` when `showTimeSelectOnly` is set. Needs `showIcon`.
    */
   iconType?: EuiFormControlLayoutIconsProps['icon'];
 
   /**
-   * Sets the placement of the popover.
-   *
-   * **Use [EuiPopover](https://eui.elastic.co/docs/components/containers/popover/) values**: 'upCenter', 'upLeft', 'upRight', 'downCenter', 'downLeft', 'downRight', 'leftCenter', 'leftUp', 'leftDown', 'rightCenter', 'rightUp', 'rightDown'.
+   * Where the calendar popover opens relative to the input, using the same values as `EuiPopover`'s `anchorPosition`. Not used with `inline`.
    */
   popoverPlacement?: PopoverAnchorPosition;
 
   /**
-   * Creates an input group with element(s) coming before the input.
-   * `string` | `ReactElement` or an array of these
-   *
-   * Ignored if `inline` or `controlOnly` are true.
+   * Creates an input group with element(s) coming after the input. Ignored with `inline` or `controlOnly`.
    */
   append?: EuiFormControlLayoutProps['append'];
   /**
-   * Creates an input group with element(s) coming before the input.
-   * `string` | `ReactElement` or an array of these
-   *
-   * Ignored if `inline` or `controlOnly` are true.
+   * Creates an input group with element(s) coming before the input. Ignored with `inline` or `controlOnly`.
    */
   prepend?: EuiFormControlLayoutProps['prepend'];
 
   /**
-   * Completely removes form control layout wrapper and ignores
-   * `iconType`, `prepend`, and `append`.
-   *
-   * Best used inside EuiFormControlLayoutDelimited.
+   * Renders only the input without the form control layout wrapper, so `iconType`, `prepend`, `append`, `isLoading` and `onClear` have no effect. Meant for use inside `EuiFormControlLayoutDelimited`.
    */
   controlOnly?: boolean;
 }
 
 export type EuiDatePickerProps = CommonProps & EuiExtendedDatePickerProps;
 
+/**
+ * Date and time picker with a text input and a calendar popover, or an inline calendar.
+ *
+ * @example
+ * ```tsx
+ * const [selected, setSelected] = useState(moment());
+ *
+ * <EuiDatePicker
+ *   aria-label="Date"
+ *   onChange={(date) => date && setSelected(date)}
+ *   selected={selected}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/date-picker/|EuiDatePicker documentation}
+ * @see {@link https://eui.elastic.co/docs/components/date-picker.md|EuiDatePicker documentation as Markdown, for agents}
+ */
 export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
   adjustDateOnChange = true,
   append,

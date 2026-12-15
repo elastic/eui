@@ -16,8 +16,17 @@ import { useEuiMemoizedStyles } from '../../services';
 import { euiPaginationButtonStyles } from './pagination_button.styles';
 
 export type EuiPaginationButtonProps = EuiButtonEmptyProps & {
+  /**
+   * Marks the button as the current page: adds `aria-current="page"`, the active style, and disables the button.
+   */
   isActive?: boolean;
+  /**
+   * Zero-based index of the page. The button shows `pageIndex + 1` as its text.
+   */
   pageIndex: number;
+  /**
+   * Total number of pages. When set, the accessible name is "Page X of Y" instead of "Page X".
+   */
   totalPages?: number;
 };
 
@@ -32,6 +41,12 @@ type Props = ExclusiveUnion<
   EuiPaginationButtonPropsForButton
 >;
 
+/**
+ * A single page number button, used by `EuiPagination`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/pagination/|EuiPaginationButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/pagination.md|EuiPaginationButton documentation as Markdown, for agents}
+ */
 export const EuiPaginationButton: FunctionComponent<Props> = ({
   className,
   isActive,

@@ -36,6 +36,9 @@ export type EuiFieldPasswordProps = Omit<
   'type' | 'value'
 > &
   CommonProps & {
+    /**
+     * Shows the invalid state with an alert icon and sets `aria-invalid` on the input.
+     */
     isInvalid?: boolean;
     /**
      * Expand to fill 100% of the parent.
@@ -43,8 +46,17 @@ export type EuiFieldPasswordProps = Omit<
      * @default false
      */
     fullWidth?: boolean;
+    /**
+     * Shows a loading spinner inside the input.
+     */
     isLoading?: boolean;
+    /**
+     * Shortens the input to match other `compressed` form controls.
+     */
     compressed?: boolean;
+    /**
+     * Ref to the input element. Callback refs are called with `null` on unmount.
+     */
     inputRef?: Ref<HTMLInputElement>;
 
     /**
@@ -58,24 +70,36 @@ export type EuiFieldPasswordProps = Omit<
      * `string` | `ReactElement` or an array of these
      */
     append?: EuiFormControlLayoutProps['append'];
+    /**
+     * Makes the input controlled with the given value.
+     */
     value?: string | number;
 
     /**
-     * Change the `type` of input for manually handling obfuscation.
-     * The `dual` option adds the ability to toggle the obfuscation of the input by
-     * adding an icon button as the first `append` element
+     * `password` masks the value and `text` shows it. `dual` adds an icon button after any other `append` items that toggles between the two, starting masked.
      * @default password
      */
     type?: 'password' | 'text' | 'dual';
 
     /**
-     * Additional props to apply to the dual toggle. Extends EuiButtonIcon
+     * Extra props passed to the show/hide `EuiButtonIcon`. Only applies when `type` is `dual`. A custom `onClick` runs after the toggle.
      */
     dualToggleProps?: Partial<EuiButtonIconPropsForButton>;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/text/password/|EuiFieldPassword documentation}
+ * Password input with a lock icon and an optional button to show or hide the value.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldPassword
+ *   aria-label="Password that can be toggled between hidden and shown"
+ *   placeholder="Password"
+ *   type="dual"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/field-password/|EuiFieldPassword documentation}
+ * @see {@link https://eui.elastic.co/docs/components/field-password.md|EuiFieldPassword documentation as Markdown, for agents}
  */
 export const EuiFieldPassword: FunctionComponent<EuiFieldPasswordProps> = (
   props

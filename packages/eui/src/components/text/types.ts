@@ -15,10 +15,7 @@ import type { TextAlignment } from './text_align';
 export type SharedTextProps = CommonProps &
   Omit<HTMLAttributes<HTMLElement>, 'color'> & {
     /**
-     * The HTML element/tag to render.
-     * Use with care when nesting multiple components to ensure valid XHTML:
-     * - `<div>` and other block tags are not valid to use inside `<p>`. If using the `<p>` tag, we recommend passing strings/text only.
-     * - `<span>` is valid to be nested in any tag, and can have any tag nested within it.
+     * The HTML element to render. `span` is valid inside any tag, but block tags like `div` are not valid inside `p`, so pass only text when using `p`.
      */
     component?: 'div' | 'span' | 'p';
   };
@@ -33,8 +30,7 @@ export type CloneElement = {
 
 export type EuiTextColors = {
   /**
-   * Any of our named colors or a `hex`, `rgb` or `rgba` value.
-   * @default inherit
+   * A named color, or any CSS color value (applied as an inline style). When unset, `EuiTextColor` uses `default` and `EuiText` inherits the color.
    */
   color?: TextColor | CSSProperties['color'];
 };

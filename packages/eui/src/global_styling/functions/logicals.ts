@@ -141,20 +141,20 @@ export const LOGICAL_TEXT_ALIGNMENT = keysOf(logicalText['text-align']);
 export type LogicalText = (typeof LOGICAL_TEXT_ALIGNMENT)[number];
 
 /**
+ * Returns the `text-align` declaration for a logical text alignment.
  *
- * @param property A string that is a valid CSS logical property
- * @param value String to output as the property value
- * @returns `string` Returns the logical CSS property version for the given `property: value` pair
+ * @param value One of `left`, `center` or `right`
+ * @returns The `text-align` CSS declaration with the logical value, as a string
  */
 export const logicalTextAlignCSS = (value: LogicalText) => {
   return `text-align: ${logicalText['text-align'][value]};`;
 };
 
 /**
+ * Returns the `text-align` style object for a logical text alignment.
  *
- * @param property A string that is a valid CSS logical property
- * @param value String to output as the property value
- * @returns `object` Returns the logical CSS property version for the given `property: value` pair
+ * @param value One of `left`, `center` or `right`
+ * @returns A style object with the logical `textAlign` value
  */
 export const logicalTextAlignStyle = (value: LogicalText) => {
   return { textAlign: logicalText['text-align'][value] };

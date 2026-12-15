@@ -16,7 +16,7 @@ export type EuiCommentListProps = Omit<
   'items' | 'gutterSize'
 > & {
   /**
-   * List of comments to render. See {@link EuiComment}
+   * List of comments to render, shown before any `children`. See {@link EuiComment}
    */
   comments?: EuiCommentProps[];
   /**
@@ -26,7 +26,33 @@ export type EuiCommentListProps = Omit<
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/comment-list/|EuiCommentList documentation}
+ * A vertical timeline of comments, such as a discussion or activity feed.
+ *
+ * @example
+ * ```tsx
+ * <EuiCommentList
+ *   aria-label="Comment list example"
+ *   comments={[
+ *     {
+ *       username: 'janed',
+ *       timelineAvatarAriaLabel: 'Jane Doe',
+ *       event: 'added a comment',
+ *       timestamp: 'on Jan 1, 2020',
+ *       children: 'Phishing emails have been on the rise since February',
+ *     },
+ *     {
+ *       username: 'system',
+ *       timelineAvatar: 'dot',
+ *       timelineAvatarAriaLabel: 'System',
+ *       event: 'pushed incident X0Z235',
+ *       timestamp: 'on Jan 3, 2020',
+ *     },
+ *   ]}
+ *   gutterSize="m"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/comment-list/|EuiCommentList documentation}
+ * @see {@link https://eui.elastic.co/docs/components/comment-list.md|EuiCommentList documentation as Markdown, for agents}
  */
 export const EuiCommentList: FunctionComponent<EuiCommentListProps> = ({
   children,

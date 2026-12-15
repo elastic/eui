@@ -44,6 +44,9 @@ export type EuiFlexItemProps<TComponent extends ElementType = 'div'> =
   PropsWithChildren &
     CommonProps &
     ComponentPropsWithoutRef<TComponent> & {
+      /**
+       * Controls how the item shares free space. `true` or `1` to `10` grow the item in proportion to the number, `false`, `0` or `null` stop it growing and size it to its content. Other values fall back to `true`.
+       */
       grow?: boolean | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | null; // Leave this as an inline string enum so the props table properly parses it
       /**
        * Customize the component type that is rendered.
@@ -116,13 +119,27 @@ const EuiFlexItemInternal = <TComponent extends ElementType>(
 // Cast forwardRef return type to work with the generic TComponent type
 // and not fallback to implicit any typing
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/flex/item/|EuiFlexItem documentation}
+ * A flex child of `EuiFlexGroup` that sets how much of the free space it takes.
+ *
+ * @example
+ * ```tsx
+ * <EuiFlexGroup>
+ *   <EuiFlexItem grow={false}>Does not grow</EuiFlexItem>
+ *   <EuiFlexItem grow={2}>Controlled item</EuiFlexItem>
+ *   <EuiFlexItem>Grows</EuiFlexItem>
+ * </EuiFlexGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flex-item/|EuiFlexItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flex-item.md|EuiFlexItem documentation as Markdown, for agents}
  */
 export const EuiFlexItem = forwardRef(EuiFlexItemInternal) as (<
   TComponent extends ElementType,
   TComponentRef = ReactElement<any, TComponent>
 >(
   props: EuiFlexItemProps<TComponent> & {
+    /**
+     * Ref to the rendered element, or to the component passed as `component`.
+     */
     ref?: Ref<TComponentRef>;
   }
 ) => ReactElement) & { displayName?: string };

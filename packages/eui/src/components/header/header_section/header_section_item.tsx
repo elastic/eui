@@ -16,13 +16,16 @@ import { euiHeaderSectionItemStyles } from './header_section_item.styles';
 
 export type EuiHeaderSectionItemProps = CommonProps & {
   /**
-   * ReactNode to render as this component's content
+   * Content of the item. When empty, nothing is rendered.
    */
   children?: ReactNode;
 };
 
 /**
- * Header items are small icon links that pop up menus
+ * Wrapper for a single item inside an {@link EuiHeaderSection}, typically a button, link or menu.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderSectionItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderSectionItem documentation as Markdown, for agents}
  */
 export const EuiHeaderSectionItem: FunctionComponent<
   EuiHeaderSectionItemProps

@@ -8,8 +8,7 @@
 
 export type _EuiPageBottomBorder = {
   /**
-   * Adds a bottom border to separate it from the content after;
-   * Passing `extended` will ensure the border touches the sides of the parent container.
+   * Adds a bottom border. `extended` draws it on the outer element so it spans the full width even when `restrictWidth` limits the content.
    */
   bottomBorder?: boolean | 'extended';
 };

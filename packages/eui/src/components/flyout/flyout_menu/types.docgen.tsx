@@ -14,6 +14,10 @@
 import React, { FunctionComponent } from 'react';
 import { EuiFlyoutMenuAction as EuiFlyoutMenuActionType } from './types';
 
+/**
+ * @see {@link https://eui.elastic.co/docs/components/flyout/|EuiFlyoutMenuAction documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flyout.md|EuiFlyoutMenuAction documentation as Markdown, for agents}
+ */
 export const EuiFlyoutMenuAction: FunctionComponent<
   EuiFlyoutMenuActionType
 > = () => <></>;

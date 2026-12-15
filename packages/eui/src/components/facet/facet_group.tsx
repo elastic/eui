@@ -23,16 +23,31 @@ export type EuiFacetGroupGutterSizes = (typeof GUTTER_SIZES)[number];
 export type EuiFacetGroupProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
-     * Vertically in a column, or horizontally in one wrapping line
+     * Stacks the facets in a column (`vertical`) or places them in a row that wraps onto new lines when it runs out of space (`horizontal`).
      */
     layout?: EuiFacetGroupLayout;
     /**
-     * Distance between facet buttons.
-     * Horizontal layout always adds more distance horizontally between buttons.
+     * Gap between facets. The `horizontal` layout adds extra space between facets on the same row, so `none` still leaves a horizontal gap.
      */
     gutterSize?: EuiFacetGroupGutterSizes;
   };
 
+/**
+ * Lays out a list of `EuiFacetButton`s vertically or horizontally with consistent spacing.
+ *
+ * @example
+ * ```tsx
+ * <EuiFacetGroup style={{ maxWidth: 200 }}>
+ *   <EuiFacetButton quantity={6}>Simple, no icon</EuiFacetButton>
+ *   <EuiFacetButton quantity={6} isSelected>
+ *     Simple, selected
+ *   </EuiFacetButton>
+ *   <EuiFacetButton quantity={60}>Another facet</EuiFacetButton>
+ * </EuiFacetGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/facet-group/|EuiFacetGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/facet-group.md|EuiFacetGroup documentation as Markdown, for agents}
+ */
 export const EuiFacetGroup: FunctionComponent<EuiFacetGroupProps> = ({
   children,
   className,

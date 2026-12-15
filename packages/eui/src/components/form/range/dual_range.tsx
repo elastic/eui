@@ -783,4 +783,23 @@ export class EuiDualRangeClass extends Component<
   }
 }
 
+/**
+ * A slider with two thumbs for selecting a lower and an upper value.
+ *
+ * @example
+ * ```tsx
+ * const [value, setValue] = useState<EuiDualRangeProps['value']>([25, 75]);
+ *
+ * <EuiDualRange
+ *   aria-label="Choose a range"
+ *   max={100}
+ *   min={0}
+ *   onChange={(values) => setValue(values)}
+ *   showLabels
+ *   value={value}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/dual-range/|EuiDualRange documentation}
+ * @see {@link https://eui.elastic.co/docs/components/dual-range.md|EuiDualRange documentation as Markdown, for agents}
+ */
 export const EuiDualRange = withEuiTheme<EuiDualRangeProps>(EuiDualRangeClass);

@@ -44,36 +44,27 @@ export type EuiInlineEditCommonProps = Omit<
 > &
   CommonProps & {
     /**
-     * Shown in read and edit mode when the value is empty
+     * Shown in read mode and as the input placeholder in edit mode while the value is empty.
      */
     placeholder?: string;
     /**
-     * Callback that fires when a user clicks the save button.
-     * Passes the current edited text value as an argument.
-     *
-     * To validate the value of the edited text, pass back a boolean flag.
-     * If `false`, EuiInlineEdit will remain in edit mode, where loading or invalid states can be set.
-     * If `true`, EuiInlineEdit will return to read mode.
+     * Called with the edited text when the user clicks the save button or presses Enter. Return `false` (or a promise resolving to `false`) to stay in edit mode, for example to show `isInvalid`. Any other return value returns to read mode.
      */
     onSave?: (value: string) => void | boolean | Promise<boolean | void>;
     /**
-     * Form label that appears above the form control.
-     * This is required for accessibility because there is no visual label on the input.
+     * Sets the `aria-label` of the edit mode input. Required because the input has no visible label.
      */
     inputAriaLabel: string;
     /**
-     * Starts the component in edit mode
+     * Starts in edit mode instead of read mode. Only applies on the first render.
      */
     startWithEditOpen?: boolean;
     /**
-     * Props that will be applied directly to the `EuiEmptyButton` displayed in read mode
+     * Props passed to the `EuiButtonEmpty` shown in read mode. An `onClick` runs after edit mode opens, and `buttonRef` is combined with the internal ref.
      */
     readModeProps?: Partial<EuiButtonEmptyPropsForButton>;
     /**
-     * Multiple props objects that can be applied directly to various child components displayed in edit mode.
-     * - `formRowProps` will be passed to `EuiFormRow`
-     * - `inputProps` will be passed to `EuiFieldText`
-     * - `saveButtonProps` & `cancelButtonProps` will be passed to their respective `EuiButtonIcon`s
+     * Props for the edit mode components: `formRowProps` go to `EuiFormRow`, `inputProps` to `EuiFieldText`, and `saveButtonProps` and `cancelButtonProps` to the matching `EuiButtonIcon`.
      */
     editModeProps?: {
       formRowProps?: Partial<EuiFormRowProps>;
@@ -82,15 +73,15 @@ export type EuiInlineEditCommonProps = Omit<
       cancelButtonProps?: Partial<EuiButtonIconPropsForButton>;
     };
     /**
-     * Loading state - only displayed in edit mode
+     * Shows a loading spinner in the input and replaces the save and cancel buttons with skeletons. Only applies in edit mode.
      */
     isLoading?: boolean;
     /**
-     * Invalid state - only displayed edit mode
+     * Marks the input and form row as invalid, and shows `editModeProps.formRowProps.error` if set. Only applies in edit mode.
      */
     isInvalid?: boolean;
     /**
-     * Locks inline edit in read mode and displays the text value
+     * Disables the read mode button, hides its pencil icon, and closes edit mode if it is open.
      */
     isReadOnly?: boolean;
   } & ExclusiveUnion<
@@ -99,19 +90,22 @@ export type EuiInlineEditCommonProps = Omit<
        * Initial inline edit text value
        */
       defaultValue: string;
+      /**
+       * Called with the previous read mode value when the user cancels the edit.
+       */
       onCancel?: (previousValue: string) => void;
     },
     {
       /**
-       * To use inline edit as a controlled component, continuously pass the value via this prop
+       * Makes the component controlled. Update it from `onChange` while editing, and reset it in `onCancel`.
        */
       value: string;
       /**
-       * Callback required to receive and update `value` based on user input
+       * Called with the change event of the input when the user types. Use it to update `value`.
        */
       onChange: (event: React.ChangeEvent<HTMLInputElement>) => void;
       /**
-       * Callback required to reset `value` to the previous read mode text value.
+       * Called with the previous read mode value when the user cancels the edit. Required to reset `value` in controlled mode.
        */
       onCancel: (previousValue: string) => void;
     }

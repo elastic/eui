@@ -24,6 +24,9 @@ import {
 } from './refresh_interval';
 
 export type EuiAutoRefreshSharedProps = EuiRefreshIntervalProps & {
+  /**
+   * Disables the control and its popover. The button keeps focus via `aria-disabled` unless `hasAriaDisabled` is passed, the field uses the native `disabled` attribute.
+   */
   isDisabled?: boolean;
 };
 
@@ -35,7 +38,24 @@ export type EuiAutoRefreshProps = EuiAutoRefreshSharedProps & {
 } & Omit<EuiFieldTextProps, 'icon' | 'prepend' | 'controlOnly' | 'readOnly'>;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/date-and-time/auto-refresh/|EuiAutoRefresh documentation}
+ * A field and popover to configure an automatic refresh interval.
+ *
+ * @example
+ * ```tsx
+ * const [isPaused, setIsPaused] = useState(true);
+ * const [refreshInterval, setRefreshInterval] = useState(1000);
+ *
+ * <EuiAutoRefresh
+ *   isPaused={isPaused}
+ *   refreshInterval={refreshInterval}
+ *   onRefreshChange={(props) => {
+ *     setIsPaused(props.isPaused);
+ *     setRefreshInterval(props.refreshInterval);
+ *   }}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/auto-refresh/|EuiAutoRefresh documentation}
+ * @see {@link https://eui.elastic.co/docs/components/auto-refresh.md|EuiAutoRefresh documentation as Markdown, for agents}
  */
 export const EuiAutoRefresh: FunctionComponent<EuiAutoRefreshProps> = ({
   className,
@@ -100,7 +120,7 @@ export const EuiAutoRefresh: FunctionComponent<EuiAutoRefreshProps> = ({
 
 export type EuiAutoRefreshButtonProps = EuiAutoRefreshSharedProps & {
   /**
-   * Reduces the time unit to a single letter
+   * Shortens the interval label on the button, for example `1 m` instead of `1 minute`
    */
   shortHand?: boolean;
 } & Omit<
@@ -108,6 +128,26 @@ export type EuiAutoRefreshButtonProps = EuiAutoRefreshSharedProps & {
     'isSelected' | 'iconType' | 'iconSide' | 'iconSize' | 'onClick' | 'type'
   >;
 
+/**
+ * A button showing the current auto refresh interval that opens a popover to toggle and set it.
+ *
+ * @example
+ * ```tsx
+ * const [isPaused, setIsPaused] = useState(true);
+ * const [refreshInterval, setRefreshInterval] = useState(3000);
+ *
+ * <EuiAutoRefreshButton
+ *   isPaused={isPaused}
+ *   refreshInterval={refreshInterval}
+ *   onRefreshChange={(props) => {
+ *     setIsPaused(props.isPaused);
+ *     setRefreshInterval(props.refreshInterval);
+ *   }}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/auto-refresh-button/|EuiAutoRefreshButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/auto-refresh-button.md|EuiAutoRefreshButton documentation as Markdown, for agents}
+ */
 export const EuiAutoRefreshButton: FunctionComponent<
   EuiAutoRefreshButtonProps
 > = ({

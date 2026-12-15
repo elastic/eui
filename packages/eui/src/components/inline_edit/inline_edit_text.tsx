@@ -24,13 +24,20 @@ export type EuiInlineEditTextSizes = Exclude<EuiTextProps['size'], 'relative'>;
 
 export type EuiInlineEditTextProps = EuiInlineEditCommonProps & {
   /**
-   * Text size level
+   * Size of the text, using the `EuiText` size scale without `relative`. The `xs` and `s` sizes also use compressed form controls in edit mode.
    */
   size?: EuiInlineEditTextSizes;
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/text/inline-edit/|EuiInlineEditText documentation}
+ * Text that switches to a text input for editing in place.
+ *
+ * @example
+ * ```tsx
+ * <EuiInlineEditText defaultValue="Hello World!" inputAriaLabel="Edit text inline" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/inline-edit-text/|EuiInlineEditText documentation}
+ * @see {@link https://eui.elastic.co/docs/components/inline-edit-text.md|EuiInlineEditText documentation as Markdown, for agents}
  */
 export const EuiInlineEditText: FunctionComponent<EuiInlineEditTextProps> = ({
   className,

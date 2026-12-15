@@ -22,11 +22,26 @@ export type SkeletonRectangleBorderRadius = (typeof RADIUS)[number];
 export type EuiSkeletonRectangleProps = HTMLAttributes<HTMLDivElement> &
   CommonProps &
   _EuiSkeletonAriaProps & {
+    /**
+     * Width of the placeholder. A number is treated as pixels and a string is used as a CSS value.
+     */
     width?: string | number;
+    /**
+     * Height of the placeholder. A number is treated as pixels and a string is used as a CSS value.
+     */
     height?: string | number;
+    /**
+     * Rounds the corners of the placeholder. Use `none` for square corners.
+     */
     borderRadius?: SkeletonRectangleBorderRadius;
   };
 
+/**
+ * Rectangular placeholder shown while an image or block of content loads.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/skeleton/|EuiSkeletonRectangle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/skeleton.md|EuiSkeletonRectangle documentation as Markdown, for agents}
+ */
 export const EuiSkeletonRectangle: FunctionComponent<
   EuiSkeletonRectangleProps
 > = ({

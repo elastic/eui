@@ -20,6 +20,12 @@ export interface EuiDescriptionListTitleProps
   extends CommonProps,
     HTMLAttributes<HTMLElement> {}
 
+/**
+ * A title (`<dt>`) inside `EuiDescriptionList`. Styled from the list's `type`, `textStyle`, `compressed` and `align`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/description-list/|EuiDescriptionListTitle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/description-list.md|EuiDescriptionListTitle documentation as Markdown, for agents}
+ */
 export const EuiDescriptionListTitle: FunctionComponent<
   EuiDescriptionListTitleProps
 > = ({ children, className, ...rest }) => {

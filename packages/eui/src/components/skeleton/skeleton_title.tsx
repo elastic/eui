@@ -20,11 +20,17 @@ export type EuiSkeletonTitleProps = HTMLAttributes<HTMLDivElement> &
   CommonProps &
   _EuiSkeletonAriaProps & {
     /**
-     * EuiTitle size to render
+     * Matches the line height of the `EuiTitle` size the placeholder stands in for.
      */
     size?: EuiTitleSize;
   };
 
+/**
+ * Placeholder bar shown while a title loads.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/skeleton/|EuiSkeletonTitle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/skeleton.md|EuiSkeletonTitle documentation as Markdown, for agents}
+ */
 export const EuiSkeletonTitle: FunctionComponent<EuiSkeletonTitleProps> = ({
   isLoading = true,
   size = 'm',

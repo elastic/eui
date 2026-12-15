@@ -110,12 +110,7 @@ export type EuiButtonGroupProps = CommonProps &
     legend: string;
     /**
      * @deprecated - Will be fixed to 'text' in the future.
-     * Any of the named color palette options.
-     *
-     * Do not use the following colors for standalone buttons directly,
-     * they exist to serve other components:
-     *  - accent
-     *  - warning
+     * Color of all buttons in the group. Avoid `accent` and `warning`, which exist to serve other components.
      */
     color?: _EuiButtonColor;
     /**
@@ -141,7 +136,7 @@ export type EuiButtonGroupProps = CommonProps &
          */
         name?: string;
         /**
-         * Styles the selected option to look selected (usually with `fill`)
+         * The `id` of the selected option, which renders as selected.
          * Required by and only used in `type='single'`.
          */
         idSelected: string;
@@ -164,7 +159,7 @@ export type EuiButtonGroupProps = CommonProps &
         onChange: (id: string) => void;
         idSelected?: never;
         /**
-         * @deprecated
+         * @deprecated No longer needed. You can safely remove this prop entirely
          */
         name?: never;
       }
@@ -273,11 +268,8 @@ export type EuiButtonGroupGutterSize =
 
 type SelectionVariantCommonProps = {
   /**
-   * Visual display variant for the selection container background.
-   * Applies only when `variant="selection"`.
-   * - `'regular'`: subdued toggle state, light container background
-   * - `'highlighted'`: highlighted toggle state, light container background
-   * - `'inverse'`: light toggle state, dark container background
+   * Style of the selection container and selected buttons. Applies only when `variant="selection"`.
+   * `regular` gives the selected button a subdued background, `highlighted` fills it, and `inverse` shows a subdued container with the selected button raised by a shadow.
    * @default 'regular'
    */
   display?: 'regular' | 'highlighted' | 'inverse';
@@ -291,6 +283,9 @@ type SelectionVariantCommonProps = {
 
 export type EuiButtonGroupChildrenProps = CommonProps &
   EuiDisabledProps & {
+    /**
+     * Not allowed in this mode. Passing `options` switches the group to the deprecated options API.
+     */
     options?: never; // Prevents the `options` API from being used in this mode
     /**
      * A group title (required for accessibility).
@@ -345,12 +340,7 @@ export type EuiButtonGroupChildrenProps = CommonProps &
   } & (
     | ({
         /**
-         * Defines the type of a button group, which renders visually and functionally different:
-         * - default: arranges buttons in a horizontal row with optional gutter via `gutterSize`
-         * - segmented: arranges buttons in a horizontal or vertical row with no gutter.
-         *   The buttons are placed inset and dividers can optionally be shown between them.
-         * - selection: arranges buttons inset with toggle selection state (single or multi).
-         *   Each child button must have a unique `id` prop.
+         * Style and behavior of the group. `default` is a row with an optional gap (`gutterSize`), `segmented` has no gap and insets the buttons, and `selection` also toggles them as single or multi selection and needs a unique `id` on each child.
          * @default 'default'
          */
         variant: 'selection';
@@ -399,6 +389,10 @@ export type EuiButtonGroupChildrenProps = CommonProps &
 type ChildrenModeProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'> &
   EuiButtonGroupChildrenProps;
 
+/**
+ * @see {@link https://eui.elastic.co/docs/components/button-group/|EuiButtonGroupChildren documentation}
+ * @see {@link https://eui.elastic.co/docs/components/button-group.md|EuiButtonGroupChildren documentation as Markdown, for agents}
+ */
 export const EuiButtonGroupChildren: FunctionComponent<ChildrenModeProps> = ({
   className,
   children: _children,
@@ -551,6 +545,22 @@ interface EuiButtonGroupComponent {
 }
 
 // Renders either the (legacy) `options` API or the `children` API depending on which props are provided.
+/**
+ * Group related buttons, with optional single or multi selection.
+ *
+ * @example
+ * ```tsx
+ * <EuiButtonGroup legend="EuiButtonGroup - Children API">
+ *   <EuiButton color="danger">Delete</EuiButton>
+ *   <EuiButton color="text">Rename</EuiButton>
+ *   <EuiButton color="text">Disable</EuiButton>
+ *   <EuiButton>Duplicate</EuiButton>
+ *   <EuiButton fill>Save</EuiButton>
+ * </EuiButtonGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/button-group/|EuiButtonGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/button-group.md|EuiButtonGroup documentation as Markdown, for agents}
+ */
 export const EuiButtonGroup: EuiButtonGroupComponent = (
   props: OptionsModeProps | ChildrenModeProps
 ) => {

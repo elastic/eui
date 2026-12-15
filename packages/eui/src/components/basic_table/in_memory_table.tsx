@@ -76,7 +76,7 @@ type InMemoryTableProps<T extends object> = Omit<
   'pagination' | 'sorting' | 'noItemsMessage' | 'onChange'
 > & {
   /**
-   * Message to display if table is empty
+   * Content shown in place of the rows when no items remain, including when a search matches nothing. Defaults to "No items found".
    */
   noItemsMessage?: ReactNode;
   /**
@@ -101,15 +101,15 @@ type InMemoryTableProps<T extends object> = Omit<
    */
   searchFormat?: 'eql' | 'text';
   /**
-   * Configures {@link Pagination}
+   * Enables client-side pagination. Pass `true` for defaults, or an object with `pageSizeOptions`, `initialPageIndex`, `initialPageSize` or controlled `pageIndex` and `pageSize`.
    */
   pagination?: undefined;
   /**
-   * Configures {@link EuiTableSortingType}
+   * Enables client-side sorting of columns marked `sortable`. Pass `true`, or `{ sort: { field, direction } }` to set the initial sort.
    */
   sorting?: Sorting;
   /**
-   * Set `allowNeutralSort` to false to force column sorting. Defaults to true.
+   * Lets a column cycle ascending, descending, then unsorted. Set to `false` to always keep a sort applied once set. Defaults to `true`.
    */
   allowNeutralSort?: boolean;
   /**
@@ -124,6 +124,9 @@ type InMemoryTableProps<T extends object> = Omit<
    * See {@link Criteria} or {@link CriteriaWithPagination}.
    */
   onTableChange?: (nextValues: Criteria<T>) => void;
+  /**
+   * Options passed to `EuiSearchBar.Query.execute` when filtering items. Use `defaultFields` to limit the fields searched and `isClauseMatcher` to customize `is:` clauses.
+   */
   executeQueryOptions?: {
     defaultFields?: string[];
     isClauseMatcher?: (...args: any) => boolean;
@@ -314,7 +317,43 @@ function getInitialSorting<T extends object>(
 }
 
 /**
+ * A table that searches, sorts and paginates the `items` it receives in memory.
+ *
+ * @example
+ * ```tsx
+ * type User = {
+ *   id: number;
+ *   firstName: string;
+ *   lastName: string;
+ *   online: boolean;
+ * };
+ *
+ * const users: User[] = [
+ *   { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+ *   { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+ *   { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+ * ];
+ *
+ * const [selectedUsers, setSelectedUsers] = useState<User[]>([]);
+ *
+ * const columns: Array<EuiBasicTableColumn<User>> = [
+ *   { field: 'firstName', name: 'First name' },
+ *   { field: 'lastName', name: 'Last name' },
+ * ];
+ *
+ * <EuiInMemoryTable
+ *   tableCaption="Users"
+ *   items={users}
+ *   columns={columns}
+ *   itemId="id"
+ *   selection={{
+ *     selected: selectedUsers,
+ *     onSelectionChange: setSelectedUsers,
+ *   }}
+ * />
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/in-memory-table/|EuiInMemoryTable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/in-memory-table.md|EuiInMemoryTable documentation as Markdown, for agents}
  */
 export class EuiInMemoryTable<T extends object = object> extends Component<
   EuiInMemoryTableProps<T>,

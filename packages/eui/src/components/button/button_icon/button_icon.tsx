@@ -46,28 +46,28 @@ export const DISPLAYS = ['base', 'empty', 'fill'] as const;
 type EuiButtonIconDisplay = (typeof DISPLAYS)[number];
 
 export interface EuiButtonIconProps extends CommonProps, EuiDisabledProps {
+  /**
+   * Icon to render, any `type` accepted by `EuiIcon`. Replaced by a loading spinner while `isLoading` is set.
+   */
   iconType: IconType;
   /**
-   * Any of the named color palette options.
-   *
-   * Do not use the following colors for standalone buttons directly,
-   * they exist to serve other components:
-   *  - accent
-   *  - warning
-   *  - neutral
-   *  - risk
+   * Color of the button, from the named color palette. Avoid `accent`, `warning`, `neutral` and `risk` on standalone buttons, as they exist to serve other components.
    */
   color?: _EuiExtendedButtonColor;
+  /**
+   * Accessible name of the button. Required unless `aria-labelledby` is set, as the button has no text. A console warning is logged otherwise.
+   */
   'aria-label'?: string;
+  /**
+   * Id of the element that labels the button. Alternative to `aria-label`.
+   */
   'aria-labelledby'?: string;
   /**
-   * Overall size of button.
-   * Matches the sizes of other EuiButtons
+   * Overall size of the button, matching the sizes of the other buttons.
    */
   size?: EuiButtonIconSizes;
   /**
-   * Size of the icon only.
-   * This will not affect the overall size of the button
+   * Size of the icon only. Does not change the size of the button.
    */
   iconSize?: IconSize;
   /**
@@ -76,32 +76,41 @@ export interface EuiButtonIconProps extends CommonProps, EuiDisabledProps {
    */
   isSelected?: boolean;
   /**
-   * Sets the display style for matching other EuiButton types.
-   * `base` is equivalent to a typical EuiButton
-   * `fill` is equivalent to a filled EuiButton
-   * `empty` (default) is equivalent to an EuiButtonEmpty
+   * Visual style: `base` matches EuiButton, `fill` matches a filled EuiButton and `empty` (default) matches EuiButtonEmpty.
    */
   display?: EuiButtonIconDisplay;
   /**
-   * Disables the button and changes the icon to a loading spinner
+   * Disables the button and replaces the icon with a loading spinner.
    */
   isLoading?: boolean;
 }
 
 export type EuiButtonIconPropsForAnchor = {
+  /**
+   * Only applied when the component renders a `button`, so it has no effect on a link.
+   */
   type?: AnchorHTMLAttributes<HTMLAnchorElement>['type'];
 } & PropsForAnchor<
   EuiButtonIconProps,
   {
+    /**
+     * Ref to the rendered element. A disabled link renders a `button`, so the ref points to that instead.
+     */
     buttonRef?: Ref<HTMLAnchorElement>;
   }
 >;
 
 export type EuiButtonIconPropsForButton = {
+  /**
+   * Native `type` of the `button` element. Not applied when `href` renders a link.
+   */
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
 } & PropsForButton<
   EuiButtonIconProps,
   {
+    /**
+     * Ref to the rendered `button` element.
+     */
     buttonRef?: Ref<HTMLButtonElement>;
   }
 >;
@@ -111,6 +120,16 @@ export type Props = ExclusiveUnion<
   EuiButtonIconPropsForButton
 >;
 
+/**
+ * Compact actions whose icon is widely understood.
+ *
+ * @example
+ * ```tsx
+ * <EuiButtonIcon aria-label="Settings" iconType="gear" size="s" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/button-icon/|EuiButtonIcon documentation}
+ * @see {@link https://eui.elastic.co/docs/components/button-icon.md|EuiButtonIcon documentation as Markdown, for agents}
+ */
 export const EuiButtonIcon: FunctionComponent<Props> = ({
   className,
   iconType,

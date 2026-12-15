@@ -42,7 +42,7 @@ export type EuiIllustrationProps = Omit<
   CommonProps & {
     /**
      * The illustration asset to render, typically imported from
-     * `@elastic/eui-illustrations`.
+     * `@elastic/eui-illustrations`. Its light or dark markup is picked from the current color mode.
      */
     type: EuiIllustrationSource;
     /**
@@ -59,7 +59,16 @@ export type EuiIllustrationProps = Omit<
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/illustrations/|EuiIllustration documentation}
+ * Renders an inline SVG illustration that follows the current color mode.
+ *
+ * @example
+ * ```tsx
+ * import { dashboard } from '@elastic/eui-illustrations';
+ *
+ * <EuiIllustration type={dashboard} />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/illustration/|EuiIllustration documentation}
+ * @see {@link https://eui.elastic.co/docs/components/illustration.md|EuiIllustration documentation as Markdown, for agents}
  */
 export const EuiIllustration: FunctionComponent<EuiIllustrationProps> = ({
   type,

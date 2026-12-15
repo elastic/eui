@@ -27,14 +27,20 @@ export type EuiHealthProps = CommonProps &
      */
     color?: IconColor;
     /**
-     * Matches the text scales of EuiText.
-     * The `inherit` style will get its font size from the parent element
+     * Font size of the text, matching the `EuiText` scale. `inherit` uses the font size of the parent element.
      */
     textSize?: (typeof TEXT_SIZES)[number];
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/health/|EuiHealth documentation}
+ * Shows a colored dot next to a short text to communicate a status.
+ *
+ * @example
+ * ```tsx
+ * <EuiHealth color="success">Status</EuiHealth>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/health/|EuiHealth documentation}
+ * @see {@link https://eui.elastic.co/docs/components/health.md|EuiHealth documentation as Markdown, for agents}
  */
 export const EuiHealth: FunctionComponent<EuiHealthProps> = ({
   children,

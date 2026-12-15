@@ -43,10 +43,7 @@ interface EuiTableRowCellSharedPropsShape extends EuiTableSharedWidthProps {
    */
   textOnly?: boolean;
   /**
-   * Indicates whether this column should truncate overflowing text content.
-   * - Set to `true` to enable single-line truncation.
-   * - To enable multi-line truncation, use a configuration object with `lines`
-   * set to a number of lines to truncate to.
+   * Truncates overflowing text. Use `true` for a single line, or an object with `lines` set to the number of lines to truncate to.
    * @default false
    */
   truncateText?: boolean | { lines: number };
@@ -106,7 +103,7 @@ export interface EuiTableRowCellProps extends EuiTableRowCellSharedPropsShape {
   isExpander?: boolean;
   /**
    * Mobile options for displaying differently at small screens;
-   * See {@link EuiTableRowCellMobileOptionsShape}
+   * See `EuiTableRowCellMobileOptionsShape`
    */
   mobileOptions?: EuiTableRowCellMobileOptionsShape;
   /**
@@ -119,7 +116,7 @@ export interface EuiTableRowCellProps extends EuiTableRowCellSharedPropsShape {
    * Whether the cell should stick to a side of the table.
    *
    * This option is not applied in the responsive cards layout - see
-   * {@link EuiTableProps#responsiveBreakpoint|`responsiveBreakpoint`}.
+   * `responsiveBreakpoint`.
    *
    * Currently, it can only be used when the cell is in the first or the last
    * column of a table.
@@ -141,6 +138,39 @@ type Props = CommonProps &
   Omit<TdHTMLAttributes<HTMLTableCellElement>, 'valign'> &
   EuiTableRowCellProps;
 
+/**
+ * Renders a `<td>` body cell of an `EuiTable`, or a `<th scope="row">` with `setScopeRow`.
+ *
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableRowCell documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableRowCell documentation as Markdown, for agents}
+ */
 export const EuiTableRowCell: FunctionComponent<Props> = ({
   align = LEFT_ALIGNMENT,
   children,

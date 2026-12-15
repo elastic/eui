@@ -54,39 +54,34 @@ export type EuiSelectableTemplateSitewideProps = Partial<
   Omit<EuiSelectableProps<{ [key: string]: any }>, 'options'>
 > & {
   /**
-   * Extends the typical EuiSelectable {@link EuiSelectableTemplateSitewideOption} with the addition of pre-composed elements
-   * such as `icon`, `avatar` and `meta`
+   * Options to show. Besides the usual `EuiSelectable` option fields, they accept pre-composed `icon`, `avatar` and `meta`.
+   * See {@link EuiSelectableTemplateSitewideOption}
    */
   options: EuiSelectableTemplateSitewideOption[];
   /**
-   * Override some of the EuiPopover props housing the list.
-   * The default width is `600`
+   * Props passed to the `EuiPopover` that houses the list. `width` sets the popover width and defaults to `600`.
    */
   popoverProps?: Partial<PopoverProps> & { width?: CSSProperties['width'] };
   /**
-   * Optionally provide a title for the popover
+   * Content shown at the top of the popover, above the list.
    */
   popoverTitle?: ReactNode;
   /**
-   * Optionally provide a footer for the popover
+   * Content shown at the bottom of the popover, below the list.
    */
   popoverFooter?: ReactNode;
   /**
-   * Optionally provide a separate button for toggling the display of the popover.
+   * Button that toggles the popover. When it shows, the search field moves into the popover instead of being the trigger.
    */
   popoverButton?: ReactElement;
   /**
-   * Pass an array of named breakpoints for which to show the `popoverButton`.
-   * If `undefined`, the `popoverButton` will always show (if provided)
+   * Named breakpoints at which to show the `popoverButton`. When unset, the `popoverButton` always shows.
    */
   popoverButtonBreakpoints?: EuiBreakpointSize[];
 
   /**
-   * Manually sets the color mode for the search input and popover. It supports the common `colorMode`
-   * values: `light`, `dark`, `inverse` and additionally `default` and `global`.
-   *
-   * `default` applies the local (nearest) context `colorMode`.
-   * `global` applies the global context `colorMode`
+   * Color mode of the `search` input and the `popover`: `light`, `dark`, `inverse`, `default` (nearest context mode) or `global` (global mode).
+   * The `search` mode only applies while the search field is not inside the popover, and treats `global` like `default`.
    */
   colorModes?: {
     search: EuiSelectableTemplateSitewideTheme;
@@ -95,7 +90,37 @@ export type EuiSelectableTemplateSitewideProps = Partial<
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/templates/sitewide-search/|EuiSelectableTemplateSitewide documentation}
+ * A search field with a popover list of results, for searching across an application or site.
+ *
+ * @example
+ * ```tsx
+ * <EuiSelectableTemplateSitewide
+ *   options={[
+ *     {
+ *       label: 'Welcome dashboards',
+ *       icon: { type: 'logoKibana' },
+ *       meta: [
+ *         {
+ *           text: 'Dashboard',
+ *           type: 'application',
+ *           highlightSearchString: true,
+ *         },
+ *       ],
+ *     },
+ *     {
+ *       label: 'Dev tools',
+ *       meta: [
+ *         {
+ *           text: 'Management application',
+ *           type: 'application',
+ *         },
+ *       ],
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/selectable-template-sitewide/|EuiSelectableTemplateSitewide documentation}
+ * @see {@link https://eui.elastic.co/docs/components/selectable-template-sitewide.md|EuiSelectableTemplateSitewide documentation as Markdown, for agents}
  */
 export const EuiSelectableTemplateSitewide: FunctionComponent<
   EuiSelectableTemplateSitewideProps

@@ -42,10 +42,25 @@ export interface EuiConfirmModalProps
    * ReactNode to render as this component's content
    */
   children?: ReactNode;
+  /**
+   * Content of the modal title, rendered in the modal header. No header is rendered when omitted.
+   */
   title?: ReactNode;
+  /**
+   * Extra props passed to the title element, e.g. `component` to change the heading level.
+   */
   titleProps?: ComponentProps<EuiModalHeaderTitleProps>;
+  /**
+   * Content of the cancel button. There is no default label, so always provide one.
+   */
   cancelButtonText?: ReactNode;
+  /**
+   * Content of the confirm button. There is no default label, so always provide one.
+   */
   confirmButtonText?: ReactNode;
+  /**
+   * Called when the user clicks the cancel button, the close icon, or presses Escape, and on outside click when `outsideClickCloses` is `true`.
+   */
   onCancel: (
     event?:
       | React.KeyboardEvent<HTMLDivElement>
@@ -53,7 +68,13 @@ export interface EuiConfirmModalProps
       | MouseEvent
       | TouchEvent
   ) => void;
+  /**
+   * Called when the user clicks the confirm button. The modal does not close itself, so unmount it here.
+   */
   onConfirm?: (event: React.MouseEvent<HTMLButtonElement, MouseEvent>) => void;
+  /**
+   * Disables the confirm button. The cancel button stays enabled.
+   */
   confirmButtonDisabled?: boolean;
   /**
    * Passes additional props to the confirm button that aren't covered by
@@ -90,12 +111,18 @@ export interface EuiConfirmModalProps
       | 'isSelected'
       | 'onClick'
     >;
+  /**
+   * Adds a class to the modal, in addition to `euiModal--confirmation`.
+   */
   className?: string;
   /**
    * Allows focusing either the confirm or cancel button on modal initialization.
    * Will take precedence over `initialFocus`, if `initialFocus` is passed.
    */
   defaultFocusedButton?: typeof CONFIRM_BUTTON | typeof CANCEL_BUTTON;
+  /**
+   * Color of the confirm button, e.g. `danger` for destructive actions.
+   */
   buttonColor?: EuiButtonColor;
   // For docs only, will get passed with ...rest
   /**
@@ -107,7 +134,7 @@ export interface EuiConfirmModalProps
    */
   maxWidth?: boolean | number | string;
   /**
-   * Passes `isLoading` prop to the confirm button
+   * Shows a loading spinner in the confirm button and disables it.
    */
   isLoading?: boolean;
 }
@@ -115,6 +142,35 @@ export interface EuiConfirmModalProps
 export const CONFIRM_BUTTON = 'confirm';
 export const CANCEL_BUTTON = 'cancel';
 
+/**
+ * A modal with a title, a message and cancel and confirm buttons, for confirming an action.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Discard changes</EuiButton>
+ *   {isOpen && (
+ *     <EuiConfirmModal
+ *       aria-labelledby="confirmModalTitleId"
+ *       buttonColor="danger"
+ *       cancelButtonText="Keep editing"
+ *       confirmButtonText="Discard changes"
+ *       defaultFocusedButton="confirm"
+ *       onCancel={() => setIsOpen(false)}
+ *       onConfirm={() => setIsOpen(false)}
+ *       title="Discard dashboard changes?"
+ *       titleProps={{ id: 'confirmModalTitleId' }}
+ *     >
+ *       <p>You will lose all unsaved changes made to this dashboard.</p>
+ *     </EuiConfirmModal>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/confirm-modal/|EuiConfirmModal documentation}
+ * @see {@link https://eui.elastic.co/docs/components/confirm-modal.md|EuiConfirmModal documentation as Markdown, for agents}
+ */
 export const EuiConfirmModal: FunctionComponent<EuiConfirmModalProps> = ({
   children,
   title,

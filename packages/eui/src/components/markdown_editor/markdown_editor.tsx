@@ -67,18 +67,17 @@ type CommonMarkdownEditorProps = Omit<
     /** ID of an element describing the text editor, useful for associating error messages */
     'aria-describedby'?: string;
 
-    /** a unique ID to attach to the textarea. If one isn't provided, a random one
-     * will be generated */
+    /** ID attached to the textarea. A random ID is generated if not set. */
     editorId?: string;
 
-    /** A markdown content */
+    /** The markdown text shown in the editor. Update it from `onChange` to keep the editor in sync. */
     value: string;
 
-    /** callback function when markdown content is modified */
+    /** Called with the new markdown string when the user edits the text or a plugin inserts or replaces content. */
     onChange: (value: string) => void;
 
     /**
-     * Sets the current display mode to a read-only state. All editing gets resctricted.
+     * Makes the textarea read-only and disables the toolbar buttons, the preview toggle and drag and drop.
      */
     readOnly?: ContextShape['readOnly'];
 
@@ -90,29 +89,29 @@ type CommonMarkdownEditorProps = Omit<
     height?: number | 'full';
 
     /**
-     * Sets the `max-height` in pixels of the editor/preview area.
+     * Sets the maximum height in pixels the editor area, including its footer, can be resized to.
      * It has no effect when the `height` is set to `full`.
      */
     maxHeight?: number;
 
     /**
-     * Automatically adjusts the preview height to fit all the content and avoid a scrollbar.
+     * Grows the preview to fit all the content and avoid a scrollbar. Has no effect when `height` is `full`.
      */
     autoExpandPreview?: boolean;
 
-    /** plugins to identify new syntax and parse it into an AST node */
+    /** Plugins that identify markdown syntax and parse it into AST nodes. Replaces the default parsing plugins. */
     parsingPluginList?: PluggableList;
 
-    /** plugins to process the markdown AST nodes into a React nodes */
+    /** Plugins that process the markdown AST nodes into React nodes for the preview. Replaces the default processing plugins. */
     processingPluginList?: PluggableList;
 
-    /** defines UI for plugins' buttons in the toolbar as well as any modals or extra UI that provides content to the editor */
+    /** Defines the toolbar buttons of plugins, and the modals or extra UI they use to insert content into the editor. */
     uiPlugins?: EuiMarkdownEditorUiPlugin[];
 
-    /** errors to bubble up */
+    /** Errors listed in the footer. */
     errors?: EuiMarkdownParseError[];
 
-    /** callback triggered when parsing results are available */
+    /** Called after the `value` is parsed, with a parse error or `null` and the parsing messages and AST. */
     onParse?: (
       error: EuiMarkdownParseError | null,
       data: {
@@ -121,10 +120,10 @@ type CommonMarkdownEditorProps = Omit<
       }
     ) => void;
 
-    /** initial display mode for the editor */
+    /** Display mode on first render: `editing` shows the textarea and `viewing` shows the preview. Later changes to this prop are ignored. */
     initialViewMode?: MARKDOWN_MODE;
 
-    /** array defining any drag&drop handlers */
+    /** Handlers for files dropped on the editor or chosen with the footer upload button. Without handlers, dropping files is disabled. */
     dropHandlers?: EuiMarkdownDropHandler[];
 
     /**
@@ -133,7 +132,7 @@ type CommonMarkdownEditorProps = Omit<
     placeholder?: EuiMarkdownEditorTextAreaProps['placeholder'];
 
     /**
-     * Further extend the props applied to EuiMarkdownFormat
+     * Props passed to the `EuiMarkdownFormat` that renders the preview, except the plugin lists and children.
      */
     markdownFormatProps?: Omit<
       EuiMarkdownFormatProps,
@@ -146,7 +145,7 @@ type CommonMarkdownEditorProps = Omit<
       className?: EuiMarkdownEditorToolbarProps['className'];
       right?: EuiMarkdownEditorToolbarProps['right'];
     };
-    /** Controls whether the footer is shown */
+    /** Shows the footer with the errors list, the upload button (when `dropHandlers` is set) and the syntax help button. */
     showFooter?: boolean;
   };
 
@@ -174,7 +173,9 @@ const mergeRefs = (...refs: any[]) => {
 };
 
 export interface EuiMarkdownEditorRef {
+  /** The editor's textarea element. */
   textarea: HTMLTextAreaElement | null;
+  /** Replaces the markdown between the start and end offsets of an AST node position with new text and calls `onChange`. */
   replaceNode: ContextShape['replaceNode'];
 }
 
@@ -199,7 +200,20 @@ function padWithNewlinesIfNeeded(textarea: HTMLTextAreaElement, text: string) {
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/editors-and-syntax/markdown/editor/|EuiMarkdownEditor documentation}
+ * A controlled markdown text editor with a toolbar, a live preview and support for plugins.
+ *
+ * @example
+ * ```tsx
+ * const [value, setValue] = useState('## Hello world!');
+ *
+ * <EuiMarkdownEditor
+ *   aria-label="Markdown editor"
+ *   onChange={setValue}
+ *   value={value}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/markdown-editor/|EuiMarkdownEditor documentation}
+ * @see {@link https://eui.elastic.co/docs/components/markdown-editor.md|EuiMarkdownEditor documentation as Markdown, for agents}
  */
 export const EuiMarkdownEditor = forwardRef<
   EuiMarkdownEditorRef,

@@ -26,7 +26,13 @@ interface ItemProps {
 }
 
 export interface EuiTableSortMobileProps extends CommonProps {
+  /**
+   * Position of the sorting popover relative to its button. Falls back to `downRight`.
+   */
   anchorPosition?: PopoverAnchorPosition;
+  /**
+   * Sortable columns listed in the popover. Each item has a `name` and optional `key`, `onSort` (called on click), `isSorted` and `isSortAscending`.
+   */
   items?: ItemProps[];
 }
 
@@ -36,6 +42,12 @@ const euiTableSortMobileStyles = {
   label: 'euiTableSortMobile',
 };
 
+/**
+ * Popover button for choosing the sort column in the responsive table layout.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableSortMobile documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableSortMobile documentation as Markdown, for agents}
+ */
 export const EuiTableSortMobile = ({
   className,
   anchorPosition,

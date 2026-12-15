@@ -22,15 +22,30 @@ export type EuiHeaderAlertProps = CommonProps &
      * Adds a link to the alert.
      */
     action?: ReactNode;
+    /**
+     * Date or time the alert was created, shown above the title in small gray text.
+     */
     date: ReactNode;
+    /**
+     * Body text of the alert, shown below the title.
+     */
     text?: ReactNode;
+    /**
+     * Title of the alert, rendered as an `h3`. Also names the alert's `article` element.
+     */
     title: ReactNode;
     /**
-     * Accepts an `EuiBadge` that displays on the alert
+     * Badge shown next to the date, for example an `EuiBadge`.
      */
     badge?: ReactNode;
   };
 
+/**
+ * Single notification entry, typically listed in a flyout or popover opened from the header.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderAlert documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderAlert documentation as Markdown, for agents}
+ */
 export const EuiHeaderAlert: FunctionComponent<EuiHeaderAlertProps> = ({
   action,
   className,

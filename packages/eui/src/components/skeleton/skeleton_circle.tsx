@@ -21,9 +21,18 @@ export type SkeletonCircleSize = (typeof SIZES)[number];
 export type EuiSkeletonCircleProps = HTMLAttributes<HTMLDivElement> &
   CommonProps &
   _EuiSkeletonAriaProps & {
+    /**
+     * Diameter of the circle, from `s` to `xl`.
+     */
     size?: SkeletonCircleSize;
   };
 
+/**
+ * Circular placeholder shown while an avatar or icon loads.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/skeleton/|EuiSkeletonCircle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/skeleton.md|EuiSkeletonCircle documentation as Markdown, for agents}
+ */
 export const EuiSkeletonCircle: FunctionComponent<EuiSkeletonCircleProps> = ({
   isLoading = true,
   size = 'm',

@@ -33,7 +33,7 @@ export type EuiTimeZoneDisplayProps = ComponentPropsWithoutRef<'div'> & {
   /**
    * A valid time zone name, from the IANA database, e.g. "America/Los_Angeles".
    *
-   * @link https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
+   * See {@link https://en.wikipedia.org/wiki/List_of_tz_database_time_zones|the list of IANA time zones}.
    */
   timeZone?: string;
 

@@ -34,7 +34,13 @@ export type EuiFieldNumberProps = Omit<
   'min' | 'max' | 'readOnly' | 'step'
 > &
   CommonProps & {
+    /**
+     * Icon shown inside the field. Pass an icon type, or an object with `type`, `side` (`left` or `right`) and `color`. Ignored with `controlOnly`.
+     */
     icon?: EuiFormControlLayoutProps['icon'];
+    /**
+     * Sets `aria-invalid`, applies invalid styling and shows a warning icon. Values that fail native `min`, `max` or `step` validation are also detected as invalid.
+     */
     isInvalid?: boolean;
     /**
      * Expand to fill 100% of the parent.
@@ -43,11 +49,21 @@ export type EuiFieldNumberProps = Omit<
      */
     fullWidth?: boolean;
     /**
+     * Shows a loading spinner in the field. Not shown with `controlOnly`.
      * @default false
      */
     isLoading?: boolean;
+    /**
+     * Prevents editing the value while keeping the input focusable. Applies read-only styling.
+     */
     readOnly?: boolean;
+    /**
+     * Smallest value the input accepts. Smaller values make the input invalid.
+     */
     min?: number;
+    /**
+     * Largest value the input accepts. Larger values make the input invalid.
+     */
     max?: number;
     /**
      * Specifies the granularity that the value must adhere to.
@@ -56,6 +72,9 @@ export type EuiFieldNumberProps = Omit<
      * @default "any"
      */
     step?: number | 'any';
+    /**
+     * Ref to the `<input>` element.
+     */
     inputRef?: Ref<HTMLInputElement>;
 
     /**
@@ -71,8 +90,7 @@ export type EuiFieldNumberProps = Omit<
     append?: EuiFormControlLayoutProps['append'];
 
     /**
-     * Completely removes form control layout wrapper and ignores
-     * icon, prepend, and append. Best used inside EuiFormControlLayoutDelimited.
+     * Renders only the `<input>`, without the form control layout wrapper, so `icon`, `prepend`, `append` and `isLoading` have no effect. Best used inside `EuiFormControlLayoutDelimited`.
      */
     controlOnly?: boolean;
 
@@ -84,7 +102,17 @@ export type EuiFieldNumberProps = Omit<
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/numeric/|EuiFieldNumber documentation}
+ * A numeric input. Wrap it in a form row to give it a label, help text and errors.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldNumber
+ *   aria-label="Use aria labels when no actual label is in use"
+ *   placeholder="Placeholder text"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/field-number/|EuiFieldNumber documentation}
+ * @see {@link https://eui.elastic.co/docs/components/field-number.md|EuiFieldNumber documentation as Markdown, for agents}
  */
 export const EuiFieldNumber: FunctionComponent<EuiFieldNumberProps> = (
   props

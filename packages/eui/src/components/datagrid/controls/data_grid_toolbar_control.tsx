@@ -17,9 +17,15 @@ import { EuiNotificationBadge } from '../../badge';
 import { useEuiI18n } from '../../i18n';
 
 export type EuiDataGridToolbarControlProps = EuiButtonEmptyProps & {
+  /**
+   * Shows a subdued notification badge after the text, announced to screen readers as "Active: {value}". Falsy values such as `0` render no badge.
+   */
   badgeContent?: number | string;
 };
 
+/**
+ * Button used by the data grid toolbar controls, such as the column selector and sorting.
+ */
 export const EuiDataGridToolbarControl: FunctionComponent<
   EuiDataGridToolbarControlProps
 > = ({ children, className, badgeContent, textProps, ...rest }) => {

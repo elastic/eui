@@ -19,7 +19,19 @@ import { EuiDescriptionListDescription } from './description_list_description';
 import { euiDescriptionListStyles } from './description_list.styles';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/description-list/|EuiDescriptionList documentation}
+ * A list of titles with their descriptions, rendered as a `<dl>`.
+ *
+ * @example
+ * ```tsx
+ * <EuiDescriptionList
+ *   listItems={[
+ *     { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
+ *     { title: 'Release date', description: '2002' },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/description-list/|EuiDescriptionList documentation}
+ * @see {@link https://eui.elastic.co/docs/components/description-list.md|EuiDescriptionList documentation as Markdown, for agents}
  */
 export const EuiDescriptionList: FunctionComponent<
   CommonProps & HTMLAttributes<HTMLDListElement> & EuiDescriptionListProps

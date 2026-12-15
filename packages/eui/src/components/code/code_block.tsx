@@ -76,7 +76,7 @@ interface LineNumbersConfig {
 
 export type EuiCodeBlockProps = EuiCodeSharedProps & {
   /**
-   * Sets the padding inside the code block.
+   * Sets the padding inside the code block. The full screen view always uses `xl`.
    */
   paddingSize?: EuiCodeBlockPaddingSize;
   /**
@@ -85,14 +85,12 @@ export type EuiCodeBlockProps = EuiCodeSharedProps & {
   fontSize?: EuiCodeBlockFontSize;
 
   /**
-   * Specify how `white-space` inside the element is handled.
-   * `pre` respects line breaks/white space but doesn't force them to wrap the line
-   * `pre-wrap` respects line breaks/white space but does force them to wrap the line when necessary.
+   * Sets how white space and long lines are handled. `pre` keeps line breaks and scrolls long lines horizontally, `pre-wrap` keeps line breaks and wraps long lines. Virtualized blocks always use `pre`.
    */
   whiteSpace?: 'pre' | 'pre-wrap';
 
   /**
-   * Displays an icon button to copy the code snippet to the clipboard.
+   * Shows a button that copies the code to the clipboard. Not shown when there is no code text.
    */
   isCopyable?: boolean;
 
@@ -112,22 +110,30 @@ export type EuiCodeBlockProps = EuiCodeSharedProps & {
   lineNumbers?: boolean | LineNumbersConfig;
 
   /**
-   * Sets the maximum container height.
-   * Accepts a pixel value (`300`) or a percentage (`'100%'`)
-   * Ensure the container has calcuable height when using a percentage
+   * Sets the maximum height of the code block, which then scrolls vertically and gets a full screen button. Accepts pixels (`300`) or a CSS value such as `'100%'`, which needs a parent with a defined height.
    */
   overflowHeight?: number | string;
 
   /**
-   * Renders code block lines virtually.
-   * Useful for improving load times of large code blocks.
-   *
-   * When using this configuration, `overflowHeight` is required and
-   * `whiteSpace` can only be `pre`.
+   * Renders only the visible lines, which speeds up large code blocks. Requires `overflowHeight` and string children, and only supports `whiteSpace` `pre`.
    */
   isVirtualized?: boolean;
 } & VirtualizedOptionProps;
 
+/**
+ * Displays a block of code with optional syntax highlighting, line numbers, a copy button and a full screen view.
+ *
+ * @example
+ * ```tsx
+ * <EuiCodeBlock isCopyable language="html" lineNumbers>
+ *   {`<p>
+ * <!-- Hello world -->
+ * </p>`}
+ * </EuiCodeBlock>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/code-block/|EuiCodeBlock documentation}
+ * @see {@link https://eui.elastic.co/docs/components/code-block.md|EuiCodeBlock documentation as Markdown, for agents}
+ */
 export const EuiCodeBlock: FunctionComponent<EuiCodeBlockProps> = ({
   language: _language = DEFAULT_LANGUAGE,
   transparentBackground = false,

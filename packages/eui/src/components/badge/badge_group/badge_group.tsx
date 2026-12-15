@@ -19,7 +19,7 @@ type BadgeGroupGutterSize = (typeof GUTTER_SIZES)[number];
 
 export interface EuiBadgeGroupProps {
   /**
-   * Space between badges
+   * Gap between badges, both horizontally and when they wrap onto new lines.
    */
   gutterSize?: BadgeGroupGutterSize;
   /**
@@ -28,6 +28,20 @@ export interface EuiBadgeGroupProps {
   children?: ReactNode;
 }
 
+/**
+ * Wraps a set of badges and spaces them evenly.
+ *
+ * @example
+ * ```tsx
+ * <EuiBadgeGroup>
+ *   <EuiBadge>Badge</EuiBadge>
+ *   <EuiBadge>Badge</EuiBadge>
+ *   <EuiBadge>Badge</EuiBadge>
+ * </EuiBadgeGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/badge-group/|EuiBadgeGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/badge-group.md|EuiBadgeGroup documentation as Markdown, for agents}
+ */
 export const EuiBadgeGroup = forwardRef<
   HTMLDivElement,
   CommonProps & HTMLAttributes<HTMLDivElement> & EuiBadgeGroupProps

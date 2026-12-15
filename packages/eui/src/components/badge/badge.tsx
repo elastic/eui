@@ -56,19 +56,28 @@ export type BadgeColor = (typeof COLORS)[number];
 
 type WithButtonProps = {
   /**
-   * Will apply an onclick to the badge itself
+   * Makes the badge a button and is called with the click event. Needs `onClickAriaLabel`.
    */
   onClick: MouseEventHandler<HTMLButtonElement>;
 
   /**
-   * Aria label applied to the onClick button
+   * Accessible label of the clickable badge. Needed with `onClick`, which logs a warning without it.
    */
   onClickAriaLabel: AriaAttributes['aria-label'];
 } & Omit<HTMLAttributes<HTMLButtonElement>, 'onClick' | 'color'>;
 
 type WithAnchorProps = {
+  /**
+   * Renders the badge as a link to this URL. Ignored when the badge is disabled.
+   */
   href: string;
+  /**
+   * Where to open the link, such as `_blank`. Only applies when `href` is set.
+   */
   target?: string;
+  /**
+   * Link `rel` attribute. `noreferrer` is always added, and `noopener` is added for `_blank` targets. Only applies when `href` is set.
+   */
   rel?: string;
 } & Omit<HTMLAttributes<HTMLAnchorElement>, 'href' | 'color' | 'onClick'>;
 
@@ -76,29 +85,29 @@ type WithSpanProps = Omit<HTMLAttributes<HTMLSpanElement>, 'onClick' | 'color'>;
 
 interface WithIconOnClick {
   /**
-   * Will apply an onclick to icon within the badge
+   * Turns the icon into a separate button and is called with the click event. Needs `iconType` and `iconOnClickAriaLabel`.
    */
   iconOnClick: MouseEventHandler<HTMLButtonElement>;
 
   /**
-   * Aria label applied to the iconOnClick button
+   * Accessible label and tooltip of the icon button. Needed with `iconOnClick`, which logs a warning without it.
    */
   iconOnClickAriaLabel: AriaAttributes['aria-label'];
 }
 
 export type EuiBadgeProps = {
   /**
-   * Accepts any string from our icon library
+   * Icon shown in the badge. Accepts any `type` that EuiIcon accepts. Without `children`, the badge renders as icon only.
    */
   iconType?: IconType;
 
   /**
-   * The side of the badge the icon should sit
+   * Side of the text where the icon is shown.
    */
   iconSide?: IconSide;
 
   /**
-   * Accepts either our palette colors (primary, success ..etc) or a hex value `#FFFFFF`, `#000`.
+   * Named palette color, or a custom CSS color such as a hex value (`#FFFFFF`). Custom colors get an automatically chosen text color and warn when contrast is too low.
    */
   color?: BadgeColor | string;
 
@@ -110,12 +119,12 @@ export type EuiBadgeProps = {
   fill?: boolean;
 
   /**
-   * Will override any color passed through the `color` prop.
+   * Disables the badge, including its click buttons, and applies the disabled style instead of `color`. An invalid `href` disables it too.
    */
   isDisabled?: boolean;
 
   /**
-   * Props passed to the close button.
+   * Props passed to the `EuiIcon` inside the `iconOnClick` button. Only applies when `iconOnClick` is set.
    */
   closeButtonProps?: Partial<PropsOf<typeof EuiIcon>>;
 } & CommonProps &
@@ -126,7 +135,14 @@ export type EuiBadgeProps = {
   >;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/badge/|EuiBadge documentation}
+ * A small label for status, category or metadata. Can be a plain label, a link, a button, or have a clickable icon.
+ *
+ * @example
+ * ```tsx
+ * <EuiBadge>Badge text</EuiBadge>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/badge/|EuiBadge documentation}
+ * @see {@link https://eui.elastic.co/docs/components/badge.md|EuiBadge documentation as Markdown, for agents}
  */
 export const EuiBadge: FunctionComponent<EuiBadgeProps> = ({
   children,

@@ -31,12 +31,11 @@ import { euiHeaderSectionItemButtonStyles } from './header_section_item_button.s
 export type EuiHeaderSectionItemButtonProps = PropsWithChildren &
   EuiButtonEmptyProps & {
     /**
-     * Inserts the node into a EuiBadgeNotification and places it appropriately against the button.
-     * Or pass `true` to render a simple dot
+     * Content of a notification badge placed on the button. Pass `true` for a dot. A dot is also shown instead of the badge at the `s` breakpoint and smaller.
      */
     notification?: EuiNotificationBadgeProps['children'] | boolean;
     /**
-     * Changes the color of the notification background
+     * Color of the notification badge or dot.
      */
     notificationColor?: EuiNotificationBadgeProps['color'];
   };
@@ -45,6 +44,38 @@ export type EuiHeaderSectionItemButtonRef =
   | (HTMLButtonElement & { euiAnimate: () => void })
   | null;
 
+/**
+ * Icon button for the header, with an optional notification badge. Wraps `EuiButtonEmpty` with `color="text"`.
+ *
+ * @example
+ * ```tsx
+ * <EuiHeader
+ *   sections={[
+ *     {
+ *       items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+ *     },
+ *     {
+ *       items: [
+ *         <EuiHeaderSectionItemButton
+ *           aria-label="Updates menu with 3 new updates"
+ *           notification="3"
+ *         >
+ *           <EuiIcon type="cheer" size="m" aria-hidden={true} />
+ *         </EuiHeaderSectionItemButton>,
+ *         <EuiHeaderSectionItemButton
+ *           aria-label="Alerts menu with new alerts"
+ *           notification={true}
+ *         >
+ *           <EuiIcon type="bell" size="m" aria-hidden={true} />
+ *         </EuiHeaderSectionItemButton>,
+ *       ],
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderSectionItemButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderSectionItemButton documentation as Markdown, for agents}
+ */
 export const EuiHeaderSectionItemButton = forwardRef<
   EuiHeaderSectionItemButtonRef,
   EuiHeaderSectionItemButtonProps

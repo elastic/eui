@@ -38,32 +38,43 @@ export type EuiPageSectionProps = CommonProps &
   _EuiPageRestrictWidth &
   _EuiPageBottomBorder & {
     /**
-     * Background color of the section;
-     * Usually a lightened form of the brand colors
+     * Background color of the whole section, including the area outside a restricted content width.
      */
     color?: _EuiBackgroundColor;
     /**
-     * Padding for all four sides
+     * Padding around the content on all four sides.
      */
     paddingSize?: EuiPaddingSize;
     /**
-     * Horizontal and/or vertical alignment of the section contents
+     * Aligns the content within the section. `center` centers it horizontally and vertically, `horizontalCenter` only horizontally.
      */
     alignment?: (typeof ALIGNMENTS)[number];
     /**
-     * When true the panel will grow in height to fill container if parent is a flex group
+     * Lets the section grow to fill the free space of its parent. Only has an effect when the parent is a flex container.
      */
     grow?: boolean;
     /**
-     * Passed down to the div wrapper of the section contents
+     * Props passed to the inner `div` that wraps the children, for example to add a class or style to the content.
      */
     contentProps?: CommonProps & HTMLAttributes<HTMLDivElement>;
     /**
-     * Sets which HTML element to render.
+     * HTML element or component to render as the section root. Defaults to `section`.
      */
     component?: keyof JSX.IntrinsicElements | ComponentType;
   } & Omit<HTMLAttributes<Element>, 'color'>;
 
+/**
+ * A page section with its own background, padding, alignment and optional width restriction and bottom border.
+ *
+ * @example
+ * ```tsx
+ * <EuiPageSection bottomBorder="extended">
+ *   Section content
+ * </EuiPageSection>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page-section/|EuiPageSection documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-section.md|EuiPageSection documentation as Markdown, for agents}
+ */
 export const EuiPageSection: FunctionComponent<EuiPageSectionProps> = ({
   children,
   alignment = 'top',

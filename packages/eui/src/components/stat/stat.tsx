@@ -38,45 +38,52 @@ export const ALIGNMENTS = ['left', 'center', 'right'] as const;
 
 export interface EuiStatProps {
   /**
-   * Set the description (label) text
+   * The label shown above the title, or below it when `reverse` is set.
    */
   description: ReactNode;
   /**
-   * Will hide the title with an animation until false
+   * Replaces the title with `--` and a pulsing animation, and sets a loading `aria-label` on it, until `false`.
    */
   isLoading?: boolean;
   /**
-   * Flips the order of the description and title
+   * Renders the title before the description instead of after it.
    */
   reverse?: boolean;
   /**
-   * Horizontal alignment of the title and description
+   * Horizontal alignment of the title and description.
    */
   textAlign?: (typeof ALIGNMENTS)[number];
   /**
-   * The (value) text
+   * The statistic value, shown in large text. Replaced by `--` while `isLoading` is `true`.
    */
   title: ReactNode;
   /**
-   * The color of the title text
+   * A named color, or any CSS color value (applied as an inline `color` style on the title element).
    */
   titleColor?: TitleColor | string;
   /**
-   * Size of the title. See EuiTitle for options ('s', 'm', 'l'... etc)
+   * Size of the title, using the `EuiTitle` size scale from `xxxs` to `l`.
    */
   titleSize?: EuiTitleSize;
   /**
-   * HTML Element to be used for title
+   * HTML tag name of the element wrapping the title text.
    */
   titleElement?: string;
   /**
-   * HTML Element to be used for description
+   * HTML tag name of the element wrapping the description.
    */
   descriptionElement?: string;
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/stat/|EuiStat documentation}
+ * Displays a single statistic as a title (value) with a descriptive label.
+ *
+ * @example
+ * ```tsx
+ * <EuiStat description="description" title="999,999" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/stat/|EuiStat documentation}
+ * @see {@link https://eui.elastic.co/docs/components/stat.md|EuiStat documentation as Markdown, for agents}
  */
 export const EuiStat: FunctionComponent<
   CommonProps & Omit<HTMLAttributes<HTMLDivElement>, 'title'> & EuiStatProps

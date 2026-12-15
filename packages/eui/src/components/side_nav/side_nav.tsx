@@ -39,7 +39,7 @@ export type EuiSideNavProps<T = {}> = T &
      */
     heading?: ReactNode;
     /**
-     * Adds a couple extra {@link EuiSideNavHeading} props and extends the props of EuiTitle that wraps the `heading`
+     * Adds a couple extra `EuiSideNavHeading` props and extends the props of EuiTitle that wraps the `heading`
      */
     headingProps?: Partial<EuiSideNavHeadingProps>;
     /**
@@ -55,12 +55,12 @@ export type EuiSideNavProps<T = {}> = T &
      */
     mobileTitle?: ReactNode;
     /**
-     * Array of breakpoint names for when to show the mobile version.
-     * Set to `undefined` to remove responsive behavior
+     * Breakpoints at which the mobile version, with a toggle button, is shown.
+     * Pass an empty array to remove the responsive behavior.
      */
     mobileBreakpoints?: EuiBreakpointSize[];
     /**
-     *  An array of {@link EuiSideNavItem} objects. Lists navigation menu items.
+     *  An array of `EuiSideNavItem` objects. Lists navigation menu items.
      */
     items: Array<EuiSideNavItemType<T>>;
     /**
@@ -68,13 +68,37 @@ export type EuiSideNavProps<T = {}> = T &
      */
     renderItem?: RenderItem<T>;
     /**
-     * Truncates the text of all items to stick to a single line
+     * Truncates the text of all items to a single line, and adds a native `title` with the full text. Items truncate unless this is `false`.
      */
     truncate?: boolean;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/side-nav/|EuiSideNav documentation}
+ * A vertical navigation menu of nested links, which collapses behind a toggle button at mobile breakpoints.
+ *
+ * @example
+ * ```tsx
+ * const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+ *
+ * <EuiSideNav
+ *   heading="Elastic"
+ *   isOpenOnMobile={isOpenOnMobile}
+ *   items={[
+ *     { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
+ *     {
+ *       id: 'data',
+ *       name: 'Data',
+ *       items: [
+ *         { id: 'indices', name: 'Indices', onClick: () => {} },
+ *         { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
+ *       ],
+ *     },
+ *   ]}
+ *   toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/side-nav/|EuiSideNav documentation}
+ * @see {@link https://eui.elastic.co/docs/components/side-nav.md|EuiSideNav documentation as Markdown, for agents}
  */
 export const EuiSideNav = <T = {},>({
   className,

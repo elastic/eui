@@ -21,7 +21,7 @@ import { EuiSplitButtonContext } from './split_button_context';
 
 type EuiSplitButtonAction<T> = T & {
   /**
-   * Enables rendering an `EuiToolTip` with the passed props.
+   * Wraps the action in an `EuiToolTip` with these props.
    */
   tooltipProps?: Partial<Omit<EuiToolTipProps, 'children'>>;
 };
@@ -29,7 +29,7 @@ type EuiSplitButtonAction<T> = T & {
 export type EuiSplitButtonActionPrimaryProps = EuiDisabledProps &
   EuiSplitButtonAction<EuiButtonProps | EuiButtonIconProps> & {
     /**
-     * Toggles the render as `EuiButtonIcon`.
+     * Renders an `EuiButtonIcon` instead of an `EuiButton`. Needs `iconType` and `aria-label`.
      */
     isIconOnly?: boolean;
   };
@@ -37,12 +37,18 @@ export type EuiSplitButtonActionPrimaryProps = EuiDisabledProps &
 export type EuiSplitButtonActionSecondaryProps = EuiDisabledProps &
   EuiSplitButtonAction<EuiButtonIconProps> & {
     /**
-     * Enables rendering an `EuiPopover` with the passed props.
-     * When passed the secondary action icon will be fixed to `arrowDown`.
+     * Wraps the action in an `EuiPopover` with these props, and sets its `button` for you. Fixes the icon to `chevronSingleDown`.
      */
     popoverProps?: Omit<EuiPopover['props'], 'button'>;
   };
 
+/**
+ * The first action of an `EuiSplitButton`. Renders an `EuiButton`, or an `EuiButtonIcon` with `isIconOnly`.
+ * The parent sets `size`, `color`, `fill` and `hasAriaDisabled`. Setting `isDisabled` or `isLoading` on either the parent or the action applies.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/split-button/|EuiSplitButtonActionPrimary documentation}
+ * @see {@link https://eui.elastic.co/docs/components/split-button.md|EuiSplitButtonActionPrimary documentation as Markdown, for agents}
+ */
 export const EuiSplitButtonActionPrimary: FunctionComponent<
   EuiSplitButtonActionPrimaryProps
 > = ({ className, isIconOnly, tooltipProps, ...rest }) => {
@@ -89,6 +95,13 @@ export const EuiSplitButtonActionPrimary: FunctionComponent<
   );
 };
 
+/**
+ * The second action of an `EuiSplitButton`, rendered as an `EuiButtonIcon`, often a menu trigger.
+ * The parent sets `size`, `color`, `fill` and `hasAriaDisabled`. Setting `isDisabled` or `isLoading` on either the parent or the action applies.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/split-button/|EuiSplitButtonActionSecondary documentation}
+ * @see {@link https://eui.elastic.co/docs/components/split-button.md|EuiSplitButtonActionSecondary documentation as Markdown, for agents}
+ */
 export const EuiSplitButtonActionSecondary: FunctionComponent<
   EuiSplitButtonActionSecondaryProps
 > = ({ className, popoverProps, tooltipProps, ...rest }) => {

@@ -24,21 +24,47 @@ export type EuiFlyoutBodyProps = HTMLAttributes<HTMLDivElement> &
      */
     banner?: ReactNode;
     /**
-     * [Scrollable regions (or their children) should be focusable](https://dequeuniversity.com/rules/axe/4.0/scrollable-region-focusable)
-     * to allow keyboard users to scroll the region via arrow keys.
-     *
-     * By default, EuiFlyoutBody's scroll overflow wrapper sets a `tabIndex` of `0`.
-     * If you know your flyout body content already contains focusable children
-     * that satisfy keyboard accessibility requirements, you can use this prop
-     * to override this default.
+     * Sets the `tabIndex` of the scrollable wrapper so keyboard users can scroll it with the arrow keys. Override the default `0` only if the content already has focusable children.
      */
     scrollableTabIndex?: number;
     /**
-     * Use to access the flyout's internal scrollable container.
+     * Ref to the scrollable wrapper element (`.euiFlyoutBody__overflow`) that holds the banner and the children.
      */
     scrollContainerRef?: Ref<HTMLDivElement>;
   };
 
+/**
+ * Scrollable content area of a flyout. Place it between `EuiFlyoutHeader` and `EuiFlyoutFooter`.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+ *   {isOpen && (
+ *     <EuiFlyout
+ *       aria-labelledby={titleId}
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiFlyoutHeader hasBorder>
+ *         <EuiTitle size="m">
+ *           <h2 id={titleId}>Flyout title</h2>
+ *         </EuiTitle>
+ *       </EuiFlyoutHeader>
+ *       <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+ *       <EuiFlyoutFooter>
+ *         <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+ *       </EuiFlyoutFooter>
+ *     </EuiFlyout>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flyout/|EuiFlyoutBody documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flyout.md|EuiFlyoutBody documentation as Markdown, for agents}
+ */
 export const EuiFlyoutBody: FunctionComponent<EuiFlyoutBodyProps> = ({
   children,
   className,

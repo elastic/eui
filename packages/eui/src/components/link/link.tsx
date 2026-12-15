@@ -37,12 +37,18 @@ export const COLORS = [
 export type EuiLinkColor = (typeof COLORS)[number];
 
 export interface LinkButtonProps {
+  /**
+   * The HTML `type` of the rendered `<button>`. Ignored when `href` is set.
+   */
   type?: EuiLinkType;
   /**
-   * Any of our named colors.
+   * Named color of the link. A disabled link uses the disabled color instead.
    * @default text
    */
   color?: EuiLinkColor;
+  /**
+   * Called with the click event. Without `href` the link renders a `<button>`, so use this to handle the action.
+   */
   onClick?: MouseEventHandler<HTMLButtonElement>;
 }
 
@@ -52,15 +58,17 @@ export interface EuiLinkButtonProps
     LinkButtonProps {}
 
 export interface LinkAnchorProps {
+  /**
+   * The HTML `type` of the rendered `<button>`. Ignored when `href` is set.
+   */
   type?: EuiLinkType;
   /**
-   * Any of our named colors.
+   * Named color of the link.
    * @default text
    */
   color?: EuiLinkColor;
   /**
-   * Set to true to show an icon indicating that it is an external link;
-   * Defaults to true if `target="_blank"`
+   * Shows an external link icon and screen reader text. Defaults to `true` when `target="_blank"`, set to `false` to hide it there.
    */
   external?: boolean;
 }
@@ -69,6 +77,9 @@ export interface EuiLinkAnchorProps
   extends CommonProps,
     Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'type' | 'color' | 'onClick'>,
     LinkAnchorProps {
+  /**
+   * Called with the click event when the link is clicked.
+   */
   onClick?: MouseEventHandler<HTMLAnchorElement>;
 }
 
@@ -78,7 +89,14 @@ export type EuiLinkProps = ExclusiveUnion<
 >;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/link/|EuiLink documentation}
+ * A text link that renders an `<a>` when given an `href`, otherwise a `<button>` styled as a link.
+ *
+ * @example
+ * ```tsx
+ * <EuiLink href="http://www.elastic.co/">Elastic website</EuiLink>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/link/|EuiLink documentation}
+ * @see {@link https://eui.elastic.co/docs/components/link.md|EuiLink documentation as Markdown, for agents}
  */
 const EuiLink = forwardRef<HTMLAnchorElement | HTMLButtonElement, EuiLinkProps>(
   (

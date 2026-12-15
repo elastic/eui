@@ -78,26 +78,23 @@ const getMinInterval = (
 
 export type EuiRefreshIntervalProps = {
   /**
-   * Is refresh paused or running.
+   * Pauses auto refresh when `true`. The label then reads `Off` and the interval inputs are disabled.
    */
   isPaused?: boolean;
   /**
-   * Refresh interval in milliseconds.
+   * Refresh interval in milliseconds. The label reads `Off` when it is `0`.
    */
   refreshInterval?: Milliseconds;
   /**
-   * Allows specifying a minimum interval in milliseconds
+   * Lowest interval in milliseconds the user can set. Smaller values entered in the popover are raised to it.
    */
   minInterval?: Milliseconds;
   /**
-   * By default, refresh interval units will be rounded up to next largest unit of time
-   * (for example, 90 seconds will become 2m).
-   *
-   * If you do not want this behavior, you can manually control the rendered unit via this prop.
+   * Unit (`s`, `m` or `h`) of the interval shown in the label and popover. When unset, the unit is picked from the interval size (for example, 90 seconds shows as 2 minutes in the label).
    */
   intervalUnits?: RefreshUnitsOptions;
   /**
-   * Passes back the updated state of `isPaused`, `refreshInterval`, and `intervalUnits`.
+   * Called with `isPaused`, `refreshInterval` (in milliseconds) and `intervalUnits` when the user toggles refresh or edits the interval or unit. Update your state from it, as the props are not updated internally.
    */
   onRefreshChange: ApplyRefreshInterval;
 };
@@ -108,6 +105,27 @@ interface EuiRefreshIntervalState {
   min?: Milliseconds;
 }
 
+/**
+ * Form inputs to set a refresh interval and pause or resume it.
+ *
+ * @example
+ * ```tsx
+ * const [isPaused, setIsPaused] = useState(true);
+ *
+ * const [refreshInterval, setRefreshInterval] = useState(1000);
+ *
+ * <EuiRefreshInterval
+ *   isPaused={isPaused}
+ *   refreshInterval={refreshInterval}
+ *   onRefreshChange={(props) => {
+ *     setIsPaused(props.isPaused);
+ *     setRefreshInterval(props.refreshInterval);
+ *   }}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/refresh-interval/|EuiRefreshInterval documentation}
+ * @see {@link https://eui.elastic.co/docs/components/refresh-interval.md|EuiRefreshInterval documentation as Markdown, for agents}
+ */
 export const EuiRefreshInterval = ({
   isPaused = true,
   refreshInterval = 1000,

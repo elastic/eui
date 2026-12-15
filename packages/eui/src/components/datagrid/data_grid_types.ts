@@ -56,11 +56,29 @@ export interface EuiDataGridToolbarProps {
  * Props which are available for a custom toolbar rendering
  */
 export interface EuiDataGridCustomToolbarProps {
+  /**
+   * `false` when the grid is narrower than `minSizeForControls` and not in fullscreen. The default toolbar then hides its left controls.
+   */
   hasRoomForGridControls: boolean;
+  /**
+   * The fullscreen toggle, or `null` when `showFullScreenSelector` is `false`.
+   */
   fullScreenControl: ReactNode;
+  /**
+   * The keyboard shortcuts button. When `showKeyboardShortcuts` is `false` it is visually hidden but still focusable.
+   */
   keyboardShortcutsControl: ReactNode;
+  /**
+   * The display selector button and popover, or `null` when `showDisplaySelector` is `false`.
+   */
   displayControl: ReactNode;
+  /**
+   * The column selector button and popover, or `null` when `showColumnSelector` is `false`.
+   */
   columnControl: ReactNode;
+  /**
+   * The column sorting button and popover, or `null` when `showSortSelector` is `false` or no `sorting` prop is set.
+   */
   columnSortingControl: ReactNode;
 }
 
@@ -91,11 +109,11 @@ export interface EuiDataGridSchemaDetector {
    */
   type: string;
   /**
-   * The function given the text value of a cell and returns a score of [0...1] of how well the value matches this data type
+   * Called with the text of a cell, returns a score from 0 to 1 for how well it matches this type. Used with `inMemory`, which assigns a column the best-scoring type above 0.5.
    */
   detector: (value: string) => number;
   /**
-   * A custom comparator function when performing in-memory sorting on this data type, takes `(a: string, b: string, direction: 'asc' | 'desc', indexes: {aIndex: number, bIndex: number}) => -1 | 0 | 1`
+   * Compares two cell values when sorting this type in memory, and must apply `direction` itself. `indexes` are the original row positions. Returns -1, 0 or 1.
    */
   comparator?: (
     a: string,
@@ -124,7 +142,7 @@ export interface EuiDataGridSchemaDetector {
    */
   isSortable?: boolean;
   /**
-   * This property controls the capitalization of text
+   * Capitalization applied to the cell text of columns with this schema.
    */
   textTransform?: 'uppercase' | 'lowercase' | 'capitalize';
   /**
@@ -244,7 +262,7 @@ export interface DataGridCellPopoverContextShape {
 export type CommonGridProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
-     * An array of {@link EuiDataGridColumn} objects. Lists the columns available and the schema and settings tied to it.
+     * An array of {@link EuiDataGridColumn} objects that define the available columns. Only the ones listed in `columnVisibility.visibleColumns` are rendered.
      */
     columns: EuiDataGridColumn[];
     /**
@@ -258,17 +276,15 @@ export type CommonGridProps = CommonProps &
      */
     trailingControlColumns?: EuiDataGridControlColumn[];
     /**
-     * An array of {@link EuiDataGridColumnVisibility} objects.
-     * Defines which columns are **intitially** visible in the grid and the order they are displayed.
-     * Users can still turn their visibility on/off when `toolbarVisibility.showColumnSelector = true` (which is the default).
+     * Controls which columns are shown and their order. The grid renders `visibleColumns` and calls `setVisibleColumns` when the user changes them, so keep both in state.
      */
     columnVisibility: EuiDataGridColumnVisibility;
     /**
-     * An array of custom {@link EuiDataGridSchemaDetector} objects. You can inject custom schemas to the grid to define the classnames applied.
+     * Custom {@link EuiDataGridSchemaDetector} objects, added to the built-in `boolean`, `currency`, `datetime`, `numeric` and `json` schemas. Detection needs `inMemory`; set a column's `schema` to use one directly.
      */
     schemaDetectors?: EuiDataGridSchemaDetector[];
     /**
-     * The total number of rows in the dataset (used by e.g. pagination to know how many pages to list).
+     * The total number of rows in the dataset, across all pages. Used to compute the page count and the rows rendered.
      */
     rowCount: number;
     /**
@@ -284,67 +300,42 @@ export type CommonGridProps = CommonProps &
      */
     cellContext?: EuiDataGridCellProps['cellContext'];
     /**
-     * An optional function that can be used to completely customize the rendering of cell popovers.
-     *
-     * If not specified, defaults to an `<EuiText>` wrapper around the rendered cell value and an
-     * `<EuiPopoverFooter>` around the cell actions.
-     *
-     * Behind the scenes it is treated as a React component allowing hooks, context, and other React concepts to be used.
-     * The function receives {@link EuiDataGridCellPopoverElementProps} as its only argument.
-     *
+     * Customizes the content of the cell expansion popover. Defaults to an `<EuiText>` around the cell value and an `<EuiPopoverFooter>` around the cell actions.
+     * Treated as a React component, so hooks work. It receives {@link EuiDataGridCellPopoverElementProps} as its only argument.
      */
     renderCellPopover?: EuiDataGridCellProps['renderCellPopover'];
     /**
-     * An optional function called to render a footer cell. If not specified, no footer row is rendered.
-     *
-     * Behind the scenes it is treated as a React component
-     * allowing hooks, context, and other React concepts to be used. The function receives {@link EuiDataGridCellValueElementProps}
-     * as its only argument.
+     * Renders each footer cell. Omit to render no footer row.
+     * Treated as a React component, so hooks work. It receives {@link EuiDataGridCellValueElementProps} as its only argument.
      */
     renderFooterCellValue?: EuiDataGridCellProps['renderCellValue'];
     /**
-     * An optional function called to completely customize and control the rendering of
-     * EuiDataGrid's body and cell placement.  This can be used to, e.g. remove EuiDataGrid's
-     * virtualization library, or roll your own.
-     *
-     * This component is **only** meant as an escape hatch for extremely custom use cases.
-     *
-     * Behind the scenes, this function is treated as a React component,
-     * allowing hooks, context, and other React concepts to be used.
-     * It receives {@link EuiDataGridCustomBodyProps} as its only argument.
+     * Takes over the rendering of the grid body and cell placement, for example to remove virtualization. An escape hatch for very custom use cases.
+     * Treated as a React component, so hooks work. It receives {@link EuiDataGridCustomBodyProps} as its only argument.
      */
     renderCustomGridBody?: (args: EuiDataGridCustomBodyProps) => ReactNode;
     /**
-     * An optional function called to customize placement of controls in EuiDataGrid's toolbar.
-     * This can be used to add custom buttons or reorder existing ones.
-     *
-     * Behind the scenes, this function is treated as a React component,
-     * allowing hooks, context, and other React concepts to be used.
-     * It receives {@link EuiDataGridCustomToolbarProps} as its only argument.
+     * Replaces the default toolbar layout, to add custom buttons or reorder the default controls.
+     * Called with {@link EuiDataGridCustomToolbarProps} as its only argument, and must return the toolbar element.
      */
     renderCustomToolbar?: EuiDataGridToolbarProps['renderCustomToolbar'];
     /**
-     * Defines the initial style of the grid. Accepts a partial {@link EuiDataGridStyle} object.
-     * Settings provided may be overwritten or merged with user defined preferences if `toolbarVisibility.showDisplaySelector.allowDensity = true` (which is the default).
+     * Sets the grid style with a partial {@link EuiDataGridStyle} object.
+     * Density changes in the display selector override `fontSize` and `cellPadding` unless `toolbarVisibility.showDisplaySelector.allowDensity` is `false`.
      */
     gridStyle?: EuiDataGridStyle;
     /**
-     * Allows you to configure what features the toolbar shows.
-     *
-     * Accepts either a boolean or {@link EuiDataGridToolBarVisibilityOptions} object.
-     * When used as a boolean, defines the display of the entire toolbar.
-     * When passed an object allows you to turn off individual controls within the toolbar as well as add additional buttons.
+     * Shows or hides the toolbar. A boolean toggles the whole toolbar, while an {@link EuiDataGridToolBarVisibilityOptions} object turns off individual controls or adds your own.
      */
     toolbarVisibility?: boolean | EuiDataGridToolBarVisibilityOptions;
     /**
-     * Allows you to configure if the header row is rendered.
+     * When `false`, the header row is not rendered, which also removes column resizing and column actions.
      * @default true
      */
     headerVisibility?: boolean;
     /**
-     * A {@link EuiDataGridInMemory} object to define the level of high order schema-detection and sorting logic to use on your data.
-     * **Try to set when possible**.
-     * If omitted, disables all enhancements and assumes content is flat strings.
+     * An {@link EuiDataGridInMemory} object that enables schema detection and in-memory sorting from the text each cell renders. Set it whenever possible.
+     * If omitted, the grid treats all content as flat strings.
      */
     inMemory?: EuiDataGridInMemory;
     /**
@@ -352,25 +343,24 @@ export type CommonGridProps = CommonProps &
      */
     pagination?: EuiDataGridPaginationProps;
     /**
-     * A {@link EuiDataGridSorting} object that provides the sorted columns along with their direction. Provides a callback for when it changes.
-     * Optional, but required when inMemory is set.
-     * Omit to disable, but you'll likely want to also turn off the user sorting controls through the `toolbarVisibility` prop.
+     * A {@link EuiDataGridSorting} object with the sorted columns, their direction and an `onSort` callback. In-memory sorting uses it too.
+     * Omit to remove all sorting controls from the toolbar and column headers.
      */
     sorting?: EuiDataGridSorting;
     /**
-     * A callback for when a column's size changes. Callback receives `{ columnId: string, width: number }`.
+     * Called with `{ columnId, width }` (width in pixels) when the user finishes resizing a column.
      */
     onColumnResize?: EuiDataGridOnColumnResizeHandler;
     /**
-     * Defines a minimum width for the grid to show all controls in its toolbar.
+     * Minimum grid width in pixels to show the left toolbar controls (column selector, sorting and left additional controls). Ignored in fullscreen. Defaults to 479.
      */
     minSizeForControls?: number;
     /**
-     * Sets the grid's height, forcing it to overflow in a scrollable container with cell virtualization.
+     * Sets the grid's height, forcing it to overflow in a scrollable container with cell virtualization. Ignored in fullscreen.
      */
     height?: CSSProperties['height'];
     /**
-     * Sets the grid's width, forcing it to overflow in a scrollable container with cell virtualization.
+     * Sets the grid's width, forcing it to overflow in a scrollable container with cell virtualization. Ignored in fullscreen.
      */
     width?: CSSProperties['width'];
     /**
@@ -392,7 +382,7 @@ export type CommonGridProps = CommonProps &
       | 'outerElementType'
     > & {
       /**
-       * Called when the grid scroll positions changes, as a result of user scrolling or scroll-to method calls.
+       * Called when the grid scrolls, from user scrolling or `scrollTo` calls. Receives react-window's scroll info plus the scroll and client sizes and whether the grid is at each edge.
        */
       onScroll?: (
         args: GridOnScrollProps & {
@@ -408,13 +398,12 @@ export type CommonGridProps = CommonProps &
       ) => void;
     };
     /**
-     * A {@link EuiDataGridRowHeightsOptions} object that provides row heights options.
-     * Allows configuring both default and specific heights of grid rows.
-     * Settings provided may be overwritten or merged with user defined preferences if `toolbarVisibility.showDisplaySelector.allowRowHeight = true` (which is the default).
+     * A {@link EuiDataGridRowHeightsOptions} object that sets the default and per-row heights.
+     * Row height changes in the display selector override it unless `toolbarVisibility.showDisplaySelector.allowRowHeight` is `false`.
      */
     rowHeightsOptions?: EuiDataGridRowHeightsOptions;
     /**
-     * A callback for when the fullscreen state changes. Callback receives `isFullScreen: boolean`.
+     * Called with the new fullscreen state when the user toggles it in the toolbar or exits with Escape. Not called when fullscreen is set through the `ref`.
      */
     onFullScreenChange?: (isFullScreen: boolean) => void;
   };
@@ -427,19 +416,16 @@ export type EuiDataGridProps = OneOf<
 
 export interface EuiDataGridRefProps {
   /**
-   * Allows manually controlling the fullscreen state of the grid.
+   * Enters or exits fullscreen. Does not call `onFullScreenChange`.
    */
   setIsFullScreen: (isFullScreen: boolean) => void;
   /**
-   * Allows manually focusing the specified cell in the grid.
-   *
-   * Using this method is an accessibility requirement if your EuiDataGrid
-   * toggles a modal or flyout - focus must be restored to the grid on close
-   * to prevent keyboard or screen reader users from being stranded.
+   * Focuses a cell by `rowIndex` (index in your data, the grid changes page if needed) and `colIndex` (counts control columns). Throws if the cell does not exist.
+   * Use it to restore focus when a modal or flyout opened from the grid closes, so keyboard and screen reader users are not stranded.
    */
   setFocusedCell: (cell: { rowIndex: number; colIndex: number }) => void;
   /**
-   * Allows manually opening the popover of the specified cell in the grid.
+   * Opens the expansion popover of a cell by `rowIndex` (index in your data, the grid changes page if needed) and `colIndex`. Only works for expandable cells. Throws if the cell does not exist.
    */
   openCellPopover: (cell: { rowIndex: number; colIndex: number }) => void;
   /**
@@ -447,11 +433,11 @@ export interface EuiDataGridRefProps {
    */
   closeCellPopover: () => void;
   /**
-   * Scrolls to a specified top and left offset.
+   * Scrolls the grid body to the given `scrollTop` and `scrollLeft` offsets, in pixels.
    */
   scrollTo?: ImperativeGridApi['scrollTo'];
   /**
-   * Scrolls to a specified rowIndex.
+   * Scrolls the grid body so the cell at `rowIndex` and/or `columnIndex` is visible, positioned by `align`. Indexes are not mapped for sorting or pagination, unlike `setFocusedCell`.
    */
   scrollToItem?: ImperativeGridApi['scrollToItem'];
 }
@@ -511,12 +497,8 @@ export interface EuiDataGridBodyProps {
 
 export interface EuiDataGridCustomBodyProps {
   /**
-   * When taking control of data grid rendering, the underlying `EuiDataGridCell`
-   * is passed as a prop for usage. You **must** pass in a valid `colIndex`
-   * and `visibleRowIndex` to this cell component.
-   *
-   * You may also pass in any other optional cell prop overrides
-   * that `EuiDataGridCell` accepts, such as `isExpandable` or `renderCellValue`.
+   * The grid's own cell component, to render each cell in your custom body. You must pass a valid `colIndex` and `visibleRowIndex`,
+   * and may pass other `EuiDataGridCell` props such as `isExpandable` or `renderCellValue`.
    */
   Cell: JSXElementConstructor<
     {
@@ -530,10 +512,7 @@ export interface EuiDataGridCustomBodyProps {
    */
   visibleColumns: EuiDataGridColumn[];
   /**
-   * The currently visible rows are passed to your data grid renderer so that your
-   * custom grid can automatically adjust to sorting and pagination.
-   *
-   * You will need  to manually slice your data with `startRow` and `endRow` in order to simulate pagination.
+   * The rows visible on the current page. Slice your data with `startRow` and `endRow` to render only the current page.
    */
   visibleRowData: {
     startRow: number;
@@ -551,12 +530,12 @@ export interface EuiDataGridCustomBodyProps {
    */
   gridWidth: number;
   /**
-   * Header row component to render by custom renderer
-   * */
+   * The header row to render in your custom body, or `null` when `headerVisibility` is `false`.
+   */
   headerRow: JSX.Element | null;
   /**
-   * Footer row component to render by custom renderer
-   * */
+   * The footer row to render in your custom body, or `null` when `renderFooterCellValue` is not set.
+   */
   footerRow: JSX.Element | null;
 }
 
@@ -633,8 +612,7 @@ export interface EuiDataGridCellPopoverElementProps
    */
   cellContentsElement: HTMLDivElement;
   /**
-   * An `EuiPopoverFooter` containing all column `cellActions` (as `EuiEmptyButton`s).
-   * Use `{cellActions}` to render the default cell action buttons, or leave it out to hide cell actions/render your own.
+   * An `EuiPopoverFooter` with the column's `cellActions` as `EuiButtonEmpty` buttons. Render `{cellActions}` to keep them, or leave it out to hide them or render your own.
    */
   cellActions: ReactNode;
   /**
@@ -706,7 +684,7 @@ export interface EuiDataGridControlColumn {
    */
   id: string;
   /**
-   * Width of the column, users are unable to change this
+   * Width of the column in pixels. Users cannot resize it.
    */
   width: number;
   /**
@@ -718,11 +696,11 @@ export interface EuiDataGridControlColumn {
    */
   headerCellProps?: HTMLAttributes<HTMLDivElement>;
   /**
-   * Component to render for each row in the column
+   * Renders the cell of each row in this column. Called like `renderCellValue`, with {@link EuiDataGridCellValueElementProps}.
    */
   rowCellRender: EuiDataGridCellProps['renderCellValue'];
   /**
-   * Component to render in the optional column footer
+   * Renders this column's cell in the footer row, with {@link EuiDataGridCellValueElementProps}. Only rendered when `renderFooterCellValue` is set.
    */
   footerCellRender?: EuiDataGridCellProps['renderCellValue'];
   /**
@@ -736,27 +714,24 @@ export const emptyControlColumns: EuiDataGridControlColumn[] = [];
 
 export interface EuiDataGridColumn {
   /**
-   * The unique identifier for this column
+   * The unique identifier for this column. Used by `columnVisibility` and `sorting`, and as the header text when no `display` or `displayAsText` is set.
    */
   id: string;
   /**
-   * A `ReactNode` used when rendering the column header. When providing complicated content, please make sure to utilize CSS to respect truncation as space allows. Check the docs example.
+   * Content of the column header. Falls back to `displayAsText`, then `id`. Use CSS to truncate complex content, and also set `displayAsText` for an accessible label.
    */
   display?: ReactNode;
   /**
-   * Display name as text for the column.
-   * This can be used to display a readable column name in column hiding/sorting, where `display` won't be used.
-   * This will also be used as a `title` attribute that will display on mouseover (useful if the display text is being truncated by the column width).
-   * If not passed, `id` will be shown as the column name.
-   * Passing this together with `display` is useful to ensure an accessible label is added to the column.
+   * Plain-text column name, shown in the column selector and sort controls, and used as the header `title` and accessible label. Falls back to `id`.
+   * Also used as the header content when `display` is not set.
    */
   displayAsText?: string;
   /**
-   * Optional props to pass to the column header cell
+   * Props spread onto this column's header cell element, such as `className` or `data-test-subj`.
    */
   displayHeaderCellProps?: HTMLAttributes<HTMLDivElement>;
   /**
-   * Initial width (in pixels) of the column
+   * Initial width of the column in pixels. Columns without one share the remaining grid width, with a minimum of 100px each.
    */
   initialWidth?: number;
   /**
@@ -768,11 +743,11 @@ export interface EuiDataGridColumn {
    */
   isResizable?: boolean;
   /**
-   * Whether this column is sortable
+   * When `false`, the column cannot be added in the toolbar sort control and its header sort actions are disabled. Overrides the schema's `isSortable`.
    */
   isSortable?: boolean;
   /**
-   * Default sort direction of the column
+   * Direction used when the user adds this column to the sort in the toolbar. Falls back to the schema's `defaultSortDirection`, then `asc`.
    */
   defaultSortDirection?: 'asc' | 'desc';
   /**
@@ -782,11 +757,12 @@ export interface EuiDataGridColumn {
    */
   schema?: string;
   /**
-   * Configuration of column actions. Set to false to disable or use {@link EuiDataGridColumnActions} to configure the actions displayed in the header cell of the column.
+   * Configures the actions menu of the column header. Set to `false` to remove it, or use {@link EuiDataGridColumnActions} to hide, customize or add actions.
    */
   actions?: false | EuiDataGridColumnActions;
   /**
-   * Additional actions displayed as icon on hover / focus, and in the expanded view of the cell containing the value
+   * Action components shown as icon buttons when a cell is hovered or focused, and as buttons in the cell popover. Each receives {@link EuiDataGridColumnCellActionProps}.
+   * A column with cell actions always has expandable cells.
    */
   cellActions?: EuiDataGridColumnCellAction[];
   /**
@@ -802,27 +778,27 @@ export type EuiDataGridColumnCellAction =
 
 export interface EuiDataGridColumnActions {
   /**
-   * Show/hide/configure the action to hide a column, provided EuiListGroupItemProps are merged
+   * Shows or hides the "Hide column" action. Pass `EuiListGroupItemProps` to customize it, which are merged with the default action.
    */
   showHide?: boolean | EuiListGroupItemProps;
   /**
-   * Show/hide/configure the action that switches the actual column with the column to the left side, provided EuiListGroupItemProps are merged
+   * Shows or hides the "Move left" action, which is disabled on the first column. Pass `EuiListGroupItemProps` to customize it, which are merged with the default action.
    */
   showMoveLeft?: boolean | EuiListGroupItemProps;
   /**
-   * Show/hide/configure the action that switches the actual column with the column to the right side, provided EuiListGroupItemProps are merged
+   * Shows or hides the "Move right" action. Pass `EuiListGroupItemProps` to customize it, which are merged with the default action.
    */
   showMoveRight?: boolean | EuiListGroupItemProps;
   /**
-   * Show/hide/configure the action to sort ascending by the actual column, provided EuiListGroupItemProps are merged
+   * Shows or hides the ascending sort action. Needs the `sorting` prop and is disabled when the column's `isSortable` is `false`. Pass `EuiListGroupItemProps` to customize it.
    */
   showSortAsc?: boolean | EuiListGroupItemProps;
   /**
-   * Show/hide/configure the action to sort descending by the actual column, provided EuiListGroupItemProps are merged
+   * Shows or hides the descending sort action. Needs the `sorting` prop and is disabled when the column's `isSortable` is `false`. Pass `EuiListGroupItemProps` to customize it.
    */
   showSortDesc?: boolean | EuiListGroupItemProps;
   /**
-   * Append additional actions
+   * Extra actions added after the default ones, as `EuiListGroupItemProps` objects. Clicking one also closes the actions popover.
    */
   additional?: EuiListGroupItemProps[];
 }
@@ -841,13 +817,8 @@ export interface EuiDataGridColumnCellActionProps {
    */
   columnId: string;
   /**
-   * React component representing the action displayed in the cell.
-   *
-   * On cell hover/focus, an EuiButtonIcon will be displayed that cannot
-   * have its size or color customized, only its icon.
-   *
-   * On cell expand, an EuiButtonEmpty will be displayed in the cell popover
-   * that can have any sizing, color, or text.
+   * The button component to render the action with. On cell hover or focus it is an `EuiButtonIcon` whose size and color are fixed, so only its icon can change.
+   * In the cell popover it is an `EuiButtonEmpty` that accepts any size, color or text.
    */
   Component: typeof EuiButtonEmpty | typeof EuiButtonIcon;
   /**
@@ -862,7 +833,7 @@ export interface EuiDataGridColumnVisibility {
    */
   visibleColumns: string[];
   /**
-   * A callback for when a column's visibility or order is modified by the user.
+   * Called with the new array of visible column ids when the user hides, shows or reorders columns. Update `visibleColumns` with it.
    */
   setVisibleColumns: (visibleColumns: string[]) => void;
 
@@ -923,7 +894,7 @@ export interface EuiDataGridStyle {
    */
   rowHover?: EuiDataGridStyleRowHover;
   /**
-   * Optionally pass custom classes to highlight or customize certain rows
+   * Maps a row index to space-separated class names added to that row, to highlight or style specific rows.
    */
   rowClasses?: { [rowIndex: number]: string };
   /**
@@ -962,16 +933,27 @@ export interface EuiDataGridToolBarVisibilityDisplaySelectorOptions {
    */
   additionalDisplaySettings?: ReactNode;
   /**
-   * Allows completely custom rendering of the display selector popover via render prop.
-   * Passes back the default controls as arguments for optional rendering.
+   * Replaces the content of the display selector popover. Called with the default controls as an object, and must return the content to render.
    */
   customRender?: EuiDataGridDisplaySelectorCustomRender;
 }
 
 export type EuiDataGridDisplaySelectorCustomRenderProps = {
+  /**
+   * The density control (font size and cell padding), or `null` when `allowDensity` is `false`.
+   */
   densityControl: ReactNode;
+  /**
+   * The row height control, or `null` when `allowRowHeight` is `false`.
+   */
   rowHeightControl: ReactNode;
+  /**
+   * The content passed as `additionalDisplaySettings`, or `null` when none was set.
+   */
   additionalDisplaySettings: ReactNode;
+  /**
+   * The reset button, or `null` when `allowResetButton` is `false` or no display setting has changed.
+   */
   resetButton: ReactNode;
 };
 
@@ -981,7 +963,7 @@ export type EuiDataGridDisplaySelectorCustomRender = (
 
 export interface EuiDataGridToolBarVisibilityOptions {
   /**
-   * Allows the ability for the user to hide fields and sort columns, boolean or a {@link EuiDataGridToolBarVisibilityColumnSelectorOptions}
+   * Shows the column selector, where users hide, show and reorder columns. A boolean or a {@link EuiDataGridToolBarVisibilityColumnSelectorOptions} object.
    * @default true
    */
   showColumnSelector?:
@@ -996,7 +978,7 @@ export interface EuiDataGridToolBarVisibilityOptions {
     | boolean
     | EuiDataGridToolBarVisibilityDisplaySelectorOptions;
   /**
-   * Allows the ability for the user to sort rows based upon column values
+   * Shows the toolbar control for sorting rows by column values. Only available when the `sorting` prop is set.
    * @default true
    */
   showSortSelector?: boolean;
@@ -1052,8 +1034,7 @@ export interface EuiDataGridPaginationProps {
    */
   pageIndex: number;
   /**
-   * How many rows should initially be shown per page.
-   * Pass `0` to display the selected "Show all" option and hide the pagination.
+   * How many rows to show per page. Pass `0` to show all rows and hide the page buttons.
    *
    * @default 10
    */
@@ -1067,11 +1048,11 @@ export interface EuiDataGridPaginationProps {
    */
   pageSizeOptions?: number[];
   /**
-   * A callback for when the user changes the page size selection
+   * Called with the new page size when the user picks one from the "Rows per page" menu. Update `pageSize` with it.
    */
   onChangeItemsPerPage: (itemsPerPage: number) => void;
   /**
-   * A callback for when the current page index changes
+   * Called with the new zero-based page index when the user navigates to another page. Update `pageIndex` with it.
    */
   onChangePage: (pageIndex: number) => void;
 }
@@ -1083,7 +1064,7 @@ export interface EuiDataGridColumnSortingConfig {
 
 export interface EuiDataGridSorting {
   /**
-   * A function that receives updated column sort details in response to user interactions in the toolbar controls
+   * Called with the full updated array of sorted columns when the user changes the sort in the toolbar or column header actions. Update `columns` with it.
    */
   onSort: (columns: EuiDataGridColumnSortingConfig[]) => void;
   /**
@@ -1094,19 +1075,12 @@ export interface EuiDataGridSorting {
 
 export interface EuiDataGridInMemory {
   /**
-    Given the data flow Sorting->Pagination:
-    Each step can be performed by service calls or in-memory by the grid.
-    However, we cannot allow any service calls after an in-memory operation.
-    E.g. if Pagination requires a service call the grid cannot perform
-    in-memory Sorting. This means a single value representing the
-    service / in-memory boundary can be used. Thus there are four states for in-memory's level:
-    * "enhancements" - no in-memory operations, but use the available data to enhance the grid
-    * "pagination" - only pagination is performed in-memory
-    * "sorting" - sorting & pagination is performed in-memory
- */
+   * How much the grid handles in memory. `enhancements` only detects schemas from the rendered page, `pagination` detects them from all rows,
+   * and `sorting` also sorts all rows by their rendered text. Server-side pagination rules out in-memory sorting.
+   */
   level: 'enhancements' | 'pagination' | 'sorting';
   /**
-   * An array of column ids for the in-memory processing to skip
+   * Ids of columns excluded from in-memory processing: their cells are not rendered for schema detection or sorting.
    */
   skipColumns?: string[];
 }
@@ -1133,26 +1107,21 @@ export type EuiDataGridRowHeightOption =
 
 export interface EuiDataGridRowHeightsOptions {
   /**
-   * Defines the default size for all rows. It can be line count or just height.
+   * Default height of all rows: a number of pixels, `'auto'` to fit the content, or an object with a `lineCount` or a `height`. Rows fit a single line when unset.
    */
   defaultHeight?: EuiDataGridRowHeightOption;
   /**
-   * Feature flag for custom `lineCount` behavior, where `lineCount` acts like a
-   * *max* number of lines (instead of a set number of lines for all rows).
-   *
-   * This functionality is in beta and has performance implications;
-   * we do not yet fully recommend/support it for heavy production usage.
+   * Beta. Makes `lineCount` a maximum: rows fit their content up to that many lines, instead of all being `lineCount` lines tall.
+   * It has performance implications, so avoid it for heavy production usage.
    */
   autoBelowLineCount?: boolean;
   /**
-   * Defines the height for a specific row. It can be line count or just height.
-   *
-   * When using row height overrides, we strongly setting the `showDisplaySelector: allowRowHeight`
-   * toolbar control to `false` in {@link EuiDataGridToolBarVisibilityOptions}
+   * Overrides the height of individual rows, keyed by row index, using the same values as `defaultHeight`.
+   * Set `showDisplaySelector.allowRowHeight` to `false` in {@link EuiDataGridToolBarVisibilityOptions} when using it, because the display selector clears all row overrides.
    */
   rowHeights?: Record<number, EuiDataGridRowHeightOption>;
   /**
-   * Defines a global lineHeight style to apply to all cells
+   * Sets the CSS `line-height` of all cells, for example `'1.5'`.
    */
   lineHeight?: string;
   /**

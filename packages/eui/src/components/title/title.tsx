@@ -25,13 +25,31 @@ export type EuiTitleProps = CommonProps & {
    * ReactElement to render as this component's content
    */
   children: ReactElement<any>;
+  /**
+   * Sets the font size and line height of the title. It does not change the heading level.
+   */
   size?: EuiTitleSize;
+  /**
+   * Transforms the text of the title to uppercase.
+   */
   textTransform?: EuiTitleTextTransform;
+  /**
+   * Adds an `id` to the child element, for example to reference it with `aria-labelledby`.
+   */
   id?: string;
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/title/|EuiTitle documentation}
+ * Applies title styles to its single child element. It does not render a heading itself.
+ *
+ * @example
+ * ```tsx
+ * <EuiTitle>
+ *   <h2>Lorem ipsum dolor sit</h2>
+ * </EuiTitle>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/title/|EuiTitle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/title.md|EuiTitle documentation as Markdown, for agents}
  */
 export const EuiTitle: FunctionComponent<EuiTitleProps> = ({
   size = 'm',

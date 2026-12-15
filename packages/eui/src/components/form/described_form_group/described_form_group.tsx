@@ -35,49 +35,57 @@ export type EuiDescribedFormGroupProps = CommonProps &
      */
     children?: ReactNode;
     /**
-     * Passed to `EuiFlexGroup`.
+     * Space between the description column and the fields column, using the `EuiFlexGroup` gutter sizes.
      * @default l
      */
     gutterSize?: EuiFlexGroupGutterSize;
     /**
-     * Expand to fill 100% of the parent.
-     * Defaults to `fullWidth` prop of `<EuiForm>`.
-     * Default max-width is 800px.
+     * Fills 100% of the parent. Otherwise the group is limited to twice the form max width. Falls back to the `fullWidth` of `EuiForm`.
      * @default false
      */
     fullWidth?: boolean;
     /**
-     * Width ratio of description column compared to field column.
-     * Can be used in conjunction with `fullWidth` and
-     * may require `fullWidth` to be applied to child elements.
+     * Width of the description column relative to the fields column: `half` is 1:1, `third` is 1:2 and `quarter` is 1:3.
+     * Child fields may need `fullWidth` to fill their column.
      * @default half
      */
     ratio?: 'half' | 'third' | 'quarter';
     /**
-     * For better accessibility, it's recommended to use an HTML heading.
+     * Title element, styled by `EuiTitle`. Use an HTML heading. It also labels the group, unless `aria-label` or `aria-labelledby` is set.
      */
     title: EuiTitleProps['children'];
     /**
-     * Adjust the visual `size` of the EuiTitle that wraps `title`.
+     * Visual size of the title, passed as `size` to the `EuiTitle` that wraps `title`.
      * @default xs
      */
     titleSize?: EuiTitleSize;
     /**
-     * Added as a child of `EuiText`.
+     * Subdued text shown below the title. A string is wrapped in a paragraph.
      */
     description?: ReactNode;
     /**
-     * For customizing the description container. Extended from `EuiFlexItem`.
+     * Props passed to the `EuiFlexItem` that holds the title and description.
      */
     descriptionFlexItemProps?: PropsOf<typeof EuiFlexItem>;
     /**
-     * For customizing the field container. Extended from `EuiFlexItem`.
+     * Props passed to the `EuiFlexItem` that holds the fields. Its `grow` overrides the one set by `ratio`.
      */
     fieldFlexItemProps?: PropsOf<typeof EuiFlexItem>;
   };
 
 /**
+ * A form group with a title and description on one side and related `EuiFormRow`s on the other.
+ *
+ * @example
+ * ```tsx
+ * <EuiDescribedFormGroup description="Descriptions are wrapped in a small, subdued EuiTextBlock." title={<h2>Form group title</h2>}>
+ *   <EuiFormRow label="Text field">
+ *     <EuiFieldText name="first" />
+ *   </EuiFormRow>
+ * </EuiDescribedFormGroup>
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/described-form-group/|EuiDescribedFormGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/described-form-group.md|EuiDescribedFormGroup documentation as Markdown, for agents}
  */
 export const EuiDescribedFormGroup: FunctionComponent<
   EuiDescribedFormGroupProps

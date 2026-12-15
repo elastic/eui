@@ -30,10 +30,25 @@ import { euiFieldSearchStyles } from './field_search.styles';
 export interface EuiFieldSearchProps
   extends CommonProps,
     InputHTMLAttributes<HTMLInputElement> {
+  /**
+   * Sets the `name` attribute of the input.
+   */
   name?: string;
+  /**
+   * Sets the `id` attribute of the input, for example to link it to a label.
+   */
   id?: string;
+  /**
+   * Text shown in the input while it is empty.
+   */
   placeholder?: string;
+  /**
+   * Makes the input controlled. Without a string value, the field keeps its own value.
+   */
   value?: string;
+  /**
+   * Shows the invalid state with an alert icon and sets `aria-invalid` on the input.
+   */
   isInvalid?: boolean;
   /**
    * Expand to fill 100% of the parent.
@@ -41,24 +56,28 @@ export interface EuiFieldSearchProps
    * @default false
    */
   fullWidth?: boolean;
+  /**
+   * Shows a loading spinner inside the input, for example while search results load.
+   */
   isLoading?: boolean;
   /**
-   * Called when the user presses [Enter] OR on change if the incremental prop is `true`.
-   * If you don't need the on[Enter] functionality, prefer using onChange
+   * Called with the input value when the user presses Enter, or on every change when `incremental` is `true`. Use `onChange` if you do not need the Enter behavior.
    */
   onSearch?: (value: string) => void;
   /**
-   * When `true` the search will be executed (that is, the `onSearch` will be called) as the
-   * user types.
+   * Calls `onSearch` as the user types, and when the field is cleared, instead of only on Enter.
    */
   incremental?: boolean;
   /**
-   * when `true` creates a shorter height input
+   * Shortens the input to match other `compressed` form controls.
    */
   compressed?: boolean;
+  /**
+   * Called with the input element when it mounts, and with `null` when it unmounts.
+   */
   inputRef?: (node: HTMLInputElement | null) => void;
   /**
-   * Shows a button that quickly clears any input
+   * Shows a button that clears the input. It only appears when the input has a value and is not `readOnly` or `disabled`.
    */
   isClearable?: boolean;
   /**
@@ -303,7 +322,14 @@ export class EuiFieldSearchClass extends Component<
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/search-and-filter/search/|EuiFieldSearch documentation}
+ * Text input for search queries with a magnifier icon and an optional clear button.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldSearch />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/field-search/|EuiFieldSearch documentation}
+ * @see {@link https://eui.elastic.co/docs/components/field-search.md|EuiFieldSearch documentation as Markdown, for agents}
  */
 export const EuiFieldSearch =
   withEuiStylesMemoizer<EuiFieldSearchProps>(EuiFieldSearchClass);

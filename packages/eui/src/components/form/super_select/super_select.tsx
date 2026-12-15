@@ -48,7 +48,9 @@ const useMountEffect =
   typeof document === 'undefined' ? useEffect : useLayoutEffect;
 
 export interface EuiSuperSelectRef {
+  /** Opens the options list and focuses the selected option, or the first enabled one. */
   openPopover: () => void;
+  /** Closes the options list and returns focus to the control button. */
   closePopover: () => void;
 }
 
@@ -58,13 +60,13 @@ export type EuiSuperSelectProps<T = string> = CommonProps &
     'onChange' | 'onClick' | 'onFocus' | 'onBlur' | 'options' | 'value'
   > & {
     /**
-     * Pass an array of options that must at least include:
-     * `value`: storing unique value of item,
-     * `inputDisplay`: what shows inside the form input when selected
-     * `dropdownDisplay` (optional): what shows for the item in the dropdown
+     * Options to choose from. Each needs a unique `value` and an `inputDisplay` shown in the control when selected. `dropdownDisplay` overrides what the option shows in the list.
      */
     options: Array<EuiSuperSelectOption<T>>;
 
+    /**
+     * The `value` of the currently selected option. The component is controlled, so update it in `onChange`.
+     */
     valueOfSelected?: NonNullable<T>;
 
     /**
@@ -73,30 +75,30 @@ export type EuiSuperSelectProps<T = string> = CommonProps &
     placeholder?: ReactNode;
 
     /**
-     * Classes for the context menu item
+     * Adds a class to every option in the dropdown list.
      */
     itemClassName?: string;
 
     /**
-     * You must pass an `onChange` function to handle the update of the value
+     * Called with the `value` of the option the user picks. Use it to update `valueOfSelected`.
      */
     onChange?: (value: T) => void;
+    /**
+     * Called when the control button receives focus, and when the options list opens and focuses an option.
+     */
     onFocus?: (event?: FocusEvent) => void;
+    /**
+     * Called when the control button loses focus, and when the options list closes. The event is not passed on close.
+     */
     onBlur?: (event?: FocusEvent) => void;
 
     /**
-     * Controls whether the options are shown. Default: false
+     * Keeps the options list open while `true`, including on mount. Leave unset to let the user open and close it.
      */
     isOpen?: boolean;
 
     /**
-     * Optional props to pass to the underlying [EuiInputPopover](https://eui.elastic.co/docs/components/containers/popover/).
-     * Allows fine-grained control of the popover dropdown menu, including
-     * `repositionOnScroll` for EuiSuperSelects used within scrollable containers,
-     * and customizing popover panel styling.
-     *
-     * Does not accept a nested `popoverProps.isOpen` property - use the top level
-     * `isOpen` API instead.
+     * Props passed to the underlying `EuiInputPopover`, for example `repositionOnScroll` inside scrollable containers or panel styling. Does not accept `isOpen`, use the top level `isOpen` instead.
      */
     popoverProps?: Partial<CommonProps & Omit<EuiInputPopoverProps, 'isOpen'>>;
   };
@@ -379,6 +381,29 @@ const EuiSuperSelectInner = <T = string,>(
   );
 };
 
+/**
+ * A select-like dropdown whose options can render rich content, such as icons or descriptions. Pass a `ref` to get `openPopover` and `closePopover` methods.
+ *
+ * @example
+ * ```tsx
+ * const options = [
+ *   { value: 'option-1', inputDisplay: 'Option 1' },
+ *   { value: 'option-2', inputDisplay: 'Option 2' },
+ *   { value: 'option-3', inputDisplay: 'Option 3' },
+ * ];
+ *
+ * const [value, setValue] = useState('option-1');
+ *
+ * <EuiSuperSelect
+ *   aria-label="Choose an option"
+ *   onChange={setValue}
+ *   options={options}
+ *   valueOfSelected={value}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/super-select/|EuiSuperSelect documentation}
+ * @see {@link https://eui.elastic.co/docs/components/super-select.md|EuiSuperSelect documentation as Markdown, for agents}
+ */
 export const EuiSuperSelect = forwardRef(EuiSuperSelectInner) as (<T = string>(
   props: EuiSuperSelectProps<T> & { ref?: Ref<EuiSuperSelectRef> }
 ) => ReactElement) & { displayName?: string };

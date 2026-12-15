@@ -43,12 +43,12 @@ export interface EuiTableProps
    */
   responsiveBreakpoint?: EuiBreakpointSize | boolean;
   /**
-   * Sets the table-layout CSS property
+   * Sets the `table-layout` CSS property. `fixed` sizes columns from the first row and width props, `auto` sizes them from their content.
    * @default 'fixed'
    */
   tableLayout?: 'fixed' | 'auto';
   /**
-   * Toggle the table's background
+   * Gives the table the plain base background color. Set to `false` to let the parent background show through.
    * @default true
    */
   hasBackground?: boolean;
@@ -95,7 +95,35 @@ export interface EuiTableProps
  * and [EuiInMemoryTable]{@link EuiInMemoryTable} are not flexible enough
  * for the purposes of the job.
  *
- * @see {@link https://eui.elastic.co/docs/components/tables/custom/|EuiTable documentation}
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTable documentation as Markdown, for agents}
  */
 export const EuiTable: FunctionComponent<EuiTableProps> = (originalProps) => {
   const {

@@ -36,14 +36,29 @@ export interface _EuiInputPopoverProps
    * Alignment of the popover relative to the input
    */
   anchorPosition?: 'downLeft' | 'downRight' | 'downCenter';
+  /**
+   * Turns off the focus trap around the popover content
+   */
   disableFocusTrap?: boolean;
   /**
    * Allows automatically closing the input popover on page scroll
    */
   closeOnScroll?: boolean;
+  /**
+   * Removes the form max width from the anchor and popover so they fill their container
+   */
   fullWidth?: boolean;
+  /**
+   * The input element the popover is anchored to. The panel matches its width
+   */
   input: EuiPopoverProps['button'];
+  /**
+   * Ref to the wrapper element around the `input`
+   */
   inputRef?: EuiPopoverProps['popoverRef'];
+  /**
+   * Called with the panel width in pixels on mount and whenever the width changes
+   */
   onPanelResize?: (width: number) => void;
   /**
    * By default, **EuiInputPopovers** inherit the same width as the passed input element.
@@ -60,6 +75,30 @@ export type EuiInputPopoverProps = CommonProps &
 // Used by child components that want to know the parent popover width
 export const EuiInputPopoverWidthContext = createContext<number>(0);
 
+/**
+ * A popover attached to an input that matches the input's width, for dropdowns that keep focus in the input.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <EuiInputPopover
+ *   closePopover={() => setIsOpen(false)}
+ *   input={
+ *     <EuiFieldText
+ *       aria-label="Focus to open the popover"
+ *       placeholder="Focus me"
+ *       onFocus={() => setIsOpen(true)}
+ *     />
+ *   }
+ *   isOpen={isOpen}
+ * >
+ *   Popover content
+ * </EuiInputPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/input-popover/|EuiInputPopover documentation}
+ * @see {@link https://eui.elastic.co/docs/components/input-popover.md|EuiInputPopover documentation as Markdown, for agents}
+ */
 export const EuiInputPopover: FunctionComponent<EuiInputPopoverProps> = ({
   children,
   className,

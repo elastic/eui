@@ -20,6 +20,12 @@ export interface EuiDescriptionListDescriptionProps
   extends CommonProps,
     HTMLAttributes<HTMLElement> {}
 
+/**
+ * A description (`<dd>`) inside `EuiDescriptionList`. Styled from the list's `type`, `textStyle`, `compressed` and `align`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/description-list/|EuiDescriptionListDescription documentation}
+ * @see {@link https://eui.elastic.co/docs/components/description-list.md|EuiDescriptionListDescription documentation as Markdown, for agents}
+ */
 export const EuiDescriptionListDescription: FunctionComponent<
   EuiDescriptionListDescriptionProps
 > = ({ children, className, ...rest }) => {

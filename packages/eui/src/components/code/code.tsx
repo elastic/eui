@@ -21,7 +21,16 @@ import { euiCodeStyles } from './code.styles';
 export type EuiCodeProps = EuiCodeSharedProps;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/code/|EuiCode documentation}
+ * Inline code snippet with optional syntax highlighting. Only string children are highlighted.
+ *
+ * @example
+ * ```tsx
+ * <EuiCode language="html">
+ *   {'<div>Hello</div>'}
+ * </EuiCode>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/code/|EuiCode documentation}
+ * @see {@link https://eui.elastic.co/docs/components/code.md|EuiCode documentation as Markdown, for agents}
  */
 export const EuiCode: FunctionComponent<EuiCodeProps> = ({
   transparentBackground = false,

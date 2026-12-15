@@ -26,8 +26,7 @@ export interface EuiPageProps
     HTMLAttributes<HTMLDivElement>,
     _EuiPageRestrictWidth {
   /**
-   * Adjust the padding.
-   * When using this setting it's best to be consistent throughout all similar usages
+   * Padding around the page content. Keep it consistent across similar pages.
    */
   paddingSize?: EuiPaddingSize;
   /**
@@ -48,7 +47,18 @@ export interface EuiPageProps
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/layout/page-components/|EuiPage documentation}
+ * Outer flex container of a page, which holds the sidebar and the page body.
+ *
+ * @example
+ * ```tsx
+ * <EuiPage paddingSize="m">
+ *   <EuiPageBody>
+ *     <EuiPageSection>Page content</EuiPageSection>
+ *   </EuiPageBody>
+ * </EuiPage>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page/|EuiPage documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page.md|EuiPage documentation as Markdown, for agents}
  */
 export const EuiPage: FunctionComponent<EuiPageProps> = ({
   children,

@@ -34,19 +34,28 @@ export type BetaBadgeAlignment = (typeof ALIGNMENTS)[number];
 
 type WithButtonProps = {
   /**
-   * Will apply an onclick to the badge itself
+   * Called when the user clicks the badge. Renders the badge as a button.
    */
   onClick?: MouseEventHandler<HTMLButtonElement>;
 
   /**
-   * Aria label applied to the onClick button
+   * Accessible name for the badge when it is a button or link. Replaces the `label` for assistive technology.
    */
   onClickAriaLabel?: AriaAttributes['aria-label'];
 } & Omit<HTMLAttributes<HTMLButtonElement>, 'onClick' | 'color'>;
 
 type WithAnchorProps = {
+  /**
+   * Renders the badge as a link to this URL.
+   */
   href: string;
+  /**
+   * Where to open the link, for example `_blank`. Only applies with `href`.
+   */
   target?: string;
+  /**
+   * Link `rel` attribute. `noreferrer` is always added, and `noopener` when `target` is `_blank`. Only applies with `href`.
+   */
   rel?: string;
 } & Omit<HTMLAttributes<HTMLAnchorElement>, 'href' | 'color' | 'onClick'>;
 
@@ -80,7 +89,7 @@ type LabelAsString = {
 
 type BadgeProps = {
   /**
-   * Supply an icon type if the badge should just be an icon
+   * Shows this icon instead of the `label`, and renders the badge as a circle. The `label` is still used for the `title` and tooltip.
    */
   iconType?: IconType;
 
@@ -90,32 +99,34 @@ type BadgeProps = {
   label: ReactNode;
 
   /**
-   * Content for the tooltip
+   * Content of a tooltip shown on hover and focus. Makes a badge without `onClick` or `href` focusable.
    */
   tooltipContent?: ReactNode;
 
   /**
-   * Custom position of the tooltip
+   * Where the tooltip appears relative to the badge.
    */
   tooltipPosition?: ToolTipPositions;
 
   /**
-   * Passes onto the span wrapping the badge
+   * Props passed to the `span` that wraps the badge, or to the tooltip anchor when `tooltipContent` is set.
    */
   anchorProps?: EuiToolTipProps['anchorProps'];
 
   /**
-   * Optional title will be supplied as tooltip title or title attribute
-   * otherwise the label will be used
+   * Sets the tooltip title, or the native `title` attribute when there is no tooltip. Defaults to the `label`. Required when `label` is not a string.
    */
   title?: string;
   /**
-   * Accepts accent, subdued, hollow and warning.
+   * Sets the color of the badge.
    */
   color?: BetaBadgeColor;
+  /**
+   * Sets the size of the badge.
+   */
   size?: BetaBadgeSize;
   /**
-   * Sets the `vertical-align` CSS property
+   * Sets the `vertical-align` of the badge to align it with surrounding text (`baseline`) or its middle (`middle`).
    */
   alignment?: BetaBadgeAlignment;
 } & ExclusiveUnion<LabelAsNode, LabelAsString>;
@@ -127,6 +138,19 @@ export type EuiBetaBadgeProps = CommonProps &
   > &
   BadgeProps;
 
+/**
+ * A badge that marks a feature as not yet generally available.
+ *
+ * @example
+ * ```tsx
+ * <EuiBetaBadge
+ *   label="Beta"
+ *   tooltipContent="This functionality is still under development and not ready for production usage."
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/beta-badge/|EuiBetaBadge documentation}
+ * @see {@link https://eui.elastic.co/docs/components/beta-badge.md|EuiBetaBadge documentation as Markdown, for agents}
+ */
 export const EuiBetaBadge: FunctionComponent<EuiBetaBadgeProps> = ({
   className,
   label,

@@ -50,8 +50,14 @@ export interface EuiButtonDisplayCommonProps
   extends Omit<EuiButtonDisplayContentProps, 'disabled'>,
     EuiDisabledProps,
     CommonProps {
+  /**
+   * HTML element to render. Falls back to `button` when disabled, and to `a` when `href` is set.
+   */
   element?: 'a' | 'button' | 'span';
   children?: ReactNode;
+  /**
+   * Sets the button height, padding, font size and border radius.
+   */
   size?: EuiButtonDisplaySizes;
   /**
    * Applies the boolean state as the `aria-pressed` property to create a toggle button.
@@ -63,7 +69,7 @@ export interface EuiButtonDisplayCommonProps
    */
   fullWidth?: boolean;
   /**
-   * Override the default minimum width
+   * Sets `min-inline-size` on the button, as a CSS length or a number of pixels. `false` sets none, and `null` uses the default minimum width of the `size`.
    */
   minWidth?: CSSProperties['minWidth'] | false;
   /**
@@ -71,10 +77,16 @@ export interface EuiButtonDisplayCommonProps
    */
   isLoading?: boolean;
   /**
-   * Object of props passed to the <span/> wrapping the button's content
+   * Object of props passed to the `<span>` wrapping the button's content (icon and text).
    */
   contentProps?: CommonProps & EuiButtonDisplayContentType;
+  /**
+   * Inline styles applied to the button element.
+   */
   style?: CSSProperties;
+  /**
+   * Native `type` attribute of the button. Ignored when the element renders as a link.
+   */
   type?: ButtonHTMLAttributes<HTMLButtonElement>['type'];
 }
 

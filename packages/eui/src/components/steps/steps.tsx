@@ -18,15 +18,15 @@ export interface EuiStepsProps
   extends CommonProps,
     HTMLAttributes<HTMLDivElement> {
   /**
-   * An array of `EuiStep` objects excluding the `step` prop
+   * Steps to render, each an `EuiStep` props object without `step`. Numbers follow the array order, starting at `firstStepNumber`.
    */
   steps: EuiContainedStepProps[];
   /**
-   * The number the steps should begin from
+   * Number of the first step. Later steps count up from it.
    */
   firstStepNumber?: number;
   /**
-   * The HTML tag used for the title
+   * HTML tag that wraps each step title, for example `h2`. Pick the level that fits the page's heading order.
    */
   headingElement?: string;
   /**
@@ -64,7 +64,33 @@ function renderSteps(
 }
 
 /**
+ * A numbered list of steps that must be done in order.
+ *
+ * @example
+ * ```tsx
+ * <EuiSteps
+ *   steps={[
+ *     {
+ *       title: 'Step 1',
+ *       children: (
+ *         <EuiText>
+ *           <p>Do this first</p>
+ *         </EuiText>
+ *       ),
+ *     },
+ *     {
+ *       title: 'Step 2',
+ *       children: (
+ *         <EuiText>
+ *           <p>Then this</p>
+ *         </EuiText>
+ *       ),
+ *     },
+ *   ]}
+ * />
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/steps/|EuiSteps documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps.md|EuiSteps documentation as Markdown, for agents}
  */
 export const EuiSteps: FunctionComponent<EuiStepsProps> = ({
   className,
