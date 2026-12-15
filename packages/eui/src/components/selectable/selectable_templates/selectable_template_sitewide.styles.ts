@@ -33,6 +33,11 @@ export const euiSelectableTemplateSitewideStyles = (
       display: block;
       ${euiFontSize(euiThemeContext, 'xs')}
       color: ${euiTheme.colors.textSubdued};
+
+      /* textSubdued is below AA contrast on the selected hover background */
+      [aria-selected='true'] & {
+        color: ${euiTheme.colors.textParagraph};
+      }
     `,
 
     euiSelectableTemplateSitewide__optionMeta: css`
