@@ -46,6 +46,11 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
       ${logicalCSS('width', collapsedWidth)}
       ${logicalCSS('min-width', collapsedWidth)}
     `,
+    smallAvatars: css`
+      .euiAvatar--s {
+        font-size: ${mathWithUnits(euiTheme.size.m, (x) => x * 0.85)};
+      }
+    `,
     overlapped: css`
       /* Ring so overlapping avatars stay distinct on panel backgrounds */
       .euiAvatar {

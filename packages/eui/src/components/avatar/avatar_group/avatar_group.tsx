@@ -173,6 +173,7 @@ export const EuiAvatarGroup = forwardRef(
     );
     const cssStyles = [
       styles.euiAvatarGroup,
+      ...(size === 's' ? [styles.smallAvatars] : []),
       styles.overlapped,
       isExpandable && styles.isExpandable,
       isExpandable && !isCollapsed && styles.expandOnInteraction,
