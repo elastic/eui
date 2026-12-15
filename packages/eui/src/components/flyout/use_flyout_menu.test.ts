@@ -89,7 +89,7 @@ describe('useEuiFlyoutMenu', () => {
           flyoutMenuProps: {
             leadingActions: [
               {
-                iconType: 'documents',
+                iconType: 'document',
                 onClick: () => {},
                 'aria-label': 'View surrounding documents',
               },
@@ -207,17 +207,29 @@ describe('useEuiFlyoutMenu', () => {
   describe('ariaLabelledBy', () => {
     it('includes flyoutMenuId when menu is rendered', () => {
       const { result } = render({
-        flyoutMenuProps: { titleId: 'menu-title' },
+        flyoutMenuProps: { titleId: 'menu-title', title: 'Title' },
       });
       expect(result.current.ariaLabelledBy).toBe('menu-title');
     });
 
     it('combines flyoutMenuId with existing ariaLabelledBy', () => {
       const { result } = render({
-        flyoutMenuProps: { titleId: 'menu-title' },
+        flyoutMenuProps: { titleId: 'menu-title', title: 'Title' },
         ariaLabelledBy: 'existing-label',
       });
       expect(result.current.ariaLabelledBy).toBe('menu-title existing-label');
+    });
+
+    it('excludes flyoutMenuId when the menu renders without a title', () => {
+      const { result } = render({
+        flyoutMenuProps: {
+          titleId: 'menu-title',
+          trailingActions: [{ iconType: 'gear', 'aria-label': 'Settings' }],
+        },
+        ariaLabelledBy: 'existing-label',
+      });
+      expect(result.current.shouldRenderMenu).toBe(true);
+      expect(result.current.ariaLabelledBy).toBe('existing-label');
     });
 
     it('excludes flyoutMenuId when auto mode hides the menu', () => {

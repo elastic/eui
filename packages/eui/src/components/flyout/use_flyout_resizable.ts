@@ -16,6 +16,7 @@ import React, {
 import { keys, useLatest } from '../../services';
 import { getPosition } from '../resizable_container/helpers';
 import type { EuiFlyoutResizableProps } from './flyout_resizable';
+import { DEFAULT_RESIZABLE_MIN_WIDTH } from './const';
 
 /**
  * Clamps a resizable flyout's width between `minWidth` and the space left
@@ -63,7 +64,7 @@ type UseEuiFlyoutResizable = Pick<
  */
 export const useEuiFlyoutResizable = ({
   enabled,
-  minWidth = 0,
+  minWidth,
   maxWidth,
   siblingFlyoutWidth,
   referenceWidth,
@@ -106,6 +107,19 @@ export const useEuiFlyoutResizable = ({
     (width: number) =>
       clampFlyoutWidth(width, {
         minWidth,
+        maxWidth,
+        referenceWidth: _referenceWidth,
+        siblingWidth: siblingFlyoutWidth,
+      }),
+    [minWidth, maxWidth, siblingFlyoutWidth, _referenceWidth]
+  );
+
+  // Only user resizing has a default floor. Layout-driven clamps, such as
+  // fitting a main flyout beside its child, keep `minWidth` as given.
+  const getUserResizeWidth = useCallback(
+    (width: number) =>
+      clampFlyoutWidth(width, {
+        minWidth: minWidth ?? DEFAULT_RESIZABLE_MIN_WIDTH,
         maxWidth,
         referenceWidth: _referenceWidth,
         siblingWidth: siblingFlyoutWidth,
@@ -242,10 +256,10 @@ export const useEuiFlyoutResizable = ({
       const mouseOffset = getPosition(e, true) - initialMouseX.current;
       const changedFlyoutWidth = initialWidth.current + mouseOffset * direction;
 
-      drag.current.width = getFlyoutMinMaxWidth(changedFlyoutWidth);
+      drag.current.width = getUserResizeWidth(changedFlyoutWidth);
       setFlyoutWidth(drag.current.width);
     },
-    [getFlyoutMinMaxWidth, direction, enabled, setFlyoutWidth]
+    [getUserResizeWidth, direction, enabled, setFlyoutWidth]
   );
 
   const onMouseUp = useCallback(() => {
@@ -308,12 +322,12 @@ export const useEuiFlyoutResizable = ({
       e.preventDefault(); // Safari+VO will screen reader navigate off the button otherwise
 
       const currentWidth = flyoutWidthRef.current;
-      const newWidth = getFlyoutMinMaxWidth(currentWidth + offset);
+      const newWidth = getUserResizeWidth(currentWidth + offset);
       if (newWidth === currentWidth) return; // Already at the clamp
       setFlyoutWidth(newWidth);
       onUserResize(newWidth);
     },
-    [getFlyoutMinMaxWidth, direction, enabled, onUserResize, setFlyoutWidth]
+    [getUserResizeWidth, direction, enabled, onUserResize, setFlyoutWidth]
   );
 
   const size = useMemo(() => {
