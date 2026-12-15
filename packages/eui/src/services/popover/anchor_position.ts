@@ -36,39 +36,25 @@ const anchorPositionToPopoverPositionMap: {
 };
 
 /**
- * Maps the first anchor position to its corresponding popover position.
+ * Maps the first word of an anchor position to its popover position,
+ * e.g. "upLeft" -> "top", "downRight" -> "bottom".
  */
 export function getPopoverPositionFromAnchorPosition(
   anchorPosition: PopoverAnchorPosition
 ) {
-  // maps the anchor position to the matching popover position
-  // e.g. "upLeft" -> "top", "downRight" -> "bottom"
-
-  // extract the first positional word from anchorPosition:
-  // starts at the beginning (" ^ ") of anchorPosition and
-  // captures all of the characters (" (.*?) ") until the
-  // first capital letter (" [A-Z] ") is encountered
   const [, primaryPosition] = anchorPosition.match(/^(.*?)[A-Z]/)!;
   return anchorPositionToPopoverPositionMap[primaryPosition as AnchorPosition];
 }
 
 /**
- * Maps the second anchor position to its corresponding popover alignment.
+ * Maps the second word of an anchor position to its popover alignment,
+ * e.g. "upLeft" -> "left", "rightDown" -> "bottom".
+ * "center" has no alignment, so it returns `undefined`.
  */
 export function getPopoverAlignFromAnchorPosition(
   anchorPosition: PopoverAnchorPosition
 ) {
-  // maps the gravity to the matching popover position
-  // e.g. "upLeft" -> "left", "rightDown" -> "bottom"
-
-  // extract the second positional word from anchorPosition:
-  // starts a capture group at the first capital letter
-  // and includes everything after it
   const [, align] = anchorPosition.match(/([A-Z].*)/)!;
-
-  // this performs two tasks:
-  // 1. normalizes the align position by lowercasing it
-  // 2. `center` doesn't exist in the lookup map which converts it to `undefined` meaning no align
   return anchorPositionToPopoverPositionMap[
     align.toLowerCase() as AnchorPosition
   ];
