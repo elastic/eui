@@ -84,7 +84,10 @@ export const euiButtonDisplayStyles = (euiThemeContext: UseEuiTheme) => {
       `,
     },
     // Sizes
-    xs: css(_buttonSize('xs')),
+    xs: css`
+      ${_buttonSize('xs')}
+      ${logicalCSS('min-width', sizes.xs.height)}
+    `,
     s: css(_buttonSize('s')),
     m: css(_buttonSize('m')),
   };

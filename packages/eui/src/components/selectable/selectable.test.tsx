@@ -597,6 +597,81 @@ describe('EuiSelectable', () => {
     });
   });
 
+  describe('isInvalid prop', () => {
+    const renderSelectable = (
+      props: Partial<React.ComponentProps<typeof EuiSelectable>> = {}
+    ) =>
+      render(
+        <EuiSelectable options={options} searchable {...props}>
+          {(list, search) => (
+            <>
+              {search}
+              {list}
+            </>
+          )}
+        </EuiSelectable>
+      );
+
+    it('does not set aria-invalid by default', () => {
+      const { getByRole, getByPlaceholderText } = renderSelectable();
+
+      expect(getByPlaceholderText('Filter options')).not.toHaveAttribute(
+        'aria-invalid'
+      );
+      expect(getByRole('listbox')).not.toHaveAttribute('aria-invalid');
+    });
+
+    it('sets aria-invalid on the search input and the listbox', () => {
+      const { getByRole, getByPlaceholderText } = renderSelectable({
+        isInvalid: true,
+      });
+
+      expect(getByPlaceholderText('Filter options')).toHaveAttribute(
+        'aria-invalid',
+        'true'
+      );
+      expect(getByRole('listbox')).toHaveAttribute('aria-invalid', 'true');
+    });
+
+    it('sets aria-invalid on a non-virtualized listbox', () => {
+      const { getByRole } = renderSelectable({
+        isInvalid: true,
+        listProps: { isVirtualized: false },
+      });
+
+      expect(getByRole('listbox')).toHaveAttribute('aria-invalid', 'true');
+    });
+
+    it('updates aria-invalid on the listbox when the prop changes', () => {
+      const { getByRole, rerender } = renderSelectable();
+      expect(getByRole('listbox')).not.toHaveAttribute('aria-invalid');
+
+      rerender(
+        <EuiSelectable options={options} searchable isInvalid>
+          {(list, search) => (
+            <>
+              {search}
+              {list}
+            </>
+          )}
+        </EuiSelectable>
+      );
+      expect(getByRole('listbox')).toHaveAttribute('aria-invalid', 'true');
+
+      rerender(
+        <EuiSelectable options={options} searchable isInvalid={false}>
+          {(list, search) => (
+            <>
+              {search}
+              {list}
+            </>
+          )}
+        </EuiSelectable>
+      );
+      expect(getByRole('listbox')).not.toHaveAttribute('aria-invalid');
+    });
+  });
+
   describe('screen reader live region', () => {
     const getLiveRegionContent = (container: HTMLElement) => {
       // EuiScreenReaderLive uses two alternating divs with role="status"

@@ -384,7 +384,7 @@ export const euiButtonSizeMap = (euiThemeContext: UseEuiTheme) => {
 
   return {
     xs: {
-      minWidth: euiTheme.base * 6,
+      minWidth: euiTheme.size.l,
       height: euiTheme.size.l,
       getInsetHeight,
       padding: mathWithUnits(euiTheme.size.m, (x) => x / 2),

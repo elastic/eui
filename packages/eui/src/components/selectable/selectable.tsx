@@ -145,6 +145,12 @@ export type EuiSelectableProps<T = {}> = CommonProps &
      */
     isLoading?: boolean;
     /**
+     * Marks the selectable as invalid. Sets `aria-invalid` on the listbox and
+     * passes `isInvalid` to the search field (if `searchable`), so screen readers
+     * announce the invalid state.
+     */
+    isInvalid?: boolean;
+    /**
      * Sets the max height in pixels or pass `full` to allow
      * the whole group to fill the height of its container and
      * allows the list grow as well
@@ -580,6 +586,7 @@ export class EuiSelectable<T = {}> extends Component<
       searchProps,
       singleSelection,
       isLoading,
+      isInvalid,
       listProps,
       renderOption,
       height,
@@ -785,6 +792,7 @@ export class EuiSelectable<T = {}> extends Component<
                   : undefined
               }
               placeholder={placeholderName}
+              isInvalid={isInvalid}
               isPreFiltered={!!isPreFiltered}
               optionMatcher={optionMatcher!}
               inputRef={(node) => {
@@ -874,6 +882,7 @@ export class EuiSelectable<T = {}> extends Component<
                 searchable={searchable}
                 makeOptionId={this.makeOptionId}
                 listId={this.listId}
+                isInvalid={isInvalid}
                 {...(listHasAccessibleName
                   ? listAccessibleName
                   : searchable && { 'aria-label': placeholderName })}

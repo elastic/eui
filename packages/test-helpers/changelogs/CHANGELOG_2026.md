@@ -1,3 +1,18 @@
+## [`v2.6.0`](https://github.com/elastic/eui/releases/v124.0.0)
+
+- Added `EuiBadgeObject` with `iconButton`, `getText()`, `click()` and `clickIcon()` ([#10387](https://github.com/elastic/eui/pull/10387))
+- Added `EuiNotificationBadgeObject` with `getText()` and `getCount()` ([#10387](https://github.com/elastic/eui/pull/10387))
+- Added `EuiHealthObject` with `getText()` ([#10387](https://github.com/elastic/eui/pull/10387))
+- Added `EuiTextAreaObject` with `fill()`, `getValue()` and `clear()` ([#10386](https://github.com/elastic/eui/pull/10386))
+- Added `EuiFieldNumberObject` with `fill()`, `getValue()` and `clear()` ([#10386](https://github.com/elastic/eui/pull/10386))
+- Added `EuiFieldPasswordObject` with `fill()`, `getValue()`, `clear()`, `isMasked()` and `toggleVisibility()` ([#10386](https://github.com/elastic/eui/pull/10386))
+- Added `EuiRadioGroupObject` with `inputs`, `input(label)`, `select(label)`, `getSelected()` and `getOptions()` ([#10386](https://github.com/elastic/eui/pull/10386))
+- Added `EuiFilePickerObject` with `prompt`, `setFiles()`, `getFileNames()` and `clear()` ([#10386](https://github.com/elastic/eui/pull/10386))
+
+**Bug fixes**
+
+- Fixed `EuiSuperSelectObject.getSelectedValue()` timing out when the object is created with a `Locator` scope ([#10396](https://github.com/elastic/eui/pull/10396))
+
 ## [`v2.5.0`](https://github.com/elastic/eui/releases/v123.6.0)
 
 - Added `EuiEmptyPromptObject` with `footer`, `action()`, `getTitle()`, `getBody()`, `getActions()` and `clickAction()` ([#10290](https://github.com/elastic/eui/pull/10290))

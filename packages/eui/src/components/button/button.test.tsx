@@ -174,6 +174,16 @@ describe('EuiButton', () => {
           expect(container.firstChild).toMatchSnapshot();
         });
       });
+
+      it('compacts to size s when xs button with explicit m iconSize', () => {
+        const { container } = render(
+          <EuiButton size="xs" iconType="user" iconSize="m">
+            Content
+          </EuiButton>
+        );
+
+        expect(container.firstChild).toMatchSnapshot();
+      });
     });
 
     describe('href', () => {
