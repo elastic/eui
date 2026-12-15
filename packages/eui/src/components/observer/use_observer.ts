@@ -47,8 +47,15 @@ export const useObserver = (
     if (childNodeRef.current == null) {
       throw new Error(`${componentNameRef.current} did not receive a ref`);
     }
+    // In Strict Mode, React runs this effect's cleanup and then the effect
+    // again without calling the ref callback, so reconnect here.
+    if (observerRef.current == null) {
+      observerRef.current =
+        beginObserveRef.current(childNodeRef.current) ?? null;
+    }
     return () => {
       observerRef.current?.disconnect();
+      observerRef.current = null;
     };
   }, []);
 
