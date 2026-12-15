@@ -58,14 +58,14 @@ export const Playground: Story = {
       {
         label: 'Item One',
         id: 'item_one',
-        icon: <EuiIcon type="folder" aria-hidden={true} />,
-        iconWhenExpanded: <EuiIcon type="folderOpen" aria-hidden={true} />,
+        icon: <EuiIcon type="folder" />,
+        iconWhenExpanded: <EuiIcon type="folderOpen" />,
         isExpanded: true,
         children: [
           {
             label: 'Item A',
             id: 'item_a',
-            icon: <EuiIcon type="document" aria-hidden={true} />,
+            icon: <EuiIcon type="document" />,
           },
           {
             label: 'Item B',
@@ -149,7 +149,7 @@ const items = [
   },
 ];
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     display: 'default',
     expandByDefault: false,

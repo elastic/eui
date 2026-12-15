@@ -8,7 +8,7 @@ docs_path: code-block
 
 `EuiCodeBlock` renders multi-line code with configurable font and padding sizes.
 
-<!-- eui-story id="editors-syntax-euicodeblock--documentation" label="EuiCodeBlock" height="124" controls="fontSize,isCopyable,lineNumbers,paddingSize" -->
+<!-- eui-story id="editors-syntax-euicodeblock--basic" label="EuiCodeBlock" height="124" controls="fontSize,isCopyable,lineNumbers,paddingSize" -->
 
 ## Types
 
@@ -34,7 +34,7 @@ Set `isCopyable` to let users copy the text content of the code block.
 
 For long content, set `overflowHeight`. The block scrolls if the text exceeds that height, and users can view the code in full screen mode. The example below scrolls after 150px.
 
-<!-- eui-story id="editors-syntax-euicodeblock--documentation-scrolling" label="EuiCodeBlock scrolling" height="178" -->
+<!-- eui-story id="editors-syntax-euicodeblock--scrolling" label="EuiCodeBlock scrolling" height="178" -->
 
 ### Fill vertical space
 
@@ -54,7 +54,7 @@ Set `lineNumbers` to show line numbers. Pass an object for more options:
 
 The example below uses all three options.
 
-<!-- eui-story id="editors-syntax-euicodeblock--documentation-line-numbers" label="EuiCodeBlock line numbers" height="240" -->
+<!-- eui-story id="editors-syntax-euicodeblock--line-numbers" label="EuiCodeBlock line numbers" height="240" -->
 
 ### Code block virtualization
 

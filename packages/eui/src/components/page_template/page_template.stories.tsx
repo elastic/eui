@@ -41,7 +41,7 @@ const customHeaderContent = (
         <EuiFlexGroup>
           <EuiFlexItem grow={2}>
             <EuiFlexGroup gutterSize="m">
-              <EuiIcon type="logoKibana" size="original" aria-label="Kibana" />
+              <EuiIcon type="logoKibana" size="original" />
               <EuiTitle size="l">
                 <h1>Page Title</h1>
               </EuiTitle>
@@ -188,7 +188,7 @@ export const DarkMode: Story = {
   globals: { colorMode: 'dark' },
 };
 
-export const DocumentationSidebar: Story = {
+export const Sidebar: Story = {
   render: (_args: EuiPageTemplateProps) => (
     <EuiPageTemplate>
       <EuiPageTemplate.Sidebar>Sidebar content</EuiPageTemplate.Sidebar>
@@ -202,7 +202,7 @@ export const DocumentationSidebar: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationEmptyPrompt: Story = {
+export const EmptyPrompt: Story = {
   render: (_args: EuiPageTemplateProps) => (
     <EuiPageTemplate>
       <EuiPageTemplate.EmptyPrompt
@@ -215,7 +215,7 @@ export const DocumentationEmptyPrompt: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { restrictWidth: true },
   argTypes: {
     restrictWidth: { control: 'select', options: [true, false, 900, '75%'] },

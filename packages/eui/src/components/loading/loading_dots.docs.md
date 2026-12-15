@@ -8,7 +8,7 @@ docs_path: loading-dots
 
 `EuiLoadingDots` is a loading indicator for agent activity. The dot grid is the loading state. The Elastic logo, or `children`, is the settled state.
 
-<!-- eui-story id="display-euiloadingdots--documentation" label="EuiLoadingDots" height="68" controls="isLoading,size" -->
+<!-- eui-story id="display-euiloadingdots--basic" label="EuiLoadingDots" height="68" controls="isLoading,size" -->
 
 ## Types
 

@@ -91,7 +91,7 @@ moveStorybookControlsToCategory(IconShape, [
   'append',
 ]);
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, isInvalid: false, isLoading: false },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -110,7 +110,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationValidation: Story = {
+export const WithMinMaxStep: Story = {
   render: (_args: EuiFieldNumberProps) => (
     <EuiFieldNumber aria-label="Quantity" max={10} min={0} step={2} />
   ),

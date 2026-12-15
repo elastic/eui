@@ -105,7 +105,7 @@ export const Inline: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, textStyle: 'normal', type: 'row' },
   argTypes: {
     compressed: { control: 'boolean' },

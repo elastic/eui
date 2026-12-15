@@ -249,21 +249,20 @@ const documentationColumns: Array<EuiBasicTableColumn<DocumentationUser>> = [
   },
 ];
 
-export const Documentation: StoryObj<EuiInMemoryTableProps<DocumentationUser>> =
-  {
-    render: (_args: EuiInMemoryTableProps<DocumentationUser>) => (
-      <EuiInMemoryTable
-        tableCaption="Users"
-        items={documentationUsers}
-        columns={documentationColumns}
-        search={true}
-        sorting={true}
-        pagination={true}
-      />
-    ),
-    parameters: {
-      codeSnippet: {
-        snippet: `type User = {
+export const Basic: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: (_args: EuiInMemoryTableProps<DocumentationUser>) => (
+    <EuiInMemoryTable
+      tableCaption="Users"
+      items={documentationUsers}
+      columns={documentationColumns}
+      search={true}
+      sorting={true}
+      pagination={true}
+    />
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `type User = {
   id: number;
   firstName: string;
   lastName: string;
@@ -300,14 +299,12 @@ const columns: Array<EuiBasicTableColumn<User>> = [
   sorting={true}
   pagination={true}
 />`,
-      },
-      vrt: { skip: true },
     },
-  };
+    vrt: { skip: true },
+  },
+};
 
-export const DocumentationSelection: StoryObj<
-  EuiInMemoryTableProps<DocumentationUser>
-> = {
+export const Selection: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
   render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
     type User = {
       id: number;
@@ -345,9 +342,7 @@ export const DocumentationSelection: StoryObj<
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSearch: StoryObj<
-  EuiInMemoryTableProps<DocumentationUser>
-> = {
+export const Search: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
   render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
     type User = {
       id: number;
@@ -437,7 +432,7 @@ export const DocumentationSearch: StoryObj<
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPanelled: StoryObj<
+export const WithCustomPanel: StoryObj<
   EuiInMemoryTableProps<DocumentationUser>
 > = {
   render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
@@ -525,12 +520,8 @@ export const KitchenSink: Story = {
   },
   // Don't pass the default Storybook action listener for `onChange`,
   // or the automatic uncontrolled pagination & sorting won't work
-  render: ({
-    onChange,
-    tableCaption,
-    ...args
-  }: EuiInMemoryTableProps<User>) => (
-    <EuiInMemoryTable tableCaption={tableCaption} {...args} />
+  render: ({ onChange, ...args }: EuiInMemoryTableProps<User>) => (
+    <EuiInMemoryTable {...args} />
   ),
 };
 
@@ -564,7 +555,6 @@ const Toolbar = () => {
 
 const PanelledDemo = ({
   panelled: panelledProp,
-  tableCaption,
   ...rest
 }: EuiInMemoryTableProps<User>) => {
   const [panelled, setPanelled] = useState<boolean>(panelledProp ?? false);
@@ -598,7 +588,6 @@ const PanelledDemo = ({
       </EuiFlexGroup>
       <EuiSpacer />
       <EuiInMemoryTable
-        tableCaption={tableCaption}
         {...rest}
         panelled={panelled}
         childrenBetween={toolbarPanelVisible && <Toolbar />}

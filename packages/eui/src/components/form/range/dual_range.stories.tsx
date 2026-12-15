@@ -110,7 +110,7 @@ moveStorybookControlsToCategory(
   'Ticks'
 );
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, disabled: false, showLabels: true },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -140,7 +140,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationDraggable: Story = {
+export const Draggable: Story = {
   render: function Render(_args: EuiDualRangeProps) {
     const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
 
@@ -159,7 +159,7 @@ export const DocumentationDraggable: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInput: Story = {
+export const AccessibleInputs: Story = {
   render: function Render(_args: EuiDualRangeProps) {
     const [values, setValues] = useState<EuiDualRangeProps['value']>([20, 100]);
 

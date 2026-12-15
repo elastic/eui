@@ -20,20 +20,19 @@ import { EuiFlyout, EuiFlyoutBody } from '../../flyout';
 const meta: Meta<EuiLiveAnnouncerProps> = {
   title: 'Utilities/EuiLiveAnnouncer',
   component: EuiLiveAnnouncer,
-  argTypes: {
-    component: { control: 'radio', options: ['div', 'span'] },
-  },
   args: {
     // Component defaults
     role: 'status',
     isActive: true,
-    component: 'div',
   },
   parameters: {
     vrt: {
       // There are no visual elements to test
       skip: true,
     },
+  },
+  argTypes: {
+    component: { control: 'radio', options: ['div', 'span'] },
   },
 };
 

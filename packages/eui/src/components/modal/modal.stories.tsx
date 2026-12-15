@@ -66,7 +66,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { maxWidth: true },
   argTypes: {
     maxWidth: { control: 'select', options: [true, false, 400, 800] },
@@ -107,7 +107,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationForm: Story = {
+export const WithForm: Story = {
   render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
 

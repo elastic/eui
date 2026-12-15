@@ -55,7 +55,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { type: 'page' },
   argTypes: {
     type: { control: 'select', options: ['page', 'application'] },
@@ -74,7 +74,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationTruncation: Story = {
+export const Truncation: Story = {
   render: function Render(_args: EuiBreadcrumbsProps) {
     const breadcrumbs: EuiBreadcrumbProps[] = [
       { text: 'Animals', href: '#' },
@@ -98,7 +98,7 @@ export const DocumentationTruncation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPopover: Story = {
+export const WithPopover: Story = {
   render: function Render(_args: EuiBreadcrumbsProps) {
     const breadcrumbs: EuiBreadcrumbProps[] = [
       { text: 'Animals', href: '#' },

@@ -214,7 +214,7 @@ export const CollapsiblePanels: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { direction: 'horizontal' },
   argTypes: {
     direction: { control: 'select', options: ['horizontal', 'vertical'] },
@@ -243,7 +243,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationCollapsible: Story = {
+export const WithCollapsiblePanel: Story = {
   render: (_args: EuiResizableContainerProps) => (
     <EuiResizableContainer style={{ height: '200px' }}>
       {(EuiResizablePanel, EuiResizableButton) => (

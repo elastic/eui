@@ -48,7 +48,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiPinnableListGroupProps) => (
     <EuiPinnableListGroup
       listItems={[
@@ -61,7 +61,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPinning: Story = {
+export const Pinning: Story = {
   render: function Render() {
     const [listItems, setListItems] = useState([
       { id: '1', label: 'Dashboard', pinned: true },

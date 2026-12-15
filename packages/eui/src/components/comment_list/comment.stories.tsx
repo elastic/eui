@@ -83,7 +83,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { eventColor: 'subdued' },
   argTypes: {
     eventColor: {
@@ -117,7 +117,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationActions: Story = {
+export const WithActions: Story = {
   render: function Render(_args: EuiCommentProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 

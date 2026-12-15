@@ -8,7 +8,7 @@ docs_path: text
 
 `EuiText` is a catch-all wrapper that applies the standard typography styles and spacing to naked HTML.
 
-<!-- eui-story id="display-euitext-euitext--documentation" label="EuiText" height="140" controls="size,textAlign" -->
+<!-- eui-story id="display-euitext-euitext--basic" label="EuiText" height="140" controls="size,textAlign" -->
 
 ## Types
 

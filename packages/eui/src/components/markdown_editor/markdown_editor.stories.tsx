@@ -58,7 +58,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { height: 250 },
   argTypes: { height: { control: 'number' } },
   render: function Render({ height }: EuiMarkdownEditorProps) {
@@ -76,7 +76,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationErrors: Story = {
+export const ParseErrors: Story = {
   render: function Render() {
     const [value, setValue] = useState(
       '## Errors\n\nThe tooltip is empty and will error\n\n!{tooltip[]()}'
@@ -101,7 +101,7 @@ export const DocumentationErrors: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationReadOnly: Story = {
+export const ReadOnly: Story = {
   args: { readOnly: true },
   argTypes: { readOnly: { control: 'boolean' } },
   render: function Render({ readOnly }: EuiMarkdownEditorProps) {
@@ -120,7 +120,7 @@ export const DocumentationReadOnly: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationToolbar: Story = {
+export const CustomToolbar: Story = {
   render: function Render() {
     const [value, setValue] = useState('## Hello world!');
 

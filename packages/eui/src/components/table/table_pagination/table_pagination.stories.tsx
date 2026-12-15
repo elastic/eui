@@ -94,7 +94,7 @@ const StatefulTablePagination = () => {
   );
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiTablePaginationProps) => <StatefulTablePagination />,
   parameters: {
     codeSnippet: {

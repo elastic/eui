@@ -8,7 +8,7 @@ docs_path: tabbed-content
 
 `EuiTabbedContent` pairs tabs with their content and shows the content of the selected tab. Use it instead of [Tabs](/docs/components/tabs/) when you don't need to manage the content yourself.
 
-<!-- eui-story id="navigation-euitabbedcontent--documentation" label="EuiTabbedContent" height="88" controls="expand,size" -->
+<!-- eui-story id="navigation-euitabbedcontent--basic" label="EuiTabbedContent" height="88" controls="expand,size" -->
 
 ## Types
 
@@ -28,7 +28,7 @@ Set `initialSelectedTab` to choose the first selected tab. The component then ke
 
 Set `selectedTab` and update it in `onTabClick` to take complete control of tab selection. This helps when you want to change tabs based on user interaction with another part of the UI. The example below changes the tab from a button outside the component.
 
-<!-- eui-story id="navigation-euitabbedcontent--documentation-controlled" label="EuiTabbedContent controlled" height="144" -->
+<!-- eui-story id="navigation-euitabbedcontent--controlled" label="EuiTabbedContent controlled" height="144" -->
 
 ### Focus
 

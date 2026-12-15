@@ -72,7 +72,7 @@ const FilterButtonPopover = ({ label = 'Composers' }: { label?: string }) => {
   );
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { display: 'regular', fullWidth: false, showDividers: true },
   argTypes: {
     display: { control: 'select', options: ['regular', 'highlighted'] },

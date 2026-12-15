@@ -10,7 +10,7 @@ docs_path: date-picker
 
 At minimum, it needs the `selected` and `onChange` props.
 
-<!-- eui-story id="forms-euidatepicker--documentation" label="EuiDatePicker" height="340" controls="compressed,fullWidth,isInvalid" -->
+<!-- eui-story id="forms-euidatepicker--basic" label="EuiDatePicker" height="340" controls="compressed,fullWidth,isInvalid" -->
 
 ## Types
 
@@ -66,7 +66,7 @@ Use `utcOffset` to apply an offset to the date and time. The value is in minutes
 
 Use `inline` to show the calendar directly in the page instead of in a popover. It does not render `iconType` or `fullWidth`. If you do not need the default inline shadow, set `shadow={false}`.
 
-<!-- eui-story id="forms-euidatepicker--documentation-inline" label="EuiDatePicker inline" height="296" -->
+<!-- eui-story id="forms-euidatepicker--inline" label="EuiDatePicker inline" height="296" -->
 
 ### Custom classes
 

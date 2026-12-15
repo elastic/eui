@@ -8,7 +8,7 @@ docs_path: auto-refresh-button
 
 `EuiAutoRefreshButton` is the compact version of `EuiAutoRefresh`. It is the button appended to `EuiSuperDatePicker`. It only provides the UI. You keep the refresh counter and run the refresh yourself.
 
-<!-- eui-story id="forms-euiautorefresh-euiautorefreshbutton--documentation" label="EuiAutoRefreshButton" height="320" -->
+<!-- eui-story id="forms-euiautorefresh-euiautorefreshbutton--basic" label="EuiAutoRefreshButton" height="320" -->
 
 ## Types
 

@@ -46,7 +46,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, disabled: false },
   argTypes: {
     compressed: { control: 'boolean' },

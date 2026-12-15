@@ -103,7 +103,7 @@ export const Playground: Story = {
   },
 };
 
-export const DocumentationTabs: Story = {
+export const WithTabs: Story = {
   render: function Render() {
     return (
       <EuiPageHeader
@@ -115,7 +115,7 @@ export const DocumentationTabs: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationBreadcrumbs: Story = {
+export const WithBreadcrumbs: Story = {
   render: function Render() {
     return (
       <EuiPageHeader
@@ -141,7 +141,7 @@ export const DocumentationBreadcrumbs: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     bottomBorder: true,
     description: 'Describes the current page.',

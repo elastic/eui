@@ -8,7 +8,7 @@ docs_path: refresh-interval
 
 `EuiRefreshInterval` renders only the form inputs for a refresh interval. Use it when you need more control than `EuiAutoRefresh` or `EuiAutoRefreshButton` give.
 
-<!-- eui-story id="forms-euirefreshinterval--documentation" label="EuiRefreshInterval" height="60" -->
+<!-- eui-story id="forms-euirefreshinterval--basic" label="EuiRefreshInterval" height="60" -->
 
 ## Types
 

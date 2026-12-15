@@ -8,7 +8,7 @@ docs_path: auto-refresh
 
 `EuiAutoRefresh` is the refresh configuration used by `EuiSuperDatePicker`. It only provides the UI. You keep the refresh counter and run the refresh yourself.
 
-<!-- eui-story id="forms-euiautorefresh-euiautorefresh--documentation" label="EuiAutoRefresh" height="320" -->
+<!-- eui-story id="forms-euiautorefresh-euiautorefresh--basic" label="EuiAutoRefresh" height="320" -->
 
 ## Types
 

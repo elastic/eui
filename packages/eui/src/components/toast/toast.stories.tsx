@@ -138,7 +138,7 @@ export const WithAnimation: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     color: 'success',
     text: 'Your export has finished processing.',
@@ -155,7 +155,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationActions: Story = {
+export const ActionButtons: Story = {
   render: function Render() {
     return (
       <EuiToast
@@ -172,7 +172,7 @@ export const DocumentationActions: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationAnimation: Story = {
+export const CountdownAnimation: Story = {
   render: function Render() {
     const [animationMs, setAnimationMs] = useState<number | undefined>(
       undefined

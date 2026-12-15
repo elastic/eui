@@ -8,7 +8,7 @@ docs_path: link
 
 `EuiLink` is an anchor or button styled to sit inside a block of text. It adds link styling and keeps links accessible.
 
-<!-- eui-story id="navigation-euilink--documentation" label="EuiLink" height="44" controls="color,external" -->
+<!-- eui-story id="navigation-euilink--playground" label="EuiLink" height="44" controls="color,external" -->
 
 ## Usage
 

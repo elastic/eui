@@ -208,7 +208,7 @@ export const RestrictedDaySelect: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, fullWidth: false, isInvalid: false },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -236,7 +236,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInline: Story = {
+export const Inline: Story = {
   render: function Render(_args: EuiDatePickerProps) {
     const [selected, setSelected] = useState(moment());
 

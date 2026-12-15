@@ -8,7 +8,7 @@ docs_path: pinnable-list-group
 
 `EuiPinnableListGroup` wraps `EuiListGroup` and adds a pin action to its items.
 
-<!-- eui-story id="display-euipinnablelistgroup--documentation" label="EuiPinnableListGroup" height="92" -->
+<!-- eui-story id="display-euipinnablelistgroup--basic" label="EuiPinnableListGroup" height="92" -->
 
 ## Types
 
@@ -24,7 +24,7 @@ Your app manages `listItems` and each item's `pinned` state. The component doesn
 
 The example below keeps `pinned` in React state and updates it on each pin click.
 
-<!-- eui-story id="display-euipinnablelistgroup--documentation-pinning" label="EuiPinnableListGroup pinning" height="124" -->
+<!-- eui-story id="display-euipinnablelistgroup--pinning" label="EuiPinnableListGroup pinning" height="124" -->
 
 ### Items
 

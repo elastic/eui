@@ -10,7 +10,7 @@ docs_path: breadcrumbs
 
 Breadcrumbs are meant for lower page-level flows. For application-wide navigation, use `EuiHeaderBreadcrumbs` (see [Header](/docs/components/header/)).
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation" label="EuiBreadcrumbs" height="52" width="768" controls="type" -->
+<!-- eui-story id="navigation-euibreadcrumbs--basic" label="EuiBreadcrumbs" height="52" width="768" controls="type" -->
 
 ## Types
 
@@ -36,7 +36,7 @@ You can also force truncation on a single item by adding `truncate: true` to the
 
 The example below shows long labels truncated.
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation-truncation" label="EuiBreadcrumbs nested" height="52" width="768" -->
+<!-- eui-story id="navigation-euibreadcrumbs--truncation" label="EuiBreadcrumbs nested" height="52" width="768" -->
 
 ### Responsive
 
@@ -58,7 +58,7 @@ To close the popover from within its content, make `popoverContent` a render fun
 A breadcrumb with a popover ignores any `href` or `onClick`. Its only interaction is the popover toggle.
 :::
 
-<!-- eui-story id="navigation-euibreadcrumbs--documentation-popover" label="EuiBreadcrumbs popover nested" height="360" width="768" -->
+<!-- eui-story id="navigation-euibreadcrumbs--with-popover" label="EuiBreadcrumbs popover nested" height="360" width="768" -->
 
 ## Guidelines
 

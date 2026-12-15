@@ -8,7 +8,7 @@ docs_path: loading-logo
 
 `EuiLoadingLogo` shows a logo while very large areas load, like fullscreen pages.
 
-<!-- eui-story id="display-euiloadinglogo--documentation" label="EuiLoadingLogo" height="56" controls="logo,size" -->
+<!-- eui-story id="display-euiloadinglogo--playground" label="EuiLoadingLogo" height="47" controls="logo,size" -->
 
 ## Usage
 

@@ -91,7 +91,7 @@ export const Playground: Story = {
   },
 };
 
-export const DocumentationControlled: Story = {
+export const Controlled: Story = {
   render: function Render() {
     const controlledTabs: EuiTabbedContentTab[] = [
       {
@@ -136,7 +136,7 @@ export const DocumentationControlled: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { expand: false, size: 'm' },
   argTypes: {
     expand: { control: 'boolean' },

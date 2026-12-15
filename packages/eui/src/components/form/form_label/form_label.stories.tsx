@@ -24,6 +24,10 @@ import { EuiFormLabel, EuiFormLabelProps } from './form_label';
 const meta: Meta<EuiFormLabelProps> = {
   title: 'Forms/EuiForm/EuiFormRow/Subcomponents/EuiFormLabel',
   component: EuiFormLabel,
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
   args: {
     type: 'label',
     // set up for easier testing/QA
@@ -43,25 +47,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: { isDisabled: false, isInvalid: false },
-  argTypes: {
-    isDisabled: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-  },
-  render: ({ isDisabled, isInvalid }: EuiFormLabelProps) => (
-    <EuiFormLabel
-      htmlFor="docs-input"
-      isDisabled={isDisabled}
-      isInvalid={isInvalid}
-    >
-      Label text
-    </EuiFormLabel>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationChildLabel: Story = {
+export const ControlWithOwnLabel: Story = {
   render: function Render(_args: EuiFormLabelProps) {
     const [checked, setChecked] = useState(true);
 
@@ -79,7 +65,7 @@ export const DocumentationChildLabel: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationImplicitTitle: Story = {
+export const ImplicitTitle: Story = {
   render: function Render(_args: EuiFormLabelProps) {
     const titleId = useGeneratedHtmlId({ prefix: 'implicitTitle' });
     const titleText = 'Implicit titles';

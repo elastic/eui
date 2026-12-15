@@ -8,7 +8,7 @@ docs_path: popover
 
 `EuiPopover` hides controls or options behind a clickable element. Keep popover tasks simple and narrowly focused.
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation" label="EuiPopover" height="320" controls="anchorPosition,panelPaddingSize" -->
+<!-- eui-story id="layout-euipopover-euipopover--basic" label="EuiPopover" height="320" controls="anchorPosition,panelPaddingSize" -->
 
 ## Types
 
@@ -31,7 +31,7 @@ Your app controls visibility with `isOpen` and `closePopover`. The popover also 
 
 Popovers often need a title. Nest `EuiPopoverTitle` somewhere inside the popover content. You can also add a similarly styled `EuiPopoverFooter` for smaller captions or call to action buttons.
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation-footer" label="EuiPopover nested" height="320" -->
+<!-- eui-story id="layout-euipopover-euipopover--footer" label="EuiPopover nested" height="320" -->
 
 ### Padding sizes
 
@@ -49,7 +49,7 @@ A popover works on `position: fixed` elements. Set `repositionOnScroll` so the p
 
 Pass an element to `container` to keep the popover from overflowing it. The example uses a panel as the container.
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation-container" label="EuiPopover nested" height="160" -->
+<!-- eui-story id="layout-euipopover-euipopover--container" label="EuiPopover nested" height="160" -->
 
 ### Initial focus
 
@@ -59,13 +59,13 @@ Use `initialFocus` to focus a child element when the popover opens. It takes a s
 It can be jarring for keyboard and screen reader users to land on an element with no other context. Make sure the initial focus target makes sense on its own, or is the primary goal of the popover.
 :::
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation-initial-focus" label="EuiPopover nested" height="320" -->
+<!-- eui-story id="layout-euipopover-euipopover--initial-focus" label="EuiPopover nested" height="320" -->
 
 ### Custom outside click behavior
 
 To keep the popover from closing on outside clicks, use `focusTrapProps`. In the example, an outside click opens a confirm modal. The popover stays open if the user chooses to keep it.
 
-<!-- eui-story id="layout-euipopover-euipopover--documentation-outside-click" label="EuiPopover nested" height="320" -->
+<!-- eui-story id="layout-euipopover-euipopover--outside-click" label="EuiPopover nested" height="320" -->
 
 ### Removing the focus trap
 

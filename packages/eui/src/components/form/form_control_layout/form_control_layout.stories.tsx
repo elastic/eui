@@ -49,6 +49,7 @@ const meta: Meta<EuiFormControlLayoutProps> = {
   title: 'Forms/EuiForm/EuiFormControlLayout',
   component: EuiFormControlLayout,
   argTypes: {
+    isLoading: { control: 'boolean' },
     isDropdown: {
       control: 'radio',
       // `false` and `true` are passed through as-is, `button` is mapped
@@ -123,34 +124,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: { compressed: false, isInvalid: false, isLoading: false },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-  },
-  render: ({ compressed, isInvalid, isLoading }: EuiFormControlLayoutProps) => (
-    <EuiFormControlLayout
-      clear={{ onClick: () => {} }}
-      compressed={compressed}
-      icon="magnify"
-      isInvalid={isInvalid}
-      isLoading={isLoading}
-    >
-      <EuiFieldText
-        aria-label="Use aria labels when no actual label is in use"
-        compressed={compressed}
-        controlOnly
-        isInvalid={isInvalid}
-        type="search"
-      />
-    </EuiFormControlLayout>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationStates: Story = {
+export const States: Story = {
   render: () => {
     const field = (
       props: { type?: string; readOnly?: boolean; id?: string } = {}
@@ -795,7 +769,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: ${Number(euiTheme.levels.content) + 1};
+                            z-index: 1;
                             color: ${euiTheme.colors.textDisabled};
 
                             &:is(:hover, :active) {
@@ -860,9 +834,9 @@ export const AppendPrependAPIKitchenSink: Story = {
             id="textField-101"
             placeholder="Text field"
             prepend={[
-              <EuiIcon type="faceHappy" aria-hidden={true} />,
+              <EuiIcon type="faceHappy" />,
               'Prepended',
-              <EuiIcon type="faceSad" aria-hidden={true} />,
+              <EuiIcon type="faceSad" />,
               <EuiNotificationBadge color="subdued">1</EuiNotificationBadge>,
             ]}
           />
@@ -871,7 +845,7 @@ export const AppendPrependAPIKitchenSink: Story = {
             {...childProps}
             id="textField-102"
             placeholder="Text field"
-            prepend={<EuiIcon type="vectorSquare" aria-hidden={true} />}
+            prepend={<EuiIcon type="vectorSquare" />}
             append={
               <EuiToolTip content="content">
                 <EuiText size="s" tabIndex={0}>
@@ -894,7 +868,7 @@ export const AppendPrependAPIKitchenSink: Story = {
               >
                 <EuiFlexGroup gutterSize="s" alignItems="center">
                   Appended
-                  <EuiIcon type="faceSad" size="s" aria-hidden={true} />
+                  <EuiIcon type="faceSad" size="s" />
                   <EuiNotificationBadge color="subdued">1</EuiNotificationBadge>
                 </EuiFlexGroup>
               </EuiButtonEmpty>
@@ -956,7 +930,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                     iconSide="right"
                     onClick={() => setPopoverOpenB(!isPopoverOpenB)}
                   >
-                    <EuiIcon type="calendar" aria-label="Calendar" />
+                    <EuiIcon type="calendar" />
                   </EuiButtonEmpty>
                 }
                 closePopover={() => setPopoverOpenB(false)}
@@ -983,7 +957,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                     numActiveFilters={1}
                     onClick={() => setPopoverOpenB(!isPopoverOpenB)}
                   >
-                    <EuiIcon type="filter" aria-label="Filter" />
+                    <EuiIcon type="filter" />
                   </EuiFilterButton>
                 }
                 closePopover={() => setPopoverOpenB(false)}
@@ -1081,11 +1055,11 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: ${Number(euiTheme.levels.content) + 1};
+                            z-index: 1;
                             color: ${euiTheme.colors.textDisabled};
                           `}
                         >
-                          <EuiIcon type="dragHorizontal" aria-hidden={true} />
+                          <EuiIcon type="dragHorizontal" />
 
                           <EuiToolTip
                             content="String"

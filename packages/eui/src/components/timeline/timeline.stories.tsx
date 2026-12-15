@@ -50,7 +50,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { gutterSize: 'xl' },
   argTypes: {
     gutterSize: { control: 'select', options: GUTTER_SIZES },
@@ -81,7 +81,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSplitPanel: Story = {
+export const WithSplitPanel: Story = {
   render: function Render() {
     return (
       <EuiTimeline aria-label="Data lifecycle">

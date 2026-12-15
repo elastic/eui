@@ -12,7 +12,7 @@ docs_path: range
 Use a range only when the precise value is not important. If it matters, add the `showInput` prop or use `EuiFieldNumber` instead.
 :::
 
-<!-- eui-story id="forms-euirange--documentation" label="EuiRange" height="68" controls="compressed,disabled,showLabels" -->
+<!-- eui-story id="forms-euirange--basic" label="EuiRange" height="68" controls="compressed,disabled,showLabels" -->
 
 ## Types
 
@@ -32,7 +32,7 @@ For a lower and an upper value, use [dual range](/docs/components/dual-range/). 
 - `showValue`: shows a tooltip-style indicator of the selected value. Add `valuePrepend` and `valueAppend` to bookend the value with custom content.
 - `showRange`: shows a thickened line from the minimum value to the selected value.
 
-<!-- eui-story id="forms-euirange--documentation-value-tooltip" label="EuiRange value tooltip" height="68" -->
+<!-- eui-story id="forms-euirange--value-with-unit" label="EuiRange value tooltip" height="68" -->
 
 ### Inputs
 
@@ -44,7 +44,7 @@ Pass empty strings as `value` to let the input be blank. The handle then sits at
 
 Pass `showInput="inputWithPopover"` instead of a boolean to show only the input. When the user interacts with the input, a dropdown shows the slider.
 
-<!-- eui-story id="forms-euirange--documentation-input-popover" label="EuiRange input popover" height="320" -->
+<!-- eui-story id="forms-euirange--popover-input" label="EuiRange input popover" height="320" -->
 
 ### Tick marks
 
@@ -66,13 +66,13 @@ Pass the result of `useIsWithinBreakpoints` to `tickInterval` to show fewer tick
 
 Tick labels don't need to follow a linear scale. The example labels evenly spaced ticks with memory sizes that double, and gives each one an `accessibleLabel`.
 
-<!-- eui-story id="forms-euirange--documentation-ticks" label="EuiRange ticks" height="68" -->
+<!-- eui-story id="forms-euirange--labeled-ticks" label="EuiRange ticks" height="68" -->
 
 ### Levels
 
 `levels` shows colored indicators for intervals. Pass an array of objects with `min`, `max` and `color`. Each level must be within `min` and `max` of the range. Color is `primary`, `success`, `warning`, `danger` or any valid CSS color, such as `"#ff0000"` or `"red"`.
 
-<!-- eui-story id="forms-euirange--documentation-levels" label="EuiRange levels" height="88" -->
+<!-- eui-story id="forms-euirange--recommended-levels" label="EuiRange levels" height="88" -->
 
 ### Width and state
 

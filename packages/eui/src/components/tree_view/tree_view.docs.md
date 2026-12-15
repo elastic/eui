@@ -8,7 +8,7 @@ docs_path: tree-view
 
 `EuiTreeView` shows nested items, such as a file directory. It is not for primary navigation. Use [side nav](/docs/components/side-nav/) instead.
 
-<!-- eui-story id="navigation-euitreeview-euitreeview--documentation" label="EuiTreeView" height="156" controls="display,expandByDefault,showExpansionArrows" -->
+<!-- eui-story id="navigation-euitreeview-euitreeview--basic" label="EuiTreeView" height="156" controls="display,expandByDefault,showExpansionArrows" -->
 
 ## Usage
 

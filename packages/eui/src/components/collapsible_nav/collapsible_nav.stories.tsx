@@ -102,7 +102,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiCollapsibleNavProps) => (
     <StatefulCollapsibleNav>
       <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
@@ -454,7 +454,7 @@ const FullHeaderPatternExample = () => {
   );
 };
 
-export const DocumentationGroups: Story = {
+export const CollapsibleGroups: Story = {
   render: function Render() {
     return (
       <>
@@ -486,7 +486,7 @@ export const DocumentationGroups: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationGroupContent: Story = {
+export const GroupContent: Story = {
   render: function Render() {
     const deployments: EuiListGroupProps['listItems'] = [
       { label: 'combining-binaries', iconType: 'logoAzureMono' },

@@ -8,7 +8,7 @@ docs_path: pagination
 
 `EuiPagination` moves between pages of a custom list or table. Some components, like `EuiBasicTable`, have pagination built in.
 
-<!-- eui-story id="navigation-euipagination-euipagination--documentation" label="EuiPagination" height="60" width="768" controls="compressed,pageCount" -->
+<!-- eui-story id="navigation-euipagination-euipagination--basic" label="EuiPagination" height="60" width="768" controls="compressed,pageCount" -->
 
 ## Types
 
@@ -48,7 +48,7 @@ Set `aria-controls` to the ID of the paged content. The content is focused when 
 
 To build your own layout, combine `EuiPagination` with `EuiFlexGroup` and an `EuiPopover` with an `EuiContextMenuPanel`, for example for a "Rows per page" selector.
 
-<!-- eui-story id="navigation-euipagination-euipagination--documentation-rows-per-page" label="EuiPagination nested" height="52" -->
+<!-- eui-story id="navigation-euipagination-euipagination--rows-per-page" label="EuiPagination nested" height="52" -->
 
 For tables, `EuiTablePagination` already combines these. See [Table pagination](/docs/components/table-pagination/).
 

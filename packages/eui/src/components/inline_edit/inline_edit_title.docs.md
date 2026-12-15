@@ -8,7 +8,7 @@ docs_path: inline-edit-title
 
 `EuiInlineEditTitle` updates a title outside a form. In read mode the title shows inside a button. In edit mode it becomes a text field with save and cancel buttons.
 
-<!-- eui-story id="forms-euiinlineedittitle--documentation" label="EuiInlineEditTitle" height="68" controls="heading,isReadOnly,size,startWithEditOpen" -->
+<!-- eui-story id="forms-euiinlineedittitle--playground" label="EuiInlineEditTitle" height="68" controls="heading,isReadOnly,size,startWithEditOpen" -->
 
 ## Usage
 
@@ -38,7 +38,7 @@ Return `false` to keep the user in edit mode, where you can show validation stat
 
 The example shows an error when the title is empty, then a loading state while the value saves.
 
-<!-- eui-story id="forms-euiinlineedittitle--documentation-validation" label="EuiInlineEditTitle validation" height="68" -->
+<!-- eui-story id="forms-euiinlineedittitle--validation" label="EuiInlineEditTitle validation" height="68" -->
 
 ### Setting placeholder instructions
 

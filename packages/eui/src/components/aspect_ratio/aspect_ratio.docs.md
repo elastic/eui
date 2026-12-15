@@ -8,7 +8,7 @@ docs_path: aspect-ratio
 
 `EuiAspectRatio` responsively resizes one block-level child to a given ratio. Use it for embeds like YouTube iframes that start with a fixed size.
 
-<!-- eui-story id="display-euiaspectratio--documentation" label="EuiAspectRatio" height="340" controls="height,width" -->
+<!-- eui-story id="display-euiaspectratio--playground" label="EuiAspectRatio" height="364" controls="height,width" -->
 
 ## Usage
 

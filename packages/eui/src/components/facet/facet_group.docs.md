@@ -8,7 +8,7 @@ docs_path: facet-group
 
 `EuiFacetGroup` lays out multiple `EuiFacetButton` components.
 
-<!-- eui-story id="navigation-euifacetgroup--documentation" label="EuiFacetGroup" height="140" controls="gutterSize,layout" -->
+<!-- eui-story id="navigation-euifacetgroup--basic" label="EuiFacetGroup" height="140" controls="gutterSize,layout" -->
 
 ## Usage
 

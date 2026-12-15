@@ -8,7 +8,7 @@ docs_path: header
 
 `EuiHeader` is the top bar of an app, for global navigation. Build it from sections, logo, link, breadcrumb and button parts.
 
-<!-- eui-story id="layout-euiheader-euiheader--documentation" label="EuiHeader" height="76" width="768" controls="theme" -->
+<!-- eui-story id="layout-euiheader-euiheader--basic" label="EuiHeader" height="76" width="768" controls="theme" -->
 
 ## Types
 
@@ -54,7 +54,7 @@ Only a limited set of children shift their theme: `EuiHeaderLogo`, `EuiHeaderLin
 
 To tell users about the extra information behind a button, set `notification` on `EuiHeaderSectionItemButton`. Pass a node to render it inside an `EuiBadgeNotification`, or pass `true` for a simple dot. `notificationColor` changes the badge color.
 
-<!-- eui-story id="layout-euiheader-euiheader--documentation-notification" label="EuiHeader notification" height="76" width="768" -->
+<!-- eui-story id="layout-euiheader-euiheader--notification" label="EuiHeader notification" height="76" width="768" -->
 
 To animate the button, call `euiAnimate()` on the button's `ref`.
 
@@ -62,7 +62,7 @@ To animate the button, call `euiAnimate()` on the button's `ref`.
 
 Stack several headers to separate global navigation concerns. The example stacks a dark header on top of a default one.
 
-<!-- eui-story id="layout-euiheader-euiheader--documentation-stacked" label="EuiHeader stacked" height="124" -->
+<!-- eui-story id="layout-euiheader-euiheader--stacked" label="EuiHeader stacked" height="124" -->
 
 ## Guidelines
 

@@ -50,7 +50,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { columns: 3, gutterSize: 'l' },
   argTypes: {
     columns: { control: 'select', options: [1, 2, 3, 4] },
@@ -69,7 +69,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationResponsive: Story = {
+export const Responsive: Story = {
   render: function Render(_args: EuiFlexGridProps) {
     const isMobile = useIsWithinBreakpoints(['xs', 's']);
 

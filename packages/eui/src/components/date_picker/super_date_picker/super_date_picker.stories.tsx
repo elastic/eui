@@ -97,7 +97,7 @@ enableFunctionToggleControls(Playground, [
   'onRefreshChange',
 ]);
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, isQuickSelectOnly: false, width: 'restricted' },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -122,7 +122,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationAutoRefresh: Story = {
+export const AutoRefresh: Story = {
   render: function Render(_args: EuiSuperDatePickerProps) {
     const [start, setStart] = useState('now-15m');
     const [end, setEnd] = useState('now');

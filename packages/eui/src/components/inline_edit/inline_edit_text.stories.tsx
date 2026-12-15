@@ -28,6 +28,11 @@ export const Playground: Story = {
     defaultValue: 'Hello World!',
     inputAriaLabel: 'Edit text inline',
   },
+  argTypes: {
+    isReadOnly: { control: 'boolean' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+    startWithEditOpen: { control: 'boolean' },
+  },
 };
 
 export const EditMode: Story = {
@@ -38,30 +43,7 @@ export const EditMode: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: {
-    isReadOnly: false,
-    size: 'm',
-    startWithEditOpen: false,
-  },
-  argTypes: {
-    isReadOnly: { control: 'boolean' },
-    size: { control: 'select', options: ['xs', 's', 'm'] },
-    startWithEditOpen: { control: 'boolean' },
-  },
-  render: ({ isReadOnly, size, startWithEditOpen }: EuiInlineEditTextProps) => (
-    <EuiInlineEditText
-      defaultValue="Hello World!"
-      inputAriaLabel="Edit text inline"
-      isReadOnly={isReadOnly}
-      size={size}
-      startWithEditOpen={startWithEditOpen}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationValidation: Story = {
+export const Validation: Story = {
   render: function Render(_args: EuiInlineEditTextProps) {
     const [errors, setErrors] = useState<string[]>([]);
     const [isLoading, setIsLoading] = useState(false);
@@ -95,7 +77,7 @@ export const DocumentationValidation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationControlled: Story = {
+export const Controlled: Story = {
   render: function Render(_args: EuiInlineEditTextProps) {
     const [value, setValue] = useState('Hello World!');
 

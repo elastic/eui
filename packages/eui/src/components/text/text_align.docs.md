@@ -8,7 +8,7 @@ docs_path: text-align
 
 `EuiTextAlign` aligns individual pieces of text. To align all text in a block, use the `textAlign` prop on `EuiText`.
 
-<!-- eui-story id="display-euitext-euitextalign--documentation" label="EuiTextAlign" height="44" controls="textAlign" -->
+<!-- eui-story id="display-euitext-euitextalign--basic" label="EuiTextAlign" height="44" controls="textAlign" -->
 
 ## Usage
 

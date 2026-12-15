@@ -69,7 +69,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiIllustrationProps) => (
     <div css={css({ maxWidth: 240 })}>
       <EuiIllustration type={illustrations.dashboard} />

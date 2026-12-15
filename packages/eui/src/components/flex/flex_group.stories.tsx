@@ -56,7 +56,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { alignItems: 'center', direction: 'row', gutterSize: 'm' },
   argTypes: {
     alignItems: { control: 'select', options: ALIGN_ITEMS },

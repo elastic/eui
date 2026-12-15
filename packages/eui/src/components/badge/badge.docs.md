@@ -44,7 +44,7 @@ With both `onClick` and `iconOnClick`, `EuiBadge` avoids nested button tags by c
 
 The example below has both handlers.
 
-<!-- eui-story id="display-euibadge-euibadge--documentation-both-click-handlers" label="EuiBadge both click handlers" height="48" -->
+<!-- eui-story id="display-euibadge-euibadge--both-click-handlers" label="EuiBadge both click handlers" height="48" -->
 
 ### Badge with href
 

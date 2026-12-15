@@ -40,10 +40,7 @@ test('keeps the statements before the returned JSX and removes the indentation',
     extractSnippet(source, 'Documentation'),
     `const [selected, setSelected] = useState([]);
 
-<EuiComboBox
-  selectedOptions={selected}
-  onChange={setSelected}
-/>`
+<EuiComboBox selectedOptions={selected} onChange={setSelected} />`
   );
 });
 
@@ -128,11 +125,11 @@ test('keeps a template that the page can fill in when a control changes', () => 
   assert.deepEqual(args, { fill: true, size: 'm' });
   assert.equal(
     renderSnippetTemplate(template, { fill: false, size: 's' }),
-    '<EuiButton size="s">Save</EuiButton>'
+    '<EuiButton size="s">\n  Save\n</EuiButton>'
   );
   assert.equal(
     renderSnippetTemplate(template, { size: 'm' }),
-    '<EuiButton size="m">Save</EuiButton>'
+    '<EuiButton size="m">\n  Save\n</EuiButton>'
   );
 });
 

@@ -8,7 +8,7 @@ docs_path: page-header
 
 `EuiPageHeader` formats the top of a page. Any mix of `pageTitle`, `description`, `tabs` or `children` adjusts the layout.
 
-<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation" label="EuiPageHeader" height="125" width="768" controls="bottomBorder,description,pageTitle" -->
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--basic" label="EuiPageHeader" height="125" width="768" controls="bottomBorder,description,pageTitle" -->
 
 ## Usage
 
@@ -34,7 +34,7 @@ Pass `tabs` as an array of [`EuiTab`](/docs/components/tabs/) objects, with the 
 
 When you pass `tabs` without a `pageTitle`, `EuiPageHeader` promotes the tabs as if they were the page title. Any `description` or `children` then sit below the tabs and should describe the selected tab. The example below uses `tabs` without `pageTitle`.
 
-<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation-tabs" label="EuiPageHeader nested" height="104" -->
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--with-tabs" label="EuiPageHeader nested" height="104" -->
 
 ### Breadcrumbs in the page header
 
@@ -42,7 +42,7 @@ When you pass `tabs` without a `pageTitle`, `EuiPageHeader` promotes the tabs as
 
 A common pattern is a single breadcrumb that returns users to the listing page they came from.
 
-<!-- eui-story id="layout-euipage-euipageheader-euipageheader--documentation-breadcrumbs" label="EuiPageHeader nested" height="132" -->
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--with-breadcrumbs" label="EuiPageHeader nested" height="132" -->
 
 ### Customizing the page header
 

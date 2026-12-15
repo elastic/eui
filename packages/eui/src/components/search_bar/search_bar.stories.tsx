@@ -178,7 +178,7 @@ export const WithBoxTestSubj: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiSearchBarProps) => (
     <EuiSearchBar
       box={{ placeholder: 'Search, for example: is:active owner:dewey' }}
@@ -202,7 +202,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationValidation: Story = {
+export const WithValidation: Story = {
   render: function Render(_args: EuiSearchBarProps) {
     const [error, setError] = useState<Error | null>(null);
     const errorId = useGeneratedHtmlId();

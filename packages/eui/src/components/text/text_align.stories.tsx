@@ -49,7 +49,7 @@ export const CloneElement: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { textAlign: 'center' },
   argTypes: {
     textAlign: { control: 'select', options: ALIGNMENTS },

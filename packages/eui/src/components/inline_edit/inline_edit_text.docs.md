@@ -8,7 +8,7 @@ docs_path: inline-edit-text
 
 `EuiInlineEditText` updates a single line of text outside a form. In read mode the text shows inside a button. In edit mode it becomes a text field with save and cancel buttons.
 
-<!-- eui-story id="forms-euiinlineedittext--documentation" label="EuiInlineEditText" height="68" controls="isReadOnly,size,startWithEditOpen" -->
+<!-- eui-story id="forms-euiinlineedittext--playground" label="EuiInlineEditText" height="68" controls="isReadOnly,size,startWithEditOpen" -->
 
 ## Types
 
@@ -24,7 +24,7 @@ The component has two states. `readMode` shows the editable text inside a button
 
 To control the text value, pass `value` to continually set the text. An `onChange` callback is required to receive the user input and update `value`. An `onCancel` callback is required to reset `value` to the previous read mode text.
 
-<!-- eui-story id="forms-euiinlineedittext--documentation-controlled" label="EuiInlineEditText controlled" height="68" -->
+<!-- eui-story id="forms-euiinlineedittext--controlled" label="EuiInlineEditText controlled" height="68" -->
 
 ### Saving edited text
 
@@ -38,7 +38,7 @@ Return a boolean from `onSave` to validate the text after the user presses Save.
 
 Returning `false` keeps the user in edit mode, where you can show the validation state and messages. Returning `true` or nothing returns the user to read mode. The example validates the text on save, shows a loading state while it waits and shows errors in `formRowProps.error`.
 
-<!-- eui-story id="forms-euiinlineedittext--documentation-validation" label="EuiInlineEditText validation" height="68" -->
+<!-- eui-story id="forms-euiinlineedittext--validation" label="EuiInlineEditText validation" height="68" -->
 
 ### Placeholder instructions
 

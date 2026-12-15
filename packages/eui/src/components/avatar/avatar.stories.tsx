@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiAvatar, EuiAvatarProps, SIZES, TYPES } from './avatar';
@@ -21,6 +20,8 @@ const meta: Meta<EuiAvatarProps> = {
     color: { control: 'text' },
     iconType: { control: 'text' },
     iconColor: { control: 'text' },
+    size: { control: 'select', options: SIZES },
+    type: { control: 'select', options: TYPES },
   },
   args: {
     // Component defaults
@@ -38,16 +39,4 @@ export const Playground: Story = {
   args: {
     name: 'Hello World',
   },
-};
-
-export const Documentation: Story = {
-  args: { size: 'l', type: 'user' },
-  argTypes: {
-    size: { control: 'select', options: SIZES },
-    type: { control: 'select', options: TYPES },
-  },
-  render: ({ size, type }: EuiAvatarProps) => (
-    <EuiAvatar name="Leonardo Dude" size={size} type={type} />
-  ),
-  parameters: { vrt: { skip: true } },
 };

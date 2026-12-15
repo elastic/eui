@@ -60,7 +60,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, isDisabled: false, isInvalid: false },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -89,7 +89,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPopover: Story = {
+export const WithPopover: Story = {
   render: function Render() {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [options, setOptions] = useState<EuiSelectableOption[]>([
@@ -134,7 +134,7 @@ export const DocumentationPopover: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationContent: Story = {
+export const Content: Story = {
   render: () => (
     <EuiForm>
       <EuiFormRow label="Placeholder only">

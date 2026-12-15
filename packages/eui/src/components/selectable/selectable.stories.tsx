@@ -116,7 +116,7 @@ export const Playground: Story = {
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { isInvalid: false, isLoading: false },
   argTypes: {
     isInvalid: { control: 'boolean' },
@@ -242,7 +242,7 @@ export const WithSearchAndGroups: Story = {
       {
         label: 'Group 2',
         isGroupLabel: true,
-        prepend: <EuiIcon type="warning" aria-hidden={true} />,
+        prepend: <EuiIcon type="warning" />,
         append: (
           <EuiFlexItem css={{ alignItems: 'flex-end' }}>
             <EuiLink>append</EuiLink>
@@ -301,7 +301,7 @@ export const WithTruncation: Story = {
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
 };
 
-export const DocumentationCustomContent: Story = {
+export const WithCustomContent: Story = {
   render: function Render(_args: EuiSelectableProps) {
     const [options, setOptions] = useState<EuiSelectableOption[]>([
       { label: 'Netherlands', data: { code: 'NL' } },

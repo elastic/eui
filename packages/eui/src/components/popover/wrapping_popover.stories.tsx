@@ -154,7 +154,7 @@ const DocumentationWrappingPopover = (_args: EuiWrappingPopoverProps) => {
   );
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   parameters: {
     codeSnippet: {
       snippet: `// \`anchor\` is any existing DOM element

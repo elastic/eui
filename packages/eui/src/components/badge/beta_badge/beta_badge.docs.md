@@ -8,7 +8,7 @@ docs_path: beta-badge
 
 `EuiBetaBadge` calls out features that are not GA, usually with the label "Beta" or "Lab". Use it to set expectations about maturity, support and stability.
 
-<!-- eui-story id="display-euibetabadge--documentation" label="EuiBetaBadge" height="55" controls="color,label,size" -->
+<!-- eui-story id="display-euibetabadge--basic" label="EuiBetaBadge" height="55" controls="color,label,size" -->
 
 ## Types
 

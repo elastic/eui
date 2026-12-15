@@ -88,7 +88,7 @@ export const WithoutBackground: Story = {
   },
 };
 
-export const DocumentationSorting: Story = {
+export const Sorting: Story = {
   render: function Render() {
     const items = [
       { name: 'notes.txt', size: 12 },
@@ -133,7 +133,7 @@ export const DocumentationSorting: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, hasBackground: true },
   argTypes: {
     compressed: { control: 'boolean' },

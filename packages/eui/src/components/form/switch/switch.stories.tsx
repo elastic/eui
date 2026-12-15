@@ -58,7 +58,7 @@ const StatefulSwitch = ({ checked, onChange, ...rest }: EuiSwitchProps) => {
   return <EuiSwitch checked={_checked} onChange={handleOnChange} {...rest} />;
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, label: 'Malware protection' },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -79,7 +79,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationHiddenLabel: Story = {
+export const HiddenLabel: Story = {
   render: function Render(_args: EuiSwitchProps) {
     const [checked, setChecked] = useState(false);
 
@@ -98,7 +98,7 @@ export const DocumentationHiddenLabel: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationStateLabel: Story = {
+export const StateLabel: Story = {
   render: function Render(_args: EuiSwitchProps) {
     const [checked, setChecked] = useState(false);
     const stateId = useGeneratedHtmlId({ prefix: 'switchState' });

@@ -12,7 +12,7 @@ docs_path: side-nav
 Pass a node to `mobileTitle` to label the mobile button, or add a `heading`, which is the default title.
 :::
 
-<!-- eui-story id="navigation-euisidenav--documentation" label="EuiSideNav" height="220" width="768" controls="heading" -->
+<!-- eui-story id="navigation-euisidenav--basic" label="EuiSideNav" height="220" width="768" controls="heading" -->
 
 ## Types
 
@@ -62,7 +62,7 @@ Set `emphasize` on an item to enhance the look of that section and its nested it
 The background color of an emphasized item extends past the horizontal bounds of the component, so that it reaches the bounds of its parent. Add `overflow: hidden` to the container where it should stop.
 :::
 
-<!-- eui-story id="navigation-euisidenav--documentation-emphasis" label="EuiSideNav emphasis" height="204" width="768" -->
+<!-- eui-story id="navigation-euisidenav--with-emphasis" label="EuiSideNav emphasis" height="204" width="768" -->
 
 ## Guidelines
 

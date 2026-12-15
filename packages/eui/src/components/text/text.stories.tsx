@@ -41,7 +41,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { size: 's', textAlign: 'left' },
   argTypes: {
     size: { control: 'select', options: TEXT_SIZES },

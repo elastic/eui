@@ -10,7 +10,7 @@ docs_path: split-button
 
 This pattern is ideal when you have one primary action that users perform frequently, along with one or several related alternatives.
 
-<!-- eui-story id="navigation-euisplitbutton--documentation" label="EuiSplitButton" height="68" controls="color,fill,isLoading,size" -->
+<!-- eui-story id="navigation-euisplitbutton--basic" label="EuiSplitButton" height="68" controls="color,fill,isLoading,size" -->
 
 ## Types
 
@@ -47,7 +47,7 @@ When there is only one primary and one secondary action, pass the `onClick` hand
 
 When there are multiple secondary actions, use `popoverProps` on `EuiSplitButton.ActionSecondary` to show your own subset of secondary actions in an `EuiPopover`. The example below opens a menu from the secondary action.
 
-<!-- eui-story id="navigation-euisplitbutton--documentation-popover" label="EuiSplitButton popover nested" height="360" -->
+<!-- eui-story id="navigation-euisplitbutton--with-menu" label="EuiSplitButton popover nested" height="360" -->
 
 ## Guidelines
 

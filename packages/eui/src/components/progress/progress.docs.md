@@ -8,7 +8,7 @@ docs_path: progress
 
 `EuiProgress` shows that something is loading, or how far a task has come. It stretches to the full width of its container.
 
-<!-- eui-story id="display-euiprogress--documentation" label="EuiProgress" height="52" controls="color,size" -->
+<!-- eui-story id="display-euiprogress--basic" label="EuiProgress" height="52" controls="color,size" -->
 
 ## Types
 
@@ -16,7 +16,7 @@ docs_path: progress
 
 By default, `EuiProgress` is in an indeterminate loading state and renders as a single `div`, until you set `max` and `value`. Use it when you do not know how long the task takes.
 
-<!-- eui-story id="display-euiprogress--documentation-indeterminate" label="EuiProgress nested" height="36" -->
+<!-- eui-story id="display-euiprogress--indeterminate" label="EuiProgress nested" height="36" -->
 
 ### Determinate
 
@@ -38,7 +38,7 @@ You can also pass any valid CSS color string, like a hex value or a named color.
 
 A determinate bar works as a simple bar chart. Use `label` and `valueText` to show the data for each bar.
 
-<!-- eui-story id="display-euiprogress--documentation-chart" label="EuiProgress nested" height="104" -->
+<!-- eui-story id="display-euiprogress--chart" label="EuiProgress nested" height="104" -->
 
 `valueText={true}` adds a % sign next to the `value`. To show custom text, pass a node as `valueText` instead.
 

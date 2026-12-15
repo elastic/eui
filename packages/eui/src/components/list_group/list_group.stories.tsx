@@ -38,6 +38,10 @@ export const Playground: Story = {
       <EuiListGroupItem label="Fourth item" isDisabled />,
     ],
   },
+  argTypes: {
+    bordered: { control: 'boolean' },
+    color: { control: 'select', options: COLORS },
+  },
 };
 
 export const KitchenSink: Story = {
@@ -111,23 +115,7 @@ export const KitchenSink: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: { bordered: true, color: 'text' },
-  argTypes: {
-    bordered: { control: 'boolean' },
-    color: { control: 'select', options: COLORS },
-  },
-  render: ({ bordered, color }: EuiListGroupProps) => (
-    <EuiListGroup bordered={bordered} color={color}>
-      <EuiListGroupItem label="First item" onClick={() => {}} />
-      <EuiListGroupItem label="Active item" onClick={() => {}} isActive />
-      <EuiListGroupItem label="Disabled item" onClick={() => {}} isDisabled />
-    </EuiListGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationTruncated: Story = {
+export const TruncatedLabels: Story = {
   render: function Render() {
     return (
       <EuiListGroup maxWidth="200px" showToolTips>
@@ -142,7 +130,7 @@ export const DocumentationTruncated: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationExtraAction: Story = {
+export const ExtraAction: Story = {
   render: function Render() {
     const [favorites, setFavorites] = useState<string[]>(['maps']);
 

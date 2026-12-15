@@ -118,7 +118,7 @@ export const SingleSelection: Story = {
     showIcons: true,
     // @ts-expect-error - custom storybook-only variant of `checked` control
     checkedSingle: 'on',
-    prepend: <EuiIcon type="info" aria-hidden={true} />,
+    prepend: <EuiIcon type="info" />,
     append: <EuiBadge color="hollow">Badge</EuiBadge>,
   },
   render: function Render(args) {

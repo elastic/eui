@@ -16,6 +16,9 @@ import { EuiBadgeGroup, EuiBadgeGroupProps, GUTTER_SIZES } from './badge_group';
 const meta: Meta<EuiBadgeGroupProps> = {
   title: 'Display/EuiBadge/EuiBadgeGroup',
   component: EuiBadgeGroup,
+  argTypes: {
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
+  },
   args: {
     // Component defaults
     gutterSize: 'xs',
@@ -37,7 +40,7 @@ export const Playground: Story = {
   },
 };
 
-export const DocumentationTruncation: Story = {
+export const Truncation: Story = {
   render: (_args: EuiBadgeGroupProps) => (
     <EuiPanel color="subdued" paddingSize="s" style={{ maxWidth: 240 }}>
       <EuiBadgeGroup>
@@ -46,21 +49,6 @@ export const DocumentationTruncation: Story = {
         <EuiBadge color="success">Healthy</EuiBadge>
       </EuiBadgeGroup>
     </EuiPanel>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const Documentation: Story = {
-  args: { gutterSize: 's' },
-  argTypes: {
-    gutterSize: { control: 'select', options: GUTTER_SIZES },
-  },
-  render: ({ gutterSize }: EuiBadgeGroupProps) => (
-    <EuiBadgeGroup gutterSize={gutterSize}>
-      <EuiBadge>Production</EuiBadge>
-      <EuiBadge color="primary">Logs</EuiBadge>
-      <EuiBadge color="success">Healthy</EuiBadge>
-    </EuiBadgeGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

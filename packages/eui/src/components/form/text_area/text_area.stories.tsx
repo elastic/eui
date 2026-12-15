@@ -57,7 +57,7 @@ export const IconShape: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     compressed: false,
     isInvalid: false,

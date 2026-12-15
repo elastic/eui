@@ -8,7 +8,7 @@ docs_path: button-icon
 
 `EuiButtonIcon` is an icon-only button, for compact actions when space is limited. Use it only for common, intuitive actions with icons that are immediately understood, such as a trash can for delete.
 
-<!-- eui-story id="navigation-euibuttonicon--documentation" label="EuiButtonIcon" height="76" controls="color,display,isLoading,size" -->
+<!-- eui-story id="navigation-euibuttonicon--basic" label="EuiButtonIcon" height="76" controls="color,display,isLoading,size" -->
 
 ## Types
 

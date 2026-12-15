@@ -10,7 +10,7 @@ docs_path: basic-table
 
 At its simplest, it needs two props: `items`, an array of objects with one item per row, and `columns`, which defines the table columns and how to get the data for each cell from an item.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation" label="EuiBasicTable" height="183" width="768" -->
+<!-- eui-story id="tabular-content-euibasictable--basic" label="EuiBasicTable" height="183" width="768" -->
 
 ## Types
 
@@ -71,7 +71,7 @@ Provide `itemIdToExpandedRowMap` with the content you want to show inside an exp
 
 When you build the table manually (without `EuiBasicTable`), also set `isExpandedRow` on the row that is revealed.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation-expanded-rows" label="EuiBasicTable expanded rows" height="142" width="768" -->
+<!-- eui-story id="tabular-content-euibasictable--toggle-expanded-rows" label="EuiBasicTable expanded rows" height="142" width="768" -->
 
 ### Table row classes
 
@@ -129,7 +129,7 @@ For smaller datasets (hundreds of items or less) that don't use APIs, use [in-me
 
 The example pages and sorts a small list in `onChange`.
 
-<!-- eui-story id="tabular-content-euibasictable--documentation-pagination-and-sorting" label="EuiBasicTable paging and sorting" height="223" width="768" -->
+<!-- eui-story id="tabular-content-euibasictable--pagination-and-sorting" label="EuiBasicTable paging and sorting" height="223" width="768" -->
 
 #### Pagination
 

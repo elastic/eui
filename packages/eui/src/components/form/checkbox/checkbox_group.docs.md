@@ -8,7 +8,7 @@ docs_path: checkbox-group
 
 `EuiCheckboxGroup` generates a group of checkboxes from `options`. Use it to let users select several options from a small list.
 
-<!-- eui-story id="forms-euicheckboxgroup--documentation" label="EuiCheckboxGroup" height="132" controls="compressed,disabled" -->
+<!-- eui-story id="forms-euicheckboxgroup--basic" label="EuiCheckboxGroup" height="132" controls="compressed,disabled" -->
 
 ## Types
 

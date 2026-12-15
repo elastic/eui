@@ -8,7 +8,7 @@ docs_path: empty-prompt
 
 `EuiEmptyPrompt` builds an empty state. Use it to replace a whole page or part of a product that has no content. It also covers loading and error states.
 
-<!-- eui-story id="display-euiemptyprompt--documentation" label="EuiEmptyPrompt" height="360" controls="color,layout" -->
+<!-- eui-story id="display-euiemptyprompt--basic" label="EuiEmptyPrompt" height="360" controls="color,layout" -->
 
 ## Types
 
@@ -64,7 +64,7 @@ Use `horizontal` for long body text with several calls to action. It works best 
 
 Inside [EuiPageTemplate](/docs/components/page-template/), use the namespaced `EuiPageTemplate.EmptyPrompt` so the template decides how to show the prompt, based on the rest of the template configuration.
 
-<!-- eui-story id="display-euiemptyprompt--documentation-page-template" label="EuiEmptyPrompt page template" height="320" -->
+<!-- eui-story id="display-euiemptyprompt--inside-page-template" label="EuiEmptyPrompt page template" height="320" -->
 
 You can tie several types of empty states together in a page template for a seamless loading to empty or loading to error experience. Set a fixed height on the container to avoid jumps on the page as the state changes.
 

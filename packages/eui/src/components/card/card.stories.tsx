@@ -62,11 +62,7 @@ export const Playground: Story = {
     return (
       <EuiCard
         onClick={onClick ? action('onClick') : undefined}
-        icon={
-          icon ? (
-            <EuiIcon type="logoElastic" size="xxl" aria-hidden={true} />
-          ) : undefined
-        }
+        icon={icon ? <EuiIcon type="logoElastic" size="xxl" /> : undefined}
         selectable={
           selectable ? { onClick: selectableOnClick, isSelected } : undefined
         }
@@ -76,7 +72,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { hasBorder: false, paddingSize: 'm' },
   argTypes: {
     hasBorder: { control: 'boolean' },
@@ -95,7 +91,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationImages: Story = {
+export const WithImages: Story = {
   render: function Render() {
     return (
       <EuiFlexGroup gutterSize="l">
@@ -125,7 +121,7 @@ export const DocumentationImages: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSelectable: Story = {
+export const Selectable: Story = {
   render: function Render() {
     const [selectedId, setSelectedId] = useState('sketch');
 
@@ -165,7 +161,7 @@ export const DocumentationSelectable: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationDisplay: Story = {
+export const DisplayVariants: Story = {
   render: function Render() {
     return (
       <EuiFlexGrid columns={2}>
@@ -214,7 +210,7 @@ export const DocumentationDisplay: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationChildren: Story = {
+export const WithChildren: Story = {
   render: function Render() {
     return (
       <EuiFlexGroup gutterSize="l">

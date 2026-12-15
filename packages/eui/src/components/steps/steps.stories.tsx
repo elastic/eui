@@ -81,7 +81,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { firstStepNumber: 1, titleSize: 's' },
   argTypes: {
     firstStepNumber: { control: 'number' },
@@ -114,7 +114,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSubSteps: Story = {
+export const NestedSteps: Story = {
   render: function Render() {
     const steps = [
       {

@@ -146,7 +146,7 @@ export const AppendedTitles: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, fullWidth: false, selectionDisplay: 'palette' },
   argTypes: {
     compressed: { control: 'boolean' },

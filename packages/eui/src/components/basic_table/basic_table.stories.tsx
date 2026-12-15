@@ -258,7 +258,7 @@ export const Playground: Story = {
   render: (args: EuiBasicTableProps<User>) => <StatefulPlayground {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiBasicTableProps<User>) => (
     <EuiBasicTable
       tableCaption="Users"
@@ -304,7 +304,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationExpandedRows: Story = {
+export const ToggleExpandedRows: Story = {
   render: function Render(_args: EuiBasicTableProps<User>) {
     const [expandedRows, setExpandedRows] = useState<
       Record<number, React.ReactNode>
@@ -382,7 +382,7 @@ export const DocumentationExpandedRows: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPaginationAndSorting: Story = {
+export const PaginationAndSorting: Story = {
   render: function Render(_args: EuiBasicTableProps<User>) {
     const [pageIndex, setPageIndex] = useState(0);
     const [pageSize, setPageSize] = useState(3);
@@ -596,7 +596,7 @@ const NestedTable = ({
     ? [
         {
           name: '',
-          render: () => <EuiIcon type="warning" aria-hidden={true} />,
+          render: () => <EuiIcon type="warning" />,
           width: euiTheme.size.xl,
         },
         ...columns,
@@ -778,7 +778,6 @@ const StatefulPlayground = ({
   items,
   pagination,
   sorting,
-  tableCaption,
   ...rest
 }: EuiBasicTableProps<User>) => {
   const [_items, setItems] = useState<User[]>([]);
@@ -812,7 +811,6 @@ const StatefulPlayground = ({
       items={_items}
       pagination={pagination!}
       sorting={sorting}
-      tableCaption={tableCaption}
       {...rest}
     />
   );

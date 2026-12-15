@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
@@ -33,22 +32,9 @@ export const Playground: Story = {
     children: 'Status',
     color: 'success',
   },
-};
-hideStorybookControls(Playground, ['aria-label']);
-
-export const Documentation: Story = {
-  args: {
-    color: 'success',
-    textSize: 's',
-  },
   argTypes: {
     color: { control: 'select', options: ICON_COLORS },
     textSize: { control: 'select', options: ['xs', 's', 'm'] },
   },
-  render: ({ color, textSize }: EuiHealthProps) => (
-    <EuiHealth color={color} textSize={textSize}>
-      Healthy
-    </EuiHealth>
-  ),
-  parameters: { vrt: { skip: true } },
 };
+hideStorybookControls(Playground, ['aria-label']);

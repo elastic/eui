@@ -8,7 +8,7 @@ docs_path: color-palette-picker
 
 `EuiColorPalettePicker` lets users select a palette for data visualizations like maps and charts. It opens a popover with the palette options.
 
-<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--documentation" label="EuiColorPalettePicker" height="320" controls="compressed,fullWidth,selectionDisplay" -->
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--basic" label="EuiColorPalettePicker" height="320" controls="compressed,fullWidth,selectionDisplay" -->
 
 ## Types
 
@@ -46,7 +46,7 @@ The picker extends `EuiSuperSelect`, so like other form controls it takes `prepe
 
 Use `EuiColorPaletteDisplay` with `type="fixed"` (the default) for individual color blocks, or `type="gradient"` for colors that fade into each other. Pass either an array of colors or color stops. `size` sets the height: `xs`, `s` (the default) or `m`.
 
-<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettedisplay--documentation-types" label="EuiColorPaletteDisplay" height="220" -->
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettedisplay--types" label="EuiColorPaletteDisplay" height="220" -->
 
 ## API
 

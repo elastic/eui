@@ -92,7 +92,7 @@ export const PaletteWithStops: Story = {
   },
 };
 
-export const DocumentationTypes: Story = {
+export const Types: Story = {
   render: function Render() {
     return (
       <>

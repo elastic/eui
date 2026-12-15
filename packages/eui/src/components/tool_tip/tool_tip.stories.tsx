@@ -68,7 +68,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     content: 'Tooltip text',
     position: 'top',
@@ -82,19 +82,6 @@ export const Documentation: Story = {
       <EuiButton>Hover me</EuiButton>
     </EuiToolTip>
   ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationDisabled: Story = {
-  render: function Render() {
-    return (
-      <EuiToolTip content="Fill in all required fields to save">
-        <EuiButton hasAriaDisabled isDisabled>
-          Save
-        </EuiButton>
-      </EuiToolTip>
-    );
-  },
   parameters: { vrt: { skip: true } },
 };
 

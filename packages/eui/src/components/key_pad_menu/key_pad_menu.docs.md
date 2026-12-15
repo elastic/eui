@@ -8,7 +8,7 @@ docs_path: key-pad-menu
 
 `EuiKeyPadMenu` shows `EuiKeyPadMenuItem` components as tiles. The width is fixed, so it fits three items per row, then wraps.
 
-<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--documentation" label="EuiKeyPadMenu" height="230" -->
+<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--playground" label="EuiKeyPadMenu" height="224" -->
 
 ## Usage
 
@@ -24,7 +24,7 @@ Set `isSelected` to mark an item as selected. For a toggle button, set both `tru
 
 The example shows button items that toggle `isSelected`, a link and a disabled item.
 
-<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--documentation-items" label="EuiKeyPadMenu items" height="224" -->
+<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--items" label="EuiKeyPadMenu items" height="224" -->
 
 ### Beta item
 
@@ -32,7 +32,7 @@ If an item links to a module that is not GA (beta, lab and so on), set `betaBadg
 
 A label alone shows only its first letter in the badge, and the tooltip shows the full label. Pass `betaBadgeIconType` to replace the letter with an icon. Beta badges are not available on checkable items.
 
-<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--documentation-beta" label="EuiKeyPadMenu beta items" height="124" -->
+<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--beta-items" label="EuiKeyPadMenu beta items" height="124" -->
 
 ### Checkable items
 
@@ -44,7 +44,7 @@ For radio items, give each item the same `name` so they group correctly. To hide
 
 The example shows radio items with a visible legend.
 
-<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--documentation-checkable" label="EuiKeyPadMenu checkable" height="148" -->
+<!-- eui-story id="navigation-euikeypadmenu-euikeypadmenu--checkable-with-legend" label="EuiKeyPadMenu checkable" height="148" -->
 
 ## Guidelines
 

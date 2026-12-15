@@ -8,7 +8,7 @@ docs_path: confirm-modal
 
 `EuiConfirmModal` asks the user to confirm a decision. It is a contextual wrapper around [`EuiModal`](/docs/components/modal/) that provides helpful props for filling in common modal pieces: the title, the body and the confirm and cancel buttons.
 
-<!-- eui-story id="layout-euiconfirmmodal--documentation" label="EuiConfirmModal" height="400" controls="buttonColor,confirmButtonDisabled,isLoading" -->
+<!-- eui-story id="layout-euiconfirmmodal--basic" label="EuiConfirmModal" height="400" controls="buttonColor,confirmButtonDisabled,isLoading" -->
 
 ## Types
 
@@ -42,7 +42,7 @@ If the trigger element is removed from the DOM before the modal closes, focus wi
 
 The example below enables the confirm button after the user types `delete`.
 
-<!-- eui-story id="layout-euiconfirmmodal--documentation-type-to-confirm" label="EuiConfirmModal nested" height="400" -->
+<!-- eui-story id="layout-euiconfirmmodal--type-to-confirm" label="EuiConfirmModal nested" height="400" -->
 
 ### Other modal props
 

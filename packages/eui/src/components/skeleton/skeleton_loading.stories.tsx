@@ -23,6 +23,9 @@ import {
 const meta: Meta<EuiSkeletonLoadingProps> = {
   title: 'Display/EuiSkeletonLoading/EuiSkeletonLoading',
   component: EuiSkeletonLoading,
+  argTypes: {
+    isLoading: { control: 'boolean' },
+  },
   args: {
     isLoading: true,
     announceLoadingStatus: false,
@@ -59,25 +62,4 @@ export const Playground: Story = {
     ),
     loadedContent: <span>Content was loaded</span>,
   },
-};
-
-export const Documentation: Story = {
-  args: { isLoading: true },
-  argTypes: {
-    isLoading: { control: 'boolean' },
-  },
-  render: ({ isLoading }: EuiSkeletonLoadingProps) => (
-    <EuiSkeletonLoading
-      contentAriaLabel="Article"
-      isLoading={isLoading}
-      loadedContent={<span>Content was loaded</span>}
-      loadingContent={
-        <>
-          <EuiSkeletonTitle size="l" />
-          <EuiSkeletonText lines={3} />
-        </>
-      }
-    />
-  ),
-  parameters: { vrt: { skip: true } },
 };

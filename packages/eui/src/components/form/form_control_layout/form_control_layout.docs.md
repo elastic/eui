@@ -12,7 +12,7 @@ docs_path: form-control-layout
 
 `EuiFormControlLayout` wraps a form control and adds icons, a clear button, a loading state, and `prepend` and `append` content.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout--documentation" label="EuiFormControlLayout" height="68" controls="compressed,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout--icon-shape" label="EuiFormControlLayout" height="68" controls="isLoading" -->
 
 ## Usage
 
@@ -30,7 +30,7 @@ Set `isDropdown` to add a down arrow. Pass an object with an `onClick` to make i
 
 The example below shows the combinations: an icon, loading, clear, invalid, a colored icon with a dropdown, and attached content.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout--documentation-states" label="EuiFormControlLayout states" height="516" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout--states" label="EuiFormControlLayout states" height="516" -->
 
 ### Prepend and append
 

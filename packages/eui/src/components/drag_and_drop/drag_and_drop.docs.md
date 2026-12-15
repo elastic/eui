@@ -8,7 +8,7 @@ docs_path: drag-and-drop
 
 Use drag and drop to let users reorder or move items between areas. `EuiDragDropContext`, `EuiDroppable` and `EuiDraggable` extend [@hello-pangea/dnd](https://github.com/hello-pangea/dnd) with a compatible API and built-in styles. @hello-pangea/dnd is an actively maintained fork of [react-beautiful-dnd](https://github.com/atlassian/react-beautiful-dnd).
 
-<!-- eui-story id="display-euidragdropcontext--documentation" label="EuiDragDropContext" height="204" -->
+<!-- eui-story id="display-euidragdropcontext--reorder" label="EuiDragDropContext" height="204" -->
 
 ## Types
 
@@ -49,7 +49,7 @@ The `provided` parameter of the `children` render prop has all the data the item
 
 Use `customDragHandle="custom"` to also remove the `role` from the draggable container. Do this if the `children` element is focusable and should keep its own role.
 
-<!-- eui-story id="display-euidragdropcontext--documentation-custom-drag-handle" label="EuiDragDropContext custom drag handle" height="208" width="768" -->
+<!-- eui-story id="display-euidragdropcontext--custom-drag-handle" label="EuiDragDropContext custom drag handle" height="208" width="768" -->
 
 :::{accessibility} Accessibility requirement
 Icon-only custom drag handles require an accessible label. Add `aria-label="Drag handle"` to the React component or HTML element that gets `provided.dragHandleProps`.
@@ -63,7 +63,7 @@ Icon-only custom drag handles require an accessible label. Add `aria-label="Drag
 
 By default, all `EuiDroppable` elements are of the same type. They accept `EuiDraggable` items from the other droppables in the same `EuiDragDropContext`. Use `euiDragDropMove` in `onDragEnd` to move an item to another area.
 
-<!-- eui-story id="display-euidragdropcontext--documentation-move-between-lists" label="EuiDragDropContext move between lists" height="148" width="768" -->
+<!-- eui-story id="display-euidragdropcontext--move-between-lists" label="EuiDragDropContext move between lists" height="148" width="768" -->
 
 ### Distinguish droppable areas by type
 

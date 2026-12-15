@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -19,6 +18,10 @@ import {
 const meta: Meta<EuiNotificationBadgeProps> = {
   title: 'Display/EuiNotificationBadge',
   component: EuiNotificationBadge,
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
   args: {
     // Component defaults
     color: 'accent',
@@ -33,18 +36,4 @@ export const Playground: Story = {
   args: {
     children: '5',
   },
-};
-
-export const Documentation: Story = {
-  args: { color: 'accent', size: 's' },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    size: { control: 'select', options: SIZES },
-  },
-  render: ({ color, size }: EuiNotificationBadgeProps) => (
-    <EuiNotificationBadge color={color} size={size}>
-      5
-    </EuiNotificationBadge>
-  ),
-  parameters: { vrt: { skip: true } },
 };

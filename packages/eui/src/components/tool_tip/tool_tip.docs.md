@@ -12,7 +12,7 @@ docs_path: tooltip
 Always prefer `EuiToolTip` over the HTML `title` attribute. Native browser tooltips are unstyled, inaccessible on touch devices and have inconsistent screen reader support across browsers and platforms.
 :::
 
-<!-- eui-story id="display-euitooltip--documentation" label="EuiToolTip" height="120" controls="content,position" -->
+<!-- eui-story id="display-euitooltip--basic" label="EuiToolTip" height="120" controls="content,position" -->
 
 ## Types
 
@@ -50,9 +50,9 @@ Natively `disabled` elements are removed from the tab order. Keyboard users cann
 
 For non-EUI elements and custom components, use `aria-disabled="true"` instead of the native `disabled` attribute. This keeps the element focusable and still tells assistive technology that it is disabled. Also set `pointer-events: none` to prevent mouse interactions.
 
-The example below shows a tooltip on an `EuiButton` with `hasAriaDisabled`.
+The example below shows tooltips on an `EuiButton` and an `EuiButtonIcon` with `hasAriaDisabled`.
 
-<!-- eui-story id="display-euitooltip--documentation-disabled" label="EuiToolTip on disabled button" height="120" -->
+<!-- eui-story id="display-euitooltip--disabled" label="EuiToolTip on disabled button" height="120" -->
 
 ## Guidelines
 

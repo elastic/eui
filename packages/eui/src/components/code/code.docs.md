@@ -8,7 +8,7 @@ docs_path: code
 
 `EuiCode` renders an inline code snippet that sits within or next to text.
 
-<!-- eui-story id="editors-syntax-euicode--documentation" label="EuiCode" height="44" controls="language,transparentBackground" -->
+<!-- eui-story id="editors-syntax-euicode--basic" label="EuiCode" height="44" controls="language,transparentBackground" -->
 
 ## Types
 
@@ -22,7 +22,7 @@ docs_path: code
 
 Use `EuiCode` in a paragraph, next to other text. It can also take a `language`, and `transparentBackground` removes its background. The example below shows it in context.
 
-<!-- eui-story id="editors-syntax-euicode--documentation-in-text" label="EuiCode in text" height="88" -->
+<!-- eui-story id="editors-syntax-euicode--in-text" label="EuiCode in text" height="88" -->
 
 ### Syntax highlighting
 

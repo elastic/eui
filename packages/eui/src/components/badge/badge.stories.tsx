@@ -49,10 +49,12 @@ export const Playground: Story = {
       control: 'select',
       options: COLORS,
     },
+    fill: { control: 'boolean' },
+    isDisabled: { control: 'boolean' },
   },
 };
 
-export const DocumentationBothClickHandlers: Story = {
+export const BothClickHandlers: Story = {
   render: (_args: EuiBadgeProps) => (
     <EuiBadge
       iconOnClick={action('iconOnClick')}

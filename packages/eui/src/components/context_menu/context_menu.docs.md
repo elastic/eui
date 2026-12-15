@@ -8,7 +8,7 @@ docs_path: context-menu
 
 `EuiContextMenu` is a nested menu system for navigating complicated trees. It lives inside an `EuiPopover`, which can wrap any component, such as a button.
 
-<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation" label="EuiContextMenu" height="320" -->
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--basic" label="EuiContextMenu" height="320" -->
 
 ## Types
 
@@ -61,7 +61,7 @@ Pass React elements to a panel's `content` instead of `items`. The panel shows y
 
 If the contents of your panels have different widths, or a panel needs a specific width, set `width` on that panel in the panel tree. It takes a number of pixels.
 
-<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--documentation-custom-content" label="EuiContextMenu custom content" height="340" -->
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--custom-content" label="EuiContextMenu custom content" height="340" -->
 
 #### Custom items
 

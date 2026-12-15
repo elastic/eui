@@ -48,7 +48,7 @@ export const Playground: Story = {
   render: (args) => <StatefulColorPicker {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { display: 'default', showAlpha: false },
   argTypes: {
     display: { control: 'select', options: ['default', 'inline'] },
@@ -72,7 +72,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationCustomButton: Story = {
+export const CustomButtonSwatch: Story = {
   render: function Render() {
     const [color, setColor, errors] = useColorPickerState('#D36086');
 
@@ -96,7 +96,7 @@ export const DocumentationCustomButton: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationEmptyValue: Story = {
+export const EmptyValue: Story = {
   render: function Render() {
     const [color, setColor, errors] = useColorPickerState();
     const isInvalid = color !== '' && !!errors;
@@ -116,7 +116,7 @@ export const DocumentationEmptyValue: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationFormat: Story = {
+export const Format: Story = {
   render: function Render() {
     const [color, setColor, errors] = useColorPickerState('#D36086');
     const [color2, setColor2, errors2] = useColorPickerState('#D36086');
@@ -154,7 +154,7 @@ export const DocumentationFormat: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationModes: Story = {
+export const Modes: Story = {
   render: function Render() {
     const [color, setColor, errors] = useColorPickerState('#D36086');
 

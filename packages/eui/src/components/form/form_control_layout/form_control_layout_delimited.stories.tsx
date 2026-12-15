@@ -133,7 +133,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, delimiter: 'to', isInvalid: false },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -172,7 +172,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationStates: Story = {
+export const States: Story = {
   render: () => {
     const start = (props: { readOnly?: boolean; disabled?: boolean } = {}) => (
       <EuiFieldNumber
@@ -284,7 +284,7 @@ export const KitchenSink: Story = {
         <EuiFormControlLayoutDelimited
           prepend="Merge"
           startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          delimiter={<EuiIcon type="merge" aria-label="to" />}
+          delimiter={<EuiIcon type="merge" />}
           endControl={<EuiFieldNumber controlOnly placeholder="100" />}
         />
         <EuiFormControlLayoutDelimited

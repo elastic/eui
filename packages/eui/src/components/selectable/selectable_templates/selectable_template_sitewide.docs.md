@@ -8,7 +8,7 @@ docs_path: selectable-template-sitewide
 
 `EuiSelectableTemplateSitewide` is a search input that opens a popover with a list of options. It wraps `EuiSelectable` to give Elastic products the same global search pattern.
 
-<!-- eui-story id="templates-euiselectabletemplatesitewide--documentation" label="EuiSelectableTemplateSitewide" height="320" overlay -->
+<!-- eui-story id="templates-euiselectabletemplatesitewide--basic" label="EuiSelectableTemplateSitewide" height="320" overlay -->
 
 ## Types
 
@@ -40,7 +40,7 @@ This is a good way to reduce the size of the component on smaller screens. The `
 
 The example below shows the button. Click it to open the popover with the search inside.
 
-<!-- eui-story id="templates-euiselectabletemplatesitewide--documentation-popover-button" label="EuiSelectableTemplateSitewide popover button" height="320" overlay -->
+<!-- eui-story id="templates-euiselectabletemplatesitewide--with-popover-button" label="EuiSelectableTemplateSitewide popover button" height="320" overlay -->
 
 ### Color modes
 

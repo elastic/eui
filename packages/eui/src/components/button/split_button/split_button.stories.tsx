@@ -59,7 +59,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'primary', fill: false, isLoading: false, size: 'm' },
   argTypes: {
     color: {
@@ -82,7 +82,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPopover: Story = {
+export const WithMenu: Story = {
   render: function Render(_args: EuiSplitButtonProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 

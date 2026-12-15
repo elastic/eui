@@ -59,7 +59,7 @@ export const Playground: Story = {
 };
 disableStorybookControls(Playground, ['buttonRef']);
 
-export const DocumentationAriaDisabled: Story = {
+export const AriaDisabled: Story = {
   render: function Render(_args: EuiButtonProps) {
     return (
       <EuiFlexGroup gutterSize="s" responsive={false} wrap>
@@ -79,7 +79,7 @@ export const DocumentationAriaDisabled: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationToggle: Story = {
+export const Toggle: Story = {
   render: function Render(_args: EuiButtonProps) {
     const [textToggle, setTextToggle] = useState(false);
     const [visualToggle, setVisualToggle] = useState(true);
@@ -159,13 +159,6 @@ const renderButtons = (button: React.JSX.Element) => {
         <EuiFlexGroup direction="column" gutterSize="s">
           {EXTENDED_BUTTON_COLORS.map((color) =>
             React.cloneElement(button, { key: color, size: 's', color })
-          )}
-        </EuiFlexGroup>
-      </EuiFlexItem>
-      <EuiFlexItem grow={false}>
-        <EuiFlexGroup direction="column" gutterSize="s">
-          {EXTENDED_BUTTON_COLORS.map((color) =>
-            React.cloneElement(button, { key: color, size: 'xs', color })
           )}
         </EuiFlexGroup>
       </EuiFlexItem>

@@ -8,7 +8,7 @@ docs_path: checkable-card
 
 `EuiCheckableCard` wraps an `EuiRadio` or `EuiCheckbox` in a more prominent panel. It can display `children` below the label.
 
-<!-- eui-story id="display-euicheckablecard--documentation" label="EuiCheckableCard" height="76" controls="checkableType,checked,disabled" -->
+<!-- eui-story id="display-euicheckablecard--basic" label="EuiCheckableCard" height="76" controls="checkableType,checked,disabled" -->
 
 ## Types
 
@@ -32,7 +32,7 @@ Give each card a unique `id` and a `label`. For radios, share one `name` across 
 
 Use `children` for extra content below the label. Disable nested controls when the card is not checked. The example below shows a radio group with a nested radio group.
 
-<!-- eui-story id="display-euicheckablecard--documentation-children" label="EuiCheckableCard with children" height="232" -->
+<!-- eui-story id="display-euicheckablecard--with-nested-radio-group" label="EuiCheckableCard with children" height="232" -->
 
 ## Guidelines
 

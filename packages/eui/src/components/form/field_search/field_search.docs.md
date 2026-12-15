@@ -8,7 +8,7 @@ docs_path: field-search
 
 `EuiFieldSearch` renders an `<input type="search">`. Use it to let users enter search queries.
 
-<!-- eui-story id="forms-euifieldsearch--documentation" label="EuiFieldSearch" height="68" controls="compressed,isClearable,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euifieldsearch--playground" label="EuiFieldSearch" height="68" controls="compressed,isClearable,isInvalid,isLoading" -->
 
 ## Types
 
@@ -34,7 +34,7 @@ To search as the user types, set `incremental` to `true`. `onSearch` is then cal
 
 The example below shows both modes. Toggle `incremental` to compare them.
 
-<!-- eui-story id="forms-euifieldsearch--documentation-searching" label="EuiFieldSearch searching" height="104" controls="incremental" -->
+<!-- eui-story id="forms-euifieldsearch--searching" label="EuiFieldSearch searching" height="104" controls="incremental" -->
 
 ### Clearing
 

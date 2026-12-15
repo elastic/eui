@@ -50,7 +50,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     direction: 'row',
     paddingSize: 'm',
@@ -72,7 +72,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSidebar: Story = {
+export const WithSidebar: Story = {
   render: function Render() {
     return (
       <EuiPage>
@@ -88,7 +88,7 @@ export const DocumentationSidebar: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationConfiguration: Story = {
+export const Configuration: Story = {
   render: function Render() {
     return (
       <EuiPage>

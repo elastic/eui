@@ -8,7 +8,7 @@ docs_path: form-fieldset
 
 `EuiFormFieldset` wraps its children in a `<fieldset>` and can add a `<legend>` through the `legend` prop. Use it when per-control labels don't describe the group.
 
-<!-- eui-story id="forms-euiform-euiformfieldset--documentation" label="EuiFormFieldset" height="100" -->
+<!-- eui-story id="forms-euiform-euiformfieldset--playground" label="EuiFormFieldset" height="100" -->
 
 ## Usage
 

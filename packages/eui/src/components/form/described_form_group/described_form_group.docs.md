@@ -8,7 +8,7 @@ docs_path: described-form-group
 
 `EuiDescribedFormGroup` groups related form rows and adds a title and description in a column beside them. You can also use it with one `EuiFormRow` to show extra text next to the field. On mobile it stacks.
 
-<!-- eui-story id="forms-euiform-euidescribedformgroup--documentation" label="EuiDescribedFormGroup" height="94" width="768" -->
+<!-- eui-story id="forms-euiform-euidescribedformgroup--playground" label="EuiDescribedFormGroup" height="164" width="768" -->
 
 ## Types
 

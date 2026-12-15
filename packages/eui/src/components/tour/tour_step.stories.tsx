@@ -71,7 +71,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     anchorPosition: 'downLeft',
     content: 'Tour step content',
@@ -99,7 +99,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationHook: Story = {
+export const WithHook: Story = {
   render: function Render() {
     const [[stepOne, stepTwo], actions] = useEuiTour(
       [

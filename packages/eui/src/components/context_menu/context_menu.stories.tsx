@@ -73,9 +73,7 @@ const panels: EuiContextMenuProps['panels'] = [
       },
       {
         name: 'Pass an icon as a component to customize it',
-        icon: (
-          <EuiIcon type="trash" size="m" color="danger" aria-hidden={true} />
-        ),
+        icon: <EuiIcon type="trash" size="m" color="danger" />,
         onClick: noop,
       },
       {
@@ -264,7 +262,7 @@ export const InScrollablePopover: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   parameters: {
     codeSnippet: {
       snippet: `const [isPopoverOpen, setIsPopoverOpen] = useState(false);
@@ -348,7 +346,7 @@ const panels = [
   },
 };
 
-export const DocumentationCustomContent: Story = {
+export const CustomContent: Story = {
   render: function Render(_args: EuiContextMenuProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const closePopover = () => setIsPopoverOpen(false);

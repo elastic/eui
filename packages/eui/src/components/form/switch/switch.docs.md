@@ -8,7 +8,7 @@ docs_path: switch
 
 `EuiSwitch` is a toggle for a setting that is on or off. Use it in place of `EuiCheckbox` when the label describes a true on/off state.
 
-<!-- eui-story id="forms-euiswitch--documentation" label="EuiSwitch" height="48" controls="compressed,label" -->
+<!-- eui-story id="forms-euiswitch--basic" label="EuiSwitch" height="48" controls="compressed,label" -->
 
 ## Usage
 
@@ -28,7 +28,7 @@ Always pass a `label`. It gives a larger clickable area and screen readers read 
 
 When the switch is described another way, for example by an `EuiFormRow` label, hide the visible label with `showLabel={false}`. `label` must then be a string. It is still used as the accessible name.
 
-<!-- eui-story id="forms-euiswitch--documentation-hidden-label" label="EuiSwitch hidden label" height="45" -->
+<!-- eui-story id="forms-euiswitch--hidden-label" label="EuiSwitch hidden label" height="45" -->
 
 ### Showing the state in the label
 
@@ -38,7 +38,7 @@ You can also use the label to describe the state, for example "on" and "off", ne
 When providing the state as the label, you'll need to provide an `aria-describedby` with the label's `id` to associate it with the switch.
 :::
 
-<!-- eui-story id="forms-euiswitch--documentation-state-label" label="EuiSwitch state label" height="45" -->
+<!-- eui-story id="forms-euiswitch--state-label" label="EuiSwitch state label" height="45" -->
 
 ## Guidelines
 

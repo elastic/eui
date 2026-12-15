@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import prettier from 'prettier';
 import ts from 'typescript';
 
 import {
@@ -174,6 +175,75 @@ const literalArgs = (args) =>
  * story `args`. The meta `args` are the component defaults, so the snippet only
  * lists the props that differ from them.
  */
+/** Formats code copied from a story, so JSX written on one line is readable. */
+const formatSource = (code) => {
+  try {
+    return prettier
+      .format(code, { parser: 'typescript', singleQuote: true, printWidth: 76 })
+      .trim()
+      .replace(/;$/, '');
+  } catch {
+    return code;
+  }
+};
+
+const isJsx = (node) =>
+  ts.isJsxElement(node) ||
+  ts.isJsxSelfClosingElement(node) ||
+  ts.isJsxFragment(node);
+
+/**
+ * Formats a snippet template. The markers are swapped for placeholder
+ * attributes while prettier runs, because it cannot parse them.
+ */
+const formatTemplate = (template) => {
+  const markers = [];
+  const guarded = template.replace(/\u27e6[^\u27e7]*\u27e7/g, (marker) => {
+    markers.push(marker);
+    return ` __M${markers.length - 1} `;
+  });
+
+  try {
+    const formatted = prettier
+      .format(guarded, {
+        parser: 'typescript',
+        singleQuote: true,
+        printWidth: 76,
+      })
+      .trim()
+      .replace(/;$/, '');
+
+    return formatted.replace(/(\s*)__M(\d+)\b/g, (_, space, index) =>
+      markers[index] === MARKER_ALL
+        ? markers[index]
+        : `${space}${markers[index]}`
+    );
+  } catch {
+    return template;
+  }
+};
+
+/** Removes the common indentation of the lines after the first, then indents them. */
+const reindent = (source, spaces) => {
+  const lines = source.split('\n');
+  const rest = lines.slice(1).filter((line) => line.trim());
+  const common = Math.min(
+    ...rest.map((line) => line.match(/^ */)[0].length),
+    Infinity
+  );
+  return lines
+    .map((line, i) =>
+      i === 0
+        ? line
+        : ' '.repeat(spaces) + line.slice(common === Infinity ? 0 : common)
+    )
+    .join('\n');
+};
+
+/** Args that only make sense in Storybook, such as `action('onClick')`. */
+const isStorybookOnly = (node) =>
+  node.getText() === 'undefined' || /\baction\(/.test(node.getText());
+
 const argsOnlyParts = (file, story, exportName) => {
   const meta = metaObject(file);
   const component = property(meta, 'component');
@@ -184,15 +254,60 @@ const argsOnlyParts = (file, story, exportName) => {
   }
 
   const defaults = literalArgs(property(meta, 'args'));
-  const values = { ...defaults, ...literalArgs(property(story, 'args')) };
+  const storyArgs = property(story, 'args');
+  const values = { ...defaults, ...literalArgs(storyArgs) };
   const { children, ...props } = values;
   const name = component.text;
 
+  // Story args that are not plain values (JSX, arrays, objects) stay in the snippet as written
+  let attributes = '';
+  let childrenSource = typeof children === 'string' ? children : undefined;
+  for (const member of storyArgs?.properties ?? []) {
+    if (!ts.isPropertyAssignment(member)) continue;
+    const initializer = unwrap(member.initializer);
+    if (
+      literalValue(initializer) !== undefined ||
+      isStorybookOnly(initializer)
+    ) {
+      continue;
+    }
+    const key = member.name.getText();
+    if (key === 'children') {
+      childrenSource = ts.isJsxFragment(initializer)
+        ? formatSource(
+            initializer.children
+              .map((child) => child.getText())
+              .join('')
+              .trim()
+          )
+        : isJsx(initializer)
+        ? formatSource(initializer.getText())
+        : ts.isArrayLiteralExpression(initializer) &&
+          initializer.elements.every(isJsx)
+        ? initializer.elements
+            .map((element) => formatSource(element.getText()))
+            .join('\n')
+        : `{${initializer.getText()}}`;
+    } else {
+      attributes += `\n  ${key}={${reindent(
+        formatSource(initializer.getText()),
+        2
+      )}}`;
+    }
+  }
+
+  const open = `<${name}${MARKER_ALL}${attributes}${attributes ? '\n' : ''}`;
+  const inner =
+    childrenSource === undefined ? undefined : reindent(childrenSource, 2);
+
   return {
-    template:
-      typeof children === 'string'
-        ? `<${name}${MARKER_ALL}>${children}</${name}>`
-        : `<${name}${MARKER_ALL} />`,
+    template: formatTemplate(
+      inner === undefined
+        ? `${open} />`
+        : inner.includes('\n')
+        ? `${open}>\n  ${inner}\n</${name}>`
+        : `${open}>${inner}</${name}>`
+    ),
     args: props,
     defaults,
   };
@@ -267,10 +382,11 @@ export const extractSnippetParts = (source, exportName) => {
 
   const jsx = withArgMarkers(result, render, property(story, 'args'), text);
   return {
-    template: [
-      ...statements.map((statement) => text(statement)),
-      jsx.template,
-    ].join('\n\n'),
+    template: formatTemplate(
+      [...statements.map((statement) => text(statement)), jsx.template].join(
+        '\n\n'
+      )
+    ),
     args: jsx.args,
     defaults: literalArgs(property(metaObject(file), 'args')),
   };

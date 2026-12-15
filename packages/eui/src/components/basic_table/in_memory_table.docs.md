@@ -16,7 +16,7 @@ Use `EuiBasicTable` when your app handles sorting, paging or search itself.
 If your JSX `name` is not defined outside a component `render` cycle, or is not memoized with `useMemo`, it breaks sorting and other in-memory comparisons.
 :::
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation" label="EuiInMemoryTable" height="287" width="768" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--basic" label="EuiInMemoryTable" height="287" width="768" -->
 
 ## Usage
 
@@ -35,7 +35,7 @@ The table can also show messages, errors and a loading indication. Use `noItemsM
 
 The example below uses controlled selection.
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation-selection" label="EuiInMemoryTable nested" height="183" width="768" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--selection" label="EuiInMemoryTable nested" height="183" width="768" -->
 
 ### Sorting
 
@@ -76,7 +76,7 @@ Set `search={true}` to add a search bar. Pass an `EuiSearchBarProps` object to c
 
 The example below shows a search bar with incremental search, a query schema and two filters.
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation-search" label="EuiInMemoryTable search" height="288" width="768" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--search" label="EuiInMemoryTable search" height="288" width="768" -->
 
 `searchFormat="text"` searches plain text. Use it when users need to search for special characters such as quotes, parentheses and colons, which are reserved for the default `eql` syntax and cause errors. Filters are ignored in this format.
 
@@ -106,7 +106,7 @@ The panelled layout adds a rounded border around the whole table and changes the
 
 You can create your own supporting panels for toolbars and other features with the `useEuiBasicTablePanelProps` hook. Spread the props it returns on your element, and pass the panels to `childrenBetween`. The hook is in beta. The example below adds a custom panel to a panelled table.
 
-<!-- eui-story id="tabular-content-euiinmemorytable--documentation-panelled" label="EuiInMemoryTable panelled" height="186" width="768" -->
+<!-- eui-story id="tabular-content-euiinmemorytable--with-custom-panel" label="EuiInMemoryTable panelled" height="186" width="768" -->
 
 ## Guidelines
 

@@ -36,7 +36,7 @@ type Story = StoryObj<EuiIconProps>;
 
 export const Playground: Story = {};
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     color: 'primary',
     size: 'm',

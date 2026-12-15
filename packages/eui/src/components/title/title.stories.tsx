@@ -39,16 +39,3 @@ export const Playground: Story = {
     children: <h2>Lorem ipsum dolor sit</h2>,
   },
 };
-
-export const Documentation: Story = {
-  args: { size: 'm' },
-  argTypes: {
-    size: { control: 'select', options: TITLE_SIZES },
-  },
-  render: ({ size }: EuiTitleProps) => (
-    <EuiTitle size={size}>
-      <h2>Section title</h2>
-    </EuiTitle>
-  ),
-  parameters: { vrt: { skip: true } },
-};

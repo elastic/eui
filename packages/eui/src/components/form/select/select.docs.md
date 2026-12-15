@@ -8,7 +8,7 @@ docs_path: select
 
 `EuiSelect` is a dropdown that renders a native HTML `<select>`. Use it to pick a single option from a list of 7 to 12 options. For fewer than 7 options, consider a radio group.
 
-<!-- eui-story id="forms-euiselect--documentation" label="EuiSelect" height="68" controls="compressed,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euiselect--playground" label="EuiSelect" height="68" controls="compressed,isInvalid,isLoading" -->
 
 ## Types
 

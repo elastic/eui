@@ -44,7 +44,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { gutterSize: 'm', layout: 'vertical' },
   argTypes: {
     gutterSize: { control: 'select', options: GUTTER_SIZES },

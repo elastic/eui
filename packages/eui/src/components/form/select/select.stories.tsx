@@ -27,6 +27,9 @@ const meta: Meta<EuiSelectProps> = {
     },
   },
   argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
     append: {
       control: 'radio',
       options: [undefined, 'icon', 'text'],
@@ -74,27 +77,4 @@ export const Playground: Story = {
       { value: 'option-3', text: 'Option 3' },
     ],
   },
-};
-
-export const Documentation: Story = {
-  args: { compressed: false, isInvalid: false, isLoading: false },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-  },
-  render: ({ compressed, isInvalid, isLoading }: EuiSelectProps) => (
-    <EuiSelect
-      aria-label="Choose an option"
-      compressed={compressed}
-      isInvalid={isInvalid}
-      isLoading={isLoading}
-      options={[
-        { value: 'option_one', text: 'Option one' },
-        { value: 'option_two', text: 'Option two' },
-        { value: 'option_three', text: 'Option three' },
-      ]}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
 };

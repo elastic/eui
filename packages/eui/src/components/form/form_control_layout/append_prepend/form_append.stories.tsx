@@ -78,7 +78,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, label: 'px' },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -95,7 +95,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationWrapped: Story = {
+export const WithTooltipAndPopover: Story = {
   render: function Render() {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
 

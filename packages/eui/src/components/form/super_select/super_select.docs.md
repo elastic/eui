@@ -8,7 +8,7 @@ docs_path: super-select
 
 `EuiSuperSelect` is an alternative to `EuiSelect` that lets you customize how the input and the options look. It renders a select-style button that opens a popover with selectable items.
 
-<!-- eui-story id="forms-euisuperselect--documentation" label="EuiSuperSelect" height="320" controls="compressed,fullWidth,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euisuperselect--basic" label="EuiSuperSelect" height="320" controls="compressed,fullWidth,isInvalid,isLoading" -->
 
 ## Types
 
@@ -30,7 +30,7 @@ Set `disabled` on an option to make it unavailable.
 
 Both `inputDisplay` and `dropdownDisplay` accept React nodes. Use `dropdownDisplay` to show multi-line text or a description with each option in the popover.
 
-<!-- eui-story id="forms-euisuperselect--documentation-dropdown-display" label="EuiSuperSelect dropdown display" height="320" -->
+<!-- eui-story id="forms-euisuperselect--dropdown-display" label="EuiSuperSelect dropdown display" height="320" -->
 
 ### Value
 
@@ -52,7 +52,7 @@ Use `prepend` and `append` to add text or elements before or after the select.
 
 To truncate long text, wrap `inputDisplay` in an element with the `eui-textTruncate eui-displayBlock` classes.
 
-<!-- eui-story id="forms-euisuperselect--documentation-truncation" label="EuiSuperSelect truncation" height="320" -->
+<!-- eui-story id="forms-euisuperselect--truncation" label="EuiSuperSelect truncation" height="320" -->
 
 ## Guidelines
 

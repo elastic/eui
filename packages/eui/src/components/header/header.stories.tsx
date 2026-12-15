@@ -57,7 +57,7 @@ type Story = StoryObj<EuiHeaderProps>;
 
 export const Playground: Story = {};
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { theme: 'default' },
   argTypes: {
     theme: { control: 'select', options: ['default', 'dark'] },
@@ -84,7 +84,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationStacked: Story = {
+export const Stacked: Story = {
   render: (_args: EuiHeaderProps) => (
     <EuiFlexGroup direction="column" gutterSize="none">
       <EuiFlexItem grow={false}>
@@ -126,7 +126,7 @@ export const DocumentationStacked: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationNotification: Story = {
+export const Notification: Story = {
   render: (_args: EuiHeaderProps) => (
     <EuiHeader
       sections={[
@@ -180,7 +180,7 @@ export const Sections: Story = {
           <EuiHeaderLinks aria-label="App navigation dark theme example">
             <EuiHeaderLink isActive>Docs</EuiHeaderLink>
             <EuiHeaderLink>Code</EuiHeaderLink>
-            <EuiHeaderLink iconType="question"> Help</EuiHeaderLink>
+            <EuiHeaderLink iconType="help"> Help</EuiHeaderLink>
           </EuiHeaderLinks>,
           <EuiHeaderSectionItemButton aria-label="Account menu">
             <EuiAvatar name="John Username" size="s" />
@@ -189,7 +189,7 @@ export const Sections: Story = {
             notification="1"
             aria-label="Apps menu with 1 new app"
           >
-            <EuiIcon type="apps" size="m" aria-hidden={true} />
+            <EuiIcon type="apps" size="m" />
           </EuiHeaderSectionItemButton>,
         ],
       },
@@ -241,7 +241,7 @@ export const DarkThemeWithSitewideSearch: Story = {
             }}
             popoverButton={
               <EuiHeaderSectionItemButton aria-label="Sitewide search">
-                <EuiIcon type="magnify" size="m" aria-hidden={true} />
+                <EuiIcon type="magnify" size="m" />
               </EuiHeaderSectionItemButton>
             }
             popoverButtonBreakpoints={['xs', 's']}
@@ -262,7 +262,7 @@ export const DarkThemeWithSitewideSearch: Story = {
             notification={true}
             aria-label="Notifications: Updates available"
           >
-            <EuiIcon type="popper" size="m" aria-hidden={true} />
+            <EuiIcon type="popper" size="m" />
           </EuiHeaderSectionItemButton>,
         ],
       },
@@ -595,7 +595,7 @@ const ElasticNavigationPatternExample = () => {
       }}
       popoverButton={
         <EuiHeaderSectionItemButton aria-label="Sitewide search">
-          <EuiIcon type="magnify" size="m" aria-hidden={true} />
+          <EuiIcon type="magnify" size="m" />
         </EuiHeaderSectionItemButton>
       }
       popoverButtonBreakpoints={['xs', 's']}
@@ -639,7 +639,7 @@ const ElasticNavigationPatternExample = () => {
                 aria-label="Notifications: Updates available"
                 onClick={() => setIsAlertFlyoutVisible(!isAlertFlyoutVisible)}
               >
-                <EuiIcon type="popper" size="m" aria-hidden={true} />
+                <EuiIcon type="popper" size="m" />
               </EuiHeaderSectionItemButton>,
               userMenu,
             ],

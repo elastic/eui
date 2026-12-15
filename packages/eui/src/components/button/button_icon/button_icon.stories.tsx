@@ -41,11 +41,10 @@ type Story = StoryObj<EuiButtonIconProps>;
 export const Playground: Story = {
   args: {
     iconType: 'faceHappy',
-    'aria-label': 'Example icon button',
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'primary', display: 'empty', isLoading: false, size: 's' },
   argTypes: {
     color: {

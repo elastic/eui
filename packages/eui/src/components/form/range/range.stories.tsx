@@ -52,11 +52,7 @@ const meta: Meta<EuiRangeProps> = {
         icon: (
           <>
             {' '}
-            <EuiIcon
-              type="faceHappy"
-              style={{ verticalAlign: 'text-top' }}
-              aria-hidden={true}
-            />
+            <EuiIcon type="faceHappy" style={{ verticalAlign: 'text-top' }} />
           </>
         ),
         text: ' Appended',
@@ -69,11 +65,7 @@ const meta: Meta<EuiRangeProps> = {
       mapping: {
         icon: (
           <>
-            <EuiIcon
-              type="faceHappy"
-              style={{ verticalAlign: 'text-top' }}
-              aria-hidden={true}
-            />{' '}
+            <EuiIcon type="faceHappy" style={{ verticalAlign: 'text-top' }} />{' '}
           </>
         ),
         text: 'Prepended ',
@@ -145,7 +137,7 @@ moveStorybookControlsToCategory(
   'Value tooltip'
 );
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, disabled: false, showLabels: true },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -171,7 +163,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInputPopover: Story = {
+export const PopoverInput: Story = {
   render: function Render(_args: EuiRangeProps) {
     const [value, setValue] = useState('50');
 
@@ -189,7 +181,7 @@ export const DocumentationInputPopover: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationValueTooltip: Story = {
+export const ValueWithUnit: Story = {
   render: function Render(_args: EuiRangeProps) {
     const [value, setValue] = useState('50');
 
@@ -210,7 +202,7 @@ export const DocumentationValueTooltip: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationTicks: Story = {
+export const LabeledTicks: Story = {
   render: function Render(_args: EuiRangeProps) {
     const [value, setValue] = useState('28');
 
@@ -237,7 +229,7 @@ export const DocumentationTicks: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationLevels: Story = {
+export const RecommendedLevels: Story = {
   render: function Render(_args: EuiRangeProps) {
     const [value, setValue] = useState('50');
 

@@ -8,7 +8,7 @@ docs_path: stat
 
 `EuiStat` displays a prominent value (`title`) with a `description`. Use it for single-value summaries on dashboards and page layouts.
 
-<!-- eui-story id="display-euistat--documentation" label="EuiStat" height="84" controls="isLoading,reverse,textAlign,titleSize" -->
+<!-- eui-story id="display-euistat--playground" label="EuiStat" height="84" controls="isLoading,reverse,textAlign,titleSize" -->
 
 ## Usage
 
@@ -36,7 +36,7 @@ With `isLoading`, the `title` shows two flashing dashes instead of the provided 
 
 `EuiStat` is useful to build single-value visualizations and summaries for dashboards and page layouts, and to communicate trends over time. The `description` accepts a node, and `children` render after the `title` and `description` for extra details. For example, put an icon and a percentage in the `description` or `children` to show a trend, and color them to match `titleColor`. The example below shows a trend.
 
-<!-- eui-story id="display-euistat--documentation-trend" label="EuiStat trend" height="140" -->
+<!-- eui-story id="display-euistat--with-trend" label="EuiStat trend" height="140" -->
 
 ## API
 

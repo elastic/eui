@@ -8,7 +8,7 @@ docs_path: avatar
 
 `EuiAvatar` represents a user or a space. It shows initials, an image or an icon. By default, background colors come from the visualization color set. Pass a hex value to `color` to override.
 
-<!-- eui-story id="display-euiavatar--documentation" label="EuiAvatar" height="68" controls="size,type" -->
+<!-- eui-story id="display-euiavatar--playground" label="EuiAvatar" height="68" controls="size,type" -->
 
 ## Types
 

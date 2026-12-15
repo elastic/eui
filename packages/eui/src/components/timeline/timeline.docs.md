@@ -8,7 +8,7 @@ docs_path: timeline
 
 `EuiTimeline` standardizes how a timeline thread is displayed. Pass an array of item objects to `items`, or render `EuiTimelineItem` children.
 
-<!-- eui-story id="display-euitimeline-euitimeline--documentation" label="EuiTimeline" height="188" controls="gutterSize" -->
+<!-- eui-story id="display-euitimeline-euitimeline--basic" label="EuiTimeline" height="188" controls="gutterSize" -->
 
 ## Types
 
@@ -47,7 +47,7 @@ When you set `icon` and `children` on each item, keep these in mind:
 
 The example below shows several items with `EuiSplitPanel` as the content wrapper.
 
-<!-- eui-story id="display-euitimeline-euitimeline--documentation-split-panel" label="EuiTimeline with EuiSplitPanel" height="221" -->
+<!-- eui-story id="display-euitimeline-euitimeline--with-split-panel" label="EuiTimeline with EuiSplitPanel" height="221" -->
 
 ### Spacing and alignment
 

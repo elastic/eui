@@ -8,7 +8,7 @@ docs_path: page-template
 
 `EuiPageTemplate` builds common page layouts. It places its child parts for you and shares settings like `paddingSize` and `restrictWidth`.
 
-<!-- eui-story id="templates-euipagetemplate--documentation" label="EuiPageTemplate" height="460" controls="restrictWidth" -->
+<!-- eui-story id="templates-euipagetemplate--basic" label="EuiPageTemplate" height="460" controls="restrictWidth" -->
 
 ## Types
 
@@ -36,7 +36,7 @@ If you use fixed [headers](/docs/components/header/), the template adds top padd
 
 Pass an `EuiPageTemplate.Sidebar` with your side navigation or other sidebar content. The template adjusts the layout when it is there.
 
-<!-- eui-story id="templates-euipagetemplate--documentation-sidebar" label="EuiPageTemplate nested" height="670" -->
+<!-- eui-story id="templates-euipagetemplate--sidebar" label="EuiPageTemplate nested" height="740" -->
 
 `panelled` defaults to `true` when there is a sidebar. Pass `sticky` to `EuiPageTemplate.Sidebar` to make it stick to the top of the window and scroll on its own. Fixed headers are accounted for.
 
@@ -60,7 +60,7 @@ For proper alignment when the content is short, at least one `EuiPageTemplate.Se
 
 Use `EuiPageTemplate.EmptyPrompt` when the page has no content yet or needs setup. It centers the prompt vertically and horizontally. The panel color of the prompt depends on the other settings. Pass `color` to set it.
 
-<!-- eui-story id="templates-euipagetemplate--documentation-empty-prompt" label="EuiPageTemplate nested" height="460" -->
+<!-- eui-story id="templates-euipagetemplate--empty-prompt" label="EuiPageTemplate nested" height="460" -->
 
 ## Guidelines
 

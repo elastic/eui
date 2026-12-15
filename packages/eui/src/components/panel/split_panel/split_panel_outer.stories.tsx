@@ -43,7 +43,7 @@ export const SplitPanelOuter: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { direction: 'row' },
   argTypes: {
     direction: { control: 'select', options: ['column', 'row'] },
@@ -57,7 +57,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationGrow: Story = {
+export const Grow: Story = {
   render: (_args: _EuiSplitPanelOuterProps) => (
     <EuiFlexGroup gutterSize="l" responsive={false}>
       <EuiFlexItem>

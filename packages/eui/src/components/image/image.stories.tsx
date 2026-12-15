@@ -39,7 +39,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     allowFullScreen: true,
     hasShadow: true,
@@ -63,7 +63,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationFloat: Story = {
+export const Float: Story = {
   render: (_args: EuiImageProps) => (
     <EuiText>
       <EuiImage

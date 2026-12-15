@@ -57,7 +57,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     fontSize: 's',
     isCopyable: true,
@@ -91,7 +91,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationScrolling: Story = {
+export const Scrolling: Story = {
   render: function Render() {
     return (
       <EuiCodeBlock language="sql" overflowHeight={150}>
@@ -112,7 +112,7 @@ values (2, 'D''artagnian');`}
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationLineNumbers: Story = {
+export const LineNumbers: Story = {
   render: function Render() {
     return (
       <EuiCodeBlock

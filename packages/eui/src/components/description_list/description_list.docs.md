@@ -8,7 +8,7 @@ docs_path: description-list
 
 `EuiDescriptionList` lists pairs of information together. Pass an array to `listItems`, or build the list by hand with `EuiDescriptionListTitle` and `EuiDescriptionListDescription`.
 
-<!-- eui-story id="display-euidescriptionlist--documentation" label="EuiDescriptionList" height="124" controls="compressed,textStyle,type" -->
+<!-- eui-story id="display-euidescriptionlist--basic" label="EuiDescriptionList" height="124" controls="compressed,textStyle,type" -->
 
 ## Types
 

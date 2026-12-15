@@ -114,7 +114,7 @@ export const WithInteractiveChildren: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { checkableType: 'checkbox', checked: false, disabled: false },
   argTypes: {
     checkableType: { control: 'select', options: ['radio', 'checkbox'] },
@@ -135,7 +135,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationChildren: Story = {
+export const WithNestedRadioGroup: Story = {
   render: function Render() {
     const [radio, setRadio] = useState('basic');
     const [nestedRadio, setNestedRadio] = useState('nestedRadio1');

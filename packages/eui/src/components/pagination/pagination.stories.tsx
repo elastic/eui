@@ -39,7 +39,7 @@ export const Playground: Story = {
   render: (args) => <StatefulPagination {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, pageCount: 22 },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -61,7 +61,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationRowsPerPage: Story = {
+export const RowsPerPage: Story = {
   render: function Render() {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [activePage, setActivePage] = useState(0);

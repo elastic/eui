@@ -8,7 +8,7 @@ docs_path: selectable
 
 `EuiSelectable` makes the pattern of a selectable list, with or without search, consistent across implementations. It is the same concept used in [EuiComboBox](/docs/components/combo-box/) and [EuiFilterGroup](/docs/components/filter-group/).
 
-<!-- eui-story id="forms-euiselectable--documentation" label="EuiSelectable" height="156" controls="isInvalid,isLoading" -->
+<!-- eui-story id="forms-euiselectable--basic" label="EuiSelectable" height="156" controls="isInvalid,isLoading" -->
 
 ## Types
 
@@ -129,7 +129,7 @@ Stick to `option.label`, `option.append`, `option.prepend` and `listProps.showIc
 
 To provide data for `renderOption` that does not match the standard option API, use `option.data`. It is available on the `option` parameter. The example below shows a badge with the country code from `option.data`.
 
-<!-- eui-story id="forms-euiselectable--documentation-custom-content" label="EuiSelectable custom content" height="156" -->
+<!-- eui-story id="forms-euiselectable--with-custom-content" label="EuiSelectable custom content" height="156" -->
 
 If your custom content is taller than the default `listProps.rowHeight` of 32px, pass a custom `rowHeight`.
 

@@ -52,7 +52,7 @@ export const CloneElement: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'success' },
   argTypes: {
     color: { control: 'select', options: COLORS },

@@ -8,7 +8,7 @@ docs_path: expression
 
 `EuiExpression` shows a `description` (left) and a `value` (right). Use it to show a rule or query clause that users can read and edit.
 
-<!-- eui-story id="forms-euiexpression--documentation" label="EuiExpression" height="58" controls="color,display,uppercase" -->
+<!-- eui-story id="forms-euiexpression--playground" label="EuiExpression" height="56" controls="color,display,uppercase" -->
 
 ## Usage
 
@@ -20,7 +20,7 @@ docs_path: expression
 
 Pass `onClick` to render a `button` with extra styling that shows it is clickable. Pair it with `EuiPopover` to edit the value, and set `isActive` while the popover is open.
 
-<!-- eui-story id="forms-euiexpression--documentation-with-popover" label="EuiExpression with popover" height="320" -->
+<!-- eui-story id="forms-euiexpression--with-popover" label="EuiExpression with popover" height="320" -->
 
 ### Colors
 
@@ -46,7 +46,7 @@ Set `isInvalid` to show the error state. It overrides `color` with danger.
 
 Set `textWrap="truncate"` to truncate the content. It only works properly when `description` and `value` are strings. If you use nodes, add the `.eui-textTruncate` utility class to all their sub-children.
 
-<!-- eui-story id="forms-euiexpression--documentation-truncate" label="EuiExpression truncate" height="120" -->
+<!-- eui-story id="forms-euiexpression--truncate" label="EuiExpression truncate" height="120" -->
 
 ## API
 

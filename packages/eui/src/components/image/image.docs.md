@@ -8,7 +8,7 @@ docs_path: image
 
 `EuiImage` places a static image in a page, with an optional caption, shadow and fullscreen view.
 
-<!-- eui-story id="display-euiimage--documentation" label="EuiImage" height="420" controls="allowFullScreen,hasShadow,size" -->
+<!-- eui-story id="display-euiimage--basic" label="EuiImage" height="420" controls="allowFullScreen,hasShadow,size" -->
 
 ## Usage
 
@@ -32,7 +32,7 @@ Inside `EuiText` you can float an image with `float`. Almost always, pair it wit
 Floats should only be used on images within **large** bodies of text. Specifically, we only suggest using them with `EuiText` which automatically clears floats.
 :::
 
-<!-- eui-story id="display-euiimage--documentation-float" label="EuiImage float" height="188" width="768" -->
+<!-- eui-story id="display-euiimage--float" label="EuiImage float" height="188" width="768" -->
 
 ## Guidelines
 

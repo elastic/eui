@@ -8,7 +8,7 @@ docs_path: field-number
 
 `EuiFieldNumber` renders a basic `<input type="number">`. Use it to let users enter a number, especially when the exact value matters.
 
-<!-- eui-story id="forms-euifieldnumber--documentation" label="EuiFieldNumber" height="68" controls="compressed,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euifieldnumber--basic" label="EuiFieldNumber" height="68" controls="compressed,isInvalid,isLoading" -->
 
 ## Types
 
@@ -28,7 +28,7 @@ With no visible label, set `aria-label` on the field.
 
 When you pass `min`, `max` or `step`, the field shows an invalid state if the user enters a number outside the min and max range, or a number that is not a multiple of `step`. Native error messages show as a browser tooltip on mouseover.
 
-<!-- eui-story id="forms-euifieldnumber--documentation-validation" label="EuiFieldNumber validation" height="68" -->
+<!-- eui-story id="forms-euifieldnumber--with-min-max-step" label="EuiFieldNumber validation" height="68" -->
 
 ### Validation
 

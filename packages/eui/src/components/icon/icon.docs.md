@@ -8,7 +8,7 @@ docs_path: icon
 
 `EuiIcon` renders the icon sets EUI ships, or your own SVG. The `type` prop takes an icon name, a path or URL to an SVG, or a React element.
 
-<!-- eui-story id="display-euiicon--documentation" label="EuiIcon" height="45" controls="color,size" -->
+<!-- eui-story id="display-euiicon--basic" label="EuiIcon" height="45" controls="color,size" -->
 
 ## Types
 

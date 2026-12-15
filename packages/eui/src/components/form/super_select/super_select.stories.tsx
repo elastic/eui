@@ -124,7 +124,7 @@ const StatefulPlayground = ({
   );
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     compressed: false,
     fullWidth: false,
@@ -166,7 +166,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationDropdownDisplay: Story = {
+export const DropdownDisplay: Story = {
   render: function Render(_args: EuiSuperSelectProps) {
     const [value, setValue] = useState<string | undefined>();
 
@@ -208,7 +208,7 @@ export const DocumentationDropdownDisplay: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationTruncation: Story = {
+export const Truncation: Story = {
   render: function Render(_args: EuiSuperSelectProps) {
     const [value, setValue] = useState('option-2');
 

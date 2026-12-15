@@ -8,7 +8,7 @@ docs_path: icon-tip
 
 `EuiIconTip` is an icon that shows a tooltip on hover or focus. Use it to explain options, other controls or parts of the interface.
 
-<!-- eui-story id="display-euiicontip--documentation" label="EuiIconTip" height="120" controls="content,position,size" -->
+<!-- eui-story id="display-euiicontip--basic" label="EuiIconTip" height="120" controls="content,position,size" -->
 
 ## Usage
 
@@ -20,7 +20,7 @@ docs_path: icon-tip
 
 Pass a position utility class, such as `eui-alignTop`, through `iconProps` to shift the icon for better alignment with text. The example below shows both.
 
-<!-- eui-story id="display-euiicontip--documentation-alignment" label="EuiIconTip alignment" height="120" -->
+<!-- eui-story id="display-euiicontip--alignment" label="EuiIconTip alignment" height="120" -->
 
 ## Guidelines
 

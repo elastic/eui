@@ -110,7 +110,7 @@ const Flyout = (props: EuiHeaderAlertProps) => {
             onClick={() => setIsFlyoutVisible(true)}
             notification={true}
           >
-            <EuiIcon type="bell" aria-hidden={true} />
+            <EuiIcon type="bell" />
           </EuiHeaderSectionItemButton>
         </EuiHeaderSectionItem>
       </EuiHeaderSection>
@@ -150,7 +150,7 @@ const Popover = (props: any) => {
                 onClick={() => setIsPopoverVisible(true)}
                 notification={6}
               >
-                <EuiIcon type="popper" aria-hidden={true} />
+                <EuiIcon type="popper" />
               </EuiHeaderSectionItemButton>
             }
             isOpen={isPopoverVisible}

@@ -31,7 +31,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { language: 'html', transparentBackground: false },
   argTypes: {
     language: {
@@ -48,7 +48,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInText: Story = {
+export const InText: Story = {
   render: function Render() {
     return (
       <EuiText>

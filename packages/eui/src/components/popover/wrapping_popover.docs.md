@@ -8,7 +8,7 @@ docs_path: wrapping-popover
 
 `EuiWrappingPopover` is a popover that takes any existing DOM element as its `button` prop. Use it when the trigger is not a React element you render with the popover.
 
-<!-- eui-story id="layout-euiwrappingpopover--documentation" label="EuiWrappingPopover" height="320" -->
+<!-- eui-story id="layout-euiwrappingpopover--basic" label="EuiWrappingPopover" height="320" -->
 
 ## Usage
 

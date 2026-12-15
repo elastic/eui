@@ -202,7 +202,7 @@ I also found something suspicious: Update.exe`}
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { gutterSize: 'm' },
   argTypes: {
     gutterSize: { control: 'select', options: ['m', 'l', 'xl'] },

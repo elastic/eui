@@ -10,7 +10,7 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
-import { EuiButton, EuiButtonIcon } from '../../button';
+import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiAvatar } from '../../avatar';
 import {
@@ -222,38 +222,7 @@ const RenderInlineLayout = ({ compressed }: { compressed: boolean }) => (
   </EuiFlexGroup>
 );
 
-export const TallLabelAppend: Story = {
-  tags: ['vrt-only'],
-  args: {
-    children: <EuiFieldText />,
-    label: 'Text field label',
-    labelAppend: (
-      <EuiButtonIcon iconType="ellipsis" size="xs" aria-label="More options" />
-    ),
-  },
-};
-
-export const Documentation: Story = {
-  args: { isDisabled: false, isInvalid: false },
-  argTypes: {
-    isDisabled: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-  },
-  render: ({ isDisabled, isInvalid }: EuiFormRowProps) => (
-    <EuiFormRow
-      error="Enter your full name."
-      helpText="Your full name."
-      isDisabled={isDisabled}
-      isInvalid={isInvalid}
-      label="Name"
-    >
-      <EuiFieldText isInvalid={isInvalid} name="name" />
-    </EuiFormRow>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationFullWidth: Story = {
+export const FullWidth: Story = {
   render: function Render(_args: EuiFormRowProps) {
     return (
       <EuiFormRow
@@ -268,32 +237,7 @@ export const DocumentationFullWidth: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInline: Story = {
-  render: function Render(_args: EuiFormRowProps) {
-    return (
-      <EuiFlexGroup style={{ maxWidth: 600 }}>
-        <EuiFlexItem>
-          <EuiFormRow label="First name">
-            <EuiFieldText name="first-name" />
-          </EuiFormRow>
-        </EuiFlexItem>
-        <EuiFlexItem>
-          <EuiFormRow label="Last name">
-            <EuiFieldText name="last-name" />
-          </EuiFormRow>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiFormRow hasEmptyLabelSpace>
-            <EuiButton>Save</EuiButton>
-          </EuiFormRow>
-        </EuiFlexItem>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationInlineSizing: Story = {
+export const InlineSizing: Story = {
   render: function Render(_args: EuiFormRowProps) {
     return (
       <EuiFlexGroup style={{ maxWidth: 600 }}>
@@ -323,7 +267,7 @@ export const DocumentationInlineSizing: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationGlobalFullWidth: Story = {
+export const GlobalFullWidth: Story = {
   render: function Render(_args: EuiFormRowProps) {
     const [value, setValue] = useState('50');
 

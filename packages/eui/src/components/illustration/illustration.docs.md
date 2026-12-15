@@ -8,7 +8,7 @@ docs_path: illustration
 
 `EuiIllustration` renders theme-adaptive SVGs. Each illustration asset ships a `light` and a `dark` variant, and the component inlines the one that matches the current color mode. Toggle the color mode to see it change.
 
-<!-- eui-story id="display-euiillustration--documentation" label="EuiIllustration" height="268" -->
+<!-- eui-story id="display-euiillustration--basic" label="EuiIllustration" height="268" -->
 
 ## Usage
 

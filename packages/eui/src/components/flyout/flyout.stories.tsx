@@ -129,7 +129,7 @@ export const Playground: Story = {
   render: ({ ...args }) => <StatefulFlyout {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { side: 'right', size: 'm', type: 'overlay' },
   argTypes: {
     side: { control: 'select', options: ['left', 'right'] },
@@ -138,7 +138,7 @@ export const Documentation: Story = {
   },
   render: function Render({ side, size, type }: EuiFlyoutProps) {
     const [isOpen, setIsOpen] = useState(false);
-    const titleId = useGeneratedHtmlId({ prefix: 'documentationFlyoutTitle' });
+    const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
 
     return (
       <>
@@ -380,11 +380,11 @@ export const HighContrast: Story = {
   },
 };
 
-export const DocumentationResizable: Story = {
+export const Resizable: Story = {
   render: function Render(_args: EuiFlyoutProps) {
     const [isOpen, setIsOpen] = useState(false);
     const titleId = useGeneratedHtmlId({
-      prefix: 'documentationResizableFlyoutTitle',
+      prefix: 'resizableFlyoutTitle',
     });
 
     return (

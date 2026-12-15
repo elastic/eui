@@ -8,7 +8,7 @@ docs_path: panel
 
 `EuiPanel` is a building block for containing content. Other components, such as `EuiPage`, `EuiPopover` and `EuiCard`, use it as their base.
 
-<!-- eui-story id="layout-euipanel--documentation" label="EuiPanel" height="76" controls="color,hasBorder,hasShadow,paddingSize" -->
+<!-- eui-story id="layout-euipanel--playground" label="EuiPanel" height="76" controls="color,hasBorder,hasShadow,paddingSize" -->
 
 ## Types
 
@@ -46,7 +46,7 @@ Use `color` to add background shading to a panel, which helps show the container
 
 A panel in an `EuiFlexItem` always grows its height to match the item. This is useful for rows of panels. Set `grow={false}` to turn this off.
 
-<!-- eui-story id="layout-euipanel--documentation-grow" label="EuiPanel nested" height="160" width="768" -->
+<!-- eui-story id="layout-euipanel--grow" label="EuiPanel nested" height="160" width="768" -->
 
 ## Guidelines
 
@@ -58,7 +58,7 @@ Panels are a basic building block with many styles. They help segment and group 
 
 If the same panel style is used across several nested panels, the hierarchy is confusing and panels lose their value. There is no fixed order of styles. Varying the styles guides the user through the relationship of the content.
 
-<!-- eui-story id="layout-euipanel--documentation-nesting" label="EuiPanel nested" height="172" -->
+<!-- eui-story id="layout-euipanel--nesting" label="EuiPanel nested" height="172" -->
 
 Do break up stacked panel styles with different combinations, as above. Don't use the same style in a stack that is 3 or more panels deep.
 

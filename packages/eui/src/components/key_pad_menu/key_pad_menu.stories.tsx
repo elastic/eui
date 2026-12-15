@@ -75,48 +75,28 @@ export const Playground: Story = {
   args: {
     children: [
       <EuiKeyPadMenuItem label="Dashboard">
-        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+        <EuiIcon type="dashboardApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Canvas">
-        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+        <EuiIcon type="canvasApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Lens">
-        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+        <EuiIcon type="lensApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Visualize">
-        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+        <EuiIcon type="visualizeApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Graph">
-        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+        <EuiIcon type="graphApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Advanced Settings">
-        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+        <EuiIcon type="advancedSettingsApp" size="l" />
       </EuiKeyPadMenuItem>,
     ],
   },
 };
 
-export const Documentation: Story = {
-  render: (_args: EuiKeyPadMenuProps) => (
-    <EuiKeyPadMenu>
-      <EuiKeyPadMenuItem label="Dashboard">
-        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
-      </EuiKeyPadMenuItem>
-      <EuiKeyPadMenuItem label="Canvas">
-        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
-      </EuiKeyPadMenuItem>
-      <EuiKeyPadMenuItem label="Lens" isSelected>
-        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
-      </EuiKeyPadMenuItem>
-      <EuiKeyPadMenuItem label="Graph">
-        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
-      </EuiKeyPadMenuItem>
-    </EuiKeyPadMenu>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationItems: Story = {
+export const Items: Story = {
   render: function Render(_args: EuiKeyPadMenuProps) {
     const [selected, setSelected] = useState('lens');
 
@@ -148,7 +128,7 @@ export const DocumentationItems: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationBeta: Story = {
+export const BetaItems: Story = {
   render: (_args: EuiKeyPadMenuProps) => (
     <EuiKeyPadMenu>
       <EuiKeyPadMenuItem label="No beta">
@@ -175,7 +155,7 @@ export const DocumentationBeta: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationCheckable: Story = {
+export const CheckableWithLegend: Story = {
   render: function Render(_args: EuiKeyPadMenuProps) {
     const [selected, setSelected] = useState('lens');
 
@@ -227,7 +207,7 @@ export const CheckableSingle: Story = {
         name="single-checkable-radio"
         onChange={onChange}
       >
-        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+        <EuiIcon type="dashboardApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-1"
@@ -237,7 +217,7 @@ export const CheckableSingle: Story = {
         onChange={onChange}
         isSelected
       >
-        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+        <EuiIcon type="canvasApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-2"
@@ -246,7 +226,7 @@ export const CheckableSingle: Story = {
         name="single-checkable-radio"
         onChange={onChange}
       >
-        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+        <EuiIcon type="lensApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-3"
@@ -256,7 +236,7 @@ export const CheckableSingle: Story = {
         isDisabled
         onChange={onChange}
       >
-        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+        <EuiIcon type="visualizeApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-4"
@@ -265,7 +245,7 @@ export const CheckableSingle: Story = {
         name="single-checkable-radio"
         onChange={onChange}
       >
-        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+        <EuiIcon type="graphApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-5"
@@ -274,7 +254,7 @@ export const CheckableSingle: Story = {
         name="single-checkable-radio"
         onChange={onChange}
       >
-        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+        <EuiIcon type="advancedSettingsApp" size="l" />
       </EuiKeyPadMenuItem>,
     ],
     checkable: {
@@ -293,7 +273,7 @@ export const CheckableMulti: Story = {
         checkable="multi"
         onChange={onChange}
       >
-        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+        <EuiIcon type="dashboardApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-1"
@@ -302,7 +282,7 @@ export const CheckableMulti: Story = {
         onChange={onChange}
         isSelected
       >
-        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+        <EuiIcon type="canvasApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-2"
@@ -310,7 +290,7 @@ export const CheckableMulti: Story = {
         checkable="multi"
         onChange={onChange}
       >
-        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+        <EuiIcon type="lensApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-3"
@@ -319,7 +299,7 @@ export const CheckableMulti: Story = {
         isDisabled
         onChange={onChange}
       >
-        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+        <EuiIcon type="visualizeApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-4"
@@ -327,7 +307,7 @@ export const CheckableMulti: Story = {
         checkable="multi"
         onChange={onChange}
       >
-        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+        <EuiIcon type="graphApp" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         id="keyPadMenuItem-5"
@@ -335,7 +315,7 @@ export const CheckableMulti: Story = {
         checkable="multi"
         onChange={onChange}
       >
-        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+        <EuiIcon type="advancedSettingsApp" size="l" />
       </EuiKeyPadMenuItem>,
     ],
     checkable: {
@@ -351,10 +331,10 @@ export const HighContrast: Story = {
   args: {
     children: [
       <EuiKeyPadMenuItem label="Button" autoFocus>
-        <EuiIcon type="grid" size="l" aria-hidden={true} />
+        <EuiIcon type="grid" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Link" href="#">
-        <EuiIcon type="link" size="l" aria-hidden={true} />
+        <EuiIcon type="link" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         label="Badge"
@@ -362,13 +342,13 @@ export const HighContrast: Story = {
         betaBadgeTooltipContent="This module is an external app."
         betaBadgeIconType="external"
       >
-        <EuiIcon type="beta" size="l" aria-hidden={true} />
+        <EuiIcon type="beta" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Selected" isSelected>
-        <EuiIcon type="faceHappy" size="l" aria-hidden={true} />
+        <EuiIcon type="faceHappy" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Disabled" isDisabled>
-        <EuiIcon type="faceSad" size="l" aria-hidden={true} />
+        <EuiIcon type="faceSad" size="l" />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem
         label="Selected and disabled"
@@ -376,7 +356,7 @@ export const HighContrast: Story = {
         isDisabled
         href="#"
       >
-        <EuiIcon type="faceNeutral" size="l" aria-hidden={true} />
+        <EuiIcon type="faceNeutral" size="l" />
       </EuiKeyPadMenuItem>,
     ],
   },

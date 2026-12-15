@@ -8,7 +8,7 @@ docs_path: flex-group
 
 `EuiFlexGroup` sets up layouts for a single row of content, or a column with `direction="column"`. By default, each `EuiFlexItem` stretches to match its siblings.
 
-<!-- eui-story id="layout-euiflexgroup--documentation" label="EuiFlexGroup" height="44" width="768" controls="alignItems,direction,gutterSize" -->
+<!-- eui-story id="layout-euiflexgroup--basic" label="EuiFlexGroup" height="44" width="768" controls="alignItems,direction,gutterSize" -->
 
 ## Usage
 

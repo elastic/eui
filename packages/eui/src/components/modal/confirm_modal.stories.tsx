@@ -72,7 +72,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     buttonColor: 'danger',
     confirmButtonDisabled: false,
@@ -116,7 +116,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationTypeToConfirm: Story = {
+export const TypeToConfirm: Story = {
   render: function Render() {
     const [isOpen, setIsOpen] = useState(false);
     const [value, setValue] = useState('');

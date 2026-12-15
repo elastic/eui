@@ -8,7 +8,7 @@ docs_path: text-area
 
 `EuiTextArea` renders a basic `<textarea>`. Use it to let users enter longer, multi-line text.
 
-<!-- eui-story id="forms-euitextarea--documentation" label="EuiTextArea" height="178" controls="compressed,isInvalid,isLoading,resize" -->
+<!-- eui-story id="forms-euitextarea--basic" label="EuiTextArea" height="178" controls="compressed,isInvalid,isLoading,resize" -->
 
 ## Types
 

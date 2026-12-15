@@ -8,7 +8,7 @@ docs_path: page-section
 
 `EuiPageSection` is a stackable component that is essentially an `EuiPanel` with props for quickly creating common page usages. It is meant to be a direct descendant of `EuiPageBody`.
 
-<!-- eui-story id="layout-euipage-euipagesection--documentation" label="EuiPageSection" height="93" controls="bottomBorder,paddingSize" -->
+<!-- eui-story id="layout-euipage-euipagesection--basic" label="EuiPageSection" height="93" controls="bottomBorder,paddingSize" -->
 
 ## Usage
 

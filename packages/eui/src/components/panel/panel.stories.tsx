@@ -35,6 +35,10 @@ const meta: Meta<EuiPanelProps> = {
     ['aria-label']: {
       if: { arg: 'onClick', eq: true },
     },
+    color: { control: 'select', options: COLORS },
+    hasBorder: { control: 'boolean' },
+    hasShadow: { control: 'boolean' },
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
   },
   args: {
     paddingSize: 'm',
@@ -57,33 +61,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: {
-    color: 'plain',
-    hasBorder: true,
-    hasShadow: false,
-    paddingSize: 'm',
-  },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    hasBorder: { control: 'boolean' },
-    hasShadow: { control: 'boolean' },
-    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
-  },
-  render: ({ color, hasBorder, hasShadow, paddingSize }: EuiPanelProps) => (
-    <EuiPanel
-      color={color}
-      hasBorder={hasBorder}
-      hasShadow={hasShadow}
-      paddingSize={paddingSize}
-    >
-      Panel content
-    </EuiPanel>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationGrow: Story = {
+export const Grow: Story = {
   render: (_args: EuiPanelProps) => (
     <EuiFlexGroup gutterSize="l">
       <EuiFlexItem>
@@ -106,7 +84,7 @@ export const DocumentationGrow: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationNesting: Story = {
+export const Nesting: Story = {
   render: (_args: EuiPanelProps) => (
     <EuiPanel hasBorder={false} hasShadow>
       Panel 1

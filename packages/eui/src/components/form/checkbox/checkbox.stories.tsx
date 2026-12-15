@@ -41,7 +41,7 @@ export const Playground: Story = {
   render: (args) => <StatefulCheckbox {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { disabled: false, label: 'Send me product updates' },
   argTypes: {
     disabled: { control: 'boolean' },
@@ -54,7 +54,7 @@ export const Documentation: Story = {
       <EuiCheckbox
         checked={checked}
         disabled={disabled}
-        id="documentation-checkbox"
+        id="basic-checkbox"
         label={label}
         onChange={(event) => setChecked(event.target.checked)}
       />

@@ -8,7 +8,7 @@ docs_path: skeleton-loading
 
 `EuiSkeletonLoading` is a light wrapper around the [EuiSkeleton](/docs/components/skeleton/) components. It handles loading accessibility and flips between skeleton content and loaded content.
 
-<!-- eui-story id="display-euiskeletonloading-euiskeletonloading--documentation" label="EuiSkeletonLoading" height="136" controls="isLoading" -->
+<!-- eui-story id="display-euiskeletonloading-euiskeletonloading--playground" label="EuiSkeletonLoading" height="192" controls="isLoading" -->
 
 ## Usage
 

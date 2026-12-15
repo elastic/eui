@@ -172,7 +172,7 @@ export const HighContrastMode: Story = {
   render: (args) => <StatefulPopover {...args} />,
 };
 
-export const DocumentationFooter: Story = {
+export const Footer: Story = {
   render: function Render(_args: EuiPopoverProps) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -196,7 +196,7 @@ export const DocumentationFooter: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInitialFocus: Story = {
+export const InitialFocus: Story = {
   render: function Render(_args: EuiPopoverProps) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -220,7 +220,7 @@ export const DocumentationInitialFocus: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationOutsideClick: Story = {
+export const OutsideClick: Story = {
   render: function Render(_args: EuiPopoverProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [isModalVisible, setIsModalVisible] = useState(false);
@@ -265,7 +265,7 @@ export const DocumentationOutsideClick: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationContainer: Story = {
+export const Container: Story = {
   render: function Render(_args: EuiPopoverProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [panelRef, setPanelRef] = useState<HTMLDivElement | null>(null);
@@ -297,7 +297,7 @@ export const DocumentationContainer: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { anchorPosition: 'downLeft', panelPaddingSize: 'm' },
   argTypes: {
     anchorPosition: {

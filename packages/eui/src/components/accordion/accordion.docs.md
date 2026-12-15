@@ -10,7 +10,7 @@ docs_path: accordion
 
 `buttonContent` defines the clickable area. On click, the accordion shows its children and animates to their height.
 
-<!-- eui-story id="layout-euiaccordion--documentation" label="EuiAccordion" height="120" controls="arrowDisplay,isDisabled" -->
+<!-- eui-story id="layout-euiaccordion--basic" label="EuiAccordion" height="120" controls="arrowDisplay,isDisabled" -->
 
 ## Usage
 
@@ -31,7 +31,7 @@ The component keeps its open and closed state internally. To control it yourself
 
 Update your state in `onToggle` so the accordion and your own controls stay in sync. The example toggles the accordion from a button group outside of it.
 
-<!-- eui-story id="layout-euiaccordion--documentation-controlled" label="EuiAccordion controlled" height="100" -->
+<!-- eui-story id="layout-euiaccordion--controlled" label="EuiAccordion controlled" height="100" -->
 
 ### Extra actions
 
@@ -79,7 +79,7 @@ Links, buttons or form elements in `buttonContent` cause problems with the wrapp
 
 If the interactive content should not expand the accordion, call `e.stopPropagation()` on that element yourself.
 
-<!-- eui-story id="layout-euiaccordion--documentation-interactive-button-content" label="EuiAccordion interactive trigger" height="68" -->
+<!-- eui-story id="layout-euiaccordion--interactive-button-content" label="EuiAccordion interactive trigger" height="68" -->
 
 :::{accessibility} Accessibility requirement
 Accordions need a focusable button. Setting `buttonElement` to anything other than `button` forces the arrow to show.

@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { COLORS, EuiLink, EuiLinkProps } from './link';
@@ -34,25 +33,10 @@ export const Playground: Story = {
     children: 'Elastic website',
     href: 'http://www.elastic.co/',
   },
-};
-
-export const Documentation: Story = {
-  args: { color: 'text', external: true },
   argTypes: {
     color: { control: 'select', options: COLORS },
     external: { control: 'boolean' },
   },
-  render: ({ color, external }: EuiLinkProps) => (
-    <EuiLink
-      color={color}
-      external={external}
-      href="https://www.elastic.co"
-      target="_blank"
-    >
-      Elastic website
-    </EuiLink>
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 export const External: Story = {

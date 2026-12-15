@@ -8,7 +8,7 @@ docs_path: form-control-button
 
 `EuiFormControlButton` renders a semantic `button` element that looks like a form input. Use it for interactive buttons inside form layouts that must keep the form control styling, for example to open a popover.
 
-<!-- eui-story id="forms-euiform-euiformcontrolbutton--documentation" label="EuiFormControlButton" height="68" controls="compressed,isDisabled,isInvalid" -->
+<!-- eui-story id="forms-euiform-euiformcontrolbutton--basic" label="EuiFormControlButton" height="68" controls="compressed,isDisabled,isInvalid" -->
 
 ## Usage
 
@@ -30,13 +30,13 @@ It takes the base [`EuiButtonEmpty`](/docs/components/button-empty/) props plus 
 
 The example below shows a placeholder only, a value only, and a value with an icon and a badge.
 
-<!-- eui-story id="forms-euiform-euiformcontrolbutton--documentation-content" label="EuiFormControlButton content" height="240" -->
+<!-- eui-story id="forms-euiform-euiformcontrolbutton--content" label="EuiFormControlButton content" height="240" -->
 
 ### Popovers
 
 For a popover, wrap the button in `EuiInputPopover`. Set `role="combobox"`, `aria-expanded` and `aria-controls` on the button. The example below shows a popover with a selectable list.
 
-<!-- eui-story id="forms-euiform-euiformcontrolbutton--documentation-popover" label="EuiFormControlButton popover" height="360" -->
+<!-- eui-story id="forms-euiform-euiformcontrolbutton--with-popover" label="EuiFormControlButton popover" height="360" -->
 
 ## API
 

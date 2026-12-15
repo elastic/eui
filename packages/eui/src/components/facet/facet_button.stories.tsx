@@ -6,20 +6,21 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   disableStorybookControls,
   moveStorybookControlsToCategory,
 } from '../../../.storybook/utils';
-import { EuiIcon } from '../icon';
 import { EuiFacetButton, EuiFacetButtonProps } from './facet_button';
 
 const meta: Meta<EuiFacetButtonProps> = {
   title: 'Navigation/EuiFacetButton',
   component: EuiFacetButton,
   argTypes: {
+    isDisabled: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    isSelected: { control: 'boolean' },
     // TODO: icon
     // TODO: minWidth has multiple types
   },
@@ -63,25 +64,4 @@ export const Playground: Story = {
     children: 'Facet button',
     quantity: 0,
   },
-};
-
-export const Documentation: Story = {
-  args: { isDisabled: false, isLoading: false, isSelected: false },
-  argTypes: {
-    isDisabled: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-    isSelected: { control: 'boolean' },
-  },
-  render: ({ isDisabled, isLoading, isSelected }: EuiFacetButtonProps) => (
-    <EuiFacetButton
-      icon={<EuiIcon type="dot" color="success" aria-hidden={true} />}
-      isDisabled={isDisabled}
-      isLoading={isLoading}
-      isSelected={isSelected}
-      quantity={6}
-    >
-      Label or color indicator
-    </EuiFacetButton>
-  ),
-  parameters: { vrt: { skip: true } },
 };

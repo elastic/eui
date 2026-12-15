@@ -10,7 +10,7 @@ docs_path: toast
 
 Do not use it for historical actions, such as "Your report built 30 minutes ago". A user should never be greeted with toasts when starting a session. Keep toasts brief and avoid long paragraphs of text or titling.
 
-<!-- eui-story id="display-euitoast--documentation" label="EuiToast" height="111" controls="color,text,title" -->
+<!-- eui-story id="display-euitoast--basic" label="EuiToast" height="111" controls="color,text,title" -->
 
 ## Types
 
@@ -35,13 +35,13 @@ Each `color` renders a matching icon by default. Use `iconType` to override it. 
 
 `onClose` adds a dismiss button. `actionProps` adds a `primary` action and an optional `secondary` action. A `secondary` action on its own, without a `primary`, is not supported.
 
-<!-- eui-story id="display-euitoast--documentation-actions" label="EuiToast with actions" height="155" -->
+<!-- eui-story id="display-euitoast--action-buttons" label="EuiToast with actions" height="155" -->
 
 ### Countdown animation
 
 Set `animationMs` to show a countdown animation on top of the toast. It shows the time that remains until the toast is dismissed.
 
-<!-- eui-story id="display-euitoast--documentation-animation" label="EuiToast with a countdown animation" height="167" -->
+<!-- eui-story id="display-euitoast--countdown-animation" label="EuiToast with a countdown animation" height="167" -->
 
 ## Guidelines
 

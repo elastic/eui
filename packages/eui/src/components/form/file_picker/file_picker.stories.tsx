@@ -24,6 +24,11 @@ import {
 const meta: Meta<EuiFilePickerProps> = {
   title: 'Forms/EuiFilePicker',
   component: EuiFilePicker,
+  argTypes: {
+    display: { control: 'select', options: ['default', 'large'] },
+    initialPromptText: { control: 'text' },
+    multiple: { control: 'boolean' },
+  },
   args: {
     initialPromptText: 'Select or drag and drop a file',
     compressed: false,
@@ -33,7 +38,6 @@ const meta: Meta<EuiFilePickerProps> = {
     fullWidth: false,
     isInvalid: false,
     isLoading: false,
-    multiple: false,
     id: '',
     name: '',
   },
@@ -99,29 +103,7 @@ export const ControlledWithFiles: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: {
-    display: 'large',
-    initialPromptText: 'Select or drag and drop multiple files',
-    multiple: true,
-  },
-  argTypes: {
-    display: { control: 'select', options: ['default', 'large'] },
-    initialPromptText: { control: 'text' },
-    multiple: { control: 'boolean' },
-  },
-  render: ({ display, initialPromptText, multiple }: EuiFilePickerProps) => (
-    <EuiFilePicker
-      aria-label="Use aria labels when no actual label is in use"
-      display={display}
-      initialPromptText={initialPromptText}
-      multiple={multiple}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationRemoveFiles: Story = {
+export const RemoveFiles: Story = {
   render: function Render() {
     const filePickerRef = useRef<EuiFilePickerRef>(null);
     const [hasFiles, setHasFiles] = useState(false);
@@ -149,7 +131,7 @@ export const DocumentationRemoveFiles: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationFileList: Story = {
+export const SelectedFileList: Story = {
   render: function Render() {
     const [files, setFiles] = useState<File[]>([]);
 

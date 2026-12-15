@@ -115,7 +115,7 @@ export const FilledPrimaryAction: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'highlighted', size: 'm' },
   argTypes: {
     color: { control: 'select', options: ['highlighted', 'plain'] },

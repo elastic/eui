@@ -19,6 +19,9 @@ const meta: Meta<EuiFieldTextProps> = {
   title: 'Forms/EuiFieldText',
   component: EuiFieldText,
   argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
     // For quicker/easier QA
     icon: { control: 'text' },
     prepend: { control: 'text' },
@@ -98,23 +101,4 @@ export const AutoFill: Story = {
   args: {
     name: 'autofill-test',
   },
-};
-
-export const Documentation: Story = {
-  args: { compressed: false, isInvalid: false, isLoading: false },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-  },
-  render: ({ compressed, isInvalid, isLoading }: EuiFieldTextProps) => (
-    <EuiFieldText
-      aria-label="Use aria labels when no actual label is in use"
-      compressed={compressed}
-      isInvalid={isInvalid}
-      isLoading={isLoading}
-      placeholder="Placeholder text"
-    />
-  ),
-  parameters: { vrt: { skip: true } },
 };

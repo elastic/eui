@@ -14,7 +14,7 @@ Each `EuiModal` needs a specific set of nested child components. You can omit so
 If your modal content is complex or takes a long time to complete, consider using an [EuiFlyout](/docs/components/flyout/) instead.
 :::
 
-<!-- eui-story id="layout-euimodal-euimodal--documentation" label="EuiModal" height="400" controls="maxWidth" -->
+<!-- eui-story id="layout-euimodal-euimodal--basic" label="EuiModal" height="400" controls="maxWidth" -->
 
 ## Types
 
@@ -70,7 +70,7 @@ If the trigger element is removed from the DOM before the modal closes, focus wi
 
 The child components of `EuiModal` must be in a specific order, so you can only wrap the contents of `EuiModalBody` in a `<form>` element. Hook up the submit button in `EuiModalFooter` by setting its `form` prop to the `id` of the form. The example below shows this setup.
 
-<!-- eui-story id="layout-euimodal-euimodal--documentation-form" label="EuiModal nested" height="400" -->
+<!-- eui-story id="layout-euimodal-euimodal--with-form" label="EuiModal nested" height="400" -->
 
 ### Setting width
 

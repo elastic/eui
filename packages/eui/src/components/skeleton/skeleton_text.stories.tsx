@@ -19,6 +19,10 @@ import { EuiSkeletonText, EuiSkeletonTextProps } from './skeleton_text';
 const meta: Meta<EuiSkeletonTextProps> = {
   title: 'Display/EuiSkeletonLoading/EuiSkeletonText',
   component: EuiSkeletonText,
+  argTypes: {
+    lines: { control: 'number' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+  },
   args: {
     isLoading: true,
     lines: 3,
@@ -42,19 +46,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: { lines: 3, size: 'm' },
-  argTypes: {
-    lines: { control: 'number' },
-    size: { control: 'select', options: ['xs', 's', 'm'] },
-  },
-  render: ({ lines, size }: EuiSkeletonTextProps) => (
-    <EuiSkeletonText contentAriaLabel="Description" lines={lines} size={size} />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationLoading: Story = {
+export const ToggleLoading: Story = {
   render: function Render(_args: EuiSkeletonTextProps) {
     const [isLoading, setIsLoading] = useState(true);
 

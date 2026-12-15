@@ -8,7 +8,7 @@ docs_path: split-panel
 
 `EuiSplitPanel` joins one outer and several inner [panels](/docs/components/panel/). Use `EuiSplitPanel.Outer` and `EuiSplitPanel.Inner`.
 
-<!-- eui-story id="layout-euisplitpanel--documentation" label="EuiSplitPanel" height="76" width="768" controls="direction" -->
+<!-- eui-story id="layout-euisplitpanel--basic" label="EuiSplitPanel" height="76" width="768" controls="direction" -->
 
 ## Types
 
@@ -30,7 +30,7 @@ A `row` stacks on small screens. Pass breakpoint names, such as `['xs', 's']`, t
 
 `Outer` does not grow by default. Set `grow` on it to fill the height of its `EuiFlexItem`. `Inner` panels grow to share the space of the outer panel. Set `grow={false}` on an `Inner` to size it to its content. Use `color` on `Inner` to shade one part, for example `subdued`.
 
-<!-- eui-story id="layout-euisplitpanel--documentation-grow" label="EuiSplitPanel nested" height="175" -->
+<!-- eui-story id="layout-euisplitpanel--grow" label="EuiSplitPanel nested" height="175" -->
 
 ## API
 

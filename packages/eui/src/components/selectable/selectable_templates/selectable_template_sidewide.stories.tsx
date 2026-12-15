@@ -142,7 +142,7 @@ export const VRT: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiSelectableTemplateSitewideProps) => (
     <EuiSelectableTemplateSitewide
       options={[
@@ -172,7 +172,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPopoverButton: Story = {
+export const WithPopoverButton: Story = {
   render: (_args: EuiSelectableTemplateSitewideProps) => (
     <EuiSelectableTemplateSitewide
       options={[

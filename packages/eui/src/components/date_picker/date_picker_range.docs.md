@@ -8,7 +8,7 @@ docs_path: date-picker-range
 
 To create a single date range control, use `EuiDatePickerRange` and pass individual `EuiDatePicker` components as `startDateControl` and `endDateControl`.
 
-<!-- eui-story id="forms-euidatepickerrange--documentation" label="EuiDatePickerRange" height="340" controls="compressed,fullWidth,isInvalid" -->
+<!-- eui-story id="forms-euidatepickerrange--basic" label="EuiDatePickerRange" height="340" controls="compressed,fullWidth,isInvalid" -->
 
 ## Types
 
@@ -30,13 +30,13 @@ Use `iconType` and `iconSide` to change the icon, or set `iconType={false}` to r
 
 Use `inline` to show both calendars directly in the page instead of in a popover. It ignores `iconType`, `fullWidth`, `prepend` and `append`. If you do not need the default inline shadow, set `shadow={false}`. The example below shows both inline calendars.
 
-<!-- eui-story id="forms-euidatepickerrange--documentation-inline" label="EuiDatePickerRange inline" height="296" -->
+<!-- eui-story id="forms-euidatepickerrange--inline-calendars" label="EuiDatePickerRange inline" height="296" -->
 
 ### Dynamic `minDate` and `maxDate`
 
 Set `minDate` and `maxDate` on each picker and update them from `startDate` and `endDate`. Users then get immediate feedback on which range values are allowed. Set `isInvalid` on the range when the values do not fit. The example below does this.
 
-<!-- eui-story id="forms-euidatepickerrange--documentation-linked-range" label="EuiDatePickerRange linked range" height="340" -->
+<!-- eui-story id="forms-euidatepickerrange--linked-range" label="EuiDatePickerRange linked range" height="340" -->
 
 ### Custom pickers
 

@@ -77,7 +77,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'warning', size: 'm' },
   argTypes: {
     color: { control: 'select', options: COLORS },
@@ -98,7 +98,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationActions: Story = {
+export const ActionButtons: Story = {
   render: function Render() {
     return (
       <>
@@ -125,7 +125,7 @@ export const DocumentationActions: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationDismissible: Story = {
+export const Dismissible: Story = {
   render: function Render() {
     const [isShown, setIsShown] = useState(true);
 

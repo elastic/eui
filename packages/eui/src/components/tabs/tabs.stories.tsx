@@ -76,7 +76,7 @@ const StatefulTabs: FunctionComponent<EuiTabsProps> = (args) => {
   );
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { bottomBorder: true, expand: false, size: 'm' },
   argTypes: {
     bottomBorder: { control: 'boolean' },

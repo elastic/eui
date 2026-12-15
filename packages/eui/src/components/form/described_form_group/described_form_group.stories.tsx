@@ -60,20 +60,6 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  render: (_args: EuiDescribedFormGroupProps) => (
-    <EuiDescribedFormGroup
-      title={<h3>Group title</h3>}
-      description={<p>Short text that explains the fields.</p>}
-    >
-      <EuiFormRow label="Text field">
-        <EuiFieldText name="first" />
-      </EuiFormRow>
-    </EuiDescribedFormGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 export const ImplicitTitles: Story = {
   args: {
     title: <h2 id="titleId">Implicit titles</h2>,

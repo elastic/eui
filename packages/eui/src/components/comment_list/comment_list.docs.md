@@ -8,7 +8,7 @@ docs_path: comment-list
 
 `EuiCommentList` is a timeline built on `EuiTimeline`. Use it to show comments or actions that a user or the system performed.
 
-<!-- eui-story id="display-euicomment-euicommentlist--documentation" label="EuiCommentList" height="151" controls="gutterSize" -->
+<!-- eui-story id="display-euicomment-euicommentlist--basic" label="EuiCommentList" height="151" controls="gutterSize" -->
 
 ## Usage
 

@@ -8,7 +8,7 @@ docs_path: resizable-container
 
 `EuiResizableContainer` lays out resizable panels. It uses a render prop that gives you `EuiResizablePanel` and `EuiResizableButton`. Put a button between two panels.
 
-<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--documentation" label="EuiResizableContainer" height="228" controls="direction" -->
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--basic" label="EuiResizableContainer" height="228" controls="direction" -->
 
 ## Types
 
@@ -56,7 +56,7 @@ Panels can be collapsible. A collapsible panel hides its content and shrinks to 
 
 Set `mode="collapsible"` on a panel that may collapse, and `mode="main"` on the panel that takes the space. From the `mode` values, the container decides where to place the toggle button and how collapsing works. To prevent empty states, not every panel can be `collapsible`. At least one panel must be `main`.
 
-<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--documentation-collapsible" label="EuiResizableContainer collapsible" height="228" -->
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--with-collapsible-panel" label="EuiResizableContainer collapsible" height="228" -->
 
 ### Responsive layout
 

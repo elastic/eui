@@ -66,7 +66,7 @@ type Story = StoryObj<EuiFieldPasswordProps>;
 
 export const Playground: Story = {};
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, isInvalid: false, type: 'dual' },
   argTypes: {
     compressed: { control: 'boolean' },

@@ -8,7 +8,7 @@ docs_path: loading-spinner
 
 `EuiLoadingSpinner` is a simple spinner for most loading contexts.
 
-<!-- eui-story id="display-euiloadingspinner--documentation" label="EuiLoadingSpinner" height="55" controls="size" -->
+<!-- eui-story id="display-euiloadingspinner--playground" label="EuiLoadingSpinner" height="47" controls="size" -->
 
 ## Types
 

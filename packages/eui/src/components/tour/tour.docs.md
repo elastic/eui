@@ -8,7 +8,7 @@ docs_path: tour
 
 The tour components are a flexible and customizable way to showcase items on a page in an ordered manner. They augment existing elements on the page without altering their functionality.
 
-<!-- eui-story id="display-euitour-euitourstep--documentation" label="EuiTourStep" height="320" width="768" overlay controls="anchorPosition,content,title" -->
+<!-- eui-story id="display-euitour-euitourstep--basic" label="EuiTourStep" height="320" width="768" overlay controls="anchorPosition,content,title" -->
 
 ## Types
 
@@ -29,7 +29,7 @@ Instead of wrapping the target element, use the `anchor` prop to specify a DOM n
 
 The example below runs a two-step tour with `anchor` selectors.
 
-<!-- eui-story id="display-euitour-euitourstep--documentation-hook" label="EuiTourStep with useEuiTour" height="400" width="768" overlay -->
+<!-- eui-story id="display-euitour-euitourstep--with-hook" label="EuiTourStep with useEuiTour" height="400" width="768" overlay -->
 
 ### Guided tour
 

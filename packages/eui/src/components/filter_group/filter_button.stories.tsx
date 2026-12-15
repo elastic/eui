@@ -55,7 +55,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { hasActiveFilters: true, isSelected: false, isToggle: false },
   argTypes: {
     hasActiveFilters: { control: 'boolean' },
@@ -83,7 +83,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationLongList: Story = {
+export const LongList: Story = {
   render: function Render(_args: EuiFilterButtonProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [options, setOptions] = useState<EuiSelectableOption[]>([

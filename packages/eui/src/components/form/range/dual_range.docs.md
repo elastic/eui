@@ -12,7 +12,7 @@ docs_path: dual-range
 Use it only when the precise value is not considered important. If it does matter, add the `showInput` prop or use `EuiFieldNumber` instead.
 :::
 
-<!-- eui-story id="forms-euidualrange--documentation" label="EuiDualRange" height="68" controls="compressed,disabled,showLabels" -->
+<!-- eui-story id="forms-euidualrange--basic" label="EuiDualRange" height="68" controls="compressed,disabled,showLabels" -->
 
 ## Usage
 
@@ -26,7 +26,7 @@ Set `min`, `max`, `value` and `onChange`. `value` is a `[lower, upper]` array.
 
 Set `isDraggable` to let users drag the highlighted area between the handles.
 
-<!-- eui-story id="forms-euidualrange--documentation-draggable" label="EuiDualRange draggable" height="68" -->
+<!-- eui-story id="forms-euidualrange--draggable" label="EuiDualRange draggable" height="68" -->
 
 ### Inputs
 
@@ -34,7 +34,7 @@ Use `showInput` for precise values. It adds number inputs on both sides of the s
 
 Pass empty strings as the `value` to let the inputs be blank. The handles then sit at the minimum and maximum positions.
 
-<!-- eui-story id="forms-euidualrange--documentation-input" label="EuiDualRange input" height="68" -->
+<!-- eui-story id="forms-euidualrange--accessible-inputs" label="EuiDualRange input" height="68" -->
 
 ### Inputs with range in a dropdown
 

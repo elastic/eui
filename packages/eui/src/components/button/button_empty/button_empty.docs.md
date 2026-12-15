@@ -10,7 +10,7 @@ docs_path: button-empty
 
 It reduces a button's visual importance, supports the `xs` size and has a `flush` prop for alignment.
 
-<!-- eui-story id="navigation-euibuttonempty--documentation" label="EuiButtonEmpty" height="68" controls="color,isLoading,size" -->
+<!-- eui-story id="navigation-euibuttonempty--playground" label="EuiButtonEmpty" height="68" controls="color,isLoading,size" -->
 
 ## Usage
 
@@ -20,7 +20,7 @@ Use `flush` to remove the horizontal padding, so the text lines up with the cont
 
 The example below shows `flush="left"` under a panel title and `flush="right"` in a right-aligned panel.
 
-<!-- eui-story id="navigation-euibuttonempty--documentation-flush" label="EuiButtonEmpty flush" height="165" -->
+<!-- eui-story id="navigation-euibuttonempty--flush" label="EuiButtonEmpty flush" height="165" -->
 
 ### Size
 

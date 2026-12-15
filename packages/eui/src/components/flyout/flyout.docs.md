@@ -8,7 +8,7 @@ docs_path: flyout
 
 `EuiFlyout` is a fixed position panel that slides in from the side of the window. Use it for detailed context or complex forms when the user should keep their place on the page. It is a good alternative to a modal when the action is not transient.
 
-<!-- eui-story id="layout-euiflyout-euiflyout--documentation" label="EuiFlyout" height="320" controls="side,size,type" -->
+<!-- eui-story id="layout-euiflyout-euiflyout--basic" label="EuiFlyout" height="320" controls="side,size,type" -->
 
 ## Types
 
@@ -96,7 +96,7 @@ Set reasonable numeric `minWidth` and `maxWidth` values based on the flyout cont
 
 `onResize` is called only when the user resizes the flyout, so a width you save from it is never replaced by a shrunk one.
 
-<!-- eui-story id="layout-euiflyout-euiflyout--documentation-resizable" label="EuiFlyout resizable" height="320" -->
+<!-- eui-story id="layout-euiflyout-euiflyout--resizable" label="EuiFlyout resizable" height="320" -->
 
 #### Resizing in a session
 

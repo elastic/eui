@@ -21,6 +21,10 @@ export default meta;
 type Story = StoryObj<EuiAspectRatioProps>;
 
 export const Playground: Story = {
+  argTypes: {
+    height: { control: 'number' },
+    width: { control: 'number' },
+  },
   args: {
     height: 9,
     width: 16,
@@ -40,21 +44,3 @@ export const Playground: Story = {
   },
 };
 disableStorybookControls(Playground, ['children']);
-
-export const Documentation: Story = {
-  args: { height: 9, width: 16 },
-  argTypes: {
-    height: { control: 'number' },
-    width: { control: 'number' },
-  },
-  render: ({ height, width }: EuiAspectRatioProps) => (
-    <EuiAspectRatio height={height} maxWidth={500} width={width}>
-      <iframe
-        title="Elastic is a search company"
-        src="https://www.youtube.com/embed/yJarWSLRM24"
-        allowFullScreen
-      />
-    </EuiAspectRatio>
-  ),
-  parameters: { vrt: { skip: true } },
-};

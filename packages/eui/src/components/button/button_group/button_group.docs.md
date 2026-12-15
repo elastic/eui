@@ -8,7 +8,7 @@ docs_path: button-group
 
 `EuiButtonGroup` groups related buttons together. Use it for related actions or for radio-like and checkbox-like toggles.
 
-<!-- eui-story id="navigation-euibuttongroup--documentation" label="EuiButtonGroup" height="60" controls="gutterSize,isFullWidth" -->
+<!-- eui-story id="navigation-euibuttongroup--with-children" label="EuiButtonGroup" height="60" controls="gutterSize,isFullWidth" -->
 
 ## Types
 
@@ -54,7 +54,7 @@ By default the segmented group wraps depending on the available space. Use `wrap
 
 The example below shows a segmented group with dividers, and a vertical one.
 
-<!-- eui-story id="navigation-euibuttongroup--documentation-segmented" label="EuiButtonGroup segmented" height="89" -->
+<!-- eui-story id="navigation-euibuttongroup--segmented-with-dividers" label="EuiButtonGroup segmented" height="89" -->
 
 #### Vertical layout
 
@@ -71,7 +71,7 @@ Every child button must have a unique `id` so the group can track and communicat
 
 The example below uses single selection with `variant="selection"`.
 
-<!-- eui-story id="navigation-euibuttongroup--documentation-selection" label="EuiButtonGroup nested" height="60" -->
+<!-- eui-story id="navigation-euibuttongroup--selection-variant" label="EuiButtonGroup nested" height="60" -->
 
 Use `display` to change the visual style of a selection group:
 
@@ -115,7 +115,7 @@ This is a pattern for button groups inside compressed forms. Match the form elem
 
 The example below shows an options API group in a compressed form. For a more detailed example, see the "Complex example" on the [compressed forms](/docs/patterns/compressed-forms/) page.
 
-<!-- eui-story id="navigation-euibuttongroup--documentation-compressed" label="EuiButtonGroup compressed" height="60" -->
+<!-- eui-story id="navigation-euibuttongroup--compressed" label="EuiButtonGroup compressed" height="60" -->
 
 ## API
 

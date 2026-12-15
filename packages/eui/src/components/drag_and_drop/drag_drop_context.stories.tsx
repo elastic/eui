@@ -76,7 +76,7 @@ export const Playground: Story = {
   },
 };
 
-const DocumentationExample = () => {
+const ReorderExample = () => {
   const [list, setList] = useState([
     { id: 'item-1', content: 'Item 1' },
     { id: 'item-2', content: 'Item 2' },
@@ -107,8 +107,8 @@ const DocumentationExample = () => {
   );
 };
 
-export const Documentation: Story = {
-  render: (_args: DragDropContextProps) => <DocumentationExample />,
+export const Reorder: Story = {
+  render: (_args: DragDropContextProps) => <ReorderExample />,
   parameters: {
     codeSnippet: {
       snippet: `const [list, setList] = useState([
@@ -139,7 +139,7 @@ const onDragEnd = ({ source, destination }) => {
   },
 };
 
-export const DocumentationCustomDragHandle: Story = {
+export const CustomDragHandle: Story = {
   render: function Render(_args: DragDropContextProps) {
     const [list, setList] = useState([
       { id: 'item-1', content: 'Item 1' },
@@ -194,7 +194,7 @@ export const DocumentationCustomDragHandle: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationMoveBetweenLists: Story = {
+export const MoveBetweenLists: Story = {
   render: function Render(_args: DragDropContextProps) {
     const [lists, setLists] = useState<
       Record<string, Array<{ id: string; content: string }>>

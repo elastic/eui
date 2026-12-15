@@ -197,7 +197,7 @@ export const InteractiveChildren: Story = {
   }),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { anchorPosition: 'downLeft', fullWidth: false },
   argTypes: {
     anchorPosition: {

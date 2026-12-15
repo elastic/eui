@@ -8,7 +8,7 @@ docs_path: filter-group
 
 `EuiFilterGroup` wraps `EuiFilterButton` components in one container. It looks right next to form fields like search.
 
-<!-- eui-story id="forms-euifiltergroup--documentation" label="EuiFilterGroup" height="68" controls="display,fullWidth,showDividers" -->
+<!-- eui-story id="forms-euifiltergroup--basic" label="EuiFilterGroup" height="68" controls="display,fullWidth,showDividers" -->
 
 ## Usage
 

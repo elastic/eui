@@ -8,7 +8,7 @@ docs_path: tabs
 
 `EuiTabs` wraps `EuiTab` children to organize related but unique content for one subject. Tabs show and hide content with in-page navigation.
 
-<!-- eui-story id="navigation-euitabs-euitabs--documentation" label="EuiTabs" height="68" controls="bottomBorder,expand,size" -->
+<!-- eui-story id="navigation-euitabs-euitabs--basic" label="EuiTabs" height="68" controls="bottomBorder,expand,size" -->
 
 ## Types
 

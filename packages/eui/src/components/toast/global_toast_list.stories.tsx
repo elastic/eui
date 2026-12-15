@@ -69,7 +69,7 @@ export const Playground: Story = {
   render: (args) => <StatefulGlobalToastList {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     showNotificationBadge: true,
     side: 'right',
@@ -97,7 +97,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationState: Story = {
+export const WithState: Story = {
   render: function Render() {
     const [toasts, setToasts] = useState<Toast[]>([]);
     const [toastCount, setToastCount] = useState(0);

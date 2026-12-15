@@ -8,7 +8,7 @@ docs_path: page-sidebar
 
 `EuiPageSidebar` is the side column of a page layout. It sits next to `EuiPageBody` inside `EuiPage`.
 
-<!-- eui-story id="layout-euipage-euipagesidebar--documentation" label="EuiPageSidebar" height="64" width="768" controls="hasEmbellish,paddingSize" -->
+<!-- eui-story id="layout-euipage-euipagesidebar--basic" label="EuiPageSidebar" height="64" width="768" controls="hasEmbellish,paddingSize" -->
 
 ## Usage
 
@@ -16,7 +16,7 @@ docs_path: page-sidebar
 
 `EuiPageSidebar` has few settings of its own, but it decides how the rest of the page is laid out. Put it next to `EuiPageBody` inside `EuiPage`, and wrap all the other page contents in the body. Set `panelled` on the body when you have a sidebar.
 
-<!-- eui-story id="layout-euipage-euipagesidebar--documentation-panelled" label="EuiPageSidebar nested" height="80" -->
+<!-- eui-story id="layout-euipage-euipagesidebar--panelled" label="EuiPageSidebar nested" height="80" -->
 
 ### Padding
 

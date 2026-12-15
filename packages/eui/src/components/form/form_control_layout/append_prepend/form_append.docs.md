@@ -8,7 +8,7 @@ docs_path: form-append
 
 `EuiFormAppend` renders the content of the `append` prop of a form control. Use it for a metric like "px" or "ms", or for a small action. Most form controls accept `prepend` and `append`.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--documentation" label="EuiFormAppend" height="68" controls="compressed,label" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--basic" label="EuiFormAppend" height="68" controls="compressed,label" -->
 
 ## Usage
 
@@ -26,7 +26,7 @@ Set `element="button"` and `onClick` to render a button. Setting `onClick` alone
 
 Wrap the component in `EuiToolTip` or `EuiPopover` when you need one. The example below shows both on an `append`.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--documentation-wrapped" label="EuiFormAppend with tooltip and popover" height="124" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--with-tooltip-and-popover" label="EuiFormAppend with tooltip and popover" height="124" -->
 
 
 ### Linking to a control

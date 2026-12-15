@@ -22,6 +22,7 @@ import { EuiButton } from '../button';
 import { EuiButtonEmpty } from '../button_empty/button_empty';
 import { EuiButtonIcon } from '../button_icon/button_icon';
 import {
+  BUTTON_GROUP_GUTTER_SIZES,
   EuiButtonGroup as EuiButtonGroupBase,
   EuiButtonGroupChildren,
   EuiButtonGroupProps,
@@ -67,6 +68,10 @@ const meta: Meta<EuiButtonGroupChildrenProps> = {
   title: 'Navigation/EuiButtonGroup',
   // @ts-ignore — EuiButtonGroup is overloaded; Storybook can't infer it directly
   component: EuiButtonGroup,
+  argTypes: {
+    gutterSize: { control: 'select', options: BUTTON_GROUP_GUTTER_SIZES },
+    isFullWidth: { control: 'boolean' },
+  },
   args: {
     legend: 'EuiButtonGroup',
     buttonSize: 's',

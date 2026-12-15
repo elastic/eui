@@ -8,7 +8,7 @@ docs_path: form-label
 
 `EuiFormLabel` renders a form label. In most cases, use the `label` prop of `EuiFormRow` instead, which links the label to the control.
 
-<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--documentation" label="EuiFormLabel" height="45" controls="isDisabled,isInvalid" -->
+<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--playground" label="EuiFormLabel" height="45" controls="isDisabled,isInvalid" -->
 
 ## Usage
 
@@ -32,7 +32,7 @@ Controls that come with their own label, such as `EuiSwitch`, `EuiButton` and `E
 
 With `hasChildLabel={false}`, a screen reader reads the name of the switch below as "Dark mode". Without it, the name is "Settings".
 
-<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--documentation-child-label" label="Control with its own label" height="68" -->
+<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--control-with-own-label" label="Control with its own label" height="68" -->
 
 ### Implicit titles for the first form control
 
@@ -43,7 +43,7 @@ Sometimes the name of a control is shown some other way than through a visible `
 
 The first control below uses `aria-labelledby` with the `id` of the group title. The file picker uses `aria-label` with the title text.
 
-<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--documentation-implicit-title" label="Implicit title" height="292" -->
+<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--implicit-title" label="Implicit title" height="292" -->
 
 ### More complicated form labels
 

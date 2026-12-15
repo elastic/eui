@@ -8,7 +8,7 @@ docs_path: flex-item
 
 `EuiFlexItem` is the child of `EuiFlexGroup` and `EuiFlexGrid`. It sets how an item grows inside its parent.
 
-<!-- eui-story id="layout-euiflexitem--documentation" label="EuiFlexItem" height="44" width="768" controls="grow" -->
+<!-- eui-story id="layout-euiflexitem--basic" label="EuiFlexItem" height="44" width="768" controls="grow" -->
 
 ## Usage
 
@@ -22,7 +22,7 @@ To allow continued stretching of nested flex groups and grids, each `EuiFlexItem
 
 This can cause unwanted layouts when an item has several children, or when its child has its own `display` value. The simplest fix is to wrap the children in an HTML element such as a `<div />` or `<span />`. For example, a button widens to fill its item unless you wrap it.
 
-<!-- eui-story id="layout-euiflexitem--documentation-wrapped-content" label="EuiFlexItem nested" height="68" width="768" -->
+<!-- eui-story id="layout-euiflexitem--wrapped-content" label="EuiFlexItem nested" height="68" width="768" -->
 
 Alternatively, you can sometimes omit `EuiFlexItem` completely when you don't want its flex and grow behavior. The parent `EuiFlexGroup` still aligns its children as usual, for example with `justifyContent="spaceBetween"` and `alignItems="center"`.
 

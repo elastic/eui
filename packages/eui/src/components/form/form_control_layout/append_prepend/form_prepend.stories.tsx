@@ -111,7 +111,7 @@ export const ForcedTruncation: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, label: 'https://' },
   argTypes: {
     compressed: { control: 'boolean' },

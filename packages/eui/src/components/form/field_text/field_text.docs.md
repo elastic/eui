@@ -8,7 +8,7 @@ docs_path: field-text
 
 `EuiFieldText` renders a basic `<input type="text">`. Use it to let users enter or edit a short piece of text.
 
-<!-- eui-story id="forms-euifieldtext--documentation" label="EuiFieldText" height="68" controls="compressed,isInvalid,isLoading" -->
+<!-- eui-story id="forms-euifieldtext--playground" label="EuiFieldText" height="68" controls="compressed,isInvalid,isLoading" -->
 
 ## Types
 

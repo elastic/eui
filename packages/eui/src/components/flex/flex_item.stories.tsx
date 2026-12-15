@@ -47,7 +47,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { grow: 2 },
   argTypes: {
     grow: { control: 'select', options: [false, true, 0, 1, 2, 3] },
@@ -62,7 +62,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationWrappedContent: Story = {
+export const WrappedContent: Story = {
   render: function Render(_args: EuiFlexItemProps) {
     return (
       <EuiFlexGroup>

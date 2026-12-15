@@ -8,7 +8,7 @@ docs_path: field-password
 
 `EuiFieldPassword` renders an `<input type="password">`. The characters are hidden as users type.
 
-<!-- eui-story id="forms-euifieldpassword--documentation" label="EuiFieldPassword" height="68" controls="compressed,isInvalid,type" -->
+<!-- eui-story id="forms-euifieldpassword--basic" label="EuiFieldPassword" height="68" controls="compressed,isInvalid,type" -->
 
 ## Types
 

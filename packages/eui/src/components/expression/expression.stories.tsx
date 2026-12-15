@@ -19,6 +19,11 @@ import { COLORS, EuiExpression, EuiExpressionProps } from './expression';
 const meta: Meta<EuiExpressionProps> = {
   title: 'Forms/EuiExpression',
   component: EuiExpression,
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    display: { control: 'select', options: ['inline', 'columns'] },
+    uppercase: { control: 'boolean' },
+  },
   args: {
     // Component defaults
     color: 'success',
@@ -39,35 +44,6 @@ export const Playground: Story = {
     description: 'Hello',
     value: 'World',
   },
-};
-
-export const Documentation: Story = {
-  args: { color: 'success', display: 'inline', uppercase: true },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    display: { control: 'select', options: ['inline', 'columns'] },
-    uppercase: { control: 'boolean' },
-  },
-  render: ({ color, display, uppercase }: EuiExpressionProps) => (
-    <>
-      <EuiExpression
-        color={color}
-        description="Select"
-        display={display}
-        onClick={() => {}}
-        uppercase={uppercase}
-        value="count(*)"
-      />
-      <EuiExpression
-        color={color}
-        description="From"
-        display={display}
-        uppercase={uppercase}
-        value="kibana_sample_data_ky_counties"
-      />
-    </>
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 export const ColumnGroup: Story = {
@@ -97,7 +73,7 @@ export const ColumnGroup: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationWithPopover: Story = {
+export const WithPopover: Story = {
   render: function Render(_args: EuiExpressionProps) {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);
     const [threshold, setThreshold] = useState(100);
@@ -130,7 +106,7 @@ export const DocumentationWithPopover: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationTruncate: Story = {
+export const Truncate: Story = {
   render: function Render(_args: EuiExpressionProps) {
     return (
       <EuiFlexGroup direction="column" gutterSize="s" style={{ maxWidth: 240 }}>

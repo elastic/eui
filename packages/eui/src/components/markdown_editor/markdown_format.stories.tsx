@@ -72,7 +72,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     color: 'default',
     textSize: 'm',
@@ -89,7 +89,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPlugins: Story = {
+export const BuiltInPlugins: Story = {
   render: function Render() {
     return (
       <EuiMarkdownFormat>
@@ -102,7 +102,7 @@ export const DocumentationPlugins: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationLinks: Story = {
+export const LinkValidation: Story = {
   render: function Render() {
     return (
       <EuiMarkdownFormat>

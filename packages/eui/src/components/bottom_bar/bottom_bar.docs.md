@@ -12,7 +12,7 @@ docs_path: bottom-bar
 `EuiPageTemplate` offers a quick way to [apply a bottom bar to your page layouts](/docs/components/page-template/).
 :::
 
-<!-- eui-story id="layout-euibottombar--documentation" label="EuiBottomBar" height="79" width="768" controls="paddingSize" -->
+<!-- eui-story id="layout-euibottombar--playground" label="EuiBottomBar" height="63" width="768" controls="paddingSize" -->
 
 ## Usage
 
@@ -30,7 +30,7 @@ Bottom bars default to a fixed position, in a portal at the bottom of the browse
 
 The example below scrolls a `sticky` bar inside a container.
 
-<!-- eui-story id="layout-euibottombar--documentation-sticky" label="EuiBottomBar nested" height="228" -->
+<!-- eui-story id="layout-euibottombar--sticky" label="EuiBottomBar nested" height="228" -->
 
 You can also apply a different set of positioning locations by adjusting the `top`, `right`, `bottom` and `left` props.
 

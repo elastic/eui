@@ -8,7 +8,7 @@ docs_path: form
 
 `EuiForm` groups `EuiFormRow` components. It renders a `div` by default. Pass `component="form"` to render a `form` element.
 
-<!-- eui-story id="forms-euiform--documentation" label="EuiForm" height="108" controls="fullWidth" -->
+<!-- eui-story id="forms-euiform--playground" label="EuiForm" height="68" controls="fullWidth" -->
 
 ## Usage
 
@@ -32,9 +32,9 @@ Apply `isInvalid` and, optionally, `error` to `EuiForm` and `EuiFormRow`. Errors
 
 Set `isInvalid` on `EuiForm` to show a callout above the form. The callout lists the `error` messages, takes focus and is announced as an alert. Set `invalidCallout="none"` to hide it.
 
-Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself. The example below shows both levels.
+Mark invalid controls with `isInvalid` on the `EuiFormRow` and on the control itself. The example below shows the form-level callout with a list of errors.
 
-<!-- eui-story id="forms-euiform--documentation-validation" label="EuiForm with errors" height="206" -->
+<!-- eui-story id="forms-euiform--error" label="EuiForm with errors" height="206" -->
 
 ## Guidelines
 

@@ -8,7 +8,7 @@ docs_path: page-body
 
 `EuiPageBody` wraps the main contents of a page inside `EuiPage`.
 
-<!-- eui-story id="layout-euipage-euipagebody--documentation" label="EuiPageBody" height="76" controls="panelled,paddingSize" -->
+<!-- eui-story id="layout-euipage-euipagebody--basic" label="EuiPageBody" height="76" controls="panelled,paddingSize" -->
 
 ## Usage
 

@@ -8,7 +8,7 @@ docs_path: list-group
 
 `EuiListGroup` presents `EuiListGroupItem`s as a neatly formatted list, for example a list of links or actions.
 
-<!-- eui-story id="display-euilistgroup-euilistgroup--documentation" label="EuiListGroup" height="126" controls="bordered,color" -->
+<!-- eui-story id="display-euilistgroup-euilistgroup--playground" label="EuiListGroup" height="156" controls="bordered,color" -->
 
 ## Types
 
@@ -34,7 +34,7 @@ Set `isDisabled` in `extraAction` to disable only the secondary button. When the
 
 The example below toggles a favorite star. Hover an item to reveal it.
 
-<!-- eui-story id="display-euilistgroup-euilistgroup--documentation-extra-action" label="EuiListGroup extra action" height="124" -->
+<!-- eui-story id="display-euilistgroup-euilistgroup--extra-action" label="EuiListGroup extra action" height="124" -->
 
 ### Text wrapping and tooltips
 
@@ -44,7 +44,7 @@ The tooltip shows the `label` by default. Use `toolTipText` on an item to change
 
 The example below shows a narrow list. Hover a truncated label to read the full text.
 
-<!-- eui-story id="display-euilistgroup-euilistgroup--documentation-truncated" label="EuiListGroup truncated labels" height="92" -->
+<!-- eui-story id="display-euilistgroup-euilistgroup--truncated-labels" label="EuiListGroup truncated labels" height="92" -->
 
 ### List item color
 

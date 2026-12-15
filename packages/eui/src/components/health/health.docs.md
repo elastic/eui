@@ -8,7 +8,7 @@ docs_path: health
 
 `EuiHealth` shows the comparative health of listed objects, such as servers, HTTP response status codes, nodes or indices.
 
-<!-- eui-story id="display-euihealth--documentation" label="EuiHealth" height="49" controls="color,textSize" -->
+<!-- eui-story id="display-euihealth--playground" label="EuiHealth" height="49" controls="color,textSize" -->
 
 ## Usage
 

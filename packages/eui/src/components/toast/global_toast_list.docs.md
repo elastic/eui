@@ -8,7 +8,7 @@ docs_path: global-toast-list
 
 `EuiGlobalToastList` shows a stack of [toasts](/docs/components/toast/) at the bottom of the screen and dismisses them after a time. You own the toast state. Add toasts to `toasts` and remove them in `dismissToast`.
 
-<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--documentation" label="EuiGlobalToastList" height="320" controls="showNotificationBadge,side" -->
+<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--basic" label="EuiGlobalToastList" height="320" controls="showNotificationBadge,side" -->
 
 ## Usage
 
@@ -18,7 +18,7 @@ Each toast in `toasts` needs a unique `id`. `text` is the toast body. `dismissTo
 
 The example below adds toasts to state and removes them in `dismissToast`. Clear all shows once there are enough toasts.
 
-<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--documentation-state" label="EuiGlobalToastList with state" height="320" -->
+<!-- eui-story id="display-euitoast-euiglobaltoastlist-euiglobaltoastlist--with-state" label="EuiGlobalToastList with state" height="320" -->
 
 ### Lifetime
 

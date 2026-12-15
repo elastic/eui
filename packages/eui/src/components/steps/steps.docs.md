@@ -8,7 +8,7 @@ docs_path: steps
 
 `EuiSteps` shows procedural content as a numbered list. Use it for instructions that must be done in a set order.
 
-<!-- eui-story id="navigation-euisteps-euisteps--documentation" label="EuiSteps" height="260" controls="firstStepNumber,titleSize" -->
+<!-- eui-story id="navigation-euisteps-euisteps--basic" label="EuiSteps" height="260" controls="firstStepNumber,titleSize" -->
 
 ## Types
 
@@ -28,7 +28,7 @@ Numbering starts at `1`. Set `firstStepNumber` to continue numbering after any b
 
 A step's `children` can be any content: intro text, a code block, bullet lists or several paragraphs. To call out a set of substeps that are not lines of code, most likely an `<ol>`, wrap the block in `EuiSubSteps`. A step can also hold alternative paths, such as one list of substeps per type of instance, each under its own heading.
 
-<!-- eui-story id="navigation-euisteps-euisteps--documentation-sub-steps" label="EuiSteps nested" height="352" -->
+<!-- eui-story id="navigation-euisteps-euisteps--nested-steps" label="EuiSteps nested" height="352" -->
 
 ### Heading elements
 

@@ -59,7 +59,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     hasEmbellish: false,
     paddingSize: 'm',
@@ -82,7 +82,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationPanelled: Story = {
+export const Panelled: Story = {
   render: (_args: EuiPageSidebarProps) => (
     <EuiPage>
       <EuiPageSidebar>Sidebar content</EuiPageSidebar>

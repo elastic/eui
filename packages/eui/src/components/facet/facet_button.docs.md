@@ -8,7 +8,7 @@ docs_path: facet-button
 
 `EuiFacetButton` is a filter option. Use it in a list that you filter by one or more search parameters.
 
-<!-- eui-story id="navigation-euifacetbutton--documentation" label="EuiFacetButton" height="60" controls="isDisabled,isLoading,isSelected" -->
+<!-- eui-story id="navigation-euifacetbutton--playground" label="EuiFacetButton" height="60" controls="isDisabled,isLoading,isSelected" -->
 
 ## Usage
 

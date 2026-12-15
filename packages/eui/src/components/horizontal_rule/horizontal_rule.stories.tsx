@@ -39,25 +39,15 @@ const meta: Meta<EuiHorizontalRuleProps> = {
 export default meta;
 type Story = StoryObj<EuiHorizontalRuleProps>;
 
-export const Playground: Story = {};
-hideStorybookControls(Playground, ['aria-label']);
-
-export const Documentation: Story = {
-  args: {
-    margin: 'l',
-    size: 'half',
-  },
+export const Playground: Story = {
   argTypes: {
     margin: { control: 'select', options: MARGINS },
     size: { control: 'select', options: SIZES },
   },
-  render: ({ margin, size }: EuiHorizontalRuleProps) => (
-    <EuiHorizontalRule margin={margin} size={size} />
-  ),
-  parameters: { vrt: { skip: true } },
 };
+hideStorybookControls(Playground, ['aria-label']);
 
-export const DocumentationCollapsingMargins: Story = {
+export const CollapsingMargins: Story = {
   render: (_args: EuiHorizontalRuleProps) => (
     <EuiText>
       <p>Text above the rule.</p>

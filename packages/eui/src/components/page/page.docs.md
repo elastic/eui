@@ -10,7 +10,7 @@ Page layouts are modular and fit together in a precise manner, though certain pa
 
 `EuiPage` is a flex wrapper that holds the sidebar and body of a page layout.
 
-<!-- eui-story id="layout-euipage-euipage--documentation" label="EuiPage" height="132" controls="direction,paddingSize" -->
+<!-- eui-story id="layout-euipage-euipage--basic" label="EuiPage" height="132" controls="direction,paddingSize" -->
 
 ## Types
 
@@ -44,7 +44,7 @@ Set the flex `direction`. Use `column` when the page has no sidebar.
 
 Wrap all page contents in `EuiPageBody`. Add `EuiPageSidebar` as a sibling of the body, and set `panelled` on the body when you have a sidebar. The example below shows this layout.
 
-<!-- eui-story id="layout-euipage-euipage--documentation-sidebar" label="EuiPage nested" height="164" -->
+<!-- eui-story id="layout-euipage-euipage--with-sidebar" label="EuiPage nested" height="164" -->
 
 ## Guidelines
 
@@ -64,7 +64,7 @@ When `EuiEmptyPrompt` replaces the main content, use a panel color opposite to t
 
 The example below is the first row of the table: a sidebar, a panelled body, a section with a header and bottom border, and an empty prompt in a `plain` section.
 
-<!-- eui-story id="layout-euipage-euipage--documentation-configuration" label="EuiPage nested" height="301" -->
+<!-- eui-story id="layout-euipage-euipage--configuration" label="EuiPage nested" height="301" -->
 
 :::{tip}
 `EuiPageTemplate` can handle all these configurations for you. See the [page template](/docs/components/page-template/).

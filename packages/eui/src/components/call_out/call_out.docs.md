@@ -8,7 +8,7 @@ docs_path: callout
 
 `EuiCallOut` displays important messages directly related to content on the page. Use `color` to convey meaning: information, success, warning or danger.
 
-<!-- eui-story id="display-euicallout--documentation" label="EuiCallOut" height="180" controls="color,size" -->
+<!-- eui-story id="display-euicallout--basic" label="EuiCallOut" height="180" controls="color,size" -->
 
 ## Types
 
@@ -46,13 +46,13 @@ Use `actionProps` to add up to two actions to a callout. The `primary` action re
 
 A secondary action can be provided on its own, but most commonly is paired with a primary action.
 
-<!-- eui-story id="display-euicallout--documentation-actions" label="EuiCallOut with actions" height="292" -->
+<!-- eui-story id="display-euicallout--action-buttons" label="EuiCallOut with actions" height="292" -->
 
 ### Dismissible callouts
 
 To render a cross icon in the top right hand corner, pass an `onDismiss` callback. Your code decides whether to keep rendering the callout, for example by keeping the state in `useState`. To remember the dismissal across page loads, store it in local storage.
 
-<!-- eui-story id="display-euicallout--documentation-dismissible" label="Dismissible EuiCallOut" height="130" -->
+<!-- eui-story id="display-euicallout--dismissible" label="Dismissible EuiCallOut" height="130" -->
 
 ### Size
 

@@ -15,11 +15,9 @@ import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiSpacer } from '../../spacer';
 import { EuiToolTip } from '../../tool_tip';
 import { EuiButton } from '../button';
-import { EuiButtonEmpty } from '../button_empty';
 import { EuiButtonIcon } from '../button_icon';
 import {
   EuiButtonGroup,
-  BUTTON_GROUP_GUTTER_SIZES,
   EuiButtonGroupChildrenProps,
   EuiButtonGroupProps,
   EuiButtonGroupOptionProps,
@@ -130,26 +128,7 @@ export const MultiSelection: Story = {
   render: ({ ...args }) => <StatefulEuiButtonGroupMulti {...args} />,
 };
 
-export const Documentation: StoryObj<EuiButtonGroupChildrenProps> = {
-  args: { gutterSize: 's', isFullWidth: false },
-  argTypes: {
-    gutterSize: { control: 'select', options: BUTTON_GROUP_GUTTER_SIZES },
-    isFullWidth: { control: 'boolean' },
-  },
-  render: ({ gutterSize, isFullWidth }: EuiButtonGroupChildrenProps) => (
-    <EuiButtonGroup
-      gutterSize={gutterSize}
-      isFullWidth={isFullWidth}
-      legend="Document actions"
-    >
-      <EuiButton fill>Save</EuiButton>
-      <EuiButtonEmpty color="text">Cancel</EuiButtonEmpty>
-    </EuiButtonGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationSelection: StoryObj<EuiButtonGroupChildrenProps> = {
+export const SelectionVariant: StoryObj<EuiButtonGroupChildrenProps> = {
   render: function Render(_args: EuiButtonGroupChildrenProps) {
     const [idSelected, setIdSelected] = useState('grid');
 
@@ -169,7 +148,7 @@ export const DocumentationSelection: StoryObj<EuiButtonGroupChildrenProps> = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationSegmented: StoryObj<EuiButtonGroupChildrenProps> = {
+export const SegmentedWithDividers: StoryObj<EuiButtonGroupChildrenProps> = {
   render: (_args: EuiButtonGroupChildrenProps) => (
     <EuiFlexGroup alignItems="flexStart" gutterSize="l" responsive={false}>
       <EuiFlexItem grow={false}>
@@ -199,7 +178,7 @@ export const DocumentationSegmented: StoryObj<EuiButtonGroupChildrenProps> = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationCompressed: Story = {
+export const Compressed: Story = {
   render: function Render(_args: EuiButtonGroupProps) {
     const [idSelected, setIdSelected] = useState('list');
 

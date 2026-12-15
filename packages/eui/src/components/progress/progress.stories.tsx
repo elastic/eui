@@ -66,7 +66,7 @@ export const Indeterminate: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     color: 'success',
     size: 'm',
@@ -88,12 +88,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationIndeterminate: Story = {
-  render: (_args: EuiProgressProps) => <EuiProgress color="success" size="m" />,
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationChart: Story = {
+export const Chart: Story = {
   render: (_args: EuiProgressProps) => (
     <EuiPanel color="transparent" paddingSize="none" style={{ maxWidth: 240 }}>
       <EuiProgress
@@ -187,9 +182,9 @@ export const DeterminateLoading: Story = {
 
     useEffect(() => {
       return () => {
-        clearInterval(intervalId);
+        cleanInterval(intervalId);
       };
-    }, [intervalId]);
+    }, []);
 
     const increment = () => {
       setLoading((prev: number) => {

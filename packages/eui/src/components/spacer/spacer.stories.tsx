@@ -45,8 +45,8 @@ type Story = StoryObj<EuiSpacerProps>;
 
 export const Playground: Story = {};
 
-export const Documentation: Story = {
-  args: { size: 'l' },
+export const Basic: Story = {
+  args: { size: 'm' },
   argTypes: {
     size: { control: 'select', options: SIZES },
   },

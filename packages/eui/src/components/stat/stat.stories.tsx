@@ -22,6 +22,10 @@ const meta: Meta<EuiStatProps> = {
   component: EuiStat,
   argTypes: {
     title: { control: 'text' },
+    isLoading: { control: 'boolean' },
+    reverse: { control: 'boolean' },
+    textAlign: { control: 'select', options: ALIGNMENTS },
+    titleSize: { control: 'select', options: TITLE_SIZES },
   },
   args: {
     textAlign: 'left',
@@ -44,28 +48,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: { isLoading: false, reverse: false, textAlign: 'left', titleSize: 'l' },
-  argTypes: {
-    isLoading: { control: 'boolean' },
-    reverse: { control: 'boolean' },
-    textAlign: { control: 'select', options: ALIGNMENTS },
-    titleSize: { control: 'select', options: TITLE_SIZES },
-  },
-  render: ({ isLoading, reverse, textAlign, titleSize }: EuiStatProps) => (
-    <EuiStat
-      description="Total people"
-      isLoading={isLoading}
-      reverse={reverse}
-      textAlign={textAlign}
-      title="7,600 mm"
-      titleSize={titleSize}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationTrend: Story = {
+export const WithTrend: Story = {
   render: (_args: EuiStatProps) => (
     <EuiPanel hasBorder>
       <EuiFlexGroup responsive={false}>

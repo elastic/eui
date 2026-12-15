@@ -45,7 +45,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { arrowDisplay: 'left', isDisabled: false },
   argTypes: {
     arrowDisplay: { control: 'select', options: ['left', 'right', 'none'] },
@@ -64,7 +64,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationControlled: Story = {
+export const Controlled: Story = {
   render: function Render(_args: EuiAccordionProps) {
     const [isOpen, setIsOpen] = useState(false);
 
@@ -91,7 +91,7 @@ export const DocumentationControlled: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInteractiveButtonContent: Story = {
+export const InteractiveButtonContent: Story = {
   render: (_args: EuiAccordionProps) => (
     <EuiAccordion
       buttonContent={

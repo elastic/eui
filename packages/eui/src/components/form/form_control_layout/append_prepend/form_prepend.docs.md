@@ -8,7 +8,7 @@ docs_path: form-prepend
 
 `EuiFormPrepend` renders the content of the `prepend` prop of a form control. Use it for a metric like "px" or "ms", or for a small action. Most form controls accept `prepend` and `append`.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--documentation" label="EuiFormPrepend" height="68" controls="compressed,label" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--basic" label="EuiFormPrepend" height="68" controls="compressed,label" -->
 
 ## Usage
 

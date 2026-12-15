@@ -8,7 +8,7 @@ docs_path: custom-table
 
 `EuiTable` and its building blocks let you compose a table by hand. Use them only when [`EuiBasicTable`](/docs/components/basic-table/) and [`EuiInMemoryTable`](/docs/components/in-memory-table/) are not flexible enough.
 
-<!-- eui-story id="tabular-content-euitable-euitable--documentation" label="EuiTable" height="143" width="768" controls="compressed,hasBackground" -->
+<!-- eui-story id="tabular-content-euitable-euitable--basic" label="EuiTable" height="143" width="768" controls="compressed,hasBackground" -->
 
 ## Usage
 
@@ -22,7 +22,7 @@ Custom tables give you full control, so they also leave you to handle behavior t
 
 Sort with `onSort`, `isSorted` and `isSortAscending` on `EuiTableHeaderCell`. The example below sorts the rows in state when a header is clicked.
 
-<!-- eui-story id="tabular-content-euitable-euitable--documentation-sorting" label="EuiTable sorting" height="184" width="768" -->
+<!-- eui-story id="tabular-content-euitable-euitable--sorting" label="EuiTable sorting" height="184" width="768" -->
 
 Set `readOnly` on a header cell to show the sort state without a sort button.
 

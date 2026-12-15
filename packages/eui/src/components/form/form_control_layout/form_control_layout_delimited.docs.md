@@ -12,7 +12,7 @@ docs_path: form-control-layout-delimited
 
 `EuiFormControlLayoutDelimited` lays out two form controls with a text or icon between them, such as a range.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation" label="EuiFormControlLayoutDelimited" height="68" controls="compressed,delimiter,isInvalid" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--basic" label="EuiFormControlLayoutDelimited" height="68" controls="compressed,delimiter,isInvalid" -->
 
 ## Usage
 
@@ -28,7 +28,7 @@ Change the center content with `delimiter`. It takes a string, which is wrapped 
 
 Use `icon`, `clear`, `isLoading`, `prepend` and `append` like on `EuiFormControlLayout`. The example below shows a few of them with different delimiters, and the read only and disabled states.
 
-<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--documentation-states" label="EuiFormControlLayoutDelimited states" height="368" -->
+<!-- eui-story id="forms-euiform-euiformcontrollayoutdelimited--states" label="EuiFormControlLayoutDelimited states" height="368" -->
 
 ### States and labels
 

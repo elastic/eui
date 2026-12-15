@@ -55,7 +55,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: (_args: EuiAutoRefreshProps) => <StatefulAutoRefresh />,
   parameters: {
     codeSnippet: {

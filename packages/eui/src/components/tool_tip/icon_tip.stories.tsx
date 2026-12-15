@@ -86,7 +86,7 @@ export const Playground: Story = {
   }),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     content: 'Source maps map minified code to the original source',
     position: 'right',
@@ -108,7 +108,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationAlignment: Story = {
+export const Alignment: Story = {
   render: function Render() {
     return (
       <EuiText>

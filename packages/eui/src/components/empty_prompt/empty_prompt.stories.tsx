@@ -59,7 +59,7 @@ export const Playground: Story = {
   },
 };
 
-export const DocumentationPageTemplate: Story = {
+export const InsidePageTemplate: Story = {
   render: function Render(_args: EuiEmptyPromptProps) {
     return (
       <EuiPageTemplate minHeight="0">
@@ -123,7 +123,7 @@ export const PageTemplate: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'plain', layout: 'vertical' },
   argTypes: {
     color: {

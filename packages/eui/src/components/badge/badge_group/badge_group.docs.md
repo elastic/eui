@@ -8,7 +8,7 @@ docs_path: badge-group
 
 `EuiBadgeGroup` wraps several `EuiBadge` components. It handles spacing, wrapping and truncation when space is limited.
 
-<!-- eui-story id="display-euibadge-euibadgegroup--documentation" label="EuiBadgeGroup" height="48" controls="gutterSize" -->
+<!-- eui-story id="display-euibadge-euibadgegroup--playground" label="EuiBadgeGroup" height="48" controls="gutterSize" -->
 
 ## Usage
 
@@ -22,7 +22,7 @@ Badges space themselves automatically when used repeatedly, but it is best pract
 
 Each badge stays on a single line. Text that is wider than the parent is truncated, and badges set their inner text as the `title` attribute so the browser shows the full text. This works for plain badges, badges with icons, and badges with `onClick` or `iconOnClick`. The example below shows truncation in a narrow container.
 
-<!-- eui-story id="display-euibadge-euibadgegroup--documentation-truncation" label="EuiBadgeGroup truncation" height="112" -->
+<!-- eui-story id="display-euibadge-euibadgegroup--truncation" label="EuiBadgeGroup truncation" height="112" -->
 
 ## API
 

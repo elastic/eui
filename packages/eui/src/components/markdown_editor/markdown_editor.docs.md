@@ -10,7 +10,7 @@ docs_path: markdown-editor
 
 There are two modes: a text area that keeps track of the cursor position, and a rendered preview powered by [markdown format](/docs/components/markdown-format/). State is kept between the two modes, so changes made in the preview, like toggling a checkbox, reach the text area and the other way around.
 
-<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation" label="EuiMarkdownEditor" height="370" controls="height" -->
+<!-- eui-story id="editors-syntax-euimarkdowneditor--basic" label="EuiMarkdownEditor" height="370" controls="height" -->
 
 ## Types
 
@@ -32,13 +32,13 @@ Set `initialViewMode` to start in the editing or viewing mode.
 
 Set `readOnly` to stop editing. Use it during async submit events, such as when submitting a [comment](/docs/components/comment-list/). It tells users the content can't change while it is being submitted.
 
-<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation-read-only" label="EuiMarkdownEditor nested" height="365" controls="readOnly" -->
+<!-- eui-story id="editors-syntax-euimarkdowneditor--read-only" label="EuiMarkdownEditor nested" height="365" controls="readOnly" -->
 
 ### Error handling and feedback
 
 Pass `onParse` to get the parsed AST and messages. Pass an array of syntax errors to `errors` when the markdown is malformed. The example below passes the messages from `onParse` to `errors`. An empty tooltip is a syntax error.
 
-<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation-errors" label="EuiMarkdownEditor nested" height="365" -->
+<!-- eui-story id="editors-syntax-euimarkdowneditor--parse-errors" label="EuiMarkdownEditor nested" height="365" -->
 
 These errors are meant to be ephemeral and part of the editing experience. They are not a substitute for [form validation](/docs/components/form/). For lasting error feedback, use [`EuiFormRow`](/docs/components/form-row/) or `EuiFormErrorText` and link it with `aria-describedby`.
 
@@ -58,7 +58,7 @@ Set `maxHeight` to cap the editor and preview area. It has no effect when `heigh
 
 Pass `toolbarProps` to customize the toolbar. `toolbarProps.right` renders custom content, like a button, in the right slot. It replaces the default preview and editor toggle.
 
-<!-- eui-story id="editors-syntax-euimarkdowneditor--documentation-toolbar" label="EuiMarkdownEditor nested" height="365" -->
+<!-- eui-story id="editors-syntax-euimarkdowneditor--custom-toolbar" label="EuiMarkdownEditor nested" height="365" -->
 
 ## API
 

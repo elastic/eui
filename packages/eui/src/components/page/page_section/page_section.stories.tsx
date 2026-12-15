@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: {
     bottomBorder: 'extended',
     paddingSize: 'l',

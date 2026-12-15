@@ -39,7 +39,7 @@ type Story = StoryObj<EuiRefreshIntervalProps>;
 
 export const Playground: Story = {};
 
-export const Documentation: Story = {
+export const Basic: Story = {
   render: function Render(_args: EuiRefreshIntervalProps) {
     const [isPaused, setIsPaused] = useState(true);
     const [refreshInterval, setRefreshInterval] = useState(1000);

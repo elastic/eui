@@ -105,7 +105,7 @@ export const RestrictedSelection: Story = {
   render: (args) => <StatefulPlayground {...args} />,
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { compressed: false, fullWidth: false, isInvalid: false },
   argTypes: {
     compressed: { control: 'boolean' },
@@ -149,7 +149,7 @@ export const Documentation: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationInline: Story = {
+export const InlineCalendars: Story = {
   render: function Render(_args: EuiDatePickerRangeProps) {
     const [startDate, setStartDate] = useState(moment('01/01/1970'));
     const [endDate, setEndDate] = useState(moment('01/07/1970'));
@@ -181,7 +181,7 @@ export const DocumentationInline: Story = {
   parameters: { vrt: { skip: true } },
 };
 
-export const DocumentationLinkedRange: Story = {
+export const LinkedRange: Story = {
   render: function Render(_args: EuiDatePickerRangeProps) {
     const minDate = moment('01/01/1970');
     const maxDate = moment('12/31/1970');

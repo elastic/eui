@@ -16,7 +16,7 @@ Use it when:
 
 For more details on which selection component to use, see the [component comparison](/docs/patterns/selection-controls/).
 
-<!-- eui-story id="forms-euicombobox--documentation" label="EuiComboBox" height="320" controls="compressed,fullWidth,isClearable,isInvalid" -->
+<!-- eui-story id="forms-euicombobox--basic" label="EuiComboBox" height="320" controls="compressed,fullWidth,isClearable,isInvalid" -->
 
 :::{tip} Wrap your form controls in a form row
 Use [`EuiFormRow`](/docs/components/form-row/) to associate the combo box with a label, help text and error text. `EuiFormRow` controls the `id` of its wrapped child to link them.
@@ -34,7 +34,7 @@ When many options are selected, `selectionDisplay="wrap"` (the default) grows th
 
 To allow only one option, set `singleSelection`. You may want to render the selected option as plain text instead of a pill. To do that, pass `singleSelection={{ asPlainText: true }}`.
 
-<!-- eui-story id="forms-euicombobox--documentation-single-selection" label="EuiComboBox single selection" height="320" -->
+<!-- eui-story id="forms-euicombobox--single-selection" label="EuiComboBox single selection" height="320" -->
 
 ## Usage
 
@@ -46,7 +46,7 @@ Set `isDisabled` to disable the combo box. To disable a single option, set `disa
 
 `onCreateOption` lets users add values that are not in the list. Creating custom options might not be obvious to users, so provide help text that explains it. To change the text of the custom option in the list, pass `customOptionText`. You can use `{searchValue}` in it.
 
-<!-- eui-story id="forms-euicombobox--documentation-custom-values" label="EuiComboBox custom values" height="320" -->
+<!-- eui-story id="forms-euicombobox--custom-values" label="EuiComboBox custom values" height="320" -->
 
 `onCreateOption` receives the search value and the flattened list of options. Return `false` to explicitly reject the input. Otherwise the combo box clears the search value.
 
@@ -80,13 +80,13 @@ Pass a unique character to `delimiter` to aid option creation. This is best used
 
 Use `onSearchChange` to handle searches asynchronously, and set `async`. Set `isLoading` to let users know that something async is happening. The example below simulates a request with a delay.
 
-<!-- eui-story id="forms-euicombobox--documentation-async" label="EuiComboBox async" height="320" -->
+<!-- eui-story id="forms-euicombobox--async" label="EuiComboBox async" height="320" -->
 
 ### Groups
 
 You can group options together with `{ label, options: [...] }`. Group labels are not matched against the search value. The example below shows two groups.
 
-<!-- eui-story id="forms-euicombobox--documentation-groups" label="EuiComboBox groups" height="320" -->
+<!-- eui-story id="forms-euicombobox--option-groups" label="EuiComboBox groups" height="320" -->
 
 ### Prepend and append
 
@@ -96,7 +96,7 @@ Use `prepend` and `append` on the combo box to add content before and after the 
 
 Two object properties enhance the content of an option: `option.prepend` and `option.append`. They add nodes before and after the option label, to both the dropdown option and the selected pill. They are not included in the searchable content, because matching only uses `label`.
 
-<!-- eui-story id="forms-euicombobox--documentation-options" label="EuiComboBox option content" height="320" -->
+<!-- eui-story id="forms-euicombobox--custom-option-content" label="EuiComboBox option content" height="320" -->
 
 #### Custom dropdown content
 

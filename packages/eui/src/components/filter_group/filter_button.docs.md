@@ -8,7 +8,7 @@ docs_path: filter-button
 
 `EuiFilterButton` is a button for one filter. Place it in an `EuiFilterGroup` so it sits well next to form fields like search.
 
-<!-- eui-story id="forms-euifilterbutton--documentation" label="EuiFilterButton" height="68" controls="hasActiveFilters,isSelected,isToggle" -->
+<!-- eui-story id="forms-euifilterbutton--basic" label="EuiFilterButton" height="68" controls="hasActiveFilters,isSelected,isToggle" -->
 
 ## Usage
 
@@ -36,7 +36,7 @@ Add `withNext` to remove the border between this button and the next one. This v
 
 For a long list of grouped filters, wrap the button in an `EuiPopover` and pass the items to a searchable `EuiSelectable`.
 
-<!-- eui-story id="forms-euifilterbutton--documentation-long-list" label="EuiFilterButton long list" height="320" -->
+<!-- eui-story id="forms-euifilterbutton--long-list" label="EuiFilterButton long list" height="320" -->
 
 ### Layout
 

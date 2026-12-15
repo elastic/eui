@@ -8,7 +8,7 @@ docs_path: comment
 
 `EuiComment` is one entry in an `EuiCommentList`. It adapts its design to the props you pass.
 
-<!-- eui-story id="display-euicomment-euicomment--documentation" label="EuiComment" height="95" controls="eventColor" -->
+<!-- eui-story id="display-euicomment-euicomment--basic" label="EuiComment" height="95" controls="eventColor" -->
 
 ## Types
 
@@ -54,7 +54,7 @@ Use `actions` for actions that users perform on a comment, such as editing, dele
 
 Use `EuiButtonIcon` to trigger an action. When there are several actions, group them in a nested menu: an `EuiContextMenu` inside an `EuiPopover`. The example below does this.
 
-<!-- eui-story id="display-euicomment-euicomment--documentation-actions" label="EuiComment actions" height="340" -->
+<!-- eui-story id="display-euicomment-euicomment--with-actions" label="EuiComment actions" height="340" -->
 
 To show more detail about an event, open an `EuiFlyout` from an action.
 

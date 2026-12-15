@@ -8,7 +8,7 @@ docs_path: card
 
 `EuiCard` is a content card built on `EuiPanel`. It shows a `title`, a `description` and an `icon` or `image`, and can be clickable, selectable or hold custom children.
 
-<!-- eui-story id="display-euicard--documentation" label="EuiCard" height="176" controls="hasBorder,paddingSize" -->
+<!-- eui-story id="display-euicard--basic" label="EuiCard" height="176" controls="hasBorder,paddingSize" -->
 
 ## Types
 
@@ -22,7 +22,7 @@ Give the card an `onClick` handler or an `href` to make the whole card clickable
 
 When you have a list of cards that can be selected but do not navigate anywhere, add the `selectable` prop. It is an object that extends `EuiButtonEmpty`. It adds the button to the card, and `selectable.isSelected` alters the styles of the card and the button to look selected. Selectable cards always display as a default panel, so `display` has no effect.
 
-<!-- eui-story id="display-euicard--documentation-selectable" label="EuiCard selectable" height="272" width="768" -->
+<!-- eui-story id="display-euicard--selectable" label="EuiCard selectable" height="272" width="768" -->
 
 :::{tip}
 When providing an extra link to more details or such, stop event propagation so it doesn't also select the card.
@@ -50,7 +50,7 @@ Make sure that all images have the same proportions when used in a single row.
 When you pass an element to `image` that consists solely of inline elements or does not contain an `img` element, each element needs a style of `width: 100%`.
 :::
 
-<!-- eui-story id="display-euicard--documentation-images" label="EuiCard with images" height="311" width="768" -->
+<!-- eui-story id="display-euicard--with-images" label="EuiCard with images" height="311" width="768" -->
 
 ### Footer
 
@@ -72,7 +72,7 @@ When you need more than paragraph text for the `description`, supplement it with
 
 Wrap lists in `EuiText size="s"` to match the description text.
 
-<!-- eui-story id="display-euicard--documentation-children" label="EuiCard with children" height="200" width="768" -->
+<!-- eui-story id="display-euicard--with-children" label="EuiCard with children" height="200" width="768" -->
 
 ### Plain and other colors
 
@@ -80,7 +80,7 @@ For a card with no border or shadow, set `display="plain"`. This is a good optio
 
 For non-interactive cards, reduce or eliminate the padding as needed to suit your layout with `paddingSize`.
 
-<!-- eui-story id="display-euicard--documentation-display" label="EuiCard display" height="352" width="768" -->
+<!-- eui-story id="display-euicard--display-variants" label="EuiCard display" height="352" width="768" -->
 
 ### Horizontal layout
 

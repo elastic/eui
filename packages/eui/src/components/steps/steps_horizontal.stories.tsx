@@ -80,7 +80,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { size: 'm' },
   argTypes: {
     size: { control: 'select', options: SIZES },

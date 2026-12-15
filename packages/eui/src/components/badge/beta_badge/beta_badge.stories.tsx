@@ -44,7 +44,7 @@ export const Playground: Story = {
   ),
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { color: 'hollow', label: 'Beta', size: 'm' },
   argTypes: {
     color: { control: 'select', options: COLORS },

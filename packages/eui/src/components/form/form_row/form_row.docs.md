@@ -8,7 +8,7 @@ docs_path: form-row
 
 `EuiFormRow` associates a form control with a label, help text and error text. Wrap it in `EuiForm` to group rows.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation" label="EuiFormRow" height="108" controls="isDisabled,isInvalid" -->
+<!-- eui-story id="forms-euiform-euiformrow--playground" label="EuiFormRow" height="108" controls="isDisabled,isInvalid" -->
 
 ## Types
 
@@ -50,7 +50,7 @@ Controls max out at `400px` wide. Set `fullWidth` on the row and on the control 
 
 Use it rarely. It is mostly useful for isolated controls like search bars and sliders, and sometimes for text areas. Very long lines are hard to read, which is why forms are not always 100% wide.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation-full-width" label="EuiFormRow full width" height="108" -->
+<!-- eui-story id="forms-euiform-euiformrow--full-width" label="EuiFormRow full width" height="108" -->
 
 ### Global full width
 
@@ -60,7 +60,7 @@ It works with all form controls and layout components that support `fullWidth`, 
 
 Check that the form looks right at every width its container can take. A full-width form is inappropriate in many situations.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation-global-full-width" label="EuiForm full width" height="240" -->
+<!-- eui-story id="forms-euiform-euiformrow--global-full-width" label="EuiForm full width" height="240" -->
 
 ### Inline forms
 
@@ -68,7 +68,7 @@ Make inline forms with `EuiFlexGroup`. Place each row in an `EuiFlexItem`. Set `
 
 A row without a label, like the button's, needs `hasEmptyLabelSpace`.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation-inline" label="EuiFormRow inline" height="88" width="768" -->
+<!-- eui-story id="forms-euiform-euiformrow--inline-layout" label="EuiFormRow inline" height="156" width="768" -->
 
 ### Sizing inline form rows
 
@@ -76,7 +76,7 @@ To size a control, set `width` or change `grow` on its wrapping `EuiFlexItem`. W
 
 When a row wraps content that is not a form control and it must center vertically with the other controls, set `display` to `center` or `centerCompressed`.
 
-<!-- eui-story id="forms-euiform-euiformrow--documentation-inline-sizing" label="EuiFormRow inline sizing" height="88" width="768" -->
+<!-- eui-story id="forms-euiform-euiformrow--inline-sizing" label="EuiFormRow inline sizing" height="88" width="768" -->
 
 ## Guidelines
 

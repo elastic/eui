@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -21,6 +20,9 @@ const meta: Meta<EuiLoadingSpinnerProps> = {
   args: {
     size: 'm',
   },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
 };
 
 export default meta;
@@ -32,15 +34,4 @@ export const CustomColor: Story = {
   args: {
     color: { border: 'pink', highlight: 'purple' },
   },
-};
-
-export const Documentation: Story = {
-  args: { size: 'l' },
-  argTypes: {
-    size: { control: 'select', options: SIZES },
-  },
-  render: ({ size }: EuiLoadingSpinnerProps) => (
-    <EuiLoadingSpinner size={size} />
-  ),
-  parameters: { vrt: { skip: true } },
 };

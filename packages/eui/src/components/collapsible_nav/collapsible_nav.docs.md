@@ -8,7 +8,7 @@ docs_path: collapsible-nav
 
 `EuiCollapsibleNav` is a navigation pane that opens as a flyout. It can dock to the side of the window and push the page content.
 
-<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--documentation" label="EuiCollapsibleNav" height="320" -->
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--basic" label="EuiCollapsibleNav" height="320" -->
 
 ## Types
 
@@ -48,7 +48,7 @@ Use `background` to shade a group. `dark` sets a dark theme for the group.
 
 Set `isCollapsible` to make a group an accordion. It needs a `title`, which is the accordion button. Collapsible groups start open unless `initialIsOpen` is `false`. The example below shows an open and a closed group.
 
-<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--documentation-groups" label="EuiCollapsibleNavGroup" height="169" -->
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--collapsible-groups" label="EuiCollapsibleNavGroup" height="169" -->
 
 ### Groups with lists and other content
 
@@ -58,7 +58,7 @@ A group can contain any children. It works well with `EuiListGroup`, `EuiPinnabl
 - A group with an `EuiPinnableListGroup` of links.
 - A group without an arrow (`arrowDisplay="none"`) and an `extraAction` that hides it.
 
-<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--documentation-group-content" label="EuiCollapsibleNavGroup content" height="338" -->
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--group-content" label="EuiCollapsibleNavGroup content" height="338" -->
 
 ### Full pattern with header and saved pins
 

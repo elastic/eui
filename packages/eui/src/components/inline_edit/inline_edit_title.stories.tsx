@@ -34,6 +34,12 @@ export const Playground: Story = {
     defaultValue: 'Hello World!',
     inputAriaLabel: 'Edit title inline',
   },
+  argTypes: {
+    heading: { control: 'select', options: HEADINGS },
+    isReadOnly: { control: 'boolean' },
+    size: { control: 'select', options: TITLE_SIZES },
+    startWithEditOpen: { control: 'boolean' },
+  },
 };
 
 export const EditMode: Story = {
@@ -45,38 +51,7 @@ export const EditMode: Story = {
   },
 };
 
-export const Documentation: Story = {
-  args: {
-    heading: 'h3',
-    isReadOnly: false,
-    size: 'm',
-    startWithEditOpen: false,
-  },
-  argTypes: {
-    heading: { control: 'select', options: HEADINGS },
-    isReadOnly: { control: 'boolean' },
-    size: { control: 'select', options: TITLE_SIZES },
-    startWithEditOpen: { control: 'boolean' },
-  },
-  render: ({
-    heading,
-    isReadOnly,
-    size,
-    startWithEditOpen,
-  }: EuiInlineEditTitleProps) => (
-    <EuiInlineEditTitle
-      defaultValue="Hello World!"
-      heading={heading}
-      inputAriaLabel="Edit title inline"
-      isReadOnly={isReadOnly}
-      size={size}
-      startWithEditOpen={startWithEditOpen}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const DocumentationValidation: Story = {
+export const Validation: Story = {
   render: function Render() {
     const [isLoading, setIsLoading] = useState(false);
     const [errors, setErrors] = useState<string[]>([]);

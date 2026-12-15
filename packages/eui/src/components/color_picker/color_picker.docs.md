@@ -8,7 +8,7 @@ docs_path: color-picker
 
 `EuiColorPicker` is a color input with text entry, swatches and a spatial (HSV) picker. Text entry accepts hex and RGB(a).
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation" label="EuiColorPicker" height="320" controls="display,showAlpha" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--basic" label="EuiColorPicker" height="320" controls="display,showAlpha" -->
 
 ## Types
 
@@ -28,7 +28,7 @@ Set `display="inline"` to show the picker without an input or popover. `button` 
 
 By default, both swatch selection and the gradient color map are rendered. Use `mode="swatch"` for swatch-only selection, or `mode="picker"` for the gradient map and hue slider without swatches.
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-modes" label="EuiColorPicker modes" height="400" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--modes" label="EuiColorPicker modes" height="400" -->
 
 ### Color palette picker and display
 
@@ -48,7 +48,7 @@ Swatches always show the "as-authored" color value, as does the value passed thr
 
 In the example below, notice how hue and saturation selection behave differently in each picker.
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-format" label="EuiColorPicker format" height="400" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--format" label="EuiColorPicker format" height="400" -->
 
 ### Alpha channel (opacity) selection
 
@@ -64,13 +64,13 @@ When an "empty" color picker has a meaning other than a transparent color, use `
 
 An empty value is not an error, so the example below only sets `isInvalid` when there is a color and an error.
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-empty-value" label="EuiColorPicker empty value" height="400" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--empty-value" label="EuiColorPicker empty value" height="400" -->
 
 ### Custom button
 
 Use `button` to replace the text input with a custom trigger. Use `secondaryInputDisplay` to show a secondary or alternative color value input at the `top` or `bottom`. Both are only available in `EuiColorPicker`.
 
-<!-- eui-story id="forms-euicolorpicker-euicolorpicker--documentation-custom-button" label="EuiColorPicker custom button" height="400" -->
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--custom-button-swatch" label="EuiColorPicker custom button" height="400" -->
 
 ### Containers
 

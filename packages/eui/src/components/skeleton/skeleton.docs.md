@@ -8,7 +8,7 @@ docs_path: skeleton
 
 The `EuiSkeleton` components are placeholders for content that has yet to load. They provide meaningful previews, avoid layout shifts and add accessible announcements for screen readers when content is done loading.
 
-<!-- eui-story id="display-euiskeletonloading-euiskeletontext--documentation" label="EuiSkeletonText" height="100" controls="lines,size" -->
+<!-- eui-story id="display-euiskeletonloading-euiskeletontext--playground" label="EuiSkeletonText" height="100" controls="lines,size" -->
 
 :::{accessibility} Accessibility recommendation
 Use the `contentAriaLabel` prop to describe the type of content that is loading to screen reader users. Without a descriptive label, and with multiple loading skeletons on the page, screen reader users may hear a row of "Loaded" messages with no indication of what loaded.
@@ -40,7 +40,7 @@ To load several skeletons together, use [skeleton loading](/docs/components/skel
 
 Wrap the real content as `children` and toggle `isLoading`. While loading, the skeleton shows. When loading is done, the children render and screen readers announce that the content has loaded.
 
-<!-- eui-story id="display-euiskeletonloading-euiskeletontext--documentation-loading" label="EuiSkeletonText loading" height="165" -->
+<!-- eui-story id="display-euiskeletonloading-euiskeletontext--toggle-loading" label="EuiSkeletonText loading" height="165" -->
 
 Toggling several skeletons to their loaded state at the same time queues several screen reader announcements, which can be annoying. To avoid this, use [skeleton loading](/docs/components/skeleton-loading/) with one parent-level `isLoading`.
 

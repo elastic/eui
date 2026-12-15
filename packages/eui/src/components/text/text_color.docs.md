@@ -8,7 +8,7 @@ docs_path: text-color
 
 `EuiTextColor` colors individual pieces of text. To color all text in a block, use the `color` prop on `EuiText`.
 
-<!-- eui-story id="display-euitext-euitextcolor--documentation" label="EuiTextColor" height="44" controls="color" -->
+<!-- eui-story id="display-euitext-euitextcolor--basic" label="EuiTextColor" height="44" controls="color" -->
 
 ## Usage
 

@@ -102,7 +102,7 @@ The key implementation differences of `hasAriaDisabled`:
 
 The example below compares both.
 
-<!-- eui-story id="navigation-euibutton--documentation-aria-disabled" label="EuiButton nested" height="68" -->
+<!-- eui-story id="navigation-euibutton--aria-disabled" label="EuiButton nested" height="68" -->
 
 #### CSS selector
 
@@ -213,7 +213,7 @@ If only the visual appearance changes, use `isSelected`, which sets `aria-presse
 
 The example below shows both. The first button changes its text. The second changes only its look.
 
-<!-- eui-story id="navigation-euibutton--documentation-toggle" label="EuiButton toggle" height="68" -->
+<!-- eui-story id="navigation-euibutton--toggle" label="EuiButton toggle" height="68" -->
 
 :::{accessibility}
 Do not add `aria-pressed` or `isSelected` if the readable text changes.

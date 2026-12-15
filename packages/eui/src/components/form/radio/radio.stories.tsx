@@ -39,7 +39,7 @@ export const Playground: Story = {
   },
 };
 
-export const Documentation: Story = {
+export const Basic: Story = {
   args: { disabled: false },
   argTypes: {
     disabled: { control: 'boolean' },

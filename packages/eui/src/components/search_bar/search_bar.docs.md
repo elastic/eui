@@ -12,7 +12,7 @@ docs_path: search-bar
 `EuiSearchBar` usage is specific to the [Elasticsearch Query DSL](https://www.elastic.co/guide/en/elasticsearch/reference/current/query-dsl.html) (domain specific language). For more generic search use cases, use the basic [EuiFieldSearch](/docs/components/field-search/).
 :::
 
-<!-- eui-story id="forms-euisearchbar-euisearchbar--documentation" label="EuiSearchBar" height="68" width="768" -->
+<!-- eui-story id="forms-euisearchbar-euisearchbar--basic" label="EuiSearchBar" height="68" width="768" -->
 
 ## Types
 
@@ -66,7 +66,7 @@ If you hide the built-in tooltip, you must make sure screen readers still announ
 
 The example below shows your own error message under the search bar.
 
-<!-- eui-story id="forms-euisearchbar-euisearchbar--documentation-validation" label="EuiSearchBar validation" height="68" -->
+<!-- eui-story id="forms-euisearchbar-euisearchbar--with-validation" label="EuiSearchBar validation" height="68" -->
 
 ### Controlled search bar
 
