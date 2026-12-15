@@ -1,8 +1,40 @@
 diff --git a/src/html-to-doc.js b/src/html-to-doc.js
-index 7f6bef1dc8b84a80679a6f8ca61fcbb264b91938..4b0c7b7d30e2905349ea8571392bd67955d86101 100644
+index 7f6bef1dc8b84a80679a6f8ca61fcbb264b91938..7c07b294807532b1eb572dff8fe4ee984b42c898 100644
 --- a/src/html-to-doc.js
 +++ b/src/html-to-doc.js
-@@ -86,7 +86,7 @@ function* scanDocuments({ path, url }) {
+@@ -49,6 +49,23 @@ function* scanDocuments({ path, url }) {
+     return
+   }
+   const pageTitle = toText(pageTitleElement)
++  // Where the page sits: the docs section from the URL, then its sidebar categories from the
++  // breadcrumbs (without the home link and the page itself). Results with the same title
++  // are told apart by it.
++  const breadcrumbs = select('nav[aria-label="Breadcrumbs"]', hast)
++  const categories = breadcrumbs
++    ? selectAll('.breadcrumbs__item', breadcrumbs)
++        .map((item) => toText(item).trim())
++        .slice(1, -1)
++    : []
++  const section = url.split('/')[2]
++  const sectionLabel =
++    section && url.split('/').length >= 4
++      ? section.charAt(0).toUpperCase() + section.slice(1).replace(/-/g, ' ')
++      : null
++  const context = sectionLabel
++    ? [sectionLabel, ...categories.filter((c) => c !== sectionLabel)]
++    : categories
+   const sectionHeaders = getSectionHeaders(markdown)
+ 
+   const keywords = selectAll('meta[name="keywords"]', hast)
+@@ -80,19 +97,21 @@ function* scanDocuments({ path, url }) {
+     // If there is no sections then push the complete content under page title
+     content: sectionHeaders.length === 0 ? getContent(markdown) : '',
+     keywords,
+-    version
++    version,
++    context
+   }
+ 
    for (const sectionDesc of sectionHeaders) {
      const { title, content, ref, tagName } = sectionDesc
      yield {
@@ -11,6 +43,14 @@ index 7f6bef1dc8b84a80679a6f8ca61fcbb264b91938..4b0c7b7d30e2905349ea8571392bd679
        type: 1,
        pageTitle,
        url: `${url}#${ref}`,
+       content,
+       version,
+-      tagName
++      tagName,
++      context
+     }
+   }
+ }
 diff --git a/src/index.js b/src/index.js
 index aaf552026d126c73b2e48ee671811ade25eeaf1e..3adf0a1ec2fefb52acc404068965026606e25ee3 100644
 --- a/src/index.js
@@ -43,10 +83,10 @@ index aaf552026d126c73b2e48ee671811ade25eeaf1e..3adf0a1ec2fefb52acc4040689650266
            keywords: d.keywords
          });
 diff --git a/src/theme/SearchBar/lunar-search.js b/src/theme/SearchBar/lunar-search.js
-index 241930959ec9813b6a9b93a29b431a03c7fd784c..401dd233427ff2aafc78eb836c0c0c40b64f0d5f 100644
+index 241930959ec9813b6a9b93a29b431a03c7fd784c..1b83c9bfe36f980095a11d3ae6677ca578e6aae3 100644
 --- a/src/theme/SearchBar/lunar-search.js
 +++ b/src/theme/SearchBar/lunar-search.js
-@@ -23,16 +23,25 @@ class LunrSearchAdapter {
+@@ -23,16 +23,31 @@ class LunrSearchAdapter {
                  boost: 10
              });
              query.term(tokens, {
@@ -66,12 +106,37 @@ index 241930959ec9813b6a9b93a29b431a03c7fd784c..401dd233427ff2aafc78eb836c0c0c40
      }
  
      getHit(doc, formattedTitle, formattedContent) {
++        // Same-titled pages are told apart by where they sit in the sidebar
++        const pageTitle = doc.type === 0 ? doc.title : doc.pageTitle;
++        const suffix = doc.context && doc.context.length
++            ? ` · ${doc.context.join(' › ')}`
++            : '';
++        const group = pageTitle + suffix;
          return {
              hierarchy: {
 -                lvl0: doc.pageTitle || doc.title,
 -                lvl1: doc.type === 0 ? null : doc.title
-+                lvl0: doc.type === 0 ? doc.title : doc.pageTitle,
-+                lvl1: doc.type === 0 ? null : doc.heading
++                lvl0: group,
++                lvl1: doc.type === 0 ? doc.title : doc.heading
              },
              url: doc.url,
              version: doc.version,
+@@ -45,14 +60,11 @@ class LunrSearchAdapter {
+             _highlightResult: {
+                 hierarchy: {
+                     lvl0: {
+-                        value: doc.type === 0 ? formattedTitle || doc.title : doc.pageTitle,
++                        value: group,
+                     },
+-                    lvl1:
+-                        doc.type === 0
+-                            ? null
+-                            : {
+-                                value: formattedTitle || doc.title
+-                            }
++                    lvl1: {
++                        value: formattedTitle || (doc.type === 0 ? doc.title : doc.heading)
++                    }
+                 }
+             }
+         };

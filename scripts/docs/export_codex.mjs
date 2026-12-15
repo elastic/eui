@@ -100,12 +100,16 @@ const parseDefinitions = (definitions) =>
     return { displayName: displayName.trim(), file: file.trim() };
   });
 
+// A table cell is one line. Paragraph breaks and list items stay line breaks
+// (`<br>`), other newlines are soft wraps.
 const cell = (value) =>
   value
     .replace(/\[([^\]]+)\]\(#[^)]*\)/g, '$1')
     .replace(/\|/g, '\\|')
-    .replace(/\r?\n+/g, ' ')
-    .trim();
+    .trim()
+    .replace(/\r?\n[ \t]*\r?\n(?:[ \t]*\r?\n)*/g, '<br><br>')
+    .replace(/\r?\n(?=[ \t]*(?:[-*]|\d+\.) )/g, '<br>')
+    .replace(/\r?\n/g, ' ');
 const code = (value) => `\`${cell(value.replace(/`/g, "'"))}\``;
 
 export const renderApiMarkdown = (components) =>

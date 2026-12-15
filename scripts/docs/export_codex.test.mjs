@@ -246,3 +246,25 @@ test('writes admonitions as docs-builder directives and converts them for the we
   assert.match(markdown, /^:::\{important\}$/m);
   assert.match(markdown, /^:::\{note\} Accessibility$/m);
 });
+
+test('keeps paragraph breaks and list items in a props table cell', () => {
+  const markdown = renderApiMarkdown([
+    {
+      displayName: 'EuiX',
+      props: {
+        a: {
+          name: 'a',
+          type: { name: 'string' },
+          isRequired: false,
+          description:
+            'Colors:\n- accent\n- warning\n\nSecond paragraph\nwrapped.',
+        },
+      },
+    },
+  ]);
+
+  assert.match(
+    markdown,
+    /Colors:<br>- accent<br>- warning<br><br>Second paragraph wrapped\./
+  );
+});

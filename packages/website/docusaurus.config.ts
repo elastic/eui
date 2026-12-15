@@ -51,7 +51,13 @@ const config: Config = {
   noIndex,
 
   onBrokenLinks: 'throw',
-  onBrokenMarkdownLinks: 'warn',
+
+  // The top-level `onBrokenMarkdownLinks` option is removed in Docusaurus v4
+  markdown: {
+    hooks: {
+      onBrokenMarkdownLinks: 'warn',
+    },
+  },
 
   // Even if you don't use internationalization, you can use this field to set
   // useful metadata like html lang. For example, if your site is Chinese, you
