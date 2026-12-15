@@ -84,6 +84,75 @@ export const Basic: Story = {
   parameters: { vrt: { skip: true } },
 };
 
+export const FewPages: Story = {
+  render: function Render() {
+    const [activePage, setActivePage] = useState(0);
+
+    return (
+      <EuiPagination
+        activePage={activePage}
+        aria-label="Few pages example"
+        onPageClick={setActivePage}
+        pageCount={3}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Centered: Story = {
+  render: function Render() {
+    const [activePage, setActivePage] = useState(0);
+
+    return (
+      <EuiFlexGroup justifyContent="spaceAround">
+        <EuiFlexItem grow={false}>
+          <EuiPagination
+            activePage={activePage}
+            aria-label="Centered pagination example"
+            onPageClick={setActivePage}
+            pageCount={10}
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Compressed: Story = {
+  render: function Render() {
+    const [activePage, setActivePage] = useState(0);
+
+    return (
+      <EuiPagination
+        activePage={activePage}
+        aria-label="Compressed pagination example"
+        compressed
+        onPageClick={setActivePage}
+        pageCount={22}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const IndeterminatePageCount: Story = {
+  render: function Render() {
+    const [activePage, setActivePage] = useState(0);
+
+    return (
+      <EuiPagination
+        activePage={activePage}
+        aria-label="Indeterminate pagination example"
+        onPageClick={setActivePage}
+        pageCount={0}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const RowsPerPage: Story = {
   render: function Render() {
     const [isPopoverOpen, setIsPopoverOpen] = useState(false);

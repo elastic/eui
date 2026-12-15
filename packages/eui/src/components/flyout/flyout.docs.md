@@ -40,13 +40,19 @@ Popovers inside a flyout need `repositionOnScroll`, so they follow the body scro
 
 The header, body and footer inherit their padding from the wrapping `EuiFlyout`, so all horizontal edges line up whatever the `paddingSize`. With `paddingSize="none"`, add your own spacing between the content and the edges of the flyout.
 
+<!-- eui-story id="layout-euiflyout-euiflyout--padding-size" label="EuiFlyout padding" height="320" controls="paddingSize" -->
+
 ### Banners
 
 To highlight information at the top of a flyout, pass an `EuiCallOut` to the `banner` prop of `EuiFlyoutBody`. The layout adjusts to fit it.
 
+<!-- eui-story id="layout-euiflyout-euiflyout--with-call-out-banner" label="EuiFlyout banner" height="320" -->
+
 ### Without ownFocus
 
 Like modals, flyouts usually obscure the page beneath them. `ownFocus` (default `true`) wraps the flyout in an overlay mask and traps focus. When a flyout shows more information or controls but the page must stay interactive, set `ownFocus={false}`. The page content stays visible and clickable.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--without-own-focus" label="EuiFlyout without own focus" height="320" -->
 
 ### Understanding max-width
 
@@ -55,6 +61,8 @@ By default, a flyout keeps growing with the width of the window. To stop the gro
 :::{warning}
 Avoid a `maxWidth` smaller than `minWidth`. It has caveats.
 :::
+
+<!-- eui-story id="layout-euiflyout-euiflyout--max-width" label="EuiFlyout max width" height="320" -->
 
 ### Push flyout
 
@@ -73,6 +81,8 @@ Be cautious with push flyouts and manage your own screen reader experience.
 :::
 
 A push flyout still positions itself as `fixed`, but adds padding to the body element of the document to make room for its width. Because this squishes the page content, the flyout changes back to `overlay` at smaller window widths. Adjust this minimum breakpoint with `pushMinBreakpoint`.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--push" label="EuiFlyout push" height="320" -->
 
 #### Relative positioning
 
@@ -106,6 +116,8 @@ Set reasonable numeric `minWidth` and `maxWidth` values based on the flyout cont
 
 In a flyout session, a resizable main flyout and its child stay side by side whenever they can. If the user dragged the main flyout so wide that the child does not fit beside it, the main flyout shrinks to the largest width that fits. This happens when the child opens, or when the available space narrows. When the child closes or the space widens again, the main flyout returns to the width the user dragged it to. With a named `size`, that width scales with the available space.
 
+<!-- eui-story id="layout-euiflyout-euiflyout--resizable-session" label="EuiFlyout resizable session" height="320" -->
+
 A resizable child flyout keeps its shrunk width, so the main flyout gets the space back first. The flyouts still stack when the available space is too narrow, or when the `minWidth` of the main flyout leaves no room for the child.
 
 ### Container-relative positioning
@@ -128,6 +140,8 @@ const [containerEl, setContainerEl] = useState<HTMLElement | null>(null);
 
 Resize clamping and responsive breakpoints use the container width as the reference instead of the viewport width.
 
+<!-- eui-story id="layout-euiflyout-euiflyout--container-positioning" label="EuiFlyout container" height="320" -->
+
 #### Child flyout inheritance
 
 Child flyouts inherit the `container` from the parent flyout, so you do not need to pass it to them. To use the document body as the reference for a child instead, pass `container={null}`.
@@ -149,6 +163,8 @@ This component is still in beta and may change.
 Each action accepts any `EuiButtonIcon` prop and arbitrary `data-*` attributes. The menu bar sets `color`, `size`, `display`, `iconSize` and `isSelected` itself, so every action looks the same.
 
 When an action is disabled, set `toolTipContent` to explain why. Also set `hasAriaDisabled` so the button stays focusable and keyboard users can reach the tooltip.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--menu-actions" label="EuiFlyout menu actions" height="320" -->
 
 :::{important} Deprecation
 The `customActions` prop is deprecated in favor of `trailingActions`. It still works as a compatibility alias. If you pass both, `trailingActions` takes precedence.
@@ -185,6 +201,8 @@ In a managed session, only the main flyout has the button. A maximized main flyo
 
 - `'auto'` (default): render the menu only when it has navigation content (back button, history, custom actions or `showMaximizeButton`) or a visible title. Otherwise use a standalone close button.
 - `'always'`: always render the menu, even if it contains only a close button.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--menu-display-mode" label="EuiFlyout menu display mode" height="320" controls="flyoutMenuDisplayMode" -->
 
 ### Session management (beta)
 
@@ -236,6 +254,10 @@ Managed flyout sessions need a title for the history navigation. Set it with `fl
 #### Session icon
 
 Set `iconType` in `flyoutMenuProps` to show an icon next to the session title in the history popover. It helps users tell sessions apart when they navigate the history. The icon shows only in the history popover, not in the menu bar of the flyout.
+
+The example opens a second session, so the history popover shows both icons.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--session-icon" label="EuiFlyout session icon" height="320" -->
 
 #### Scoping history (`historyKey`)
 
@@ -301,6 +323,8 @@ You do not need to think about the internals of managed flyouts, but it helps to
 
 - Main flyouts are the backbone of session management. Each flyout with `session="start"` creates a new session and becomes its main flyout. Main flyouts appear in the history and users can jump back to them with the history popover. Use them for primary information, such as an overview of an alert.
 - Child flyouts belong to a main flyout of their session. Use them for secondary information, such as the visualization of an alert. `hasChildBackground` shades the background of the child flyout (`colors.backgroundBaseSubdued`). On smaller screens, child flyouts stack above the parent.
+
+<!-- eui-story id="layout-euiflyout-euiflyout--child-background" label="EuiFlyout child background" height="320" -->
 
 #### Closing behavior
 

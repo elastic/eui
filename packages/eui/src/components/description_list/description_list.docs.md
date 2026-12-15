@@ -44,13 +44,19 @@ Set `textStyle="reverse"` to swap the text styles of the title and description, 
 
 Strings are CSS widths, such as `['100px', '200px']`. Numbers are a ratio, so `[1, 3]` gives the title 25% and the description 75% of the width. Strings also accept [CSS grid special units, sizing, keywords and sizing functions](https://css-tricks.com/snippets/css/complete-guide-grid/#aa-special-units-functions).
 
+<!-- eui-story id="display-euidescriptionlist--column-widths" label="EuiDescriptionList column widths" height="84" -->
+
 ### Spacing
 
 `rowGutterSize` sets the vertical spacing between items and does not affect `inline` lists. `columnGutterSize` sets the horizontal space between the title and the description and does not affect `inline` or `row` lists.
 
+<!-- eui-story id="display-euidescriptionlist--spacing" label="EuiDescriptionList spacing" height="88" controls="columnGutterSize,rowGutterSize" -->
+
 ### Alignment and compression
 
 `compressed` works with every `type` and reduces the text size. `align` is meant for `column` and `inline` lists.
+
+<!-- eui-story id="display-euidescriptionlist--alignment" label="EuiDescriptionList alignment" height="84" controls="align" -->
 
 ### Passing className
 

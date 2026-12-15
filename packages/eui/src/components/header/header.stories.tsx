@@ -703,3 +703,28 @@ export const Notification: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const LinksInPopover: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+        },
+        {
+          items: [
+            <EuiHeaderLinks
+              aria-label="App navigation"
+              popoverBreakpoints="all"
+            >
+              <EuiHeaderLink isActive>Docs</EuiHeaderLink>
+              <EuiHeaderLink>Code</EuiHeaderLink>
+              <EuiHeaderLink iconType="question">Help</EuiHeaderLink>
+            </EuiHeaderLinks>,
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

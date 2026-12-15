@@ -626,3 +626,53 @@ export const WithMenu: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const IndividualActionState: Story = {
+  render: (_args: EuiSplitButtonProps) => (
+    <EuiSplitButton>
+      <EuiSplitButton.ActionPrimary isLoading>
+        Save
+      </EuiSplitButton.ActionPrimary>
+      <EuiSplitButton.ActionSecondary
+        aria-label="More save options"
+        iconType="chevronSingleDown"
+        isDisabled
+      />
+    </EuiSplitButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TooltipOnActions: Story = {
+  render: (_args: EuiSplitButtonProps) => (
+    <EuiSplitButton>
+      <EuiSplitButton.ActionPrimary
+        tooltipProps={{ content: 'Save and close' }}
+      >
+        Save
+      </EuiSplitButton.ActionPrimary>
+      <EuiSplitButton.ActionSecondary
+        aria-label="More save options"
+        iconType="chevronSingleDown"
+        tooltipProps={{ content: 'More save options' }}
+      />
+    </EuiSplitButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PrimaryAndSecondaryActions: Story = {
+  render: (_args: EuiSplitButtonProps) => (
+    <EuiSplitButton>
+      <EuiSplitButton.ActionPrimary onClick={() => {}}>
+        Run
+      </EuiSplitButton.ActionPrimary>
+      <EuiSplitButton.ActionSecondary
+        aria-label="Schedule run"
+        iconType="clock"
+        onClick={() => {}}
+      />
+    </EuiSplitButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};

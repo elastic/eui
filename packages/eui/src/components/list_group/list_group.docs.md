@@ -26,6 +26,8 @@ Set `href` on an item to render a link, or `onClick` to render a button. Pass an
 
 If a link is external or opens in a new tab, set `external` on the item. As with [link](/docs/components/link/), `target="_blank"` sets `external` to `true`.
 
+<!-- eui-story id="display-euilistgroup-euilistgroup--list-of-links" label="EuiListGroup links" height="124" -->
+
 ### Secondary link actions
 
 `extraAction` adds a secondary icon button to an item. Use it for actions such as pinning, adding to favorites or deleting an item. It takes `iconType` (required), `onClick`, `color` and `alwaysShow`, plus any other [button icon](/docs/components/button-icon/) prop. The button shows on hover or focus. Set `alwaysShow` to keep it visible, for example for an item that is already a favorite.
@@ -49,6 +51,8 @@ The example below shows a narrow list. Hover a truncated label to read the full 
 ### List item color
 
 Items use the color `text` by default. Set `color` to `primary`, `text` or `subdued` on an item, or set it on `EuiListGroup` to color all items at once. An item with its own `color` keeps it.
+
+<!-- eui-story id="display-euilistgroup-euilistgroup--item-color" label="EuiListGroup item color" height="124" controls="color" -->
 
 ## Guidelines
 

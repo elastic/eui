@@ -24,9 +24,9 @@ Give all radios in a list the same `name` to establish a group. Selecting one th
 
 Pass a `label`. It enlarges the clickable area, and screen readers read it when the radio is focused.
 
-### Compressed and disabled
+### Disabled
 
-Use `compressed` for dense layouts and `disabled` for unavailable options.
+Use `disabled` for unavailable options. `EuiRadio` has no `compressed` prop. For dense layouts, use `compressed` on [radio group](/docs/components/radio-group/).
 
 ## Guidelines
 

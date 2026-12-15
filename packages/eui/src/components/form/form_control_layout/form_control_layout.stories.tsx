@@ -1248,3 +1248,21 @@ export const States: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithPrependAndAppend: Story = {
+  render: function Render(_args: EuiFormControlLayoutProps) {
+    return (
+      <EuiFormControlLayout
+        append={<EuiFormAppend element="button" label="Copy" />}
+        prepend={<EuiFormPrepend inputId="docs-layout-url" label="https://" />}
+      >
+        <EuiFieldText
+          aria-label="Site address"
+          controlOnly
+          id="docs-layout-url"
+        />
+      </EuiFormControlLayout>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

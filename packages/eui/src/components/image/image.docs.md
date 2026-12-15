@@ -24,6 +24,8 @@ Set `allowFullScreen` to make the image clickable and show a fullscreen version.
 
 An SVG source without a defined width or `viewBox` may not show. This is correct behavior under the SVG spec. To show an SVG that lacks a defined size, set `size`. If you also use `allowFullScreen`, add a `width` prop too.
 
+<!-- eui-story id="display-euiimage--svg-without-size" label="EuiImage SVG" height="178" -->
+
 ### Float images within text
 
 Inside `EuiText` you can float an image with `float`. Almost always, pair it with `margin` to give space around the image. When used with a float, the margins adjust to the position of the float.

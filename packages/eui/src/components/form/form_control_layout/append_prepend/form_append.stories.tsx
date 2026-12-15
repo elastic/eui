@@ -16,7 +16,11 @@ import {
 
 import { EuiFieldText } from '../../field_text';
 import { EuiNotificationBadge } from '../../../badge';
-import { EuiFormAppend, type EuiFormAppendProps } from './form_append_prepend';
+import {
+  EuiFormAppend,
+  EuiFormPrepend,
+  type EuiFormAppendProps,
+} from './form_append_prepend';
 import { EuiSpacer } from '../../../spacer';
 import { EuiPopover } from '../../../popover';
 import { EuiToolTip } from '../../../tool_tip';
@@ -139,5 +143,61 @@ export const WithTooltipAndPopover: Story = {
       </>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIconsAndBadge: Story = {
+  render: () => (
+    <EuiFieldText
+      append={
+        <EuiFormAppend iconLeft="calendar" iconRight="arrowDown" label="Unit">
+          <EuiNotificationBadge>1</EuiNotificationBadge>
+        </EuiFormAppend>
+      }
+      aria-label="Field with append content"
+      placeholder="Text field"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AsButton: Story = {
+  render: () => (
+    <EuiFieldText
+      append={
+        <EuiFormAppend
+          element="button"
+          iconRight="copy"
+          label="Copy"
+          onClick={() => {}}
+        />
+      }
+      aria-label="Field with an append button"
+      placeholder="Text field"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const UnlinkedLabel: Story = {
+  render: () => (
+    <EuiFieldText
+      append={<EuiFormAppend inputId="" label="Unlinked" />}
+      id="linked-field"
+      placeholder="Click the linked label to focus the field"
+      prepend={<EuiFormPrepend label="Linked" />}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomLabel: Story = {
+  render: () => (
+    <EuiFieldText
+      aria-labelledby="custom-label"
+      placeholder="Text field"
+      prepend={<EuiFormPrepend id="custom-label" label="Custom label" />}
+    />
+  ),
   parameters: { vrt: { skip: true } },
 };

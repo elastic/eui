@@ -615,3 +615,134 @@ export const WithCustomPanel: StoryObj<
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Sorting: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        sorting={{ sort: { field: 'lastName', direction: 'asc' } }}
+        allowNeutralSort={false}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomSortValues: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type Animal = {
+      id: number;
+      animal: string;
+      weight: number;
+    };
+
+    const animals: Animal[] = [
+      { id: 1, animal: 'Cat', weight: 4500 },
+      { id: 2, animal: 'Elephant', weight: 5400000 },
+      { id: 3, animal: 'Rabbit', weight: 2000 },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<Animal>> = [
+      { field: 'animal', name: 'Animal', sortable: true },
+      {
+        name: 'Weight',
+        render: ({ weight }: Animal) => `${weight / 1000}kg`,
+        sortable: ({ weight }: Animal) => weight,
+      },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Animals"
+        items={animals}
+        columns={columns}
+        sorting={true}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Pagination: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+      { id: 4, firstName: 'Katherine', lastName: 'Johnson' },
+      { id: 5, firstName: 'Margaret', lastName: 'Hamilton' },
+      { id: 6, firstName: 'Edsger', lastName: 'Dijkstra' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        pagination={{ initialPageSize: 3, pageSizeOptions: [3, 6] }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const EmptyState: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        noItemsMessage="No users yet"
+        childrenBetween="Invite people to see them here."
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

@@ -16,6 +16,8 @@ docs_path: loading-chart
 
 Set `size` to `m`, `l` or `xl`. The default is `m`.
 
+<!-- eui-story id="display-euiloadingchart--sizes" label="Sizes" height="60" -->
+
 ### Accessible label
 
 The chart has `role="progressbar"` and a default `aria-label`. Pass your own `aria-label` when the default does not describe what is loading.

@@ -20,6 +20,8 @@ Control it with `checked` and `onChange`.
 
 Use `compressed` for a smaller switch.
 
+<!-- eui-story id="forms-euiswitch--compressed" label="EuiSwitch compressed" height="45" controls="compressed" -->
+
 ### Labels
 
 Always pass a `label`. It gives a larger clickable area and screen readers read it when the switch has focus.

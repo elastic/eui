@@ -36,9 +36,13 @@ Set `size` to scale text relative to the default `s`, which is about 14px and al
 
 Set `grow={false}` to add a `max-width` to the whole component. This keeps the line length readable.
 
+<!-- eui-story id="display-euitext-euitext--limited-line-length" label="EuiText limited line length" height="88" controls="grow" -->
+
 ### Coloring text
 
 Set `color` to color all the text in the block. It accepts the same values as `EuiTextColor`, including hex, `rgb` and `rgba` values, and links still get the color. To color only some text, use [Text color](/docs/components/text-color/).
+
+<!-- eui-story id="display-euitext-euitext--with-color" label="EuiText color" height="48" -->
 
 ### Alignment
 

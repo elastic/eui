@@ -10,7 +10,13 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexItem } from './flex_item';
-import { EuiFlexGrid, EuiFlexGridProps, GUTTER_SIZES } from './flex_grid';
+import {
+  EuiFlexGrid,
+  EuiFlexGridProps,
+  ALIGN_ITEMS,
+  GUTTER_SIZES,
+} from './flex_grid';
+import { EuiPanel } from '../panel';
 import { useIsWithinBreakpoints } from '../../services';
 
 const meta: Meta<EuiFlexGridProps> = {
@@ -84,5 +90,50 @@ export const Responsive: Story = {
       </EuiFlexGrid>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Align: Story = {
+  args: { alignItems: 'center' },
+  argTypes: {
+    alignItems: { control: 'select', options: ALIGN_ITEMS },
+  },
+  render: ({ alignItems }: EuiFlexGridProps) => (
+    <EuiFlexGrid alignItems={alignItems} columns={3}>
+      <EuiFlexItem>
+        <EuiPanel>Short</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel>
+          A longer item
+          <br />
+          that spans
+          <br />
+          three lines
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel>Short</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGrid>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColumnDirection: Story = {
+  args: { direction: 'column' },
+  argTypes: {
+    direction: { control: 'select', options: ['row', 'column'] },
+  },
+  render: ({ direction }: EuiFlexGridProps) => (
+    <EuiFlexGrid columns={3} direction={direction}>
+      <EuiFlexItem>One</EuiFlexItem>
+      <EuiFlexItem>Two</EuiFlexItem>
+      <EuiFlexItem>Three</EuiFlexItem>
+      <EuiFlexItem>Four</EuiFlexItem>
+      <EuiFlexItem>Five</EuiFlexItem>
+      <EuiFlexItem>Six</EuiFlexItem>
+    </EuiFlexGrid>
+  ),
   parameters: { vrt: { skip: true } },
 };

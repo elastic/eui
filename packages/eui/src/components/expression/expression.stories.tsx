@@ -198,3 +198,25 @@ export const Truncate: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Multiple: Story = {
+  render: (_args: EuiExpressionProps) => (
+    <>
+      <EuiExpression description="when" value="count" color="subdued" />
+      <EuiExpression description="is above" value="100" color="success" />
+      <EuiExpression
+        description="for the last"
+        value="5 minutes"
+        color="accent"
+      />
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Invalid: Story = {
+  render: (_args: EuiExpressionProps) => (
+    <EuiExpression description="when count is above" isInvalid value="" />
+  ),
+  parameters: { vrt: { skip: true } },
+};

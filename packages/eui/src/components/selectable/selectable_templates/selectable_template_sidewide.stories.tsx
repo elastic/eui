@@ -6,11 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 
 import { EuiButton } from '../../button';
+import { EuiText } from '../../text';
 import {
   EuiSelectableTemplateSitewide,
   EuiSelectableTemplateSitewideProps,
@@ -198,6 +199,80 @@ export const WithPopoverButton: Story = {
         },
       ]}
       popoverButton={<EuiButton>Search</EuiButton>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPopoverTitleAndFooter: Story = {
+  render: (_args: EuiSelectableTemplateSitewideProps) => (
+    <EuiSelectableTemplateSitewide
+      options={[
+        { label: 'Welcome dashboards', icon: { type: 'logoKibana' } },
+        { label: 'Dev tools', icon: { type: 'wrench' } },
+      ]}
+      popoverFooter={<EuiText size="xs">Press Enter to open</EuiText>}
+      popoverProps={{ isOpen: true, panelStyle: { inlineSize: 400 } }}
+      popoverTitle={<EuiText size="s">Recent searches</EuiText>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithSelection: Story = {
+  render: function Render(_args: EuiSelectableTemplateSitewideProps) {
+    const [options, setOptions] = useState<
+      EuiSelectableTemplateSitewideOption[]
+    >([
+      { label: 'Welcome dashboards', icon: { type: 'logoKibana' } },
+      { label: 'Dev tools', icon: { type: 'wrench' } },
+    ]);
+
+    return (
+      <EuiSelectableTemplateSitewide
+        onChange={(newOptions) => setOptions(newOptions)}
+        options={options}
+        popoverProps={{ isOpen: true }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithColorModes: Story = {
+  render: (_args: EuiSelectableTemplateSitewideProps) => (
+    <EuiSelectableTemplateSitewide
+      colorModes={{ search: 'default', popover: 'inverse' }}
+      options={[
+        { label: 'Welcome dashboards', icon: { type: 'logoKibana' } },
+        { label: 'Dev tools', icon: { type: 'wrench' } },
+      ]}
+      popoverProps={{ isOpen: true }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithRichOptions: Story = {
+  render: (_args: EuiSelectableTemplateSitewideProps) => (
+    <EuiSelectableTemplateSitewide
+      options={[
+        {
+          label: 'Dashboard',
+          icon: { type: 'logoKibana' },
+          meta: [{ text: 'Application', type: 'application' }],
+        },
+        {
+          label: 'Sales overview',
+          avatar: { name: 'Marketing' },
+          meta: [
+            { text: 'Dashboard', type: 'application' },
+            { text: 'Production', type: 'deployment' },
+            { text: 'Last viewed yesterday' },
+          ],
+        },
+      ]}
+      popoverProps={{ isOpen: true }}
     />
   ),
   parameters: { vrt: { skip: true } },

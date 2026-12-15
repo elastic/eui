@@ -26,9 +26,13 @@ For tables, use the pagination built into [Basic table](/docs/components/basic-t
 
 The UI simplifies when there are fewer pages than the maximum number of visible pages.
 
+<!-- eui-story id="navigation-euipagination-euipagination--few-pages" label="Few pages" height="52" width="768" -->
+
 ### Centered pagination
 
 Wrap `EuiPagination` in an `EuiFlexGroup` with `justifyContent="spaceAround"` and an `EuiFlexItem` with `grow={false}` to center it in a layout.
+
+<!-- eui-story id="navigation-euipagination-euipagination--centered" label="Centered pagination" height="52" width="768" -->
 
 ### Compressed and responsive
 
@@ -36,9 +40,13 @@ Wrap `EuiPagination` in an `EuiFlexGroup` with `justifyContent="spaceAround"` an
 
 The same view shows when `responsive` is not `false`. It switches to the compressed view on the given [named breakpoints](/docs/getting-started/theming/tokens/breakpoints/). The default is `['xs', 's']`.
 
+<!-- eui-story id="navigation-euipagination-euipagination--compressed" label="Compressed pagination" height="52" width="768" -->
+
 ### Indeterminate page count
 
 When the total number of pages cannot be known, set `pageCount` to `0`. This removes the page numbers and leaves only the arrow buttons. Without a total, the last page button passes `-1` as `activePage`.
+
+<!-- eui-story id="navigation-euipagination-euipagination--indeterminate-page-count" label="Indeterminate page count" height="52" width="768" -->
 
 ### Paged content
 

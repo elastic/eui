@@ -283,3 +283,37 @@ export const LinkedRange: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const CustomPickers: Story = {
+  render: function Render(_args: EuiDatePickerRangeProps) {
+    const [startDate, setStartDate] = useState(moment('01/01/1970'));
+    const [endDate, setEndDate] = useState(moment('01/07/1970'));
+
+    return (
+      <EuiDatePickerRange
+        isCustom
+        endDateControl={
+          <EuiDatePicker
+            aria-label="End date"
+            compressed
+            endDate={endDate}
+            onChange={(date) => date && setEndDate(date)}
+            selected={endDate}
+            startDate={startDate}
+          />
+        }
+        startDateControl={
+          <EuiDatePicker
+            aria-label="Start date"
+            compressed
+            endDate={endDate}
+            onChange={(date) => date && setStartDate(date)}
+            selected={startDate}
+            startDate={startDate}
+          />
+        }
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

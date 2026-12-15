@@ -29,9 +29,13 @@ Use `text` for supporting copy below the title. `children` render directly below
 
 Use `actionProps.primary` and `actionProps.secondary` to render call-to-action buttons. Set `fill` in `actionProps.primary` to opt in to a filled style for extra emphasis.
 
+<!-- eui-story id="display-euibanner--action-buttons" label="EuiBanner with actions" height="246" width="768" -->
+
 ### Dismissible
 
 Pass an `onDismiss` callback to render a dismiss button in the top-right corner, so users can close the banner. `dismissButtonProps` passes extra props to that button. The banner does not hide itself, so remove it in your own state when `onDismiss` fires.
+
+<!-- eui-story id="display-euibanner--dismissible" label="Dismissible EuiBanner" height="202" width="768" -->
 
 ### Size and color
 

@@ -35,6 +35,8 @@ Items in a panel support these options:
 - `disabled` disables the item. Pair it with a tooltip to explain why.
 - `panel` opens a nested panel.
 
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--item-options" label="EuiContextMenu item options" height="260" -->
+
 ### Single panel
 
 Use `EuiContextMenuPanel` for simple, non-nested menus. Pass `EuiContextMenuItem` elements as `items`. The example below is a pagination menu with no nesting and no title.
@@ -49,9 +51,13 @@ Set `aria-current="true"` on the selected item. It tells screen readers which it
 
 Set `height` on `EuiContextMenu` or `EuiContextMenuPanel` to make the panel scrollable. The title and any content outside the scroll area stay fixed. The items scroll.
 
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--scrollable" label="EuiContextMenu scrollable" height="340" -->
+
 ### Custom elements
 
 When you have custom content instead of a list of options, pass React elements as children of `EuiContextMenuPanel`. You can mix `EuiContextMenuItem` elements, an `EuiHorizontalRule` and other components, such as an `EuiSelectable` in an `EuiPanel`.
+
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--custom-elements" label="EuiContextMenuPanel custom elements" height="260" -->
 
 ### Panels with mixed items and content
 
@@ -68,6 +74,8 @@ If the contents of your panels have different widths, or a panel needs a specifi
 Set `{ isSeparator: true }` on an item to add a separator line. The other properties of that item go to an `EuiHorizontalRule`.
 
 To render an item completely your own way, use `renderItem`. It takes a component or any function that returns a JSX node.
+
+<!-- eui-story id="navigation-euicontextmenu-euicontextmenu--custom-items" label="EuiContextMenu custom items" height="300" -->
 
 ## Guidelines
 

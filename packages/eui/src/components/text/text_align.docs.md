@@ -22,6 +22,8 @@ There are two ways to align text. Wrap individual pieces of text in `EuiTextAlig
 
 By default, `EuiTextAlign` renders a wrapper element. Set `cloneElement` to apply the alignment to a single child element instead. The child cannot be raw text.
 
+<!-- eui-story id="display-euitext-euitextalign--with-clone-element" label="EuiTextAlign clone element" height="44" -->
+
 Set `component` to `div` (default), `span` or `p`. Inside `p`, pass only text.
 
 ## API

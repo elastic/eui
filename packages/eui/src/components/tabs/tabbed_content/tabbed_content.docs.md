@@ -20,9 +20,13 @@ docs_path: tabbed-content
 
 Pass `tabs` as objects with a unique `id`, a `name` and `content`. Tabs also accept `prepend`, `append` and `disabled`, as on `EuiTab`. Add a spacer at the top of each tab's `content` to separate it from the tabs.
 
+<!-- eui-story id="navigation-euitabbedcontent--tab-options" label="EuiTabbedContent tab options" height="104" -->
+
 ### Initial selection
 
 Set `initialSelectedTab` to choose the first selected tab. The component then keeps the selection state itself. Use `onTabClick` to react to a click.
+
+<!-- eui-story id="navigation-euitabbedcontent--initial-selected-tab" label="EuiTabbedContent initial selection" height="88" -->
 
 ### Controlled tabbed content
 

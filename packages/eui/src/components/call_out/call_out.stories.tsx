@@ -545,3 +545,14 @@ export const Dismissible: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const CustomIcon: Story = {
+  render: (_args: EuiCallOutProps) => (
+    <EuiCallOut
+      iconType="bell"
+      text="You will get an email when the report finishes."
+      title="Notifications are on"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

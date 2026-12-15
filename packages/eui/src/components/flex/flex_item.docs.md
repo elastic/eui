@@ -30,6 +30,8 @@ Alternatively, you can sometimes omit `EuiFlexItem` completely when you don't wa
 
 `EuiPanel` grows to fill the `EuiFlexItem` that contains it. Set `grow={false}` on the panel to keep it at its content height. This is useful when one item holds taller content, such as a side nav, and you want a panel next to it to expand with it.
 
+<!-- eui-story id="layout-euiflexitem--panels-in-items" label="EuiFlexItem panels" height="128" width="768" -->
+
 ### Grow
 
 :::{warning}
@@ -43,6 +45,8 @@ By default, all items grow horizontally within their group when `grow` is not se
 #### Proportional widths of items
 
 Set `grow` to a number from 1 to 10 on each item to make it take up a proportional share of the group. Content wraps when it can. An item with content that cannot wrap expands to fit it.
+
+<!-- eui-story id="layout-euiflexitem--proportional-widths" label="EuiFlexItem proportional widths" height="44" width="768" -->
 
 ### Overriding output component type
 

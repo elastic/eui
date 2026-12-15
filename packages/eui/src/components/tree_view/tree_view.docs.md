@@ -22,19 +22,27 @@ Pass `className` to a node to style it on its own.
 
 Use `icon` for any icon or `EuiToken`. Use `iconWhenExpanded` for a different icon when the node is open.
 
+<!-- eui-story id="navigation-euitreeview-euitreeview--with-icons" label="EuiTreeView icons" height="130" -->
+
 ### Expansion
 
 Set `isExpanded` on a node to open it on load. Set `expandByDefault` on the tree to open all nodes with children.
 
 Set `showExpansionArrows` to show an arrow on nodes with children. Use it when the icons don't show that a node has children.
 
+<!-- eui-story id="navigation-euitreeview-euitreeview--expansion" label="EuiTreeView expansion" height="156" controls="showExpansionArrows" -->
+
 ### Density
 
 Use `display="compressed"` for a smaller tree. Pair it with a small `EuiIcon` and an extra small `EuiToken`.
 
+<!-- eui-story id="navigation-euitreeview-euitreeview--compressed" label="EuiTreeView compressed" height="100" controls="display" -->
+
 ### Click behavior
 
 Set `callback` on a node to run code when it is clicked. The node always opens or closes.
+
+<!-- eui-story id="navigation-euitreeview-euitreeview--with-callback" label="EuiTreeView click callback" height="92" -->
 
 ## Guidelines
 

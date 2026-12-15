@@ -24,9 +24,13 @@ Set `isLoading` to `false` when loading ends. The loader finishes from the dot g
 
 Set `isIndeterminate` to show only the animated dot grid, with no settled state. `children`, `dotsDuration` and `isLoading` have no effect in this mode.
 
+<!-- eui-story id="display-euiloadingdots--indeterminate" label="EuiLoadingDots indeterminate" height="68" -->
+
 ### Timing
 
 Set `dotsDuration` to change how long the grid stays up on each loop.
+
+<!-- eui-story id="display-euiloadingdots--with-dots-duration" label="EuiLoadingDots dots duration" height="68" controls="dotsDuration" -->
 
 ## Guidelines
 

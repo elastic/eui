@@ -28,6 +28,8 @@ Use `gutterSize` to change the space between buttons. A horizontal layout always
 
 Each facet group should display similarly. Use the same kind of icon for every facet in a group, or no icons at all. For example, all avatars or all color dots.
 
+<!-- eui-story id="navigation-euifacetgroup--with-icons" label="EuiFacetGroup with icons" height="140" -->
+
 ### Selection mode
 
 It is up to you whether each group allows a single selection or several.

@@ -297,3 +297,170 @@ export const WithForm: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithInitialFocus: Story = {
+  render: function Render(_args: EuiModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="initialFocusTitleId"
+            initialFocus="[name=dashboardName]"
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="initialFocusTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              <EuiForm id="initialFocusFormId" component="form">
+                <EuiFormRow label="Description">
+                  <EuiFieldText name="description" />
+                </EuiFormRow>
+                <EuiFormRow label="Name">
+                  <EuiFieldText name="dashboardName" />
+                </EuiFormRow>
+              </EuiForm>
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton fill onClick={() => setIsOpen(false)}>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithReturnFocus: Story = {
+  render: function Render(_args: EuiModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const returnFocusRef = useRef<HTMLButtonElement>(null);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        <EuiButtonEmpty buttonRef={returnFocusRef}>Dashboards</EuiButtonEmpty>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="returnFocusTitleId"
+            focusTrapProps={{
+              returnFocus: () => {
+                if (returnFocusRef.current) {
+                  returnFocusRef.current.focus();
+                  return false;
+                }
+                return true;
+              },
+            }}
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="returnFocusTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              Focus moves to the &quot;Dashboards&quot; button when you close
+              this modal.
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton fill onClick={() => setIsOpen(false)}>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCustomWidth: Story = {
+  render: function Render(_args: EuiModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="customWidthTitleId"
+            onClose={() => setIsOpen(false)}
+            style={{ width: 800 }}
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="customWidthTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              Pass <code>style.width</code> when the modal does not grow wide
+              enough for its contents.
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton fill onClick={() => setIsOpen(false)}>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OutsideClickCloses: Story = {
+  render: function Render(_args: EuiModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+        {isOpen && (
+          <EuiModal
+            aria-labelledby="outsideClickTitleId"
+            onClose={() => setIsOpen(false)}
+            outsideClickCloses
+          >
+            <EuiModalHeader>
+              <EuiModalHeaderTitle id="outsideClickTitleId">
+                Save dashboard
+              </EuiModalHeaderTitle>
+            </EuiModalHeader>
+            <EuiModalBody>
+              Click the mask outside the modal to close it.
+            </EuiModalBody>
+            <EuiModalFooter>
+              <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+                Cancel
+              </EuiButtonEmpty>
+              <EuiButton fill onClick={() => setIsOpen(false)}>
+                Save
+              </EuiButton>
+            </EuiModalFooter>
+          </EuiModal>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

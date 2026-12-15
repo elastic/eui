@@ -228,3 +228,25 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const Indeterminate: Story = {
+  args: { isIndeterminate: true },
+  render: ({ isIndeterminate }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots
+      aria-label="Waiting for a response"
+      isIndeterminate={isIndeterminate}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithDotsDuration: Story = {
+  args: { dotsDuration: 1000 },
+  argTypes: {
+    dotsDuration: { control: 'number' },
+  },
+  render: ({ dotsDuration }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots aria-label="Agent" dotsDuration={dotsDuration} />
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -16,9 +16,13 @@ docs_path: link
 
 `EuiLink` is any anchor or button that displays well inside a block of text. With `href`, it renders an anchor. With only `onClick`, it renders a button. With both, it renders an anchor and calls `onClick` on click.
 
+<!-- eui-story id="navigation-euilink--as-button" label="As button" height="45" -->
+
 ### External links
 
 `target="_blank"` sets `external` to `true`. This shows an icon that tells users a new window opens. Set `external` yourself if you handle the target another way.
+
+<!-- eui-story id="navigation-euilink--open-in-new-window" label="Open in new window" height="44" -->
 
 ### Coloring links
 
@@ -26,9 +30,13 @@ Like the other [button components](/docs/components/button/), links take a `colo
 
 `ghost` always creates a white link, so use it only on dark backgrounds, regardless of the color mode.
 
+<!-- eui-story id="navigation-euilink--colors" label="Colors" height="45" -->
+
 ### Disabled links
 
 A link with `onClick` and no `href` can be `disabled`. It stops the click, loses link styling and takes the color of the surrounding text.
+
+<!-- eui-story id="navigation-euilink--disabled" label="Disabled" height="45" -->
 
 ### Link validation
 

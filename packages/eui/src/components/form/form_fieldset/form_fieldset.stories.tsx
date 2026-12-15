@@ -41,3 +41,25 @@ export const Playground: Story = {
     ),
   },
 };
+
+export const WithCompressedLegend: Story = {
+  render: (_args: EuiFormFieldsetProps) => (
+    <EuiFormFieldset legend={{ children: 'Notifications', compressed: true }}>
+      <EuiSwitch label="Email" onChange={() => {}} checked={true} />
+      <EuiSpacer size="s" />
+      <EuiSwitch label="Push" onChange={() => {}} checked={false} />
+    </EuiFormFieldset>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithHiddenLegend: Story = {
+  render: (_args: EuiFormFieldsetProps) => (
+    <EuiFormFieldset legend={{ children: 'Notifications', display: 'hidden' }}>
+      <EuiSwitch label="Email" onChange={() => {}} checked={true} />
+      <EuiSpacer size="s" />
+      <EuiSwitch label="Push" onChange={() => {}} checked={false} />
+    </EuiFormFieldset>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -38,11 +38,15 @@ Always set `headingElement` to the heading tag that fits the page outline, for e
 
 Set `status` on a step to change the look of its number. Options are `incomplete`, `current`, `complete`, `warning`, `danger`, `disabled` and `loading`. Use it mostly on the final step, when you need to report the result of a final check.
 
+<!-- eui-story id="navigation-euisteps-euisteps--status" label="EuiSteps status" height="376" -->
+
 ### Custom title sizes
 
 Set `titleSize` to `m`, `s` (default), `xs` or `xxs`. The `xs` size also makes the step circles smaller. The `xxs` size changes only the step indicator, which becomes an unnumbered marker, and not the title.
 
 Set `titleSize` on `EuiSteps` for all steps or on a single step. A step's `titleSize` overrides the value on `EuiSteps`.
+
+<!-- eui-story id="navigation-euisteps-euisteps--title-sizes" label="EuiSteps title sizes" height="252" -->
 
 ## API
 

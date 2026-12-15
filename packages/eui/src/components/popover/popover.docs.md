@@ -41,6 +41,8 @@ Popovers often need a title. Nest `EuiPopoverTitle` somewhere inside the popover
 
 Popover anchors use `display: inline-block` by default, so they don't force a display on inline triggers. Set `display="block"` if you need to change this.
 
+<!-- eui-story id="layout-euipopover-euipopover--block-display" label="EuiPopover block display" height="320" -->
+
 ### Fixed elements
 
 A popover works on `position: fixed` elements. Set `repositionOnScroll` so the popover realigns to the fixed button on scroll.
@@ -70,6 +72,8 @@ To keep the popover from closing on outside clicks, use `focusTrapProps`. In the
 ### Removing the focus trap
 
 `ownFocus={false}` removes the focus trap, so the popover does not trap focus within itself.
+
+<!-- eui-story id="layout-euipopover-euipopover--without-focus-trap" label="EuiPopover without focus trap" height="320" -->
 
 :::{warning} Accessibility warning
 Removing `ownFocus` makes it difficult for keyboard-only and screen reader users to navigate to and from the popover.

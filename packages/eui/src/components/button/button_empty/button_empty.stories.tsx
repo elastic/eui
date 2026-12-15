@@ -141,3 +141,46 @@ export const Flush: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const Sizes: Story = {
+  args: {
+    size: 'xs',
+    children: 'Tertiary action',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: {
+    isLoading: true,
+    iconType: 'download',
+    children: 'Downloading',
+  },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: {
+    isDisabled: true,
+    children: 'Tertiary action',
+  },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    hasAriaDisabled: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Selected: Story = {
+  args: {
+    isSelected: true,
+    children: 'Filters',
+  },
+  argTypes: {
+    isSelected: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};

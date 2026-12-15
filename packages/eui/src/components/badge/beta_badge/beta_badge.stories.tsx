@@ -76,3 +76,29 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const WithIcon: Story = {
+  args: {
+    iconType: 'beta',
+    label: 'Beta',
+    tooltipContent:
+      'This functionality is still under development and not ready for production usage.',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Clickable: Story = {
+  args: { href: 'https://www.elastic.co', label: 'Beta', target: '_blank' },
+  parameters: { vrt: { skip: true } },
+};
+
+export const AlignedWithTitle: Story = {
+  render: (_args: EuiBetaBadgeProps) => (
+    <EuiTitle size="s">
+      <h2>
+        Cluster overview <EuiBetaBadge alignment="middle" label="Beta" />
+      </h2>
+    </EuiTitle>
+  ),
+  parameters: { vrt: { skip: true } },
+};

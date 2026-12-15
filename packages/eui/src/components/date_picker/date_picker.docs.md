@@ -10,7 +10,7 @@ docs_path: date-picker
 
 At minimum, it needs the `selected` and `onChange` props.
 
-<!-- eui-story id="forms-euidatepicker--basic" label="EuiDatePicker" height="340" controls="compressed,fullWidth,isInvalid" -->
+<!-- eui-story id="forms-euidatepicker--basic" label="EuiDatePicker" height="340" controls="compressed,disabled,fullWidth,isInvalid,isLoading,readOnly" -->
 
 ## Types
 
@@ -40,6 +40,8 @@ Two props control time selection. `showTimeSelect` shows a time list next to the
 
 Set `locale`, `timeFormat` and `dateFormat` to format the date and time. `dateFormat` takes any `moment()` notation. See [Date format by country](https://en.wikipedia.org/wiki/Date_format_by_country) for formatting examples.
 
+<!-- eui-story id="forms-euidatepicker--with-locale" label="EuiDatePicker locale" height="340" -->
+
 :::{warning}
 Moment loads the locale on demand when it is used. Bundlers that do not support dynamic `require` statements must import the locale explicitly, for example `import 'moment/locale/zh-cn'`.
 :::
@@ -54,13 +56,19 @@ Use `minDate`, `maxDate`, `minTime` and `maxTime` to set the range that `selecte
 
 Use `openToDate` to set the month the calendar opens to when nothing is selected, for example `moment('1993-09-28')`.
 
+<!-- eui-story id="forms-euidatepicker--open-to-date" label="EuiDatePicker open to date" height="340" -->
+
 ### Custom input
 
 Use `customInput` to pass your own element that triggers the calendar. It must be a component that forwards its `ref`, because the date picker uses the ref behind the scenes. It receives `onClick` and `value`, for example to render an `EuiButton` that shows the date.
 
+<!-- eui-story id="forms-euidatepicker--custom-input" label="EuiDatePicker custom input" height="340" -->
+
 ### UTC offsets
 
 Use `utcOffset` to apply an offset to the date and time. The value is in minutes.
+
+<!-- eui-story id="forms-euidatepicker--with-utc-offset" label="EuiDatePicker UTC offset" height="350" -->
 
 ### Inline display
 
@@ -97,9 +105,13 @@ Place hints and instructions outside the field, in help text, so they are always
 
 Put hints and errors in help text and set `isInvalid` on `EuiFormRow`. Do not put them in the label or placeholder.
 
+<!-- eui-story id="forms-euidatepicker--with-help-text" label="EuiDatePicker help text" height="120" -->
+
 ### Placeholder text
 
 Use `placeholder` to describe the expected value or to give a useful example. It shows only when no date is selected. Add it in addition to the label and help text, not as a replacement. Omit it if it adds no value, and keep it short. Don't start it with "for example" or "e.g.", and don't use text such as "Type here".
+
+<!-- eui-story id="forms-euidatepicker--with-placeholder" label="EuiDatePicker placeholder" height="100" -->
 
 ## API
 

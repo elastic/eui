@@ -20,6 +20,8 @@ Use `EuiColorPalettePicker` to select palettes to apply colors to data visualiza
 
 Set `type` on each palette. Use `fixed` for categorical data and `gradient` for continuous data. Use `text` for a plain text option, such as a custom palette. A `text` palette needs a `title` and takes no `append`.
 
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--palette-types" label="EuiColorPalettePicker palette types" height="320" -->
+
 ### Color palette display
 
 `EuiColorPaletteDisplay` shows the palette in use for a data visualization. It takes a `palette` and a `type`, with the same meaning as in the picker. To let users apply a palette, use the picker instead.
@@ -33,6 +35,8 @@ Use `palettes` to pass your palettes. Each palette is an object with a `value`, 
 ### Appended titles
 
 Each palette, except `text` palettes, can use `append` to add an element to the right of its title.
+
+<!-- eui-story id="forms-euicolorpalettepicker-euicolorpalettepicker--with-append" label="EuiColorPalettePicker appended title" height="320" -->
 
 ### Selection display
 

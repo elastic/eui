@@ -40,6 +40,8 @@ For a lower and an upper value, use [dual range](/docs/components/dual-range/). 
 
 Pass empty strings as `value` to let the input be blank. The handle then sits at the minimum.
 
+<!-- eui-story id="forms-euirange--with-input" label="EuiRange input" height="68" -->
+
 ### Inputs with range in a dropdown
 
 Pass `showInput="inputWithPopover"` instead of a boolean to show only the input. When the user interacts with the input, a dropdown shows the slider.
@@ -49,6 +51,8 @@ Pass `showInput="inputWithPopover"` instead of a boolean to show only the input.
 ### Tick marks
 
 Set `showTicks` to show clickable tick marks and labels at a given interval. By default the interval follows `step`. Pass a number to `tickInterval` to set another interval without changing the steps the range allows.
+
+<!-- eui-story id="forms-euirange--tick-marks" label="EuiRange tick marks" height="68" -->
 
 For fully custom ticks, pass `ticks`: an array of objects with a `value` and a `label`. The `value` must be within `min` and `max` and match the sequence of steps. The label can be any node.
 
@@ -61,6 +65,8 @@ If the width per tick is 5px or less, the range errors. Below 20px it logs a war
 #### Custom responsive tick interval
 
 Pass the result of `useIsWithinBreakpoints` to `tickInterval` to show fewer ticks on small screens, for example `25` on `xs` and `s` and `20` otherwise.
+
+<!-- eui-story id="forms-euirange--responsive-tick-interval" label="EuiRange responsive tick interval" height="68" -->
 
 #### Non-linear intervals
 
@@ -77,6 +83,8 @@ Tick labels don't need to follow a linear scale. The example labels evenly space
 ### Width and state
 
 Use `fullWidth` to fill the container and `disabled` to disable the range and its inputs.
+
+<!-- eui-story id="forms-euirange--full-width" label="EuiRange full width" height="68" controls="disabled,fullWidth" -->
 
 ## Guidelines
 

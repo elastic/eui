@@ -28,13 +28,19 @@ Set `label` to one word, such as "Beta" or "Lab". Set `tooltipContent` to explai
 
 With `iconType`, the badge shows only the icon and the label becomes the title. Use an icon only when attaching the beta badge to small components.
 
+<!-- eui-story id="display-euibetabadge--with-icon" label="With icon" height="55" -->
+
 ### Clickable badges
 
 Set `href` or `onClick` to make the badge clickable.
 
+<!-- eui-story id="display-euibetabadge--clickable" label="Clickable" height="55" -->
+
 ### Size and alignment
 
 Set `size` to `s` or `m`. `alignment` sets the `vertical-align` CSS property (`baseline` by default, or `middle`). Use it to line the badge up next to titles.
+
+<!-- eui-story id="display-euibetabadge--aligned-with-title" label="Aligned with title" height="54" -->
 
 ### In other components
 

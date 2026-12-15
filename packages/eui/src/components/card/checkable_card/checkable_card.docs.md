@@ -18,9 +18,13 @@ docs_path: checkable-card
 
 Use `checkableType="checkbox"` for a single card that turns an option on or off. Control it with `checked` and `onChange`.
 
+<!-- eui-story id="display-euicheckablecard--checkbox" label="EuiCheckableCard checkbox" height="76" -->
+
 ### Radio
 
 `radio` is the default. Radio cards work as a group with one shared `name`, so only one card in the group can be checked.
+
+<!-- eui-story id="display-euicheckablecard--radio-group" label="EuiCheckableCard radio group" height="164" -->
 
 ## Usage
 

@@ -26,6 +26,8 @@ docs_path: split-panel
 
 A `row` stacks on small screens. Pass breakpoint names, such as `['xs', 's']`, to `responsive` to change where it stacks. Use `responsive={false}` to turn this off.
 
+<!-- eui-story id="layout-euisplitpanel--responsive-row" label="EuiSplitPanel responsive row" height="124" width="768" -->
+
 ### Sizing and color
 
 `Outer` does not grow by default. Set `grow` on it to fill the height of its `EuiFlexItem`. `Inner` panels grow to share the space of the outer panel. Set `grow={false}` on an `Inner` to size it to its content. Use `color` on `Inner` to shade one part, for example `subdued`.

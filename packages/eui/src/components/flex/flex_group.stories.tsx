@@ -9,6 +9,8 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiIcon } from '../icon';
+import { EuiPanel } from '../panel';
 import { EuiFlexItem } from './flex_item';
 import {
   EuiFlexGroup,
@@ -16,6 +18,7 @@ import {
   ALIGN_ITEMS,
   DIRECTIONS,
   GUTTER_SIZES,
+  JUSTIFY_CONTENTS,
 } from './flex_group';
 
 const meta: Meta<EuiFlexGroupProps> = {
@@ -73,5 +76,84 @@ export const Basic: Story = {
       <EuiFlexItem>Grows to fill the row</EuiFlexItem>
     </EuiFlexGroup>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const NotResponsive: Story = {
+  args: { responsive: false },
+  argTypes: {
+    responsive: { control: 'boolean' },
+  },
+  render: ({ responsive }: EuiFlexGroupProps) => (
+    <EuiFlexGroup alignItems="center" gutterSize="s" responsive={responsive}>
+      <EuiFlexItem grow={false}>
+        <EuiIcon type="check" aria-hidden={true} />
+      </EuiFlexItem>
+      <EuiFlexItem>Changes saved</EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const JustifyAndAlign: Story = {
+  args: { alignItems: 'center', justifyContent: 'spaceBetween' },
+  argTypes: {
+    alignItems: { control: 'select', options: ALIGN_ITEMS },
+    justifyContent: { control: 'select', options: JUSTIFY_CONTENTS },
+  },
+  render: ({ alignItems, justifyContent }: EuiFlexGroupProps) => (
+    <EuiFlexGroup alignItems={alignItems} justifyContent={justifyContent}>
+      <EuiFlexItem grow={false}>
+        <EuiPanel>Left</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiPanel paddingSize="l">Right</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Wrapping: Story = {
+  args: { wrap: true },
+  argTypes: {
+    wrap: { control: 'boolean' },
+  },
+  render: ({ wrap }: EuiFlexGroupProps) => (
+    <EuiFlexGroup wrap={wrap}>
+      <EuiFlexItem css={{ minWidth: 300 }}>
+        <EuiPanel>First</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem css={{ minWidth: 300 }}>
+        <EuiPanel>Second</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem css={{ minWidth: 300 }}>
+        <EuiPanel>Third</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Nested: Story = {
+  render: function Render(_args: EuiFlexGroupProps) {
+    return (
+      <EuiFlexGroup>
+        <EuiFlexItem grow={false}>
+          <EuiFlexGroup direction="column" gutterSize="s">
+            <EuiFlexItem>
+              <EuiPanel>Navigation</EuiPanel>
+            </EuiFlexItem>
+            <EuiFlexItem>
+              <EuiPanel>Filters</EuiPanel>
+            </EuiFlexItem>
+          </EuiFlexGroup>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiPanel>Content</EuiPanel>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

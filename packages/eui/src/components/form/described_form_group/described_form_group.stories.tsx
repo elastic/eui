@@ -96,3 +96,23 @@ export const MultipleFields: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const FullWidth: Story = {
+  args: { ratio: 'third' },
+  argTypes: {
+    ratio: { control: 'select', options: ['half', 'third', 'quarter'] },
+  },
+  render: ({ ratio }: EuiDescribedFormGroupProps) => (
+    <EuiDescribedFormGroup
+      description="The group, the row and the field all use fullWidth."
+      fullWidth
+      ratio={ratio}
+      title={<h3>Full width</h3>}
+    >
+      <EuiFormRow fullWidth label="Text field">
+        <EuiFieldText fullWidth name="first" />
+      </EuiFormRow>
+    </EuiDescribedFormGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

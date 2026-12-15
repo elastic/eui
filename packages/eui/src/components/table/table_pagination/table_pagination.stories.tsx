@@ -119,3 +119,31 @@ const pageCount = itemsPerPage ? Math.ceil(totalEntries / itemsPerPage) : 1;
     vrt: { skip: true },
   },
 };
+
+export const ShowingAllRows: Story = {
+  render: (_args: EuiTablePaginationProps) => (
+    <EuiTablePagination
+      aria-label="Table pagination example"
+      itemsPerPage={0}
+      itemsPerPageOptions={[10, 25, 0]}
+      pageCount={1}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithoutPerPageOptions: Story = {
+  args: { showPerPageOptions: false },
+  argTypes: {
+    showPerPageOptions: { control: 'boolean' },
+  },
+  render: ({ showPerPageOptions }: EuiTablePaginationProps) => (
+    <EuiTablePagination
+      activePage={0}
+      aria-label="Table pagination example"
+      pageCount={5}
+      showPerPageOptions={showPerPageOptions}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

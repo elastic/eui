@@ -130,3 +130,16 @@ export const Alignment: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithCustomIcon: Story = {
+  render: (_args: EuiIconTipProps) => (
+    <EuiIconTip
+      aria-label="Warning"
+      color="warning"
+      content="This setting cannot be changed after creation"
+      size="l"
+      type="warning"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

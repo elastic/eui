@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -158,6 +158,132 @@ export const WithHook: Story = {
           }
         />
         <EuiTourStep {...stepTwo} />
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const GuidedTour: Story = {
+  render: function Render() {
+    const [[stepOne, stepTwo], actions] = useEuiTour(
+      [
+        {
+          anchorPosition: 'downLeft',
+          children: <EuiFieldText aria-label="Query" placeholder="Query" />,
+          content: 'Type a query. It runs against the sample data.',
+          onFinish: () => {},
+          step: 1,
+          stepsTotal: 2,
+          title: 'Write a query',
+        },
+        {
+          anchorPosition: 'downLeft',
+          children: (
+            <EuiButton fill size="s">
+              Save
+            </EuiButton>
+          ),
+          content: 'Save the query to keep your changes.',
+          onFinish: () => {},
+          step: 2,
+          stepsTotal: 2,
+          title: 'Save',
+        },
+      ],
+      {
+        currentTourStep: 1,
+        isTourActive: true,
+        tourPopoverWidth: 360,
+        tourSubtitle: 'Demo tour',
+      }
+    );
+
+    return (
+      <EuiFlexGroup alignItems="flexStart" gutterSize="xl">
+        <EuiFlexItem grow={false}>
+          <EuiTourStep
+            {...stepOne}
+            footerAction={[
+              <EuiButtonEmpty
+                key="close"
+                size="xs"
+                onClick={() => actions.finishTour()}
+              >
+                Close tour
+              </EuiButtonEmpty>,
+              <EuiButton
+                key="next"
+                color="success"
+                size="s"
+                onClick={actions.incrementStep}
+              >
+                Next
+              </EuiButton>,
+            ]}
+          />
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiTourStep
+            {...stepTwo}
+            footerAction={
+              <EuiButton
+                color="success"
+                size="s"
+                onClick={() => actions.finishTour()}
+              >
+                Finish tour
+              </EuiButton>
+            }
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const StandaloneSteps: Story = {
+  render: function Render() {
+    const [currentTourStep, setCurrentTourStep] = useState(1);
+
+    return (
+      <EuiFlexGroup alignItems="flexStart" gutterSize="xl">
+        <EuiFlexItem grow={false}>
+          <EuiTourStep
+            anchorPosition="downLeft"
+            content="Type a query. It runs against the sample data."
+            footerAction={
+              <EuiButtonEmpty size="xs" onClick={() => setCurrentTourStep(2)}>
+                Next
+              </EuiButtonEmpty>
+            }
+            isStepOpen={currentTourStep === 1}
+            minWidth={300}
+            onFinish={() => setCurrentTourStep(0)}
+            step={1}
+            stepsTotal={2}
+            title="Write a query"
+          >
+            <EuiFieldText aria-label="Query" placeholder="Query" />
+          </EuiTourStep>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiTourStep
+            anchorPosition="downLeft"
+            content="Save the query to keep your changes."
+            isStepOpen={currentTourStep === 2}
+            minWidth={300}
+            onFinish={() => setCurrentTourStep(0)}
+            step={2}
+            stepsTotal={2}
+            title="Save"
+          >
+            <EuiButton fill size="s">
+              Save
+            </EuiButton>
+          </EuiTourStep>
+        </EuiFlexItem>
       </EuiFlexGroup>
     );
   },

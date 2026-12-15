@@ -28,6 +28,8 @@ docs_path: page-header
 
 Use `iconType` to place an icon left of the title. Use `alignItems` to adjust the vertical alignment of the two sides. On small screens, `responsive="reverse"` shows the right side first. `responsive={false}` stops the sides from stacking.
 
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--with-icon" label="EuiPageHeader with icon" height="165" width="768" controls="alignItems" -->
+
 ### Tabs in the page header
 
 Pass `tabs` as an array of [`EuiTab`](/docs/components/tabs/) objects, with the tab content in the `label` key. When tabs show, `bottomBorder` is enforced to separate the header from the content. You still manage the page content and the selected tab in your own code.
@@ -47,6 +49,8 @@ A common pattern is a single breadcrumb that returns users to the listing page t
 ### Customizing the page header
 
 The content props push content into established Elastic page layout patterns. They are completely optional and, by design, inflexible. If you need a layout that does not match these patterns, pass `children` made of `EuiPageHeaderSection`.
+
+<!-- eui-story id="layout-euipage-euipageheader-euipageheader--custom-sections" label="EuiPageHeader custom sections" height="120" width="768" -->
 
 ## API
 

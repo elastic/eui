@@ -24,6 +24,7 @@ import {
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiPanel } from '../panel';
 
 const meta: Meta<EuiCodeBlockProps> = {
   title: 'Editors & Syntax/EuiCodeBlock',
@@ -351,5 +352,63 @@ export const LineNumbers: Story = {
       </EuiCodeBlock>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TransparentBackground: Story = {
+  render: (_args: EuiCodeBlockProps) => (
+    <EuiCodeBlock language="html" paddingSize="none" transparentBackground>
+      {`<p>
+  <!-- Hello world -->
+</p>`}
+    </EuiCodeBlock>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FillVerticalSpace: Story = {
+  render: (_args: EuiCodeBlockProps) => (
+    <EuiPanel css={{ blockSize: 200 }} paddingSize="none">
+      <EuiCodeBlock language="json" overflowHeight="100%">
+        {JSON.stringify(
+          Array.from({ length: 12 }, (_, i) => ({
+            id: i + 1,
+            name: `Item ${i + 1}`,
+          })),
+          null,
+          2
+        )}
+      </EuiCodeBlock>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Wrapping: Story = {
+  args: { whiteSpace: 'pre' },
+  argTypes: {
+    whiteSpace: { control: 'select', options: ['pre', 'pre-wrap'] },
+  },
+  render: ({ whiteSpace }: EuiCodeBlockProps) => (
+    <EuiCodeBlock language="bash" whiteSpace={whiteSpace}>
+      {`curl -X POST "https://localhost:9200/my-index/_doc?pretty" -H "Content-Type: application/json" -d '{"message": "A long command that does not fit on one line"}'`}
+    </EuiCodeBlock>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Virtualized: Story = {
+  render: (_args: EuiCodeBlockProps) => (
+    <EuiCodeBlock isVirtualized language="json" overflowHeight={200}>
+      {JSON.stringify(
+        Array.from({ length: 1000 }, (_, i) => ({
+          id: i + 1,
+          name: `Item ${i + 1}`,
+        })),
+        null,
+        2
+      )}
+    </EuiCodeBlock>
+  ),
   parameters: { vrt: { skip: true } },
 };

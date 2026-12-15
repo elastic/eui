@@ -24,9 +24,13 @@ It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep
 
 Wrap it in `EuiFormRow` when you place it in a form.
 
+<!-- eui-story id="forms-euirefreshinterval--in-form-row" label="EuiRefreshInterval in a form row" height="80" -->
+
 ### Units
 
 `minInterval` sets the smallest allowed interval. `intervalUnits` fixes the unit instead of rounding up.
+
+<!-- eui-story id="forms-euirefreshinterval--fixed-unit-and-minimum" label="EuiRefreshInterval minimum and fixed unit" height="60" -->
 
 ## API
 

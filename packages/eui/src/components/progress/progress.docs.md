@@ -46,6 +46,8 @@ A determinate bar works as a simple bar chart. Use `label` and `valueText` to sh
 
 `position` can align the bar to be `fixed` or `absolute`. With both, the background color of the base bar is dropped, because the wrapping element already sets the width. For `absolute`, the wrapping element needs `position: relative`.
 
+<!-- eui-story id="display-euiprogress--fixed-position" label="EuiProgress fixed position" height="28" -->
+
 ## Guidelines
 
 ### Progress bars over fixed headers

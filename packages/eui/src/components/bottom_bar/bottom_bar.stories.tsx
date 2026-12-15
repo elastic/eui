@@ -68,3 +68,13 @@ export const Sticky: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Padding: Story = {
+  args: { children: 'Bottom bar content', paddingSize: 'l' },
+};
+
+export const Displacement: Story = {
+  args: { affordForDisplacement: false, children: 'Bottom bar content' },
+  argTypes: { affordForDisplacement: { control: 'boolean' } },
+  parameters: { vrt: { skip: true } },
+};

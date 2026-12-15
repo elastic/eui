@@ -33,15 +33,21 @@ Both sub-components accept the same props as `EuiButton` and `EuiButtonIcon` res
 
 You can also control `isDisabled` and `isLoading` for both actions combined, or for each action individually. The parent prop always overrides the sub-component prop when both are provided.
 
+<!-- eui-story id="navigation-euisplitbutton--individual-action-state" label="EuiSplitButton action state" height="68" -->
+
 ### Tooltips and popovers
 
 To apply a tooltip to either action, pass `tooltipProps`. It renders an `EuiToolTip` around the button.
 
 For `EuiSplitButton.ActionSecondary` only, you can also pass `popoverProps` to render an `EuiPopover`.
 
+<!-- eui-story id="navigation-euisplitbutton--tooltip-on-actions" label="EuiSplitButton tooltips" height="68" -->
+
 ### Single primary and secondary action
 
 When there is only one primary and one secondary action, pass the `onClick` handler directly to each action. Each button performs its own action.
+
+<!-- eui-story id="navigation-euisplitbutton--primary-and-secondary-actions" label="EuiSplitButton two actions" height="68" -->
 
 ### Multiple secondary actions
 

@@ -38,6 +38,8 @@ Don't use the native `title` prop for this. Browser-native tooltips are unstyled
 
 When the tooltip `content` duplicates the button's accessible label (for example, it is the same as the `aria-label`), set `disableScreenReaderOutput` on the `EuiToolTip`. Otherwise screen readers announce the label twice ("Delete. Delete").
 
+<!-- eui-story id="navigation-euibuttonicon--with-tooltip" label="EuiButtonIcon with tooltip" height="100" -->
+
 ```tsx
 // Bad: no tooltip for sighted users
 <EuiButtonIcon aria-label="Delete" iconType="trash" color="danger" />
@@ -61,9 +63,15 @@ Don't use `isSelected` or `aria-pressed` if the `aria-label` changes when toggle
 
 If the `aria-label` changes with the state (for example "Play" and "Pause"), no additional accessibility concern exists. See [Toggle button](/docs/components/button/#toggle-button).
 
+<!-- eui-story id="navigation-euibuttonicon--toggle" label="EuiButtonIcon toggle" height="60" -->
+
 ### Loading and disabled states
 
 `isLoading` swaps the icon for a spinner and disables the button. Disabled buttons work as described in [Button](/docs/components/button/#disabled).
+
+<!-- eui-story id="navigation-euibuttonicon--loading" label="EuiButtonIcon loading" height="60" controls="isLoading" -->
+
+<!-- eui-story id="navigation-euibuttonicon--disabled" label="EuiButtonIcon disabled" height="60" controls="isDisabled" -->
 
 ## Guidelines
 

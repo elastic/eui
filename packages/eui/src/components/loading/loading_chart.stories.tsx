@@ -6,7 +6,10 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
+
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 import { EuiLoadingChart, EuiLoadingChartProps, SIZES } from './loading_chart';
 
@@ -25,4 +28,21 @@ export const Playground: Story = {
   argTypes: {
     size: { control: 'select', options: SIZES },
   },
+};
+
+export const Sizes: Story = {
+  render: (_args: EuiLoadingChartProps) => (
+    <EuiFlexGroup gutterSize="xl" responsive={false} alignItems="center">
+      <EuiFlexItem grow={false}>
+        <EuiLoadingChart size="m" />
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLoadingChart size="l" />
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLoadingChart size="xl" />
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
 };

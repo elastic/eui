@@ -15,9 +15,18 @@ import {
   EuiTableFooterCell,
   EuiTableHeader,
   EuiTableHeaderCell,
+  EuiTableHeaderCellCheckbox,
+  EuiTableHeaderMobile,
+  EuiTablePagination,
   EuiTableRow,
   EuiTableRowCell,
+  EuiTableRowCellCheckbox,
+  EuiTableSortMobile,
 } from './index';
+import { EuiButtonIcon } from '../button';
+import { EuiCheckbox } from '../form';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiToolTip } from '../tool_tip';
 
 import { EuiTable, EuiTableProps } from './table';
 
@@ -160,6 +169,332 @@ export const Basic: Story = {
           </EuiTableRowCell>
           <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
             12 KB
+          </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Selection: Story = {
+  render: function Render() {
+    const items = [
+      { id: '1', name: 'notes.txt' },
+      { id: '2', name: 'report.pdf' },
+      { id: '3', name: 'photo.png' },
+    ];
+    const [selectedIds, setSelectedIds] = useState(['1']);
+    const allSelected = selectedIds.length === items.length;
+
+    return (
+      <EuiTable>
+        <EuiTableHeader>
+          <EuiTableHeaderCellCheckbox>
+            <EuiCheckbox
+              id="select-all-rows"
+              aria-label="Select all rows"
+              checked={allSelected}
+              onChange={() =>
+                setSelectedIds(allSelected ? [] : items.map(({ id }) => id))
+              }
+            />
+          </EuiTableHeaderCellCheckbox>
+          <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        </EuiTableHeader>
+        <EuiTableBody>
+          {items.map((item) => {
+            const isSelected = selectedIds.includes(item.id);
+
+            return (
+              <EuiTableRow key={item.id} hasSelection isSelected={isSelected}>
+                <EuiTableRowCellCheckbox>
+                  <EuiCheckbox
+                    id={`select-row-${item.id}`}
+                    aria-label={`Select ${item.name}`}
+                    checked={isSelected}
+                    onChange={() =>
+                      setSelectedIds(
+                        isSelected
+                          ? selectedIds.filter((id) => id !== item.id)
+                          : [...selectedIds, item.id]
+                      )
+                    }
+                  />
+                </EuiTableRowCellCheckbox>
+                <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+                  {item.name}
+                </EuiTableRowCell>
+              </EuiTableRow>
+            );
+          })}
+        </EuiTableBody>
+      </EuiTable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowActions: Story = {
+  render: () => (
+    <EuiTable>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell align="right">Actions</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow hasActions>
+          <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+            report.pdf
+          </EuiTableRowCell>
+          <EuiTableRowCell
+            hasActions
+            align="right"
+            mobileOptions={{ header: 'Actions' }}
+          >
+            <EuiToolTip content="Delete report.pdf" disableScreenReaderOutput>
+              <EuiButtonIcon iconType="trash" aria-label="Delete report.pdf" />
+            </EuiToolTip>
+          </EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow hasActions>
+          <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+            notes.txt
+          </EuiTableRowCell>
+          <EuiTableRowCell
+            hasActions
+            align="right"
+            mobileOptions={{ header: 'Actions' }}
+          >
+            <EuiToolTip content="Delete notes.txt" disableScreenReaderOutput>
+              <EuiButtonIcon iconType="trash" aria-label="Delete notes.txt" />
+            </EuiToolTip>
+          </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Pagination: Story = {
+  render: function Render() {
+    const files = Array.from({ length: 23 }, (_, i) => `file-${i + 1}.txt`);
+    const [activePage, setActivePage] = useState(0);
+    const [itemsPerPage, setItemsPerPage] = useState(5);
+    const pageCount = Math.ceil(files.length / itemsPerPage);
+    const visibleFiles = files.slice(
+      activePage * itemsPerPage,
+      (activePage + 1) * itemsPerPage
+    );
+
+    return (
+      <EuiFlexGroup direction="column" gutterSize="m" responsive={false}>
+        <EuiFlexItem>
+          <EuiTable id="paginated-table">
+            <EuiTableHeader>
+              <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+            </EuiTableHeader>
+            <EuiTableBody>
+              {visibleFiles.map((file) => (
+                <EuiTableRow key={file}>
+                  <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+                    {file}
+                  </EuiTableRowCell>
+                </EuiTableRow>
+              ))}
+            </EuiTableBody>
+          </EuiTable>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiTablePagination
+            aria-controls="paginated-table"
+            aria-label="Files table pagination"
+            activePage={activePage}
+            pageCount={pageCount}
+            onChangePage={setActivePage}
+            itemsPerPage={itemsPerPage}
+            itemsPerPageOptions={[5, 10, 20]}
+            onChangeItemsPerPage={(value) => {
+              setItemsPerPage(value);
+              setActivePage(0);
+            }}
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const StickyHeader: Story = {
+  args: { stickyHeader: true },
+  argTypes: { stickyHeader: { control: 'boolean' } },
+  render: ({ stickyHeader }: EuiTableProps) => (
+    <EuiTable stickyHeader={stickyHeader}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Owner</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        {Array.from({ length: 30 }, (_, i) => (
+          <EuiTableRow key={i}>
+            <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+              file-{i + 1}.txt
+            </EuiTableRowCell>
+            <EuiTableRowCell mobileOptions={{ header: 'Owner' }}>
+              Team {(i % 3) + 1}
+            </EuiTableRowCell>
+          </EuiTableRow>
+        ))}
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const StickyScrollbar: Story = {
+  args: { stickyScrollbar: true },
+  argTypes: { stickyScrollbar: { control: 'boolean' } },
+  render: ({ stickyScrollbar }: EuiTableProps) => (
+    <EuiTable
+      scrollableInline
+      stickyScrollbar={stickyScrollbar}
+      tableLayout="auto"
+    >
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Description</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Path</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        {Array.from({ length: 30 }, (_, i) => (
+          <EuiTableRow key={i}>
+            <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+              file-{i + 1}.txt
+            </EuiTableRowCell>
+            <EuiTableRowCell mobileOptions={{ header: 'Description' }}>
+              A long description that makes the table wider than its container
+              so that it has to scroll horizontally
+            </EuiTableRowCell>
+            <EuiTableRowCell mobileOptions={{ header: 'Path' }}>
+              /var/lib/storage/projects/documents/archive/2024/file-{i + 1}.txt
+            </EuiTableRowCell>
+          </EuiTableRow>
+        ))}
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MobileHeaders: Story = {
+  render: function Render() {
+    const [sortAscending, setSortAscending] = useState(true);
+
+    return (
+      <EuiFlexGroup direction="column" gutterSize="s" responsive={false}>
+        <EuiFlexItem>
+          <EuiTableHeaderMobile responsiveBreakpoint>
+            <EuiTableSortMobile
+              items={[
+                {
+                  name: 'Name',
+                  key: 'name',
+                  isSorted: true,
+                  isSortAscending: sortAscending,
+                  onSort: () => setSortAscending(!sortAscending),
+                },
+              ]}
+            />
+          </EuiTableHeaderMobile>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiTable responsiveBreakpoint>
+            <EuiTableHeader>
+              <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+              <EuiTableHeaderCell>Size</EuiTableHeaderCell>
+            </EuiTableHeader>
+            <EuiTableBody>
+              {['notes.txt', 'report.pdf']
+                .sort((a, b) =>
+                  sortAscending ? a.localeCompare(b) : b.localeCompare(a)
+                )
+                .map((name) => (
+                  <EuiTableRow key={name}>
+                    <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+                      {name}
+                    </EuiTableRowCell>
+                    <EuiTableRowCell mobileOptions={{ header: 'Size' }}>
+                      12 KB
+                    </EuiTableRowCell>
+                  </EuiTableRow>
+                ))}
+            </EuiTableBody>
+          </EuiTable>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ResponsiveBreakpoint: Story = {
+  args: { responsiveBreakpoint: 'l' },
+  argTypes: {
+    responsiveBreakpoint: {
+      control: 'select',
+      options: ['xs', 's', 'm', 'l', 'xl', true, false],
+    },
+  },
+  render: ({ responsiveBreakpoint }: EuiTableProps) => (
+    <EuiTable responsiveBreakpoint={responsiveBreakpoint}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Size</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+            report.pdf
+          </EuiTableRowCell>
+          <EuiTableRowCell mobileOptions={{ header: 'Size' }}>
+            2 MB
+          </EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+            notes.txt
+          </EuiTableRowCell>
+          <EuiTableRowCell mobileOptions={{ header: 'Size' }}>
+            12 KB
+          </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CellContent: Story = {
+  render: () => (
+    <EuiTable>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Description</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+            report.pdf
+          </EuiTableRowCell>
+          <EuiTableRowCell
+            mobileOptions={{ header: 'Description' }}
+            truncateText={{ lines: 2 }}
+          >
+            A very long description that is cut off after two lines when it does
+            not fit inside the cell, so the row keeps a predictable height no
+            matter how much text it holds.
           </EuiTableRowCell>
         </EuiTableRow>
       </EuiTableBody>

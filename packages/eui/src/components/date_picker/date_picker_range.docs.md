@@ -40,7 +40,9 @@ Set `minDate` and `maxDate` on each picker and update them from `startDate` and 
 
 ### Custom pickers
 
-`isCustom` stops `EuiDatePickerRange` from applying props to the date pickers.
+`isCustom` stops `EuiDatePickerRange` from applying props to the date pickers. Set the props you need on each picker yourself, as the example does with `compressed`.
+
+<!-- eui-story id="forms-euidatepickerrange--custom-pickers" label="EuiDatePickerRange custom pickers" height="340" -->
 
 ## Guidelines
 

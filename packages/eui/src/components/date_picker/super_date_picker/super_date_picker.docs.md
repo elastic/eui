@@ -36,9 +36,13 @@ The quick select menu gives users single-click options in these panels:
 - `recentlyUsedRanges`: store the time ranges users submitted before and pass them back with this prop. Limit the list to around 10 items.
 - `customQuickSelectPanels`: an array of panel objects as `{ title: string, content: ReactElement }`. The `content` element receives an `applyTime` prop that applies a `{ start, end }` range.
 
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--quick-select-panels" label="EuiSuperDatePicker quick select panels" height="360" width="768" -->
+
 #### Custom rendering
 
 `customQuickSelectRender` receives the default panels (`quickSelect`, `commonlyUsedRanges`, `recentlyUsedRanges`, `refreshInterval` and `customQuickSelectPanels`) as arguments. Use it to reorder panels, omit some of them or pass your own fully custom content.
+
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--custom-quick-select-render" label="EuiSuperDatePicker custom quick select rendering" height="360" width="768" -->
 
 ### Quick select only
 
@@ -71,6 +75,8 @@ Zooming expands or shrinks the time window by 50% by default. Change it with a c
 
 The "Zoom in" button is hidden by default. Show it with `showTimeWindowButtons={{ showZoomIn: true }}`.
 
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--with-time-window-buttons" label="EuiSuperDatePicker time window buttons" height="84" width="768" -->
+
 ### Elastic pattern with KQL
 
 Lay out `EuiSuperDatePicker` next to Elastic's KQL search bar with [EuiSearchBar](/docs/components/search-bar/) in a flex group. Set `isQuickSelectOnly` on the date picker while the search bar is focused, so it shrinks to fit.
@@ -80,6 +86,8 @@ Lay out `EuiSuperDatePicker` next to Elastic's KQL search bar with [EuiSearchBar
 ### Locale
 
 Use `locale`, `timeFormat` and `dateFormat` for locale formatting. `dateFormat` takes any `moment()` notation. See [Date format by country](https://en.wikipedia.org/wiki/Date_format_by_country) for examples.
+
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--with-locale" label="EuiSuperDatePicker locale" height="360" width="768" -->
 
 :::{warning}
 Moment tries to load the locale on demand when it is used. Bundlers that do not support dynamic require statements must import the locale explicitly, for example `import 'moment/locale/zh-cn'`.
@@ -91,6 +99,8 @@ To show time zone information in the popovers, pass the time zone name in `timeZ
 
 Add custom content to the time zone information with the `customRender` render function in `timeZoneDisplayProps`.
 
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--with-time-zone-display" label="EuiSuperDatePicker time zone display" height="360" width="768" -->
+
 :::{note} Time zone display is informational only
 It does not change how the component handles dates internally.
 :::
@@ -98,6 +108,8 @@ It does not change how the component handles dates internally.
 ### Restricted range
 
 To limit the range users can choose from, use `minDate` and `maxDate`. When users update the date inputs for `start` and `end`, they get immediate feedback on which range values are allowed.
+
+<!-- eui-story id="forms-euisuperdatepicker-euisuperdatepicker--min-and-max-date" label="EuiSuperDatePicker restricted range" height="360" width="768" -->
 
 ## API
 

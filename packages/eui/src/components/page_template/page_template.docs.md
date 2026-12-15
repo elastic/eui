@@ -48,6 +48,8 @@ Pass an `EuiPageTemplate.Sidebar` with your side navigation or other sidebar con
 
 `bottomBorder` defaults to `true` with a sidebar. Without a sidebar, it defaults to `'extended'`. When a sidebar and `restrictWidth` are both set, keep `bottomBorder={true}`. You can still pass `bottomBorder="extended"` to a single section to extend it.
 
+<!-- eui-story id="templates-euipagetemplate--bottom-border" label="EuiPageTemplate bottom border" height="460" controls="bottomBorder" -->
+
 ### Showing a bottom bar
 
 A bottom bar can be hard to place when the page has a sidebar. `EuiPageTemplate.BottomBar` handles this. It sticks to the bottom of the page body and stays within its bounds, so it never covers the sidebar at any screen size, and you don't need to leave room for it in the body. Its content follows the `restrictWidth` value, so it stays aligned with the rest of the page.

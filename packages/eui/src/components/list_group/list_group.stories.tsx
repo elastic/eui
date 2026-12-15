@@ -176,3 +176,43 @@ export const ExtraAction: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const ListOfLinks: Story = {
+  render: (_args: EuiListGroupProps) => (
+    <EuiListGroup
+      listItems={[
+        {
+          label: 'Documentation',
+          href: 'https://www.elastic.co/docs',
+          iconType: 'documentation',
+        },
+        {
+          label: 'Elastic',
+          href: 'https://www.elastic.co',
+          iconType: 'logoElastic',
+          external: true,
+        },
+        {
+          label: 'Source code',
+          href: 'https://github.com/elastic/eui',
+          iconType: 'logoGithub',
+          external: true,
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ItemColor: Story = {
+  args: { color: 'subdued' },
+  argTypes: { color: { control: 'select', options: COLORS } },
+  render: ({ color }: EuiListGroupProps) => (
+    <EuiListGroup color={color}>
+      <EuiListGroupItem label="First item" onClick={() => {}} />
+      <EuiListGroupItem label="Second item" onClick={() => {}} />
+      <EuiListGroupItem color="primary" label="Third item" onClick={() => {}} />
+    </EuiListGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

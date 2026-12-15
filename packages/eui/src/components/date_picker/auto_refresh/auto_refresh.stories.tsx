@@ -29,6 +29,7 @@ const meta: Meta<EuiAutoRefreshProps> = {
       control: 'radio',
       options: [undefined, ...REFRESH_UNIT_OPTIONS],
     },
+    isDisabled: { control: 'boolean' },
   },
   args: {
     isPaused: true,
@@ -73,6 +74,49 @@ const [refreshInterval, setRefreshInterval] = useState(1000);
     },
     vrt: { skip: true },
   },
+};
+
+export const WithIntervalUnits: Story = {
+  args: { intervalUnits: 's' },
+  render: function Render({ intervalUnits }: EuiAutoRefreshProps) {
+    const [isPaused, setIsPaused] = useState(false);
+    const [refreshInterval, setRefreshInterval] = useState(90000);
+
+    return (
+      <EuiAutoRefresh
+        intervalUnits={intervalUnits}
+        isPaused={isPaused}
+        minInterval={10000}
+        onRefreshChange={(props: OnRefreshChangeProps) => {
+          setIsPaused(props.isPaused);
+          setRefreshInterval(props.refreshInterval);
+        }}
+        refreshInterval={refreshInterval}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  render: function Render({ isDisabled }: EuiAutoRefreshProps) {
+    const [isPaused, setIsPaused] = useState(true);
+    const [refreshInterval, setRefreshInterval] = useState(1000);
+
+    return (
+      <EuiAutoRefresh
+        isDisabled={isDisabled}
+        isPaused={isPaused}
+        onRefreshChange={(props: OnRefreshChangeProps) => {
+          setIsPaused(props.isPaused);
+          setRefreshInterval(props.refreshInterval);
+        }}
+        refreshInterval={refreshInterval}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 const StatefulAutoRefresh = () => {

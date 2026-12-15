@@ -85,3 +85,32 @@ export const Pinning: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const PinningOff: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Dashboard', pinned: true },
+        { id: '2', label: 'Discover', pinned: false },
+        { id: '3', label: 'Settings', pinnable: false },
+      ]}
+      onPinClick={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PinTitles: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Dashboard', pinned: true },
+        { id: '2', label: 'Discover', pinned: false },
+      ]}
+      onPinClick={() => {}}
+      pinTitle={(item) => `Pin ${item.label} to the top`}
+      unpinTitle={(item) => `Unpin ${item.label}`}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

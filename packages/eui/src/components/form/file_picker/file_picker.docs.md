@@ -16,6 +16,8 @@ docs_path: file-picker
 
 Like other form elements, wrap it in `EuiFormRow` to apply a visible label. With no visible label, set `aria-label`.
 
+<!-- eui-story id="forms-euifilepicker--with-label" label="EuiFilePicker with a label" height="176" -->
+
 ### Getting the files
 
 `onChange` receives a [`FileList`](https://developer.mozilla.org/en-US/docs/Web/API/FileList) or `null`. Use `multiple` to allow more than one file. The example below lists the name and size of each selected file.
@@ -25,6 +27,8 @@ Like other form elements, wrap it in `EuiFormRow` to apply a visible label. With
 ### Keeping the selection
 
 Use `files` to keep the displayed selection when the component unmounts and remounts, for example in a multi-step form. It only controls the file names shown in the prompt. Browsers don't let you set the files of an `<input type="file">`, so store the file data in your own state.
+
+<!-- eui-story id="forms-euifilepicker--keep-selection" label="EuiFilePicker keeping the selection" height="196" -->
 
 ### Removing files programmatically
 

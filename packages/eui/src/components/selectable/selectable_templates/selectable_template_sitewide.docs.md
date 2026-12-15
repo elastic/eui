@@ -28,9 +28,13 @@ The example shows a keyboard shortcut (Command + K) that focuses the search inpu
 
 The popover can show a `popoverTitle` node and a `popoverFooter` node. Pass any of the `popoverProps` to set `EuiPopover` props. The default width is `600`.
 
+<!-- eui-story id="templates-euiselectabletemplatesitewide--with-popover-title-and-footer" label="EuiSelectableTemplateSitewide popover title and footer" height="320" overlay -->
+
 ### Selection
 
 The options render as list items with no interactive behavior, like buttons or links. You must handle the interaction. When the user selects an option, the component passes back the changed array of options, and the selected option has `checked: 'on'`.
+
+<!-- eui-story id="templates-euiselectabletemplatesitewide--with-selection" label="EuiSelectableTemplateSitewide selection" height="320" overlay -->
 
 ### Popover toggle and responsiveness
 
@@ -45,6 +49,8 @@ The example below shows the button. Click it to open the popover with the search
 ### Color modes
 
 By default, `EuiSelectableTemplateSitewide` uses the `colorMode` of the nearest `EuiThemeProvider`. To override this, pass the `colorModes` prop. It lets you apply a different color mode to the search and to the popover. Values are `default`, `global`, `light`, `dark` and `inverse`.
+
+<!-- eui-story id="templates-euiselectabletemplatesitewide--with-color-modes" label="EuiSelectableTemplateSitewide color modes" height="320" overlay -->
 
 ```tsx
 <EuiSelectableTemplateSitewide colorModes={{ search: 'default', popover: 'inverse' }} />
@@ -74,6 +80,8 @@ const options: EuiSelectableTemplateSitewideOption[] = [
 - `icon`: displays on the left, as an object of `EuiIcon` props. Size and color are predetermined but you can override them.
 - `avatar`: displays on the right, as an object of `EuiAvatar` props. Type and size are predetermined but you can override them.
 - `meta`: an array of text items on the bottom line, below the label and separated by bullets. It displays as simple text by default. If you pass one of the predetermined `type` values (`application`, `deployment`, `article`, `case` or `platform`), it is styled according to the design pattern. Set `highlightSearchString` on an item to highlight the matching text.
+
+<!-- eui-story id="templates-euiselectabletemplatesitewide--with-rich-options" label="EuiSelectableTemplateSitewide options" height="320" overlay -->
 
 ## Guidelines
 

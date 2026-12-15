@@ -18,6 +18,8 @@ At its core an `EuiCard` contains a `title`, a `description` and an `icon`. A ca
 
 Give the card an `onClick` handler or an `href` to make the whole card clickable. Use `isDisabled` to disable it.
 
+<!-- eui-story id="display-euicard--clickable" label="EuiCard clickable" height="176" controls="isDisabled" -->
+
 ### Selectable
 
 When you have a list of cards that can be selected but do not navigate anywhere, add the `selectable` prop. It is an object that extends `EuiButtonEmpty`. It adds the button to the card, and `selectable.isSelected` alters the styles of the card and the button to look selected. Selectable cards always display as a default panel, so `display` has no effect.
@@ -56,6 +58,8 @@ When you pass an element to `image` that consists solely of inline elements or d
 
 Footers can contain any number of elements and always align to the bottom of the card. If you supply a footer that contains an `EuiButton`, you must not also give the card an `onClick`.
 
+<!-- eui-story id="display-euicard--with-footer" label="EuiCard with footer" height="224" -->
+
 :::{accessibility} Accessibility requirement
 When using footers to display generic "Go" buttons, you must provide an `aria-label` to the button itself that refers back to the title of the card.
 :::
@@ -65,6 +69,8 @@ When using footers to display generic "Go" buttons, you must provide an `aria-la
 If the card links to or references a module that is not GA (beta, lab and so on), add `betaBadgeProps.label` and `betaBadgeProps.tooltipContent`. The card creates and positions an `EuiBetaBadge`. To change the title of the tooltip, set `betaBadgeProps.title`. Change the badge color with `betaBadgeProps.color`.
 
 Disabled cards can have an active badge when `betaBadgeProps` has an `href` or `onClick`. The badge stays hollow, while a badge without either turns subdued with the card.
+
+<!-- eui-story id="display-euicard--with-beta-badge" label="EuiCard with beta badge" height="184" -->
 
 ### Custom children
 
@@ -85,6 +91,8 @@ For non-interactive cards, reduce or eliminate the padding as needed to suit you
 ### Horizontal layout
 
 Set `layout="horizontal"` to place the icon to the left of the content. A horizontal card cannot be used with `image`, `footer` or `textAlign`.
+
+<!-- eui-story id="display-euicard--horizontal" label="EuiCard horizontal" height="116" -->
 
 ## Guidelines
 

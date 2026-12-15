@@ -187,3 +187,73 @@ export const Basic: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const PaletteTypes: Story = {
+  render: function Render(_args: EuiColorPalettePickerProps<string>) {
+    const [value, setValue] = useState('colorBlind');
+    const palettes: EuiColorPalettePickerPaletteProps[] = [
+      {
+        value: 'colorBlind',
+        title: 'Categorical',
+        palette: euiPaletteColorBlind(),
+        type: 'fixed',
+      },
+      {
+        value: 'status',
+        title: 'Continuous',
+        palette: euiPaletteForStatus(10),
+        type: 'gradient',
+      },
+      {
+        value: 'custom',
+        title: 'Custom palette',
+        type: 'text',
+      },
+    ];
+
+    return (
+      <EuiColorPalettePicker
+        isOpen
+        onChange={setValue}
+        palettes={palettes}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithAppend: Story = {
+  render: function Render(_args: EuiColorPalettePickerProps<string>) {
+    const [value, setValue] = useState('colorBlind');
+    const palettes: EuiColorPalettePickerPaletteProps[] = [
+      {
+        value: 'colorBlind',
+        title: 'Elastic',
+        append: (
+          <EuiText color="subdued" size="xs">
+            Default
+          </EuiText>
+        ),
+        palette: euiPaletteColorBlind(),
+        type: 'fixed',
+      },
+      {
+        value: 'status',
+        title: 'Status',
+        palette: euiPaletteForStatus(10),
+        type: 'gradient',
+      },
+    ];
+
+    return (
+      <EuiColorPalettePicker
+        isOpen
+        onChange={setValue}
+        palettes={palettes}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

@@ -35,11 +35,15 @@ The example below runs a two-step tour with `anchor` selectors.
 
 In a guided tour, users go through the steps without completing actions on the underlying page. In this case, consider showing both "Close tour" and "Next" buttons. Use `footerAction` to replace the "Skip tour" link in the footer. It takes up to 2 buttons. On the last step, show a single button such as "Finish tour".
 
+<!-- eui-story id="display-euitour-euitourstep--guided-tour" label="Guided tour" height="320" width="768" overlay -->
+
 ### Standalone steps
 
 You can configure each `EuiTourStep` on its own through props. Each one is stateless, so you need your own state management to navigate between steps. `useEuiTour` and `EuiTour` provide that state management.
 
 For example, tie `isStepOpen` to a `currentTourStep` value in your state. Increment it from a `footerAction` button, or when the user completes the action that the step describes.
+
+<!-- eui-story id="display-euitour-euitourstep--standalone-steps" label="Standalone steps with own state" height="320" width="768" overlay -->
 
 ### useEuiTour hook
 
@@ -50,6 +54,8 @@ The hook returns a full configuration object for each step, a set of reducer act
 ### EuiTour render prop component
 
 `EuiTour` provides the same minimal state management as the hook. Pass `steps` and the global configuration `initialState`. Its render prop receives the steps, the actions and the state. It is an alternative to the hook for React class components and for cases with a single wrapping component.
+
+<!-- eui-story id="display-euitour-euitour--with-render-prop" label="EuiTour render prop" height="320" width="768" overlay -->
 
 ## Guidelines
 

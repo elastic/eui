@@ -10,12 +10,13 @@ import React from 'react';
 import type { Meta, StoryObj, StoryContext } from '@storybook/react-vite';
 import { css } from '@emotion/react';
 
-import { illustrations } from '@elastic/eui-illustrations';
+import { dashboard, illustrations } from '@elastic/eui-illustrations';
 
 import { hideAllStorybookControls } from '../../../.storybook/utils';
 import { useEuiTheme } from '../../services';
 import { EuiButton } from '../button';
 import { EuiEmptyPrompt } from '../empty_prompt';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import {
   EuiIllustration,
   EuiIllustrationProps,
@@ -193,4 +194,15 @@ export const Basic: Story = {
     },
     vrt: { skip: true },
   },
+};
+
+export const ConstrainedWidth: Story = {
+  render: (_args: EuiIllustrationProps) => (
+    <EuiFlexGroup css={{ maxWidth: 240 }}>
+      <EuiFlexItem>
+        <EuiIllustration type={dashboard} />
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
 };

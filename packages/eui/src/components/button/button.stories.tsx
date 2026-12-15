@@ -18,6 +18,7 @@ import {
 
 import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
 import { EuiButton, Props as EuiButtonProps } from './button';
+import { EuiButtonEmpty } from './button_empty';
 
 const meta: Meta<EuiButtonProps> = {
   title: 'Navigation/EuiButton',
@@ -166,6 +167,137 @@ export const Toggle: Story = {
           >
             Autosave
           </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PrimaryAndSecondary: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill>Create dashboard</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton>Import</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Colors: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="primary">Primary</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="text">Text</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="danger">Danger</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="success">Success</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="warning">Warning</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TextColor: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="text" size="s">
+            Filter
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="text" size="s">
+            Sort
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Sizes: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap alignItems="center">
+        <EuiFlexItem grow={false}>
+          <EuiButton size="m">Medium</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton size="s">Small</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton size="xs">Extra small</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: { children: 'Save dashboard', fullWidth: true },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { children: 'Delete dashboard', isDisabled: true },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: { children: 'Loading...', isLoading: true },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcon: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton iconSide="right" iconType="chevronSingleRight">
+            Continue
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill iconType="check">
+            Save and complete
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SaveAndCancel: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill>Save dashboard</EuiButton>
         </EuiFlexItem>
       </EuiFlexGroup>
     );

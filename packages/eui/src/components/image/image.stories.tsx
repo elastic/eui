@@ -90,3 +90,16 @@ export const Float: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const SvgWithoutSize: Story = {
+  render: (_args: EuiImageProps) => (
+    <EuiImage
+      alt="Blue circle"
+      size="s"
+      src={
+        "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'><circle cx='50' cy='50' r='40' fill='%23006BB8'/></svg>"
+      }
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

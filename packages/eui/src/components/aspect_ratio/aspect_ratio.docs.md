@@ -18,11 +18,15 @@ Set `width` and `height` to the ratio. For example, `16` and `9` is a widescreen
 
 ### Maximum width
 
-Set `maxWidth` to limit how far the child stretches. Without it, the child takes the full width of its container. The Documentation example above sets `maxWidth` to `500`.
+Set `maxWidth` to limit how far the child stretches. Without it, the child takes the full width of its container. The first example above sets `maxWidth` to `100%`.
+
+<!-- eui-story id="display-euiaspectratio--max-width" label="Max width" height="197" -->
 
 ### Child element
 
 Pass a single block-level child element. It is usually an `iframe` for an embed that starts with a fixed size, like a YouTube video.
+
+<!-- eui-story id="display-euiaspectratio--embed" label="Embed" height="312" -->
 
 :::{warning}
 In some cases, aspect ratio sizing may not be supported by the embed. This component only works with embeds that do, like YouTube.

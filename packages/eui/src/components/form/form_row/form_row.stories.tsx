@@ -24,6 +24,7 @@ import {
 
 import { EuiFormRow, EuiFormRowProps } from './form_row';
 import { EuiAvatar } from '../../avatar';
+import { EuiLink } from '../../link';
 
 const meta: Meta<EuiFormRowProps> = {
   title: 'Forms/EuiForm/EuiFormRow',
@@ -302,5 +303,31 @@ export const GlobalFullWidth: Story = {
       </EuiForm>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelsAndMessages: Story = {
+  args: { isInvalid: true },
+  argTypes: { isInvalid: { control: 'boolean' } },
+  render: ({ isInvalid }: EuiFormRowProps) => (
+    <EuiFormRow
+      error="Enter a valid URL."
+      helpText="The address of your server."
+      isInvalid={isInvalid}
+      label="Server URL"
+      labelAppend={<EuiLink href="#">Learn more</EuiLink>}
+    >
+      <EuiFieldText isInvalid={isInvalid} name="server-url" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SwitchWithoutChildLabel: Story = {
+  render: (_args: EuiFormRowProps) => (
+    <EuiFormRow hasChildLabel={false} helpText="Applies to new alerts only.">
+      <EuiSwitch label="Send notifications" onChange={() => {}} checked />
+    </EuiFormRow>
+  ),
   parameters: { vrt: { skip: true } },
 };

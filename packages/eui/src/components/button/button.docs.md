@@ -6,30 +6,21 @@ docs_path: button
 
 # Button
 
-Buttons enable user actions and are crucial for forms, modals, toolbars and interactive pages. `EuiButton` is for primary and secondary actions, while [`EuiButtonEmpty`](/docs/components/button-empty/) is for tertiary or low-prominence actions.
+Buttons enable user actions and are crucial for forms, modals, toolbars and interactive pages. Use `EuiButton` for primary and secondary actions.
 
 The best combination of type, size, color and state depends on placement, prominence and state.
 
 <!-- eui-story id="navigation-euibutton--playground" label="EuiButton" height="68" controls="fill,color,size,isLoading" -->
 
-## Types
-
-### Regular
-
-`EuiButton` is used for two types of actions: primary and secondary.
-
-- **Secondary actions** use the default, where `fill` is `false`. This strikes a balance between visibility and visual noise. These buttons are less prominent than primary actions and can be used alongside them.
-- **Primary actions (CTAs)** use a filled button (`fill`).
-
-### Empty
-
-[`EuiButtonEmpty`](/docs/components/button-empty/) is for complementary (tertiary) actions like close, cancel, filter and refresh. These typically affect data presentation rather than modification. It reduces a button's visual importance, supports the `xs` size and has a `flush` prop for alignment.
-
-### Icon
-
-[`EuiButtonIcon`](/docs/components/button-icon/) is an icon-only button. Use `display` and `size` to match standard buttons. Use it only for common, intuitive actions with immediately understood icons, such as a trash can for delete.
-
 ## Usage
+
+### Primary and secondary actions
+
+Secondary actions use the default button, where `fill` is `false`. It strikes a balance between visibility and visual noise, and can be used alongside primary actions. Primary actions (CTAs) use a filled button (`fill`).
+
+For tertiary or low-prominence actions use [`EuiButtonEmpty`](/docs/components/button-empty/). For icon-only buttons use [`EuiButtonIcon`](/docs/components/button-icon/).
+
+<!-- eui-story id="navigation-euibutton--primary-and-secondary" label="Primary and secondary" height="68" -->
 
 ### Button as link
 
@@ -53,15 +44,21 @@ Avoid direct use of semantic buttons unless they are part of existing EUI compon
 
 Do not rely solely on color for meaning. Include a label or icon for accessibility and clarity.
 
+<!-- eui-story id="navigation-euibutton--colors" label="Colors" height="68" -->
+
 ### Text color variant
 
 Use the `text` color on action-heavy UIs to reduce visual noise. This variant has a unique bordered appearance for dense screens with many inputs, buttons and tabular content, where shaded buttons would create visual clutter. See [Combining buttons](#combining-buttons) for how to combine variants.
+
+<!-- eui-story id="navigation-euibutton--text-color" label="Text color" height="60" -->
 
 ### Size
 
 Buttons default to a medium (`m`) size, suitable for most cases. Small (`s`) and extra small (`xs`) are also available. Stick with the default size unless necessary. Use `xs` with `EuiButtonEmpty` and `EuiButtonIcon`.
 
 Do not mix button sizes within a group or row. Keep a consistent height.
+
+<!-- eui-story id="navigation-euibutton--sizes" label="Sizes" height="68" -->
 
 - Use `s` buttons in small containers, popovers, toasts, filter bars and compressed forms for constrained spaces, not for subjective design preferences.
 - Use `xs` buttons for supplementary information alongside actions or within forms (see the [help content](/docs/patterns/help-content/) guidelines). They are also used within other EUI components.
@@ -74,6 +71,8 @@ Button width is generally determined by content (label, icon, padding). Icon-onl
 
 Use `fullWidth` buttons primarily in narrow forms or for mobile responsiveness. Use them sparingly in larger desktop viewports. Don't make buttons unnecessarily wide in larger viewports.
 
+<!-- eui-story id="navigation-euibutton--full-width" label="Full width" height="68" -->
+
 ### Disabled
 
 Show a button in a disabled state when the action cannot be performed due to permissions, licensing or data issues (for example invalid input).
@@ -81,6 +80,8 @@ Show a button in a disabled state when the action cannot be performed due to per
 Consider whether the user needs to know the button exists. Showing it indicates potential actions, while hiding it may leave the user unaware of them. Only hide buttons when the action's potential is immaterial. Do not show disabled buttons if the user is unlikely to perform the action.
 
 All button types have the same disabled state. Users can't discover why a disabled button is unavailable, so explain it in nearby text.
+
+<!-- eui-story id="navigation-euibutton--disabled" label="Disabled" height="68" -->
 
 ### Disabled and focusable
 
@@ -194,11 +195,13 @@ Always consider the loading state of a button, because of potential performance 
 
 Set `isLoading` to show a loading spinner. It adds a spinner, or swaps an existing icon for one, and disables the button. Renaming the button to "Loading..." is good practice. All button types have the same loading state.
 
-Use the `isLoading` control in the example at the top of the page to see it.
+<!-- eui-story id="navigation-euibutton--loading" label="Loading" height="68" -->
 
 ### Additional icons
 
 Icons can serve as an addition to the text label to emphasize actions, but use them sparingly. Icons work best on labels for binary actions, such as "Create" and "Delete", or final actions, such as "Save".
+
+<!-- eui-story id="navigation-euibutton--with-icon" label="With icon" height="68" -->
 
 - Do: use an arrow to show there are more items to fill out ("Continue" with `chevronSingleRight` on the right) and a check icon for the final action ("Save and complete" with `check`).
 - Don't: add an unnecessary icon. It distracts the user, especially when it is on the right and hard to interpret ("Create index pattern" with `indexOpen`).
@@ -260,6 +263,8 @@ Primary and secondary actions typically use filled and default styles. Display o
 Buttons adjacent to a primary CTA should be tertiary, presented as empty buttons. Tertiary actions are less consequential: they exit the flow or don't change data.
 
 Do not use all three styles in the same button group. When multiple actions are grouped, use either secondary (default) or tertiary (`EuiButtonEmpty`) styles. Avoid mixing default or empty buttons with icon-only buttons in one row.
+
+<!-- eui-story id="navigation-euibutton--save-and-cancel" label="Save and cancel" height="68" -->
 
 - Do: stick to the default pattern, a filled primary button paired with an empty, same-colored button ("Save" and "Cancel").
 - Don't: mix colors and sizes. Readability suffers with a filled "Save", a default "Cancel" and a small filled `danger` "Delete".

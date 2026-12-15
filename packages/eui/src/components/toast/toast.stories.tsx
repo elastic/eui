@@ -277,3 +277,27 @@ export const CountdownAnimation: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const CustomIcon: Story = {
+  render: (_args: EuiToastProps) => (
+    <EuiToast
+      color="primary"
+      iconType="download"
+      text="Your export is downloading."
+      title="Download started"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SummaryWithAction: Story = {
+  render: (_args: EuiToastProps) => (
+    <EuiToast
+      actionProps={{ primary: { children: 'See the full error' } }}
+      color="danger"
+      text="The maximum bucket size of 200 was exceeded."
+      title="Your visualization has an error"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

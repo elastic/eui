@@ -276,3 +276,12 @@ export const Content: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const WithClearButton: Story = {
+  render: () => (
+    <EuiFormControlLayout clear={{ onClick: () => {} }} isDropdown>
+      <EuiFormControlButton value="Button value" />
+    </EuiFormControlLayout>
+  ),
+  parameters: { vrt: { skip: true } },
+};

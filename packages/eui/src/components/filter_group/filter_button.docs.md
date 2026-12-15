@@ -22,6 +22,8 @@ Use `numFilters` for the total number of filters available. It shows a subdued n
 
 `numActiveFilters` takes an integer. In special cases, pass a percentage as a string if the UX justifies it.
 
+<!-- eui-story id="forms-euifilterbutton--filter-counts" label="EuiFilterButton counts" height="68" controls="hasActiveFilters,numActiveFilters,numFilters" -->
+
 ### Toggle buttons
 
 Use `isToggle` to change the visual and functional type of the rendered button from a regular button to a toggle button. Set `isSelected` to show the selected state.
@@ -32,6 +34,8 @@ Without `isToggle`, `isSelected` marks a trigger button, such as a chevron that 
 
 Add `withNext` to remove the border between this button and the next one. This visually groups similar or opposite style filters.
 
+<!-- eui-story id="forms-euifilterbutton--grouped" label="EuiFilterButton withNext" height="68" -->
+
 ### Multi-select
 
 For a long list of grouped filters, wrap the button in an `EuiPopover` and pass the items to a searchable `EuiSelectable`.
@@ -41,6 +45,8 @@ For a long list of grouped filters, wrap the button in an `EuiPopover` and pass 
 ### Layout
 
 In a full-width `EuiFilterGroup`, each button grows to fill the space. Set `grow={false}` if you do not want a button to grow.
+
+<!-- eui-story id="forms-euifilterbutton--not-growing" label="EuiFilterButton grow" height="68" width="768" controls="grow" -->
 
 ## API
 

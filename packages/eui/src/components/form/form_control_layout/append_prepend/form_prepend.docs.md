@@ -16,13 +16,19 @@ docs_path: form-prepend
 
 Set `label`, `iconLeft` and `iconRight`. `children` is added after them. Set `compressed` to match a compressed control. Simple string content is wrapped in `EuiFormPrepend` automatically.
 
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--with-icons-and-badge" label="EuiFormPrepend with icons and a badge" height="68" -->
+
 ### Interactive content
 
 Set `element="button"` and `onClick` to render a button. Setting `onClick` alone also renders one. To add a tooltip or popover, wrap it in `EuiToolTip` or `EuiPopover`.
 
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--as-button" label="EuiFormPrepend as a button" height="68" -->
+
 ### Linking to a control
 
 Non-interactive content becomes a `<label>` linked to the control when the control has an `id`. Use `inputId` to link it to a specific control. With both `prepend` and `append`, set `inputId=""` on one to unlink it.
+
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformprepend--unlinked-label" label="EuiFormPrepend unlinked label" height="68" -->
 
 ## Guidelines
 

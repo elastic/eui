@@ -24,7 +24,9 @@ Set `panelled` when the page has a sidebar. This renders an `EuiPanel` and accep
 
 ### Width
 
-`restrictWidth` sets a max width. `true` uses `1200px`.
+`restrictWidth` sets a max width. `true` uses `1200px`. Pass a number or a CSS length to use your own width.
+
+<!-- eui-story id="layout-euipage-euipagebody--restricted-width" label="EuiPageBody restricted width" height="76" -->
 
 ### Element
 

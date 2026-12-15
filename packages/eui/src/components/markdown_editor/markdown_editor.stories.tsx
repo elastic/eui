@@ -243,3 +243,56 @@ export const CustomToolbar: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const InitialViewMode: Story = {
+  args: { initialViewMode: 'viewing' },
+  argTypes: {
+    initialViewMode: { control: 'select', options: ['editing', 'viewing'] },
+  },
+  render: function Render({ initialViewMode }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        initialViewMode={initialViewMode}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DroppedImages: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('Drop an image here.');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        dropHandlers={[
+          {
+            supportedFiles: ['PNG', 'JPEG'],
+            accepts: (itemType) => itemType.startsWith('image/'),
+            getFormattingForItem: (item) =>
+              new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () =>
+                  resolve({
+                    text: `![${item.name}](${reader.result})`,
+                    config: { block: true },
+                  });
+                reader.readAsDataURL(item);
+              }),
+          },
+        ]}
+        height={250}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

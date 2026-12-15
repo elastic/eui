@@ -28,6 +28,8 @@ Each item accepts an `href`. We recommend that the last item represents the curr
 
 Use `max` to collapse breadcrumbs beyond a certain number. The center breadcrumbs collapse into a single item, and the user can navigate them from within a popover. `max` defaults to `5`. Pass `0` or `null` to show all breadcrumbs.
 
+<!-- eui-story id="navigation-euibreadcrumbs--max-items" label="EuiBreadcrumbs max" height="52" width="768" controls="max" -->
+
 ### Truncate each breadcrumb
 
 By default `EuiBreadcrumbs` truncates the full set. It forces the items onto a single line and sets a max width on all items except the last. Turn this off with `truncate={false}`.
@@ -42,7 +44,9 @@ The example below shows long labels truncated.
 
 `EuiBreadcrumbs` is `responsive` by default and collapses breadcrumbs on narrower screens. Setting `responsive={false}` keeps all breadcrumbs visible at every screen size.
 
-You can also change the number of breadcrumbs shown per breakpoint by passing a custom responsive object. The default is `{ xs: 1, s: 2, m: 4 }`.
+You can also change the number of breadcrumbs shown per breakpoint by passing a custom responsive object. The default is `{ xs: 1, s: 2, m: 4 }`. The example below renders at a small width.
+
+<!-- eui-story id="navigation-euibreadcrumbs--responsive" label="EuiBreadcrumbs responsive" height="52" width="400" -->
 
 ### Popover content
 

@@ -24,6 +24,8 @@ Use `EuiForm` to group `EuiFormRow`s. By default `EuiForm` renders a `div`. Pass
 
 Pass `label` for the visible label. Use `helpText` for hints and `error` for messages. Set `isInvalid` to show the error. Use `labelAppend` to add content next to the label, such as a link.
 
+<!-- eui-story id="forms-euiform-euiformrow--labels-and-messages" label="EuiFormRow label and messages" height="128" controls="isInvalid" -->
+
 :::{warning} EuiFormRow controls the child `id`
 `EuiFormRow` composes related ids for the associated labels and help texts based on the `id` passed on `EuiFormRow`, and passes it down to the child form element.
 :::
@@ -35,6 +37,8 @@ Use `isDisabled` to disable the child control. The row also passes it to the lab
 ### Controls with their own label
 
 Use `hasChildLabel={false}` when the child already renders its own label, such as a switch. Use a switch instead of a single checkbox in a row.
+
+<!-- eui-story id="forms-euiform-euiformrow--switch-without-child-label" label="EuiFormRow with a switch" height="68" -->
 
 ### Checkbox groups
 

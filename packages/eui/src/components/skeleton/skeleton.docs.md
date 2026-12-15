@@ -24,13 +24,19 @@ Use `EuiSkeletonText` to display a placeholder for multiple lines of text. Set `
 
 Use `EuiSkeletonTitle` to display a placeholder for heading titles. Set `size` to match the `EuiTitle` it replaces.
 
+<!-- eui-story id="display-euiskeletonloading-euiskeletontitle--playground" label="EuiSkeletonTitle" height="60" controls="size" -->
+
 ### Circle
 
 Use `EuiSkeletonCircle` to display a circular preview, mainly for avatars. Set `size` (`s`, `m`, `l` or `xl`).
 
+<!-- eui-story id="display-euiskeletonloading-euiskeletoncircle--playground" label="EuiSkeletonCircle" height="90" controls="size" -->
+
 ### Rectangle
 
 Use `EuiSkeletonRectangle` to define a large, customizable shape. Set `width`, `height` and `borderRadius` (`s`, `m` or `none`) to match the content, for example an image or a card.
+
+<!-- eui-story id="display-euiskeletonloading-euiskeletonrectangle--playground" label="EuiSkeletonRectangle" height="80" controls="borderRadius,height,width" -->
 
 To load several skeletons together, use [skeleton loading](/docs/components/skeleton-loading/).
 

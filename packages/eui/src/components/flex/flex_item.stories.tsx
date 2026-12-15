@@ -12,6 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiFlexGroup } from './flex_group';
 import { EuiFlexItem, EuiFlexItemProps } from './flex_item';
 import { EuiButton } from '../button';
+import { EuiPanel } from '../panel';
 
 const meta: Meta<EuiFlexItemProps> = {
   title: 'Layout/EuiFlexItem',
@@ -77,5 +78,37 @@ export const WrappedContent: Story = {
       </EuiFlexGroup>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PanelsInItems: Story = {
+  render: () => (
+    <EuiFlexGroup>
+      <EuiFlexItem>
+        <EuiPanel>Grows to the height of its item</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel grow={false}>Keeps its content height</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <div>Taller item</div>
+        <div>with several</div>
+        <div>lines of content</div>
+        <div>that sets the</div>
+        <div>height of the group</div>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ProportionalWidths: Story = {
+  render: () => (
+    <EuiFlexGroup>
+      <EuiFlexItem grow={1}>Grow 1</EuiFlexItem>
+      <EuiFlexItem grow={2}>Grow 2</EuiFlexItem>
+      <EuiFlexItem grow={3}>Grow 3</EuiFlexItem>
+    </EuiFlexGroup>
+  ),
   parameters: { vrt: { skip: true } },
 };

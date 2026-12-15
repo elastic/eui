@@ -17,6 +17,7 @@ import {
   enableFunctionToggleControls,
   moveStorybookControlsToCategory,
 } from '../../../../.storybook/utils';
+import { useIsWithinBreakpoints } from '../../../services';
 import { EuiIcon } from '../../icon';
 import { _SingleRangeChangeEvent, EuiRangeProps } from './types';
 import { EuiRange } from './range';
@@ -422,6 +423,87 @@ export const RecommendedLevels: Story = {
           Recommended levels are 20 and above.
         </EuiFormHelpText>
       </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithInput: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showInput
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TickMarks: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('40');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showTicks
+        tickInterval={20}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ResponsiveTickInterval: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('40');
+    const isSmallScreen = useIsWithinBreakpoints(['xs', 's']);
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showTicks
+        tickInterval={isSmallScreen ? 25 : 20}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: { disabled: false, fullWidth: true },
+  argTypes: {
+    disabled: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+  },
+  render: function Render({ disabled, fullWidth }: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        disabled={disabled}
+        fullWidth={fullWidth}
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        value={value}
+      />
     );
   },
   parameters: { vrt: { skip: true } },

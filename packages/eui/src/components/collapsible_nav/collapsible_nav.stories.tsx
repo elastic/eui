@@ -557,3 +557,62 @@ export const GroupContent: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Docked: Story = {
+  args: { isDocked: true, showButtonIfDocked: false },
+  argTypes: {
+    isDocked: { control: 'boolean' },
+    showButtonIfDocked: { control: 'boolean' },
+  },
+  render: function Render({
+    isDocked,
+    showButtonIfDocked,
+  }: EuiCollapsibleNavProps) {
+    const [isOpen, setIsOpen] = useState(true);
+
+    return (
+      <EuiCollapsibleNav
+        button={
+          <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+        }
+        isDocked={isDocked}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        showButtonIfDocked={showButtonIfDocked}
+      >
+        <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+          <EuiText size="s">
+            <p>Nav content</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </EuiCollapsibleNav>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const GroupHeadings: Story = {
+  render: (_args: EuiCollapsibleNavProps) => (
+    <>
+      <EuiCollapsibleNavGroup
+        iconType="logoKibana"
+        title="Kibana"
+        titleSize="s"
+      >
+        <EuiText size="s">
+          <p>A group with a title and an icon.</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+      <EuiCollapsibleNavGroup
+        background="dark"
+        iconType="logoSecurity"
+        title="Elastic Security"
+      >
+        <EuiText size="s">
+          <p>A group with a dark background.</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};

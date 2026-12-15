@@ -61,3 +61,12 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const WithCloneElement: Story = {
+  render: (_args: EuiTextAlignProps) => (
+    <EuiTextAlign cloneElement textAlign="center">
+      <p>Aligned paragraph, with no extra wrapper element.</p>
+    </EuiTextAlign>
+  ),
+  parameters: { vrt: { skip: true } },
+};

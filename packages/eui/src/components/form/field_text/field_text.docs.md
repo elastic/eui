@@ -24,21 +24,31 @@ Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a lab
 
 With no visible label, set `aria-label` on the field.
 
+<!-- eui-story id="forms-euifieldtext--with-form-row" label="With form row" height="124" -->
+
 ### Validation
 
 Use `isInvalid` for error styles. Use `isLoading` while validating.
+
+<!-- eui-story id="forms-euifieldtext--invalid" label="Invalid" height="108" -->
 
 ### Attached content
 
 Use `prepend` and `append` for text or elements attached to the input. Use `icon` for an icon inside it. See [form prepend](/docs/components/form-prepend/) and [form append](/docs/components/form-append/).
 
+<!-- eui-story id="forms-euifieldtext--with-prepend-and-append" label="With prepend and append" height="68" -->
+
 ### Width and density
 
 Use `fullWidth` to fill the container and `compressed` for dense layouts.
 
+<!-- eui-story id="forms-euifieldtext--full-width" label="Full width" height="68" -->
+
 ### Read only and disabled
 
 `readOnly` follows `disabled` unless you set it, so a disabled field also can't change its value.
+
+<!-- eui-story id="forms-euifieldtext--read-only-and-disabled" label="Read only and disabled" height="68" -->
 
 ### Inside a delimited layout
 
@@ -65,6 +75,8 @@ For example, the help text "Use shorthand notation, such as 30s, 10m, or 1h." fo
 ### Placeholder text
 
 Use `placeholder` to describe the expected value or to give a useful example, for example `+33600000000` for a phone number. Don't start it with "for example" or "e.g.".
+
+<!-- eui-story id="forms-euifieldtext--with-placeholder" label="With placeholder" height="88" -->
 
 Add placeholder text in addition to the label and help text, not as a replacement. Omit it if it adds no value, and keep it short. Don't use text that adds no value, such as "Type here".
 

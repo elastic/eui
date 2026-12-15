@@ -15,6 +15,7 @@ import {
 } from '../../../../.storybook/utils';
 import { EuiTextArea, EuiTextAreaProps, RESIZE } from './text_area';
 import { EuiButtonIcon } from '../../button';
+import { EuiFormRow } from '../form_row';
 
 const meta: Meta<EuiTextAreaProps> = {
   title: 'Forms/EuiTextArea',
@@ -108,5 +109,51 @@ export const Basic: Story = {
       resize={resize}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithLabel: Story = {
+  render: () => (
+    <EuiFormRow
+      label="Description"
+      helpText="Describe what this case is about in a few sentences."
+    >
+      <EuiTextArea placeholder="Describe the case" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Invalid: Story = {
+  render: () => (
+    <EuiFormRow
+      label="Description"
+      isInvalid
+      error="Description must be at least 20 characters."
+    >
+      <EuiTextArea isInvalid defaultValue="Too short" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ClearableWithIcon: Story = {
+  render: () => (
+    <EuiTextArea
+      aria-label="Notes"
+      defaultValue="Some notes"
+      icon="document"
+      isClearable
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: { fullWidth: true, compressed: false },
+  argTypes: {
+    fullWidth: { control: 'boolean' },
+    compressed: { control: 'boolean' },
+  },
   parameters: { vrt: { skip: true } },
 };

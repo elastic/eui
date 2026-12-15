@@ -24,17 +24,25 @@ Pass choices as `options`, each with a `value` and `text`. Control it with `valu
 
 `hasNoInitialSelection` shows an empty selection until the user picks an option. It adds an empty, selected, hidden first option.
 
+<!-- eui-story id="forms-euiselect--no-initial-selection" label="EuiSelect with no initial selection" height="68" controls="hasNoInitialSelection" -->
+
 ### Adding content
 
 Use `prepend` and `append` to add text or elements before or after the select. This creates an input group.
+
+<!-- eui-story id="forms-euiselect--with-prepend-and-append" label="EuiSelect with prepend and append" height="68" -->
 
 ### States
 
 `isInvalid` marks the select as invalid, `isLoading` shows a loading state, `disabled` disables it and `compressed` makes it shorter.
 
+<!-- eui-story id="forms-euiselect--states" label="EuiSelect states" height="68" controls="compressed,disabled,isInvalid,isLoading" -->
+
 ### Width
 
 `fullWidth` fills the parent. It defaults to the `fullWidth` prop of `EuiForm`.
+
+<!-- eui-story id="forms-euiselect--full-width" label="EuiSelect full width" height="68" width="768" controls="fullWidth" -->
 
 ## Guidelines
 

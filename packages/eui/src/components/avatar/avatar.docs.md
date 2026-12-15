@@ -22,9 +22,13 @@ The initials try to be smart based on `name`. If the name contains spaces, the a
 
 Customize them with `initialsLength` (`1` or `2`), `initials` or `casing`. The avatar still shows at most 2 characters. `casing` is `uppercase` by default for users and `none` for spaces, which keeps the casing of `name` or `initials`.
 
+<!-- eui-story id="display-euiavatar--initials" label="EuiAvatar initials" height="60" controls="casing,initialsLength" -->
+
 ### Images
 
 Use `imageUrl` to show an image instead of initials.
+
+<!-- eui-story id="display-euiavatar--with-image" label="EuiAvatar image" height="60" -->
 
 ### Icons
 
@@ -32,13 +36,19 @@ Use `iconType` to show an icon instead of initials or an image. When you only pa
 
 If the icon has several or custom colors, like a logo, pass `iconColor={null}` to keep its own colors. Otherwise it gets a variant with acceptable contrast. In that case, also give the avatar a background `color` that works with the icon's color.
 
+<!-- eui-story id="display-euiavatar--with-icon" label="EuiAvatar icon" height="60" -->
+
 ### Colors and sizes
 
 By default, background colors come from the visualization color set. Pass a hex value to `color` to override. Use `'plain'` for an empty shade or `'subdued'` for a light gray one. Set `size` to `s`, `m`, `l` or `xl`.
 
+<!-- eui-story id="display-euiavatar--custom-color-and-size" label="EuiAvatar color and size" height="92" controls="color,size" -->
+
 ### Disabled
 
 `EuiAvatar` has no interactive behavior itself. To show a disabled avatar, set `isDisabled` when it sits inside a disabled element. It only changes the look.
+
+<!-- eui-story id="display-euiavatar--disabled" label="EuiAvatar disabled" height="60" controls="isDisabled" -->
 
 ## Guidelines
 

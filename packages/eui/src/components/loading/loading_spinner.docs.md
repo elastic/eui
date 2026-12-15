@@ -29,6 +29,8 @@ Set `size` from `s` to `xxl`. The default is `m`.
 
 Set `color` with `border` and `highlight` keys. Each takes any CSS color.
 
+<!-- eui-story id="display-euiloadingspinner--custom-color" label="EuiLoadingSpinner color" height="47" -->
+
 ### Accessible label
 
 The spinner has `role="progressbar"` and a default `aria-label`. Pass your own `aria-label` when the default does not describe what is loading.

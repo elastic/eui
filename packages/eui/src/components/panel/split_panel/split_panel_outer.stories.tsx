@@ -177,3 +177,15 @@ export const Grow: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const ResponsiveRow: Story = {
+  render: (_args: _EuiSplitPanelOuterProps) => (
+    <EuiSplitPanel.Outer direction="row" responsive={['xs', 's', 'm']}>
+      <EuiSplitPanel.Inner>Left panel</EuiSplitPanel.Inner>
+      <EuiSplitPanel.Inner color="subdued">
+        Right panel stacks below until the large breakpoint
+      </EuiSplitPanel.Inner>
+    </EuiSplitPanel.Outer>
+  ),
+  parameters: { vrt: { skip: true } },
+};

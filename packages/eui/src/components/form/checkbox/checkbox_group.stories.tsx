@@ -82,3 +82,27 @@ export const Basic: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithDisabledOption: Story = {
+  render: function Render(_args: EuiCheckboxGroupProps) {
+    const [idToSelectedMap, setIdToSelectedMap] = useState<
+      Record<string, boolean>
+    >({ logs: true });
+
+    return (
+      <EuiCheckboxGroup
+        idToSelectedMap={idToSelectedMap}
+        legend={{ children: 'Data to ship' }}
+        onChange={(id) =>
+          setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
+        }
+        options={[
+          { id: 'logs', label: 'Logs' },
+          { id: 'metrics', label: 'Metrics' },
+          { id: 'traces', label: 'Traces', disabled: true },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

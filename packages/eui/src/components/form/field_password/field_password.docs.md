@@ -32,6 +32,8 @@ Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a lab
 
 With no visible label, set `aria-label` on the field.
 
+<!-- eui-story id="forms-euifieldpassword--with-form-row" label="EuiFieldPassword with a form row" height="108" -->
+
 ### Showing passwords
 
 Let users switch between showing and obfuscating the password with `type="dual"`. This makes the experience more user-friendly and accessible. The toggle is an icon button added as the first `append` element. Use `dualToggleProps` to customize it, as it extends `EuiButtonIcon`.
@@ -39,6 +41,8 @@ Let users switch between showing and obfuscating the password with `type="dual"`
 ### Attached content
 
 Use `prepend` and `append` for elements attached to the input.
+
+<!-- eui-story id="forms-euifieldpassword--with-prepend-and-append" label="EuiFieldPassword attached content" height="68" -->
 
 ### Validation and density
 

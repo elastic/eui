@@ -24,6 +24,8 @@ By default the picker opens from a text input and shows both the swatches and th
 
 Set `display="inline"` to show the picker without an input or popover. `button` is ignored in this case.
 
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--inline" label="EuiColorPicker inline" height="270" -->
+
 ### Limited selection modes
 
 By default, both swatch selection and the gradient color map are rendered. Use `mode="swatch"` for swatch-only selection, or `mode="picker"` for the gradient map and hue slider without swatches.
@@ -54,9 +56,13 @@ In the example below, notice how hue and saturation selection behave differently
 
 To allow color opacity through an alpha channel, set `showAlpha`. This also shows a range slider for manual opacity updates. Swatches can carry opacity too, for example `#54B39940` in hex or `211, 96, 134, 0.5` in RGBa.
 
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--with-alpha" label="EuiColorPicker with alpha" height="400" -->
+
 ### Custom color swatches
 
 By default the swatches are the ten color blind safe visualization colors. Pass your own color set with `swatches`.
+
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--custom-swatches" label="EuiColorPicker custom swatches" height="400" -->
 
 ### Empty state
 
@@ -76,9 +82,13 @@ Use `button` to replace the text input with a custom trigger. Use `secondaryInpu
 
 The picker works in portal containers, and its popover positions correctly in nested contexts such as modals, popovers and form rows.
 
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--in-popover" label="EuiColorPicker in a popover" height="400" -->
+
 ### Form control props
 
 `EuiColorPicker` also takes the common form control options: `prepend` and `append` (shown only when `display` is `default`), `compressed`, `fullWidth`, `isClearable`, `disabled` and `readOnly`.
+
+<!-- eui-story id="forms-euicolorpicker-euicolorpicker--form-control-props" label="EuiColorPicker form control props" height="400" controls="compressed,disabled,isClearable" -->
 
 ## Guidelines
 

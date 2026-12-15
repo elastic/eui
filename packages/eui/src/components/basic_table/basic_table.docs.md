@@ -39,6 +39,8 @@ The table treats cells with a `render` function as `textOnly: false` by default,
 
 If a column name needs a longer description, use `nameTooltip` to add an icon with a tooltip. This keeps the icon visible even when the text is cut off, which is better than adding a React node to `name` yourself. If the column header is sortable, the tooltip applies to the entire cell instead of just the icon, for better accessibility.
 
+<!-- eui-story id="tabular-content-euibasictable--column-display" label="EuiBasicTable column display" width="768" height="183" -->
+
 ### Row IDs
 
 Set `itemId` to a unique value per row. Selection and expanded rows use it.
@@ -50,6 +52,8 @@ Set up row selection with `selection`. For automatic selection, where users cont
 For full control, use `selection.selected` instead. It requires `selection.onSelectionChange`. This is useful when you handle selection based on interactions with other parts of your UI.
 
 Use `selection.selectable` to decide per item if it can be selected. `selection.selectableMessage` returns the message shown as a tooltip on an unselectable checkbox.
+
+<!-- eui-story id="tabular-content-euibasictable--row-selection" label="EuiBasicTable row selection" width="768" height="183" -->
 
 ### Row actions
 
@@ -83,6 +87,8 @@ rowProps={(user) => ({
 })}
 ```
 
+<!-- eui-story id="tabular-content-euibasictable--marked-rows" label="EuiBasicTable marked rows" width="768" height="183" -->
+
 :::{tip} There's a styling utility class available: `euiTableRow--marked`
 This class highlights rows. Use the `rowProps.className` prop to add the class to specific rows. The utility class also includes hover styles.
 :::
@@ -99,6 +105,8 @@ Add `footer` to a column definition to show a footer. If one or more columns hav
 
 You can also set the vertical alignment with `valign` and the horizontal alignment with `align` on a column. `valign` affects the cell contents of the entire column, except the header and footer.
 
+<!-- eui-story id="tabular-content-euibasictable--table-layout" label="EuiBasicTable layout" width="768" height="142" controls="tableLayout" -->
+
 ### Responsive tables
 
 Tables are mobile-responsive by default. Below the breakpoint, each row becomes its own card and each header shows above the cell contents. The default breakpoint is the `m` window size. Change it with `responsiveBreakpoint`, for example `responsiveBreakpoint="s"`.
@@ -106,6 +114,8 @@ Tables are mobile-responsive by default. Below the breakpoint, each row becomes 
 To never make the table responsive (for tables with very few columns), set `responsiveBreakpoint={false}`. To always render it in the mobile-friendly way, set `true`.
 
 To customize how cells look on mobile versus desktop, use `mobileOptions` on a column. It can set a different `render`, hide the header, `enlarge` the cell, set `width` or hide the column with `show: false`. You can also pass it to `EuiTableRowCell` directly.
+
+<!-- eui-story id="tabular-content-euibasictable--always-responsive" label="EuiBasicTable mobile layout" width="768" height="219" -->
 
 ### Inline scrolling
 
@@ -116,6 +126,8 @@ It is recommended for all high-density tables, so they adjust to all screen reso
 Inline scrolling switches `tableLayout` to `auto` automatically, because the table width then depends on its cell widths.
 
 Turn on `stickyScrollbar` together with inline scrolling for best results across all devices.
+
+<!-- eui-story id="tabular-content-euibasictable--inline-scrolling" label="EuiBasicTable inline scrolling" width="768" height="160" -->
 
 ### Manual pagination and sorting
 

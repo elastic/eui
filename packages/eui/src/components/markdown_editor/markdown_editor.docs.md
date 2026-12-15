@@ -28,6 +28,8 @@ Besides standard markdown, the base editor comes with default plugins that add e
 
 Set `initialViewMode` to start in the editing or viewing mode.
 
+<!-- eui-story id="editors-syntax-euimarkdowneditor--initial-view-mode" label="EuiMarkdownEditor view mode" height="319" controls="initialViewMode" -->
+
 ### Read-only
 
 Set `readOnly` to stop editing. Use it during async submit events, such as when submitting a [comment](/docs/components/comment-list/). It tells users the content can't change while it is being submitted.
@@ -45,6 +47,8 @@ These errors are meant to be ephemeral and part of the editing experience. They 
 ### Dropped files
 
 Use `dropHandlers` to accept dropped files. Each handler lists `supportedFiles`, says which item types it `accepts`, and turns an item into markdown in `getFormattingForItem`. That function can be async, for example while the file uploads.
+
+<!-- eui-story id="editors-syntax-euimarkdowneditor--dropped-images" label="EuiMarkdownEditor dropped images" height="319" -->
 
 ### Height
 

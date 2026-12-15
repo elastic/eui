@@ -96,3 +96,27 @@ export const Controlled: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Placeholder: Story = {
+  args: {
+    defaultValue: '',
+    inputAriaLabel: 'Edit description inline',
+    placeholder: 'Add a description',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomizedModes: Story = {
+  render: (_args: EuiInlineEditTextProps) => (
+    <EuiInlineEditText
+      defaultValue="Hello World!"
+      editModeProps={{
+        formRowProps: { helpText: 'Press Enter to save.' },
+        inputProps: { prepend: 'Name' },
+      }}
+      inputAriaLabel="Edit text inline"
+      readModeProps={{ color: 'success', iconSide: 'left' }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

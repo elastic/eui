@@ -6,12 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { useEuiTheme } from '../../services/theme/hooks';
+import { EuiButton } from '../button';
 import { EuiBanner, EuiBannerProps } from './banner';
 
 const title = 'Banner title';
@@ -206,5 +207,40 @@ export const Basic: Story = {
       title="Introducing a new feature"
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionButtons: Story = {
+  render: (_args: EuiBannerProps) => (
+    <EuiBanner
+      actionProps={{
+        primary: { children: 'Get started', fill: true, onClick: () => {} },
+        secondary: { children: 'Learn more', onClick: () => {} },
+      }}
+      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
+      text="Get more done with the latest improvements to your workspace."
+      title="Introducing a new feature"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Dismissible: Story = {
+  render: function Render(_args: EuiBannerProps) {
+    const [isShown, setIsShown] = useState(true);
+
+    return isShown ? (
+      <EuiBanner
+        media={
+          <img src="https://placehold.co/80x80" alt="" aria-hidden="true" />
+        }
+        onDismiss={() => setIsShown(false)}
+        text="Get more done with the latest improvements to your workspace."
+        title="Introducing a new feature"
+      />
+    ) : (
+      <EuiButton onClick={() => setIsShown(true)}>Show banner</EuiButton>
+    );
+  },
   parameters: { vrt: { skip: true } },
 };

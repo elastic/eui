@@ -34,9 +34,13 @@ The component only supports items in `listItems`. It does not support `children`
 
 Set `pinnable: false` on an item to turn off pinning for it. A custom `extraAction` on an item overrides pinning.
 
+<!-- eui-story id="display-euipinnablelistgroup--pinning-off" label="EuiPinnableListGroup pinning off" height="124" -->
+
 ### Pin titles
 
 The pin button needs a title for accessibility. Use `pinTitle` and `unpinTitle` to set the titles, for example to include the item label. Each one is a function that receives the item and returns a string. The defaults are "Pin item" and "Unpin item".
+
+<!-- eui-story id="display-euipinnablelistgroup--pin-titles" label="EuiPinnableListGroup pin titles" height="92" -->
 
 ## API
 

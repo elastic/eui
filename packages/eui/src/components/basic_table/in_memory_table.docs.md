@@ -43,9 +43,13 @@ Set `sorting={true}` to enable sorting, then set `sortable: true` on a column to
 
 Use `sorting={{ sort: { field, direction } }}` for the initial sort. Set `allowNeutralSort={false}` to stop a third click from clearing the sort.
 
+<!-- eui-story id="tabular-content-euiinmemorytable--sorting" label="EuiInMemoryTable sorting" height="331" width="768" -->
+
 ### Custom sort values
 
 Sometimes the value displayed in a column is not appropriate for sorting, for example when you pre-format values to be human readable. In these cases, pass a function to `sortable` instead of `true` or `false`. The function extracts or calculates the intended sort value for each item.
+
+
 
 ```tsx
 const columns = [
@@ -58,9 +62,13 @@ const columns = [
 ];
 ```
 
+<!-- eui-story id="tabular-content-euiinmemorytable--custom-sort-values" label="EuiInMemoryTable custom sort values" height="331" width="768" -->
+
 ### Pagination
 
 Set `pagination={true}` to enable paging. Pass an object to set `pageSizeOptions`, `initialPageIndex` or `initialPageSize`.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--pagination" label="EuiInMemoryTable pagination" height="339" width="768" -->
 
 ### Controlled pagination
 
@@ -95,6 +103,8 @@ If your app has already filtered `items` for a controlled query, set `executeQue
 ### Empty state and extra content
 
 `noItemsMessage` renders when the table is empty. `childrenBetween` renders content between the search bar and the table.
+
+<!-- eui-story id="tabular-content-euiinmemorytable--empty-state" label="EuiInMemoryTable empty state" height="107" width="768" -->
 
 ### Panelled layout
 

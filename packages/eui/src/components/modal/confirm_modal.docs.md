@@ -92,6 +92,8 @@ For a single item, include the item name in the title if possible. Use single qu
 
 Omit the body if users understand the decision from the title and button text alone, such as "Remove index pattern?" when no data is lost. Don't write body text that only repeats the title.
 
+<!-- eui-story id="layout-euiconfirmmodal--without-body" label="EuiConfirmModal without body" height="400" -->
+
 ### Confirming a destructive action
 
 Confirming a delete or remove action follows the same principles, with these additions:

@@ -12,6 +12,8 @@ import {
   moveStorybookControlsToCategory,
 } from '../../../../.storybook/utils';
 
+import { EuiFormControlLayoutDelimited } from '../form_control_layout';
+import { EuiFormRow } from '../form_row';
 import { EuiFieldNumber, EuiFieldNumberProps } from './field_number';
 import React from 'react';
 
@@ -113,6 +115,51 @@ export const Basic: Story = {
 export const WithMinMaxStep: Story = {
   render: (_args: EuiFieldNumberProps) => (
     <EuiFieldNumber aria-label="Quantity" max={10} min={0} step={2} />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithFormRow: Story = {
+  render: (_args: EuiFieldNumberProps) => (
+    <EuiFormRow
+      label="Quantity"
+      helpText="Enter a whole number between 1 and 10."
+    >
+      <EuiFieldNumber max={10} min={1} />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AttachedContent: Story = {
+  render: (_args: EuiFieldNumberProps) => (
+    <EuiFieldNumber
+      append="px"
+      aria-label="Width"
+      icon="editorItemAlignLeft"
+      prepend="Width"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  render: (_args: EuiFieldNumberProps) => (
+    <EuiFieldNumber aria-label="Quantity" fullWidth />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InsideDelimitedLayout: Story = {
+  render: (_args: EuiFieldNumberProps) => (
+    <EuiFormControlLayoutDelimited
+      endControl={
+        <EuiFieldNumber aria-label="Maximum" controlOnly placeholder="100" />
+      }
+      startControl={
+        <EuiFieldNumber aria-label="Minimum" controlOnly placeholder="0" />
+      }
+    />
   ),
   parameters: { vrt: { skip: true } },
 };

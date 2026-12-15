@@ -24,9 +24,13 @@ It is paused by default (`isPaused`). `refreshInterval` is in milliseconds. Keep
 
 Units round up to the next largest unit, so 90 seconds becomes 2m. Set `intervalUnits` to control the unit. `minInterval` sets the smallest allowed interval in milliseconds.
 
+<!-- eui-story id="forms-euiautorefresh-euiautorefresh--with-interval-units" label="EuiAutoRefresh interval units" height="320" controls="intervalUnits" -->
+
 ### Input
 
 The input is `readOnly` by default because the popover form sets the value. Set `isDisabled` to disable it.
+
+<!-- eui-story id="forms-euiautorefresh-euiautorefresh--disabled" label="EuiAutoRefresh disabled" height="68" controls="isDisabled" -->
 
 ## API
 

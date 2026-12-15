@@ -24,6 +24,8 @@ Use `size="l"` for the page title. Only one should exist per page.
 
 Set `textTransform="uppercase"` for uppercase text.
 
+<!-- eui-story id="display-euititle--uppercase" label="EuiTitle uppercase" height="56" -->
+
 ## Guidelines
 
 ### Small titles

@@ -6,12 +6,14 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   disableStorybookControls,
   moveStorybookControlsToCategory,
 } from '../../../.storybook/utils';
+import { EuiIcon } from '../icon';
 import { EuiFacetButton, EuiFacetButtonProps } from './facet_button';
 
 const meta: Meta<EuiFacetButtonProps> = {
@@ -65,4 +67,13 @@ export const Playground: Story = {
     children: 'Facet button',
     quantity: 0,
   },
+};
+
+export const WithIcon: Story = {
+  args: {
+    children: 'Healthy',
+    icon: <EuiIcon type="dot" color="success" aria-hidden />,
+    quantity: 12,
+  },
+  parameters: { vrt: { skip: true } },
 };

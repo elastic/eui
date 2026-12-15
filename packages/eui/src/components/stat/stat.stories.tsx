@@ -8,7 +8,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiStat, EuiStatProps, ALIGNMENTS } from './stat';
+import { EuiStat, EuiStatProps, ALIGNMENTS, COLORS } from './stat';
 import React from 'react';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiIcon } from '../icon';
@@ -68,5 +68,17 @@ export const WithTrend: Story = {
       </EuiFlexGroup>
     </EuiPanel>
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TitleColor: Story = {
+  args: {
+    title: '22,550',
+    description: 'Successes',
+    titleColor: 'success',
+  },
+  argTypes: {
+    titleColor: { control: 'select', options: COLORS },
+  },
   parameters: { vrt: { skip: true } },
 };

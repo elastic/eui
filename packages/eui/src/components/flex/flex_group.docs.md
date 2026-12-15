@@ -21,6 +21,8 @@ For example, with `alignItems="center"` and an icon in an `EuiFlexItem` with `gr
 - By default, the icon shows above the text on mobile.
 - With `responsive={false}`, the icon stays to the left of the text.
 
+<!-- eui-story id="layout-euiflexgroup--not-responsive" label="EuiFlexGroup responsive" height="44" width="768" controls="responsive" -->
+
 ### Display customization
 
 #### Justify and align
@@ -34,6 +36,8 @@ For example, with `alignItems="center"` and an icon in an `EuiFlexItem` with `gr
 
 Use `EuiFlexItem` with `grow={false}` in these cases so the items do not stretch. See [flex item](/docs/components/flex-item/).
 
+<!-- eui-story id="layout-euiflexgroup--justify-and-align" label="EuiFlexGroup justify and align" height="156" width="768" controls="alignItems,justifyContent" -->
+
 #### Gutter sizing
 
 `gutterSize` sets the spacing between the child `EuiFlexItem` elements. The default is `m`. Options are `none`, `xs`, `s`, `m`, `l` and `xl`.
@@ -42,6 +46,8 @@ Use `EuiFlexItem` with `grow={false}` in these cases so the items do not stretch
 
 Set `wrap` when the group contains `EuiFlexItem` elements with minimum widths that should wrap as the container becomes narrower.
 
+<!-- eui-story id="layout-euiflexgroup--wrapping" label="EuiFlexGroup wrap" height="204" width="768" controls="wrap" -->
+
 #### Changing direction
 
 Use the `direction` prop to change the direction: `row`, `rowReverse`, `column` or `columnReverse`.
@@ -49,6 +55,8 @@ Use the `direction` prop to change the direction: `row`, `rowReverse`, `column` 
 ### Nesting flex layouts
 
 `EuiFlexGroup` and `EuiFlexGrid` can nest within themselves indefinitely. For example, turn off growth on an item of a group, then nest another group or a grid inside it.
+
+<!-- eui-story id="layout-euiflexgroup--nested" label="Nested EuiFlexGroup" height="196" width="768" -->
 
 :::{warning} Flex items are also a flexbox
 To support nested stretching of items, `EuiFlexItem` also has `display: flex`. If your children are not behaving correctly, use one of the [flex item workarounds](/docs/components/flex-item/).

@@ -32,6 +32,8 @@ Use `href` for a link and `onClick` for an action. Use `icon` to add a small ico
 
 If the heading is not needed visually, set `headingProps.screenReaderOnly`, so assistive technology still gets it. The mobile toggle then has no visible text and is labelled "Toggle navigation".
 
+<!-- eui-story id="navigation-euisidenav--screen-reader-only-heading" label="EuiSideNav screen reader only heading" height="77" width="768" -->
+
 :::{note}
 When you provide a heading, it is the default title of the mobile button. Use `mobileTitle` for a different label.
 :::
@@ -40,9 +42,15 @@ When you provide a heading, it is the default title of the mobile button. Use `m
 
 Control the mobile menu with both `toggleOpenOnMobile` and `isOpenOnMobile`. The `toggleOpenOnMobile` callback must set `isOpenOnMobile`, which controls whether the navigation is visible.
 
+The example forces the mobile layout with `mobileBreakpoints`.
+
+<!-- eui-story id="navigation-euisidenav--mobile-menu" label="EuiSideNav mobile menu" height="81" width="768" -->
+
 ### Complex side nav
 
 `EuiSideNav` supports multiple top level sections and deeply nested, tree-based data. Give each item a unique `id`. Duplicate `name` values cause `id` collisions when you generate the ids from names.
+
+<!-- eui-story id="navigation-euisidenav--complex" label="EuiSideNav complex" height="81" width="768" -->
 
 ### Current page
 
@@ -53,6 +61,8 @@ Set `isSelected` on the current item. Its parent items open.
 The children of nested items show progressively as users move through the pages. To bypass this and force an item open, set `forceOpen: true` on it.
 
 Arrow indicators show only when an item has children but has no interaction of its own, which means no `onClick` and no `href`. The component then handles toggling the children. Root items are always open.
+
+<!-- eui-story id="navigation-euisidenav--force-open" label="EuiSideNav force open" height="81" width="768" -->
 
 ### Emphasized side nav sections
 

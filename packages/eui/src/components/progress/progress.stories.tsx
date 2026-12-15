@@ -228,3 +228,10 @@ export const Chart: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const FixedPosition: Story = {
+  render: (_args: EuiProgressProps) => (
+    <EuiProgress color="primary" position="fixed" size="xs" />
+  ),
+  parameters: { vrt: { skip: true } },
+};

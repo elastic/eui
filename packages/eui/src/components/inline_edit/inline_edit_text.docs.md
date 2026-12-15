@@ -44,6 +44,8 @@ Returning `false` keeps the user in edit mode, where you can show the validation
 
 `placeholder` displays in both read and edit mode whenever the value is empty. Use it to tell users what they are editing, for example "Add a description".
 
+<!-- eui-story id="forms-euiinlineedittext--placeholder" label="EuiInlineEditText placeholder" height="68" -->
+
 ### Start in edit mode
 
 Use `startWithEditOpen` to open in edit mode by default.
@@ -62,6 +64,10 @@ Customize edit mode with `editModeProps`. Its nested objects go to the child com
 - `inputProps` accepts any [`EuiFieldText`](/docs/components/field-text/) props, for example `prepend`.
 - `saveButtonProps` accepts any [`EuiButtonIcon`](/docs/components/button-icon/) props.
 - `cancelButtonProps` accepts any [`EuiButtonIcon`](/docs/components/button-icon/) props, for example `display`.
+
+The example below customizes read mode and edit mode. Click the text to see edit mode.
+
+<!-- eui-story id="forms-euiinlineedittext--customized-modes" label="EuiInlineEditText custom modes" height="68" -->
 
 ## Guidelines
 

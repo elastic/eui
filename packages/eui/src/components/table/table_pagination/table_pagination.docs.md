@@ -26,9 +26,13 @@ When the page size changes, handle `onChangeItemsPerPage` and reset `activePage`
 
 Pass `0` in `itemsPerPageOptions` to add a "Show all rows" option. When it is the selected `itemsPerPage`, the button reads "Showing all rows" and the page navigation is hidden.
 
+<!-- eui-story id="tabular-content-euitable-euitablepagination--showing-all-rows" label="EuiTablePagination showing all rows" height="52" width="768" -->
+
 ### Hiding the selector
 
 Set `showPerPageOptions` to `false` to hide the "Rows per page" selector.
+
+<!-- eui-story id="tabular-content-euitable-euitablepagination--without-per-page-options" label="EuiTablePagination without selector" height="60" width="768" controls="showPerPageOptions" -->
 
 ## Guidelines
 

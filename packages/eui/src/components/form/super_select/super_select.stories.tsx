@@ -263,3 +263,44 @@ export const Truncation: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithPlaceholder: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState<string | undefined>();
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option 1' },
+          { value: 'option-2', inputDisplay: 'Option 2' },
+        ]}
+        placeholder="Select an option"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState('option-1');
+
+    return (
+      <EuiSuperSelect
+        append="MB"
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option 1' },
+          { value: 'option-2', inputDisplay: 'Option 2' },
+        ]}
+        prepend="Size"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

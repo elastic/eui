@@ -12,6 +12,7 @@ import { action } from 'storybook/actions';
 
 import { EuiCode } from '../code';
 import { EuiFlexGroup } from '../flex';
+import { EuiPanel } from '../panel';
 import { EuiSpacer } from '../spacer';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
@@ -152,6 +153,70 @@ export const BothClickHandlers: Story = {
     >
       Production
     </EuiBadge>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Colors: Story = {
+  render: (_args: EuiBadgeProps) => (
+    <EuiBadgeGroup>
+      <EuiBadge color="primary">Primary</EuiBadge>
+      <EuiBadge color="success">Success</EuiBadge>
+      <EuiBadge color="warning">Warning</EuiBadge>
+      <EuiBadge color="danger">Danger</EuiBadge>
+      <EuiBadge color="primary" fill>
+        Primary filled
+      </EuiBadge>
+      <EuiBadge color="success" fill>
+        Success filled
+      </EuiBadge>
+      <EuiBadge color="warning" fill>
+        Warning filled
+      </EuiBadge>
+      <EuiBadge color="danger" fill>
+        Danger filled
+      </EuiBadge>
+    </EuiBadgeGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { children: 'Disabled', color: 'primary', isDisabled: true },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcon: Story = {
+  args: { children: 'Verified', iconType: 'check', iconSide: 'left' },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithHref: Story = {
+  args: {
+    children: 'Documentation',
+    href: 'https://eui.elastic.co',
+    target: '_blank',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Truncation: Story = {
+  render: (_args: EuiBadgeProps) => (
+    <EuiPanel hasShadow={false} paddingSize="s" style={{ width: 160 }}>
+      <EuiBadge>A badge with a very long text</EuiBadge>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const HealthStatus: Story = {
+  render: (_args: EuiBadgeProps) => (
+    <EuiBadgeGroup>
+      <EuiBadge color="success">Healthy</EuiBadge>
+      <EuiBadge color="warning">Warning</EuiBadge>
+      <EuiBadge color="danger">Critical</EuiBadge>
+      <EuiBadge color="default">Unknown</EuiBadge>
+    </EuiBadgeGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

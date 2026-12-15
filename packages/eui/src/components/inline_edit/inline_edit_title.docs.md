@@ -44,6 +44,8 @@ The example shows an error when the title is empty, then a loading state while t
 
 `placeholder` shows in both read mode and edit mode whenever the value is empty. Use it to tell users what they are editing, for example "Set your username".
 
+<!-- eui-story id="forms-euiinlineedittitle--with-placeholder" label="EuiInlineEditTitle placeholder" height="68" -->
+
 ### Start in edit mode
 
 Use `startWithEditOpen` to open the component in edit mode.
@@ -61,6 +63,8 @@ Customize edit mode with `editModeProps`. It holds nested objects that go to the
 - `formRowProps` goes to [Form row](/docs/components/form-row/).
 - `inputProps` goes to [Field text](/docs/components/field-text/).
 - `saveButtonProps` and `cancelButtonProps` go to [Button icon](/docs/components/button-icon/).
+
+<!-- eui-story id="forms-euiinlineedittitle--custom-modes" label="EuiInlineEditTitle custom modes" height="68" -->
 
 ## Guidelines
 

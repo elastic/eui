@@ -34,3 +34,19 @@ export const Playground: Story = {
     iconType: 'tokenAlias',
   },
 };
+
+export const Custom: Story = {
+  args: {
+    iconType: 'faceHappy',
+    color: 'euiColorVis7',
+    fill: 'dark',
+    shape: 'rectangle',
+    size: 'l',
+  },
+  argTypes: {
+    fill: { control: 'select', options: ['light', 'dark', 'none'] },
+    shape: { control: 'select', options: ['circle', 'square', 'rectangle'] },
+    size: { control: 'select', options: ['xs', 's', 'm', 'l'] },
+  },
+  parameters: { vrt: { skip: true } },
+};

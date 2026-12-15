@@ -50,9 +50,13 @@ The parser understands these formats:
 
 Use `box.schema` to describe the fields users can search, with `fields` (each with a `type`), `flags` for `is` clauses and `recognizedFields`. Set `strict` to reject unknown fields and flags. A field can define a `validate` function that throws an error for invalid values. The message shows as the query error.
 
+<!-- eui-story id="forms-euisearchbar-euisearchbar--with-schema" label="EuiSearchBar schema" height="100" width="768" -->
+
 ### Search as you type
 
 Set `box.incremental` to search as the user types.
+
+<!-- eui-story id="forms-euisearchbar-euisearchbar--incremental" label="EuiSearchBar incremental" height="96" width="768" -->
 
 ### Validation error
 
@@ -72,29 +76,27 @@ The example below shows your own error message under the search bar.
 
 A parent component can control the query. Pass the `query` prop and store the new query from `onChange` in state, then pass it back into the search bar. `onChange` also reports parse `error`s. Use `defaultQuery` to set only the initial query when you do not control the bar.
 
+<!-- eui-story id="forms-euisearchbar-euisearchbar--controlled" label="EuiSearchBar controlled" height="164" width="768" -->
+
 ### Filters
 
 Pass filters with the `filters` prop. For `field_value_selection`, `multiSelect` sets the mode: `false` for single select, `true` or `'and'` to add a clause for each value, and `'or'` to combine the values into an OR group. `options` can be an array or a function that loads them. Use `cache` (in milliseconds) to keep loaded options.
 
+<!-- eui-story id="forms-euisearchbar-euisearchbar--with-filters" label="EuiSearchBar filters" height="240" width="768" -->
+
 ### Custom filters
 
-Use a `custom_component` filter to build your own filter dropdown that controls how users search. Your component receives the current `query` and an `onChange` callback.
+Use a `custom_component` filter to build your own filter dropdown that controls how users search. Your component receives the current `query` and an `onChange` callback. The example uses a button that adds a `tag` clause.
 
-```tsx
-const CustomFilter = ({ query, onChange }) => (
-  <EuiButton onClick={() => onChange(query.addSimpleFieldValue('tag', 'cloud', false, 'eq'))}>
-    Exclude cloud
-  </EuiButton>
-);
-
-<EuiSearchBar filters={[{ type: 'custom_component', component: CustomFilter }]} />
-```
+<!-- eui-story id="forms-euisearchbar-euisearchbar--custom-filter" label="EuiSearchBar custom filter" height="116" width="768" -->
 
 Change the query with the `Query` methods, such as `addSimpleFieldValue`, `addOrFieldValue`, `removeOrFieldClauses` and `removeAllClauses`. Read it with `getSimpleFieldClause`, `getOrFieldClause` and `hasClauses`. To build the dropdown, combine `EuiFilterButton` and `EuiPopover`.
 
 ### Syntax hint
 
 Use `hint` to render a hint below the search bar, with `content` and optional `popoverProps`. Use it for syntax help.
+
+<!-- eui-story id="forms-euisearchbar-euisearchbar--with-hint" label="EuiSearchBar hint" height="140" width="768" -->
 
 ## Guidelines
 

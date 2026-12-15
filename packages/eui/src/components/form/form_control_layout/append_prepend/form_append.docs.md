@@ -18,9 +18,13 @@ Set `label`, `iconLeft` and `iconRight`. `children` is added after them, for exa
 
 Simple string content is wrapped in `EuiFormPrepend` or `EuiFormAppend` automatically. Use the components directly to add icons, interactions or other content.
 
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--with-icons-and-badge" label="EuiFormAppend with icons and a badge" height="68" -->
+
 ### Interactive content
 
 Set `element="button"` and `onClick` to render a button. Setting `onClick` alone also renders one.
+
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--as-button" label="EuiFormAppend as a button" height="68" -->
 
 ### Tooltips and popovers
 
@@ -35,9 +39,13 @@ Non-interactive content becomes a `<label>` linked to the control when the contr
 
 With both `prepend` and `append`, set `inputId=""` on one to unlink it. Then only the other one is linked as a label.
 
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--unlinked-label" label="EuiFormAppend unlinked label" height="68" -->
+
 ### Custom label
 
 To use content as the label of a control, set `id` on it and pass the same value as `aria-labelledby` to the control.
+
+<!-- eui-story id="forms-euiform-euiformcontrollayout-subcomponents-euiformappend--custom-label" label="EuiFormAppend custom label" height="68" -->
 
 ## Guidelines
 

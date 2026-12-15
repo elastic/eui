@@ -224,3 +224,40 @@ export const Nesting: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const Transparent: Story = {
+  args: {
+    color: 'transparent',
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Padding: Story = {
+  args: {
+    paddingSize: 'l',
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithShadow: Story = {
+  args: {
+    hasBorder: false,
+    hasShadow: true,
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColorAndCorners: Story = {
+  args: {
+    color: 'subdued',
+    borderRadius: 'none',
+    children: 'Panel content',
+  },
+  argTypes: {
+    borderRadius: { control: 'select', options: ['none', 'm'] },
+  },
+  parameters: { vrt: { skip: true } },
+};

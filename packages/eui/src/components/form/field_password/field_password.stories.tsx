@@ -15,6 +15,7 @@ import {
 } from '../../../../.storybook/utils';
 import { EuiFieldPassword, EuiFieldPasswordProps } from './field_password';
 import { EuiFormAppend, EuiFormPrepend } from '../form_control_layout';
+import { EuiFormRow } from '../form_row';
 
 const meta: Meta<EuiFieldPasswordProps> = {
   title: 'Forms/EuiFieldPassword',
@@ -80,6 +81,26 @@ export const Basic: Story = {
       isInvalid={isInvalid}
       placeholder="Password"
       type={type}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithFormRow: Story = {
+  render: (_args: EuiFieldPasswordProps) => (
+    <EuiFormRow label="Password" helpText="Use at least 12 characters.">
+      <EuiFieldPassword type="dual" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: (_args: EuiFieldPasswordProps) => (
+    <EuiFieldPassword
+      aria-label="Password"
+      prepend="Password"
+      append={<EuiFormAppend label="min. 12 characters" />}
     />
   ),
   parameters: { vrt: { skip: true } },

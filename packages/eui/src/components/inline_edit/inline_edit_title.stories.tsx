@@ -86,3 +86,32 @@ export const Validation: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithPlaceholder: Story = {
+  render: (_args: EuiInlineEditTitleProps) => (
+    <EuiInlineEditTitle
+      defaultValue=""
+      heading="h3"
+      inputAriaLabel="Edit page title"
+      placeholder="Set a page title"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomModes: Story = {
+  render: (_args: EuiInlineEditTitleProps) => (
+    <EuiInlineEditTitle
+      defaultValue="Hello World!"
+      editModeProps={{
+        formRowProps: { helpText: 'Press Enter to save.' },
+        inputProps: { maxLength: 40 },
+        saveButtonProps: { color: 'success' },
+      }}
+      heading="h3"
+      inputAriaLabel="Edit title inline"
+      readModeProps={{ color: 'primary' }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

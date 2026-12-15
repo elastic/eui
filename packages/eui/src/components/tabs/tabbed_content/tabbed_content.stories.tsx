@@ -25,6 +25,8 @@ import {
   EuiTabbedContentTab,
 } from './tabbed_content';
 import { EuiButton } from '../../button';
+import { EuiIcon } from '../../icon';
+import { EuiNotificationBadge } from '../../badge';
 import { SIZES } from '../tabs';
 
 const tabs = [
@@ -160,5 +162,63 @@ export const Basic: Story = {
       ]}
     />
   ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TabOptions: Story = {
+  render: (_args: EuiTabbedContentProps) => (
+    <EuiTabbedContent
+      tabs={[
+        {
+          id: 'cobalt',
+          name: 'Cobalt',
+          prepend: <EuiIcon type="tag" aria-hidden="true" />,
+          content: (
+            <>
+              <EuiSpacer />
+              <EuiText>Cobalt content</EuiText>
+            </>
+          ),
+        },
+        {
+          id: 'dextrose',
+          name: 'Dextrose',
+          append: <EuiNotificationBadge>3</EuiNotificationBadge>,
+          content: (
+            <>
+              <EuiSpacer />
+              <EuiText>Dextrose content</EuiText>
+            </>
+          ),
+        },
+        {
+          id: 'hydrogen',
+          name: 'Hydrogen',
+          disabled: true,
+          content: <EuiText>Hydrogen content</EuiText>,
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InitialSelectedTab: Story = {
+  render: (_args: EuiTabbedContentProps) => {
+    const tabs = [
+      {
+        id: 'cobalt',
+        name: 'Cobalt',
+        content: <EuiText>Cobalt content</EuiText>,
+      },
+      {
+        id: 'dextrose',
+        name: 'Dextrose',
+        content: <EuiText>Dextrose content</EuiText>,
+      },
+    ];
+
+    return <EuiTabbedContent initialSelectedTab={tabs[1]} tabs={tabs} />;
+  },
   parameters: { vrt: { skip: true } },
 };

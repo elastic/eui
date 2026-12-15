@@ -28,6 +28,8 @@ When the labels of the individual radios don't describe the group on their own, 
 
 Use `compressed` to tighten the spacing between rows. `disabled` applies to all radios. Set it on an option to disable one.
 
+<!-- eui-story id="forms-euiradiogroup--with-disabled-option" label="EuiRadioGroup with a disabled option" height="132" -->
+
 ## Guidelines
 
 ### Labels

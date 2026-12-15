@@ -102,3 +102,24 @@ export const Basic: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithDisabledOption: Story = {
+  render: function Render(_args: EuiRadioGroupProps) {
+    const [idSelected, setIdSelected] = useState('logs');
+
+    return (
+      <EuiRadioGroup
+        idSelected={idSelected}
+        legend={{ children: 'Data to ship' }}
+        name="data-type-disabled-option"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'logs', label: 'Logs' },
+          { id: 'metrics', label: 'Metrics' },
+          { id: 'traces', label: 'Traces', disabled: true },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

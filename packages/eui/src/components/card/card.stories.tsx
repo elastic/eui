@@ -14,7 +14,7 @@ import { BACKGROUND_COLORS } from '../../global_styling';
 import { EuiIcon } from '../icon';
 
 import { EuiCard, EuiCardProps } from './card';
-import { EuiButtonEmpty } from '../button';
+import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiFlexGrid, EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiText } from '../text';
 
@@ -243,5 +243,67 @@ export const WithChildren: Story = {
       </EuiFlexGroup>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Clickable: Story = {
+  args: { isDisabled: false },
+  argTypes: { isDisabled: { control: 'boolean' } },
+  render: ({ isDisabled }: EuiCardProps) => (
+    <EuiCard
+      description="Opens the Elastic website."
+      href="https://www.elastic.co"
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+      isDisabled={isDisabled}
+      target="_blank"
+      title="Elastic"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithFooter: Story = {
+  render: () => (
+    <EuiCard
+      description="Example of a card's description. Stick to one or two sentences."
+      footer={
+        <EuiButton aria-label="Go to Elastic" size="s">
+          Go for it
+        </EuiButton>
+      }
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+      title="Elastic"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithBetaBadge: Story = {
+  render: () => (
+    <EuiCard
+      betaBadgeProps={{
+        label: 'Beta',
+        tooltipContent:
+          'This module is not GA. Please help us by reporting any bugs.',
+      }}
+      description="Example of a card's description. Stick to one or two sentences."
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+      onClick={() => {}}
+      title="Elastic"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Horizontal: Story = {
+  render: () => (
+    <EuiCard
+      description="Example of a card's description. Stick to one or two sentences."
+      icon={<EuiIcon size="xxl" type="logoElastic" aria-hidden={true} />}
+      layout="horizontal"
+      onClick={() => {}}
+      title="Elastic"
+    />
+  ),
   parameters: { vrt: { skip: true } },
 };

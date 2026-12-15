@@ -30,6 +30,8 @@ The grid is responsive by default and stacks items vertically on smaller screens
 
 `alignItems` aligns the items vertically. Unlike `EuiFlexGroup`, the grid does not support `justifyContent`, as columns are always evenly distributed.
 
+<!-- eui-story id="layout-euiflexgrid--align" label="EuiFlexGrid align" height="108" width="768" controls="alignItems" -->
+
 #### Gutter sizing
 
 `gutterSize` sets the spacing between the child `EuiFlexItem` elements. The default is `l`. The grid accepts `none`, `s`, `m`, `l` and `xl`.
@@ -37,6 +39,8 @@ The grid is responsive by default and stacks items vertically on smaller screens
 #### Changing direction
 
 `direction="column"` re-orients the items so they display top-down, then left to right. The default `row` displays them left to right, then top-down.
+
+<!-- eui-story id="layout-euiflexgrid--column-direction" label="EuiFlexGrid direction" height="84" width="768" controls="direction" -->
 
 ### Component type
 

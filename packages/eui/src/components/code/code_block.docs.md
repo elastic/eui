@@ -16,6 +16,8 @@ docs_path: code-block
 
 `EuiCodeBlock` creates multi-line code blocks with configurable `fontSize` and `paddingSize`. Use `transparentBackground` with `paddingSize="none"` for a block without its own surface. For short snippets inside text, use [code](/docs/components/code/).
 
+<!-- eui-story id="editors-syntax-euicodeblock--transparent-background" label="EuiCodeBlock transparent background" height="76" -->
+
 ## Usage
 
 ### Syntax highlighting
@@ -40,9 +42,13 @@ For long content, set `overflowHeight`. The block scrolls if the text exceeds th
 
 In places like [flyouts](/docs/components/flyout/), use `overflowHeight="100%"` to stretch the code block to fill the space. Make sure its parent container is also `height: 100%`.
 
+<!-- eui-story id="editors-syntax-euicodeblock--fill-vertical-space" label="EuiCodeBlock fill vertical space" height="228" -->
+
 ### Wrapping
 
 By default, `whiteSpace` is `pre-wrap`, which makes the text wrap when needed. Set `whiteSpace="pre"` to keep all whitespace as is. The text then wraps only where the content has line breaks.
+
+<!-- eui-story id="editors-syntax-euicodeblock--wrapping" label="EuiCodeBlock wrapping" height="92" controls="whiteSpace" -->
 
 ### Line numbers
 
@@ -62,6 +68,8 @@ For large blocks of code, add `isVirtualized` to reduce the number of rendered r
 
 - `overflowHeight` is required.
 - `whiteSpace` is enforced as `pre` and cannot be set to `pre-wrap`.
+
+<!-- eui-story id="editors-syntax-euicodeblock--virtualized" label="EuiCodeBlock virtualized" height="228" -->
 
 ## Guidelines
 

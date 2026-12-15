@@ -20,17 +20,25 @@ docs_path: text-area
 
 Wrap the text area in [`EuiFormRow`](/docs/components/form-row/) to associate it with a label, help text and error text in an accessible way. `EuiFormRow` sets the `id` of its child to link it to the label and help text. With no visible label, set `aria-label`.
 
+<!-- eui-story id="forms-euitextarea--with-label" label="EuiTextArea label" height="218" -->
+
 ### Validation
 
 Use `isInvalid` for error styles. Use `isLoading` while validating.
+
+<!-- eui-story id="forms-euitextarea--invalid" label="EuiTextArea invalid" height="218" -->
 
 ### Clearing and icons
 
 Use `isClearable` to show a button that clears the text. Use `icon` for an icon inside the field.
 
+<!-- eui-story id="forms-euitextarea--clearable-with-icon" label="EuiTextArea clearable with icon" height="178" -->
+
 ### Layout
 
 `resize` sets the resize direction and defaults to `vertical`. Use `fullWidth` to fill the container and `compressed` for dense layouts.
+
+<!-- eui-story id="forms-euitextarea--full-width" label="EuiTextArea layout" height="178" controls="compressed,fullWidth" -->
 
 ## Guidelines
 

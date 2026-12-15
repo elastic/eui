@@ -134,3 +134,29 @@ export const Panelled: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const Sticky: Story = {
+  render: (_args: EuiPageSidebarProps) => (
+    <EuiPage style={{ minBlockSize: 600 }}>
+      <EuiPageSidebar sticky={{ offset: 0 }}>Sidebar content</EuiPageSidebar>
+      <EuiPageSection>
+        Scroll the page. The sidebar stays in view.
+      </EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MinWidth: Story = {
+  args: { minWidth: 300 },
+  argTypes: { minWidth: { control: 'number' } },
+  render: ({ minWidth }: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar minWidth={minWidth} paddingSize="m">
+        Sidebar content
+      </EuiPageSidebar>
+      <EuiPageSection>Page content</EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};

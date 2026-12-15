@@ -24,6 +24,8 @@ Use [`EuiFormRow`](/docs/components/form-row/) to associate the field with a lab
 
 With no visible label, set `aria-label` on the field.
 
+<!-- eui-story id="forms-euifieldnumber--with-form-row" label="EuiFieldNumber with form row" height="108" -->
+
 ### Native validation
 
 When you pass `min`, `max` or `step`, the field shows an invalid state if the user enters a number outside the min and max range, or a number that is not a multiple of `step`. Native error messages show as a browser tooltip on mouseover.
@@ -38,13 +40,19 @@ Use `isInvalid` for error styles. Use `isLoading` while validating.
 
 Use `prepend` and `append` for text or elements attached to the input. Use `icon` for an icon inside it.
 
+<!-- eui-story id="forms-euifieldnumber--attached-content" label="EuiFieldNumber attached content" height="68" -->
+
 ### Width and density
 
-Use `fullWidth` to fill the container and `compressed` for dense layouts.
+Use `fullWidth` to fill the container and `compressed` for dense layouts. Change the `compressed` control in the first example to compare densities.
+
+<!-- eui-story id="forms-euifieldnumber--full-width" label="EuiFieldNumber full width" height="68" -->
 
 ### Inside a delimited layout
 
-`controlOnly` removes the layout wrapper and ignores `icon`, `prepend` and `append`.
+`controlOnly` removes the layout wrapper and ignores `icon`, `prepend` and `append`. Use it for the controls of `EuiFormControlLayoutDelimited`, which provides the layout.
+
+<!-- eui-story id="forms-euifieldnumber--inside-delimited-layout" label="EuiFieldNumber delimited layout" height="68" -->
 
 ## Guidelines
 

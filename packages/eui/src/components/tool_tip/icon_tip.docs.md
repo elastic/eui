@@ -16,6 +16,8 @@ docs_path: icon-tip
 
 `EuiIconTip` accepts all the same props as `EuiToolTip`. For convenience, you can also set the optional icon `size`, `type` and `color`, and pass `iconProps` to the icon. Set `aria-label` to describe the icon, since it has no visible text.
 
+<!-- eui-story id="display-euiicontip--with-custom-icon" label="EuiIconTip custom icon" height="24" -->
+
 ### Aligning with text
 
 Pass a position utility class, such as `eui-alignTop`, through `iconProps` to shift the icon for better alignment with text. The example below shows both.

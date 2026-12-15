@@ -173,3 +173,37 @@ export const WithPopover: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+const animalBreadcrumbs: EuiBreadcrumbProps[] = [
+  { text: 'Animals', href: '#' },
+  { text: 'Chordates', href: '#' },
+  { text: 'Reptiles', href: '#' },
+  { text: 'Snakes', href: '#' },
+  { text: 'Boas', href: '#' },
+  { text: 'Boa constrictor' },
+];
+
+export const MaxItems: Story = {
+  args: { max: 3 },
+  argTypes: {
+    max: { control: 'number' },
+  },
+  render: ({ max }: EuiBreadcrumbsProps) => (
+    <EuiBreadcrumbs
+      aria-label="Breadcrumbs with a limit"
+      breadcrumbs={animalBreadcrumbs}
+      max={max}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Responsive: Story = {
+  render: (_args: EuiBreadcrumbsProps) => (
+    <EuiBreadcrumbs
+      aria-label="Responsive breadcrumbs"
+      breadcrumbs={animalBreadcrumbs}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

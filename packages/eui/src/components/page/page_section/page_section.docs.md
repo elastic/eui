@@ -16,9 +16,15 @@ docs_path: page-section
 
 `grow` makes the section fill the height of its container when the parent is a flex group. It is `false` by default, so leave it off for content you don't want to stretch. Use `restrictWidth` to limit the width.
 
+<!-- eui-story id="layout-euipage-euipagesection--grow" label="EuiPageSection grow" height="268" -->
+
+<!-- eui-story id="layout-euipage-euipagesection--restrict-width" label="EuiPageSection restrictWidth" height="124" -->
+
 ### Alignment
 
 `alignment` positions the content: `top`, `center` or `horizontalCenter`.
+
+<!-- eui-story id="layout-euipage-euipagesection--alignment" label="EuiPageSection alignment" height="188" controls="alignment" -->
 
 ### Dividers
 

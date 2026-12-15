@@ -16,6 +16,8 @@ docs_path: stat
 
 Change the color of the `title` with `titleColor`. By default it uses the `default` color. For proper color contrast, only a limited set of EUI colors is offered: `default`, `subdued`, `primary`, `success`, `warning`, `danger` and `accent`. Any other value is set as a raw CSS color, so check its contrast yourself.
 
+<!-- eui-story id="display-euistat--title-color" label="EuiStat title color" height="84" controls="titleColor" -->
+
 ### Text alignment
 
 By default, the text is left aligned. Use `textAlign` to align it to the `center` or `right`.

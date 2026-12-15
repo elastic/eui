@@ -40,6 +40,8 @@ Control it with `valueOfSelected` and `onChange`.
 
 `placeholder` accepts a string or a node, so it can match your `inputDisplay`. It shows only when `valueOfSelected` is empty.
 
+<!-- eui-story id="forms-euisuperselect--with-placeholder" label="EuiSuperSelect placeholder" height="320" -->
+
 ### States
 
 It takes the same props as `EuiSelect`, such as `disabled`, `isLoading`, `isInvalid` and `compressed`. `fullWidth` fills the parent.
@@ -47,6 +49,8 @@ It takes the same props as `EuiSelect`, such as `disabled`, `isLoading`, `isInva
 ### Adding content
 
 Use `prepend` and `append` to add text or elements before or after the select.
+
+<!-- eui-story id="forms-euisuperselect--with-prepend-and-append" label="EuiSuperSelect prepend and append" height="320" -->
 
 ### Long text
 

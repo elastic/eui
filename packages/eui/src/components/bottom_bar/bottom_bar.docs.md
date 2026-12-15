@@ -20,6 +20,8 @@ docs_path: bottom-bar
 
 Like many other wrapper components, `EuiBottomBar` accepts a `paddingSize` prop. It can be set to `s`, `m` (default), `l` or `none`.
 
+<!-- eui-story id="layout-euibottombar--padding" label="EuiBottomBar padding" height="100" width="768" controls="paddingSize" -->
+
 ### Positions
 
 Bottom bars default to a fixed position, in a portal at the bottom of the browser window. Use `position` to change this:
@@ -39,6 +41,8 @@ You can also apply a different set of positioning locations by adjusting the `to
 `affordForDisplacement` (default `true`) determines whether the component makes room for itself by adding bottom padding, equal to its own height, to the document `<body>` element. This keeps the bar from covering content.
 
 Setting it to `false` can be useful to minimize scrollbar visibility, but the bottom bar will then overlap body content.
+
+<!-- eui-story id="layout-euibottombar--displacement" label="EuiBottomBar without displacement" height="63" width="768" controls="affordForDisplacement" -->
 
 ### Relative positioning
 

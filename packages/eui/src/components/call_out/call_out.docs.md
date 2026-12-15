@@ -40,6 +40,8 @@ Use `title` and `text` for content. `children` is supported for backwards compat
 
 Use a custom `iconType` only if it adds context. Make sure it fits the callout's `color`.
 
+<!-- eui-story id="display-euicallout--custom-icon" label="EuiCallOut with custom icon" height="110" -->
+
 ### Actions
 
 Use `actionProps` to add up to two actions to a callout. The `primary` action renders as an `EuiButton` and the `secondary` action renders as an `EuiButtonEmpty`. Color and size are automatically matched to the callout and can't be customized.
@@ -61,6 +63,8 @@ If the callout has a permanent spot in the UI but needs to be less obstructive, 
 ### Screen reader announcements
 
 Set `announceOnMount` to announce the callout's content to screen readers when it first appears. The title and content are announced through an `aria-live` region. The announcement is cleared after 2 seconds to prevent duplicate DOM content, but screen readers keep reading the message after it is cleared.
+
+<!-- eui-story id="display-euicallout--announce-on-mount" label="EuiCallOut announced on mount" height="68" -->
 
 Generally you won't need this prop when a callout is rendered on initial page load, because screen readers encounter the content during normal page navigation. Use `announceOnMount` when the callout appears as the result of a user action or contains information that needs immediate attention.
 

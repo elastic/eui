@@ -8,21 +8,21 @@ docs_path: empty-prompt
 
 `EuiEmptyPrompt` builds an empty state. Use it to replace a whole page or part of a product that has no content. It also covers loading and error states.
 
-<!-- eui-story id="display-euiemptyprompt--basic" label="EuiEmptyPrompt" height="360" controls="color,layout" -->
+<!-- eui-story id="display-euiemptyprompt--basic" label="EuiEmptyPrompt" height="360" width="768" controls="color,layout" -->
 
 ## Types
 
-`EuiEmptyPrompt` is more than an empty page placeholder. These are the most common empty states, with the goal of each and the recommended page template usage.
+`EuiEmptyPrompt` is more than an empty page placeholder. Pick a type to see the most common empty states. Each one has a goal for the user and a recommended action.
 
-| Type | When | Goal | Action |
-| --- | --- | --- | --- |
-| First time use | The user opens a feature for the first time. | Help users understand how to start using the product. | Actions specific to first use, for example "Add cases", "Create job" or "Add workpad". |
-| No privileges | The user has no privileges to access a feature. | Help users understand why they have no privileges and what to do to get access. | Request permission. |
-| No results | No results matched the search. | Help users understand why the search matched nothing and what to do to get better results. | Refresh, try again, reformat the data or another action specific to the error. |
-| Error loading data | An error happened when loading the data. | Help users understand why they face an error and what they can do to solve it. | Not specified. |
-| Error pages (4xx and 5xx) | Client and server errors, the 4xx and 5xx status code classes. | Help users understand there is a client or server error. | Go home or go back. |
-| License upgrade | The license does not include the feature. | Help users understand they do not have the required license and what to do to upgrade. | Start a trial or upgrade the license. |
-| Loading | The page or content is loading. | Help users understand that the data is loading. | Not specified. |
+<!-- eui-story id="display-euiemptyprompt--empty-states" snippet_id="display-euiemptyprompt--basic" label="EuiEmptyPrompt types" height="360" controls="type" -->
+
+- **First time use**: help users start using the product. Offer the actions specific to first use, such as "Add cases" or "Create job".
+- **No privileges**: explain why users have no access and what to do to get it. Offer a way to request permission.
+- **No results**: explain why the search matched nothing and how to get better results. Offer to refresh, try again or reformat the data.
+- **Error loading data**: explain why the data did not load and what users can do about it. No action is specified.
+- **Error pages (4xx and 5xx)**: explain that a client or server error happened. Offer to go home or go back.
+- **License upgrade**: explain that the license does not include the feature and how to upgrade. Offer to start a trial or upgrade.
+- **Loading**: show that the data is loading. No action is specified.
 
 For no data use cases, consider an [EuiCard](/docs/components/card/). In Kibana, pass a no data configuration to your `KibanaPageTemplate` to show a UI that guides users to add data.
 
@@ -36,29 +36,45 @@ No single piece of content is required, but each prompt should have at least a `
 
 Remove parts of the prompt to simplify it. Pass an array to `actions` for several. List primary actions first, then secondary actions as `EuiButtonEmpty`.
 
+<!-- eui-story id="display-euiemptyprompt--multiple-actions" label="EuiEmptyPrompt actions" height="224" -->
+
 ### Icons and illustrations
 
 Use `iconType`, or `icon` for a custom icon, illustration or loading component.
+
+<!-- eui-story id="display-euiemptyprompt--with-illustration" label="EuiEmptyPrompt illustration" height="281" -->
 
 ### Title sizes and icon colors
 
 Change `titleSize` to any of the [EuiTitle sizes](/docs/components/title/) and `iconColor` to adjust the look. When you use an application or solution logo as the `iconType`, reset it to its multi-tone colors with `iconColor="default"`.
 
+<!-- eui-story id="display-euiemptyprompt--title-and-icon-style" label="EuiEmptyPrompt title and icon" height="156" controls="titleSize" -->
+
 ### Panel options
 
 The empty prompt is wrapped in [EuiPanel](/docs/components/panel/), which is `transparent` by default. `color`, `hasBorder` and `paddingSize` are passed to the panel. Changing `color` also tries to adjust the `iconColor` and the `footer` color. See [Panel color](#panel-color) for when to use which color.
+
+<!-- eui-story id="display-euiemptyprompt--panel-options" label="EuiEmptyPrompt panel" height="100" controls="color,hasBorder,paddingSize" -->
 
 ### Loading and error prompts
 
 An empty prompt can show loading and error states with the same patterns.
 
-For a loading state, pass a loading component such as [EuiLoadingLogo](/docs/components/loading-logo/), instead of an `iconType`. For an error state, set `color="danger"`.
+For a loading state, pass a loading component such as [EuiLoadingLogo](/docs/components/loading-logo/), instead of an `iconType`.
+
+<!-- eui-story id="display-euiemptyprompt--loading" label="EuiEmptyPrompt loading" height="160" -->
+
+For an error state, set `color="danger"`.
+
+<!-- eui-story id="display-euiemptyprompt--error-state" label="EuiEmptyPrompt error" height="188" -->
 
 ### Layout
 
 `layout` is `vertical` (default) or `horizontal`. Empty states should be short and to the point, so `vertical` is enough most of the time. It center aligns all the content, and that alignment only works with small content.
 
 Use `horizontal` for long body text with several calls to action. It works best with a larger graphic, such as an illustration, as the `icon`. For consistency, provide the illustration with `EuiImage` and `size="fullWidth"`.
+
+<!-- eui-story id="display-euiemptyprompt--horizontal" label="EuiEmptyPrompt horizontal" height="519" width="768" -->
 
 ### Using in a page template
 

@@ -8,7 +8,7 @@ docs_path: form-label
 
 `EuiFormLabel` renders a form label. In most cases, use the `label` prop of `EuiFormRow` instead, which links the label to the control.
 
-<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--playground" label="EuiFormLabel" height="45" controls="isDisabled,isInvalid" -->
+<!-- eui-story id="forms-euiform-euiformrow-subcomponents-euiformlabel--playground" label="EuiFormLabel" height="45" controls="isDisabled,isFocused,isInvalid" -->
 
 ## Usage
 

@@ -36,6 +36,10 @@ If you pass both `sections` and `children`, `children` are ignored, because it i
 
 `EuiHeaderLinks` is responsive. At the breakpoints in `popoverBreakpoints` (by default `xs` and `s`) it turns the inline list into a popover list opened by an `EuiHeaderSectionItemButton`. Pass your own array of breakpoint names to change them.
 
+Use `popoverBreakpoints="all"` to always show the popover, as in the example.
+
+<!-- eui-story id="layout-euiheader-euiheader--links-in-popover" label="EuiHeaderLinks in a popover" height="220" width="768" -->
+
 ### Fixed header
 
 Most apps need a header that does not scroll away with the page. Set `position="fixed"`. Multiple fixed headers stack under each other automatically, with no manual positioning.

@@ -61,3 +61,31 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const LimitedLineLength: Story = {
+  args: { grow: false },
+  argTypes: {
+    grow: { control: 'boolean' },
+  },
+  render: ({ grow }: EuiTextProps) => (
+    <EuiText grow={grow}>
+      <p>
+        With grow set to false, the whole block gets a maximum width. Long
+        paragraphs then wrap at a comfortable line length instead of stretching
+        across the full width of the container, which makes them easier to read.
+      </p>
+    </EuiText>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithColor: Story = {
+  render: (_args: EuiTextProps) => (
+    <EuiText color="success">
+      <p>
+        All the text in the block is colored, including a <a href="#">link</a>.
+      </p>
+    </EuiText>
+  ),
+  parameters: { vrt: { skip: true } },
+};

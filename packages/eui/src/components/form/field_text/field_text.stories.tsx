@@ -13,6 +13,8 @@ import {
   moveStorybookControlsToCategory,
 } from '../../../../.storybook/utils';
 
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiFormRow } from '../form_row';
 import { EuiFieldText, EuiFieldTextProps } from './field_text';
 
 const meta: Meta<EuiFieldTextProps> = {
@@ -101,4 +103,73 @@ export const AutoFill: Story = {
   args: {
     name: 'autofill-test',
   },
+};
+
+export const WithFormRow: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      label="Version"
+      helpText="Use the major.minor format. You can use wildcards * to span over multiple versions."
+    >
+      <EuiFieldText name="version" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Invalid: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      label="Version"
+      isInvalid
+      error="Use the major.minor format, for example 8.15."
+    >
+      <EuiFieldText isInvalid name="version" defaultValue="8" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFieldText
+      aria-label="Website"
+      append=".com"
+      icon="globe"
+      prepend="https://"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: { 'aria-label': 'Full width field', fullWidth: true },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ReadOnlyAndDisabled: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFlexGroup gutterSize="s" responsive={false}>
+      <EuiFlexItem>
+        <EuiFieldText
+          aria-label="Read only"
+          defaultValue="Read only"
+          readOnly
+        />
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiFieldText aria-label="Disabled" defaultValue="Disabled" disabled />
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPlaceholder: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow label="Phone number">
+      <EuiFieldText placeholder="+33600000000" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
 };

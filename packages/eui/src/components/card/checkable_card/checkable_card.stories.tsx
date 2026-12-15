@@ -193,3 +193,53 @@ export const WithNestedRadioGroup: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Checkbox: Story = {
+  render: function Render(_args: EuiCheckableCardProps) {
+    const [checked, setChecked] = useState(false);
+    const id = useGeneratedHtmlId({ prefix: 'checkableCard' });
+
+    return (
+      <EuiCheckableCard
+        checkableType="checkbox"
+        checked={checked}
+        id={id}
+        label="Send me product updates"
+        onChange={(event) => setChecked(event.target.checked)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RadioGroup: Story = {
+  render: function Render(_args: EuiCheckableCardProps) {
+    const [selected, setSelected] = useState('basic');
+    const name = useGeneratedHtmlId({ prefix: 'radioGroup' });
+    const basicId = useGeneratedHtmlId({ prefix: 'checkableCard' });
+    const proId = useGeneratedHtmlId({ prefix: 'checkableCard' });
+
+    return (
+      <EuiFormFieldset legend={{ children: 'Plan' }}>
+        <EuiCheckableCard
+          checked={selected === 'basic'}
+          id={basicId}
+          label="Basic"
+          name={name}
+          onChange={() => setSelected('basic')}
+          value="basic"
+        />
+        <EuiSpacer size="m" />
+        <EuiCheckableCard
+          checked={selected === 'pro'}
+          id={proId}
+          label="Pro"
+          name={name}
+          onChange={() => setSelected('pro')}
+          value="pro"
+        />
+      </EuiFormFieldset>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

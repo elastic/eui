@@ -18,7 +18,10 @@ const listItems = Array.from({ length: 3 }, () => ({
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import {
   EuiDescriptionListProps,
+  ALIGNMENTS,
   CHILD_TYPES,
+  COLUMN_GUTTER_SIZES,
+  ROW_GUTTER_SIZES,
   TEXT_STYLES,
 } from './description_list_types';
 import { EuiDescriptionList } from './description_list';
@@ -121,6 +124,58 @@ export const Basic: Story = {
       ]}
       textStyle={textStyle}
       type={type}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColumnWidths: Story = {
+  render: (_args: EuiDescriptionListProps) => (
+    <EuiDescriptionList
+      columnWidths={[1, 3]}
+      listItems={[
+        { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
+        { title: 'Release date', description: '2002' },
+      ]}
+      type="column"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Spacing: Story = {
+  args: { columnGutterSize: 'm', rowGutterSize: 'm' },
+  argTypes: {
+    columnGutterSize: { control: 'select', options: COLUMN_GUTTER_SIZES },
+    rowGutterSize: { control: 'select', options: ROW_GUTTER_SIZES },
+  },
+  render: ({ columnGutterSize, rowGutterSize }: EuiDescriptionListProps) => (
+    <EuiDescriptionList
+      columnGutterSize={columnGutterSize}
+      listItems={[
+        { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
+        { title: 'Release date', description: '2002' },
+      ]}
+      rowGutterSize={rowGutterSize}
+      type="column"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Alignment: Story = {
+  args: { align: 'center' },
+  argTypes: {
+    align: { control: 'select', options: ALIGNMENTS },
+  },
+  render: ({ align }: EuiDescriptionListProps) => (
+    <EuiDescriptionList
+      align={align}
+      listItems={[
+        { title: 'Name', description: 'The Elder Scrolls: Morrowind' },
+        { title: 'Release date', description: '2002' },
+      ]}
+      type="column"
     />
   ),
   parameters: { vrt: { skip: true } },

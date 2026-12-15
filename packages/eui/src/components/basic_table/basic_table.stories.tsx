@@ -955,3 +955,190 @@ export const RowActions: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const ColumnDisplay: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers"
+      rowHeader="name"
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          requests: 12840,
+          updated: '2026-03-14T09:30:00Z',
+          healthy: true,
+        },
+        {
+          id: 2,
+          name: 'api-02',
+          requests: 9215,
+          updated: '2026-03-15T14:05:00Z',
+          healthy: false,
+        },
+        {
+          id: 3,
+          name: 'worker-01',
+          requests: 410,
+          updated: '2026-03-16T08:45:00Z',
+          healthy: true,
+        },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name' },
+        {
+          field: 'requests',
+          name: 'Requests',
+          dataType: 'number',
+          nameTooltip: { content: 'Requests in the last 24 hours' },
+        },
+        { field: 'updated', name: 'Updated', dataType: 'date' },
+        {
+          field: 'healthy',
+          name: 'Status',
+          render: (healthy: boolean) => (
+            <EuiHealth color={healthy ? 'success' : 'danger'}>
+              {healthy ? 'Healthy' : 'Unhealthy'}
+            </EuiHealth>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowSelection: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with row selection"
+      itemId="id"
+      rowHeader="name"
+      items={[
+        { id: 1, name: 'api-01', locked: false },
+        { id: 2, name: 'api-02', locked: true },
+        { id: 3, name: 'worker-01', locked: false },
+      ]}
+      columns={[{ field: 'name', name: 'Name' }]}
+      selection={{
+        initialSelected: [{ id: 1, name: 'api-01', locked: false }],
+        onSelectionChange: () => {},
+        selectable: (server: { locked: boolean }) => !server.locked,
+        selectableMessage: (selectable: boolean) =>
+          selectable ? '' : 'This server is locked',
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MarkedRows: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users with marked rows"
+      rowHeader="firstName"
+      items={[
+        { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+        { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+        { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+      ]}
+      rowProps={(user: { online: boolean }) => ({
+        className: user.online ? 'euiTableRow--marked' : '',
+      })}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TableLayout: Story = {
+  args: { tableLayout: 'auto' },
+  argTypes: { tableLayout: { control: 'select', options: ['fixed', 'auto'] } },
+  render: ({ tableLayout }: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with different alignment"
+      rowHeader="name"
+      tableLayout={tableLayout}
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          description:
+            'Handles all public API traffic for the production environment.',
+        },
+        { id: 2, name: 'worker-01', description: 'Runs background jobs.' },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name', valign: 'middle', width: '120px' },
+        {
+          field: 'description',
+          name: 'Description',
+          truncateText: true,
+          align: 'right',
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AlwaysResponsive: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users in the mobile layout"
+      responsiveBreakpoint
+      rowHeader="firstName"
+      items={[
+        { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+        { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        {
+          field: 'lastName',
+          name: 'Last name',
+          mobileOptions: { header: false },
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InlineScrolling: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with inline scrolling"
+      rowHeader="name"
+      scrollableInline
+      stickyScrollbar
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          region: 'eu-west-1',
+          owner: 'Platform team',
+          description:
+            'Handles all public API traffic for the production environment.',
+        },
+        {
+          id: 2,
+          name: 'worker-01',
+          region: 'us-east-1',
+          owner: 'Data team',
+          description: 'Runs background jobs and scheduled exports.',
+        },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name', width: '120px' },
+        { field: 'region', name: 'Region', width: '120px' },
+        { field: 'owner', name: 'Owner', width: '160px' },
+        { field: 'description', name: 'Description', minWidth: '420px' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};

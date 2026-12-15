@@ -26,6 +26,8 @@ The example below shows `flush="left"` under a panel title and `flush="right"` i
 
 Empty buttons support `m` (default), `s` and `xs`. Stick with the default size unless necessary, and do not mix button sizes within a group or row. See [Size](/docs/components/button/#size) for when to use `s` and `xs`.
 
+<!-- eui-story id="navigation-euibuttonempty--sizes" label="EuiButtonEmpty sizes" height="52" controls="size" -->
+
 ### Color and semantic
 
 Empty buttons use the same colors as other buttons. See [Color and semantic](/docs/components/button/#color-and-semantic) for what each color means and when to use it.
@@ -34,9 +36,13 @@ Empty buttons use the same colors as other buttons. See [Color and semantic](/do
 
 Set `isLoading` while the action runs. It swaps an existing icon for a spinner, or adds one, and disables the button. See [Loading](/docs/components/button/#loading).
 
+<!-- eui-story id="navigation-euibuttonempty--loading" label="EuiButtonEmpty loading" height="68" controls="isLoading" -->
+
 ### Disabled and focusable
 
 By default, `isDisabled` or `disabled` renders the native `disabled` attribute, which makes the button unfocusable. Use `hasAriaDisabled` only when the button must stay focusable. It is experimental, and it changes how CSS selectors (`[aria-disabled="true"]` instead of `:disabled`) and test matchers (`toBeEuiDisabled()` and similar) work. See [Disabled and focusable](/docs/components/button/#disabled-and-focusable) for the details and code.
+
+<!-- eui-story id="navigation-euibuttonempty--disabled" label="EuiButtonEmpty disabled" height="68" controls="isDisabled,hasAriaDisabled" -->
 
 ## Guidelines
 
@@ -49,6 +55,8 @@ EUI provides properties to manage color, size, and state to cover various use ca
 ### Toggle buttons
 
 If only the visual appearance changes between on and off, use the `isSelected` prop. See [Toggle button](/docs/components/button/#toggle-button).
+
+<!-- eui-story id="navigation-euibuttonempty--selected" label="EuiButtonEmpty selected" height="68" controls="isSelected" -->
 
 :::{accessibility}
 Do not add `aria-pressed` or `isSelected` if the readable text changes.

@@ -57,12 +57,13 @@ const StatefulCheckbox = ({ checked, onChange, ...rest }: EuiCheckboxProps) => {
 };
 
 export const Basic: Story = {
-  args: { disabled: false, label: 'Send me product updates' },
+  args: { disabled: false, label: 'Send me product updates', readOnly: false },
   argTypes: {
     disabled: { control: 'boolean' },
     label: { control: 'text' },
+    readOnly: { control: 'boolean' },
   },
-  render: function Render({ disabled, label }: EuiCheckboxProps) {
+  render: function Render({ disabled, label, readOnly }: EuiCheckboxProps) {
     const [checked, setChecked] = useState(false);
 
     return (
@@ -72,6 +73,7 @@ export const Basic: Story = {
         id="basic-checkbox"
         label={label}
         onChange={(event) => setChecked(event.target.checked)}
+        readOnly={readOnly}
       />
     );
   },

@@ -28,6 +28,8 @@ When the individual labels of the checkboxes do not provide a sufficient descrip
 
 Use `compressed` to tighten the spacing between checkbox rows. `disabled` applies to all checkboxes. Set it on an option to disable only that one.
 
+<!-- eui-story id="forms-euicheckboxgroup--with-disabled-option" label="EuiCheckboxGroup disabled option" height="132" -->
+
 ## Guidelines
 
 ### Labels

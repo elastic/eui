@@ -157,3 +157,21 @@ export const StateLabel: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Compressed: Story = {
+  args: { compressed: true },
+  argTypes: { compressed: { control: 'boolean' } },
+  render: function Render({ compressed }: EuiSwitchProps) {
+    const [checked, setChecked] = useState(false);
+
+    return (
+      <EuiSwitch
+        checked={checked}
+        compressed={compressed}
+        label="Malware protection"
+        onChange={(event) => setChecked(event.target.checked)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

@@ -499,3 +499,415 @@ export const MenuWithPaginationAndMaximize: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const PaddingSize: Story = {
+  args: { paddingSize: 'l' },
+  argTypes: {
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
+  },
+  render: function Render({ paddingSize }: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'paddingFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            onClose={() => setIsOpen(false)}
+            paddingSize={paddingSize}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+            <EuiFlyoutFooter>
+              <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+            </EuiFlyoutFooter>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCallOutBanner: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'bannerFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout aria-labelledby={titleId} onClose={() => setIsOpen(false)}>
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody
+              banner={
+                <EuiCallOut
+                  announceOnMount={false}
+                  size="s"
+                  text="This flyout shows unsaved changes."
+                  title="Heads up"
+                />
+              }
+            >
+              Flyout body
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithoutOwnFocus: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'noFocusFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            onClose={() => setIsOpen(false)}
+            ownFocus={false}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>The page stays visible and clickable.</EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MaxWidth: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'maxWidthFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            maxWidth={480}
+            onClose={() => setIsOpen(false)}
+            size="l"
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>The flyout stops growing at 480px.</EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Push: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-label="Push flyout"
+            onClose={() => setIsOpen(false)}
+            pushMinBreakpoint="xs"
+            type="push"
+          >
+            <EuiFlyoutBody>The page content moves aside.</EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ContainerPositioning: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [containerEl, setContainerEl] = useState<HTMLElement | null>(null);
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'containerFlyoutTitle' });
+
+    return (
+      <main ref={setContainerEl} style={{ border: '1px dashed currentColor' }}>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            container={containerEl}
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              The flyout stays inside the container.
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </main>
+    );
+  },
+  parameters: {
+    vrt: { skip: true },
+    codeSnippet: {
+      snippet: `const [containerEl, setContainerEl] = useState<HTMLElement | null>(null);
+
+<main ref={setContainerEl}>
+  {isFlyoutVisible && (
+    <EuiFlyout container={containerEl} onClose={closeFlyout}>
+      <EuiFlyoutBody>The flyout stays inside the container.</EuiFlyoutBody>
+    </EuiFlyout>
+  )}
+</main>`,
+    },
+  },
+};
+
+export const MenuActions: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'actionsFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            flyoutMenuProps={{
+              leadingActions: [
+                {
+                  'aria-label': 'Share',
+                  iconType: 'share',
+                  toolTipContent: 'Share',
+                },
+              ],
+              trailingActions: [
+                {
+                  'aria-label': 'Settings',
+                  iconType: 'gear',
+                  toolTipContent: 'Settings',
+                },
+                {
+                  'aria-label': 'Delete',
+                  hasAriaDisabled: true,
+                  iconType: 'trash',
+                  isDisabled: true,
+                  toolTipContent: 'You need permission to delete',
+                },
+              ],
+            }}
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MenuDisplayMode: Story = {
+  args: { flyoutMenuDisplayMode: 'always' },
+  argTypes: {
+    flyoutMenuDisplayMode: {
+      control: 'select',
+      options: FLYOUT_MENU_DISPLAY_MODES,
+    },
+  },
+  render: function Render({ flyoutMenuDisplayMode }: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'displayModeFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            flyoutMenuDisplayMode={flyoutMenuDisplayMode}
+            onClose={() => setIsOpen(false)}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SessionIcon: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isFirstOpen, setIsFirstOpen] = useState(false);
+    const [isSecondOpen, setIsSecondOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsFirstOpen(true)}>Show session</EuiButton>
+        {isFirstOpen && (
+          <EuiFlyout
+            aria-label="Alert overview"
+            flyoutMenuProps={{ title: 'Alert overview', iconType: 'bell' }}
+            onClose={() => setIsFirstOpen(false)}
+            session="start"
+          >
+            <EuiFlyoutBody>
+              <EuiButton onClick={() => setIsSecondOpen(true)}>
+                Open another session
+              </EuiButton>
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+        {isSecondOpen && (
+          <EuiFlyout
+            aria-label="Rule details"
+            flyoutMenuProps={{ title: 'Rule details', iconType: 'gear' }}
+            onClose={() => setIsSecondOpen(false)}
+            session="start"
+          >
+            <EuiFlyoutBody>
+              Use Back or the history menu to return to the first session.
+            </EuiFlyoutBody>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ChildBackground: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isMainOpen, setIsMainOpen] = useState(false);
+    const [isChildOpen, setIsChildOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'childBgFlyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsMainOpen(true)}>Show session</EuiButton>
+        {isMainOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            onClose={() => setIsMainOpen(false)}
+            session="start"
+            size="m"
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Alert overview</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              <EuiButton onClick={() => setIsChildOpen(true)}>
+                Show details
+              </EuiButton>
+            </EuiFlyoutBody>
+            {isChildOpen && (
+              <EuiFlyout
+                aria-label="Alert details"
+                flyoutMenuProps={{ title: 'Alert details' }}
+                hasChildBackground
+                onClose={() => setIsChildOpen(false)}
+                size="s"
+              >
+                <EuiFlyoutBody>Details of the alert</EuiFlyoutBody>
+              </EuiFlyout>
+            )}
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ResizableSession: Story = {
+  render: function Render(_args: EuiFlyoutProps) {
+    const [isMainOpen, setIsMainOpen] = useState(false);
+    const [isChildOpen, setIsChildOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'resizableSessionTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsMainOpen(true)}>Show session</EuiButton>
+        {isMainOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            maxWidth={800}
+            minWidth={300}
+            onClose={() => setIsMainOpen(false)}
+            resizable
+            session="start"
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Alert overview</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>
+              <EuiButton onClick={() => setIsChildOpen(true)}>
+                Show details
+              </EuiButton>
+            </EuiFlyoutBody>
+            {isChildOpen && (
+              <EuiFlyout
+                aria-label="Alert details"
+                flyoutMenuProps={{ title: 'Alert details' }}
+                minWidth={250}
+                onClose={() => setIsChildOpen(false)}
+                resizable
+                size="s"
+              >
+                <EuiFlyoutBody>Details of the alert</EuiFlyoutBody>
+              </EuiFlyout>
+            )}
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

@@ -26,13 +26,19 @@ Configure the color with `color` and the related `fill` prop. When `color` is a 
 
 The named colors are `default`, `hollow`, `primary`, `accent`, `neutral`, `success`, `warning`, `risk` and `danger`. You can also pass a custom color as a hex, rgb(a) or hsv value. `fill` has no effect on custom colors.
 
+<!-- eui-story id="display-euibadge-euibadge--colors" label="Colors" height="72" -->
+
 ### Disabled state
 
 `isDisabled` overrides `color`. Regardless of the assigned color, all badges use the same disabled styles.
 
+<!-- eui-story id="display-euibadge-euibadge--disabled" label="Disabled" height="48" -->
+
 ### Badge with icon
 
 Use `iconType` to add an icon. `iconSide` sets the side, `left` (default) or `right`. A badge can also have only an icon.
+
+<!-- eui-story id="display-euibadge-euibadge--with-icon" label="With icon" height="48" -->
 
 ### Badge with onClick events
 
@@ -50,11 +56,15 @@ The example below has both handlers.
 
 Pass `href` to render the badge as an anchor. The anchor supports `target`, `iconType` with `iconOnClick`, and `isDisabled`.
 
+<!-- eui-story id="display-euibadge-euibadge--with-href" label="With href" height="48" -->
+
 ### Badge groups and truncation
 
 Badges, like buttons, are always a single line of text. The text does not wrap. It is truncated when the badge reaches the width of its parent.
 
 Because of this, badges set their inner text as the `title` attribute, so the browser shows the full text in a default tooltip.
+
+<!-- eui-story id="display-euibadge-euibadge--truncation" label="Truncation" height="64" -->
 
 Wrap multiple badges in `EuiBadgeGroup` for correct wrapping, truncation and spacing. See [badge group](/docs/components/badge-group/).
 
@@ -63,6 +73,8 @@ Wrap multiple badges in `EuiBadgeGroup` for correct wrapping, truncation and spa
 ### Badge for health status
 
 Badges can work as health status indicators where many statuses repeat, for example in tables. Use `success` for healthy, `warning` for warning, `danger` for critical and `default` for unknown.
+
+<!-- eui-story id="display-euibadge-euibadge--health-status" label="Health status" height="48" -->
 
 ### Grouping
 

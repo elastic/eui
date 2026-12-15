@@ -30,9 +30,13 @@ docs_path: page-sidebar
 
 `sticky` adds `position: sticky`, so the sidebar stays in view and scrolls on its own when the page is long. Pass `{ offset }` with the total height of any fixed elements, like fixed headers, so the sidebar sits below them. Without an `offset`, the sidebar uses the fixed headers offset set by `EuiHeader`.
 
+<!-- eui-story id="layout-euipage-euipagesidebar--sticky" label="EuiPageSidebar sticky" width="768" height="240" -->
+
 ### Width
 
 `minWidth` keeps the sidebar from shrinking and defaults to `248`. Take `paddingSize` into account when you set it. `responsive` lists the breakpoints where `minWidth` becomes 100%. It defaults to `['xs', 's']`.
+
+<!-- eui-story id="layout-euipage-euipagesidebar--min-width" label="EuiPageSidebar width" width="768" height="64" controls="minWidth" -->
 
 ## Guidelines
 

@@ -20,6 +20,8 @@ Panels default to a flat bordered look: `hasBorder` is `true` and `hasShadow` is
 
 `color="transparent"` gives a quick empty box that only adds padding on all sides.
 
+<!-- eui-story id="layout-euipanel--transparent" label="Transparent panel" height="76" -->
+
 ### Split
 
 To join one outer panel with several inner panels in a column or row, use [Split panel](/docs/components/split-panel/).
@@ -30,9 +32,13 @@ To join one outer panel with several inner panels in a column or row, use [Split
 
 The most basic use is to add padding around your content. The preferred `paddingSize` options are `none`, `s`, `m` (default) and `l`.
 
+<!-- eui-story id="layout-euipanel--padding" label="Panel padding" height="92" controls="paddingSize" -->
+
 ### Shadow and border
 
 `hasBorder` and `hasShadow` only apply to `color="plain"` or `"transparent"`. `hasShadow` only applies when `color="plain"` and `hasBorder={false}`. Be careful not to use too many [nested panels](#nesting-panels) with these settings.
+
+<!-- eui-story id="layout-euipanel--with-shadow" label="Panel with shadow" height="76" controls="hasBorder,hasShadow" -->
 
 :::{warning} Allowed combinations depend on the theme
 Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current theme. For instance, only plain or transparent panels can have a border or a shadow, and the default theme doesn't allow `hasBorder` together with `hasShadow`. In high contrast mode, shadows are off.
@@ -41,6 +47,8 @@ Which mix of `color`, `hasBorder` and `hasShadow` works depends on the current t
 ### Colors and corners
 
 Use `color` to add background shading to a panel, which helps show the container in context. Use color sparingly. Set `borderRadius="none"` to remove the rounded corners, depending on where you place the panel.
+
+<!-- eui-story id="layout-euipanel--color-and-corners" label="Panel color and corners" height="76" controls="color,borderRadius" -->
 
 ### Growing height
 

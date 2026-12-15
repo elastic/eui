@@ -22,6 +22,8 @@ Pass `quantity` to show a count next to the label.
 
 Pass `icon` to show a color or label indicator, or an avatar. It accepts any node, but `EuiIcon` or `EuiAvatar` is preferred.
 
+<!-- eui-story id="navigation-euifacetbutton--with-icon" label="EuiFacetButton with an icon" height="60" -->
+
 ### Selection
 
 Set `isSelected` to indicate the current selection.

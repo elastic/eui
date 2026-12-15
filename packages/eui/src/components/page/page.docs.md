@@ -32,6 +32,8 @@ These pages describe the individual components. For full page layouts, use [`Eui
 
 `EuiPage` automatically grows to fill the height of a flex container. Set `grow={false}` to stop that.
 
+<!-- eui-story id="layout-euipage-euipage--no-grow" label="EuiPage height" height="268" width="768" controls="grow" -->
+
 ### Direction
 
 Set the flex `direction`. Use `column` when the page has no sidebar.
@@ -39,6 +41,8 @@ Set the flex `direction`. Use `column` when the page has no sidebar.
 ### Width
 
 `restrictWidth` sets a max width and centers the page when it reaches that value. `true` uses `1200px`.
+
+<!-- eui-story id="layout-euipage-euipage--restricted-width" label="EuiPage width" height="92" width="768" -->
 
 ### Children
 

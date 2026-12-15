@@ -24,6 +24,8 @@ Set `isDropdown` on `EuiFormControlLayout` to indicate a dropdown toggle that ac
 
 The button takes `compressed`, `isDisabled` and `isInvalid` from the layout unless you set them on the button. Set `clear` on the layout to add a clear button.
 
+<!-- eui-story id="forms-euiform-euiformcontrolbutton--with-clear-button" label="EuiFormControlButton clear button" height="68" -->
+
 ### Content
 
 It takes the base [`EuiButtonEmpty`](/docs/components/button-empty/) props plus input props. Use `value` and `placeholder` to provide content like an input. Add `iconType` for an icon. Pass additional content, such as a badge, as `children`.

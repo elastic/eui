@@ -83,6 +83,8 @@ Use `display` to change the visual style of a selection group:
 
 Use the `options` array when buttons need radio or checkbox semantics. Set `type="single"` (default) for radio-like single selection, or `type="multi"` for multi-selection.
 
+<!-- eui-story id="navigation-euibuttongroup--options" label="EuiButtonGroup options" height="60" -->
+
 :::{accessibility}
 For groups to be read as groups with a title, the `legend` prop is required. It is for accessibility only, so it is visibly hidden.
 :::
@@ -91,11 +93,15 @@ For groups to be read as groups with a title, the `legend` prop is required. It 
 
 Use `isIconOnly` when displaying a group of icon-only options.
 
+<!-- eui-story id="navigation-euibuttongroup--options-icon-only" label="EuiButtonGroup icon only" height="60" -->
+
 ### Button group tooltips
 
 By default, a button in the group shows the browser's tooltip with its `label` text. Customize it, or unset it with an empty string, using `title` in the option.
 
 To show an `EuiToolTip` around a button instead, set `toolTipContent` on the option. Use `toolTipProps` to customize the tooltip placement, title and any other prop that [EuiToolTip](/docs/components/tooltip/) accepts.
+
+<!-- eui-story id="navigation-euibuttongroup--options-with-tooltips" label="EuiButtonGroup tooltips" height="100" -->
 
 :::{note} Beta feature: Showing tooltips on disabled **EuiButtonGroup**
 If you need disabled buttons to show tooltips, add the `hasAriaDisabled` prop to switch from native to custom disabled behavior, which preserves focusability. Read more about [custom disabled behavior](/docs/components/button/#disabled-and-focusable).

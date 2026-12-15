@@ -33,6 +33,7 @@ const meta: Meta<EuiFormLabelProps> = {
   },
   argTypes: {
     isDisabled: { control: 'boolean' },
+    isFocused: { control: 'boolean' },
     isInvalid: { control: 'boolean' },
   },
 };

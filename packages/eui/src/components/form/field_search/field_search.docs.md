@@ -40,17 +40,25 @@ The example below shows both modes. Toggle `incremental` to compare them.
 
 `isClearable` is `true` by default. The clear button shows only when the field has a value and is not `readOnly` or `disabled`. Set `isClearable={false}` to hide it.
 
+<!-- eui-story id="forms-euifieldsearch--not-clearable" label="EuiFieldSearch not clearable" height="68" controls="isClearable" -->
+
 ### Loading
 
 Use `isLoading` while searching.
+
+<!-- eui-story id="forms-euifieldsearch--loading" label="EuiFieldSearch loading" height="68" controls="isLoading" -->
 
 ### Attached content
 
 Use `prepend` and `append` for elements attached to the input.
 
+<!-- eui-story id="forms-euifieldsearch--with-attached-content" label="EuiFieldSearch attached content" height="68" -->
+
 ### Width and density
 
 Use `fullWidth` to fill the container and `compressed` for dense layouts. Use `fullWidth` for isolated search bars, for example next to a search button.
+
+<!-- eui-story id="forms-euifieldsearch--full-width-compressed" label="EuiFieldSearch width and density" height="60" controls="compressed,fullWidth" -->
 
 ## Guidelines
 

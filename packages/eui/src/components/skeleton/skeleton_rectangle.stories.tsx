@@ -29,6 +29,11 @@ const meta: Meta<EuiSkeletonRectangleProps> = {
     ariaLiveProps: {},
     ariaWrapperProps: {},
   },
+  argTypes: {
+    borderRadius: { control: 'select', options: ['s', 'm', 'none'] },
+    height: { control: 'text' },
+    width: { control: 'text' },
+  },
 };
 hideStorybookControls(meta, ['aria-label']);
 

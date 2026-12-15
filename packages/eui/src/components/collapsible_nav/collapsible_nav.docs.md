@@ -38,11 +38,15 @@ Docking is not possible on small screens because it would leave less room for th
 
 When docked, the `button` is hidden. Set `showButtonIfDocked` to keep it. To remember the docked state between visits, store it in your app, for example in `localStorage`.
 
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--docked" label="EuiCollapsibleNav docked" height="68" controls="isDocked,showButtonIfDocked" -->
+
 ### Group headings
 
 Use `title` and `iconType` for a group heading. The icon only shows with a `title`. Use `iconSize` and `titleSize` to size them.
 
 Use `background` to shade a group. `dark` sets a dark theme for the group.
+
+<!-- eui-story id="navigation-euicollapsiblenav-euicollapsiblenav--group-headings" label="EuiCollapsibleNavGroup headings" height="197" -->
 
 ### Collapsible groups
 

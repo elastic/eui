@@ -151,3 +151,27 @@ export const TypeToConfirm: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const WithoutBody: Story = {
+  render: function Render(_args: EuiConfirmModalProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Remove</EuiButton>
+        {isOpen && (
+          <EuiConfirmModal
+            aria-labelledby="withoutBodyTitleId"
+            cancelButtonText="Cancel"
+            confirmButtonText="Remove"
+            onCancel={() => setIsOpen(false)}
+            onConfirm={() => setIsOpen(false)}
+            title="Remove index pattern?"
+            titleProps={{ id: 'withoutBodyTitleId' }}
+          />
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

@@ -13,6 +13,7 @@ import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { euiPaletteColorBlind, useColorPickerState } from '../../services';
 import { EuiButton } from '../button';
 import { EuiFormRow } from '../form';
+import { EuiPopover } from '../popover';
 import { EuiColorPicker, EuiColorPickerProps } from './color_picker';
 import { EuiColorPickerSwatch } from './color_picker_swatch';
 
@@ -268,6 +269,138 @@ export const Modes: Story = {
           />
         </EuiFormRow>
       </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Inline: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <EuiColorPicker
+        aria-label="Pick a color"
+        color={color}
+        display="inline"
+        isInvalid={!!errors}
+        onChange={setColor}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithAlpha: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <EuiFormRow
+        label="Pick a color with optional opacity"
+        isInvalid={!!errors}
+        error={errors}
+      >
+        <EuiColorPicker
+          color={color}
+          isInvalid={!!errors}
+          onChange={setColor}
+          showAlpha
+          swatches={[
+            '#54B399',
+            '#6092C0',
+            '#D36086',
+            '#9170B8',
+            '#CA8EAE',
+            '#54B39940',
+            '#6092C040',
+            '#D3608640',
+            '#9170B840',
+            '#CA8EAE40',
+          ]}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomSwatches: Story = {
+  render: function Render() {
+    const [color, setColor, errors] = useColorPickerState();
+
+    return (
+      <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+        <EuiColorPicker
+          color={color}
+          isInvalid={!!errors}
+          onChange={setColor}
+          swatches={['#333', '#666', '#999', '#CCC']}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InPopover: Story = {
+  render: function Render() {
+    const [color, setColor] = useColorPickerState('#FFF');
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        aria-label="Color picker in a popover"
+        button={
+          <EuiButton
+            iconSide="right"
+            iconType="chevronSingleDown"
+            onClick={() => setIsPopoverOpen((isOpen) => !isOpen)}
+          >
+            Open popover
+          </EuiButton>
+        }
+        closePopover={() => setIsPopoverOpen(false)}
+        isOpen={isPopoverOpen}
+      >
+        <div style={{ width: 300 }}>
+          <EuiFormRow label="Color picker">
+            <EuiColorPicker color={color} onChange={setColor} />
+          </EuiFormRow>
+        </div>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FormControlProps: Story = {
+  args: { compressed: false, disabled: false, isClearable: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    disabled,
+    isClearable,
+  }: EuiColorPickerProps) {
+    const [color, setColor, errors] = useColorPickerState('#D36086');
+
+    return (
+      <EuiFormRow label="Pick a color" isInvalid={!!errors} error={errors}>
+        <EuiColorPicker
+          append="Brand"
+          color={color}
+          compressed={compressed}
+          disabled={disabled}
+          isClearable={isClearable}
+          isInvalid={!!errors}
+          onChange={setColor}
+          prepend="Primary"
+        />
+      </EuiFormRow>
     );
   },
   parameters: { vrt: { skip: true } },

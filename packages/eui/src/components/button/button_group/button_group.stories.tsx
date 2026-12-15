@@ -324,3 +324,78 @@ export const Compressed: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const Options: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', label: 'List' },
+          { id: 'grid', label: 'Grid' },
+          { id: 'table', label: 'Table' },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionsIconOnly: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        isIconOnly
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', iconType: 'listBullet', label: 'List' },
+          { id: 'grid', iconType: 'grid', label: 'Grid' },
+          { id: 'table', iconType: 'table', label: 'Table' },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionsWithTooltips: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        isIconOnly
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          {
+            id: 'list',
+            iconType: 'listBullet',
+            label: 'List',
+            toolTipContent: 'Show as a list',
+          },
+          {
+            id: 'grid',
+            iconType: 'grid',
+            label: 'Grid',
+            toolTipContent: 'Show as a grid',
+            toolTipProps: { position: 'bottom' },
+          },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

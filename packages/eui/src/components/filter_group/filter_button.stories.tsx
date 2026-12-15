@@ -212,3 +212,60 @@ export const LongList: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const FilterCounts: Story = {
+  args: { hasActiveFilters: true, numActiveFilters: 3, numFilters: 12 },
+  argTypes: {
+    hasActiveFilters: { control: 'boolean' },
+    numActiveFilters: { control: 'number' },
+    numFilters: { control: 'number' },
+  },
+  render: ({
+    hasActiveFilters,
+    numActiveFilters,
+    numFilters,
+  }: EuiFilterButtonProps) => (
+    <EuiFilterGroup>
+      <EuiFilterButton
+        hasActiveFilters={hasActiveFilters}
+        iconType="chevronSingleDown"
+        numActiveFilters={numActiveFilters}
+        numFilters={numFilters}
+      >
+        Status
+      </EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Grouped: Story = {
+  render: function Render(_args: EuiFilterButtonProps) {
+    return (
+      <EuiFilterGroup>
+        <EuiFilterButton isToggle isSelected withNext>
+          Open
+        </EuiFilterButton>
+        <EuiFilterButton isToggle>Closed</EuiFilterButton>
+        <EuiFilterButton isToggle>Archived</EuiFilterButton>
+      </EuiFilterGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const NotGrowing: Story = {
+  args: { grow: false },
+  argTypes: {
+    grow: { control: 'boolean' },
+  },
+  render: ({ grow }: EuiFilterButtonProps) => (
+    <EuiFilterGroup fullWidth>
+      <EuiFilterButton grow={grow} isToggle>
+        Open
+      </EuiFilterButton>
+      <EuiFilterButton isToggle>Closed</EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

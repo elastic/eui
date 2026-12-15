@@ -59,6 +59,8 @@ Icon-only custom drag handles require an accessible label. Add `aria-label="Drag
 
 `EuiDraggable` can contain interactive elements such as buttons and form fields. These require `customDragHandle` and `hasInteractiveChildren` on `EuiDraggable`. They keep drag functionality and accessibility, and still allow click, keypress and other events on the interactive children.
 
+<!-- eui-story id="display-euidragdropcontext--interactive-elements" label="EuiDraggable with interactive elements" height="208" width="768" -->
+
 ### Move between lists
 
 By default, all `EuiDroppable` elements are of the same type. They accept `EuiDraggable` items from the other droppables in the same `EuiDragDropContext`. Use `euiDragDropMove` in `onDragEnd` to move an item to another area.
@@ -69,6 +71,8 @@ By default, all `EuiDroppable` elements are of the same type. They accept `EuiDr
 
 Set `type` on `EuiDroppable` so it only accepts `EuiDraggable` items from droppables of the same type. While an item is moving or focused, the compatible droppables change visually to show they can accept it.
 
+<!-- eui-story id="display-euidragdropcontext--droppable-types" label="EuiDroppable types" height="364" width="768" -->
+
 ### Copyable items
 
 Set `cloneDraggables` on the parent `EuiDroppable` when its items are static or can be used in many places. The droppable becomes disabled and stops accepting new items, to avoid mixed content intentions.
@@ -77,11 +81,15 @@ Use `euiDragDropCopy` to copy an item to another area. The value you use as `dra
 
 Use `isRemovable` on the cloned items to show the visual changes for drop-to-remove interactions. This API is likely to change.
 
+<!-- eui-story id="display-euidragdropcontext--copyable-items" label="Copyable items" height="172" width="768" -->
+
 ### Items in flyouts, modals and popovers
 
 `EuiDraggable` uses fixed positioning to render and animate the dragged item. This does not work as expected inside containers that have their own [stacking context](https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_positioned_layout/Understanding_z-index/Stacking_context).
 
 To make dragging work inside `EuiFlyout`, `EuiModal` or `EuiPopover`, set `usePortal` on `EuiDraggable`. The dragged item then renders in a portal appended to the document body (or wherever `EuiPortal` is configured to insert by default).
+
+<!-- eui-story id="display-euidragdropcontext--items-in-flyout" label="EuiDraggable in a flyout" height="320" -->
 
 :::{warning} Style inheritance
 With `usePortal`, styles scoped to a parent component do not apply to the item while it is dragged. The portal changes the position in the DOM and its relation to ancestor elements. Apply styles from within the `EuiDraggable` scope, without parent selectors.

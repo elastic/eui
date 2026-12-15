@@ -95,3 +95,35 @@ export const Searching: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const NotClearable: Story = {
+  args: { defaultValue: 'Widget 22A', isClearable: false },
+  argTypes: { isClearable: { control: 'boolean' } },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: { isLoading: true, defaultValue: 'Widget 22A' },
+  argTypes: { isLoading: { control: 'boolean' } },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithAttachedContent: Story = {
+  render: () => (
+    <EuiFieldSearch
+      append="Last 7 days"
+      placeholder="Search widgets"
+      prepend="Widgets"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidthCompressed: Story = {
+  args: { compressed: true, fullWidth: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};

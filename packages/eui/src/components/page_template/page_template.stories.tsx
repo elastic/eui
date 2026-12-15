@@ -233,3 +233,22 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const BottomBorder: Story = {
+  args: { bottomBorder: 'extended' },
+  argTypes: {
+    bottomBorder: { control: 'select', options: [true, false, 'extended'] },
+  },
+  render: ({ bottomBorder }: EuiPageTemplateProps) => (
+    <EuiPageTemplate bottomBorder={bottomBorder}>
+      <EuiPageTemplate.Header
+        pageTitle="Page title"
+        description="Header description."
+      />
+      <EuiPageTemplate.Section>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};

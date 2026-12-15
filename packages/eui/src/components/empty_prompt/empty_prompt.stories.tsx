@@ -15,6 +15,7 @@ import { EuiTitle } from '../title';
 import { EuiLink } from '../link';
 import { EuiImage } from '../image';
 import { EuiPageTemplate } from '../page_template';
+import { EuiLoadingChart, EuiLoadingLogo } from '../loading';
 
 import { EuiEmptyPrompt, EuiEmptyPromptProps } from './empty_prompt';
 
@@ -170,6 +171,200 @@ export const Basic: Story = {
       layout={layout}
       title={<h2>Start adding cases</h2>}
     />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MultipleActions: Story = {
+  args: {
+    title: <h2>Create your first case</h2>,
+    actions: [
+      <EuiButton color="primary" fill>
+        Add a case
+      </EuiButton>,
+      <EuiButtonEmpty color="primary">Import cases</EuiButtonEmpty>,
+    ],
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIllustration: Story = {
+  args: {
+    title: <h2>No visualizations yet</h2>,
+    icon: <EuiImage size="m" src={illustration} alt="" />,
+    body: <p>Create a visualization to share charts with your team.</p>,
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TitleAndIconStyle: Story = {
+  args: {
+    title: <h2>Elasticsearch</h2>,
+    titleSize: 's',
+    iconType: 'logoElasticsearch',
+    iconColor: 'default',
+  },
+  argTypes: {
+    titleSize: {
+      control: 'select',
+      options: ['xxxs', 'xxs', 'xs', 's', 'm', 'l'],
+    },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PanelOptions: Story = {
+  args: {
+    title: <h2>No results found</h2>,
+    body: <p>Try changing your filter settings.</p>,
+    color: 'subdued',
+    hasBorder: true,
+    paddingSize: 's',
+  },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['transparent', 'plain', 'subdued', 'danger'],
+    },
+    hasBorder: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: {
+    title: <h2>Loading cases</h2>,
+    icon: <EuiLoadingLogo logo="logoSecurity" size="xl" />,
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ErrorState: Story = {
+  args: {
+    title: <h2>Unable to load cases</h2>,
+    iconType: 'warning',
+    color: 'danger',
+    body: <p>There was an error loading the cases. Contact your admin.</p>,
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Horizontal: Story = {
+  args: {
+    title: <h2>Create your first visualization</h2>,
+    layout: 'horizontal',
+    icon: <EuiImage size="fullWidth" src={illustration} alt="" />,
+    body: (
+      <>
+        <p>
+          There are no visualizations to display. This tool allows you to create
+          a wide range of charts, graphs, maps, and other graphics.
+        </p>
+        <p>
+          The visualizations you create can be easily shared with your peers.
+        </p>
+      </>
+    ),
+    actions: (
+      <EuiButton color="primary" fill>
+        Create visualization
+      </EuiButton>
+    ),
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+const EMPTY_STATES = {
+  firstTimeUse: {
+    iconType: 'logoSecurity',
+    title: <h2>Start adding cases</h2>,
+    body: <p>Add a new case or change your filter settings.</p>,
+    actions: (
+      <EuiButton color="primary" fill>
+        Add a case
+      </EuiButton>
+    ),
+  },
+  noPrivileges: {
+    iconType: 'lock',
+    title: <h2>Contact your administrator for access</h2>,
+    body: (
+      <p>
+        To view cases in this space, you need additional privileges. For more
+        information, contact your administrator.
+      </p>
+    ),
+    actions: (
+      <EuiButton color="primary" fill>
+        Request access
+      </EuiButton>
+    ),
+  },
+  noResults: {
+    iconType: 'search',
+    title: <h2>No results match your search criteria</h2>,
+    body: <p>Try a different search or adjust your filters.</p>,
+    actions: <EuiButton color="primary">Clear filters</EuiButton>,
+  },
+  errorLoadingData: {
+    color: 'danger',
+    iconType: 'warning',
+    title: <h2>Unable to load cases</h2>,
+    body: (
+      <p>
+        There was an error retrieving the cases. Contact your administrator for
+        help.
+      </p>
+    ),
+  },
+  errorPage: {
+    color: 'subdued',
+    iconType: 'warning',
+    title: <h2>Page not found</h2>,
+    body: <p>The page you are looking for does not exist or was moved.</p>,
+    actions: [
+      <EuiButton color="primary" fill key="home">
+        Go home
+      </EuiButton>,
+      <EuiButtonEmpty key="back">Go back</EuiButtonEmpty>,
+    ],
+  },
+  licenseUpgrade: {
+    iconType: 'logoSecurity',
+    title: <h2>Upgrade your license</h2>,
+    body: <p>Your license does not include this feature.</p>,
+    actions: [
+      <EuiButton color="primary" fill key="upgrade">
+        Upgrade license
+      </EuiButton>,
+      <EuiButtonEmpty key="trial">Start a trial</EuiButtonEmpty>,
+    ],
+  },
+  loading: {
+    icon: <EuiLoadingChart size="xl" />,
+    title: <h2>Loading cases</h2>,
+  },
+} satisfies Record<string, EuiEmptyPromptProps>;
+
+type EmptyStateArgs = EuiEmptyPromptProps & {
+  type: keyof typeof EMPTY_STATES;
+};
+
+export const EmptyStates: StoryObj<EmptyStateArgs> = {
+  args: { type: 'firstTimeUse' },
+  argTypes: {
+    type: {
+      control: 'select',
+      options: Object.keys(EMPTY_STATES),
+      description: 'The kind of empty state to show.',
+    },
+  },
+  render: ({ type }: EmptyStateArgs) => (
+    <EuiEmptyPrompt {...EMPTY_STATES[type]} />
   ),
   parameters: { vrt: { skip: true } },
 };

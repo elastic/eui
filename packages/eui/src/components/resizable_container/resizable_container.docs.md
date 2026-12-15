@@ -34,9 +34,13 @@ Use `accountForScrollbars` on `EuiResizableButton` when the handle overlaps a sc
 
 The default props clear most of the panel styles. Add them back with `color`, `hasShadow`, `borderRadius` and `paddingSize`. Use `wrapperPadding` to add padding to the wrapping `div`, so the scroll stays inside the panel. You can also put an `EuiPanel` inside a panel. It does not stretch and scrolls within the resizable panel.
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--styled-panels" label="Styled panels" height="228" -->
+
 ### Horizontal resizing with controlled widths
 
 Sometimes you need to control panel sizes from outside, for example to store them in `localStorage` or to switch between predefined layouts. Pass `size` to each panel and update it from `onPanelWidthChange` on the container. The callback receives an object of panel ids and sizes in percent, so give each panel an `id`.
+
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--controlled-widths" label="Controlled widths" height="276" -->
 
 :::{warning} Required properties
 Either `initialSize` or `size` must be specified. Use `size` when a parent component controls sizing updates.
@@ -46,9 +50,13 @@ Either `initialSize` or `size` must be specified. Use `size` when a parent compo
 
 Set `direction="vertical"` on `EuiResizableContainer` to stack the panels and resize them vertically.
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--vertical" label="Vertical resizing" height="328" -->
+
 ### Resizable container callbacks
 
 Use `onResizeStart` and `onResizeEnd` to listen for when resizing starts and ends. `onResizeStart` receives a `trigger` of `'pointer'` or `'key'`, which tells you which user action started the resize.
+
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--resize-callbacks" label="Resize callbacks" height="466" -->
 
 ### Collapsible resizable panels
 
@@ -62,6 +70,8 @@ Set `mode="collapsible"` on a panel that may collapse, and `mode="main"` on the 
 
 Change `direction` at runtime to adapt the layout to the screen size. For example, use `useIsWithinBreakpoints(['xs', 's'])` to switch to `vertical` on small screens.
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--responsive-direction" label="Responsive direction" height="328" -->
+
 ### Collapsible panel options
 
 A panel with `mode="collapsible"` also accepts options for its toggle button as a second value:
@@ -74,23 +84,33 @@ mode={['collapsible', {
 }]}
 ```
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--collapse-button-options" label="Collapse button options" height="278" -->
+
 ### Collapsible panels with external control
 
 The child function of `EuiResizableContainer` receives `actions` as its third argument. Use them to access internal methods from a parent component, for example to collapse a panel from your own button.
 
 When you bypass the container logic, you can create states it would otherwise prevent. For example, you can collapse every panel. Your app then has to handle the empty state and keyboard navigation.
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--external-collapse-control" label="External collapse control" height="228" -->
+
 ### Custom collapse button
 
 Use `mode={['custom']}` to place your own toggle button inside a panel. A collapsed panel still shows the default button, so users can expand it again. For consistency, use the `transition*` icon types.
+
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--custom-collapse-button" label="Custom collapse button" height="228" -->
 
 ### Resizable button indicator
 
 `EuiResizableButton` shows a grab handle by default as a hint that users can resize. When resizing is nice to have rather than the focus, or the page has many other busy elements, set `indicator="border"`. It shows a subdued border that only gives a resize hint on hover or focus.
 
+<!-- eui-story id="layout-euiresizablecontainer-euiresizablecontainer--border-indicator" label="Border indicator" height="228" -->
+
 ### Custom resize logic
 
 To skip `EuiResizableContainer` completely, import the standalone `EuiResizableButton`. You then attach your own mouse, touch and keyboard events and logic to the button.
+
+<!-- eui-story id="layout-euiresizablecontainer-subcomponents-euiresizablebutton--custom-resize-logic" label="Custom resize logic" height="178" -->
 
 ## Guidelines
 

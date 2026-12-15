@@ -40,9 +40,13 @@ Pass empty strings as the `value` to let the inputs be blank. The handles then s
 
 Pass `showInput="inputWithPopover"` to show only the inputs. When the user interacts with them, a dropdown shows the slider.
 
+<!-- eui-story id="forms-euidualrange--input-with-dropdown" label="EuiDualRange input with dropdown" height="68" -->
+
 ### Tick marks
 
 `showTicks`, `tickInterval` and `ticks` work as in [`EuiRange`](/docs/components/range/#tick-marks).
+
+<!-- eui-story id="forms-euidualrange--tick-marks" label="EuiDualRange tick marks" height="68" -->
 
 :::{warning} Minimum of 5px width per tick allowed
 If the width per tick is 5px or less, the range errors. Test at multiple screen widths, or use `useIsWithinBreakpoints` to reduce the tick interval responsively.
@@ -52,9 +56,13 @@ If the width per tick is 5px or less, the range errors. Test at multiple screen 
 
 `levels` works as in [`EuiRange`](/docs/components/range/#levels). Set `aria-describedby` to the id of an `EuiFormHelpText` that explains them.
 
+<!-- eui-story id="forms-euidualrange--with-levels" label="EuiDualRange levels" height="68" -->
+
 ### Width and state
 
 Use `fullWidth` and `disabled` as needed.
+
+<!-- eui-story id="forms-euidualrange--full-width" label="EuiDualRange full width" height="68" -->
 
 ## Guidelines
 

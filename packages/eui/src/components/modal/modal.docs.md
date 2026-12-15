@@ -44,9 +44,13 @@ Use `role="alertdialog"` for modals that confirm destructive actions or need imm
 
 Use `initialFocus` to pick the element that receives focus first.
 
+<!-- eui-story id="layout-euimodal-euimodal--with-initial-focus" label="EuiModal initial focus" height="400" -->
+
 #### Manual return focus control
 
 Use `focusTrapProps.returnFocus` to customize where focus goes when the modal closes. Return `false` to prevent the default behavior, or `true` to use it.
+
+<!-- eui-story id="layout-euimodal-euimodal--with-return-focus" label="EuiModal return focus" height="400" -->
 
 ```tsx
 <EuiModal
@@ -78,9 +82,13 @@ Modals start with a minimum width of 400px, just enough to display form rows. Th
 
 If the modal does not grow wide enough for your contents, pass a specific `style.width`. Modals always shrink to fit the window width.
 
+<!-- eui-story id="layout-euimodal-euimodal--with-custom-width" label="EuiModal width" height="400" -->
+
 ### Closing
 
 Clicking the mask does not close the modal unless `outsideClickCloses` is set.
+
+<!-- eui-story id="layout-euimodal-euimodal--outside-click-closes" label="EuiModal outside click" height="400" -->
 
 ## Guidelines
 

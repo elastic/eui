@@ -8,7 +8,7 @@ docs_path: illustration
 
 `EuiIllustration` renders theme-adaptive SVGs. Each illustration asset ships a `light` and a `dark` variant, and the component inlines the one that matches the current color mode. Toggle the color mode to see it change.
 
-<!-- eui-story id="display-euiillustration--basic" label="EuiIllustration" height="268" -->
+<!-- eui-story id="display-euiillustration--playground" snippet_id="display-euiillustration--basic" label="EuiIllustration" height="268" controls="type" -->
 
 ## Usage
 
@@ -23,6 +23,8 @@ Only pass trusted, package-authored SVGs to `type`. The markup is inlined as-is.
 ### Width
 
 The SVG fills the width of its container. Set `fullWidth={false}` to keep its intrinsic width. To limit the size, constrain the container, for example with a `max-width`.
+
+<!-- eui-story id="display-euiillustration--constrained-width" label="EuiIllustration in a narrow container" height="268" width="768" -->
 
 ## Guidelines
 

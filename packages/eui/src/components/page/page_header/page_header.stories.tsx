@@ -12,6 +12,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import { EuiButton } from '../../button';
 import { EuiPageHeader, EuiPageHeaderProps } from '../page_header';
+import { EuiPageHeaderSection } from './page_header_section';
+import { EuiTitle } from '../../title';
 import { EuiIcon } from '../../icon';
 
 const meta: Meta<EuiPageHeaderProps> = {
@@ -162,6 +164,42 @@ export const Basic: Story = {
         <EuiButton>Do something</EuiButton>,
       ]}
     />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcon: Story = {
+  args: { alignItems: 'center' },
+  argTypes: {
+    alignItems: {
+      control: 'select',
+      options: ['center', 'bottom', 'top', 'stretch'],
+    },
+  },
+  render: ({ alignItems }: EuiPageHeaderProps) => (
+    <EuiPageHeader
+      alignItems={alignItems}
+      description="Describes the current page."
+      iconType="gear"
+      pageTitle="Page title"
+      rightSideItems={[<EuiButton fill>Add something</EuiButton>]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomSections: Story = {
+  render: (_args: EuiPageHeaderProps) => (
+    <EuiPageHeader>
+      <EuiPageHeaderSection>
+        <EuiTitle size="l">
+          <h1>Custom title</h1>
+        </EuiTitle>
+      </EuiPageHeaderSection>
+      <EuiPageHeaderSection>
+        <EuiButton fill>Add something</EuiButton>
+      </EuiPageHeaderSection>
+    </EuiPageHeader>
   ),
   parameters: { vrt: { skip: true } },
 };

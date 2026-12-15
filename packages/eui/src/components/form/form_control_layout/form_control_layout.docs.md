@@ -36,6 +36,8 @@ The example below shows the combinations: an icon, loading, clear, invalid, a co
 
 Use `prepend` and `append` for text or elements attached to the control. Use `EuiFormPrepend` and `EuiFormAppend` for interactive content or icons. Strings are wrapped for you. Set `inputId` on the layout, or on the prepend, to link the content as the label of the control. See [form append](/docs/components/form-append/).
 
+<!-- eui-story id="forms-euiform-euiformcontrollayout--with-prepend-and-append" label="EuiFormControlLayout prepend and append" height="68" -->
+
 ### Two controls
 
 To lay out two controls, use [form control layout delimited](/docs/components/form-control-layout-delimited/).

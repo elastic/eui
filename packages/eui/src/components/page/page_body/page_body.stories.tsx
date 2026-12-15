@@ -81,3 +81,14 @@ export const Basic: Story = {
   ),
   parameters: { vrt: { skip: true } },
 };
+
+export const RestrictedWidth: Story = {
+  render: (_args: EuiPageBodyProps) => (
+    <EuiPage>
+      <EuiPageBody panelled paddingSize="m" restrictWidth={400}>
+        Page content
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};

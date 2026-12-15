@@ -10,6 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFacetButton } from './facet_button';
+import { EuiAvatar } from '../avatar';
 import {
   EuiFacetGroup,
   EuiFacetGroupProps,
@@ -61,6 +62,32 @@ export const Basic: Story = {
         Simple, selected
       </EuiFacetButton>
       <EuiFacetButton quantity={60}>Another facet</EuiFacetButton>
+    </EuiFacetGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcons: Story = {
+  render: (_args: EuiFacetGroupProps) => (
+    <EuiFacetGroup style={{ maxWidth: 200 }}>
+      <EuiFacetButton
+        icon={<EuiAvatar name="Alice" size="s" type="space" />}
+        quantity={6}
+      >
+        Alice
+      </EuiFacetButton>
+      <EuiFacetButton
+        icon={<EuiAvatar name="Bob" size="s" type="space" />}
+        quantity={12}
+      >
+        Bob
+      </EuiFacetButton>
+      <EuiFacetButton
+        icon={<EuiAvatar name="Carol" size="s" type="space" />}
+        quantity={3}
+      >
+        Carol
+      </EuiFacetButton>
     </EuiFacetGroup>
   ),
   parameters: { vrt: { skip: true } },

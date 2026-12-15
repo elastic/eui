@@ -14,6 +14,7 @@ import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
+import { EuiFormRow } from '../form_row';
 
 import {
   EuiFilePicker,
@@ -160,6 +161,41 @@ export const SelectedFileList: Story = {
             <p>Add some files to see them listed here.</p>
           )}
         </EuiText>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithLabel: Story = {
+  render: (_args: EuiFilePickerProps) => (
+    <EuiFormRow label="Upload a report">
+      <EuiFilePicker initialPromptText="Select or drag and drop a file" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const KeepSelection: Story = {
+  render: function Render(_args: EuiFilePickerProps) {
+    const [files, setFiles] = useState<File[] | null>(null);
+    const [showPicker, setShowPicker] = useState(true);
+
+    return (
+      <>
+        <EuiButton size="s" onClick={() => setShowPicker(!showPicker)}>
+          {showPicker ? 'Hide' : 'Show'} picker
+        </EuiButton>
+        <EuiSpacer size="s" />
+        {showPicker && (
+          <EuiFilePicker
+            aria-label="Select a file"
+            files={files}
+            onChange={(fileList) =>
+              setFiles(fileList ? Array.from(fileList) : null)
+            }
+          />
+        )}
       </>
     );
   },

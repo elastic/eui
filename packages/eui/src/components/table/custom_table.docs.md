@@ -34,21 +34,31 @@ Custom tables must completely handle their own selection and filtering.
 
 For selection, use `EuiTableHeaderCellCheckbox` and `EuiTableRowCellCheckbox`, and set `hasSelection` and `isSelected` on `EuiTableRow`. Keep the selected rows in your own state.
 
+<!-- eui-story id="tabular-content-euitable-euitable--selection" label="EuiTable selection" height="184" width="768" -->
+
 ### Actions
 
 For row actions, set `hasActions` on the actions `EuiTableRowCell` and on `EuiTableRow`.
+
+<!-- eui-story id="tabular-content-euitable-euitable--row-actions" label="EuiTable actions" height="143" width="768" -->
 
 ### Pagination
 
 [`EuiTablePagination`](/docs/components/table-pagination/) is a separate component. Place it below the table and handle the page and page size in your own state.
 
+<!-- eui-story id="tabular-content-euitable-euitable--pagination" label="EuiTable pagination" height="314" width="768" -->
+
 ### Sticky headers (beta)
 
 Set `stickyHeader` to keep the table header fixed at the top of the viewport while users scroll through a long table. It keeps the column context visible and matches the scrolling of `EuiDataGrid`. Use it only where the table can grow longer than the viewport.
 
+<!-- eui-story id="tabular-content-euitable-euitable--sticky-header" label="EuiTable sticky header" height="240" width="768" controls="stickyHeader" -->
+
 ### Sticky horizontal scrollbar (beta)
 
 When a table is taller than the viewport, the horizontal scrollbar at the bottom is hard to reach. Set `stickyScrollbar` to show a scrollbar that sticks to the bottom of the viewport when needed. It requires `scrollableInline`, which lets the table grow wider than its container and scroll on overflow. Use `scrollableInline` only with `tableLayout="auto"`.
+
+<!-- eui-story id="tabular-content-euitable-euitable--sticky-scrollbar" label="EuiTable sticky scrollbar" height="260" width="768" controls="stickyScrollbar" -->
 
 ## Guidelines
 
@@ -62,9 +72,13 @@ To add mobile selection and filter toolbars, put them in `EuiTableHeaderMobile`.
 
 Use `mobileOptions.show: false` to hide a cell on mobile, or `mobileOptions.only: true` for a cell that shows only on mobile. For example, use a mobile-only cell for a label that the desktop header already provides.
 
+<!-- eui-story id="tabular-content-euitable-euitable--mobile-headers" label="EuiTable mobile headers" height="252" width="768" -->
+
 ### Mobile breakpoint
 
 Use `responsiveBreakpoint` on `EuiTable` to set when the table turns into cards. The default is `m`. Pass `false` to never collapse, or `true` to always use cards.
+
+<!-- eui-story id="tabular-content-euitable-euitable--responsive-breakpoint" label="EuiTable responsive breakpoint" height="204" width="768" controls="responsiveBreakpoint" -->
 
 ### Cell content
 
@@ -73,6 +87,8 @@ Cell content is wrapped in a text element by default (`textOnly`). Set `textOnly
 
 Set `truncateText` on a cell for single-line truncation. Use `truncateText={{ lines: n }}` for multi-line truncation.
 :::
+
+<!-- eui-story id="tabular-content-euitable-euitable--cell-content" label="EuiTable cell content" height="126" width="768" -->
 
 ### Accessibility
 

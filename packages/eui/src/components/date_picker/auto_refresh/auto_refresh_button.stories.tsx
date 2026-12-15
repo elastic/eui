@@ -91,6 +91,29 @@ const [refreshInterval, setRefreshInterval] = useState(3000);
   },
 };
 
+export const ButtonStyle: Story = {
+  args: { isPaused: false, size: 'm', color: 'primary' },
+  argTypes: {
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'warning', 'danger'],
+    },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ShortHand: Story = {
+  args: { isPaused: false, shortHand: true, refreshInterval: 30000 },
+  argTypes: { shortHand: { control: 'boolean' } },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Units: Story = {
+  args: { isPaused: false, refreshInterval: 90000 },
+  parameters: { vrt: { skip: true } },
+};
+
 const StatefulAutoRefreshButton = () => {
   const [isPaused, setIsPaused] = useState(true);
   const [refreshInterval, setRefreshInterval] = useState(3000);

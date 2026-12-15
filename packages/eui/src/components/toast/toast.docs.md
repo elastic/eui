@@ -31,6 +31,8 @@ Each `color` shows a specific type of toast and a matching icon by default.
 
 Each `color` renders a matching icon by default. Use `iconType` to override it. See [Icons should emphasize actions](#icons-should-emphasize-actions).
 
+<!-- eui-story id="display-euitoast--custom-icon" label="EuiToast with a custom icon" height="111" -->
+
 ### Actions
 
 `onClose` adds a dismiss button. `actionProps` adds a `primary` action and an optional `secondary` action. A `secondary` action on its own, without a `primary`, is not supported.
@@ -93,6 +95,8 @@ For a message about multiple objects, include the object count, but not the name
 Sometimes the content is too involved to fit in the small space of a toast. This is common for long error messages. Use the toast to give a summary and an action button that leads to the full message.
 
 For example, use "Your visualization has an error" with the text "The maximum bucket size of 200 was exceeded" and an action "See the full error". Do not put a callout with a long error trace inside the toast.
+
+<!-- eui-story id="display-euitoast--summary-with-action" label="EuiToast with a summary and an action" height="155" -->
 
 ## API
 

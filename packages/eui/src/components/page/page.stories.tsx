@@ -142,3 +142,29 @@ export const Configuration: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const NoGrow: Story = {
+  args: { grow: false },
+  argTypes: { grow: { control: 'boolean' } },
+  render: ({ grow }: EuiPageProps) => (
+    <EuiFlexGroup direction="column" style={{ blockSize: 240 }}>
+      <EuiPage grow={grow}>
+        <EuiPageBody panelled>
+          <EuiPageSection>Page content</EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RestrictedWidth: Story = {
+  render: () => (
+    <EuiPage restrictWidth={400}>
+      <EuiPageBody panelled>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -340,3 +340,49 @@ export const Basic: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const BlockDisplay: Story = {
+  render: function Render(_args: EuiPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        aria-label="Example popover"
+        button={
+          <EuiButton fullWidth onClick={() => setIsOpen(!isOpen)}>
+            Open
+          </EuiButton>
+        }
+        closePopover={() => setIsOpen(false)}
+        display="block"
+        isOpen={isOpen}
+      >
+        <EuiText style={{ width: 240 }}>
+          <p>Popover content</p>
+        </EuiText>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithoutFocusTrap: Story = {
+  render: function Render(_args: EuiPopoverProps) {
+    const [isOpen, setIsOpen] = useState(false);
+
+    return (
+      <EuiPopover
+        aria-label="Example popover"
+        button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+        closePopover={() => setIsOpen(false)}
+        isOpen={isOpen}
+        ownFocus={false}
+      >
+        <EuiText style={{ width: 240 }}>
+          <p>Popover content</p>
+        </EuiText>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
