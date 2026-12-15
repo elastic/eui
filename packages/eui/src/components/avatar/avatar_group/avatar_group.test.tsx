@@ -129,7 +129,7 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('disableExpand', () => {
-    it('spreads the stack on hover by default, including small groups', () => {
+    it('enables expansion by default', () => {
       const { getByRole } = render(
         <EuiAvatarGroup legend="People">
           <EuiAvatar name="Raphael" />
