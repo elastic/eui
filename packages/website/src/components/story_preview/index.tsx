@@ -37,7 +37,9 @@ type Props = {
   /** Prop values the snippet leaves out, because the component uses them anyway */
   snippetDefaults?: Record<string, unknown>;
   /** Snippet taken from the story source, shown until Storybook sends its own */
-  snippet: string;
+  snippet?: string;
+  /** Show only the story, without the code, controls and frame border, for use inside another container */
+  bare?: boolean;
 };
 
 const STORY_PREPARED_EVENT = 'storyPrepared';
@@ -65,6 +67,10 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
   `;
 
   return {
+    wrapperBare: css`
+      border-radius: ${euiTheme.border.radius.medium};
+      overflow: hidden;
+    `,
     wrapper: css`
       margin-block: ${euiTheme.size.l};
       border: ${euiTheme.border.thin};
@@ -138,6 +144,7 @@ type Control = {
   type: 'boolean' | 'select' | 'text' | 'number';
   options: unknown[];
   value: unknown;
+  description?: string;
 };
 
 const isRecord = (value: unknown): value is Record<string, unknown> =>
@@ -157,12 +164,18 @@ const readControls = (payload: unknown, names: string[]): Control[] => {
       ? argType.control.type
       : argType.control;
     const options = Array.isArray(argType.options) ? argType.options : [];
+    const description =
+      typeof argType.description === 'string' ? argType.description : undefined;
 
     if (control === 'boolean' || control === 'text' || control === 'number') {
-      return [{ name, type: control, options, value: values[name] }];
+      return [
+        { name, type: control, options, value: values[name], description },
+      ];
     }
     if (control === 'select' || control === 'radio') {
-      return [{ name, type: 'select', options, value: values[name] }];
+      return [
+        { name, type: 'select', options, value: values[name], description },
+      ];
     }
     return [];
   });
@@ -224,7 +237,8 @@ export const StoryPreview = ({
   label,
   height,
   width,
-  snippet,
+  snippet = '',
+  bare = false,
   snippetTemplate,
   snippetArgs = {},
   snippetDefaults = {},
@@ -405,7 +419,7 @@ export const StoryPreview = ({
       : 1;
 
   return (
-    <div css={styles.wrapper}>
+    <div css={bare ? styles.wrapperBare : styles.wrapper}>
       <div css={styles.frame} ref={frameBoxRef}>
         <div
           style={
@@ -439,30 +453,32 @@ export const StoryPreview = ({
           </div>
         )}
       </div>
-      <div css={styles.code}>
-        <EuiCodeBlock
-          language="tsx"
-          isCopyable
-          paddingSize="m"
-          transparentBackground
-        >
-          {code}
-        </EuiCodeBlock>
-        {sandboxFiles && (
-          <div css={styles.codeActions}>
-            <EuiButtonEmpty
-              size="xs"
-              iconType="external"
-              iconSide="right"
-              isLoading={isOpeningSandbox}
-              onClick={openSandbox}
-            >
-              Open in CodeSandbox
-            </EuiButtonEmpty>
-          </div>
-        )}
-      </div>
-      {controlList.length > 0 && (
+      {!bare && (
+        <div css={styles.code}>
+          <EuiCodeBlock
+            language="tsx"
+            isCopyable
+            paddingSize="m"
+            transparentBackground
+          >
+            {code}
+          </EuiCodeBlock>
+          {sandboxFiles && (
+            <div css={styles.codeActions}>
+              <EuiButtonEmpty
+                size="xs"
+                iconType="external"
+                iconSide="right"
+                isLoading={isOpeningSandbox}
+                onClick={openSandbox}
+              >
+                Open in CodeSandbox
+              </EuiButtonEmpty>
+            </div>
+          )}
+        </div>
+      )}
+      {!bare && controlList.length > 0 && (
         <div css={styles.controls}>
           <table>
             <thead>
@@ -482,7 +498,8 @@ export const StoryPreview = ({
                   </td>
                   <td>
                     <EuiText size="s" color="subdued">
-                      {definition?.props?.[control.name]?.description}
+                      {definition?.props?.[control.name]?.description ??
+                        control.description}
                     </EuiText>
                   </td>
                   <td>

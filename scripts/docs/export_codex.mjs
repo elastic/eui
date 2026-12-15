@@ -3,6 +3,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
+  STATUSES,
+  declaredStatus,
+  withStatusNote,
+} from './component_status.mjs';
+import {
   renderSnippetTemplate,
   snippetPartsForStory,
 } from './story_snippets.mjs';
@@ -18,6 +23,9 @@ toc:
 const DOCGEN_ROOT = 'packages/eui-docgen/dist/components';
 
 const STORY_MARKER = /<!--\s*eui-story\s+([^>]+?)\s*-->/g;
+const GUIDELINE_MARKER = /<!--\s*eui-(do|dont)\s+([^>]+?)\s*-->/g;
+// A run of guideline markers is one row of Do and Don't examples
+const GUIDELINE_RUN = /(?:<!--\s*eui-(?:do|dont)\s+[^>]+?\s*-->\s*)+/g;
 const API_MARKER = /<!--\s*eui-api\s+definitions="([^"]+)"\s*-->/g;
 
 const attributes = (source) =>
@@ -78,21 +86,36 @@ export const parseDocument = (content, sourcePath) => {
     );
   }
 
+  const status = field(frontmatter, 'status');
+  if (status && !STATUSES.includes(status)) {
+    throw new Error(
+      `${sourcePath}: status must be one of ${STATUSES.join(', ')}`
+    );
+  }
+
   const slug = path.basename(docsPath);
   return {
     body: body.trim(),
-    metadata: { title, description, docsPath, slug },
+    metadata: { title, description, docsPath, slug, status },
   };
 };
 
-export const extractStoryReferences = (body) =>
-  [...body.matchAll(STORY_MARKER)].map(([, source]) => {
+export const extractStoryReferences = (body) => [
+  ...[...body.matchAll(STORY_MARKER)].map(([, source]) => {
     const reference = attributes(source);
     if (!reference.id || !reference.label) {
       throw new Error('Story references require "id" and "label"');
     }
     return reference;
-  });
+  }),
+  ...[...body.matchAll(GUIDELINE_MARKER)].map(([, type, source]) => {
+    const reference = attributes(source);
+    if (!reference.id || !reference.text) {
+      throw new Error(`eui-${type} requires "id" and "text"`);
+    }
+    return { label: reference.text, ...reference };
+  }),
+];
 
 const parseDefinitions = (definitions) =>
   definitions.split(',').map((definition) => {
@@ -137,7 +160,20 @@ navigation_title: "${metadata.title}"
 
 ${NOTICE}
 
-${toDocsBuilderAdmonitions(body)
+${toDocsBuilderAdmonitions(withStatusNote(body, metadata.status))
+  .replace(GUIDELINE_RUN, (run) =>
+    [...run.matchAll(GUIDELINE_MARKER)]
+      .map(([, type, source]) => {
+        const { id, text } = attributes(source);
+        const storyUrl = `${SITE_URL}/storybook/index.html?path=/story/${encodeURIComponent(
+          id
+        )}`;
+        return `**${type === 'do' ? 'Do' : "Don't"}:** ${text}\n\n${fence(
+          snippets[id]
+        )}\n\n[Story in Storybook](${storyUrl})`;
+      })
+      .join('\n\n')
+  )
   .replace(STORY_MARKER, (_, source) => {
     const { id, label } = attributes(source);
     const storyUrl = `${SITE_URL}/storybook/index.html?path=/story/${encodeURIComponent(
@@ -193,8 +229,28 @@ export const toWebsiteMdx = (
     .match(API_MARKER)?.[0]
     .match(/definitions="([^"]+)"/)?.[1];
   const firstDefinition = firstApi && parseDefinitions(firstApi)[0];
-  const page = toWebsiteAdmonitions(body)
+  const page = toWebsiteAdmonitions(withStatusNote(body, metadata.status))
     .replace(RELATED_SECTION, (_, list) => renderRelatedCards(list, describe))
+    .replace(
+      GUIDELINE_RUN,
+      (run) =>
+        `<GuidelineStories>\n${[...run.matchAll(GUIDELINE_MARKER)]
+          .map(([, type, source]) => {
+            const {
+              id,
+              text,
+              label = text,
+              height = 200,
+              width,
+            } = attributes(source);
+            return `<GuidelineStory type="${type}" id="${id}" text=${JSON.stringify(
+              text
+            )} label=${JSON.stringify(label)} height={${height}}${
+              width ? ` width={${width}}` : ''
+            } />`;
+          })
+          .join('\n')}\n</GuidelineStories>\n\n`
+    )
     .replace(STORY_MARKER, (_, source) => {
       const {
         id,
@@ -202,6 +258,7 @@ export const toWebsiteMdx = (
         height = 120,
         width,
         controls = '',
+        snippet_id,
       } = attributes(source);
       const names = controls.split(',').filter(Boolean);
       // The first API import is always `docgen0`
@@ -212,7 +269,7 @@ export const toWebsiteMdx = (
       const { template, args, defaults } = snippetParts[id] ?? {};
       // Controls change the snippet, so the page fills it in from a template
       const templateProps =
-        names.length && template
+        names.length && template && !snippet_id
           ? ` snippetTemplate={${JSON.stringify(
               template
             )}} snippetArgs={${JSON.stringify(
@@ -241,12 +298,16 @@ export const toWebsiteMdx = (
 
   return `---
 title: "${metadata.title}"
-description: "${metadata.description}"
+description: "${metadata.description}"${
+    metadata.status
+      ? `\nsidebar_custom_props:\n  status: "${metadata.status}"`
+      : ''
+  }
 ---
 
 ${NOTICE}
 
-import { StoryPreview } from '@site/src/components';
+import { StoryPreview, GuidelineStories, GuidelineStory } from '@site/src/components';
 import { OverviewLinkCards } from '@site/docs/components/_overview_link_cards';
 ${imports.join('\n')}
 
@@ -348,10 +409,16 @@ export const generatePrototype = ({ repoRoot }) => {
       fs.readFileSync(sourcePath, 'utf8'),
       sourcePath
     );
+    const definitions = document.body
+      .match(API_MARKER)?.[0]
+      .match(/definitions="([^"]+)"/)?.[1];
+    if (!document.metadata.status && definitions) {
+      document.metadata.status = declaredStatus(componentsRoot, definitions);
+    }
     const docgenDefaults = defaultsOfFirstApi(repoRoot, document.body);
     const snippetParts = Object.fromEntries(
-      extractStoryReferences(document.body).map(({ id }) => {
-        const parts = snippetPartsForStory(componentsRoot, id);
+      extractStoryReferences(document.body).map(({ id, snippet_id }) => {
+        const parts = snippetPartsForStory(componentsRoot, snippet_id ?? id);
         return [
           id,
           { ...parts, defaults: { ...parts.defaults, ...docgenDefaults } },

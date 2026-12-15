@@ -268,3 +268,55 @@ test('keeps paragraph breaks and list items in a props table cell', () => {
     /Colors:<br>- accent<br>- warning<br><br>Second paragraph wrapped\./
   );
 });
+
+test('writes consecutive Do and Dont markers as one row of guidelines', () => {
+  const id = 'navigation-euibutton--documentation';
+  const document = {
+    metadata: { title: 'X', description: 'x', docsPath: 'x', slug: 'x' },
+    body: [
+      '# X',
+      '',
+      `<!-- eui-do id="${id}" text="Use a filled button for the main action." height="80" -->`,
+      `<!-- eui-dont id="${id}" text="Do not fill every button." -->`,
+    ].join('\n'),
+  };
+
+  const website = toWebsiteMdx(document, snippets);
+  assert.match(website, /<GuidelineStories>/);
+  assert.match(
+    website,
+    /<GuidelineStory type="do" id="navigation-euibutton--documentation" text="Use a filled button for the main action\." label="Use a filled button for the main action\." height=\{80\} \/>/
+  );
+  assert.match(website, /<GuidelineStory type="dont" .* height=\{200\} \/>/);
+  assert.doesNotMatch(website, /eui-do|eui-dont/);
+
+  const codex = toMarkdown(document, snippets, renderApi);
+  assert.match(codex, /\*\*Do:\*\* Use a filled button for the main action\./);
+  assert.match(codex, /\*\*Don't:\*\* Do not fill every button\./);
+  assert.match(codex, /```tsx\n<EuiButton fill>Save changes<\/EuiButton>\n```/);
+  assert.doesNotMatch(codex, /eui-do|eui-dont/);
+});
+
+test('marks a beta or deprecated page in the sidebar and with a note', () => {
+  const document = parseDocument(
+    '---\ntitle: X\ndescription: x\ndocs_path: x\nstatus: beta\n---\n# X\n\nBody.\n',
+    'x.docs.md'
+  );
+  assert.equal(document.metadata.status, 'beta');
+
+  const website = toWebsiteMdx(document, {});
+  assert.match(website, /sidebar_custom_props:\n {2}status: "beta"/);
+  assert.match(website, /:::note Beta/);
+
+  const codex = toMarkdown(document, {}, renderApi);
+  assert.match(codex, /# X\n\n:::\{note\} Beta/);
+
+  assert.throws(
+    () =>
+      parseDocument(
+        '---\ntitle: X\ndescription: x\ndocs_path: x\nstatus: new\n---\n# X\n',
+        'x.docs.md'
+      ),
+    /status must be one of beta, deprecated/
+  );
+});
