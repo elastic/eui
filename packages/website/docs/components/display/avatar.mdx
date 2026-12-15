@@ -1,5 +1,5 @@
 ---
-keywords: [EuiAvatar]
+keywords: [EuiAvatar, EuiAvatarGroup]
 ---
 
 # Avatar
@@ -214,6 +214,31 @@ export default () => (
       isDisabled={true}
     />
   </div>
+);
+```
+
+## Avatar group
+
+Use **EuiAvatarGroup** to show a stack of overlapping avatars, like the assignees of a case. The group sets the `size` of every avatar inside it. Use `max` to limit how many slots show and `total` when you don't pass every avatar as a child. The last slot shows how many are left.
+
+The stack expands on hover and keyboard focus so each name is easy to read. Set `disableExpand` in tight containers where the expanded stack would overflow. Name tooltips still show.
+
+:::accessibility Accessibility note
+`legend` names the group for assistive technology. When the stack can expand, the group is a single Tab stop and Escape collapses it. It isn't focusable when a child is already focusable, like a link.
+:::
+
+```tsx interactive
+import React from 'react';
+import { EuiAvatar, EuiAvatarGroup } from '@elastic/eui';
+
+export default () => (
+  <EuiAvatarGroup legend="Assignees" max={4} total={12}>
+    <EuiAvatar name="Raphael" />
+    <EuiAvatar name="Donatello" />
+    <EuiAvatar name="Leonardo" />
+    <EuiAvatar name="Michelangelo" />
+    <EuiAvatar name="Splinter" />
+  </EuiAvatarGroup>
 );
 ```
 
