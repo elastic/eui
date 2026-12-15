@@ -6,13 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { ReactNode } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiCode } from '../../code';
+import { EuiFlexGroup } from '../../flex';
 import { EuiPanel } from '../../panel';
-import { EuiSpacer } from '../../spacer';
-import { EuiText } from '../../text';
 import { EuiTitle } from '../../title';
 import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup, EuiAvatarGroupProps } from './avatar_group';
@@ -21,7 +20,7 @@ const meta: Meta<EuiAvatarGroupProps> = {
   title: 'Display/EuiAvatar/EuiAvatarGroup',
   component: EuiAvatarGroup,
   args: {
-    legend: 'Team members',
+    // Component defaults
     size: 'm',
     type: 'user',
     max: 4,
@@ -32,7 +31,7 @@ const meta: Meta<EuiAvatarGroupProps> = {
 export default meta;
 type Story = StoryObj<EuiAvatarGroupProps>;
 
-const overflowingAvatars = (
+const avatars = (
   <>
     <EuiAvatar name="April O'Neil" />
     <EuiAvatar name="Leonardo" />
@@ -44,84 +43,83 @@ const overflowingAvatars = (
 
 export const Playground: Story = {
   args: {
-    children: overflowingAvatars,
+    legend: 'Team members',
+    children: avatars,
   },
-  render: (args) => (
-    <>
-      <EuiAvatarGroup {...args} />
-      <EuiSpacer />
-      <EuiAvatarGroup {...args} size="s" legend={`${args.legend} (s)`} />
-      <EuiSpacer size="xl" />
-      <EuiTitle size="xs">
-        <h3>Large total</h3>
-      </EuiTitle>
-      <EuiSpacer size="s" />
-      <EuiAvatarGroup {...args} total={150} />
-      <EuiSpacer />
-      <EuiAvatarGroup
-        {...args}
-        total={150}
-        size="s"
-        legend={`${args.legend} (s)`}
-      />
-      <EuiSpacer size="xl" />
-      <EuiTitle size="xs">
-        <h3>Bordered panel</h3>
-      </EuiTitle>
-      <EuiText size="s">
-        <p>
-          In tight containers, set <code>disableExpand</code> so the group
-          doesn&apos;t spread past the panel edge on hover.
-        </p>
-      </EuiText>
-      <EuiSpacer size="s" />
-      <EuiFlexGroup responsive={false} gutterSize="none">
-        <EuiFlexItem grow={false}>
+};
+
+const KitchenSinkRow = ({
+  label,
+  children,
+}: {
+  label: string;
+  children: ReactNode;
+}) => (
+  <EuiFlexGroup direction="column" gutterSize="s" alignItems="flexStart">
+    <EuiCode transparentBackground>{label}</EuiCode>
+    {children}
+  </EuiFlexGroup>
+);
+
+export const KitchenSink: Story = {
+  parameters: {
+    controls: {
+      disable: true,
+    },
+  },
+  render() {
+    return (
+      <EuiFlexGroup direction="column" gutterSize="l" alignItems="flexStart">
+        <KitchenSinkRow label='size="m" | size="s"'>
+          <EuiAvatarGroup legend="Team members">{avatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="Team members (s)" size="s">
+            {avatars}
+          </EuiAvatarGroup>
+        </KitchenSinkRow>
+
+        <KitchenSinkRow label="total={150}">
+          <EuiAvatarGroup legend="Watchers" total={150}>
+            {avatars}
+          </EuiAvatarGroup>
+          <EuiAvatarGroup legend="Watchers (s)" total={150} size="s">
+            {avatars}
+          </EuiAvatarGroup>
+        </KitchenSinkRow>
+
+        <KitchenSinkRow label="two avatars">
+          <EuiAvatarGroup legend="Pair">
+            <EuiAvatar name="Raphael" />
+            <EuiAvatar name="Donatello" />
+          </EuiAvatarGroup>
+        </KitchenSinkRow>
+
+        <KitchenSinkRow label='type="space"'>
+          <EuiAvatarGroup legend="Spaces" type="space" total={8}>
+            <EuiAvatar name="Marketing" />
+            <EuiAvatar name="Engineering" />
+            <EuiAvatar name="Sales" />
+          </EuiAvatarGroup>
+        </KitchenSinkRow>
+
+        <KitchenSinkRow label="disableExpand, in a tight container">
           <EuiPanel hasBorder paddingSize="s" hasShadow={false} grow={false}>
-            <EuiAvatarGroup {...args} disableExpand legend="Assignees" />
+            <EuiAvatarGroup legend="Assignees" disableExpand>
+              {avatars}
+            </EuiAvatarGroup>
           </EuiPanel>
-        </EuiFlexItem>
-      </EuiFlexGroup>
-      <EuiSpacer size="xl" />
-      <EuiTitle size="xs">
-        <h3>Page header</h3>
-      </EuiTitle>
-      <EuiText size="s">
-        <p>
-          With free space around it, like next to a page title, the group can
-          expand on hover.
-        </p>
-      </EuiText>
-      <EuiSpacer size="s" />
-      <EuiFlexGroup alignItems="center" gutterSize="m" responsive={false}>
-        <EuiFlexItem grow={false}>
-          <EuiTitle size="s">
-            <h2>Investigation</h2>
-          </EuiTitle>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiAvatarGroup {...args} disableExpand={false} legend="Assignees" />
-        </EuiFlexItem>
-      </EuiFlexGroup>
-    </>
-  ),
-};
+        </KitchenSinkRow>
 
-export const TwoAvatars: Story = {
-  args: {
-    legend: 'Pair',
-    children: (
-      <>
-        <EuiAvatar name="Raphael" />
-        <EuiAvatar name="Donatello" />
-      </>
-    ),
-  },
-};
-
-export const DisableExpand: Story = {
-  args: {
-    children: overflowingAvatars,
-    disableExpand: true,
+        <KitchenSinkRow label="next to a title, with room to expand">
+          <EuiFlexGroup gutterSize="m" alignItems="center" responsive={false}>
+            <EuiTitle size="s">
+              <h2>Investigation</h2>
+            </EuiTitle>
+            <EuiAvatarGroup legend="Investigation assignees">
+              {avatars}
+            </EuiAvatarGroup>
+          </EuiFlexGroup>
+        </KitchenSinkRow>
+      </EuiFlexGroup>
+    );
   },
 };
