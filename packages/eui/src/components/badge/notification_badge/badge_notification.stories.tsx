@@ -10,7 +10,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
   EuiNotificationBadge,
-  EuiNotificationBadgeProps, COLORS, SIZES,
+  EuiNotificationBadgeProps,
+  COLORS,
+  SIZES,
 } from './badge_notification';
 
 const meta: Meta<EuiNotificationBadgeProps> = {

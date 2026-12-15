@@ -36,7 +36,8 @@ import {
   EuiSelectableTemplateSitewide,
   EuiShowFor,
   EuiText,
-  EuiTitle, EuiFlexGroup,
+  EuiTitle,
+  EuiFlexGroup,
 } from '../../components';
 import { useEuiTheme, useGeneratedHtmlId } from '../../services';
 import { EuiHeader, EuiHeaderProps } from './header';

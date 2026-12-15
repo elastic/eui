@@ -28,7 +28,8 @@ import { EuiPageTemplate } from '../page_template';
 import {
   EuiPinnableListGroupItemProps,
   EuiListGroup,
-  EuiPinnableListGroup, EuiListGroupProps,
+  EuiPinnableListGroup,
+  EuiListGroupProps,
 } from '../list_group';
 import { EuiText } from '../text';
 import { disableStorybookControls } from '../../../.storybook/utils';

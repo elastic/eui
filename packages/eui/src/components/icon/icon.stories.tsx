@@ -9,7 +9,12 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiIcon, EuiIconProps, TYPES as ICON_TYPES, SIZES as ICON_SIZES } from './icon';
+import {
+  EuiIcon,
+  EuiIconProps,
+  TYPES as ICON_TYPES,
+  SIZES as ICON_SIZES,
+} from './icon';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { COLORS } from './named_colors';
 

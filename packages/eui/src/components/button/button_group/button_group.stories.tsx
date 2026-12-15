@@ -15,7 +15,8 @@ import { EuiSpacer } from '../../spacer';
 import {
   EuiButtonGroup,
   EuiButtonGroupProps,
-  EuiButtonGroupOptionProps, EuiButtonGroupChildrenProps,
+  EuiButtonGroupOptionProps,
+  EuiButtonGroupChildrenProps,
 } from './button_group';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiToolTip } from '../../tool_tip';

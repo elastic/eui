@@ -16,7 +16,11 @@ const listItems = Array.from({ length: 3 }, () => ({
   description: faker.lorem.sentences(2),
 }));
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
-import { EuiDescriptionListProps, CHILD_TYPES, TEXT_STYLES } from './description_list_types';
+import {
+  EuiDescriptionListProps,
+  CHILD_TYPES,
+  TEXT_STYLES,
+} from './description_list_types';
 import { EuiDescriptionList } from './description_list';
 import React from 'react';
 

@@ -26,7 +26,8 @@ import {
   EuiButtonGroupChildren,
   EuiButtonGroupProps,
   EuiButtonGroupChildrenProps,
-  EuiButtonGroupOptionProps, BUTTON_GROUP_GUTTER_SIZES,
+  EuiButtonGroupOptionProps,
+  BUTTON_GROUP_GUTTER_SIZES,
 } from './button_group';
 
 // Typed proxy - EuiButtonGroupChildren is exported from the component file so that

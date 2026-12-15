@@ -13,7 +13,13 @@ import { hideStorybookControls } from '../../../../.storybook/utils';
 import { EuiFormLabel, EuiFormLabelProps } from './form_label';
 import React, { useState } from 'react';
 import { useGeneratedHtmlId } from '../../../services';
-import { EuiDescribedFormGroup, EuiFieldText, EuiFilePicker, EuiFormRow, EuiSwitch } from '../../form';
+import {
+  EuiDescribedFormGroup,
+  EuiFieldText,
+  EuiFilePicker,
+  EuiFormRow,
+  EuiSwitch,
+} from '../../form';
 
 const meta: Meta<EuiFormLabelProps> = {
   title: 'Forms/EuiForm/EuiFormRow/Subcomponents/EuiFormLabel',

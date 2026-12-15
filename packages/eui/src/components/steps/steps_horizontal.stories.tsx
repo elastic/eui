@@ -13,7 +13,8 @@ import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepHorizontalProps } from './step_horizontal';
 import {
   EuiStepsHorizontal,
-  EuiStepsHorizontalProps, SIZES,
+  EuiStepsHorizontalProps,
+  SIZES,
 } from './steps_horizontal';
 import React from 'react';
 

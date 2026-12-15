@@ -15,7 +15,12 @@ import { within } from '../../../.storybook/test';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { mathWithUnits } from '../../global_styling';
 
-import { EuiCodeBlock, EuiCodeBlockProps, FONT_SIZES, PADDING_SIZES } from './code_block';
+import {
+  EuiCodeBlock,
+  EuiCodeBlockProps,
+  FONT_SIZES,
+  PADDING_SIZES,
+} from './code_block';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';

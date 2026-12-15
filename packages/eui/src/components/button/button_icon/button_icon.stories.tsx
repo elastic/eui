@@ -12,7 +12,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 
-import { EuiButtonIcon, EuiButtonIconProps, DISPLAYS, SIZES } from './button_icon';
+import {
+  EuiButtonIcon,
+  EuiButtonIconProps,
+  DISPLAYS,
+  SIZES,
+} from './button_icon';
 
 const meta: Meta<EuiButtonIconProps> = {
   title: 'Navigation/EuiButtonIcon',

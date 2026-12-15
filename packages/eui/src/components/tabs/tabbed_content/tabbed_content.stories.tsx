@@ -19,7 +19,11 @@ import {
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
-import { EuiTabbedContent, EuiTabbedContentProps, EuiTabbedContentTab } from './tabbed_content';
+import {
+  EuiTabbedContent,
+  EuiTabbedContentProps,
+  EuiTabbedContentTab,
+} from './tabbed_content';
 import { EuiButton } from '../../button';
 import { SIZES } from '../tabs';
 

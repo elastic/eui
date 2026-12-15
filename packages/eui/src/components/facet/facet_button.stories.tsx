@@ -21,7 +21,7 @@ const meta: Meta<EuiFacetButtonProps> = {
     isDisabled: { control: 'boolean' },
     isLoading: { control: 'boolean' },
     isSelected: { control: 'boolean' },
-  
+
     // TODO: icon
     // TODO: minWidth has multiple types
   },

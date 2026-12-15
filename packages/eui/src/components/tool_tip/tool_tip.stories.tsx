@@ -18,7 +18,8 @@ import { useEuiTheme } from '../../services';
 import {
   EuiToolTip,
   EuiToolTipProps,
-  DEFAULT_TOOLTIP_OFFSET, POSITIONS,
+  DEFAULT_TOOLTIP_OFFSET,
+  POSITIONS,
 } from './tool_tip';
 
 const meta: Meta<EuiToolTipProps> = {

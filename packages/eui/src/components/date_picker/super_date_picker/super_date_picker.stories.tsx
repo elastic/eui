@@ -18,7 +18,11 @@ import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 
 import { EuiLink } from '../../link';
-import { ApplyTime, REFRESH_UNIT_OPTIONS, OnRefreshChangeProps } from '../types';
+import {
+  ApplyTime,
+  REFRESH_UNIT_OPTIONS,
+  OnRefreshChangeProps,
+} from '../types';
 
 import {
   EuiSuperDatePicker,

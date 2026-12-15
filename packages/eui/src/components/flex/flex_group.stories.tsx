@@ -10,7 +10,13 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexItem } from './flex_item';
-import { EuiFlexGroup, EuiFlexGroupProps, ALIGN_ITEMS, DIRECTIONS, GUTTER_SIZES } from './flex_group';
+import {
+  EuiFlexGroup,
+  EuiFlexGroupProps,
+  ALIGN_ITEMS,
+  DIRECTIONS,
+  GUTTER_SIZES,
+} from './flex_group';
 
 const meta: Meta<EuiFlexGroupProps> = {
   title: 'Layout/EuiFlexGroup',

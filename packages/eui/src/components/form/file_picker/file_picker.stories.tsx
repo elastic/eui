@@ -15,7 +15,11 @@ import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
-import { EuiFilePicker, EuiFilePickerProps, EuiFilePickerRef } from './file_picker';
+import {
+  EuiFilePicker,
+  EuiFilePickerProps,
+  EuiFilePickerRef,
+} from './file_picker';
 
 const meta: Meta<EuiFilePickerProps> = {
   title: 'Forms/EuiFilePicker',

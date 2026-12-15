@@ -15,7 +15,8 @@ import { EuiButton } from '../button';
 import {
   EuiGlobalToastList,
   EuiGlobalToastListProps,
-  Toast, SIDES,
+  Toast,
+  SIDES,
 } from './global_toast_list';
 
 const staticToasts: Toast[] = [

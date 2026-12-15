@@ -11,7 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import {
   EuiPinnableListGroup,
-  EuiPinnableListGroupProps, EuiPinnableListGroupItemProps,
+  EuiPinnableListGroupProps,
+  EuiPinnableListGroupItemProps,
 } from './pinnable_list_group';
 import React, { useState } from 'react';
 

@@ -32,7 +32,10 @@ import {
 import {
   EuiDataGridRefProps,
   type EuiDataGridColumnCellActionProps,
-  type EuiDataGridProps, type EuiDataGridCellPopoverElementProps, type EuiDataGridColumn, type EuiDataGridStyle,
+  type EuiDataGridProps,
+  type EuiDataGridCellPopoverElementProps,
+  type EuiDataGridColumn,
+  type EuiDataGridStyle,
 } from './data_grid_types';
 import { EuiDataGrid } from './data_grid';
 import { EuiScreenReaderOnly } from '../accessibility';
