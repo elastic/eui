@@ -19,7 +19,7 @@ import type {
   EuiDataGridProps,
 } from '../../data_grid_types';
 
-import { EuiDataGridCell, areCellPropsEqual } from './data_grid_cell';
+import { EuiDataGridCell } from './data_grid_cell';
 
 describe('EuiDataGridCell', () => {
   const mockRowHeightUtils = new RowHeightUtils();
@@ -183,109 +183,81 @@ describe('EuiDataGridCell', () => {
   });
 
   describe('memoization', () => {
-    describe('areCellPropsEqual', () => {
-      const baseProps = requiredProps as EuiDataGridCellProps;
+    it('re-renders when isExpandable changes', () => {
+      const { getByTestSubject, setProps } = renderCell();
+      const cell = getByTestSubject('dataGridRowCell');
 
-      describe('returns false when props change:', () => {
-        const changedProps: Array<[string, Partial<EuiDataGridCellProps>]> = [
-          ['rowIndex', { rowIndex: 1 }],
-          ['visibleRowIndex', { visibleRowIndex: 1 }],
-          ['colIndex', { colIndex: 1 }],
-          ['columnId', { columnId: 'test' }],
-          ['columnType', { columnType: 'string' }],
-          ['width', { width: 30 }],
-          [
-            'rowHeightsOptions',
-            { rowHeightsOptions: { defaultHeight: 'auto' } },
-          ],
-          ['gridStyles.fontSize', { gridStyles: { fontSize: 's' } }],
-          ['gridStyles.cellPadding', { gridStyles: { cellPadding: 'l' } }],
-          ['renderCellValue', { renderCellValue: () => <div>test</div> }],
-          ['renderCellPopover', { renderCellPopover: () => <div>test</div> }],
-          ['interactiveCellId', { interactiveCellId: 'test' }],
-          [
-            'popoverContext.popoverIsOpen',
-            { popoverContext: { ...mockPopoverContext, popoverIsOpen: true } },
-          ],
-          [
-            'popoverContext.cellLocation',
-            {
-              popoverContext: {
-                ...mockPopoverContext,
-                cellLocation: { rowIndex: 5, colIndex: 5 },
-              },
-            },
-          ],
-          ['cellContext', { cellContext: { someData: true } }],
-        ];
+      setProps({ isExpandable: false });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).not.toHaveBeenCalled();
 
-        test.each(changedProps)('%s', (_, nextProps) => {
-          expect(
-            areCellPropsEqual(baseProps, { ...baseProps, ...nextProps })
-          ).toEqual(false);
-        });
-
-        test('style', () => {
-          const withStyle = (style?: EuiDataGridCellProps['style']) => ({
-            ...baseProps,
-            style,
-          });
-          const fullStyle = { top: 0, left: 0, width: 50, height: 10 };
-
-          expect(areCellPropsEqual(withStyle(), withStyle({}))).toEqual(false);
-          expect(
-            areCellPropsEqual(
-              withStyle(fullStyle),
-              withStyle({ ...fullStyle, top: 1 })
-            )
-          ).toEqual(false);
-          expect(
-            areCellPropsEqual(
-              withStyle(fullStyle),
-              withStyle({ ...fullStyle, left: 1 })
-            )
-          ).toEqual(false);
-          expect(
-            areCellPropsEqual(
-              withStyle(fullStyle),
-              withStyle({ ...fullStyle, width: 1 })
-            )
-          ).toEqual(false);
-          expect(
-            areCellPropsEqual(
-              withStyle(fullStyle),
-              withStyle({ ...fullStyle, height: 1 })
-            )
-          ).toEqual(false);
-        });
-      });
-
-      it('returns true for prop changes not specified above', () => {
-        expect(
-          areCellPropsEqual(baseProps, {
-            ...baseProps,
-            className: 'test',
-            gridStyles: { header: 'underline' },
-            style: undefined,
-          })
-        ).toEqual(true);
-        expect(
-          areCellPropsEqual(
-            { ...baseProps, style: { top: 0 } },
-            { ...baseProps, style: { top: 0 } }
-          )
-        ).toEqual(true);
-      });
+      setProps({ isExpandable: true });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).toHaveBeenCalledTimes(1);
     });
 
-    it('does not re-render the cell for prop changes not specified in areCellPropsEqual', () => {
+    it('re-renders when isLastCopyColumn changes', () => {
+      const { container, setProps } = renderCell();
+      const getMarker = () =>
+        container.querySelector(
+          '.euiDataGridRowCell > [data-tabular-copy-marker]'
+        );
+      expect(getMarker()).toHaveAttribute('data-tabular-copy-marker', 'tab');
+
+      setProps({ isLastCopyColumn: true });
+      expect(getMarker()).toHaveAttribute(
+        'data-tabular-copy-marker',
+        'newline'
+      );
+    });
+
+    it('re-renders when pagination changes', () => {
+      const pagination = {
+        pageIndex: 0,
+        pageSize: 10,
+        pageSizeOptions: [10],
+        onChangePage: jest.fn(),
+        onChangeItemsPerPage: jest.fn(),
+      };
+      const { getByTestSubject, setProps } = renderCell({ pagination });
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'aria-rowindex',
+        '1'
+      );
+
+      setProps({ pagination: { ...pagination, pageIndex: 1 } });
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'aria-rowindex',
+        '11'
+      );
+    });
+
+    it('re-renders when column changes', () => {
+      const { getByTestSubject, setProps } = renderCell({
+        column: { id: 'someColumn', isExpandable: false },
+        isExpandable: false,
+      });
+      const cell = getByTestSubject('dataGridRowCell');
+
+      setProps({
+        column: {
+          id: 'someColumn',
+          isExpandable: false,
+          cellActions: [() => null],
+        },
+      });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not re-render the cell for unrelated prop changes', () => {
       const { getByTestSubject, setProps } = renderCell();
 
       setProps({ className: 'test' });
       expect(getByTestSubject('dataGridRowCell')).not.toHaveClass('test');
     });
 
-    it('re-renders the cell for prop changes specified in areCellPropsEqual', () => {
+    it('re-renders the cell for rowIndex changes', () => {
       const { getByTestSubject, setProps } = renderCell();
 
       setProps({ className: 'test', rowIndex: 5 });
@@ -297,7 +269,6 @@ describe('EuiDataGridCell', () => {
 
   describe('componentDidUpdate', () => {
     describe('resets cell props when the cell is', () => {
-      // Sets cell props once on mount only, so a reset is visible in the DOM
       const SetCellPropsOnMount: EuiDataGridProps['renderCellValue'] = ({
         setCellProps,
       }) => {

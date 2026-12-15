@@ -149,12 +149,7 @@ const EuiDataGridCellContent: FunctionComponent<
 );
 EuiDataGridCellContent.displayName = 'EuiDataGridCellContent';
 
-/**
- * Mirrors the old class `shouldComponentUpdate` prop checks.
- * Returns `true` when the cell can skip re-rendering.
- * State changes always re-render and don't need to be checked here.
- */
-export const areCellPropsEqual = (
+const areCellPropsEqual = (
   prevProps: EuiDataGridCellProps,
   nextProps: EuiDataGridCellProps
 ): boolean => {
@@ -163,6 +158,13 @@ export const areCellPropsEqual = (
   if (nextProps.colIndex !== prevProps.colIndex) return false;
   if (nextProps.columnId !== prevProps.columnId) return false;
   if (nextProps.columnType !== prevProps.columnType) return false;
+  if (nextProps.column !== prevProps.column) return false;
+  if (nextProps.isExpandable !== prevProps.isExpandable) return false;
+  if (nextProps.isLastCopyColumn !== prevProps.isLastCopyColumn) return false;
+  if (nextProps.pagination?.pageIndex !== prevProps.pagination?.pageIndex)
+    return false;
+  if (nextProps.pagination?.pageSize !== prevProps.pagination?.pageSize)
+    return false;
   if (nextProps.width !== prevProps.width) return false;
   if (nextProps.rowHeightsOptions !== prevProps.rowHeightsOptions) return false;
   if (nextProps.gridStyles?.fontSize !== prevProps.gridStyles?.fontSize)
@@ -408,7 +410,6 @@ const EuiDataGridCellComponent: FunctionComponent<EuiDataGridCellProps> = (
     );
   }, []);
 
-  // Mount and unmount only
   useLayoutEffect(() => {
     const unsubscribeCell = focusContext.onFocusUpdate(
       [props.colIndex, props.visibleRowIndex],
@@ -440,7 +441,6 @@ const EuiDataGridCellComponent: FunctionComponent<EuiDataGridCellProps> = (
     };
   }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // componentDidUpdate: runs after every update and diffs against the previous props
   const prevPropsRef = useRef(props);
   const hasMountedRef = useRef(false);
   // eslint-disable-next-line react-hooks/exhaustive-deps
