@@ -40,36 +40,43 @@ Make labels succinct, short and descriptive, so users can scan the options.
 
 Use one or two descriptive words. Don't repeat the same words in every label, because that makes the labels hard to scan.
 
-- Do: "Canceled", "In progress", "On hold", "Resolved".
-- Don't: "Case is canceled", "Case is in progress", "Case is on hold", "Case is resolved".
+<!-- eui-do id="forms-euiradiogroup--short-labels" text="Use one to two descriptive words." height="136" -->
+<!-- eui-dont id="forms-euiradiogroup--repeated-word-labels" text="Repeat the same words. They make labels difficult to scan." height="136" -->
 
 #### Positive and active wording
 
 Tell users what happens when the option is selected. Don't use negatives, which are unnatural and confusing.
 
-- Do: "Use logs", "Use metrics".
-- Don't: "Do not include logs", "Do not include metrics".
+<!-- eui-do id="forms-euiradiogroup--positive-labels" text="Tell users what happens when the selection control is on." height="80" -->
+<!-- eui-dont id="forms-euiradiogroup--negative-labels" text="Use negatives. They're unnatural and confusing." height="80" -->
 
 #### Sentence case
 
 Capitalize the first word only. Sentence case is easier to read, and title case can feel more cluttered.
 
-- Do: "Read access", "Write access".
-- Don't: "Read Access", "Write Access".
+<!-- eui-do id="forms-euiradiogroup--sentence-case-labels" text="Sentence case makes titles easier to read." height="136" -->
+<!-- eui-dont id="forms-euiradiogroup--title-case-labels" text="Title case can feel more cluttered." height="136" -->
 
 #### Consistent structure
 
-Use the same label structure for all options in a group.
+Use the same label structure for all options in a group. Use sentences only or fragments only.
 
-- Use sentences only or fragments only. Don't mix them, like "Use Logs" with "Metric".
-- Start all labels with a verb, all with a noun, or all with a number, like "1 zone", "2 zones", "3 zones".
-- Don't use ending punctuation, like "2 zones.". Question marks can be used if they add clarity.
+<!-- eui-do id="forms-euiradiogroup--fragment-labels" text="Use sentences only or fragments only." height="104" -->
+<!-- eui-dont id="forms-euiradiogroup--mixed-structure-labels" text="Mix label structure within the same group of options." height="104" -->
+
+Start all labels with a verb, all with a noun, or all with a number. Don't use ending punctuation.
+
+<!-- eui-do id="forms-euiradiogroup--number-labels" text="Start all with a verb, all with a noun, or all with a number." height="132" -->
+<!-- eui-dont id="forms-euiradiogroup--ending-punctuation-labels" text="Use ending punctuation. Exception: Question marks can be used if they add clarity." height="132" -->
 
 ### Legends
 
 For groups of options, add a legend that gives meaning to the options. The legend appears like a title.
 
-Use a noun that describes the choice to make, like "Data to ship" for the options "Logs" and "Metrics". Don't repeat the choices or use the title as an instruction.
+Use a noun that describes the choice to make.
+
+<!-- eui-do id="forms-euiradiogroup--noun-legend" text="Use nouns that describe the choices to make." height="104" -->
+<!-- eui-dont id="forms-euiradiogroup--instruction-legend" text="Repeat choices or use the title as instructions." height="104" -->
 
 ## API
 

@@ -11,7 +11,11 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiButton, EuiButtonEmpty } from '../button';
-import { EuiFieldText, EuiForm, EuiFormRow } from '../form';
+import { EuiFieldText, EuiForm, EuiFormRow, EuiTextArea } from '../form';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
+import { EuiText } from '../text';
+import { EuiTitle } from '../title';
 
 import { EuiModalHeader } from './modal_header';
 import { EuiModalHeaderTitle } from './modal_header_title';
@@ -462,5 +466,106 @@ export const OutsideClickCloses: Story = {
       </>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SaveDashboardModal: Story = {
+  render: (_args: EuiModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Save dashboard</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiFormRow label="Name">
+          <EuiFieldText />
+        </EuiFormRow>
+        <EuiFormRow label="Description">
+          <EuiTextArea />
+        </EuiFormRow>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton fill>Save</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MultiStepFormInModal: Story = {
+  render: (_args: EuiModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Add a team member</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiTitle size="s">
+          <h3>Step 1 of 3: the basics</h3>
+        </EuiTitle>
+        <EuiSpacer />
+        <EuiFormRow label="Name">
+          <EuiFieldText />
+        </EuiFormRow>
+        <EuiFormRow label="Email">
+          <EuiFieldText />
+        </EuiFormRow>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton fill>Continue to step 2</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SaveChangesConfirmation: Story = {
+  render: (_args: EuiModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Save changes before leaving?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>If you don't save, your changes will be lost.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Leave anyway</EuiButtonEmpty>
+        <EuiButton fill>Save changes</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SuccessMessageModal: Story = {
+  render: (_args: EuiModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Great!</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>Your dashboard has been successfully created.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButton fill>Close</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
   parameters: { vrt: { skip: true } },
 };

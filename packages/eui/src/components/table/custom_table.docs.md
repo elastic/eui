@@ -90,6 +90,20 @@ Set `truncateText` on a cell for single-line truncation. Use `truncateText={{ li
 
 <!-- eui-story id="tabular-content-euitable-euitable--cell-content" label="EuiTable cell content" height="126" width="768" -->
 
+### Column sizing
+
+Set `width`, `minWidth` and `maxWidth` on header and body cells so each column fits its content. Keep the header title short and give the column enough `minWidth` to show it in full. Use `em` for text columns and `px` for fixed-size content such as plots.
+
+<!-- eui-do id="tabular-content-euitable-euitable--column-sized-to-content" text="Size columns to fit their content. Headers are fully readable and cells use space efficiently." height="145" -->
+<!-- eui-dont id="tabular-content-euitable-euitable--column-too-narrow" text="Leave too little space for the column name or body content." height="145" -->
+
+### Text alignment
+
+Right-align numbers and metrics with `align="right"` so digits and decimal places line up. Keep standard text left-aligned (the default), center booleans and icons, and right-align actions.
+
+<!-- eui-do id="tabular-content-euitable-euitable--right-aligned-numbers" text="Right-align numbers so digits and decimal places line up for easy comparison." height="184" -->
+<!-- eui-dont id="tabular-content-euitable-euitable--left-aligned-numbers" text="Left-align numbers. Magnitudes become harder to compare at a glance." height="184" -->
+
 ### Accessibility
 
 Set an `aria-label` on each `EuiTablePagination` and set its `aria-controls` to the table's `id`. Give icon-only header cells a text label with `EuiScreenReaderOnly`. Give icon buttons and checkboxes in cells an `aria-label`.

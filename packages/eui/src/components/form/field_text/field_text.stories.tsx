@@ -14,6 +14,7 @@ import {
 } from '../../../../.storybook/utils';
 
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiButton } from '../../button';
 import { EuiFormRow } from '../form_row';
 import { EuiFieldText, EuiFieldTextProps } from './field_text';
 
@@ -170,6 +171,139 @@ export const WithPlaceholder: Story = {
     <EuiFormRow label="Phone number">
       <EuiFieldText placeholder="+33600000000" />
     </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelWithHelpText: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      helpText="Use the `major.minor` format. You can use wildcards `*` to span over multiple versions."
+      label="Version"
+    >
+      <EuiFieldText placeholder="2.*" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LongLabel: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow label="Numeric version (e.g. `2.*`)">
+      <EuiFieldText />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const HelpTextClarifyingInput: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      helpText="Use shorthand notation, such as 30s, 10m, or 1h."
+      label="Timeout"
+    >
+      <EuiFieldText />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const HelpTextCompleteSentence: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      helpText="This is the name that will be visible to other users."
+      label="Name"
+    >
+      <EuiFieldText />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PlaceholderWithSimpleExample: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      helpText="Include the international call prefix."
+      label="Phone number"
+    >
+      <EuiFieldText placeholder="+33600000000" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PlaceholderStartingWithExample: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow helpText="Include the port number." label="Endpoint">
+      <EuiFieldText placeholder="e.g. https://example.com:9500" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PlaceholderWithEssentialHelpText: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow helpText="Enter a valid IP address." label="Source">
+      <EuiFieldText placeholder="192.168.132.6" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PlaceholderWithNoValue: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFormRow
+      helpText="Enter CIDR or IP address. For example, `192.168.132.6/22`."
+      label="Source"
+    >
+      <EuiFieldText placeholder="Type here" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelsAsPlaceholders: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFlexGroup responsive={false} style={{ maxWidth: 600 }}>
+      <EuiFlexItem>
+        <EuiFormRow>
+          <EuiFieldText aria-label="Key" placeholder="Key" />
+        </EuiFormRow>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiFormRow>
+          <EuiFieldText aria-label="Value" placeholder="Value" />
+        </EuiFormRow>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiFormRow>
+          <EuiButton>Add</EuiButton>
+        </EuiFormRow>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelsOutsideFields: Story = {
+  render: (_args: EuiFieldTextProps) => (
+    <EuiFlexGroup responsive={false} style={{ maxWidth: 600 }}>
+      <EuiFlexItem>
+        <EuiFormRow label="Key">
+          <EuiFieldText />
+        </EuiFormRow>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiFormRow label="Value">
+          <EuiFieldText />
+        </EuiFormRow>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiFormRow hasEmptyLabelSpace>
+          <EuiButton>Add</EuiButton>
+        </EuiFormRow>
+      </EuiFlexItem>
+    </EuiFlexGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

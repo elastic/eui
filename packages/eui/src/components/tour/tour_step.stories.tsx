@@ -289,3 +289,41 @@ export const StandaloneSteps: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const ConciseStepContent: Story = {
+  render: (_args: EuiTourStepProps) => (
+    <EuiTourStep
+      anchorPosition="downLeft"
+      content="View hits for a particular day, the last year, or whatever time range contains your data."
+      isStepOpen
+      minWidth={300}
+      onFinish={() => {}}
+      step={2}
+      stepsTotal={4}
+      subtitle="View and search data"
+      title="Adjust the time range"
+    >
+      <EuiButton>Time range</EuiButton>
+    </EuiTourStep>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LengthyStepContent: Story = {
+  render: (_args: EuiTourStepProps) => (
+    <EuiTourStep
+      anchorPosition="downLeft"
+      content="Now try altering the scope of the date range. You can use the date picker's dropdown menu to select common, preformatted time ranges, or manually enter a custom date range of your own. You can also pick relative or absolute dates, set the range to refresh automatically, and save the range as a favorite."
+      isStepOpen
+      minWidth={300}
+      onFinish={() => {}}
+      step={2}
+      stepsTotal={4}
+      subtitle="View and search data"
+      title="Alter the current date range"
+    >
+      <EuiButton>Time range</EuiButton>
+    </EuiTourStep>
+  ),
+  parameters: { vrt: { skip: true } },
+};

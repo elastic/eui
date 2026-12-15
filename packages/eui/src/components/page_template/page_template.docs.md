@@ -66,7 +66,75 @@ Use `EuiPageTemplate.EmptyPrompt` when the page has no content yet or needs setu
 
 ## Guidelines
 
-For when to center content, empty and error states, and converting from older layouts, see the [page template guidelines](/docs/patterns/page-template/).
+### Converting from legacy layouts
+
+Use the namespaced parts, such as `EuiPageTemplate.Header`, as much as possible. This makes top level props propagate and keeps alignment through the stacking order. Use the non-namespaced versions, such as `EuiPageSection`, only when you deliberately don't want the props to be inherited.
+
+<!-- eui-do image="/img/guidelines/page-template/do_1.png" alt="Good example of Canvas using template components" text="Use EuiPageTemplate with incorporated EuiPageTemplate.Header and EuiPageTemplate.Section" -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_1.png" alt="Bad example of Canvas using old components" text="Using plain EuiPage components for wrapping entire page layouts is very manual and no longer matches the template." -->
+
+### When to center content
+
+Whether or not the page has side navigation, any empty, loading or error state that takes up the whole page should be centered vertically and horizontally. Use `alignment="center"` on the page section. Most empty states can use `EuiPageTemplate.EmptyPrompt`, which centers the content for you.
+
+<!-- eui-do image="/img/guidelines/page-template/do_2.png" alt="Good example of CCR showing centered content in a panel" text="Use fully centered alignment for empty states even when using tabs." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_2.png" alt="Bad example of CCR showing only horizontally centered content" text="Horizontally centered only content will mismatch the basic template." -->
+
+<!-- eui-do image="/img/guidelines/page-template/do_3.png" alt="Good example of Dashboards showing just centered content in a panel" text="Utilize the empty prompt component for fully empty pages and hide the page header." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_3.png" alt="Bad example of Dashboards showing centered content with duplicate information from the page header" text="Duplicate content between page header and empty state contents isn't helpful." -->
+
+### Empty pages
+
+#### When the whole page is empty
+
+Use `EuiPageTemplate.EmptyPrompt` to replace the whole page.
+
+<!-- eui-do image="/img/guidelines/page-template/do_3.png" alt="Good example of Dashboards showing just centered content in a panel" text="Utilize the empty state component which automatically adds panelling and centering." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_4.png" alt="Bad example of Dashboards showing basic empty state sentence" text="Just replacing page content with a simple sentence creates incorrect hierarchy." -->
+
+<!-- eui-do image="/img/guidelines/page-template/do_3.png" alt="Good example of Dashboards showing just centered content in a panel" text="Utilize the empty state component with a specific call to action." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_5.png" alt="Bad example of Dashboards showing centered content but with only a sentence and no actions" text="Ambiguous empty state messages without any actions are not helpful." -->
+
+#### Empty state due to insufficient permissions
+
+Say that permissions are the reason for the empty state. If possible, link to an admin contact.
+
+<!-- eui-do image="/img/guidelines/page-template/do_6.png" alt="Good example of read-only Dashboards showing empty state with insufficient permissions explanations and action" text="Provide more explanation within the empty state." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_6.png" alt="Bad example of read-only Dashboards showing basic empty state sentence" text="Ambiguous empty states without any actions can feel like an error." -->
+
+#### Empty page content that still needs the page header
+
+If necessary, use `EuiPageTemplate.EmptyPrompt` alongside `EuiPageTemplate.Header`. Remove any UI that can't be used while the page is empty.
+
+<!-- eui-do image="/img/guidelines/page-template/do_7.png" alt="Good example of Canvas listing page with default contents replaced with single empty prompt and call to action" text="Hide unusable elements and utilize the empty state with one or more specific calls to action." -->
+<!-- eui-dont image="/img/guidelines/page-template/do_1.png" alt="Bad example of Canvas listing page with empty table and visible controls" text="Empty tables with filters that won't find any results and duplicate actions are not necessary." -->
+
+<!-- eui-do image="/img/guidelines/page-template/do_8.png" alt="Good example of Categories using just a simple empty state" text="Use only the empty prompt with explanations and a call to action." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_8.png" alt="Bad example of Categories duplicating the category labelling in page header and empty state" text="Page headers are not as necessary when the same labelling is used throughout other parts of the page." -->
+
+### Error and loading states
+
+#### When loading the content
+
+If the entire page renders as an empty or error state after loading, make the loading state an entire page too.
+
+<!-- eui-do image="/img/guidelines/page-template/do_9.png" alt="Good example of loading state ending in an error state using centered empty prompt for both" text="Use the empty prompt as a loading state followed by an empty prompt styled as a error/empty state (or loaded content)." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_9.png" alt="Bad example of loading state not using empty prompt ending in an error state changes the whole page contents" text="Temporarily showing content like the page headers when loading then removing those elements on error is jarring." -->
+
+#### Callouts versus empty prompts
+
+Use one `EuiPageTemplate.EmptyPrompt` when the whole page is empty or in error. Never use empty prompts to stack several errors on the same page.
+
+<!-- eui-do image="/img/guidelines/page-template/do_10.png" alt="Good example of Edit page with errors and warnings as callouts" text="Use the EuiCallOut components for stacking error messages alongside content." -->
+<!-- eui-dont image="/img/guidelines/page-template/dont_10.png" alt="Bad example of Edit page with stacked empty prompts and hardly any content visible" text="Multiple large empty prompts pushes the main content out of view and, without actions, harms UX." -->
+
+#### Tabbed content
+
+Treat the content under tabs as full page content. If it is the only content of the tab, use empty prompts for empty, loading and error states. The context of the state decides whether an empty prompt or a callout is appropriate.
+
+<!-- eui-do image="/img/guidelines/page-template/do_11a.png" alt="Good example of Index management with empty prompt showing privileges error" text="If the error blocks all interactions of the tabbed content, a centered empty prompt may be warranted." -->
+<!-- eui-do image="/img/guidelines/page-template/do_11b.png" alt="Good example of Index management with callout showing simple API error" text="If the error is not detrimental or blocking lots of user interaction, a simple callout may suffice. Though this example could also be an empty prompt." -->
+
 
 ## API
 

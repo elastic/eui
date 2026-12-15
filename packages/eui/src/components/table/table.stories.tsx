@@ -26,6 +26,7 @@ import {
 import { EuiButtonIcon } from '../button';
 import { EuiCheckbox } from '../form';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiHealth } from '../health';
 import { EuiToolTip } from '../tool_tip';
 
 import { EuiTable, EuiTableProps } from './table';
@@ -496,6 +497,128 @@ export const CellContent: Story = {
             not fit inside the cell, so the row keeps a predictable height no
             matter how much text it holds.
           </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColumnSizedToContent: Story = {
+  render: (_args: EuiTableProps) => (
+    <EuiTable scrollableInline tableLayout="auto" responsiveBreakpoint={false}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Status</EuiTableHeaderCell>
+        <EuiTableHeaderCell width="5em" align="right">
+          Orders
+        </EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell>Lisa Nguyen</EuiTableRowCell>
+          <EuiTableRowCell>
+            <EuiHealth color="success">Active</EuiHealth>
+          </EuiTableRowCell>
+          <EuiTableRowCell width="5em" align="right">
+            3
+          </EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Ben Park</EuiTableRowCell>
+          <EuiTableRowCell>
+            <EuiHealth color="danger">Inactive</EuiHealth>
+          </EuiTableRowCell>
+          <EuiTableRowCell width="5em" align="right">
+            12
+          </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColumnTooNarrow: Story = {
+  render: (_args: EuiTableProps) => (
+    <EuiTable scrollableInline tableLayout="auto" responsiveBreakpoint={false}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Status</EuiTableHeaderCell>
+        <EuiTableHeaderCell width="3em" maxWidth="3em" align="right">
+          Orders
+        </EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell>Lisa Nguyen</EuiTableRowCell>
+          <EuiTableRowCell>
+            <EuiHealth color="success">Active</EuiHealth>
+          </EuiTableRowCell>
+          <EuiTableRowCell width="3em" maxWidth="3em" align="right">
+            3
+          </EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Ben Park</EuiTableRowCell>
+          <EuiTableRowCell>
+            <EuiHealth color="danger">Inactive</EuiHealth>
+          </EuiTableRowCell>
+          <EuiTableRowCell width="3em" maxWidth="3em" align="right">
+            12
+          </EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RightAlignedNumbers: Story = {
+  render: (_args: EuiTableProps) => (
+    <EuiTable scrollableInline tableLayout="auto" responsiveBreakpoint={false}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Item</EuiTableHeaderCell>
+        <EuiTableHeaderCell align="right">Revenue</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell>Project A</EuiTableRowCell>
+          <EuiTableRowCell align="right">1,234.56</EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Project B</EuiTableRowCell>
+          <EuiTableRowCell align="right">89.90</EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Project C</EuiTableRowCell>
+          <EuiTableRowCell align="right">502.00</EuiTableRowCell>
+        </EuiTableRow>
+      </EuiTableBody>
+    </EuiTable>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LeftAlignedNumbers: Story = {
+  render: (_args: EuiTableProps) => (
+    <EuiTable scrollableInline tableLayout="auto" responsiveBreakpoint={false}>
+      <EuiTableHeader>
+        <EuiTableHeaderCell>Item</EuiTableHeaderCell>
+        <EuiTableHeaderCell>Revenue</EuiTableHeaderCell>
+      </EuiTableHeader>
+      <EuiTableBody>
+        <EuiTableRow>
+          <EuiTableRowCell>Project A</EuiTableRowCell>
+          <EuiTableRowCell>1,234.56</EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Project B</EuiTableRowCell>
+          <EuiTableRowCell>89.90</EuiTableRowCell>
+        </EuiTableRow>
+        <EuiTableRow>
+          <EuiTableRowCell>Project C</EuiTableRowCell>
+          <EuiTableRowCell>502.00</EuiTableRowCell>
         </EuiTableRow>
       </EuiTableBody>
     </EuiTable>

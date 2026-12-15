@@ -53,11 +53,19 @@ Toasts are for short feedback about a user action. A toast should contain a mess
 
 Do: "Your folder was moved". Don't greet users with a toast when they open a page, such as "Haven't seen you in a while".
 
+<!-- eui-do id="display-euitoast--current-action-toast" text="Use a toast for a brief message about the current action." height="87" -->
+
+<!-- eui-dont id="display-euitoast--greeting-toast" text="Greet users with a toast when they open a page." height="87" -->
+
 ### Most often, it is a single line of text
 
 Users should be able to read the message in 6 to 7 seconds, so set the toast lifetime accordingly. Get straight to the point and rarely use more than one line.
 
 Do not cram a lot of detail into a toast. For example, form errors should stay visible in callouts and validation on the form. They do not need to be spelled out in the toast. Use a short toast such as "Check your form for errors".
+
+<!-- eui-do id="display-euitoast--single-line-toast" text="A single line of text is readable at a glance." height="87" -->
+
+<!-- eui-dont id="display-euitoast--error-list-toast" text="Cram a lot of detail into a toast. These errors should persist in callouts and validations on the form. They don't need to be spelled out in the toast." height="171" -->
 
 ### Toasts can have at most two actions
 
@@ -65,30 +73,45 @@ A toast should have one action most of the time. Use a one-word label. If you ne
 
 If you need more actions, or the action is important enough to interrupt the user, use a [modal](/docs/components/modal/). For example, "All messages will be deleted" is better as a confirmation modal. Do not align buttons in toasts to the left.
 
+<!-- eui-do id="display-euitoast--single-action-toast" text="Use only one action per toast and favor a one-word label." height="131" -->
+
+<!-- eui-dont id="display-euitoast--multiple-actions-toast" text="Use multiple actions. Don't align buttons in toasts to the left. This message is better in a confirmation modal." height="171" -->
+
 ### Icons should emphasize actions
 
 Each color shows a matching icon. Override it with `iconType` only when a more specific icon adds clear meaning. For example, do not use a help icon on a "Message sent" toast.
+
+<!-- eui-do id="display-euitoast--default-icon-toasts" text="The default icons communicate message type at a glance. Override with iconType only when a more specific icon adds clear meaning." height="186" -->
+
+<!-- eui-dont id="display-euitoast--unrelated-icon-toast" text="Override the icon with something unrelated or hard to understand. It distracts from the message." height="87" -->
 
 ### Display one toast at a time
 
 Users should be able to take in all the details of one toast before the next one arrives. Do not stack toasts.
 
+<!-- eui-do id="display-euitoast--single-toast" text="Display one toast at a time." height="87" -->
+
+<!-- eui-dont id="display-euitoast--stacked-toasts" text="Stack toasts." height="230" -->
+
 ### Keep messages as short as possible
 
 For common actions such as create, add, delete, remove and save, include the object type, the object name if available, and the past tense of the action. Include the name only if it is not too long, and use single quotation marks around it if that clarifies the meaning. Do not use the generic "Your object".
 
-- Do: "User 'Casey Smith' was added"
-- Don't: "Your object has been saved"
+<!-- eui-do id="display-euitoast--object-name-toast" text="Include the object name if it's not too long. Use single quotation marks around the object name if it helps clarify meaning." height="87" -->
+
+<!-- eui-dont id="display-euitoast--generic-object-toast" text="Use the generic 'Your object.'" height="87" -->
 
 Do not include the word "successfully". It is implied.
 
-- Do: "Dashboard 'My_dashboard' was saved"
-- Don't: "Dashboard 'My_dashboard' was successfully saved"
+<!-- eui-do id="display-euitoast--success-message-format" text="Use this format for a success message." height="135" -->
+
+<!-- eui-dont id="display-euitoast--successfully-in-message" text="Include 'successfully.'" height="111" -->
 
 For a message about multiple objects, include the object count, but not the names of the objects.
 
-- Do: "4 visualizations were deleted"
-- Don't: "Visualization 1, Visualization 2, Visualization 3, and Visualization 4 were deleted"
+<!-- eui-do id="display-euitoast--object-count-toast" text="Include the object count." height="87" -->
+
+<!-- eui-dont id="display-euitoast--object-names-list-toast" text="Overwhelm the user by listing the names of all the objects." height="135" -->
 
 ### Use call-to-action buttons when the content needs more room
 
@@ -96,7 +119,9 @@ Sometimes the content is too involved to fit in the small space of a toast. This
 
 For example, use "Your visualization has an error" with the text "The maximum bucket size of 200 was exceeded" and an action "See the full error". Do not put a callout with a long error trace inside the toast.
 
-<!-- eui-story id="display-euitoast--summary-with-action" label="EuiToast with a summary and an action" height="155" -->
+<!-- eui-do id="display-euitoast--summary-with-action" text="Use the toast message to provide a summary and a button to link to the full content." height="155" -->
+
+<!-- eui-dont id="display-euitoast--error-trace-call-out-toast" text="Cram a lot of content into the small space of a toast." height="241" -->
 
 ## API
 

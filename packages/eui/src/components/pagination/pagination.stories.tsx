@@ -12,9 +12,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { EuiPagination, EuiPaginationProps } from './pagination';
 import { EuiButtonEmpty } from '../button';
+import { EuiBasicTable } from '../basic_table';
 import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiLoadingSpinner } from '../loading';
+import { EuiPanel } from '../panel';
 import { EuiPopover } from '../popover';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiPaginationProps> = {
   title: 'Navigation/EuiPagination/EuiPagination',
@@ -213,5 +217,97 @@ export const RowsPerPage: Story = {
       </EuiFlexGroup>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowsPerPageWithShowAll: Story = {
+  render: (_args: EuiPaginationProps) => (
+    <EuiFlexGroup alignItems="flexStart" direction="column" gutterSize="s">
+      <EuiButtonEmpty
+        color="text"
+        iconSide="right"
+        iconType="chevronSingleDown"
+        size="xs"
+      >
+        Rows per page: 10
+      </EuiButtonEmpty>
+      <EuiPanel hasShadow paddingSize="none">
+        <EuiContextMenuItem icon="check">10 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">20 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">All rows</EuiContextMenuItem>
+      </EuiPanel>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowsPerPageTooManyOptions: Story = {
+  render: (_args: EuiPaginationProps) => (
+    <EuiFlexGroup alignItems="flexStart" direction="column" gutterSize="s">
+      <EuiButtonEmpty
+        color="text"
+        iconSide="right"
+        iconType="chevronSingleDown"
+        size="xs"
+      >
+        Rows per page: 10
+      </EuiButtonEmpty>
+      <EuiPanel hasShadow paddingSize="none">
+        <EuiContextMenuItem icon="check">10 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">15 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">20 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">30 rows</EuiContextMenuItem>
+        <EuiContextMenuItem icon="empty">50 rows</EuiContextMenuItem>
+      </EuiPanel>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LoadMoreAction: Story = {
+  render: (_args: EuiPaginationProps) => (
+    <EuiFlexGroup alignItems="flexStart" direction="column" gutterSize="s">
+      <EuiBasicTable
+        columns={[
+          { field: 'name', name: 'Name' },
+          { field: 'size', name: 'Size' },
+        ]}
+        items={[
+          { name: 'access.log', size: '2 MB' },
+          { name: 'error.log', size: '340 KB' },
+          { name: 'audit.log', size: '1 MB' },
+          { name: 'slow.log', size: '96 KB' },
+        ]}
+        tableCaption="Log files"
+      />
+      <EuiButtonEmpty iconType="refresh" size="s">
+        Load more
+      </EuiButtonEmpty>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InfiniteScroll: Story = {
+  render: (_args: EuiPaginationProps) => (
+    <EuiFlexGroup alignItems="flexStart" direction="column" gutterSize="s">
+      <EuiBasicTable
+        columns={[
+          { field: 'name', name: 'Name' },
+          { field: 'size', name: 'Size' },
+        ]}
+        items={[
+          { name: 'access.log', size: '2 MB' },
+          { name: 'error.log', size: '340 KB' },
+          { name: 'audit.log', size: '1 MB' },
+          { name: 'slow.log', size: '96 KB' },
+        ]}
+        tableCaption="Log files"
+      />
+      <EuiText color="subdued" size="s">
+        <EuiLoadingSpinner size="m" /> Loading more
+      </EuiText>
+    </EuiFlexGroup>
+  ),
   parameters: { vrt: { skip: true } },
 };

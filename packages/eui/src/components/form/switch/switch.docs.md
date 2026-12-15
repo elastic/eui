@@ -50,13 +50,22 @@ The label should be static, action-oriented and describe the feature. Describe t
 
 Do not start with statements such as "If true" or "If enabled".
 
+<!-- eui-do id="forms-euiswitch--static-noun-label" text="Use a static noun describing the setting to turn on or off." height="48" -->
+<!-- eui-dont id="forms-euiswitch--if-enabled-label" text="Start with statements such as If true or If enabled." height="48" -->
+
 If the label starts with a verb ("Use A", "Show B"), add help text with more detail, for example with `EuiFormRow` and its `helpText`. Do not use only a verb, such as "Enable". Generic verbs alone make options unclear.
+
+<!-- eui-do id="forms-euiswitch--verb-label-with-help-text" text="If relevant, start with a verb (Use A, Show B) and add help text to provide more info." height="68" -->
+<!-- eui-dont id="forms-euiswitch--verb-only-label" text="Use only a verb. Generic verbs alone make options unclear." height="48" -->
 
 ### Past tense
 
 Use past tense only when labelling a list of previously created items, like in a table header. For example, a column of switches named "Enabled".
 
 Do not change the label to represent the current state of the switch, for example "Log enabled".
+
+<!-- eui-do id="forms-euiswitch--past-tense-in-table" text="In a list of already created items, use the past tense." height="142" -->
+<!-- eui-dont id="forms-euiswitch--state-in-label" text="Change the label to represent the current state of the switch." height="48" -->
 
 ## API
 

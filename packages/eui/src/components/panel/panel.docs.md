@@ -66,25 +66,33 @@ Panels are a basic building block with many styles. They help segment and group 
 
 If the same panel style is used across several nested panels, the hierarchy is confusing and panels lose their value. There is no fixed order of styles. Varying the styles guides the user through the relationship of the content.
 
-<!-- eui-story id="layout-euipanel--nesting" label="EuiPanel nested" height="172" -->
+<!-- eui-do id="layout-euipanel--nesting" text="Break up stacked panel styles with different style combinations." height="172" -->
 
-Do break up stacked panel styles with different combinations, as above. Don't use the same style in a stack that is 3 or more panels deep.
+<!-- eui-dont id="layout-euipanel--nested-panels-same-style" text="Too many of same panel style in a stack of panels (3+ deep) isn't helpful." height="172" -->
 
 ### Do not overuse panels
 
 It is easy to think that everything needs a panel. Think about why you need one, and whether too many elements are competing for attention.
 
-Do reserve panels for drawing attention to certain elements. To keep a panel only for containment, remove its styles with `color="transparent"` and `paddingSize="none"`.
+<!-- eui-do id="layout-euipanel--reserved-panel" text="Reserve panels for drawing attention to certain elements." height="172" -->
+
+<!-- eui-do id="layout-euipanel--containment-only-panel" text="Remove panel styles but keep the component purely for containment." height="164" -->
 
 ### Limit the use of shadows
 
-Shadows draw focus to a single layer of a page. When everything has a shadow, it is too noisy. Use shadows sparingly, ideally at the top or bottom of the stack. Do remove the shadows from all but one layer of a panel stack. Don't stack several shadowed panels.
+Shadows draw focus to a single layer of a page. When everything has a shadow, it is too noisy. Use shadows sparingly, ideally at the top or bottom of the stack.
+
+<!-- eui-do id="layout-euipanel--single-shadow-layer" text="Minimize shadows within a panel stack by removing the shadows from all but a single layer." height="172" -->
+
+<!-- eui-dont id="layout-euipanel--stacked-shadows" text="Stacking multiple shadowed panels is too noisy." height="172" -->
 
 ### Sibling panels
 
-When sibling panels have the same meaning and interaction, like cards, keep them visually similar. Do use the same styles for cards in a row.
+When sibling panels have the same meaning and interaction, like cards, keep them visually similar. You can also use panels to separate main content from aside content. Then give the main content visual prominence.
 
-You can also use panels to separate main content from aside content. Then give the main content visual prominence. Do emphasize only the main content panel, for example with a shadow, and give the aside panel a transparent color with a border.
+<!-- eui-do id="layout-euipanel--sibling-cards" text="Use the same styles for cards in a row." height="240" width="768" -->
+
+<!-- eui-do id="layout-euipanel--main-and-aside-panels" text="Only emphasize the main content panel." height="140" width="768" -->
 
 ## API
 

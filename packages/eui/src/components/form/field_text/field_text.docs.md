@@ -60,7 +60,8 @@ Use `fullWidth` to fill the container and `compressed` for dense layouts.
 
 Avoid long labels, but don't sacrifice clarity. Say what the field is in the label. If needed, put additional information in help text and tooltips. Don't put everything in the label, it is hard to scan.
 
-For example, use the label "Version" with the help text "Use the `major.minor` format. You can use wildcards `*` to span over multiple versions." Don't use the label "Numeric version (e.g. `2.*`)".
+<!-- eui-do id="forms-euifieldtext--label-with-help-text" text="Say what the field is in the label. Use help text for additional information." height="124" -->
+<!-- eui-dont id="forms-euifieldtext--long-label" text="Put everything in the label. It's hard to scan." height="88" -->
 
 ### Hint text
 
@@ -70,19 +71,27 @@ Place hints and instructions outside the field, in help text, so they are always
 - Give clarifying details on what to type: "Enter the full 32-character ID."
 - Tell the user where to find the information you are asking for: "Find the Elasticsearch cluster ID on the main administration page of your deployment."
 
-For example, the help text "Use shorthand notation, such as 30s, 10m, or 1h." for a "Timeout" field clarifies what goes inside it.
+<!-- eui-do id="forms-euifieldtext--help-text-clarifying-input" text="Help users make the right decision by clarifying what goes inside a field." height="108" -->
+<!-- eui-do id="forms-euifieldtext--help-text-complete-sentence" text="Use complete sentences and ending punctuation." height="108" -->
 
 ### Placeholder text
 
 Use `placeholder` to describe the expected value or to give a useful example, for example `+33600000000` for a phone number. Don't start it with "for example" or "e.g.".
 
-<!-- eui-story id="forms-euifieldtext--with-placeholder" label="With placeholder" height="88" -->
+<!-- eui-do id="forms-euifieldtext--placeholder-with-simple-example" text="Provide a simple example that highlights the expected syntax or value." height="108" -->
+<!-- eui-dont id="forms-euifieldtext--placeholder-starting-with-example" text="Start with `for example`, or `e.g.`." height="108" -->
 
 Add placeholder text in addition to the label and help text, not as a replacement. Omit it if it adds no value, and keep it short. Don't use text that adds no value, such as "Type here".
 
-Put information that is essential to complete the form, such as "Enter a valid IP address.", in help text outside the field so it is always visible. Don't hide it in the placeholder.
+Put information that is essential to complete the form in help text outside the field so it is always visible.
+
+<!-- eui-do id="forms-euifieldtext--placeholder-with-essential-help-text" text="Place info essential to completing the form outside the field so that it is always visible." height="108" -->
+<!-- eui-dont id="forms-euifieldtext--placeholder-with-no-value" text="Use text that adds no value, such as Type here." height="108" -->
 
 When space is limited and the UI is very simple, you can use labels as placeholder text, for example "Key" and "Value" fields in a row with an "Add" button. This must stay an exception. If space allows it, put labels outside the fields. A row without a label next to labelled fields needs `hasEmptyLabelSpace` on its `EuiFormRow`.
+
+<!-- eui-do id="forms-euifieldtext--labels-as-placeholders" text="When space is limited and the UI is very simple, you can use field labels as placeholder text. This must stay an exception." height="68" width="600" -->
+<!-- eui-do id="forms-euifieldtext--labels-outside-fields" text="If space allows it, prefer following the rule described earlier with labels outside of the fields." height="88" width="600" -->
 
 ## API
 

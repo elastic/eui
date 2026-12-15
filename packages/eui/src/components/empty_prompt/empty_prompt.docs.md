@@ -102,11 +102,19 @@ Use the vertical layout when the content is small: a title and two paragraphs at
 
 Use the horizontal layout when you have a long body, several actions and a footer, and you can provide an illustration. An illustration is required for this layout.
 
+<!-- eui-do id="display-euiemptyprompt--short-text-vertical" text="Use the vertical layout when the text is 1 to 2 sentences." height="252" -->
+
+<!-- eui-do id="display-euiemptyprompt--long-text-horizontal" text="Use the horizontal layout when you have a long description, and you can provide an illustration." height="520" width="768" -->
+
 ### Icons and illustrations
 
 Icons and illustrations must first communicate meaning. They are also a chance to delight users and show the Elastic brand.
 
 Illustrations stand out, so use one illustration per page. Several illustrations can make the page too crowded. An illustration works better in a horizontal layout. Avoid icons and illustrations that mean nothing or do not relate to the content.
+
+<!-- eui-do id="display-euiemptyprompt--illustration-horizontal" text="An illustration works better in a horizontal layout." height="480" width="768" -->
+
+<!-- eui-dont id="display-euiemptyprompt--unrelated-icon" text="Avoid using icons and illustrations that don't mean anything and are not related to the content." height="252" -->
 
 ### Panel color
 
@@ -123,9 +131,17 @@ Pick the panel `color` for the page template. If the empty prompt sits inside an
 
 Put the link after the body when the prompt has no call to action. When there is a call to action, put the link in the footer.
 
+<!-- eui-do id="display-euiemptyprompt--learn-more-after-body" text="Add the 'Learn more' link after the description when the empty prompt doesn't contain a call to action." height="208" -->
+
+<!-- eui-do id="display-euiemptyprompt--learn-more-in-footer" text="Add the 'Learn more' link in the footer when the empty prompt contains a call to action." height="316" -->
+
 ### Multiple empty states
 
 When a page has several empty states, avoid several primary actions and several icons or illustrations. Use secondary actions and no icons or illustrations to reduce visual noise. To make one empty state stand out, consider an illustration or a primary action for it. Do not mix different types of empty states. Be consistent.
+
+<!-- eui-do id="display-euiemptyprompt--multiple-empty-states-secondary" text="Use secondary actions and no icons or illustrations when displaying multiple empty states." height="192" width="768" -->
+
+<!-- eui-dont id="display-euiemptyprompt--mixed-empty-states" text="Avoid mixing different types of empty states. Be consistent." height="248" width="768" -->
 
 ## API
 

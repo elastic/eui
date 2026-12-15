@@ -127,3 +127,17 @@ export const FullWidthCompressed: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
+
+export const PlaceholderWithSearchAction: Story = {
+  render: (_args: EuiFieldSearchProps) => (
+    <EuiFieldSearch placeholder="Find apps and content. Ex: Discover" />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PlaceholderWithEllipsis: Story = {
+  render: (_args: EuiFieldSearchProps) => (
+    <EuiFieldSearch placeholder="Search..." />
+  ),
+  parameters: { vrt: { skip: true } },
+};

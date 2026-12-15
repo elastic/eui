@@ -10,6 +10,16 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
+import { EuiFieldPassword, EuiFieldText } from '../form';
+import { EuiIcon } from '../icon';
+import { EuiLink } from '../link';
+import { EuiPanel } from '../panel';
+import { EuiPopover } from '../popover';
+import { EuiSpacer } from '../spacer';
+import { EuiText } from '../text';
+import { EuiTitle } from '../title';
+import { EuiToolTip } from '../tool_tip';
 
 import {
   disableStorybookControls,
@@ -19,6 +29,7 @@ import {
 import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
 import { EuiButton, Props as EuiButtonProps } from './button';
 import { EuiButtonEmpty } from './button_empty';
+import { EuiButtonIcon } from './button_icon';
 
 const meta: Meta<EuiButtonProps> = {
   title: 'Navigation/EuiButton',
@@ -298,6 +309,650 @@ export const SaveAndCancel: Story = {
         </EuiFlexItem>
         <EuiFlexItem grow={false}>
           <EuiButton fill>Save dashboard</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const IconButtonsForUniversalActions: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiToolTip content="Edit" disableScreenReaderOutput>
+            <EuiButtonIcon size="m" iconType="pencil" aria-label="Edit" />
+          </EuiToolTip>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiToolTip content="Expand" disableScreenReaderOutput>
+            <EuiButtonIcon size="m" iconType="maximize" aria-label="Expand" />
+          </EuiToolTip>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const IconOnlyStandardButtons: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiButton>
+            <EuiIcon type="pencil" aria-label="Edit" />
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton>
+            <EuiIcon type="maximize" aria-label="Expand" />
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ButtonWithMatchingIconButton: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="xs" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiButton size="m">Button</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiToolTip content="Settings" disableScreenReaderOutput>
+            <EuiButtonIcon
+              iconType="gear"
+              color="primary"
+              size="m"
+              aria-label="Settings"
+            />
+          </EuiToolTip>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MixedColorsAndSizes: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="xs" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiButton size="m">Button</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiToolTip content="Delete" disableScreenReaderOutput>
+            <EuiButtonIcon
+              iconType="trash"
+              color="danger"
+              size="xs"
+              aria-label="Delete"
+            />
+          </EuiToolTip>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidthLoginForm: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l" style={{ maxWidth: 320 }}>
+        <EuiTitle size="xs">
+          <h3>Log in to your account</h3>
+        </EuiTitle>
+        <EuiSpacer size="m" />
+        <EuiFieldText fullWidth placeholder="Username" aria-label="Username" />
+        <EuiSpacer size="s" />
+        <EuiFieldPassword
+          fullWidth
+          placeholder="Password"
+          aria-label="Password"
+        />
+        <EuiSpacer size="m" />
+        <EuiButton fill fullWidth>
+          Log in
+        </EuiButton>
+        <EuiSpacer size="s" />
+        <EuiText size="s" textAlign="center">
+          <EuiLink href="#">Forgot password</EuiLink>
+        </EuiText>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidthInLargeForm: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l">
+        <EuiTitle size="xs">
+          <h3>Dashboard settings</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiText size="s">
+          <p>Name the dashboard and choose who can see it.</p>
+        </EuiText>
+        <EuiSpacer size="m" />
+        <EuiFlexGroup gutterSize="m" responsive={false} alignItems="center">
+          <EuiFlexItem>
+            <EuiButton fill fullWidth>
+              Save
+            </EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ContinueAndSaveWithIcons: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill iconType="chevronSingleRight" iconSide="right">
+            Continue
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill color="success" iconType="check">
+            Save and complete
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const UnnecessaryIcon: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiButton fill iconType="tablePlus" iconSide="right">
+        Create index pattern
+      </EuiButton>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OnePrimaryButtonPerLayout: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l" style={{ maxWidth: 420 }}>
+        <EuiFlexGroup
+          responsive={false}
+          justifyContent="spaceBetween"
+          alignItems="flexStart"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiTitle size="s">
+              <h3>Dashboard settings</h3>
+            </EuiTitle>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton>Import</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+        <EuiSpacer size="m" />
+        <EuiText size="s">
+          <p>Review the settings before you save the dashboard.</p>
+        </EuiText>
+        <EuiSpacer size="m" />
+        <EuiFlexGroup gutterSize="s" responsive={false}>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Save</EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty color="danger">Delete</EuiButtonEmpty>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ManyPrimaryButtons: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l" style={{ maxWidth: 420 }}>
+        <EuiFlexGroup
+          responsive={false}
+          justifyContent="spaceBetween"
+          alignItems="flexStart"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiTitle size="s">
+              <h3>Dashboard settings</h3>
+            </EuiTitle>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Import</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+        <EuiSpacer size="m" />
+        <EuiText size="s">
+          <p>Review the settings before you save the dashboard.</p>
+        </EuiText>
+        <EuiSpacer size="m" />
+        <EuiFlexGroup gutterSize="s" responsive={false}>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Save</EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill color="danger">
+              Delete
+            </EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PrimaryWithEmptyButton: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill>Save</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MixedButtonStyles: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill>Save</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton>Cancel</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton color="danger" size="s" fill>
+            Delete
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TextButtonsInToolbar: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="s">
+        <EuiFlexGroup gutterSize="s" responsive={false} alignItems="center">
+          <EuiFlexItem grow={false}>
+            <EuiButton
+              color="text"
+              size="s"
+              iconType="chevronSingleDown"
+              iconSide="right"
+            >
+              Action one
+            </EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton
+              color="text"
+              size="s"
+              iconType="chevronSingleDown"
+              iconSide="right"
+            >
+              Action two
+            </EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton color="text" size="s" iconType="magnify">
+              Search
+            </EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill size="s">
+              Primary action
+            </EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionsInModalFooter: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel hasShadow paddingSize="l" style={{ maxWidth: 360 }}>
+        <EuiTitle size="xs">
+          <h3>Rename dashboard</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiText size="s">
+          <p>The new name is visible to everyone who can open the dashboard.</p>
+        </EuiText>
+        <EuiSpacer size="m" />
+        <EuiFlexGroup
+          gutterSize="s"
+          responsive={false}
+          justifyContent="flexEnd"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Rename</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionsInPopoverFooter: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel hasShadow paddingSize="m" style={{ maxWidth: 300 }}>
+        <EuiTitle size="xxs">
+          <h3>Filter by owner</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiText size="s">
+          <p>Show only dashboards you own.</p>
+        </EuiText>
+        <EuiSpacer size="m" />
+        <EuiFlexGroup
+          gutterSize="s"
+          responsive={false}
+          justifyContent="flexEnd"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty size="s">Clear</EuiButtonEmpty>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill size="s">
+              Apply
+            </EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionsOnLeftInPageForm: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l">
+        <EuiTitle size="s">
+          <h3>Create pipeline</h3>
+        </EuiTitle>
+        <EuiSpacer size="m" />
+        <EuiFieldText fullWidth aria-label="Pipeline name" placeholder="Name" />
+        <EuiSpacer size="m" />
+        <EuiFlexGroup gutterSize="s" responsive={false}>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Save</EuiButton>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionsOnRightInPageForm: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l">
+        <EuiTitle size="s">
+          <h3>Create pipeline</h3>
+        </EuiTitle>
+        <EuiSpacer size="m" />
+        <EuiFieldText fullWidth aria-label="Pipeline name" placeholder="Name" />
+        <EuiSpacer size="m" />
+        <EuiFlexGroup
+          gutterSize="s"
+          responsive={false}
+          justifyContent="flexEnd"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Save</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionNextToPageTitle: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l">
+        <EuiFlexGroup
+          responsive={false}
+          justifyContent="spaceBetween"
+          alignItems="flexStart"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiTitle size="s">
+              <h3>Pipelines</h3>
+            </EuiTitle>
+            <EuiText size="s" color="subdued">
+              <p>Manage how data is processed.</p>
+            </EuiText>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Create pipeline</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+        <EuiSpacer size="m" />
+        <EuiText size="s">
+          <p>logs-default, metrics-default, traces-default</p>
+        </EuiText>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CenteredActionInEmptyState: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel paddingSize="l">
+        <EuiText textAlign="center">
+          <h3>No pipelines yet</h3>
+          <p>Create a pipeline to start processing data.</p>
+          <EuiButton fill>Create pipeline</EuiButton>
+        </EuiText>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionsInContextMenu: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const closePopover = () => setIsOpen(false);
+
+    return (
+      <EuiPopover
+        id="actionsContextMenuPopover"
+        aria-label="Actions"
+        button={
+          <EuiButton
+            iconType="chevronSingleDown"
+            iconSide="right"
+            onClick={() => setIsOpen(!isOpen)}
+          >
+            Actions
+          </EuiButton>
+        }
+        isOpen={isOpen}
+        closePopover={closePopover}
+        panelPaddingSize="none"
+        anchorPosition="downLeft"
+      >
+        <EuiContextMenuPanel
+          items={[
+            <EuiContextMenuItem key="copy" icon="copy" onClick={closePopover}>
+              Copy
+            </EuiContextMenuItem>,
+            <EuiContextMenuItem key="edit" icon="pencil" onClick={closePopover}>
+              Edit
+            </EuiContextMenuItem>,
+            <EuiContextMenuItem key="share" icon="share" onClick={closePopover}>
+              Share
+            </EuiContextMenuItem>,
+          ]}
+        />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ManySeparateActionButtons: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton iconType="copy">Copy</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton iconType="pencil">Edit</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton iconType="share">Share</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SaveActionInModal: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel hasShadow paddingSize="l" style={{ maxWidth: 360 }}>
+        <EuiTitle size="xs">
+          <h3>Create dashboard</h3>
+        </EuiTitle>
+        <EuiSpacer size="m" />
+        <EuiFieldText
+          fullWidth
+          aria-label="Dashboard name"
+          placeholder="Name"
+        />
+        <EuiSpacer size="m" />
+        <EuiFlexGroup
+          gutterSize="s"
+          responsive={false}
+          justifyContent="flexEnd"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiButton fill>Save dashboard</EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ApplyActionInFilterPopover: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiPanel hasShadow paddingSize="m" style={{ maxWidth: 300 }}>
+        <EuiTitle size="xxs">
+          <h3>Filter</h3>
+        </EuiTitle>
+        <EuiSpacer size="s" />
+        <EuiFieldText fullWidth aria-label="Owner" placeholder="Owner" />
+        <EuiSpacer size="m" />
+        <EuiFlexGroup
+          gutterSize="s"
+          responsive={false}
+          justifyContent="flexEnd"
+        >
+          <EuiFlexItem grow={false}>
+            <EuiButton fill size="s">
+              Apply
+            </EuiButton>
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SaveAsDominantAction: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} justifyContent="flexEnd">
+        <EuiFlexItem grow={false}>
+          <EuiButtonEmpty>Tertiary</EuiButtonEmpty>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton>Secondary</EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill>Save</EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ApplyInsteadOfSave: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} justifyContent="flexEnd">
+        <EuiFlexItem grow={false}>
+          <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton>Apply</EuiButton>
         </EuiFlexItem>
       </EuiFlexGroup>
     );

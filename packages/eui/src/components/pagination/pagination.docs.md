@@ -84,7 +84,11 @@ Not all users understand how your data API works. They care about the data they 
 
 ### Give users control
 
-A "Rows per page" option is often enough to let users control how much data they see. Keep the choices simple, 2 or 3 options, and show the selector only when there are more rows than the smallest option. For example, if there are 9 rows and the smallest option is 10 rows per page, hide it. For shorter sets of data, include a "Show all" option.
+A "Rows per page" option is often enough to let users control how much data they see. Keep the choices simple, 2 or 3 options, and show the selector only when there are more rows than the smallest option. For example, if there are 9 rows and the smallest option is 10 rows per page, hide it.
+
+<!-- eui-do id="navigation-euipagination-euipagination--rows-per-page-with-show-all" text="For shorter sets of data, you may want to include a 'Show all' option." height="156" -->
+
+<!-- eui-dont id="navigation-euipagination-euipagination--rows-per-page-too-many-options" text="Overload the user with choices, stick to only 2-3 options." height="220" -->
 
 ### Optimize defaults
 
@@ -111,7 +115,9 @@ When you offer pagination, display options and filters, save the user's state in
 
 Infinite scrolling loads data as the user scrolls. This is the opposite of saving the user's pagination state, because the position in the list is lost as soon as they leave the page. Increase the rows per page or provide a "Load more" action.
 
-Do provide a direct action for users to load more data. Don't load more rows automatically.
+<!-- eui-do id="navigation-euipagination-euipagination--load-more-action" text="Provide a direct action for users to initiate the loading of more data." height="264" -->
+
+<!-- eui-dont id="navigation-euipagination-euipagination--infinite-scroll" text="Use infinite scroll to automatically load more rows of data." height="253" -->
 
 ## API
 

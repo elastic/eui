@@ -75,7 +75,11 @@ Consider asking users if they want to see the tour, instead of just showing it.
 
 ### Provide concise yet valuable information
 
-If you include information that is too obvious or basic, users are more likely to dismiss the tour and see tours as low value. Keep the content of each step short, and make sure it is useful. Do not use lengthy text with a lot of detail. If users need more explanation, link to the documentation.
+If you include information that is too obvious or basic, users are more likely to dismiss the tour and see tours as low value. If users need more explanation, link to the documentation.
+
+<!-- eui-do id="display-euitour-euitourstep--concise-step-content" text="Keep the content of each step short while making sure to provide useful information." height="320" width="768" -->
+
+<!-- eui-dont id="display-euitour-euitourstep--lengthy-step-content" text="Use lengthy text that contains a lot of detail. Instead you can add a link for users to learn more." height="320" width="768" -->
 
 ### Explain why the actions you want users to perform are useful
 

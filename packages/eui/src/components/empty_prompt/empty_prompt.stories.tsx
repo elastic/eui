@@ -13,6 +13,7 @@ import illustration from './images/illustration.svg';
 import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiTitle } from '../title';
 import { EuiLink } from '../link';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiImage } from '../image';
 import { EuiPageTemplate } from '../page_template';
 import { EuiLoadingChart, EuiLoadingLogo } from '../loading';
@@ -365,6 +366,190 @@ export const EmptyStates: StoryObj<EmptyStateArgs> = {
   },
   render: ({ type }: EmptyStateArgs) => (
     <EuiEmptyPrompt {...EMPTY_STATES[type]} />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ShortTextVertical: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      actions={
+        <EuiButton color="primary" fill>
+          Add a case
+        </EuiButton>
+      }
+      body={<p>Add a new case or change your filter settings.</p>}
+      iconType="logoSecurity"
+      title={<h2>Start adding cases</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LongTextHorizontal: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      actions={
+        <EuiButton color="primary" fill>
+          Create visualization
+        </EuiButton>
+      }
+      body={
+        <>
+          <p>
+            There are no visualizations to display. This tool allows you to
+            create a wide range of charts, graphs, maps, and other graphics.
+          </p>
+          <p>
+            The visualizations you create can be easily shared with your peers.
+          </p>
+        </>
+      }
+      icon={<EuiImage alt="" size="fullWidth" src={illustration} />}
+      layout="horizontal"
+      title={<h2>Create your first visualization</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const IllustrationHorizontal: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      actions={
+        <EuiButton color="primary" fill>
+          Create dashboard
+        </EuiButton>
+      }
+      body={
+        <p>
+          Dashboards bring your visualizations together in one place, so your
+          team can monitor the data that matters to them.
+        </p>
+      }
+      icon={<EuiImage alt="" size="fullWidth" src={illustration} />}
+      layout="horizontal"
+      title={<h2>Build your first dashboard</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const UnrelatedIcon: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      actions={
+        <EuiButton color="primary" fill>
+          Add a case
+        </EuiButton>
+      }
+      body={<p>Add a new case or change your filter settings.</p>}
+      iconType="cross"
+      title={<h2>Start adding cases</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LearnMoreAfterBody: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      body={
+        <p>
+          There are no alerts to show. Alerts appear here when a rule fires.{' '}
+          <EuiLink href="#" target="_blank">
+            Learn more
+          </EuiLink>
+        </p>
+      }
+      iconType="bell"
+      title={<h2>No alerts</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LearnMoreInFooter: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiEmptyPrompt
+      actions={
+        <EuiButton color="primary" fill>
+          Create rule
+        </EuiButton>
+      }
+      body={<p>Create a rule to get notified when something happens.</p>}
+      footer={
+        <EuiLink href="#" target="_blank">
+          Learn more
+        </EuiLink>
+      }
+      iconType="bell"
+      title={<h2>Create your first rule</h2>}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MultipleEmptyStatesSecondary: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiFlexGroup>
+      {['Cases', 'Rules', 'Dashboards'].map((name) => (
+        <EuiFlexItem key={name}>
+          <EuiEmptyPrompt
+            actions={<EuiButton>Add {name.toLowerCase()}</EuiButton>}
+            body={<p>Nothing here yet.</p>}
+            hasBorder
+            title={<h3>No {name.toLowerCase()}</h3>}
+            titleSize="xs"
+          />
+        </EuiFlexItem>
+      ))}
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MixedEmptyStates: Story = {
+  render: (_args: EuiEmptyPromptProps) => (
+    <EuiFlexGroup>
+      <EuiFlexItem>
+        <EuiEmptyPrompt
+          actions={<EuiButton>Add cases</EuiButton>}
+          body={<p>Nothing here yet.</p>}
+          hasBorder
+          title={<h3>No cases</h3>}
+          titleSize="xs"
+        />
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiEmptyPrompt
+          actions={
+            <EuiButton color="primary" fill>
+              Add rules
+            </EuiButton>
+          }
+          body={<p>Nothing here yet.</p>}
+          hasBorder
+          iconType="bell"
+          title={<h3>No rules</h3>}
+          titleSize="xs"
+        />
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiEmptyPrompt
+          actions={
+            <EuiButton color="primary" fill>
+              Add dashboards
+            </EuiButton>
+          }
+          body={<p>Nothing here yet.</p>}
+          hasBorder
+          iconType="dashboardApp"
+          title={<h3>No dashboards</h3>}
+          titleSize="xs"
+        />
+      </EuiFlexItem>
+    </EuiFlexGroup>
   ),
   parameters: { vrt: { skip: true } },
 };

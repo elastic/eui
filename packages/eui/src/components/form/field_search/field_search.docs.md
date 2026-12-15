@@ -72,6 +72,9 @@ Be specific about what users can search for. Give a hint at things they might wa
 
 State the action the user performs (find, search), not how the field works (jump to). Don't use an ellipsis, for example "Search...".
 
+<!-- eui-do id="forms-euifieldsearch--placeholder-with-search-action" text="Give users a hint at things they might want to search for. State the action the user performs (find, search) instead of the field functionality (jump to)." height="68" -->
+<!-- eui-dont id="forms-euifieldsearch--placeholder-with-ellipsis" text="Use an ellipsis." height="68" -->
+
 ## API
 
 <!-- eui-api definitions="EuiFieldSearch:form/field_search/field_search" -->

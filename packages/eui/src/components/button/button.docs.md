@@ -22,6 +22,14 @@ For tertiary or low-prominence actions use [`EuiButtonEmpty`](/docs/components/b
 
 <!-- eui-story id="navigation-euibutton--primary-and-secondary" label="Primary and secondary" height="68" -->
 
+### Icon-only buttons
+
+Use `EuiButtonIcon` only for common, universal actions with icons users understand immediately. Don't put an icon alone in a standard `EuiButton`.
+
+<!-- eui-do id="navigation-euibutton--icon-buttons-for-universal-actions" text="Use icon buttons for universal actions that are easy to understand." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--icon-only-standard-buttons" text="Icons alone in a standard button look awkward and take too much space." height="68" -->
+
 ### Button as link
 
 Use `EuiButton` for actions and `EuiLink` for text-based navigation. Buttons and links have different semantic and technical implications.
@@ -65,6 +73,10 @@ Do not mix button sizes within a group or row. Keep a consistent height.
 
 Don't mix sizes and colors to style one group. A filled `m` button next to a `danger` `xs` icon button is harder to read than a filled primary button paired with an empty, same-colored `m` button.
 
+<!-- eui-do id="navigation-euibutton--button-with-matching-icon-button" text="Stick to the default pattern: a filled, primary button paired with an empty, but same-colored button." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--mixed-colors-and-sizes" text="Readability suffers when multiple colors and sizes are used." height="68" -->
+
 ### Width
 
 Button width is generally determined by content (label, icon, padding). Icon-only buttons are smaller and square. EUI does not set a default minimum width, but you can apply one with `minWidth`.
@@ -72,6 +84,10 @@ Button width is generally determined by content (label, icon, padding). Icon-onl
 Use `fullWidth` buttons primarily in narrow forms or for mobile responsiveness. Use them sparingly in larger desktop viewports. Don't make buttons unnecessarily wide in larger viewports.
 
 <!-- eui-story id="navigation-euibutton--full-width" label="Full width" height="68" -->
+
+<!-- eui-do id="navigation-euibutton--full-width-login-form" text="Use full-width buttons in narrow forms." height="288" -->
+
+<!-- eui-dont id="navigation-euibutton--full-width-in-large-form" text="Don't make buttons unnecessarily wide in larger viewports." height="184" width="768" -->
 
 ### Disabled
 
@@ -203,8 +219,9 @@ Icons can serve as an addition to the text label to emphasize actions, but use t
 
 <!-- eui-story id="navigation-euibutton--with-icon" label="With icon" height="68" -->
 
-- Do: use an arrow to show there are more items to fill out ("Continue" with `chevronSingleRight` on the right) and a check icon for the final action ("Save and complete" with `check`).
-- Don't: add an unnecessary icon. It distracts the user, especially when it is on the right and hard to interpret ("Create index pattern" with `indexOpen`).
+<!-- eui-do id="navigation-euibutton--continue-and-save-with-icons" text="The arrow shows that there are more items to fill out, and the check icon indicates the final action." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--unnecessary-icon" text="An unnecessary icon distracts the user, especially when it is on the right and hard to interpret." height="68" -->
 
 ### Toggle button
 
@@ -225,6 +242,10 @@ Do not add `aria-pressed` or `isSelected` if the readable text changes.
 ### Popover buttons
 
 Combine multiple actions into a single button with a popover menu to reduce group size. Don't show many separate buttons, such as "Copy", "Edit" and "Share" side by side. When there are many buttons, none of them stand out.
+
+<!-- eui-do id="navigation-euibutton--actions-in-context-menu" text="Put multiple actions inside a menu triggered by a single button rather than showing them separately." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--many-separate-action-buttons" text="When there are many buttons, none matter." height="68" -->
 
 ## Guidelines
 
@@ -257,8 +278,9 @@ Labels should clearly indicate the action. Use action words and an object if the
 
 Primary and secondary actions typically use filled and default styles. Display one primary action button per layout to signal its importance. Not every page requires one. Use default buttons for secondary prominence: less prominent than primary CTAs, but still visually distinct. They can be used in layouts without a CTA.
 
-- Do: use only one filled button per layout, the one you want the user to eventually complete.
-- Don't: use many primary buttons. It confuses the user.
+<!-- eui-do id="navigation-euibutton--one-primary-button-per-layout" text="Use only one filled button per layout - the one you want the user to eventually complete." height="208" -->
+
+<!-- eui-dont id="navigation-euibutton--many-primary-buttons" text="Too many primary buttons will confuse the user." height="208" -->
 
 Buttons adjacent to a primary CTA should be tertiary, presented as empty buttons. Tertiary actions are less consequential: they exit the flow or don't change data.
 
@@ -266,36 +288,46 @@ Do not use all three styles in the same button group. When multiple actions are 
 
 <!-- eui-story id="navigation-euibutton--save-and-cancel" label="Save and cancel" height="68" -->
 
-- Do: stick to the default pattern, a filled primary button paired with an empty, same-colored button ("Save" and "Cancel").
-- Don't: mix colors and sizes. Readability suffers with a filled "Save", a default "Cancel" and a small filled `danger` "Delete".
+<!-- eui-do id="navigation-euibutton--primary-with-empty-button" text="Stick to the default pattern: a filled, primary button paired with an empty, but same-colored button." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--mixed-button-styles" text="Readability suffers when multiple colors and sizes are used." height="68" -->
 
 Use the `text` color for buttons on visually dense screens. It reduces visual noise and emphasizes key actions, especially when primary or secondary CTAs are present.
 
+<!-- eui-do id="navigation-euibutton--text-buttons-in-toolbar" text="Use text buttons to reduce visual noise on dense screens with multiple actions." height="76" -->
 ### Placement and order
 
 Place buttons on the right in restricted-width containers (modals, popovers, bottom bars, flyouts). The user path is left to right and top to bottom, in a Z-shaped pattern. Place primary actions at the bottom right, where users finish scanning.
 
-- Do: place the primary action at the bottom right with the secondary action on its left in modals.
-- Do: always position buttons to the right in popovers.
+<!-- eui-do id="navigation-euibutton--actions-in-modal-footer" text="Place the primary action on the bottom right with the secondary action on its left in modals." height="204" -->
+
+<!-- eui-do id="navigation-euibutton--actions-in-popover-footer" text="Always use buttons positioned to the right in popovers." height="156" -->
 
 Place buttons on the left in unrestricted, large-width spaces (page forms). Content is typically anchored left, with a top-to-bottom, F-shaped scanning pattern. Place primary actions at the bottom left, where users finish scanning. In left-aligned layouts, the primary button is the leftmost. In right-aligned layouts, it is the rightmost.
 
-- Do: put the primary action in the leftmost position so the user's eye never has to leave one side.
-- Don't: put the actions far away from the content.
+<!-- eui-do id="navigation-euibutton--actions-on-left-in-page-form" text="Put the primary action in the leftmost position so the user's eye never has to leave the one side." height="212" -->
+
+<!-- eui-dont id="navigation-euibutton--actions-on-right-in-page-form" text="Put the actions far away from the content." height="212" -->
 
 Button placement should always reflect the surrounding context. Place the primary action (for example "Create") in the top-right corner near the page title when the view contains structured content. In empty states, where space is limited and the focus is on guiding the user, center-align both the title and the primary action.
 
-- Do: if the action relates to the page title, place the primary button in the upper right.
-- Do: center-align the title and primary action when content is minimal and vertically constrained.
+<!-- eui-do id="navigation-euibutton--action-next-to-page-title" text="If the action is against the page title, place the primary button in the upper right." height="156" -->
+
+<!-- eui-do id="navigation-euibutton--centered-action-in-empty-state" text="Center-align the title and primary action when content is minimal and vertically constrained." height="184" -->
 
 ### Save button
 
 Save buttons are specific to CRUD operations. "Save" is recommended for permanently saving data, rather than "Update", "Create" or "Apply". Reserve "Apply" for temporary changes.
 
+<!-- eui-do id="navigation-euibutton--save-action-in-modal" text="Place the primary action on the bottom right with the secondary action on its left in modals." height="212" -->
+
+<!-- eui-do id="navigation-euibutton--apply-action-in-filter-popover" text="Always use buttons positioned to the right in popovers." height="176" -->
+
 The save button should be the most dominant action, consistent across contexts. Use `fill` and the `primary` color, and include a noun in the label (for example "Save dashboard"). An icon is typically not needed. A save button is visually dominant already, so rely on the label alone to avoid inconsistency. Exceptions exist, such as `EuiInlineEdit`, which offers a save action without a label. See also [Save buttons](/docs/patterns/save-buttons/).
 
-- Do: make "Save" the clear dominant action within a group (tertiary, secondary, then filled "Save").
-- Don't: demote "Save" to a default button next to "Cancel" and call it "Apply". Even with only two buttons, "Save" should still be the primary action.
+<!-- eui-do id="navigation-euibutton--save-as-dominant-action" text="Save button is a clear dominant within a group of actions." height="68" -->
+
+<!-- eui-dont id="navigation-euibutton--apply-instead-of-save" text="Even though there are only two buttons, 'Save' should still be the primary action." height="68" -->
 
 ## API
 

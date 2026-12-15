@@ -65,3 +65,38 @@ export const Error: Story = {
     ],
   },
 };
+
+export const RequiredFieldError: Story = {
+  render: (_args: EuiFormProps) => (
+    <EuiFormRow error={['Name is required.']} isInvalid label="Name">
+      <EuiFieldText isInvalid name="name" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ErrorWithHowToFix: Story = {
+  render: (_args: EuiFormProps) => (
+    <EuiFormRow
+      error={['This address is already used. Enter a different one.']}
+      isInvalid
+      label="Email"
+    >
+      <EuiFieldText isInvalid name="email" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PreciseError: Story = {
+  render: (_args: EuiFormProps) => (
+    <EuiFormRow
+      error={["The key can't contain the `:` character."]}
+      isInvalid
+      label="Key"
+    >
+      <EuiFieldText isInvalid name="key" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};

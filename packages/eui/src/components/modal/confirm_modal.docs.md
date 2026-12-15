@@ -82,17 +82,29 @@ A confirmation has a title, a body and calls to action.
 
 Use the same action verb in the title and the confirm button. If the title is "Refresh this field?", the button text is "Refresh". Don't use a vague title like "Are you sure?" or the labels "Yes" and "No".
 
+<!-- eui-do id="layout-euiconfirmmodal--refresh-field-list-confirmation" text="Use the same action verbs in the header and button text." height="232" -->
+
+<!-- eui-dont id="layout-euiconfirmmodal--vague-refresh-confirmation" text="Don't use a vague header such as 'Are you sure?' or the button labels 'Yes' and 'No.'" height="260" -->
+
 ### Separate confirmations for single and bulk actions
 
 Create separate confirmations for single and bulk actions. It avoids the awkwardness of "Delete 1 pipeline(s)" and improves readability.
 
 For a single item, include the item name in the title if possible. Use single quotes around the name if it clarifies the meaning, like "Delete pipeline 'MyPipeline'?". For bulk actions, include the number of items, like "Delete 6 pipelines?".
 
+<!-- eui-do id="layout-euiconfirmmodal--delete-single-pipeline" text="Asking users to delete a single item should include the item name in the title, if possible. Use single quotes around the name if it helps clarify meaning." height="212" -->
+
+<!-- eui-do id="layout-euiconfirmmodal--delete-multiple-pipelines" text="For bulk actions, include the number of items in the title." height="212" -->
+
 ### Sometimes a title and buttons are enough
 
 Omit the body if users understand the decision from the title and button text alone, such as "Remove index pattern?" when no data is lost. Don't write body text that only repeats the title.
 
 <!-- eui-story id="layout-euiconfirmmodal--without-body" label="EuiConfirmModal without body" height="400" -->
+
+<!-- eui-do id="layout-euiconfirmmodal--remove-index-pattern-without-body" text="Here the header and buttons are enough. The modal asks the user whether to remove an index pattern - data won't be lost." height="156" -->
+
+<!-- eui-dont id="layout-euiconfirmmodal--remove-index-pattern-repeated-body" text="Don't write body text that simply repeats the title. It doesn't add value." height="212" -->
 
 ### Confirming a destructive action
 

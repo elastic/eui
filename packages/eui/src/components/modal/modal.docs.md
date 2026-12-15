@@ -104,6 +104,10 @@ A modal can gather input needed to continue the current workflow. This works bes
 
 Modals aren't the best solution for multiple steps or complex user input. Use an in-page form, or a component that supports multiple steps, instead.
 
+<!-- eui-do id="layout-euimodal-euimodal--save-dashboard-modal" text="A save action is a good use case for a modal. The meaning is clear and the content is simple." height="438" -->
+
+<!-- eui-dont id="layout-euimodal-euimodal--multi-step-form-in-modal" text="Modals aren't the best design solution for multiple steps or complex user input. An in-page form is more appropriate." height="368" -->
+
 ### Open a modal on a user action
 
 Let a user action, such as a button click, open a modal. Don't open a modal from a toolbar action, because users don't expect it.
@@ -121,6 +125,10 @@ Opening a modal on top of a modal might mean your workflow is too complex. Use a
 The most common use of modals is to confirm a user action. See the [confirm modal](/docs/components/confirm-modal/) for how to word and structure confirmations.
 
 Confirmations aren't good for messages. Toasts are best for success messages because they are less disruptive. Error and warning messages often appear directly on the page.
+
+<!-- eui-do id="layout-euimodal-euimodal--save-changes-confirmation" text="Use a modal for confirmation when the user might lose data. For the body text, use one to two short sentences that explain the consequences." height="240" -->
+
+<!-- eui-dont id="layout-euimodal-euimodal--success-message-modal" text="Confirmations aren't good for messages. Toasts are best for success messages because they are less disruptive. Error and warning messages often appear directly on the page." height="212" -->
 
 ## API
 

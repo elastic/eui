@@ -20,8 +20,14 @@ import {
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import React, { useState } from 'react';
 import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
-import { EuiButton } from '../button';
+import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiFieldText, EuiFormRow } from '../form';
+import { EuiPanel } from '../panel';
+import { EuiText } from '../text';
+import { EuiModalHeader } from './modal_header';
+import { EuiModalHeaderTitle } from './modal_header_title';
+import { EuiModalBody } from './modal_body';
+import { EuiModalFooter } from './modal_footer';
 
 const meta: Meta<EuiConfirmModalProps> = {
   title: 'Layout/EuiConfirmModal',
@@ -173,5 +179,148 @@ export const WithoutBody: Story = {
       </>
     );
   },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RefreshFieldListConfirmation: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Refresh field list?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>This action resets the popularity counter of each field.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton fill>Refresh</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const VagueRefreshConfirmation: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>
+          Are you sure you want to refresh this field list?
+        </EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>This action resets the popularity counter of each field.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>No</EuiButtonEmpty>
+        <EuiButton fill>Yes</EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DeleteSinglePipeline: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Delete pipeline 'MyPipeline'?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>You can't recover deleted data.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton color="danger" fill>
+          Delete
+        </EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const DeleteMultiplePipelines: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Delete 6 pipelines?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>You can't recover deleted data.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton color="danger" fill>
+          Delete
+        </EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RemoveIndexPatternWithoutBody: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Remove index pattern?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton color="danger" fill>
+          Remove
+        </EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RemoveIndexPatternRepeatedBody: Story = {
+  render: (_args: EuiConfirmModalProps) => (
+    <EuiPanel
+      paddingSize="none"
+      style={{ maxWidth: 400, transform: 'scale(.75)' }}
+    >
+      <EuiModalHeader>
+        <EuiModalHeaderTitle>Remove index pattern?</EuiModalHeaderTitle>
+      </EuiModalHeader>
+      <EuiModalBody>
+        <EuiText>
+          <p>This action removes your index pattern.</p>
+        </EuiText>
+      </EuiModalBody>
+      <EuiModalFooter>
+        <EuiButtonEmpty>Cancel</EuiButtonEmpty>
+        <EuiButton color="danger" fill>
+          Remove
+        </EuiButton>
+      </EuiModalFooter>
+    </EuiPanel>
+  ),
   parameters: { vrt: { skip: true } },
 };
