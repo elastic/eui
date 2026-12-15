@@ -18087,7 +18087,7 @@ __metadata:
 
 "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch":
   version: 3.6.1
-  resolution: "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch::version=3.6.1&hash=b4630a"
+  resolution: "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch::version=3.6.1&hash=370047"
   dependencies:
     autocomplete.js: "npm:^0.37.1"
     clsx: "npm:^2.1.1"
@@ -18107,7 +18107,7 @@ __metadata:
     "@docusaurus/core": ^2.0.0-alpha.60 || ^2.0.0 || ^3.0.0
     react: ^16.8.4 || ^17 || ^18 || ^19
     react-dom: ^16.8.4 || ^17 || ^18 || ^19
-  checksum: 10c0/bc57f2b6c627b5129d4567e9296c5321c76445e2bb83da028f2f7c8b3ccc3695cc29a03e0c5d3231acf199e004a816eeb1c6408a44bed1269065c78cba4224dc
+  checksum: 10c0/fe4efe68446143a855791f51ef6b082d57c39c79422e38afd15594f3fdbd988b99bb8ad4854ab172438620d292d7ab0ac47514e3b6c447d74273419718566ab2
   languageName: node
   linkType: hard
 
