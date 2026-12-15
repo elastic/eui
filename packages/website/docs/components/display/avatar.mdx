@@ -219,12 +219,12 @@ export default () => (
 
 ## Avatar group
 
-Use **EuiAvatarGroup** to show a stack of overlapping avatars, like the assignees of a case. The group sets the `size` of every avatar inside it. Use `max` to limit how many slots show and `total` when you don't pass every avatar as a child. The last slot shows the remaining count as `+N`. Above 99, it shows `99+` and the tooltip gives the exact count.
+Use **EuiAvatarGroup** to stack avatars, such as case assignees. Use `max` to limit visible slots and `total` to include avatars omitted from `children`. The overflow badge shows `+N` through 99 and `99+` above that. Hover over the badge for the exact count.
 
-The stack expands on hover and keyboard focus so each name is easy to read. Set `disableExpand` in tight containers where the expanded stack would overflow. Name tooltips still show.
+The stack expands on hover and keyboard focus. Set `disableExpand` when space is limited. Avatar names appear in tooltips on hover.
 
 :::accessibility Accessibility note
-`legend` names the group for assistive technology. When the stack can expand, the group is a single Tab stop and Escape collapses it. It isn't focusable when a child is already focusable, like a link.
+Use `legend` to name the group for assistive technology. An expandable group adds one Tab stop unless a child is already tabbable. Press Escape to collapse the focused stack.
 :::
 
 ```tsx interactive

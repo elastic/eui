@@ -47,7 +47,7 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
       ${logicalCSS('min-width', collapsedWidth)}
     `,
     overlapped: css`
-      /* Ring so overlapping faces stay distinct on panel backgrounds */
+      /* Ring so overlapping avatars stay distinct on panel backgrounds */
       .euiAvatar {
         box-shadow: 0 0 0 ${ringWidth} ${euiTheme.colors.backgroundBasePlain};
       }
@@ -96,7 +96,7 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
     euiAvatarGroup__item: css`
       display: inline-flex;
       position: relative;
-      /* Stack order is fixed from DOM index. Hover must not raise an item. */
+      /* Preserve the overlap order on hover. */
       z-index: calc(var(--euiAvatarGroup-count) - var(--euiAvatarGroup-index));
 
       &:not(:first-child) {

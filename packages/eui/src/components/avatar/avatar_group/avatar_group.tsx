@@ -36,10 +36,9 @@ import {
 } from './avatar_group.styles';
 import { EuiAvatarGroupSurplus } from './avatar_group_surplus';
 
-/** One face plus the `+N` surplus. */
+/** One avatar plus the `+N` surplus indicator. */
 const MIN_SLOTS = 2;
 
-// Unwrap fragments so `{avatars}` and nested `<>...</>` count as individual children
 function flattenAvatarGroupChildren(children: ReactNode): ReactElement[] {
   const result: ReactElement[] = [];
   React.Children.forEach(children, (child) => {
@@ -60,46 +59,39 @@ function flattenAvatarGroupChildren(children: ReactNode): ReactElement[] {
 export type EuiAvatarGroupProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
-     * `EuiAvatar` children to stack. Fragments are flattened.
-     * The group sets their size and provides a default type.
-     * When there are no avatars and no surplus, the group renders nothing.
+     * `EuiAvatar` elements to stack.
      */
     children?: ReactNode;
     /**
-     * Accessible name for the group (`aria-label`).
-     * Describe what the avatars represent, e.g. `"Assignees"`.
+     * Accessible name for the group, such as `"Assignees"`.
      */
     legend: string;
     /**
-     * Size of every avatar in the group, including the surplus indicator.
-     * Takes precedence over `size` set on individual avatars.
+     * Size of all avatars and the overflow badge.
+     * Overrides sizes set on individual avatars.
      * @default m
      */
     size?: EuiAvatarSize;
     /**
-     * Shape applied to every avatar (and the surplus) that does not set its own `type`.
+     * Shape of the overflow badge and default shape for avatars.
      * @default user
      */
     type?: EuiAvatarType;
     /**
-     * Total number of avatars represented by the group, including those omitted
-     * from `children`. Defaults to the number of children and cannot be lower
-     * than that count.
+     * Total number of avatars, when you don't pass all of them as children.
+     * Values below the number of children are ignored.
      */
     total?: number;
     /**
-     * Maximum number of slots, including the `+N` surplus. When there are more
-     * avatars than slots, the last slot shows the remaining count.
-     * Values below 2 are treated as 2.
+     * Maximum number of visible slots. When there are more avatars than slots,
+     * the last slot becomes the overflow badge.
+     * The minimum is 2.
      * @default 4
      */
     max?: number;
     /**
-     * Keeps the stack collapsed on hover and keyboard focus.
-     * Use it in tight containers where the expanded stack could extend past
-     * the container edge. Avatar tooltips still appear on hover.
-     * While expansion is on, the group is a single Tab stop unless a child is
-     * already focusable, and Escape collapses the stack until focus leaves.
+     * Keeps the stack collapsed on hover and keyboard focus. Use it in tight
+     * containers where the expanded stack would overflow. Tooltips still appear on hover.
      * @default false
      */
     disableExpand?: boolean;
