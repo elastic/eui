@@ -35,20 +35,19 @@ export type _EuiPageInnerProps<T extends ComponentTypes = 'main'> =
        */
       component?: T;
       /**
-       * Adds a background and shadow to define the area.
+       * Adds a plain background and a shadow to the main content area. In `EuiPageTemplate` it defaults to `true` when a sidebar exists, and `false` makes sections transparent.
        */
       panelled?: boolean;
       /**
-       * Adds a single side border, based on the `responsive` state.
-       * Typically added when a side bar exists.
+       * Adds a border between the content and the sidebar: on the left, or on the top within the `responsive` breakpoints.
        */
       border?: boolean;
       /**
-       * Adjust the overall padding.
+       * Sets the padding around the main content. In `EuiPageTemplate` it is also applied to the sidebar, header, sections and bottom bar.
        */
       paddingSize?: EuiPaddingSize;
       /**
-       * Decides at which point the main content wrapper will be 100vw.
+       * Breakpoints at which the border moves from the left to the top edge.
        */
       responsive?: _EuiThemeBreakpoint[];
     };

@@ -46,19 +46,15 @@ export type EuiFormRowDisplayKeys = (typeof DISPLAYS)[number];
 
 type EuiFormRowCommonProps = CommonProps & {
   /**
-   * - `columnCompressed` creates a compressed and horizontal layout
-   * - `center`/`centerCompressed` helps align non-input content better with inline form layouts
-   * - `rowCompressed` - **deprecated**, does not currently affect styling
+   * Sets the layout. `row` stacks the label above the field, `columnCompressed` places them side by side, and `center` or `centerCompressed` vertically center non-input content in the field area. `rowCompressed` is deprecated and renders like `row`.
    */
   display?: EuiFormRowDisplayKeys;
   /**
-   * Useful for inline form layouts, primarily for content that
-   * needs to be aligned with inputs but does not need a label
+   * Reserves the space of a label when no `label` or `labelAppend` is set, so the field lines up with labelled rows in inline layouts.
    */
   hasEmptyLabelSpace?: boolean;
   /**
-   * Expand to fill 100% of the parent.
-   * Defaults to `fullWidth` prop of `<EuiForm>`.
+   * Expands the row to fill 100% of the parent. Falls back to the `fullWidth` of the parent `EuiForm`.
    * @default false
    */
   fullWidth?: boolean;
@@ -67,13 +63,16 @@ type EuiFormRowCommonProps = CommonProps & {
    */
   describedByIds?: string[];
   /**
-   * Escape hatch to not render duplicate labels if the child also renders a label
+   * Set to `false` when the child renders its own label. The row's label is then not linked to the field with `htmlFor`.
    */
   hasChildLabel?: boolean;
   /**
    * ReactElement to render as this component's content
    */
   children: ReactElement;
+  /**
+   * Label shown above the field, or next to it with `columnCompressed`. Rendered as a `label`, or a `legend` when `labelType` is `legend`.
+   */
   label?: ReactNode;
   /**
    * Adds an extra node to the right of the form label without
@@ -81,15 +80,24 @@ type EuiFormRowCommonProps = CommonProps & {
    * like required fields or documentation links.
    */
   labelAppend?: ReactNode;
+  /**
+   * Sets the `id` of the child field, so the label's `htmlFor` points at it. The row itself gets `{id}-row`. Generated if not set.
+   */
   id?: string;
+  /**
+   * Marks the label and its error text as invalid. Needed for `error` to be shown.
+   */
   isInvalid?: boolean;
+  /**
+   * Error message or array of messages shown below the field. Only rendered when `isInvalid` is `true`.
+   */
   error?: ReactNode | ReactNode[];
   /**
    *  Adds a single node/string or an array of nodes/strings below the input
    */
   helpText?: ReactNode | ReactNode[];
   /**
-   *  Passed along to the label element; and to the child field element when `disabled` doesn't already exist on the child field element.
+   * Disables the label styling and the child field. The child's own `disabled` or `isDisabled` takes precedence.
    */
   isDisabled?: boolean;
 };
@@ -111,7 +119,16 @@ type LegendProps = {
 export type EuiFormRowProps = ExclusiveUnion<LabelProps, LegendProps>;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/layouts/row/|EuiFormRow documentation}
+ * Wraps a single form control with a label, help text and error messages.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormRow helpText="I am some friendly help text." label="Text field label">
+ *   <EuiFieldText />
+ * </EuiFormRow>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-row/|EuiFormRow documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-row.md|EuiFormRow documentation as Markdown, for agents}
  */
 export const EuiFormRow: FunctionComponent<EuiFormRowProps> = ({
   className,

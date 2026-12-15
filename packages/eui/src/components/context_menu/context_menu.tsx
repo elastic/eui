@@ -79,6 +79,10 @@ export interface EuiContextMenuPanelDescriptor extends CommonProps {
 
 export type EuiContextMenuProps = CommonProps &
   Omit<HTMLAttributes<HTMLDivElement>, 'style'> & {
+    /**
+     * Describes the panels of the menu. Each panel needs a unique `id`,
+     * and an item's `panel` opens the panel with that `id`.
+     */
     panels?: EuiContextMenuPanelDescriptor[];
     /**
      * Optional callback that fires on every panel change. Passes back
@@ -88,7 +92,13 @@ export type EuiContextMenuProps = CommonProps &
       panelId: EuiContextMenuPanelId;
       direction?: EuiContextMenuPanelTransitionDirection;
     }) => void;
+    /**
+     * The `id` of the panel shown first. Only read on mount; without it no panel renders.
+     */
     initialPanelId?: EuiContextMenuPanelId;
+    /**
+     * Fixes the height of the menu. When unset, the height follows the content of the visible panel.
+     */
     height?: CSSProperties['height'];
   };
 
@@ -496,7 +506,49 @@ export class EuiContextMenuClass extends Component<
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/context-menu/|EuiContextMenu documentation}
+ * A menu of items organized in panels, where items can open other panels.
+ *
+ * @example
+ * ```tsx
+ * const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+ * const closePopover = () => setIsPopoverOpen(false);
+ *
+ * const panels = [
+ *   {
+ *     id: 0,
+ *     title: 'Actions',
+ *     items: [
+ *       { name: 'Edit', icon: 'pencil', onClick: closePopover },
+ *       { name: 'Share', icon: 'share', panel: 1 },
+ *     ],
+ *   },
+ *   {
+ *     id: 1,
+ *     title: 'Share',
+ *     items: [
+ *       { name: 'Copy link', icon: 'copy', onClick: closePopover },
+ *       { name: 'Embed code', icon: 'document', onClick: closePopover },
+ *     ],
+ *   },
+ * ];
+ *
+ * <EuiPopover
+ *   aria-label="Actions"
+ *   button={
+ *     <EuiButton onClick={() => setIsPopoverOpen(!isPopoverOpen)}>
+ *       Actions
+ *     </EuiButton>
+ *   }
+ *   isOpen={isPopoverOpen}
+ *   closePopover={closePopover}
+ *   panelPaddingSize="none"
+ *   anchorPosition="downLeft"
+ * >
+ *   <EuiContextMenu initialPanelId={0} panels={panels} />
+ * </EuiPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/context-menu/|EuiContextMenu documentation}
+ * @see {@link https://eui.elastic.co/docs/components/context-menu.md|EuiContextMenu documentation as Markdown, for agents}
  */
 export const EuiContextMenu =
   withEuiStylesMemoizer<EuiContextMenuProps>(EuiContextMenuClass);

@@ -214,19 +214,19 @@ type RowPropsCallback<T> = (item: T) => object;
 interface BasicTableProps<T extends object>
   extends Omit<EuiTableProps, 'onChange'> {
   /**
-   * Describes how to extract a unique ID from each item, used for selections & expanded rows
+   * Property name on each item, or a function returning the item's unique ID. Used to track selection and expanded rows. Falls back to the row index when unset or when it returns `null` or `undefined`.
    */
   itemId?: ItemId<T>;
   /**
-   * Row expansion uses the itemId prop to identify each row
+   * Maps item IDs (from `itemId`) to the content of an expanded row rendered below that item. A row is expanded when its ID is a key of this object.
    */
   itemIdToExpandedRowMap?: ItemIdToExpandedRowMap;
   /**
-   * A list of objects to appear in the table - an item per row
+   * Items to display, one row per item.
    */
   items: T[];
   /**
-   * Applied to `EuiTableRowCell`
+   * Props spread onto every body cell (`EuiTableRowCell`), or a function called with `(item, column)` that returns them. Column-level props override these.
    */
   cellProps?: object | CellPropsCallback<T>;
   /**
@@ -234,19 +234,19 @@ interface BasicTableProps<T extends object>
    */
   columns: Array<EuiBasicTableColumn<T>>;
   /**
-   * Error message to display
+   * Replaces the rows with this message and an error icon. Takes precedence over `items` and `noItemsMessage`.
    */
   error?: string;
   /**
-   * Provides a description of the table’s content. If no description is provided, the table will default to the name Data Table.
+   * Describes the table's content in a visually hidden caption for screen readers. Defaults to "Data table".
    */
   tableCaption?: string;
   /**
-   * Indicates which column should be used as the identifying cell in each row. Should match a "field" prop in FieldDataColumn
+   * The `field` of the column whose cell identifies each row for assistive technology. Must match a `field` of a field data column.
    */
   rowHeader?: string;
   /**
-   * Provides an infinite loading indicator
+   * Shows an indeterminate loading bar at the top of the table body. Does not disable the table or hide the rows.
    */
   loading?: boolean;
   /**
@@ -259,32 +259,31 @@ interface BasicTableProps<T extends object>
    */
   panelled?: boolean;
   /**
-   * Message to display if table is empty
+   * Content shown in place of the rows when `items` is empty. Defaults to "No items found".
    */
   noItemsMessage?: ReactNode;
   /**
-   * Called whenever pagination or sorting changes (this property is required when either pagination or sorting is configured).
-   * See {@link Criteria} or {@link CriteriaWithPagination}
+   * Called with the new `page` and `sort` criteria when the user changes the page, page size or sorting. Required when `pagination` or a sortable column is set. See {@link Criteria} or {@link CriteriaWithPagination}
    */
   onChange?: (criteria: Criteria<T>) => void;
   /**
-   * Configures {@link Pagination}
+   * Configures the pagination bar. See {@link Pagination}. Without it all `items` are shown and no bar is rendered.
    */
   pagination?: undefined;
   /**
-   * Applied to `EuiTableRow`
+   * Props spread onto every body row (`EuiTableRow`), or a function called with the item that returns them.
    */
   rowProps?: object | RowPropsCallback<T>;
   /**
-   * Configures {@link EuiTableSelectionType}
+   * Adds a checkbox column for selecting rows. Takes an {@link EuiTableSelectionType} object, for example `onSelectionChange` and `selectable`.
    */
   selection?: EuiTableSelectionType<T>;
   /**
-   * Configures {@link EuiTableSortingType}
+   * Enables sorting. Takes an {@link EuiTableSortingType} object with the current `sort` field and direction. Changes are reported through `onChange`.
    */
   sorting?: EuiTableSortingType<T>;
   /**
-   * Sets the table-layout CSS property. Note that auto tableLayout prevents truncateText from working properly.
+   * Sets the `table-layout` CSS property. `auto` prevents `truncateText` from working properly.
    */
   tableLayout?: 'fixed' | 'auto';
 }
@@ -293,7 +292,13 @@ type BasicTableWithPaginationProps<T extends object> = Omit<
   BasicTableProps<T>,
   'pagination' | 'onChange'
 > & {
+  /**
+   * Configures the pagination bar. See {@link Pagination}. Without it all `items` are shown and no bar is rendered.
+   */
   pagination: Pagination;
+  /**
+   * Called with the new `page` and `sort` criteria when the user changes the page, page size or sorting. Required with `pagination`. See {@link CriteriaWithPagination}
+   */
   onChange?: (criteria: CriteriaWithPagination<T>) => void;
 };
 
@@ -321,7 +326,17 @@ function hasPagination<T extends object>(
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/tables/basic/|EuiBasicTable documentation}
+ * A table for displaying items in columns, with optional sorting, pagination, selection and row actions.
+ *
+ * @example
+ * ```tsx
+ * <EuiBasicTable itemId="id" rowHeader="firstName" tableCaption="EuiBasicTable with footer"
+ *   items={users.slice(0, 5)}
+ *   columns={columnsWithFooter}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/basic-table/|EuiBasicTable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/basic-table.md|EuiBasicTable documentation as Markdown, for agents}
  */
 export class EuiBasicTable<T extends object = any> extends Component<
   EuiBasicTableProps<T>,

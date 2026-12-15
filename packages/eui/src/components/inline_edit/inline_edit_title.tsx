@@ -25,16 +25,25 @@ type Heading = (typeof HEADINGS)[number];
 
 export type EuiInlineEditTitleProps = EuiInlineEditCommonProps & {
   /**
-   * Title size level
+   * Size of the title text, using the `EuiTitle` size scale. Small sizes (`xxxs` to `s`) also use compressed form controls in edit mode.
    */
   size?: EuiTitleSize;
   /**
-   * Level of heading to be used for the title.
-   * Use `span` for text that is not semantically a heading, but should still visually appear as a title.
+   * Element used for the title, from `h1` to `h6`. Use `span` for text that looks like a title but is not a heading.
    */
   heading: Heading;
 };
 
+/**
+ * Title text that switches to a text input for editing in place.
+ *
+ * @example
+ * ```tsx
+ * <EuiInlineEditTitle defaultValue="Hello World!" heading="h1" inputAriaLabel="Edit title inline" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/inline-edit-title/|EuiInlineEditTitle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/inline-edit-title.md|EuiInlineEditTitle documentation as Markdown, for agents}
+ */
 export const EuiInlineEditTitle: FunctionComponent<EuiInlineEditTitleProps> = ({
   className,
   size = 'm',

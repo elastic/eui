@@ -27,6 +27,7 @@ import {
   EuiButtonGroupProps,
   EuiButtonGroupChildrenProps,
   EuiButtonGroupOptionProps,
+  BUTTON_GROUP_GUTTER_SIZES,
 } from './button_group';
 
 // Typed proxy - EuiButtonGroupChildren is exported from the component file so that
@@ -78,6 +79,10 @@ const meta: Meta<EuiButtonGroupChildrenProps> = {
     showDividers: false,
     layout: 'horizontal',
     wrap: true,
+  },
+  argTypes: {
+    gutterSize: { control: 'select', options: BUTTON_GROUP_GUTTER_SIZES },
+    isFullWidth: { control: 'boolean' },
   },
 };
 

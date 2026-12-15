@@ -28,11 +28,17 @@ import { euiModalStyles } from './modal.styles';
 import { EuiScreenReaderOnly } from '../accessibility';
 
 export interface EuiModalProps extends HTMLAttributes<HTMLDivElement> {
+  /**
+   * Adds a class to the modal element, alongside `euiModal`.
+   */
   className?: string;
   /**
    * ReactNode to render as this component's content
    */
   children: ReactNode;
+  /**
+   * Called with the triggering event when the user presses Escape, clicks the close button, or clicks outside when `outsideClickCloses` is `true`. Use it to unmount the modal.
+   */
   onClose: (
     event?:
       | React.KeyboardEvent<HTMLDivElement>
@@ -71,7 +77,41 @@ export interface EuiModalProps extends HTMLAttributes<HTMLDivElement> {
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/containers/modal/|EuiModal documentation}
+ * Dialog shown above an overlay mask that traps focus until it is closed.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+ *   {isOpen && (
+ *     <EuiModal
+ *       aria-labelledby="modalTitleId"
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiModalHeader>
+ *         <EuiModalHeaderTitle id="modalTitleId">
+ *           Save dashboard
+ *         </EuiModalHeaderTitle>
+ *       </EuiModalHeader>
+ *       <EuiModalBody>
+ *         Name your dashboard so you can find it later.
+ *       </EuiModalBody>
+ *       <EuiModalFooter>
+ *         <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+ *           Cancel
+ *         </EuiButtonEmpty>
+ *         <EuiButton fill onClick={() => setIsOpen(false)}>
+ *           Save
+ *         </EuiButton>
+ *       </EuiModalFooter>
+ *     </EuiModal>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/modal/|EuiModal documentation}
+ * @see {@link https://eui.elastic.co/docs/components/modal.md|EuiModal documentation as Markdown, for agents}
  */
 export const EuiModal: FunctionComponent<EuiModalProps> = ({
   className,

@@ -42,14 +42,39 @@ export type _EuiKeyPadMenuCheckableProps = ExclusiveUnion<
 export type EuiKeyPadMenuProps = CommonProps &
   HTMLAttributes<HTMLElement> & {
     /**
-     * Renders the the group as a `fieldset`.
-     * Set to `true` to customize the labelling, or pass an {@link _EuiKeyPadMenuCheckableProps} object to add a `legend` or `ariaLegend`
+     * Renders the group as a `fieldset` for checkable items instead of a list. Pass `true` to label it yourself, or an `_EuiKeyPadMenuCheckableProps` object to add a `legend` or `ariaLegend`.
      */
     checkable?: _EuiKeyPadMenuCheckableProps | true;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/buttons/key-pad-menu/|EuiKeyPadMenu documentation}
+ * A group of `EuiKeyPadMenuItem`s, rendered as a list of links and buttons or as a `fieldset` of checkable items.
+ *
+ * @example
+ * ```tsx
+ * <EuiKeyPadMenu>
+ *   <EuiKeyPadMenuItem label="Dashboard">
+ *     <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Canvas">
+ *     <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Lens">
+ *     <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Visualize">
+ *     <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Graph">
+ *     <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Advanced Settings">
+ *     <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ * </EuiKeyPadMenu>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/key-pad-menu/|EuiKeyPadMenu documentation}
+ * @see {@link https://eui.elastic.co/docs/components/key-pad-menu.md|EuiKeyPadMenu documentation as Markdown, for agents}
  */
 export const EuiKeyPadMenu: FunctionComponent<EuiKeyPadMenuProps> = ({
   children,

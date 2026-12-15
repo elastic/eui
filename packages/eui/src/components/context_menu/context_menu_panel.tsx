@@ -54,16 +54,49 @@ export type EuiContextMenuPanelProps = PropsWithChildren &
      * keyboard accessibility accounted for manually if used)
      */
     initialFocusedItemIndex?: number;
+    /**
+     * Menu items to render instead of `children`. Enables arrow key navigation between them and sets `role="menu"` on the list.
+     */
     items?: ReactElement[];
+    /**
+     * Called when the back button in the title is clicked. The back button needs `title` to render. Also enables the left arrow key to call `showPreviousPanel`.
+     */
     onClose?: NoArgCallback<void>;
+    /**
+     * Called with the panel's height in pixels when it changes.
+     */
     onHeightChange?: EuiContextMenuPanelHeightChangeHandler;
+    /**
+     * Called when the panel's CSS animation ends.
+     */
     onTransitionComplete?: NoArgCallback<void>;
+    /**
+     * Called when the user navigates with the arrow keys.
+     */
     onUseKeyboardToNavigate?: NoArgCallback<void>;
+    /**
+     * Called with the index of the focused item when the user presses the right arrow key. Needs `items`.
+     */
     showNextPanel?: EuiContextMenuPanelShowPanelCallback;
+    /**
+     * Called when the user presses the left arrow key. Needs `onClose`.
+     */
     showPreviousPanel?: NoArgCallback<void>;
+    /**
+     * Title shown at the top of the panel. When `onClose` is set, it also gets a back button.
+     */
     title?: ReactNode;
+    /**
+     * Direction of the slide animation when switching panels. Used together with `transitionType`.
+     */
     transitionDirection?: EuiContextMenuPanelTransitionDirection;
+    /**
+     * Whether the panel slides `in` or `out` while switching panels. While set, focus moves to the panel itself instead of an item.
+     */
     transitionType?: EuiContextMenuPanelTransitionType;
+    /**
+     * Passed to the panel element as a `height` attribute. Set `height` on `EuiContextMenu` to size the menu.
+     */
     height?: CSSProperties['height'];
   };
 
@@ -514,5 +547,53 @@ export class EuiContextMenuPanelClass extends Component<
   }
 }
 
+/**
+ * A single panel of a context menu: an optional title with a back button, and either items or custom content.
+ *
+ * @example
+ * ```tsx
+ * const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+ *
+ * const [rowSize, setRowSize] = useState(50);
+ *
+ * const closePopover = () => setIsPopoverOpen(false);
+ *
+ * const items = [10, 20, 50, 100].map((size) => (
+ *   <EuiContextMenuItem
+ *     key={size}
+ *     icon={size === rowSize ? 'check' : 'empty'}
+ *     aria-current={size === rowSize ? 'true' : undefined}
+ *     onClick={() => {
+ *       closePopover();
+ *       setRowSize(size);
+ *     }}
+ *   >
+ *     {size} rows
+ *   </EuiContextMenuItem>
+ * ));
+ *
+ * <EuiPopover
+ *   aria-label="Rows per page"
+ *   button={
+ *     <EuiButtonEmpty
+ *       size="s"
+ *       iconType="chevronSingleDown"
+ *       iconSide="right"
+ *       onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+ *     >
+ *       Rows per page: {rowSize}
+ *     </EuiButtonEmpty>
+ *   }
+ *   isOpen={isPopoverOpen}
+ *   closePopover={closePopover}
+ *   panelPaddingSize="none"
+ *   anchorPosition="downLeft"
+ * >
+ *   <EuiContextMenuPanel items={items} />
+ * </EuiPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/context-menu/|EuiContextMenuPanel documentation}
+ * @see {@link https://eui.elastic.co/docs/components/context-menu.md|EuiContextMenuPanel documentation as Markdown, for agents}
+ */
 export const EuiContextMenuPanel =
   withEuiStylesMemoizer<EuiContextMenuPanelProps>(EuiContextMenuPanelClass);

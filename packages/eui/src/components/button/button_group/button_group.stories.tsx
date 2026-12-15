@@ -16,7 +16,12 @@ import {
   EuiButtonGroup,
   EuiButtonGroupProps,
   EuiButtonGroupOptionProps,
+  EuiButtonGroupChildrenProps,
 } from './button_group';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiToolTip } from '../../tool_tip';
+import { EuiButton } from '../button';
+import { EuiButtonIcon } from '../button_icon';
 
 const meta: Meta<EuiButtonGroupProps> = {
   title: 'Navigation/EuiButtonGroup',
@@ -246,4 +251,151 @@ export const HighContrast: Story = {
       </>
     );
   },
+};
+
+export const SelectionVariant: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: function Render(_args: EuiButtonGroupChildrenProps) {
+    const [idSelected, setIdSelected] = useState('grid');
+
+    return (
+      <EuiButtonGroup
+        legend="View"
+        variant="selection"
+        idSelected={idSelected}
+        onChange={(id) => setIdSelected(id)}
+      >
+        <EuiButton id="grid">Grid</EuiButton>
+        <EuiButton id="list">List</EuiButton>
+        <EuiButton id="table">Table</EuiButton>
+      </EuiButtonGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SegmentedWithDividers: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: (_args: EuiButtonGroupChildrenProps) => (
+    <EuiFlexGroup alignItems="flexStart" gutterSize="l" responsive={false}>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup legend="Row actions" showDividers variant="segmented">
+          <EuiButton>Delete</EuiButton>
+          <EuiButton>Rename</EuiButton>
+          <EuiButton>Duplicate</EuiButton>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup
+          layout="vertical"
+          legend="Zoom"
+          showDividers
+          variant="segmented"
+        >
+          <EuiToolTip content="Zoom in" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom in" iconType="plusCircle" />
+          </EuiToolTip>
+          <EuiToolTip content="Zoom out" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom out" iconType="minusCircle" />
+          </EuiToolTip>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Compressed: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        buttonSize="compressed"
+        idSelected={idSelected}
+        isFullWidth
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', label: 'List' },
+          { id: 'grid', label: 'Grid' },
+          { id: 'table', label: 'Table' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Options: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', label: 'List' },
+          { id: 'grid', label: 'Grid' },
+          { id: 'table', label: 'Table' },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionsIconOnly: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        isIconOnly
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', iconType: 'listBullet', label: 'List' },
+          { id: 'grid', iconType: 'grid', label: 'Grid' },
+          { id: 'table', iconType: 'table', label: 'Table' },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionsWithTooltips: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        idSelected={idSelected}
+        isIconOnly
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          {
+            id: 'list',
+            iconType: 'listBullet',
+            label: 'List',
+            toolTipContent: 'Show as a list',
+          },
+          {
+            id: 'grid',
+            iconType: 'grid',
+            label: 'Grid',
+            toolTipContent: 'Show as a grid',
+            toolTipProps: { position: 'bottom' },
+          },
+        ]}
+        type="single"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

@@ -81,15 +81,15 @@ const DEFAULT_TOOLTIP_STYLES: ToolTipStyles = {
 
 export interface EuiToolTipProps extends CommonProps {
   /**
-   * Passes onto the span wrapping the trigger.
+   * Adds a class to the `span` wrapping the trigger.
    */
   anchorClassName?: string;
   /**
-   * Passes onto the span wrapping the trigger.
+   * Props passed to the `span` wrapping the trigger. Its `className` is merged with `anchorClassName`.
    */
   anchorProps?: CommonProps & HTMLAttributes<HTMLSpanElement>;
   /**
-   * The in-view trigger for your tooltip.
+   * The trigger element. The tooltip shows when it is hovered or receives keyboard focus.
    */
   children: ReactElement;
   /**
@@ -97,23 +97,23 @@ export interface EuiToolTipProps extends CommonProps {
    */
   className?: string;
   /**
-   * The main content of your tooltip.
+   * The main content of the tooltip. Nothing is shown when both `content` and `title` are empty.
    */
   content?: ReactNode;
   /**
-   * Common display alternatives for the anchor wrapper
+   * CSS display of the anchor wrapper around the trigger: `inlineBlock`, `block` or `flex`.
    */
   display?: (typeof DISPLAYS)[number];
   /**
-   * An optional title for your tooltip.
+   * Title shown above `content`. The tooltip can show with only a title.
    */
   title?: ReactNode;
   /**
-   * Unless you provide one, this will be randomly generated.
+   * Id of the tooltip, generated when not set. Unless `disableScreenReaderOutput` is set, the trigger is linked to it via `aria-describedby` while it is visible.
    */
   id?: string;
   /**
-   * Suggested position. If there is not enough room for it this will be changed.
+   * Preferred side of the trigger to show the tooltip on. It moves to another side when there is not enough room.
    */
   position?: ToolTipPositions;
   /**
@@ -134,8 +134,7 @@ export interface EuiToolTipProps extends CommonProps {
    */
   disableScreenReaderOutput?: boolean;
   /**
-   * If supplied, called when mouse movement causes the tool tip to be
-   * hidden.
+   * Called with the native `mouseout` event of the anchor wrapper, which also fires when the pointer leaves a child of the trigger.
    */
   onMouseOut?: (event: ReactMouseEvent<HTMLSpanElement, MouseEvent>) => void;
   /**
@@ -150,13 +149,31 @@ export interface EuiToolTipProps extends CommonProps {
 }
 
 export interface EuiToolTipRef {
+  /**
+   * Shows the tooltip. Does nothing when both `content` and `title` are empty.
+   */
   showToolTip: () => void;
+  /**
+   * Hides the tooltip.
+   */
   hideToolTip: () => void;
+  /**
+   * Id of the tooltip.
+   */
   id: string;
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/tooltip/|EuiToolTip documentation}
+ * Short, non-essential text shown on hover or focus of an element.
+ *
+ * @example
+ * ```tsx
+ * <EuiToolTip content="Tooltip text" title="Optional title">
+ *   <EuiButton>Hover me</EuiButton>
+ * </EuiToolTip>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tooltip/|EuiToolTip documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tooltip.md|EuiToolTip documentation as Markdown, for agents}
  */
 export const EuiToolTip = forwardRef<EuiToolTipRef, EuiToolTipProps>(
   (

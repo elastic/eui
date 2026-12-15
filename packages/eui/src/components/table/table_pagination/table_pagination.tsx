@@ -49,17 +49,49 @@ export interface EuiTablePaginationProps
    */
   itemsPerPageOptions?: number[];
   /**
-   * Click handler that passes back selected `pageSize` number
+   * Called with the chosen number of rows (`0` for "Show all rows") when the user picks an option.
    */
   onChangeItemsPerPage?: ItemsPerPageChangeHandler;
+  /**
+   * Called with the zero-based index of the page the user selects. Receives `-1` for the last page when `pageCount` is `0`.
+   */
   onChangePage?: PageChangeHandler;
   /**
-   * Requires the `id` of the table being controlled
+   * The `id` of the table being controlled. Set as `aria-controls` on the page buttons, and the table is focused after a page click.
    */
   'aria-controls'?: string;
+  /**
+   * Accessible name of the pagination navigation.
+   */
   'aria-label'?: string;
 }
 
+/**
+ * Pagination controls for a table, with a "Rows per page" selector.
+ *
+ * @example
+ * ```tsx
+ * const totalEntries = 1250;
+ * const [activePage, setActivePage] = useState(0);
+ * const [itemsPerPage, setItemsPerPage] = useState(10);
+ * const pageCount = itemsPerPage ? Math.ceil(totalEntries / itemsPerPage) : 1;
+ *
+ * <EuiTablePagination
+ *   aria-label="Table pagination example"
+ *   pageCount={pageCount}
+ *   activePage={activePage}
+ *   onChangePage={setActivePage}
+ *   itemsPerPage={itemsPerPage}
+ *   itemsPerPageOptions={[10, 20, 0]}
+ *   onChangeItemsPerPage={(pageSize) => {
+ *     setItemsPerPage(pageSize);
+ *     setActivePage(0);
+ *   }}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/table-pagination/|EuiTablePagination documentation}
+ * @see {@link https://eui.elastic.co/docs/components/table-pagination.md|EuiTablePagination documentation as Markdown, for agents}
+ */
 export const EuiTablePagination: FunctionComponent<EuiTablePaginationProps> = (
   props
 ) => {

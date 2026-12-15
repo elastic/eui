@@ -32,21 +32,49 @@ import {
 export type EuiFormControlLayoutDelimitedProps =
   Partial<EuiFormControlLayoutProps> & {
     /**
-     * Left side control
+     * Control shown before the delimiter, typically a field with `controlOnly`.
      */
     startControl?: ReactElement;
     /**
-     * Right side control
+     * Control shown after the delimiter, typically a field with `controlOnly`.
      */
     endControl?: ReactElement;
     /**
-     * The center content. Accepts a string to be wrapped in a subdued EuiText
-     * or a single ReactElement
+     * Content between the two controls, shown in small `EuiText` that is subdued, or `danger` when invalid. Defaults to an arrow icon.
      */
     delimiter?: ReactNode;
+    /**
+     * Adds a class to the root element, alongside the built-in `euiFormControlLayoutDelimited` class.
+     */
     className?: string;
   };
 
+/**
+ * A form control layout for two controls with a delimiter between them.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormControlLayoutDelimited
+ *   delimiter="to"
+ *   endControl={
+ *     <EuiFieldNumber
+ *       aria-label="Maximum value"
+ *       controlOnly
+ *       placeholder="100"
+ *     />
+ *   }
+ *   startControl={
+ *     <EuiFieldNumber
+ *       aria-label="Minimum value"
+ *       controlOnly
+ *       placeholder="0"
+ *     />
+ *   }
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-control-layout-delimited/|EuiFormControlLayoutDelimited documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-control-layout-delimited.md|EuiFormControlLayoutDelimited documentation as Markdown, for agents}
+ */
 export const EuiFormControlLayoutDelimited: FunctionComponent<
   EuiFormControlLayoutDelimitedProps
 > = ({

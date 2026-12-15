@@ -30,23 +30,38 @@ export type EuiPageBodyProps<T extends ComponentTypes = 'main'> =
     ComponentProps<T> &
     _EuiPageRestrictWidth & {
       /**
-       * Sets the HTML element for `EuiPageBody`.
+       * Sets the HTML element for `EuiPageBody`. Ignored when `panelled` is `true`.
        */
       component?: T;
       /**
-       * Uses an EuiPanel as the main component instead of a plain div
+       * Renders an `EuiPanel` instead of the `component` element.
        */
       panelled?: boolean;
       /**
-       * Extends any extra EuiPanel props if `panelled=true`
+       * Props passed to the `EuiPanel` when `panelled` is `true`. Its `className` and `css` are merged with the page body ones.
        */
       panelProps?: Omit<EuiPanelProps, 'paddingSize'>;
       /**
-       * Adjusts the padding
+       * Padding inside the page body, applied to the panel when `panelled` is `true`.
+       * @default none
        */
       paddingSize?: EuiPaddingSize;
     };
 
+/**
+ * Main content area of a page layout.
+ *
+ * @example
+ * ```tsx
+ * <EuiPage>
+ *   <EuiPageBody panelled paddingSize="m">
+ *     Page content
+ *   </EuiPageBody>
+ * </EuiPage>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page-body/|EuiPageBody documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-body.md|EuiPageBody documentation as Markdown, for agents}
+ */
 export const EuiPageBody = <T extends ComponentTypes>({
   children,
   restrictWidth = false,

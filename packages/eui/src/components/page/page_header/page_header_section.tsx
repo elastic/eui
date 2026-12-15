@@ -10,10 +10,19 @@ import React, { FunctionComponent, HTMLAttributes } from 'react';
 import classNames from 'classnames';
 import { CommonProps } from '../../common';
 
+/**
+ * Layout `div` for grouping custom content inside a page header.
+ */
 export interface EuiPageHeaderSectionProps
   extends CommonProps,
     HTMLAttributes<HTMLDivElement> {}
 
+/**
+ * A `div` that groups content inside `EuiPageHeader`, such as the title area or the right side actions.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/page-header/|EuiPageHeaderSection documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-header.md|EuiPageHeaderSection documentation as Markdown, for agents}
+ */
 export const EuiPageHeaderSection: FunctionComponent<
   EuiPageHeaderSectionProps
 > = ({ children, className, ...rest }) => {

@@ -14,6 +14,7 @@ import { EuiPageSection } from '../page_section';
 import { EuiPage } from '../page';
 
 import { EuiPageSidebar, EuiPageSidebarProps } from './page_sidebar';
+import { EuiPageBody } from '../page_body';
 
 const meta: Meta<EuiPageSidebarProps> = {
   title: 'Layout/EuiPage/EuiPageSidebar',
@@ -97,4 +98,65 @@ export const StickyOffset: Story = {
       </EuiPageSection>
     </EuiPage>
   ),
+};
+
+export const Basic: Story = {
+  args: {
+    hasEmbellish: false,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    hasEmbellish: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ hasEmbellish, paddingSize }: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar hasEmbellish={hasEmbellish} paddingSize={paddingSize}>
+        Sidebar content
+      </EuiPageSidebar>
+      <EuiPageSection>Page content</EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Panelled: Story = {
+  render: (_args: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar>Sidebar content</EuiPageSidebar>
+      <EuiPageBody panelled>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Sticky: Story = {
+  render: (_args: EuiPageSidebarProps) => (
+    <EuiPage style={{ minBlockSize: 600 }}>
+      <EuiPageSidebar sticky={{ offset: 0 }}>Sidebar content</EuiPageSidebar>
+      <EuiPageSection>
+        Scroll the page. The sidebar stays in view.
+      </EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MinWidth: Story = {
+  args: { minWidth: 300 },
+  argTypes: { minWidth: { control: 'number' } },
+  render: ({ minWidth }: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar minWidth={minWidth} paddingSize="m">
+        Sidebar content
+      </EuiPageSidebar>
+      <EuiPageSection>Page content</EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
 };

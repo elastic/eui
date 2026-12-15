@@ -21,17 +21,43 @@ export interface EuiTimelineProps
   extends HTMLAttributes<HTMLOListElement>,
     CommonProps {
   /**
-   * List of timeline items to render. See {@link EuiTimelineItem}
+   * Timeline items to render, as props for {@link EuiTimelineItem}. They render before any `children`.
    */
   items?: EuiTimelineItemProps[];
   /**
-   * Sets the size of the vertical space between each timeline item
+   * Sets the vertical space between timeline items, which also lengthens the connecting line.
    */
   gutterSize?: EuiTimelineGutterSize;
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/timeline/|EuiTimeline documentation}
+ * A vertical list of events, each with an icon, connected by a line.
+ *
+ * @example
+ * ```tsx
+ * <EuiTimeline
+ *   aria-label="Project timeline"
+ *   items={[
+ *     {
+ *       icon: 'mail',
+ *       iconAriaLabel: 'Invitation',
+ *       children: 'dev@elastic.co was invited to the project.',
+ *     },
+ *     {
+ *       icon: 'pencil',
+ *       iconAriaLabel: 'Edited',
+ *       children: 'The project was renamed to Revenue Dashboard.',
+ *     },
+ *     {
+ *       icon: 'folder',
+ *       iconAriaLabel: 'Archived',
+ *       children: 'The project was archived.',
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/timeline/|EuiTimeline documentation}
+ * @see {@link https://eui.elastic.co/docs/components/timeline.md|EuiTimeline documentation as Markdown, for agents}
  */
 export const EuiTimeline: FunctionComponent<EuiTimelineProps> = ({
   className,

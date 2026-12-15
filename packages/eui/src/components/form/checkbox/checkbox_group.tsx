@@ -33,27 +33,61 @@ export interface EuiCheckboxGroupIdToSelectedMap {
 type AsDivProps = Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>;
 type WithLegendProps = Omit<EuiFormFieldsetProps, 'onChange'> & {
   /**
-   * If the individual labels for each radio do not provide a sufficient description, add a legend.
-   * Wraps the group in a `EuiFormFieldset` which adds an `EuiLegend` for titling the whole group.
+   * If the individual labels for each checkbox do not provide a sufficient description, add a legend.
+   * Wraps the group in a `EuiFormFieldset` which adds an `EuiFormLegend` for titling the whole group.
    * Accepts an `EuiFormLegendProps` shape.
    */
   legend?: EuiFormLegendProps;
 };
 
 export type EuiCheckboxGroupProps = CommonProps & {
+  /**
+   * Checkboxes to render, in order. Each option takes `EuiCheckbox` props, except `checked` and `onChange`, and needs a unique `id`.
+   */
   options: EuiCheckboxGroupOption[];
+  /**
+   * Maps each option `id` to its checked state. Options missing from the map are unchecked.
+   */
   idToSelectedMap: EuiCheckboxGroupIdToSelectedMap;
+  /**
+   * Called with the `id` of the option whose checkbox the user toggled. Update `idToSelectedMap` to reflect the change.
+   */
   onChange: (optionId: string) => void;
   /**
    * Tightens up the spacing between checkbox rows
    */
   compressed?: boolean;
   /**
-   * Passed down to all child `EuiCheckbox`es
+   * Disables every checkbox. Options can also be disabled individually with their own `disabled`.
    */
   disabled?: boolean;
 } & ExclusiveUnion<AsDivProps, WithLegendProps>;
 
+/**
+ * A group of related checkboxes, rendered from a list of options and a map of their checked state.
+ *
+ * @example
+ * ```tsx
+ * const [idToSelectedMap, setIdToSelectedMap] = useState<
+ *   Record<string, boolean>
+ * >({ logs: true });
+ *
+ * <EuiCheckboxGroup
+ *   idToSelectedMap={idToSelectedMap}
+ *   legend={{ children: 'Data to ship' }}
+ *   onChange={(id) =>
+ *     setIdToSelectedMap({ ...idToSelectedMap, [id]: !idToSelectedMap[id] })
+ *   }
+ *   options={[
+ *     { id: 'logs', label: 'Logs' },
+ *     { id: 'metrics', label: 'Metrics' },
+ *     { id: 'traces', label: 'Traces' },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/checkbox-group/|EuiCheckboxGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/checkbox-group.md|EuiCheckboxGroup documentation as Markdown, for agents}
+ */
 export const EuiCheckboxGroup: FunctionComponent<EuiCheckboxGroupProps> = ({
   options = [],
   idToSelectedMap = {},

@@ -79,6 +79,7 @@ const meta: Meta<EuiFormControlLayoutProps> = {
         undefined: undefined,
       },
     },
+    isLoading: { control: 'boolean' },
   },
   args: {
     fullWidth: false,
@@ -1189,4 +1190,79 @@ const FormControlButtonWithPopover = (
       </EuiInputPopover>
     </EuiFormControlLayout>
   );
+};
+
+export const States: Story = {
+  render: () => {
+    const field = (
+      props: { type?: string; readOnly?: boolean; id?: string } = {}
+    ) => (
+      <EuiFieldText
+        aria-label="Use aria labels when no actual label is in use"
+        controlOnly
+        {...props}
+      />
+    );
+
+    return (
+      <EuiFlexGroup gutterSize="l" responsive={false} wrap>
+        <EuiFormControlLayout icon="magnify">
+          {field({ type: 'search' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isLoading>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout clear={{ onClick: () => {} }}>
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isInvalid>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'stopFill', color: 'success', side: 'left' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          isLoading
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'bolt', side: 'right' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          prepend={<EuiFormPrepend inputId="docs-layout-label" label="Label" />}
+        >
+          {field({ id: 'docs-layout-label' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          append={<EuiFormAppend element="button" label="Button" />}
+          prepend={
+            <EuiFormPrepend inputId="docs-layout-read-only" label="Read only" />
+          }
+          readOnly
+        >
+          {field({ id: 'docs-layout-read-only', readOnly: true })}
+        </EuiFormControlLayout>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: function Render(_args: EuiFormControlLayoutProps) {
+    return (
+      <EuiFormControlLayout
+        append={<EuiFormAppend element="button" label="Copy" />}
+        prepend={<EuiFormPrepend inputId="docs-layout-url" label="https://" />}
+      >
+        <EuiFieldText
+          aria-label="Site address"
+          controlOnly
+          id="docs-layout-url"
+        />
+      </EuiFormControlLayout>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

@@ -7047,7 +7047,6 @@ __metadata:
   dependencies:
     "@elastic/eui": "workspace:^"
     glob: "npm:^14.0.6"
-    react-docgen-typescript: "npm:^2.2.2"
     rimraf: "npm:^6.0.1"
     ts-node: "npm:^10.9.2"
     typedoc: "npm:^0.28.3"
@@ -18088,7 +18087,7 @@ __metadata:
 
 "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch":
   version: 3.6.1
-  resolution: "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch::version=3.6.1&hash=945fef"
+  resolution: "docusaurus-lunr-search@patch:docusaurus-lunr-search@npm%3A3.6.1#~/.yarn/patches/docusaurus-lunr-search-npm-3.6.1-9688befeb3.patch::version=3.6.1&hash=370047"
   dependencies:
     autocomplete.js: "npm:^0.37.1"
     clsx: "npm:^2.1.1"
@@ -18108,7 +18107,7 @@ __metadata:
     "@docusaurus/core": ^2.0.0-alpha.60 || ^2.0.0 || ^3.0.0
     react: ^16.8.4 || ^17 || ^18 || ^19
     react-dom: ^16.8.4 || ^17 || ^18 || ^19
-  checksum: 10c0/0baf4e27243dd84fd98ef160339e22cac23fd5e6d744798cf7f25a01c800756705e95b597df9366695913bc84cf78fbd8cf92d9b1c2a9cd55cf77f4b50a16b06
+  checksum: 10c0/fe4efe68446143a855791f51ef6b082d57c39c79422e38afd15594f3fdbd988b99bb8ad4854ab172438620d292d7ab0ac47514e3b6c447d74273419718566ab2
   languageName: node
   linkType: hard
 

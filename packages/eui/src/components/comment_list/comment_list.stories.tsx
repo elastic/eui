@@ -6,17 +6,20 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiText } from '../text';
 import { EuiTextArea } from '../form';
 import { EuiAvatar } from '../avatar';
-import { EuiButtonIcon } from '../button';
+import { EuiButtonIcon, EuiButton } from '../button';
 import { EuiBadge } from '../badge';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
 import { EuiCommentList, EuiCommentListProps } from './comment_list';
+import { EuiMarkdownEditor, EuiMarkdownFormat } from '../markdown_editor';
+import { EuiSpacer } from '../spacer';
+import { EuiComment } from './comment';
 
 const meta: Meta<EuiCommentListProps> = {
   title: 'Display/EuiComment/EuiCommentList',
@@ -197,4 +200,90 @@ I also found something suspicious: Update.exe`}
       },
     ],
   },
+};
+
+export const Basic: Story = {
+  args: { gutterSize: 'm' },
+  argTypes: {
+    gutterSize: { control: 'select', options: ['m', 'l', 'xl'] },
+  },
+  render: ({ gutterSize }: EuiCommentListProps) => (
+    <EuiCommentList
+      aria-label="Comment list example"
+      comments={[
+        {
+          username: 'janed',
+          timelineAvatarAriaLabel: 'Jane Doe',
+          event: 'added a comment',
+          timestamp: 'on Jan 1, 2020',
+          children: 'Phishing emails have been on the rise since February',
+        },
+        {
+          username: 'system',
+          timelineAvatar: 'dot',
+          timelineAvatarAriaLabel: 'System',
+          event: 'pushed incident X0Z235',
+          timestamp: 'on Jan 3, 2020',
+        },
+      ]}
+      gutterSize={gutterSize}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CommentForm: Story = {
+  render: function Render(_args: EuiCommentListProps) {
+    const [value, setValue] = useState(
+      'Phishing emails have been on the rise.'
+    );
+    const [isLoading, setIsLoading] = useState(false);
+    const [comments, setComments] = useState<string[]>([]);
+
+    const onAddComment = () => {
+      setIsLoading(true);
+      setTimeout(() => {
+        setComments([...comments, value]);
+        setValue('');
+        setIsLoading(false);
+      }, 1500);
+    };
+
+    return (
+      <>
+        <EuiCommentList aria-label="Comment form example">
+          {comments.map((comment, index) => (
+            <EuiComment
+              key={index}
+              event="added a comment"
+              timelineAvatarAriaLabel="Juana"
+              timestamp="just now"
+              username="juana"
+            >
+              <EuiMarkdownFormat textSize="s">{comment}</EuiMarkdownFormat>
+            </EuiComment>
+          ))}
+          <EuiComment timelineAvatarAriaLabel="Juana" username="juana">
+            <EuiMarkdownEditor
+              aria-label="Markdown editor"
+              initialViewMode="editing"
+              onChange={setValue}
+              placeholder="Add a comment..."
+              readOnly={isLoading}
+              value={value}
+            />
+          </EuiComment>
+        </EuiCommentList>
+        <EuiSpacer />
+        <EuiButton
+          isDisabled={value === ''}
+          isLoading={isLoading}
+          onClick={onAddComment}
+        >
+          Add comment
+        </EuiButton>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

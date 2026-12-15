@@ -10,7 +10,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiBadge } from '../badge';
-import { EuiBadgeGroup, EuiBadgeGroupProps } from './badge_group';
+import { EuiBadgeGroup, EuiBadgeGroupProps, GUTTER_SIZES } from './badge_group';
+import { EuiPanel } from '../../panel';
 
 const meta: Meta<EuiBadgeGroupProps> = {
   title: 'Display/EuiBadge/EuiBadgeGroup',
@@ -18,6 +19,9 @@ const meta: Meta<EuiBadgeGroupProps> = {
   args: {
     // Component defaults
     gutterSize: 'xs',
+  },
+  argTypes: {
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
   },
 };
 
@@ -34,4 +38,17 @@ export const Playground: Story = {
       </>
     ),
   },
+};
+
+export const Truncation: Story = {
+  render: (_args: EuiBadgeGroupProps) => (
+    <EuiPanel color="subdued" paddingSize="s" style={{ maxWidth: 240 }}>
+      <EuiBadgeGroup>
+        <EuiBadge>Production environment</EuiBadge>
+        <EuiBadge color="primary">Logs and metrics from all regions</EuiBadge>
+        <EuiBadge color="success">Healthy</EuiBadge>
+      </EuiBadgeGroup>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
 };

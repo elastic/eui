@@ -38,9 +38,13 @@ export type EuiSelectProps = Omit<
 > &
   CommonProps & {
     /**
+     * Options to render. Each item takes any `<option>` attribute (for example `value` or `disabled`) and `text` for the visible label.
      * @default []
      */
     options?: EuiSelectOption[];
+    /**
+     * Shows the invalid style and an alert icon, and sets `aria-invalid` on the select.
+     */
     isInvalid?: boolean;
     /**
      * Expand to fill 100% of the parent.
@@ -48,6 +52,10 @@ export type EuiSelectProps = Omit<
      * @default false
      */
     fullWidth?: boolean;
+    /**
+     * Shows a loading spinner inside the control.
+     * @default false
+     */
     isLoading?: boolean;
 
     /**
@@ -55,29 +63,46 @@ export type EuiSelectProps = Omit<
      * @default false
      */
     hasNoInitialSelection?: boolean;
+    /**
+     * Ref to the underlying `<select>` element.
+     */
     inputRef?: Ref<HTMLSelectElement>;
+    /**
+     * Value of the selected option, for a controlled select. Pair it with `onChange`. Use `defaultValue` for an uncontrolled select.
+     */
     value?: string | number;
 
     /**
-     * when `true` creates a shorter height input
+     * Creates a shorter control with less padding.
      * @default false
      */
     compressed?: boolean;
 
     /**
-     * Creates an input group with element(s) coming before select.
-     * `string` | `ReactElement` or an array of these
+     * Adds a string or element (or an array of them) before the select, joined to it as an input group.
      */
     prepend?: EuiFormControlLayoutProps['prepend'];
     /**
-     * Creates an input group with element(s) coming after select.
-     * `string` | `ReactElement` or an array of these
+     * Adds a string or element (or an array of them) after the select, joined to it as an input group.
      */
     append?: EuiFormControlLayoutProps['append'];
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/selection/basic-select/|EuiSelect documentation}
+ * Let users choose one option from a list with a native select element.
+ *
+ * @example
+ * ```tsx
+ * <EuiSelect defaultValue="option-2"
+ *   options={[
+ *     { value: 'option-1', text: 'Option 1' },
+ *     { value: 'option-2', text: 'Option 2' },
+ *     { value: 'option-3', text: 'Option 3' },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/select/|EuiSelect documentation}
+ * @see {@link https://eui.elastic.co/docs/components/select.md|EuiSelect documentation as Markdown, for agents}
  */
 export const EuiSelect: FunctionComponent<EuiSelectProps> = (props) => {
   const { defaultFullWidth } = useFormContext();

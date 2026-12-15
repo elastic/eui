@@ -6,13 +6,16 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { BUTTON_COLORS } from '../../global_styling/mixins/_button';
 
 import { EuiFilterGroup } from './filter_group';
 import { EuiFilterButton, EuiFilterButtonProps } from './filter_button';
+import { useGeneratedHtmlId } from '../../services';
+import { EuiPopover, EuiPopoverTitle } from '../popover';
+import { EuiSelectable, EuiSelectableOption } from '../selectable';
 
 const meta: Meta<EuiFilterButtonProps> = {
   title: 'Forms/EuiFilterButton',
@@ -117,4 +120,152 @@ export const HighContrast: Story = {
   ...FullWidthAndGrow,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Basic: Story = {
+  args: { hasActiveFilters: true, isSelected: false, isToggle: false },
+  argTypes: {
+    hasActiveFilters: { control: 'boolean' },
+    isSelected: { control: 'boolean' },
+    isToggle: { control: 'boolean' },
+  },
+  render: ({
+    hasActiveFilters,
+    isSelected,
+    isToggle,
+  }: EuiFilterButtonProps) => (
+    <EuiFilterGroup>
+      <EuiFilterButton
+        hasActiveFilters={hasActiveFilters}
+        iconType="chevronSingleDown"
+        isSelected={isSelected}
+        isToggle={isToggle}
+        numActiveFilters={3}
+        numFilters={12}
+      >
+        Status
+      </EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LongList: Story = {
+  render: function Render(_args: EuiFilterButtonProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Johann Sebastian Bach', checked: 'on' },
+      { label: 'Wolfgang Amadeus Mozart', checked: 'on' },
+      { label: 'Antonín Dvořák', checked: 'off' },
+      { label: 'Felix Mendelssohn-Bartholdy' },
+      { label: 'Franz Liszt' },
+      { label: 'Frédéric Chopin' },
+      { label: 'Gustav Mahler' },
+      { label: 'Ludwig van Beethoven' },
+    ]);
+    const popoverId = useGeneratedHtmlId({ prefix: 'filterButtonPopover' });
+    const numActiveFilters = options.filter(
+      (option) => option.checked === 'on'
+    ).length;
+
+    return (
+      <EuiFilterGroup>
+        <EuiPopover
+          id={popoverId}
+          button={
+            <EuiFilterButton
+              iconType="chevronSingleDown"
+              badgeColor="success"
+              isSelected={isPopoverOpen}
+              numFilters={
+                options.filter((option) => option.checked !== 'off').length
+              }
+              hasActiveFilters={numActiveFilters > 0}
+              numActiveFilters={numActiveFilters}
+              onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+            >
+              Composers
+            </EuiFilterButton>
+          }
+          isOpen={isPopoverOpen}
+          closePopover={() => setIsPopoverOpen(false)}
+          panelPaddingSize="none"
+          aria-label="Composers filter"
+        >
+          <EuiSelectable
+            allowExclusions
+            searchable
+            options={options}
+            onChange={(newOptions) => setOptions(newOptions)}
+            aria-label="Composers"
+          >
+            {(list, search) => (
+              <div style={{ width: 300 }}>
+                <EuiPopoverTitle paddingSize="s">{search}</EuiPopoverTitle>
+                {list}
+              </div>
+            )}
+          </EuiSelectable>
+        </EuiPopover>
+      </EuiFilterGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FilterCounts: Story = {
+  args: { hasActiveFilters: true, numActiveFilters: 3, numFilters: 12 },
+  argTypes: {
+    hasActiveFilters: { control: 'boolean' },
+    numActiveFilters: { control: 'number' },
+    numFilters: { control: 'number' },
+  },
+  render: ({
+    hasActiveFilters,
+    numActiveFilters,
+    numFilters,
+  }: EuiFilterButtonProps) => (
+    <EuiFilterGroup>
+      <EuiFilterButton
+        hasActiveFilters={hasActiveFilters}
+        iconType="chevronSingleDown"
+        numActiveFilters={numActiveFilters}
+        numFilters={numFilters}
+      >
+        Status
+      </EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Grouped: Story = {
+  render: function Render(_args: EuiFilterButtonProps) {
+    return (
+      <EuiFilterGroup>
+        <EuiFilterButton isToggle isSelected withNext>
+          Open
+        </EuiFilterButton>
+        <EuiFilterButton isToggle>Closed</EuiFilterButton>
+        <EuiFilterButton isToggle>Archived</EuiFilterButton>
+      </EuiFilterGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const NotGrowing: Story = {
+  args: { grow: false },
+  argTypes: {
+    grow: { control: 'boolean' },
+  },
+  render: ({ grow }: EuiFilterButtonProps) => (
+    <EuiFilterGroup fullWidth>
+      <EuiFilterButton grow={grow} isToggle>
+        Open
+      </EuiFilterButton>
+      <EuiFilterButton isToggle>Closed</EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
 };

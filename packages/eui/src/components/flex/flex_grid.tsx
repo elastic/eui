@@ -44,32 +44,45 @@ export interface EuiFlexGridProps {
    */
   columns?: 1 | 2 | 3 | 4; // Leave this as inline so the props table correctly parses it
   /**
-   * Flex layouts default to left-right then top-down (`row`).
-   * Change this prop to `column` to create a top-down then left-right display.
+   * `row` fills each row left to right before starting the next. `column` fills each column top to bottom, with the row count calculated from the number of children and `columns`.
    */
   direction?: FlexGridDirection;
   /**
-   * Aligns grid items vertically
+   * Vertical alignment of each item within its grid row
    */
   alignItems?: FlexGridAlignItems;
   /**
-   * Space between flex items
+   * Gap between grid items, in both rows and columns. `none` removes it.
    */
   gutterSize?: FlexGridGutterSize;
   /**
-   * Will display each item at full-width on smaller screens
+   * Collapses the grid to a single column below the `m` breakpoint, so each item takes the full width.
    */
   responsive?: boolean;
 
   /**
-   * The tag to render
+   * The element or component to render as the grid container
    * @default div
    */
   component?: ElementType;
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/flex/grid/|EuiFlexGrid documentation}
+ * A CSS grid layout with a fixed number of equal-width columns, for laying out items in rows and columns.
+ *
+ * @example
+ * ```tsx
+ * <EuiFlexGrid columns={3}>
+ *   <EuiFlexItem>One</EuiFlexItem>
+ *   <EuiFlexItem>Two</EuiFlexItem>
+ *   <EuiFlexItem>Three</EuiFlexItem>
+ *   <EuiFlexItem>Four</EuiFlexItem>
+ *   <EuiFlexItem>Five</EuiFlexItem>
+ *   <EuiFlexItem>Six</EuiFlexItem>
+ * </EuiFlexGrid>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flex-grid/|EuiFlexGrid documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flex-grid.md|EuiFlexGrid documentation as Markdown, for agents}
  */
 export const EuiFlexGrid: FunctionComponent<
   CommonProps & HTMLAttributes<HTMLDivElement> & EuiFlexGridProps

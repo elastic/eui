@@ -30,7 +30,21 @@ const responsiveDefault: EuiBreadcrumbResponsiveMaxCount = {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/breadcrumbs/|EuiBreadcrumbs documentation}
+ * A navigation trail that shows the location of the current page in the site hierarchy.
+ *
+ * @example
+ * ```tsx
+ * <EuiBreadcrumbs
+ *   aria-label="Breadcrumbs example"
+ *   breadcrumbs={[
+ *     { text: 'Animals', href: '#' },
+ *     { text: 'Reptiles', href: '#' },
+ *     { text: 'Boa constrictor' },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/breadcrumbs/|EuiBreadcrumbs documentation}
+ * @see {@link https://eui.elastic.co/docs/components/breadcrumbs.md|EuiBreadcrumbs documentation as Markdown, for agents}
  */
 export const EuiBreadcrumbs: FunctionComponent<EuiBreadcrumbsProps> = ({
   breadcrumbs,

@@ -76,8 +76,20 @@ export interface OnRefreshProps extends DurationRange {
   refreshInterval: number;
 }
 
+/**
+ * Date range selector with absolute, relative and "now" times, quick select presets and optional auto refresh.
+ */
 export type EuiSuperDatePickerProps = CommonProps & {
+  /**
+   * Ranges listed in the "Commonly used" section of the quick select popover and used to label matching ranges.
+   * Defaults to a built-in set of ranges.
+   */
   commonlyUsedRanges?: DurationRange[];
+
+  /**
+   * Adds extra panels to the quick select popover. Each panel needs a `title` and a `content` element,
+   * which receives an `applyTime` prop to set the time range and close the popover.
+   */
   customQuickSelectPanels?: QuickSelectPanel[];
 
   /**
@@ -90,81 +102,86 @@ export type EuiSuperDatePickerProps = CommonProps & {
   ) => ReactNode;
 
   /**
-   * Specifies the formatted used when displaying dates and/or datetimes
+   * Moment format string used to display dates and datetimes.
    * @default 'MMM D, YYYY @ HH:mm:ss.SSS'
    */
   dateFormat?: string;
 
   /**
-   * Set isAutoRefreshOnly to true to limit the component to only display auto refresh content.
+   * Renders only the auto refresh controls and hides the date range, quick select and update button.
+   * Needs `onRefreshChange`.
    */
   isAutoRefreshOnly?: boolean;
 
   /**
-   * Accepts either a true/false boolean or an object configuration.
-   *
-   * The configuration will render the component as disabled, and allow you to
-   * customize the displayed disabled text.
+   * Disables all controls. Pass an object with `display` to also replace the displayed date range with custom content.
    */
   isDisabled?: boolean | { display: ReactNode };
 
-  isLoading?: boolean;
   /**
+   * Shows a loading state on the update button. When `showUpdateButton` is `false`, shows a loading spinner on the input instead.
+   */
+  isLoading?: boolean;
+
+  /**
+   * Pauses auto refresh. When `false`, `onRefresh` is called every `refreshInterval` and the auto refresh button is shown.
    * @default true
    */
   isPaused?: boolean;
 
   /**
-   * Sets the overall width by adding sensible min and max widths.
-   * - `auto`: fits width to internal content / time string.
-   * - `restricted`: static width that fits the longest possible time string.
-   * - `full`: expands to 100% of the container.
+   * Sets the overall width with sensible min and max widths. `auto` fits the content, `restricted` fits the longest possible time string and `full` fills the container.
+   * Ignored when `isQuickSelectOnly` is set, which always uses `auto`.
    * @default 'restricted'
    */
   width?: 'restricted' | 'full' | 'auto';
 
   /**
-   * Reduces overall height to compressed form size
+   * Reduces the height of the picker and its buttons to the compressed form control size.
    */
   compressed?: boolean;
 
   /**
-   * Used to localize e.g. month names, passed to `moment`
+   * Locale used to localize dates such as month names, passed to `moment`. Falls back to the locale from `EuiProvider`.
    */
   locale?: LocaleSpecifier;
 
   /**
-   * Triggered whenever the EuiSuperDatePicker's dates are focused
+   * Called when the start or end date button receives focus, or the displayed pretty duration button when shown.
    */
   onFocus?: FocusEventHandler;
 
   /**
-   * Callback for when the refresh interval is fired.
-   * EuiSuperDatePicker will only manage a refresh interval timer when onRefresh callback is supplied
-   * If a promise is returned, the next refresh interval will not start until the promise has resolved.
-   * If the promise rejects the refresh interval will stop and the error thrown
+   * Called with the current `start`, `end` and `refreshInterval` each time the auto refresh interval fires,
+   * and when the update button is clicked without pending changes. The interval timer only runs when this is set.
+   * If a promise is returned, the next interval does not start until it resolves. If it rejects, the interval stops and the error is thrown.
    */
   onRefresh?: (props: OnRefreshProps) => void;
 
   /**
-   * Callback for when the refresh interval changes.
-   * Supply onRefreshChange to show refresh interval inputs in quick select popover
+   * Called with `refreshInterval`, `intervalUnits` and `isPaused` when the user changes the refresh settings.
+   * Setting it shows the refresh interval inputs in the quick select popover.
    */
   onRefreshChange?: ApplyRefreshInterval;
 
   /**
-   * Callback for when the time changes.
+   * Called with the new `start` and `end` when the user applies a time change. `isQuickSelection` is `true` for quick select choices.
+   * With `showUpdateButton={false}` it is called on every edit, including invalid ones (`isInvalid`).
    */
   onTimeChange: (props: OnTimeChangeProps) => void;
+
+  /**
+   * Ranges listed in the "Recently used" section of the quick select popover. Your app must store and pass these, for example from `onTimeChange`.
+   */
   recentlyUsedRanges?: DurationRange[];
 
   /**
-   * Refresh interval in milliseconds
+   * Auto refresh interval in milliseconds.
    * @default 1000
    */
   refreshInterval?: Milliseconds;
   /**
-   * Minimum refresh interval in milliseconds
+   * Minimum auto refresh interval in milliseconds the user can set.
    * @default 0
    */
   refreshMinInterval?: Milliseconds;
@@ -178,45 +195,51 @@ export type EuiSuperDatePickerProps = CommonProps & {
   refreshIntervalUnits?: RefreshUnitsOptions;
 
   /**
+   * Start of the time range, as an ISO 8601 date or a date math string such as `now-15m`.
    * @default 'now-15m'
    */
   start?: ShortDate;
   /**
+   * End of the time range, as an ISO 8601 date or a date math string such as `now`.
    * @default 'now'
    */
   end?: ShortDate;
 
   /**
-   * Defines min. date accepted as a selection (in moment format)
+   * Earliest date the user can select. A range starting before it is invalid.
    */
   minDate?: moment.Moment;
 
   /**
-   * Defines max. date accepted as a selection (in moment format)
+   * Latest date the user can select. A range ending after it is invalid.
    */
   maxDate?: moment.Moment;
 
   /**
-   * Specifies the formatted used when displaying times
+   * Moment format string used to display times in the date popovers.
    * @default 'HH:mm'
    */
   timeFormat?: string;
+
+  /**
+   * UTC offset passed to the calendar in the absolute tab of the start and end date popovers.
+   */
   utcOffset?: number;
 
   /**
-   * Set showUpdateButton to false to immediately invoke onTimeChange for all start and end changes.
+   * Shows the update button. Set to `false` to call `onTimeChange` immediately on every start or end change, or to `iconOnly` to hide the button text.
    * @default true
    */
   showUpdateButton?: boolean | 'iconOnly';
 
   /**
-   * Set to true to display buttons for time shifting and zooming out,
-   * next to the top-level control.
+   * Shows buttons next to the picker to shift the range back or forward and to zoom. Pass an object to configure them.
+   * Hidden when `isAutoRefreshOnly` is set.
    */
   showTimeWindowButtons?: boolean | EuiTimeWindowButtonsConfig;
 
   /**
-   * Hides the actual input reducing to just the quick select button.
+   * Hides the date inputs and shows only the quick select button. Forces the `auto` width.
    */
   isQuickSelectOnly?: boolean;
 
@@ -225,7 +248,7 @@ export type EuiSuperDatePickerProps = CommonProps & {
    */
   updateButtonProps?: EuiSuperUpdateButtonProps;
   /**
-   * Props passed to the quick select button {@link EuiQuickSelectButtonProps}
+   * Props passed to the quick select button `EuiQuickSelectButtonProps`
    */
   quickSelectButtonProps?: EuiQuickSelectButtonProps;
 
@@ -897,7 +920,19 @@ export class EuiSuperDatePickerInternal extends Component<
 // to all underlying usages of our timeOptions constants. If someday we convert
 // EuiSuperDatePicker to an FC, we can likely get rid of this wrapper.
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/date-and-time/super-date-picker/|EuiSuperDatePicker documentation}
+ * Pick an absolute or relative time range, with quick select and auto refresh.
+ *
+ * @example
+ * ```tsx
+ * <EuiSuperDatePicker
+ *   end="now"
+ *   onRefreshChange={() => {}}
+ *   onTimeChange={() => {}}
+ *   start="now-15m"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/super-date-picker/|EuiSuperDatePicker documentation}
+ * @see {@link https://eui.elastic.co/docs/components/super-date-picker.md|EuiSuperDatePicker documentation as Markdown, for agents}
  */
 export const EuiSuperDatePicker: FunctionComponent<EuiSuperDatePickerProps> = (
   props

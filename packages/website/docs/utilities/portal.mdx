@@ -89,7 +89,7 @@ export default () => {
 
 ## A custom flyout
 
-Custom flyouts should only be implemented if your design diverges a lot from [EuiFlyout](../components/containers/flyout/index.mdx). You need to implement accessibility features, which can be challenging.
+Custom flyouts should only be implemented if your design diverges a lot from [EuiFlyout](../components/flyout.mdx). You need to implement accessibility features, which can be challenging.
 
 **Here are some accessibility considerations you should keep in mind when implementing a custom flyout.**
 
@@ -97,11 +97,11 @@ Custom flyouts should only be implemented if your design diverges a lot from [Eu
 * If you use a [EuiOverlayMask](./overlay-mask.mdx), it should be dismissed when clicked outside. For that you can pass to your [EuiFocusTrap](./focus-trap/index.mdx) `onClickOutside` prop a method to close the flyout.
 * When pressing the ESC key your flyout should close. Use a [EuiWindowEvent](./window-events/index.mdx) to listen for the key down event.
 * Pass an ID to the first heading in the flyout `id={headingId}`.
-* Pass to your [EuiPanel](../components/containers/panel/index.mdx) `aria-labelledby={headingId}` to announce the flyout to screen readers.
+* Pass to your [EuiPanel](../components/panel.mdx) `aria-labelledby={headingId}` to announce the flyout to screen readers.
 
 You should also take into account some design considerations:
 
-* Use a [EuiPanel](../components/containers/panel/index.mdx) for the background.
+* Use a [EuiPanel](../components/panel.mdx) for the background.
 * A flyout should always have a close button on the right top corner. This gives a visual clue that the flyout can be closed.
 * For writing CSS consider using our theme tokens.
 

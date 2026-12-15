@@ -17,6 +17,8 @@ import {
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiFlexGroup } from '../flex';
 import { EuiIconTip, EuiIconTipProps } from './icon_tip';
+import { EuiText } from '../text';
+import { POSITIONS } from './tool_tip';
 
 const meta: Meta<EuiIconTipProps> = {
   title: 'Display/EuiIconTip',
@@ -82,4 +84,62 @@ export const Playground: Story = {
       );
     }
   }),
+};
+
+export const Basic: Story = {
+  args: {
+    content: 'Source maps map minified code to the original source',
+    position: 'right',
+    size: 'm',
+  },
+  argTypes: {
+    content: { control: 'text' },
+    position: { control: 'select', options: POSITIONS },
+    size: { control: 'select', options: ['s', 'm', 'l', 'xl'] },
+  },
+  render: ({ content, position, size }: EuiIconTipProps) => (
+    <EuiIconTip
+      aria-label="Source maps help"
+      content={content}
+      position={position}
+      size={size}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Alignment: Story = {
+  render: function Render() {
+    return (
+      <EuiText>
+        <p>
+          Icon tip with the default alignment{' '}
+          <EuiIconTip aria-label="Default help" content="Default" size="l" />
+        </p>
+        <p>
+          Icon tip aligned to the top{' '}
+          <EuiIconTip
+            aria-label="Aligned help"
+            content="Aligned"
+            iconProps={{ className: 'eui-alignTop' }}
+            size="l"
+          />
+        </p>
+      </EuiText>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCustomIcon: Story = {
+  render: (_args: EuiIconTipProps) => (
+    <EuiIconTip
+      aria-label="Warning"
+      color="warning"
+      content="This setting cannot be changed after creation"
+      size="l"
+      type="warning"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

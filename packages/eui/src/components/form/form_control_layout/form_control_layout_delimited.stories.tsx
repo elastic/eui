@@ -219,3 +219,109 @@ export const HighContrastDarkMode: Story = {
   tags: ['vrt-only'],
   globals: { highContrastMode: true, colorMode: 'dark' },
 };
+
+export const Basic: Story = {
+  args: { compressed: false, delimiter: 'to', isInvalid: false },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    delimiter: { control: 'text' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: ({
+    compressed,
+    delimiter,
+    isInvalid,
+  }: EuiFormControlLayoutDelimitedProps) => (
+    <EuiFormControlLayoutDelimited
+      compressed={compressed}
+      delimiter={delimiter}
+      endControl={
+        <EuiFieldNumber
+          aria-label="Maximum value"
+          compressed={compressed}
+          controlOnly
+          isInvalid={isInvalid}
+          placeholder="100"
+        />
+      }
+      isInvalid={isInvalid}
+      startControl={
+        <EuiFieldNumber
+          aria-label="Minimum value"
+          compressed={compressed}
+          controlOnly
+          isInvalid={isInvalid}
+          placeholder="0"
+        />
+      }
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const States: Story = {
+  render: () => {
+    const start = (props: { readOnly?: boolean; disabled?: boolean } = {}) => (
+      <EuiFieldNumber
+        aria-label="Minimum value"
+        controlOnly
+        placeholder="0"
+        {...props}
+      />
+    );
+    const end = (props: { readOnly?: boolean; disabled?: boolean } = {}) => (
+      <EuiFieldNumber
+        aria-label="Maximum value"
+        controlOnly
+        placeholder="100"
+        {...props}
+      />
+    );
+
+    return (
+      <EuiForm css={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+        <EuiFormControlLayoutDelimited
+          append={<EuiFormAppend label="px" />}
+          endControl={end()}
+          startControl={start()}
+        />
+        <EuiFormControlLayoutDelimited
+          endControl={end()}
+          icon="vectorSquare"
+          startControl={start()}
+        />
+        <EuiFormControlLayoutDelimited
+          clear={{ onClick: () => {} }}
+          endControl={end()}
+          isLoading
+          startControl={start()}
+        />
+        <EuiFormControlLayoutDelimited
+          delimiter="+"
+          endControl={end()}
+          prepend={<EuiFormPrepend label="Add" />}
+          startControl={start()}
+        />
+        <EuiFormControlLayoutDelimited
+          delimiter={<EuiIcon aria-label="to" type="merge" />}
+          endControl={end()}
+          prepend={<EuiFormPrepend label="Merge" />}
+          startControl={start()}
+        />
+        <EuiFormControlLayoutDelimited
+          endControl={end({ readOnly: true })}
+          prepend={<EuiFormPrepend label="Read only" />}
+          readOnly
+          startControl={start({ readOnly: true })}
+        />
+        <EuiFormControlLayoutDelimited
+          endControl={end({ disabled: true })}
+          isDisabled
+          prepend={<EuiFormPrepend label="Disabled" />}
+          startControl={start({ disabled: true })}
+        />
+      </EuiForm>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

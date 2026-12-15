@@ -12,7 +12,9 @@ import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import {
   EuiPinnableListGroup,
   EuiPinnableListGroupProps,
+  EuiPinnableListGroupItemProps,
 } from './pinnable_list_group';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiPinnableListGroupProps> = {
   title: 'Display/EuiPinnableListGroup',
@@ -44,4 +46,71 @@ export const Playground: Story = {
     ],
     onPinClick: () => {},
   },
+};
+
+export const Basic: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Pinned item', pinned: true },
+        { id: '2', label: 'Unpinned item', pinned: false },
+      ]}
+      onPinClick={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Pinning: Story = {
+  render: function Render() {
+    const [listItems, setListItems] = useState([
+      { id: '1', label: 'Dashboard', pinned: true },
+      { id: '2', label: 'Discover', pinned: false },
+      { id: '3', label: 'Maps', pinned: false },
+    ]);
+
+    const onPinClick = (item: EuiPinnableListGroupItemProps) => {
+      setListItems((items) =>
+        items.map((listItem) =>
+          listItem.id === item.id
+            ? { ...listItem, pinned: !listItem.pinned }
+            : listItem
+        )
+      );
+    };
+
+    return (
+      <EuiPinnableListGroup listItems={listItems} onPinClick={onPinClick} />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PinningOff: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Dashboard', pinned: true },
+        { id: '2', label: 'Discover', pinned: false },
+        { id: '3', label: 'Settings', pinnable: false },
+      ]}
+      onPinClick={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const PinTitles: Story = {
+  render: (_args: EuiPinnableListGroupProps) => (
+    <EuiPinnableListGroup
+      listItems={[
+        { id: '1', label: 'Dashboard', pinned: true },
+        { id: '2', label: 'Discover', pinned: false },
+      ]}
+      onPinClick={() => {}}
+      pinTitle={(item) => `Pin ${item.label} to the top`}
+      unpinTitle={(item) => `Unpin ${item.label}`}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

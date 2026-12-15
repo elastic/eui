@@ -15,6 +15,8 @@ import { EuiPageSidebar } from './page_sidebar';
 import { EuiPageBody } from './page_body';
 import { EuiPageSection } from './page_section';
 import { EuiPage, EuiPageProps } from './page';
+import { EuiEmptyPrompt } from '../empty_prompt';
+import { EuiPageHeader } from './page_header';
 
 const meta: Meta<EuiPageProps> = {
   title: 'Layout/EuiPage/EuiPage',
@@ -83,3 +85,86 @@ const _pageContent = (
     </EuiPageBody>
   </>
 );
+
+export const Basic: Story = {
+  args: {
+    direction: 'row',
+    paddingSize: 'm',
+  },
+  argTypes: {
+    direction: { control: 'select', options: ['row', 'column'] },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ direction, paddingSize }: EuiPageProps) => (
+    <EuiPage direction={direction} paddingSize={paddingSize}>
+      <EuiPageBody>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithSidebar: Story = {
+  render: function Render() {
+    return (
+      <EuiPage>
+        <EuiPageSidebar>Sidebar</EuiPageSidebar>
+        <EuiPageBody panelled>
+          <EuiPageSection>
+            <EuiSkeletonText />
+          </EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Configuration: Story = {
+  render: function Render() {
+    return (
+      <EuiPage>
+        <EuiPageSidebar paddingSize="l">Sidebar</EuiPageSidebar>
+        <EuiPageBody panelled>
+          <EuiPageSection bottomBorder>
+            <EuiPageHeader pageTitle="Page title" />
+          </EuiPageSection>
+          <EuiPageSection alignment="center" color="plain" grow>
+            <EuiEmptyPrompt color="subdued" title={<h2>No data</h2>} />
+          </EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const NoGrow: Story = {
+  args: { grow: false },
+  argTypes: { grow: { control: 'boolean' } },
+  render: ({ grow }: EuiPageProps) => (
+    <EuiFlexGroup direction="column" style={{ blockSize: 240 }}>
+      <EuiPage grow={grow}>
+        <EuiPageBody panelled>
+          <EuiPageSection>Page content</EuiPageSection>
+        </EuiPageBody>
+      </EuiPage>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RestrictedWidth: Story = {
+  render: () => (
+    <EuiPage restrictWidth={400}>
+      <EuiPageBody panelled>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};

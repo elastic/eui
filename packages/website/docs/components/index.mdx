@@ -2,20 +2,265 @@
 sidebar_position: 1
 ---
 
+import {
+  EuiFlexGroup,
+  EuiFlexItem,
+  EuiLoadingChart,
+  EuiLoadingSpinner,
+} from '@elastic/eui';
+import { OverviewLinkCards } from './_overview_link_cards';
+import buttonImage from './assets/button.png';
+import buttonGroupImage from './assets/button-group.png';
+import filterGroupImage from './assets/filter-group.png';
+import keyPadMenuImage from './assets/key-pad-menu.png';
+import splitButtonImage from './assets/split-button.png';
+import flexImage from './assets/flex.png';
+import flexGridsImage from './assets/flex-grids.png';
+import flexGroupsImage from './assets/flex-groups.png';
+import flexItemsImage from './assets/flex-items.png';
+import formsOverviewImage from './assets/forms-overview.png';
+import datePickerImage from './assets/date-picker.png';
+import checkboxImage from './assets/checkbox.png';
+import passwordImage from './assets/password.png';
+import switchImage from './assets/switch.png';
+import accordionImage from './assets/accordion.png';
+import calloutImage from './assets/callout.png';
+import iconsImage from './assets/icons.png';
+import illustrationsImage from './assets/illustrations.png';
+import panelImage from './assets/panel.png';
+import tabsImage from './assets/tabs.png';
+import basicTableImage from './assets/basic-table.png';
+import cardImage from './assets/card.png';
+
 # Overview
 
-EUI offers a wide variety of components. This section is organized topically with individual pages containing live example, usage recommendations, guidelines, and props.
+EUI offers a wide variety of components. Individual pages include live examples, usage recommendations, guidelines, and props. Browse the sidebar alphabetically for the full catalog, or jump into popular components below.
 
-The adjacent [patterns](../patterns/index.mdx) section provides additional guidance for handling use cases that cross multiple components.
+## Buttons
 
-## Components by topic
+<OverviewLinkCards
+  items={[
+    {
+      label: 'Button',
+      href: './button/',
+      image: buttonImage,
+      description:
+        'Buttons enable user actions and are crucial for forms, modals, toolbars, and interactive pages. These guidelines detail their optimal configuration and placement.',
+    },
+    {
+      label: 'Button group',
+      href: './button-group/',
+      image: buttonGroupImage,
+      description: 'EuiButtonGroup groups related buttons together.',
+    },
+    {
+      label: 'Filter group',
+      href: './filter-group/',
+      image: filterGroupImage,
+      description:
+        'Use EuiFilterGroup to wrap EuiFilterButton components into a container that looks nice against form fields (like search).',
+    },
+    {
+      label: 'Key pad menu',
+      href: './key-pad-menu/',
+      image: keyPadMenuImage,
+      description:
+        'The EuiKeyPadMenu component presents EuiKeyPadMenuItems in a tiled format, with a fixed width which will accommodate three items and then wrap.',
+    },
+    {
+      label: 'Split button',
+      href: './split-button/',
+      image: splitButtonImage,
+      description:
+        'Split buttons combine a primary and secondary action into a visual button group. The main button performs the most common action, while the secondary button may perform an additional action or open a dropdown popover with related secondary actions.',
+    },
+  ]}
+/>
 
-- [Layout](./layout/flex/index.mdx)
-- [Containers](./containers/accordion.mdx)
-- [Navigation](./navigation/breadcrumbs.mdx)
-- [Display](./display/badge/index.mdx)
-- [Forms](./forms/layouts/usage.mdx)
-- [Data grid](./data-grid/data-grid.mdx)
-- [Tables](./tables/basic.mdx)
-- [Templates](./templates/page-template/index.mdx)
-- [Editors and syntax](./editors-and-syntax/markdown/format.mdx)
+## Flex
+
+<OverviewLinkCards
+  items={[
+    {
+      label: 'Flex',
+      href: './flex/',
+      image: flexImage,
+      description:
+        'EuiFlexGroup is useful for single row layouts and for quick alignment of items.',
+    },
+    {
+      label: 'Flex grids',
+      href: './flex-grid/',
+      image: flexGridsImage,
+      description:
+        'EuiFlexGrid is a more rigid component, used for repeatable rows of same-width items.',
+    },
+    {
+      label: 'Flex groups',
+      href: './flex-group/',
+      image: flexGroupsImage,
+      description:
+        'EuiFlexGroup is useful for setting up layouts for a single row of content.',
+    },
+    {
+      label: 'Flex items',
+      href: './flex-item/',
+      image: flexItemsImage,
+      description:
+        'To work correctly, EuiFlexItem must be a direct child of EuiFlexGroup or EuiFlexGrid.',
+    },
+  ]}
+/>
+
+## Forms
+
+<OverviewLinkCards
+  items={[
+    {
+      label: 'Forms Overview',
+      href: '../patterns/form-layout/',
+      image: formsOverviewImage,
+      description:
+        'This page documents patterns for form layout, validation and how best to use various components.',
+    },
+    {
+      label: 'Date picker',
+      href: './date-picker/',
+      image: datePickerImage,
+      description:
+        'EuiDatePicker is the foundational component that all other EUI date and time controls are built upon.',
+    },
+    {
+      label: 'Checkbox',
+      href: './checkbox/',
+      image: checkboxImage,
+      description:
+        'Checkboxes are ideal for allowing users to select options among a small list of options, or to switch settings on/off.',
+    },
+    {
+      label: 'Password',
+      href: './field-password/',
+      image: passwordImage,
+      description:
+        'Use a EuiFieldPassword to allow users to enter a password. By default, it renders a basic HTML password input where the content is obfuscated.',
+    },
+    {
+      label: 'Switch',
+      href: './switch/',
+      image: switchImage,
+      description:
+        'An EuiSwitch can be substituted for an EuiCheckbox when the semantics of the label dictate a true on/off state.',
+    },
+  ]}
+/>
+
+## Loaders
+
+<OverviewLinkCards
+  items={[
+    {
+      label: 'Chart',
+      href: './loading-chart/',
+      preview: <EuiLoadingChart size="m" />,
+      description:
+        'To indicate that a visualization is loading, use EuiLoadingChart.',
+    },
+    {
+      label: 'Spinner',
+      href: './loading-spinner/',
+      preview: (
+        <EuiFlexGroup
+          gutterSize="m"
+          alignItems="center"
+          justifyContent="center"
+          responsive={false}
+        >
+          <EuiFlexItem grow={false}>
+            <EuiLoadingSpinner size="s" />
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiLoadingSpinner size="m" />
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiLoadingSpinner size="l" />
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiLoadingSpinner size="xl" />
+          </EuiFlexItem>
+          <EuiFlexItem grow={false}>
+            <EuiLoadingSpinner size="xxl" />
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      ),
+      description:
+        'EuiLoadingSpinner is a simple spinner for most loading contexts.',
+    },
+  ]}
+/>
+
+## Other popular components
+
+<OverviewLinkCards
+  items={[
+    {
+      label: 'Accordion',
+      href: './accordion/',
+      image: accordionImage,
+      description:
+        'EuiAccordion has been purposely designed with minimal styles, allowing you to visually enhance it as needed. The only styling enforced by EUI is the caret icon, which indicates to users that the item can be opened.',
+    },
+    {
+      label: 'Basic table',
+      href: './basic-table/',
+      image: basicTableImage,
+      description:
+        'EuiBasicTable is a high-level component that provides a consistent way to display and manage table data.',
+    },
+    {
+      label: 'Callout',
+      href: './callout/',
+      image: calloutImage,
+      description:
+        'EuiCallOut is used to display important messages directly related to content on the page.',
+    },
+    {
+      label: 'Card',
+      href: './card/',
+      image: cardImage,
+      description:
+        'EuiCard is a content-oriented component built on top of EuiPanel.',
+    },
+    {
+      label: 'Icons',
+      href: './icon/',
+      image: iconsImage,
+      description:
+        'EuiIcon is a handy component for using our custom glyphs and logos.',
+    },
+    {
+      label: 'Illustrations',
+      href: './illustration/',
+      image: illustrationsImage,
+      description:
+        'EuiIllustration renders theme-adaptive SVGs. Each illustration ships a light and a dark variant and the component inlines the one that matches the current theme.',
+    },
+    {
+      label: 'Panel',
+      href: './panel/',
+      image: panelImage,
+      description:
+        'EuiPanel is a building block component. Use it as a layout helper for containing content.',
+    },
+    {
+      label: 'Tabs',
+      href: './tabs/',
+      image: tabsImage,
+      description:
+        'Use tabs to organize related but unique content for a single idea or subject. Tabs show and hide content using in-page navigation UI.',
+    },
+  ]}
+/>
+
+Cross-cutting layouts and workflows live in [patterns](../patterns/index.mdx).
+
+Theme values — colors, typography, sizing, and more — live under [tokens](../getting-started/theming/tokens/colors/index.mdx).

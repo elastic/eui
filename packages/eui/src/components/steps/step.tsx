@@ -25,20 +25,23 @@ import {
 
 export interface EuiStepInterface {
   /**
-   * ReactNode to render as this component's content
+   * Content rendered below the step title.
    */
   children: ReactNode;
   /**
-   * The HTML tag used for the title
+   * HTML tag that wraps the step title, for example `h2`. Pick the level that fits the page's heading order.
    */
   headingElement?: string;
   /**
-   * The number of the step in the list of steps
+   * Number shown in the step indicator. Replaced by an icon or spinner for the `loading`, `warning`, `danger` and `complete` statuses.
    */
   step?: number;
+  /**
+   * Text of the step heading, rendered in the element set by `headingElement`.
+   */
   title: string;
   /**
-   * May replace the number provided in props.step with alternate styling.
+   * Changes the step indicator and its screen reader text. `loading` shows a spinner, `complete`, `warning` and `danger` show an icon, and `disabled` also dims the title.
    */
   status?: EuiStepStatus;
   /**
@@ -53,6 +56,12 @@ export type EuiStepProps = CommonProps &
   Omit<HTMLAttributes<HTMLDivElement>, 'title'> &
   EuiStepInterface;
 
+/**
+ * A single numbered step with a title and content.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/steps/|EuiStep documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps.md|EuiStep documentation as Markdown, for agents}
+ */
 export const EuiStep: FunctionComponent<EuiStepProps> = ({
   className,
   children,

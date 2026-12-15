@@ -11,9 +11,45 @@ import { CommonProps } from '../common';
 
 export type EuiTableBodyProps = PropsWithChildren &
   CommonProps & {
+    /**
+     * Ref to the `<tbody>` element.
+     */
     bodyRef?: Ref<HTMLTableSectionElement>;
   };
 
+/**
+ * Renders the `<tbody>` of an `EuiTable`. Its children should be `EuiTableRow` elements.
+ *
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableBody documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableBody documentation as Markdown, for agents}
+ */
 export const EuiTableBody: FunctionComponent<EuiTableBodyProps> = ({
   children,
   className,

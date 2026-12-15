@@ -20,9 +20,13 @@ import {
   logicalCSS,
 } from '../../global_styling';
 import { useEuiTheme } from '../../services';
-import { EuiPanel, EuiPanelProps } from './panel';
+import { EuiPanel, EuiPanelProps, COLORS } from './panel';
 import { EuiSplitPanel } from './split_panel';
-import { EuiFlexGroup } from '../flex';
+import { EuiCard } from '../card';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiSpacer } from '../spacer';
+import { EuiText } from '../text';
+import { EuiTitle } from '../title';
 
 const meta: Meta<EuiPanelProps> = {
   title: 'Layout/EuiPanel',
@@ -34,6 +38,10 @@ const meta: Meta<EuiPanelProps> = {
     ['aria-label']: {
       if: { arg: 'onClick', eq: true },
     },
+    color: { control: 'select', options: COLORS },
+    hasBorder: { control: 'boolean' },
+    hasShadow: { control: 'boolean' },
+    paddingSize: { control: 'select', options: ['none', 's', 'm', 'l'] },
   },
   args: {
     paddingSize: 'm',
@@ -180,4 +188,210 @@ export const KitchensinkHighContrast: Story = {
   ...Kitchensink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Grow: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiFlexGroup gutterSize="l">
+      <EuiFlexItem>
+        <EuiPanel>
+          <EuiText>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+          </EuiText>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel>Grows to match the tallest panel.</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel grow={false}>Does not grow.</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Nesting: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder={false} hasShadow>
+      Panel 1
+      <EuiPanel color="subdued">
+        Panel 2
+        <EuiPanel hasBorder hasShadow={false}>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Transparent: Story = {
+  args: {
+    color: 'transparent',
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Padding: Story = {
+  args: {
+    paddingSize: 'l',
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithShadow: Story = {
+  args: {
+    hasBorder: false,
+    hasShadow: true,
+    children: 'Panel content',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColorAndCorners: Story = {
+  args: {
+    color: 'subdued',
+    borderRadius: 'none',
+    children: 'Panel content',
+  },
+  argTypes: {
+    borderRadius: { control: 'select', options: ['none', 'm'] },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const NestedPanelsSameStyle: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder hasShadow={false}>
+      Panel 1
+      <EuiPanel hasBorder hasShadow={false}>
+        Panel 2
+        <EuiPanel hasBorder hasShadow={false}>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ReservedPanel: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel color="subdued" hasShadow={false}>
+      Panel 1
+      <EuiSpacer size="s" />
+      <EuiTitle size="xs">
+        <span>Sub-heading</span>
+      </EuiTitle>
+      <EuiSpacer />
+      <EuiPanel>Panel 2</EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ContainmentOnlyPanel: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel color="subdued" hasShadow={false}>
+      Panel 1
+      <EuiSpacer size="s" />
+      <EuiPanel color="transparent" paddingSize="none">
+        Panel 2
+        <EuiSpacer />
+        <EuiPanel hasBorder={false} hasShadow>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SingleShadowLayer: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder hasShadow={false}>
+      Panel 1
+      <EuiPanel color="subdued">
+        Panel 2
+        <EuiPanel hasBorder={false} hasShadow>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const StackedShadows: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder={false} hasShadow>
+      Panel 1
+      <EuiPanel hasBorder={false} hasShadow>
+        Panel 2
+        <EuiPanel hasBorder={false} hasShadow>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SiblingCards: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder hasShadow={false}>
+      Panel 1
+      <EuiSpacer />
+      <EuiPanel color="subdued">
+        Panel 2
+        <EuiSpacer />
+        <EuiFlexGroup>
+          <EuiFlexItem>
+            <EuiCard
+              layout="horizontal"
+              title="Card 1"
+              titleSize="xs"
+              description="Cards are panels too."
+            />
+          </EuiFlexItem>
+          <EuiFlexItem>
+            <EuiCard
+              layout="horizontal"
+              title="Card 2"
+              titleSize="xs"
+              description="Cards are panels too."
+            />
+          </EuiFlexItem>
+        </EuiFlexGroup>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MainAndAsidePanels: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel color="subdued" hasShadow={false}>
+      Panel 1
+      <EuiSpacer />
+      <EuiFlexGroup responsive={false}>
+        <EuiFlexItem grow={2}>
+          <EuiPanel hasBorder={false} hasShadow>
+            Main panel
+          </EuiPanel>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiPanel color="transparent" hasBorder>
+            Aside panel
+          </EuiPanel>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
 };

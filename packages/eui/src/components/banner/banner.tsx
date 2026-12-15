@@ -44,7 +44,7 @@ export type EuiBannerActionSecondaryProps = DistributiveOmit<
 >;
 
 export type EuiBannerProps = CommonProps & {
-  /** Heading shown at the top. */
+  /** Heading shown at the top. Also used in the default accessible name of the dismiss button. */
   title: string;
   /**
    * HTML element used to render the title.
@@ -58,20 +58,20 @@ export type EuiBannerProps = CommonProps & {
   /** Illustration slot. Wrapped in a square (1:1) container. */
   media: ReactNode;
   /**
-   * Visual size variant.
+   * Size of the banner. `s` uses a smaller title, media and padding than `m`.
    * @default 'm'
    */
   size?: EuiBannerSize;
   /**
-   * Defines the announcement background color.
+   * Background color of the banner. `highlighted` uses the highlighted background, `plain` the plain one.
    * @default 'highlighted'
    */
   color?: 'highlighted' | 'plain';
-  /** Optional action buttons. */
+  /** Action buttons rendered below the content. Each key takes the props of the button it renders. */
   actionProps?: {
     /** Primary call-to-action, rendered as an `EuiButton`. */
     primary?: EuiBannerActionPrimaryProps;
-    /** Secondary action, rendered as an `EuiButtonEmpty`. Is only rendered when a primary action is available. */
+    /** Secondary action, rendered as an `EuiButtonEmpty`. */
     secondary?: EuiBannerActionSecondaryProps;
   };
   /**
@@ -79,7 +79,7 @@ export type EuiBannerProps = CommonProps & {
    * this callback fires when the user activates it.
    */
   onDismiss?: () => void;
-  /** Extra props spread onto the dismiss `EuiButtonIcon`. */
+  /** Extra props spread onto the dismiss `EuiButtonIcon`, for example to override its default `aria-label`. */
   dismissButtonProps?: Omit<
     EuiButtonIconProps,
     'onClick' | 'iconType' | 'color'
@@ -95,7 +95,22 @@ export type EuiBannerProps = CommonProps & {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/banner/|EuiBanner documentation}
+ * A full-width announcement with a title, text, media and optional actions and dismiss button.
+ *
+ * @example
+ * ```tsx
+ * <EuiBanner
+ *   actionProps={{
+ *     primary: { children: 'Get started', onClick: () => {} },
+ *     secondary: { children: 'Learn more', onClick: () => {} },
+ *   }}
+ *   media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
+ *   text="Get more done with the latest improvements to your workspace."
+ *   title="Introducing a new feature"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/banner/|EuiBanner documentation}
+ * @see {@link https://eui.elastic.co/docs/components/banner.md|EuiBanner documentation as Markdown, for agents}
  */
 export const EuiBanner = forwardRef<HTMLDivElement, EuiBannerProps>(
   (

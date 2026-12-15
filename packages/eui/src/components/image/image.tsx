@@ -18,7 +18,21 @@ import type { EuiImageProps, EuiImageSize } from './image_types';
 import { SIZES } from './image_types';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/image/|EuiImage documentation}
+ * Places a static image in a page with an optional caption.
+ *
+ * @example
+ * ```tsx
+ * <EuiImage
+ *   allowFullScreen
+ *   alt="Many small white-spotted pink jellyfish floating in a dark aquarium"
+ *   caption="Spotted jelly"
+ *   hasShadow
+ *   size="m"
+ *   src="https://images.unsplash.com/photo-1650253618249-fb0d32d3865c?w=900&h=900&fit=crop&q=60"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/image/|EuiImage documentation}
+ * @see {@link https://eui.elastic.co/docs/components/image.md|EuiImage documentation as Markdown, for agents}
  */
 export const EuiImage: FunctionComponent<EuiImageProps> = ({
   className,

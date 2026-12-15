@@ -6,10 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiExpression, EuiExpressionProps } from './expression';
+import { EuiExpression, EuiExpressionProps, COLORS } from './expression';
+import { useGeneratedHtmlId } from '../../services';
+import { EuiFieldNumber } from '../form';
+import { EuiFlexGroup } from '../flex';
+import { EuiPopover } from '../popover';
 
 const meta: Meta<EuiExpressionProps> = {
   title: 'Forms/EuiExpression',
@@ -23,6 +27,11 @@ const meta: Meta<EuiExpressionProps> = {
     uppercase: true,
     isActive: false,
     isInvalid: false,
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    display: { control: 'select', options: ['inline', 'columns'] },
+    uppercase: { control: 'boolean' },
   },
 };
 
@@ -105,4 +114,109 @@ export const HighContrast: Story = {
   ...KitchenSink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const ColumnGroup: Story = {
+  render: () => (
+    <>
+      <EuiExpression
+        description="indices"
+        descriptionWidth="30%"
+        display="columns"
+        value=".kibana_task_manager, kibana_sample_data_ecommerce"
+      />
+      <EuiExpression
+        description="when"
+        descriptionWidth="30%"
+        display="columns"
+        value="count()"
+      />
+      <EuiExpression
+        description="except"
+        descriptionWidth="30%"
+        display="columns"
+        isInvalid
+        value="kibana_sample_data_ky_counties"
+      />
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPopover: Story = {
+  render: function Render(_args: EuiExpressionProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+    const [threshold, setThreshold] = useState(100);
+    const popoverId = useGeneratedHtmlId({ prefix: 'expressionPopover' });
+
+    return (
+      <EuiPopover
+        id={popoverId}
+        button={
+          <EuiExpression
+            description="when count is above"
+            value={threshold}
+            isActive={isPopoverOpen}
+            onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+          />
+        }
+        isOpen={isPopoverOpen}
+        closePopover={() => setIsPopoverOpen(false)}
+        aria-label="Threshold"
+      >
+        <EuiFieldNumber
+          aria-label="Threshold"
+          compressed
+          value={threshold}
+          onChange={(event) => setThreshold(Number(event.target.value))}
+        />
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Truncate: Story = {
+  render: function Render(_args: EuiExpressionProps) {
+    return (
+      <EuiFlexGroup direction="column" gutterSize="s" style={{ maxWidth: 240 }}>
+        <EuiExpression
+          description="some very long description"
+          value="and a very long string as value"
+          textWrap="truncate"
+          onClick={() => {}}
+        />
+        <EuiExpression
+          description="indices"
+          display="columns"
+          value=".kibana_task_manager, kibana_sample_data_ecommerce"
+          textWrap="truncate"
+          onClick={() => {}}
+        />
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Multiple: Story = {
+  render: (_args: EuiExpressionProps) => (
+    <>
+      <EuiExpression description="when" value="count" color="subdued" />
+      <EuiExpression description="is above" value="100" color="success" />
+      <EuiExpression
+        description="for the last"
+        value="5 minutes"
+        color="accent"
+      />
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Invalid: Story = {
+  render: (_args: EuiExpressionProps) => (
+    <EuiExpression description="when count is above" isInvalid value="" />
+  ),
+  parameters: { vrt: { skip: true } },
 };

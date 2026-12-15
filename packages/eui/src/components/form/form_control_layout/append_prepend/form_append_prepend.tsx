@@ -28,6 +28,20 @@ import { EuiFormControlLayoutContext } from '../form_control_layout_context';
 
 export type EuiFormAppendProps = EuiFormAppendPrependBaseProps;
 
+/**
+ * A label, icons or button shown after the input inside an `EuiFormControlLayout`.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldText
+ *   append={<EuiFormAppend label="px" />}
+ *   id="docs-append"
+ *   placeholder="Text field"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-append/|EuiFormAppend documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-append.md|EuiFormAppend documentation as Markdown, for agents}
+ */
 export const EuiFormAppend = ({ className, ...rest }: EuiFormAppendProps) => {
   const classes = classNames('euiFormAppend', className);
 
@@ -36,6 +50,20 @@ export const EuiFormAppend = ({ className, ...rest }: EuiFormAppendProps) => {
 
 export type EuiFormPrependProps = EuiFormAppendPrependBaseProps;
 
+/**
+ * A label, icons or button shown before the input inside an `EuiFormControlLayout`.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldText
+ *   id="docs-prepend"
+ *   placeholder="Text field"
+ *   prepend={<EuiFormPrepend label="https://" />}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-prepend/|EuiFormPrepend documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-prepend.md|EuiFormPrepend documentation as Markdown, for agents}
+ */
 export const EuiFormPrepend = ({ className, ...rest }: EuiFormPrependProps) => {
   const classes = classNames('euiFormPrepend', className);
 
@@ -44,27 +72,27 @@ export const EuiFormPrepend = ({ className, ...rest }: EuiFormPrependProps) => {
 
 export type EuiFormAppendPrependCommonProps = CommonProps & {
   /**
-   * Main content label
+   * Text shown between the icons. Renders a `<label>` linked to `inputId`, or a `<span>` when the element is a button.
    */
   label?: ReactNode;
   /**
-   * Left side icon
+   * Icon shown before the label. Hidden from screen readers.
    */
   iconLeft?: IconType;
   /**
-   * Right side icon
+   * Icon shown after the label. Hidden from screen readers.
    */
   iconRight?: IconType;
   /**
-   * Optional content that will be appended to `label` and icons
+   * Content rendered after the label and the right icon.
    */
   children?: ReactNode;
   /**
-   * id of the input element that the form label is linked to via `htmlFor` attribute
+   * The `id` of the input that the label points to via `htmlFor`. Not used when the element is a button. Defaults to the `inputId` of the parent `EuiFormControlLayout`.
    */
   inputId?: string;
   /**
-   * Renders the element with smaller height and padding
+   * Renders the element with smaller height and padding. Defaults to the `compressed` value of the parent `EuiFormControlLayout`.
    */
   compressed?: boolean;
 };
@@ -72,15 +100,18 @@ export type EuiFormAppendPrependCommonProps = CommonProps & {
 export type EuiFormAppendPrependButtonProps =
   EuiFormAppendPrependCommonProps & {
     /**
-     * Defines the rendered HTML element
+     * Renders a `<button>`. Passing an `onClick` handler also renders a `<button>`, even without this value.
      */
     element?: 'button';
+    /**
+     * Disables the button: sets the native `disabled` attribute and applies disabled styling.
+     */
     isDisabled?: boolean;
   } & ButtonHTMLAttributes<HTMLButtonElement>;
 
 export type EuiFormAppendPrependDivProps = EuiFormAppendPrependCommonProps & {
   /**
-   * Defines the rendered HTML element
+   * Renders a non-interactive `<div>`. This is the default.
    */
   element?: 'div';
 } & HTMLAttributes<HTMLDivElement>;

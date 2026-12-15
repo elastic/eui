@@ -17,9 +17,22 @@ export const SIZES = ['m', 'l', 'xl', 'xxl'] as const;
 export type EuiLoadingElasticSize = (typeof SIZES)[number];
 
 export interface EuiLoadingElasticProps {
+  /**
+   * Size of the Elastic logo.
+   */
   size?: EuiLoadingElasticSize;
 }
 
+/**
+ * Loading indicator that shows the Elastic logo with `role="progressbar"`.
+ *
+ * @example
+ * ```tsx
+ * <EuiLoadingElastic />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/loading-elastic/|EuiLoadingElastic documentation}
+ * @see {@link https://eui.elastic.co/docs/components/loading-elastic.md|EuiLoadingElastic documentation as Markdown, for agents}
+ */
 export const EuiLoadingElastic: FunctionComponent<
   CommonProps & HTMLAttributes<HTMLDivElement> & EuiLoadingElasticProps
 > = ({ size = 'm', className, 'aria-label': ariaLabel, ...rest }) => {

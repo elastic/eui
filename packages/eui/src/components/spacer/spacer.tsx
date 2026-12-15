@@ -19,11 +19,21 @@ export type SpacerSize = (typeof SIZES)[number];
 
 export type EuiSpacerProps = HTMLAttributes<HTMLDivElement> &
   CommonProps & {
+    /**
+     * Height of the spacer, taken from the theme's size scale.
+     */
     size?: SpacerSize;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/spacer/|EuiSpacer documentation}
+ * An empty block that adds vertical space between elements.
+ *
+ * @example
+ * ```tsx
+ * <EuiSpacer size="m" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/spacer/|EuiSpacer documentation}
+ * @see {@link https://eui.elastic.co/docs/components/spacer.md|EuiSpacer documentation as Markdown, for agents}
  */
 export const EuiSpacer: FunctionComponent<EuiSpacerProps> = ({
   className,

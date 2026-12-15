@@ -25,6 +25,9 @@ import { EuiBasicTable, EuiBasicTableProps } from './basic_table';
 import { EuiIcon } from '../icon';
 import { Pagination } from './pagination_bar';
 import { useEuiBasicTablePanelProps } from './use_panel_props';
+import { EuiButtonIcon } from '../button';
+import { EuiToolTip } from '../tool_tip';
+import { EuiText } from '../text';
 
 // Set static seed so that the generated faker data is consistent between page loads
 faker.seed(8_02_2010);
@@ -687,4 +690,455 @@ export const PanelledScrollableWithToolbar: Story = {
       </>
     );
   },
+};
+
+export const Basic: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users"
+      rowHeader="firstName"
+      items={[
+        {
+          id: 1,
+          firstName: 'Ada',
+          lastName: 'Lovelace',
+          online: true,
+          location: { city: 'London', country: 'UK' },
+        },
+        {
+          id: 2,
+          firstName: 'Grace',
+          lastName: 'Hopper',
+          online: false,
+          location: { city: 'New York', country: 'USA' },
+        },
+        {
+          id: 3,
+          firstName: 'Alan',
+          lastName: 'Turing',
+          online: true,
+          location: { city: 'Manchester', country: 'UK' },
+        },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+        {
+          field: 'online',
+          name: 'Online',
+          render: (online: boolean) => (
+            <EuiHealth color={online ? 'success' : 'danger'}>
+              {online ? 'Online' : 'Offline'}
+            </EuiHealth>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ToggleExpandedRows: Story = {
+  render: function Render(_args: EuiBasicTableProps<User>) {
+    const [expandedRows, setExpandedRows] = useState<
+      Record<number, React.ReactNode>
+    >({});
+
+    const items: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        online: true,
+        location: { city: 'London', country: 'UK' },
+      },
+      {
+        id: 2,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        online: false,
+        location: { city: 'New York', country: 'USA' },
+      },
+    ];
+
+    const toggleRow = (user: User) => {
+      setExpandedRows((previous) => {
+        const next = { ...previous };
+        if (next[user.id]) {
+          delete next[user.id];
+        } else {
+          next[user.id] = (
+            <EuiText size="s">
+              {user.firstName} lives in {user.location.city}.
+            </EuiText>
+          );
+        }
+        return next;
+      });
+    };
+
+    return (
+      <EuiBasicTable
+        tableCaption="Users"
+        itemId="id"
+        rowHeader="firstName"
+        items={items}
+        itemIdToExpandedRowMap={expandedRows}
+        columns={[
+          {
+            isExpander: true,
+            name: <span className="euiScreenReaderOnly">Expand</span>,
+            render: (user: User) => (
+              <EuiToolTip
+                content={expandedRows[user.id] ? 'Collapse row' : 'Expand row'}
+                disableScreenReaderOutput
+              >
+                <EuiButtonIcon
+                  aria-label={
+                    expandedRows[user.id] ? 'Collapse row' : 'Expand row'
+                  }
+                  iconType={
+                    expandedRows[user.id]
+                      ? 'chevronSingleDown'
+                      : 'chevronSingleRight'
+                  }
+                  onClick={() => toggleRow(user)}
+                />
+              </EuiToolTip>
+            ),
+          },
+          { field: 'firstName', name: 'First name' },
+          { field: 'lastName', name: 'Last name' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PaginationAndSorting: Story = {
+  render: function Render(_args: EuiBasicTableProps<User>) {
+    const [pageIndex, setPageIndex] = useState(0);
+    const [pageSize, setPageSize] = useState(3);
+    const [sortField, setSortField] = useState<keyof User>('firstName');
+    const [sortDirection, setSortDirection] = useState<'asc' | 'desc'>('asc');
+
+    const items: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        online: true,
+        location: { city: 'London', country: 'UK' },
+      },
+      {
+        id: 2,
+        firstName: 'Alan',
+        lastName: 'Turing',
+        online: true,
+        location: { city: 'Manchester', country: 'UK' },
+      },
+      {
+        id: 3,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        online: false,
+        location: { city: 'New York', country: 'USA' },
+      },
+      {
+        id: 4,
+        firstName: 'Katherine',
+        lastName: 'Johnson',
+        online: true,
+        location: { city: 'Hampton', country: 'USA' },
+      },
+      {
+        id: 5,
+        firstName: 'Linus',
+        lastName: 'Torvalds',
+        online: false,
+        location: { city: 'Portland', country: 'USA' },
+      },
+      {
+        id: 6,
+        firstName: 'Margaret',
+        lastName: 'Hamilton',
+        online: true,
+        location: { city: 'Cambridge', country: 'USA' },
+      },
+    ];
+
+    const sortedItems = [...items].sort((a, b) => {
+      const result = String(a[sortField]).localeCompare(String(b[sortField]));
+      return sortDirection === 'asc' ? result : -result;
+    });
+    const pageItems = sortedItems.slice(
+      pageIndex * pageSize,
+      (pageIndex + 1) * pageSize
+    );
+
+    return (
+      <EuiBasicTable
+        tableCaption="Users"
+        itemId="id"
+        rowHeader="firstName"
+        items={pageItems}
+        columns={[
+          { field: 'firstName', name: 'First name', sortable: true },
+          { field: 'lastName', name: 'Last name', sortable: true },
+        ]}
+        pagination={{
+          pageIndex,
+          pageSize,
+          totalItemCount: items.length,
+          pageSizeOptions: [3, 6],
+        }}
+        sorting={{ sort: { field: sortField, direction: sortDirection } }}
+        onChange={({ page, sort }: CriteriaWithPagination<User>) => {
+          if (page) {
+            setPageIndex(page.index);
+            setPageSize(page.size);
+          }
+          if (sort) {
+            setSortField(sort.field);
+            setSortDirection(sort.direction);
+          }
+        }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowActions: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users with row actions"
+      itemId="id"
+      rowHeader="firstName"
+      items={users.slice(0, 3)}
+      selection={{ onSelectionChange: () => {} }}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+        {
+          name: 'Actions',
+          actions: [
+            {
+              name: 'Edit',
+              description: 'Edit this user',
+              icon: 'pencil',
+              type: 'icon',
+              isPrimary: true,
+              onClick: () => {},
+            },
+            {
+              name: 'Delete',
+              description: 'Delete this user',
+              icon: 'trash',
+              type: 'icon',
+              color: 'danger',
+              isPrimary: true,
+              onClick: () => {},
+            },
+            {
+              name: 'Clone',
+              description: 'Clone this user',
+              icon: 'copy',
+              type: 'icon',
+              onClick: () => {},
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ColumnDisplay: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers"
+      rowHeader="name"
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          requests: 12840,
+          updated: '2026-03-14T09:30:00Z',
+          healthy: true,
+        },
+        {
+          id: 2,
+          name: 'api-02',
+          requests: 9215,
+          updated: '2026-03-15T14:05:00Z',
+          healthy: false,
+        },
+        {
+          id: 3,
+          name: 'worker-01',
+          requests: 410,
+          updated: '2026-03-16T08:45:00Z',
+          healthy: true,
+        },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name' },
+        {
+          field: 'requests',
+          name: 'Requests',
+          dataType: 'number',
+          nameTooltip: { content: 'Requests in the last 24 hours' },
+        },
+        { field: 'updated', name: 'Updated', dataType: 'date' },
+        {
+          field: 'healthy',
+          name: 'Status',
+          render: (healthy: boolean) => (
+            <EuiHealth color={healthy ? 'success' : 'danger'}>
+              {healthy ? 'Healthy' : 'Unhealthy'}
+            </EuiHealth>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const RowSelection: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with row selection"
+      itemId="id"
+      rowHeader="name"
+      items={[
+        { id: 1, name: 'api-01', locked: false },
+        { id: 2, name: 'api-02', locked: true },
+        { id: 3, name: 'worker-01', locked: false },
+      ]}
+      columns={[{ field: 'name', name: 'Name' }]}
+      selection={{
+        initialSelected: [{ id: 1, name: 'api-01', locked: false }],
+        onSelectionChange: () => {},
+        selectable: (server: { locked: boolean }) => !server.locked,
+        selectableMessage: (selectable: boolean) =>
+          selectable ? '' : 'This server is locked',
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MarkedRows: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users with marked rows"
+      rowHeader="firstName"
+      items={[
+        { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+        { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+        { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        { field: 'lastName', name: 'Last name' },
+      ]}
+      rowProps={(user: { online: boolean }) => ({
+        className: user.online ? 'euiTableRow--marked' : '',
+      })}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TableLayout: Story = {
+  args: { tableLayout: 'auto' },
+  argTypes: { tableLayout: { control: 'select', options: ['fixed', 'auto'] } },
+  render: ({ tableLayout }: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with different alignment"
+      rowHeader="name"
+      tableLayout={tableLayout}
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          description:
+            'Handles all public API traffic for the production environment.',
+        },
+        { id: 2, name: 'worker-01', description: 'Runs background jobs.' },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name', valign: 'middle', width: '120px' },
+        {
+          field: 'description',
+          name: 'Description',
+          truncateText: true,
+          align: 'right',
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AlwaysResponsive: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Users in the mobile layout"
+      responsiveBreakpoint
+      rowHeader="firstName"
+      items={[
+        { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+        { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      ]}
+      columns={[
+        { field: 'firstName', name: 'First name' },
+        {
+          field: 'lastName',
+          name: 'Last name',
+          mobileOptions: { header: false },
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InlineScrolling: Story = {
+  render: (_args: EuiBasicTableProps<User>) => (
+    <EuiBasicTable
+      tableCaption="Servers with inline scrolling"
+      rowHeader="name"
+      scrollableInline
+      stickyScrollbar
+      items={[
+        {
+          id: 1,
+          name: 'api-01',
+          region: 'eu-west-1',
+          owner: 'Platform team',
+          description:
+            'Handles all public API traffic for the production environment.',
+        },
+        {
+          id: 2,
+          name: 'worker-01',
+          region: 'us-east-1',
+          owner: 'Data team',
+          description: 'Runs background jobs and scheduled exports.',
+        },
+      ]}
+      columns={[
+        { field: 'name', name: 'Name', width: '120px' },
+        { field: 'region', name: 'Region', width: '120px' },
+        { field: 'owner', name: 'Owner', width: '160px' },
+        { field: 'description', name: 'Description', minWidth: '420px' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

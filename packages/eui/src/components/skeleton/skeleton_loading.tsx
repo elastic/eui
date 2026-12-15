@@ -17,51 +17,78 @@ import { useEuiI18n } from '../i18n';
 
 export type _EuiSkeletonAriaProps = {
   /**
-   * When true, shows the loading skeleton component.
-   * When false, shows any `children` and announces to screen readers that your content has loaded.
+   * When `true`, shows `loadingContent`. When `false`, shows `loadedContent` and, by default, announces to screen readers that the content has loaded.
    */
   isLoading?: boolean;
   /**
-   * Label your loading sections to provide more helpful context to screen readers.
-   * For example, pass "API keys" to have screen readers read "Loading API keys" and "Loaded API keys".
+   * Names the content for screen readers. For example, "API keys" produces "Loading API keys" and "Loaded API keys".
    */
   contentAriaLabel?: string;
   /**
-   * Makes a live screen reader announcement when `isLoading` is true
+   * Announces the loading label through a live region when loading starts.
    * @default false
    */
   announceLoadingStatus?: boolean;
   /**
-   * Makes a live screen reader announcement when `isLoading` is false
+   * Announces the loaded label through a live region when loading finishes.
    * @default true
    */
   announceLoadedStatus?: boolean;
   /**
-   * Optional props to pass to the `aria-live` region that announces the loading status to screen readers.
-   * Accepts any `EuiScreenReaderLive` props.
+   * Props passed to the `EuiScreenReaderLive` region that announces the loading and loaded status.
    */
   ariaLiveProps?: Partial<EuiScreenReaderLiveProps>;
   /**
-   * Optional props to pass to the `aria-busy` wrapper around the skeleton content
+   * Props passed to the wrapper `<div>`, which sets `aria-busy` to the value of `isLoading`.
    */
   ariaWrapperProps?: HTMLAttributes<HTMLDivElement>;
 };
 
+/**
+ * Swaps skeleton placeholder content for the loaded content and announces the change to screen readers.
+ */
 export type EuiSkeletonLoadingProps = CommonProps &
   _EuiSkeletonAriaProps['ariaWrapperProps'] &
   Omit<_EuiSkeletonAriaProps, 'ariaWrapperProps'> & {
     /**
-     * Content to display when loading
+     * Single element shown while `isLoading` is `true`, usually skeleton components. It gets `role="progressbar"` and a loading `aria-label`.
      */
     loadingContent: ReactElement;
     /**
-     * Content to display when loaded
+     * Content shown when `isLoading` is `false`.
      */
     loadedContent: any;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/skeleton/|EuiSkeletonLoading documentation}
+ * Switch a group of skeletons to loaded content with one screen reader announcement.
+ *
+ * @example
+ * ```tsx
+ * <EuiSkeletonLoading contentAriaLabel="Example of skeleton content loading"
+ *   loadingContent={
+ *     <>
+ *       <EuiFlexGroup alignItems="center" gutterSize="s" responsive={false}>
+ *         <EuiFlexItem grow={false}>
+ *           <EuiSkeletonCircle size="s" />
+ *         </EuiFlexItem>
+ *         <EuiFlexItem>
+ *           <EuiSkeletonTitle size="l" />
+ *         </EuiFlexItem>
+ *       </EuiFlexGroup>
+ *       <EuiSpacer size="s" />
+ *       <EuiFlexGroup>
+ *         <EuiFlexItem>
+ *           <EuiSkeletonText lines={5} />
+ *         </EuiFlexItem>
+ *       </EuiFlexGroup>
+ *     </>
+ *   }
+ *   loadedContent={<span>Content was loaded</span>}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/skeleton-loading/|EuiSkeletonLoading documentation}
+ * @see {@link https://eui.elastic.co/docs/components/skeleton-loading.md|EuiSkeletonLoading documentation as Markdown, for agents}
  */
 export const EuiSkeletonLoading: FunctionComponent<EuiSkeletonLoadingProps> = ({
   isLoading = true,

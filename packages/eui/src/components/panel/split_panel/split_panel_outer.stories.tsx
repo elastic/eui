@@ -11,6 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 import { EuiSplitPanel, _EuiSplitPanelOuterProps } from './split_panel';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 
 const meta: Meta<_EuiSplitPanelOuterProps> = {
   title: 'Layout/EuiSplitPanel',
@@ -126,4 +127,65 @@ export const HighContrast: Story = {
       </EuiSplitPanel.Outer>
     </div>
   ),
+};
+
+export const Basic: Story = {
+  args: { direction: 'row' },
+  argTypes: {
+    direction: { control: 'select', options: ['column', 'row'] },
+  },
+  render: ({ direction }: _EuiSplitPanelOuterProps) => (
+    <EuiSplitPanel.Outer direction={direction}>
+      <EuiSplitPanel.Inner>Left panel</EuiSplitPanel.Inner>
+      <EuiSplitPanel.Inner color="subdued">Right panel</EuiSplitPanel.Inner>
+    </EuiSplitPanel.Outer>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Grow: Story = {
+  render: (_args: _EuiSplitPanelOuterProps) => (
+    <EuiFlexGroup gutterSize="l" responsive={false}>
+      <EuiFlexItem>
+        <EuiSplitPanel.Outer grow>
+          <EuiSplitPanel.Inner>Top panel</EuiSplitPanel.Inner>
+          <EuiSplitPanel.Inner color="subdued" grow={false}>
+            Bottom panel has <code>grow=false</code>
+          </EuiSplitPanel.Inner>
+        </EuiSplitPanel.Outer>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiSplitPanel.Outer grow={false}>
+          <EuiSplitPanel.Inner>
+            Outer panel has <code>grow=false</code>
+          </EuiSplitPanel.Inner>
+          <EuiSplitPanel.Inner color="subdued" grow={false}>
+            Bottom panel
+          </EuiSplitPanel.Inner>
+        </EuiSplitPanel.Outer>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiSplitPanel.Outer>
+          <EuiSplitPanel.Inner>Top panel</EuiSplitPanel.Inner>
+          <EuiSplitPanel.Inner color="subdued">
+            Middle panel
+          </EuiSplitPanel.Inner>
+          <EuiSplitPanel.Inner color="danger">Danger panel</EuiSplitPanel.Inner>
+        </EuiSplitPanel.Outer>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ResponsiveRow: Story = {
+  render: (_args: _EuiSplitPanelOuterProps) => (
+    <EuiSplitPanel.Outer direction="row" responsive={['xs', 's', 'm']}>
+      <EuiSplitPanel.Inner>Left panel</EuiSplitPanel.Inner>
+      <EuiSplitPanel.Inner color="subdued">
+        Right panel stacks below until the large breakpoint
+      </EuiSplitPanel.Inner>
+    </EuiSplitPanel.Outer>
+  ),
+  parameters: { vrt: { skip: true } },
 };

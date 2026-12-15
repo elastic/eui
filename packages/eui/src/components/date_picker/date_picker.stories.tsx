@@ -23,6 +23,9 @@ import {
   euiDatePickerDefaultDateFormat,
   euiDatePickerDefaultTimeFormat,
 } from './date_picker';
+import { EuiFormRow } from '../form';
+import { EuiButton } from '../button';
+import 'moment/locale/de';
 
 const meta: Meta<EuiDatePickerProps> = {
   title: 'Forms/EuiDatePicker',
@@ -237,4 +240,204 @@ const StatefulDatePicker = ({
       {...rest}
     />
   );
+};
+
+export const Basic: Story = {
+  args: {
+    compressed: false,
+    disabled: false,
+    fullWidth: false,
+    isInvalid: false,
+    isLoading: false,
+    readOnly: false,
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    readOnly: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    disabled,
+    fullWidth,
+    isInvalid,
+    isLoading,
+    readOnly,
+  }: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiDatePicker
+        aria-label="Date"
+        compressed={compressed}
+        disabled={disabled}
+        fullWidth={fullWidth}
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={(date) => date && setSelected(date)}
+        readOnly={readOnly}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Inline: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiDatePicker
+        aria-label="Date"
+        inline
+        onChange={(date) => date && setSelected(date)}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TimeSelection: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiFormRow label="Date and time">
+        <EuiDatePicker
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+          showTimeSelect
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LimitedChoices: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+    const isWeekday = (date: moment.Moment) =>
+      date.day() !== 0 && date.day() !== 6;
+
+    return (
+      <EuiFormRow label="Weekdays in the next five days">
+        <EuiDatePicker
+          filterDate={isWeekday}
+          maxDate={moment().add(5, 'days')}
+          minDate={moment()}
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithLocale: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiFormRow label="Germany on a 24-hour clock">
+        <EuiDatePicker
+          dateFormat="DD-MM-YYYY HH:mm"
+          locale="de"
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+          showTimeSelect
+          timeFormat="HH:mm"
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OpenToDate: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState<moment.Moment | null>(null);
+
+    return (
+      <EuiDatePicker
+        aria-label="Date"
+        onChange={setSelected}
+        openToDate={moment('1993-09-28')}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomInput: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiDatePicker
+        customInput={<EuiButton>{selected.format('MMMM D, YYYY')}</EuiButton>}
+        onChange={(date) => date && setSelected(date)}
+        selected={selected}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithUtcOffset: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState(moment());
+
+    return (
+      <EuiFormRow label="Time at GMT -02:00">
+        <EuiDatePicker
+          onChange={(date) => date && setSelected(date)}
+          selected={selected}
+          showTimeSelect
+          utcOffset={-120}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPlaceholder: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState<moment.Moment | null>(null);
+
+    return (
+      <EuiFormRow label="Start date">
+        <EuiDatePicker
+          onChange={setSelected}
+          placeholder="Select a date"
+          selected={selected}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithHelpText: Story = {
+  render: function Render(_args: EuiDatePickerProps) {
+    const [selected, setSelected] = useState<moment.Moment | null>(null);
+
+    return (
+      <EuiFormRow
+        helpText="The report covers the 30 days that follow this date."
+        label="Report start date"
+      >
+        <EuiDatePicker onChange={setSelected} selected={selected} />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

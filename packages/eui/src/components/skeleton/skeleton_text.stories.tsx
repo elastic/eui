@@ -6,11 +6,15 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
 import { EuiSkeletonText, EuiSkeletonTextProps } from './skeleton_text';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
+import { EuiSwitch } from '../form';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiSkeletonTextProps> = {
   title: 'Display/EuiSkeletonLoading/EuiSkeletonText',
@@ -25,6 +29,10 @@ const meta: Meta<EuiSkeletonTextProps> = {
     ariaLiveProps: {},
     ariaWrapperProps: {},
   },
+  argTypes: {
+    lines: { control: 'number' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
+  },
 };
 hideStorybookControls(meta, ['aria-label']);
 
@@ -36,4 +44,32 @@ export const Playground: Story = {
     contentAriaLabel: 'Example of skeleton content loading',
     children: <span>Content was loaded</span>,
   },
+};
+
+export const ToggleLoading: Story = {
+  render: function Render(_args: EuiSkeletonTextProps) {
+    const [isLoading, setIsLoading] = useState(true);
+
+    return (
+      <EuiPanel hasBorder>
+        <EuiSwitch
+          checked={!isLoading}
+          compressed
+          label="Content loaded"
+          onChange={() => setIsLoading(!isLoading)}
+        />
+        <EuiSpacer size="m" />
+        <EuiSkeletonText
+          contentAriaLabel="Description"
+          isLoading={isLoading}
+          lines={3}
+        >
+          <EuiText size="s">
+            <p>The content that replaces the skeleton.</p>
+          </EuiText>
+        </EuiSkeletonText>
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

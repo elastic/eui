@@ -45,22 +45,22 @@ export type EuiDatePickerRangeProps = CommonProps &
     | 'delimiter'
   > & {
     /**
-     * Including any children will replace all innards with the provided children
+     * Not used. Pass the two pickers as `startDateControl` and `endDateControl`.
      */
     children?: ReactNode;
 
     /**
-     * The end date `EuiDatePicker` element
+     * The end date `EuiDatePicker` element. Unless `isCustom` is set, it is cloned with the range's shared props and shown as a control only.
      */
     endDateControl?: ReactElement;
 
     /**
-     * The start date `EuiDatePicker` element
+     * The start date `EuiDatePicker` element. Unless `isCustom` is set, it is cloned with the range's shared props and shown as a control only.
      */
     startDateControl?: ReactElement;
 
     /**
-     * Pass either an icon type or set to `false` to remove icon entirely
+     * Icon shown in the range. `true` shows a calendar icon, `false` removes it, and an icon type shows that icon. Not rendered when `inline`.
      */
     iconType?: boolean | IconType;
 
@@ -70,12 +70,12 @@ export type EuiDatePickerRangeProps = CommonProps &
     iconSide?: 'left' | 'right';
 
     /**
-     * Won't apply any additional props to start and end date components
+     * Skips cloning the start and end controls with the range's shared props (`disabled`, `isInvalid`, `readOnly`, `inline`, `onFocus` and `onBlur`), so set them on each control.
      */
     isCustom?: boolean;
 
     /**
-     * Passes through to each control
+     * Disables the range and, unless `isCustom` is set, both controls. A control that sets its own `disabled` stays disabled.
      */
     disabled?: boolean;
 
@@ -93,18 +93,48 @@ export type EuiDatePickerRangeProps = CommonProps &
     shadow?: EuiDatePickerProps['shadow'];
 
     /**
-     * Triggered whenever the start or end controls are blurred
+     * Called when either control loses focus, after the control's own `onBlur`. Ignored when `isCustom` is set.
      */
     onBlur?: FocusEventHandler<HTMLInputElement>;
 
     /**
-     * Triggered whenever the start or end controls are focused
+     * Called when either control gains focus, after the control's own `onFocus`. Ignored when `isCustom` is set.
      */
     onFocus?: FocusEventHandler<HTMLInputElement>;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/date-and-time/date-picker-range/|EuiDatePickerRange documentation}
+ * Let users pick a start and end date in one control.
+ *
+ * @example
+ * ```tsx
+ * const [startDate, setStartDate] = useState(moment('01/01/1970'));
+ *
+ * const [endDate, setEndDate] = useState(moment('01/07/1970'));
+ *
+ * <EuiDatePickerRange
+ *   endDateControl={
+ *     <EuiDatePicker
+ *       aria-label="End date"
+ *       endDate={endDate}
+ *       onChange={(date) => date && setEndDate(date)}
+ *       selected={endDate}
+ *       startDate={startDate}
+ *     />
+ *   }
+ *   startDateControl={
+ *     <EuiDatePicker
+ *       aria-label="Start date"
+ *       endDate={endDate}
+ *       onChange={(date) => date && setStartDate(date)}
+ *       selected={startDate}
+ *       startDate={startDate}
+ *     />
+ *   }
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/date-picker-range/|EuiDatePickerRange documentation}
+ * @see {@link https://eui.elastic.co/docs/components/date-picker-range.md|EuiDatePickerRange documentation as Markdown, for agents}
  */
 export const EuiDatePickerRange: FunctionComponent<EuiDatePickerRangeProps> = ({
   children,

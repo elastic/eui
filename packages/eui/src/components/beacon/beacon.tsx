@@ -32,17 +32,24 @@ export type EuiBeaconProps = Omit<
 > &
   CommonProps & {
     /**
-     * Height and width of the center circle. Value is passed directly to the `style` attribute
+     * Height and width of the center circle. A number is treated as pixels, a string as a CSS length.
      */
     size?: number | string;
     /**
-     * Any of the named color palette options.
+     * Color of the beacon, from the named palette.
      */
     color?: EuiBeaconColor;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/beacon/|EuiBeacon documentation}
+ * A pulsing dot that draws attention to a part of the UI.
+ *
+ * @example
+ * ```tsx
+ * <EuiBeacon />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/beacon/|EuiBeacon documentation}
+ * @see {@link https://eui.elastic.co/docs/components/beacon.md|EuiBeacon documentation as Markdown, for agents}
  */
 export const EuiBeacon: FunctionComponent<EuiBeaconProps> = ({
   className,

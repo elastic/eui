@@ -10,7 +10,7 @@
  * Lowercases input and replaces spaces with hyphens:
  * e.g. 'GridView Example' -> 'gridview-example'
  *
- * @param {string} string The starting string
+ * @param str The starting string
  * @returns {string} Lowercase, dashed version of the starting staring
  */
 

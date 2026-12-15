@@ -33,29 +33,50 @@ export type EuiCollapsibleNavProps = Omit<
    */
   children?: ReactNode;
   /**
-   * Shows the navigation flyout
+   * Shows the navigation flyout. The flyout is not rendered when `false`, unless it is docked.
    */
   isOpen?: boolean;
   /**
-   * Keeps navigation flyout visible and push `<body>` content via padding
+   * Keeps the nav always visible and pushes `<body>` content via padding, and hides the close button. Only applies at or above `dockedBreakpoint`; below it the nav stays an overlay controlled by `isOpen`.
    */
   isDocked?: boolean;
   /**
-   * Named breakpoint (`xs` through `xl`) for customizing the minimum window width to enable docking
+   * Named breakpoint (`xs` through `xl`) for the minimum window width at which `isDocked` takes effect.
    */
   dockedBreakpoint?: EuiFlyoutProps['pushMinBreakpoint'];
   /**
-   * Button for controlling visible state of the nav
+   * Toggle button element, rendered next to the nav. It is cloned with `aria-controls`, `aria-expanded` and `aria-pressed` set from `isOpen`. You still need to handle its `onClick`.
    */
   button?: ReactElement;
   /**
-   * Keeps the display of toggle button when in docked state
+   * Keeps the `button` rendered while the nav is docked. By default the button is removed when docked.
    */
   showButtonIfDocked?: boolean;
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/collapsible-nav/|EuiCollapsibleNav documentation}
+ * A navigation flyout that opens from the side of the page and can dock to push page content.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <EuiCollapsibleNav
+ *   isOpen={isOpen}
+ *   onClose={() => setIsOpen(false)}
+ *   button={
+ *     <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+ *   }
+ * >
+ *   <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+ *     <EuiText size="s">
+ *       <p>Nav content</p>
+ *     </EuiText>
+ *   </EuiCollapsibleNavGroup>
+ * </EuiCollapsibleNav>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/collapsible-nav/|EuiCollapsibleNav documentation}
+ * @see {@link https://eui.elastic.co/docs/components/collapsible-nav.md|EuiCollapsibleNav documentation as Markdown, for agents}
  */
 export const EuiCollapsibleNav: FunctionComponent<EuiCollapsibleNavProps> = ({
   id,

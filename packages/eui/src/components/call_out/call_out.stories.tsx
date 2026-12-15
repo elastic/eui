@@ -23,6 +23,7 @@ import { EuiText } from '../text';
 import { EuiPanel } from '../panel';
 import { EuiPopover } from '../popover';
 import { EuiTitle } from '../title';
+import { COLORS, SIZES } from './types';
 
 const title = 'Callout title';
 const text = 'A short callout text';
@@ -473,4 +474,85 @@ export const WrapperKitchenSink: Story = {
       </div>
     );
   },
+};
+
+export const Basic: Story = {
+  args: { color: 'warning', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, size }: EuiCallOutProps) => (
+    <EuiCallOut
+      actionProps={{
+        primary: { children: 'Update now', onClick: () => {} },
+        secondary: { children: 'Learn more', href: '#' },
+      }}
+      color={color}
+      size={size}
+      text="This operation may take a few minutes. You can continue using the app while it runs."
+      title="Your index needs to be updated"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionButtons: Story = {
+  render: function Render() {
+    return (
+      <>
+        <EuiCallOut
+          title="Your index needs to be updated"
+          color="warning"
+          text="This operation may take a few minutes. You can continue using the app while it runs."
+          actionProps={{
+            primary: { children: 'Update now', onClick: () => {} },
+            secondary: { children: 'Learn more', href: '#' },
+          }}
+        />
+        <EuiSpacer />
+        <EuiCallOut
+          title="Your session is about to expire"
+          color="danger"
+          actionProps={{
+            primary: { children: 'Stay signed in', onClick: () => {} },
+          }}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Dismissible: Story = {
+  render: function Render() {
+    const [isShown, setIsShown] = useState(true);
+
+    return (
+      <>
+        {isShown ? (
+          <EuiCallOut
+            announceOnMount
+            onDismiss={() => setIsShown(false)}
+            text="Users may not need this on every page load, so you could remember the dismissal in local storage."
+            title="You can dismiss this callout"
+          />
+        ) : (
+          <EuiButton onClick={() => setIsShown(true)}>Show callout</EuiButton>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomIcon: Story = {
+  render: (_args: EuiCallOutProps) => (
+    <EuiCallOut
+      iconType="bell"
+      text="You will get an email when the report finishes."
+      title="Notifications are on"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

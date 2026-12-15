@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   disableStorybookControls,
@@ -204,4 +204,176 @@ export const RenderItem: Story = {
       },
     ],
   },
+};
+
+export const Basic: Story = {
+  args: { heading: 'Elastic' },
+  argTypes: { heading: { control: 'text' } },
+  render: function Render({ heading }: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+    return (
+      <EuiSideNav
+        heading={heading}
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          { id: 'dashboards', name: 'Dashboards', href: '#', isSelected: true },
+          {
+            id: 'data',
+            name: 'Data',
+            items: [
+              { id: 'indices', name: 'Indices', onClick: () => {} },
+              { id: 'pipelines', name: 'Pipelines', onClick: () => {} },
+            ],
+          },
+        ]}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithEmphasis: Story = {
+  render: function Render(_args: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(true);
+
+    return (
+      <EuiSideNav
+        heading="Elastic"
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          { id: 'dashboards', name: 'Dashboards', href: '#' },
+          {
+            id: 'objects',
+            name: 'Saved objects',
+            emphasize: true,
+            items: [
+              { id: 'sales', name: 'Sales', href: '#', isSelected: true },
+              { id: 'operations', name: 'Operations', href: '#' },
+            ],
+          },
+        ]}
+        style={{ width: 192, overflow: 'hidden' }}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ScreenReaderOnlyHeading: Story = {
+  render: (_args: EuiSideNavProps) => (
+    <EuiSideNav
+      heading="Elastic navigation"
+      headingProps={{ screenReaderOnly: true }}
+      items={[
+        { id: 'dashboards', name: 'Dashboards', href: '#' },
+        { id: 'alerts', name: 'Alerts', href: '#' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const MobileMenu: Story = {
+  render: function Render(_args: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+    return (
+      <EuiSideNav
+        heading="Elastic"
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          { id: 'dashboards', name: 'Dashboards', href: '#' },
+          { id: 'alerts', name: 'Alerts', href: '#' },
+        ]}
+        mobileBreakpoints={['xs', 's', 'm', 'l', 'xl']}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Complex: Story = {
+  render: function Render(_args: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+    return (
+      <EuiSideNav
+        heading="Elastic"
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          {
+            id: 'observability',
+            name: 'Observability',
+            items: [
+              { id: 'logs', name: 'Logs', href: '#' },
+              {
+                id: 'apm',
+                name: 'APM',
+                items: [
+                  { id: 'services', name: 'Services', href: '#' },
+                  {
+                    id: 'traces',
+                    name: 'Traces',
+                    href: '#',
+                    isSelected: true,
+                  },
+                ],
+              },
+            ],
+          },
+          {
+            id: 'security',
+            name: 'Security',
+            items: [
+              { id: 'alerts', name: 'Alerts', href: '#' },
+              { id: 'cases', name: 'Cases', href: '#' },
+            ],
+          },
+        ]}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ForceOpen: Story = {
+  render: function Render(_args: EuiSideNavProps) {
+    const [isOpenOnMobile, setIsOpenOnMobile] = useState(false);
+
+    return (
+      <EuiSideNav
+        heading="Elastic"
+        isOpenOnMobile={isOpenOnMobile}
+        items={[
+          {
+            id: 'data',
+            name: 'Data',
+            items: [
+              {
+                id: 'indices',
+                name: 'Indices',
+                forceOpen: true,
+                items: [
+                  { id: 'logs', name: 'Logs', href: '#' },
+                  { id: 'metrics', name: 'Metrics', href: '#' },
+                ],
+              },
+              {
+                id: 'pipelines',
+                name: 'Pipelines',
+                items: [{ id: 'ingest', name: 'Ingest', href: '#' }],
+              },
+            ],
+          },
+        ]}
+        toggleOpenOnMobile={() => setIsOpenOnMobile(!isOpenOnMobile)}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

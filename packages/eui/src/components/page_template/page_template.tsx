@@ -55,26 +55,23 @@ export type EuiPageTemplateProps = _EuiPageOuterProps &
   _EuiPageRestrictWidth &
   _EuiPageBottomBorder & {
     /**
-     * Applies a top or left border to the inner contents
-     * to add separation between content and sidebar when a sidebar exists.
+     * Adds a border between the main content and the sidebar. Defaults to `true` when a sidebar exists.
      */
     contentBorder?: _EuiPageInnerProps['border'];
     /**
-     * Minimum height in which to enforce scrolling
+     * Minimum height of the page. With `grow` it is `max(minHeight, 100vh)`.
      */
     minHeight?: CSSProperties['minHeight'];
     /**
-     * To account for any fixed elements like headers,
-     * pass in the value of the total height of those fixed elements.
-     * Otherwise they will be calculated based on the data attributes on the body element.
+     * Top padding in px that clears fixed elements such as headers. When unset, it uses the `--euiFixedHeadersOffset` CSS variable, which falls back to `0`.
      */
     offset?: number;
     /**
-     * Passes through some common HTML attributes to the `main` content wrapper
+     * Props passed to the `main` content wrapper, for example `id`, `className` or `aria-label`.
      */
     mainProps?: CommonProps & HTMLAttributes<HTMLElement>;
     /**
-     * Sets which HTML element to render for the `main` content wrapper
+     * HTML element or component rendered as the main content wrapper.
      * @default main
      */
     component?: ComponentTypes;
@@ -252,7 +249,22 @@ const _EuiPageBottomBar: FunctionComponent<_EuiPageBottomBarProps> = (
 _EuiPageBottomBar.displayName = 'EuiPageTemplate.BottomBar';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/templates/page-template/|EuiPageTemplate documentation}
+ * Page layout with a sidebar, headers, sections, bottom bar and empty prompt.
+ *
+ * @example
+ * ```tsx
+ * <EuiPageTemplate>
+ *   <EuiPageTemplate.Header
+ *     pageTitle="Page title"
+ *     description="Header description."
+ *   />
+ *   <EuiPageTemplate.Section>
+ *     <EuiText>Page content</EuiText>
+ *   </EuiPageTemplate.Section>
+ * </EuiPageTemplate>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/page-template/|EuiPageTemplate documentation}
+ * @see {@link https://eui.elastic.co/docs/components/page-template.md|EuiPageTemplate documentation as Markdown, for agents}
  */
 export const EuiPageTemplate = Object.assign(_EuiPageTemplate, {
   Sidebar: _EuiPageSidebar,

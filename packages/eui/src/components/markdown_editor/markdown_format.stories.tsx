@@ -14,6 +14,9 @@ import {
 } from '../../../.storybook/utils';
 import { EuiMarkdownFormat, EuiMarkdownFormatProps } from './markdown_format';
 import { ALIGNMENTS } from '../text/text_align';
+import React from 'react';
+import { COLORS as TEXT_COLORS } from '../text/text_color';
+import { TEXT_SIZES } from '../text/text';
 
 const initialContent = `## Hello world!
 
@@ -180,4 +183,47 @@ export const HighContrast: Story = {
   ...KitchenSink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Basic: Story = {
+  args: {
+    color: 'default',
+    textSize: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: TEXT_COLORS },
+    textSize: { control: 'select', options: TEXT_SIZES },
+  },
+  render: ({ color, textSize }: Partial<EuiMarkdownFormatProps>) => (
+    <EuiMarkdownFormat color={color} textSize={textSize}>
+      {'## Hello world!\n\nSome **bold** text and an emoji :smile:'}
+    </EuiMarkdownFormat>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const BuiltInPlugins: Story = {
+  render: function Render() {
+    return (
+      <EuiMarkdownFormat>
+        {
+          'Emojis: :smile:\n\nTooltips: !{tooltip[like this](Helpful tooltip content)}\n\nCheckboxes:\n\n- [ ] Empty\n- [x] Filled'
+        }
+      </EuiMarkdownFormat>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LinkValidation: Story = {
+  render: function Render() {
+    return (
+      <EuiMarkdownFormat>
+        {
+          '**Links starting with https:, http:, mailto: and / render:**\n\n* [EUI on GitHub](https://github.com/elastic/eui)\n* [Email us](mailto:someone@elastic.co)\n* [Home](/)\n\n**Other links stay as their markdown source:**\n\n* [FTP link](ftp://elastic.co)'
+        }
+      </EuiMarkdownFormat>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

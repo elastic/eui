@@ -70,12 +70,18 @@ export interface EuiToastProps
    * Where possible, use `text` and `actionProps` instead to display text and actions.
    */
   children?: ReactNode;
+  /**
+   * Sets the accent color of the decor bar and background, the default icon and the action buttons.
+   */
   color?: EuiToastColor;
   /**
    * Defines a custom icon to be displayed.
    * When no `iconType` is set, a default icon will be used based on the `color` of the toast.
    */
   iconType?: IconType;
+  /**
+   * Called when the user clicks the dismiss button. The button is only rendered when this is set.
+   */
   onClose?: () => void;
   /**
    * Duration in milliseconds that drives a countdown animation on the toast's decor bar.
@@ -91,6 +97,16 @@ export interface EuiToastProps
   };
 }
 
+/**
+ * Short notification with an optional title, text and actions.
+ *
+ * @example
+ * ```tsx
+ * <EuiToast color="success" onClose={() => {}} text="Your export has finished processing." title="Report created" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/toast/|EuiToast documentation}
+ * @see {@link https://eui.elastic.co/docs/components/toast.md|EuiToast documentation as Markdown, for agents}
+ */
 export const EuiToast: FunctionComponent<EuiToastProps> = ({
   title,
   text,

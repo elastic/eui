@@ -28,6 +28,16 @@ export const _isNamedColor = (color: any): color is TextColor =>
 
 export type EuiTextColorProps = SharedTextProps & CloneElement & EuiTextColors;
 
+/**
+ * Colors text with a named color or a custom CSS color.
+ *
+ * @example
+ * ```tsx
+ * <EuiTextColor color="success">Example text</EuiTextColor>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/text-color/|EuiTextColor documentation}
+ * @see {@link https://eui.elastic.co/docs/components/text-color.md|EuiTextColor documentation as Markdown, for agents}
+ */
 export const EuiTextColor: FunctionComponent<EuiTextColorProps> = ({
   children,
   color = 'default',

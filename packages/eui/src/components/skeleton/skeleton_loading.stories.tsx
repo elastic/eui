@@ -30,6 +30,9 @@ const meta: Meta<EuiSkeletonLoadingProps> = {
     // set up for easier teasting/QA
     ariaLiveProps: {},
   },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+  },
 };
 hideStorybookControls(meta, ['aria-label']);
 

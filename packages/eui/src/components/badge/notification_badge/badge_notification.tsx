@@ -27,10 +27,26 @@ export interface EuiNotificationBadgeProps
    * ReactNode to render as this component's content
    */
   children: ReactNode;
+  /**
+   * Sets the badge size, `s` or `m`.
+   */
   size?: BadgeNotificationSize;
+  /**
+   * Sets the badge color: `accent`, `primary`, `subdued` or `success`.
+   */
   color?: BadgeNotificationColor;
 }
 
+/**
+ * A small badge for showing a count or short status, such as a number of notifications.
+ *
+ * @example
+ * ```tsx
+ * <EuiNotificationBadge>5</EuiNotificationBadge>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/badge-notification/|EuiNotificationBadge documentation}
+ * @see {@link https://eui.elastic.co/docs/components/badge-notification.md|EuiNotificationBadge documentation as Markdown, for agents}
+ */
 export const EuiNotificationBadge: FunctionComponent<
   EuiNotificationBadgeProps
 > = ({ children, className, size = 's', color = 'accent', ...rest }) => {

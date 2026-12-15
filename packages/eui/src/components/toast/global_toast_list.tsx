@@ -42,14 +42,29 @@ export const TOAST_FADE_OUT_MS = 250;
 export const CLEAR_ALL_TOASTS_THRESHOLD_DEFAULT = 3;
 
 export interface Toast extends EuiToastProps {
+  /**
+   * Unique identifier of the toast, used as its key and to track its dismissal.
+   */
   id: string;
   text?: ReactNode;
+  /**
+   * Overrides the list's `toastLifeTimeMs` for this toast.
+   */
   toastLifeTimeMs?: number;
 }
 
 export interface EuiGlobalToastListProps extends CommonProps {
+  /**
+   * Toasts to render. Each needs a unique `id` and accepts the `EuiToast` props.
+   */
   toasts?: Toast[];
+  /**
+   * Called with the toast after it is dismissed by the user, by "Clear all", or when its life time ends. Remove it from `toasts` here.
+   */
   dismissToast: (toast: Toast) => void;
+  /**
+   * Time in milliseconds before a toast is dismissed automatically. Pauses while the list is hovered or a toast has focus. A toast can override it with its own `toastLifeTimeMs`.
+   */
   toastLifeTimeMs: number;
   /**
    * Determines which side of the browser window the toasts should appear
@@ -85,7 +100,26 @@ export interface EuiGlobalToastListProps extends CommonProps {
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/toast/|EuiGlobalToastList documentation}
+ * Fixed stack of toasts in a corner of the window that dismisses them over time.
+ *
+ * @example
+ * ```tsx
+ * <EuiGlobalToastList
+ *   dismissToast={() => {}}
+ *   showNotificationBadge
+ *   toastLifeTimeMs={600000}
+ *   toasts={[
+ *     {
+ *       id: 'toast-1',
+ *       title: 'Report created',
+ *       color: 'success',
+ *       text: 'Your export has finished processing.',
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/global-toast-list/|EuiGlobalToastList documentation}
+ * @see {@link https://eui.elastic.co/docs/components/global-toast-list.md|EuiGlobalToastList documentation as Markdown, for agents}
  */
 export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
   className,

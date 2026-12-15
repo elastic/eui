@@ -8,7 +8,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingLogo, EuiLoadingLogoProps } from './loading_logo';
+import { EuiLoadingLogo, EuiLoadingLogoProps, SIZES } from './loading_logo';
 
 const meta: Meta<EuiLoadingLogoProps> = {
   title: 'Display/EuiLoadingLogo',
@@ -25,4 +25,8 @@ const meta: Meta<EuiLoadingLogoProps> = {
 export default meta;
 type Story = StoryObj<EuiLoadingLogoProps>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  argTypes: {
+    size: { control: 'select', options: [...SIZES] },
+  },
+};

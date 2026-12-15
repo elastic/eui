@@ -41,8 +41,8 @@ const styles = {
   docItemCol: css`
     @media (min-width: 997px) {
       font-size: 100%;
-      max-width: 94ch;
-      /* Ensure TOC won't wrap */
+      /* Readable measure for mixed prose + code docs */
+      max-width: 80ch;
       overflow-x: auto;
     }
   `,
@@ -98,7 +98,7 @@ export default function DocItemLayout({ children }: typeof Props): JSX.Element {
             <DocItemContent>{children}</DocItemContent>
             <DocItemFooter />
           </article>
-          <EuiHorizontalRule margin="xl" />
+          <EuiHorizontalRule margin="m" />
           <DocItemPaginator />
         </div>
       </div>

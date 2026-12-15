@@ -29,36 +29,32 @@ export type PageClickHandler = (pageIndex: number) => void;
 export type SafeClickHandler = (e: MouseEvent, pageIndex: number) => void;
 export interface EuiPaginationProps {
   /**
-   * The total number of pages.
-   * Pass `0` if total count is unknown.
+   * The total number of pages. Pass `0` if the total is unknown: only the first, previous, next and last arrows are shown.
    */
   pageCount?: number;
 
   /**
-   * The current page using a zero based index.
-   * So if you set the activePage to 1, it will activate the second page.
-   * Pass `-1` for forcing to last page.
+   * Zero-based index of the current page, so `1` is the second page. `-1` means the last page: screen readers announce it as such and the next button is disabled.
    */
   activePage?: number;
 
   /**
-   * Click handler that passes back the internally calculated `activePage` index
+   * Called with the zero-based index of the page to go to. The component does not change `activePage` itself, so update it in this handler.
    */
   onPageClick?: (pageIndex: number) => void;
 
   /**
-   * If true, will only show next/prev arrows and simplified number set.
+   * Shows first, previous, next and last arrows with a "page of total" text instead of page number buttons.
    */
   compressed?: boolean;
 
   /**
-   * If passed in, passes value through to each button to set aria-controls.
+   * The `id` of the element the pagination controls, for example a table. Set as `aria-controls` on the buttons, and the element is focused after a page click.
    */
   'aria-controls'?: string;
 
   /**
-   * Automatically reduces to the `compressed` version on smaller screens.
-   * Remove completely with `false` or provide your own list of responsive breakpoints.
+   * Switches to the `compressed` version within the listed breakpoints. Pass `false` to never switch, or your own list of breakpoint names.
    */
   responsive?: false | EuiBreakpointSize[];
 }
@@ -66,7 +62,21 @@ export interface EuiPaginationProps {
 type Props = CommonProps & HTMLAttributes<HTMLDivElement> & EuiPaginationProps;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/pagination/|EuiPagination documentation}
+ * Navigation for moving between pages of a paginated collection.
+ *
+ * @example
+ * ```tsx
+ * const [activePage, setActivePage] = useState(0);
+ *
+ * <EuiPagination
+ *   activePage={activePage}
+ *   aria-label="Many pages example"
+ *   onPageClick={setActivePage}
+ *   pageCount={22}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/pagination/|EuiPagination documentation}
+ * @see {@link https://eui.elastic.co/docs/components/pagination.md|EuiPagination documentation as Markdown, for agents}
  */
 export const EuiPagination: FunctionComponent<Props> = ({
   className,

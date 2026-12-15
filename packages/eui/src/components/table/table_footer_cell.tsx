@@ -29,12 +29,15 @@ import { useEuiTableIsResponsive } from './mobile/responsive_context';
 export type EuiTableFooterCellProps = CommonProps &
   Omit<TdHTMLAttributes<HTMLTableCellElement>, 'width'> &
   EuiTableSharedWidthProps & {
+    /**
+     * Horizontal alignment of the content in the cell.
+     */
     align?: HorizontalAlignment;
     /**
      * Whether the cell should stick to a side of the table.
      *
      * This option is not applied in the responsive cards layout - see
-     * {@link EuiTableProps#responsiveBreakpoint|`responsiveBreakpoint`}.
+     * `responsiveBreakpoint`.
      *
      * Currently, it can only be used when the cell is in the first or the last
      * column of a table.
@@ -51,6 +54,12 @@ export type EuiTableFooterCellProps = CommonProps &
     sticky?: EuiTableStickyCellOptions;
   };
 
+/**
+ * Renders a `<td>` footer cell of an `EuiTable`. Its text is truncated to a single line.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableFooterCell documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableFooterCell documentation as Markdown, for agents}
+ */
 export const EuiTableFooterCell: FunctionComponent<EuiTableFooterCellProps> = ({
   children,
   align = LEFT_ALIGNMENT,

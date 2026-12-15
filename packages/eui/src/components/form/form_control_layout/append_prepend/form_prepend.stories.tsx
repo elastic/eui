@@ -18,6 +18,7 @@ import {
 import { EuiFieldText } from '../../field_text';
 import { EuiNotificationBadge } from '../../../badge';
 import {
+  EuiFormAppend,
   EuiFormPrepend,
   type EuiFormPrependProps,
 } from './form_append_prepend';
@@ -109,4 +110,70 @@ export const ForcedTruncation: Story = {
       />
     );
   },
+};
+
+export const Basic: Story = {
+  args: { compressed: false, label: 'https://' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    label: { control: 'text' },
+  },
+  render: ({ compressed, label }: EuiFormPrependProps) => (
+    <EuiFieldText
+      compressed={compressed}
+      id="docs-prepend"
+      placeholder="Text field"
+      prepend={<EuiFormPrepend compressed={compressed} label={label} />}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIconsAndBadge: Story = {
+  render: () => (
+    <EuiFieldText
+      prepend={
+        <EuiFormPrepend
+          iconLeft="calendar"
+          iconRight="arrowDown"
+          label="Starts"
+        >
+          <EuiNotificationBadge>1</EuiNotificationBadge>
+        </EuiFormPrepend>
+      }
+      aria-label="Field with prepend content"
+      placeholder="Text field"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AsButton: Story = {
+  render: () => (
+    <EuiFieldText
+      prepend={
+        <EuiFormPrepend
+          element="button"
+          iconRight="copy"
+          label="Copy"
+          onClick={() => {}}
+        />
+      }
+      aria-label="Field with a prepend button"
+      placeholder="Text field"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const UnlinkedLabel: Story = {
+  render: () => (
+    <EuiFieldText
+      append={<EuiFormAppend inputId="" label="Unlinked" />}
+      id="linked-field"
+      placeholder="Click the linked label to focus the field"
+      prepend={<EuiFormPrepend label="Linked" />}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

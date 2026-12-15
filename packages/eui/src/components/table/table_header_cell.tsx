@@ -53,14 +53,35 @@ export type TableHeaderCellScope = (typeof HEADER_CELL_SCOPE)[number];
 export type EuiTableHeaderCellProps = CommonProps &
   Omit<ThHTMLAttributes<HTMLTableCellElement>, 'align' | 'scope' | 'width'> &
   EuiTableSharedWidthProps & {
+    /**
+     * Horizontal alignment of the content in the cell.
+     */
     align?: HorizontalAlignment;
+    /**
+     * Shows the ascending sort icon when `true` and the descending icon when `false`. Only applies when `isSorted` is `true`.
+     */
     isSortAscending?: boolean;
+    /**
+     * Marks this column as the sorted one. Shows the sort direction icon and sets `aria-sort` on the cell.
+     */
     isSorted?: boolean;
+    /**
+     * Controls the cell in the responsive cards layout. `show: false` hides the cell on mobile, `only: true` hides it on desktop.
+     */
     mobileOptions?: Pick<EuiTableRowCellMobileOptionsShape, 'only' | 'show'>;
+    /**
+     * Turns the cell content into a sort button and is called when it is clicked. Ignored when `readOnly` is set.
+     */
     onSort?: NoArgCallback<void>;
+    /**
+     * Sets the `scope` attribute of the cell. Only applied when the cell renders as a `th`, which requires children. Falls back to `col`.
+     */
     scope?: TableHeaderCellScope;
     /** Allows adding an icon with a tooltip displayed next to the name */
     tooltipProps?: EuiTableColumnNameTooltipProps;
+    /**
+     * Extra text about the column. Added to the cell `title` and read by screen readers.
+     */
     description?: string;
     /**
      * Shows the sort indicator but removes the button
@@ -76,7 +97,7 @@ export type EuiTableHeaderCellProps = CommonProps &
      * Whether the cell should stick to a side of the table.
      *
      * This option is not applied in the responsive cards layout - see
-     * {@link EuiTableProps#responsiveBreakpoint|`responsiveBreakpoint`}.
+     * `responsiveBreakpoint`.
      *
      * Currently, it can only be used when the cell is in the first or the last
      * column of a table.
@@ -187,6 +208,39 @@ const CellContents = ({
   );
 };
 
+/**
+ * Renders a column header cell of an `EuiTable`: a `<th>`, or a `<td>` when it has no children.
+ *
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableHeaderCell documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableHeaderCell documentation as Markdown, for agents}
+ */
 export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
   children,
   align = LEFT_ALIGNMENT,

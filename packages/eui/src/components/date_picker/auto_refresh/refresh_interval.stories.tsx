@@ -15,6 +15,8 @@ import {
   EuiRefreshInterval,
   EuiRefreshIntervalProps,
 } from './refresh_interval';
+import React, { useState } from 'react';
+import { EuiFormRow } from '../../form';
 
 const meta: Meta<EuiRefreshIntervalProps> = {
   title: 'Forms/EuiRefreshInterval',
@@ -37,3 +39,64 @@ export default meta;
 type Story = StoryObj<EuiRefreshIntervalProps>;
 
 export const Playground: Story = {};
+
+export const Basic: Story = {
+  render: function Render(_args: EuiRefreshIntervalProps) {
+    const [isPaused, setIsPaused] = useState(true);
+    const [refreshInterval, setRefreshInterval] = useState(1000);
+
+    return (
+      <EuiRefreshInterval
+        isPaused={isPaused}
+        refreshInterval={refreshInterval}
+        onRefreshChange={(props) => {
+          setIsPaused(props.isPaused);
+          setRefreshInterval(props.refreshInterval);
+        }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InFormRow: Story = {
+  render: function Render(_args: EuiRefreshIntervalProps) {
+    const [isPaused, setIsPaused] = useState(true);
+    const [refreshInterval, setRefreshInterval] = useState(5000);
+
+    return (
+      <EuiFormRow label="Refresh every">
+        <EuiRefreshInterval
+          isPaused={isPaused}
+          onRefreshChange={(props) => {
+            setIsPaused(props.isPaused);
+            setRefreshInterval(props.refreshInterval);
+          }}
+          refreshInterval={refreshInterval}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FixedUnitAndMinimum: Story = {
+  render: function Render(_args: EuiRefreshIntervalProps) {
+    const [isPaused, setIsPaused] = useState(false);
+    const [refreshInterval, setRefreshInterval] = useState(60000);
+
+    return (
+      <EuiRefreshInterval
+        intervalUnits="m"
+        isPaused={isPaused}
+        minInterval={30000}
+        onRefreshChange={(props) => {
+          setIsPaused(props.isPaused);
+          setRefreshInterval(props.refreshInterval);
+        }}
+        refreshInterval={refreshInterval}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

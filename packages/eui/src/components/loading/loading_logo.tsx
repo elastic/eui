@@ -21,13 +21,26 @@ export type EuiLoadingLogoSize = (typeof SIZES)[number];
 
 export type EuiLoadingLogoProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
+    /**
+     * Sets the size of the logo and its animation.
+     */
     size?: EuiLoadingLogoSize;
     /**
-     * While this component should be restricted to using logo icons, it works with any IconType
+     * Icon type to animate. Meant for logo icons, but any `IconType` works. Defaults to the Kibana logo.
      */
     logo?: IconType;
   };
 
+/**
+ * A loading indicator that shows an Elastic logo.
+ *
+ * @example
+ * ```tsx
+ * <EuiLoadingLogo />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/loading-logo/|EuiLoadingLogo documentation}
+ * @see {@link https://eui.elastic.co/docs/components/loading-logo.md|EuiLoadingLogo documentation as Markdown, for agents}
+ */
 export const EuiLoadingLogo: FunctionComponent<EuiLoadingLogoProps> = ({
   size = 'm',
   logo = 'logoKibana',

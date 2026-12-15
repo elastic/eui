@@ -67,11 +67,17 @@ export interface _EuiComboBoxProps<T>
   extends CommonProps,
     Omit<HTMLAttributes<HTMLDivElement>, 'onChange'>,
     DrillProps<T> {
+  /**
+   * Adds a `data-test-subj` to the root element. The options list gets the same value with an `-optionsList` suffix.
+   */
   'data-test-subj'?: string;
   /**
-   * Updates the list of options asynchronously
+   * Set when you update `options` yourself in response to `onSearchChange`. Skips filtering `options` by the search value.
    */
   async: boolean;
+  /**
+   * Adds a class to the root element.
+   */
   className?: string;
   /**
    * When `true` creates a shorter height input
@@ -81,34 +87,52 @@ export interface _EuiComboBoxProps<T>
    * When `true` expands to the entire width available
    */
   fullWidth: boolean;
+  /**
+   * ID of the search input. A generated ID is used if not set.
+   */
   id?: string;
+  /**
+   * Called with the search `input` element when it mounts and with `null` when it unmounts.
+   */
   inputRef?: RefCallback<HTMLInputElement>;
   /**
-   * Shows a button that quickly clears any input
+   * Shows a button that clears all selected options. It is hidden when nothing is selected or the combo box is disabled.
    */
   isClearable: boolean;
   /**
-   * Disables the input
+   * Disables the search input, the clear button and the dropdown arrow.
    */
   isDisabled?: boolean;
+  /**
+   * Shows the invalid state. It is also shown automatically when text remains in the input after the combo box loses focus.
+   */
   isInvalid?: boolean;
   /**
-   * Swaps the dropdown options for a loading spinner
+   * Shows a spinner in the input and replaces the options list content with a loading message.
    */
   isLoading?: boolean;
   /**
-   * Doesn't show the suggestions list/dropdown
+   * Doesn't show the options list or the dropdown arrow.
    */
   noSuggestions?: boolean;
+  /**
+   * Called when focus leaves the combo box and its options list.
+   */
   onBlur?: FocusEventHandler<HTMLDivElement>;
   /**
-   * Called every time the query in the combo box is parsed
+   * Called with the full array of selected options when the user selects or removes an option, or clears the selection. Custom options go through `onCreateOption` instead.
    */
   onChange?: (options: Array<EuiComboBoxOptionOption<T>>) => void;
+  /**
+   * Called when the search input receives focus.
+   */
   onFocus?: FocusEventHandler<HTMLDivElement>;
+  /**
+   * Called for key presses the combo box doesn't handle itself (it handles the arrow keys, Escape, Enter and Tab), and for keys pressed in `prepend` or `append` content.
+   */
   onKeyDown?: KeyboardEventHandler<HTMLDivElement>;
   /**
-   * Called every time the text query in the search box is parsed
+   * Called when the text in the search input changes, with the new value and whether any options match it.
    */
   onSearchChange?: (searchValue: string, hasMatchingOptions?: boolean) => void;
   /**
@@ -116,8 +140,8 @@ export interface _EuiComboBoxProps<T>
    */
   placeholder?: string;
   /**
-   *  The height of each option in pixels. When using a custom render (`renderOption` prop) it's recommended to set it explicitly.
-   * `auto` will disable virtualization, enabling text to wrap onto multiple lines.
+   * The height of each option in pixels. Defaults to `29`, the height of the default option, so set it when `renderOption` returns taller content.
+   * `auto` disables virtualization and lets the option text wrap onto multiple lines.
    */
   rowHeight?: number | 'auto';
   /**
@@ -125,27 +149,19 @@ export interface _EuiComboBoxProps<T>
    */
   singleSelection: boolean | EuiComboBoxSingleSelectionShape;
   /**
-   * Controls how selections are displayed when `singleSelection` is not enabled:
-   * `wrap`: the control grows to show every selection;
-   * `collapse`: the control stays on a single row, the last visible selection is
-   * truncated to use the remaining space, and selections that don't fit fold into
-   * a "+N" badge. Clicking or keyboard-activating the badge lists the hidden values.
-   * When disabled, the badge shows the count but cannot be opened. Use `wrap` to
-   * keep every selection visible.
+   * Controls how selections are displayed when `singleSelection` is not enabled. `wrap` grows the control to show every selection. `collapse` keeps a single row, truncates the last visible selection and folds the ones that don't fit into a `+N` badge that lists the hidden values when activated. A disabled combo box shows the count but can't open the list.
    */
   selectionDisplay?: 'wrap' | 'collapse';
   /**
-   * Display matching options by:
-   * `startsWith`: moves items that start with search value to top of the list;
-   * `none`: don't change the sort order of initial object
+   * Sorts the matching options. `startsWith` moves options that start with the search value to the top of the list. `none` keeps the order of `options`.
    */
   sortMatchesBy: SortMatchesBy;
   /**
-   * Whether to match options with case sensitivity.
+   * Makes matching options against the search value, and detecting already selected values, case sensitive.
    */
   isCaseSensitive?: boolean;
   /**
-   * Optional custom option matcher function
+   * Custom function that decides whether an option matches the search value, called for each option. Return `true` to show the option. By default, options whose label contains the search value match.
    *
    * @example
    * const exactEqualityMatcher: EuiComboBoxOptionMatcher = ({ option, searchValue }) => {
@@ -164,7 +180,7 @@ export interface _EuiComboBoxProps<T>
    */
   append?: EuiFormControlLayoutProps['append'];
   /**
-   * A special character to use as a value separator. Typically a comma `,`
+   * Character that splits typed text into several custom options, for example a comma `,`. Works with `onCreateOption`.
    */
   delimiter?: string;
   /**
@@ -239,6 +255,31 @@ const FOREIGN_KEY_TARGET_SELECTOR = [
   '.euiComboBoxCollapsedBadge',
 ].join(', ');
 
+/**
+ * A searchable input with a dropdown list for selecting one or several options, and optionally creating custom ones.
+ *
+ * @example
+ * ```tsx
+ * const options = [
+ *   { label: 'Apple' },
+ *   { label: 'Banana' },
+ *   { label: 'Cherry' },
+ * ];
+ *
+ * const [selectedOptions, setSelectedOptions] = useState<
+ *   EuiComboBoxOptionOption[]
+ * >([]);
+ *
+ * <EuiComboBox
+ *   aria-label="Choose fruits"
+ *   onChange={setSelectedOptions}
+ *   options={options}
+ *   selectedOptions={selectedOptions}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/combo-box/|EuiComboBox documentation}
+ * @see {@link https://eui.elastic.co/docs/components/combo-box.md|EuiComboBox documentation as Markdown, for agents}
+ */
 export class EuiComboBox<T> extends Component<
   _EuiComboBoxProps<T>,
   EuiComboBoxState<T>

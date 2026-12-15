@@ -19,7 +19,13 @@ import type { EuiRangeInputProps } from './range_input';
  */
 
 export interface _SharedRangeValuesProps {
+  /**
+   * Highest value the range allows. Values above it are reported as invalid by `onChange`.
+   */
   max: number;
+  /**
+   * Lowest value the range allows. Values below it are reported as invalid by `onChange`.
+   */
   min: number;
   /**
    * The number to increment or decrement between each interval
@@ -29,11 +35,23 @@ export interface _SharedRangeValuesProps {
 }
 
 export interface _SingleRangeValue extends _SharedRangeValuesProps {
+  /**
+   * Current value of the range. Controlled: update it from `onChange`.
+   */
   value: string | number;
+  /**
+   * Called when the user moves the slider, clicks a tick or edits the input. Receives the event and whether the new value is within `min` and `max`.
+   */
   onChange?: (event: _SingleRangeChangeEvent, isValid: boolean) => void;
 }
 export interface _DualRangeValue extends _SharedRangeValuesProps {
+  /**
+   * The `[lower, upper]` values of the two thumbs. Controlled: update it from `onChange`.
+   */
   value: [_SingleRangeValue['value'], _SingleRangeValue['value']];
+  /**
+   * Called with the new `[lower, upper]` values, whether both are valid (within `min` and `max`, lower not above upper), and the triggering event. The event is omitted when dragging the highlighted range.
+   */
   onChange: (
     values: [_SingleRangeValue['value'], _SingleRangeValue['value']],
     isValid: boolean,
@@ -54,42 +72,46 @@ export type _DualRangeChangeEvent =
 
 export interface _SharedRangeDataStructures {
   /**
-   * Specified ticks at specified values
+   * Custom ticks to render instead of the `step`/`tickInterval` sequence. Only shown with `showTicks`. Each `value` must be within `min` and `max` and match `step`.
    */
   ticks?: EuiRangeTick[];
   /**
-   * Modifies the number of tick marks and at what interval
+   * Interval between the tick marks. Only applies with `showTicks` and when `ticks` is not set. Falls back to `step`.
    */
   tickInterval?: number;
   /**
-   * Create colored indicators for certain intervals.
-   * An array of {@link EuiRangeLevel} objects
+   * Colors the track, highlight and thumb for the given `min` to `max` intervals. An array of {@link EuiRangeLevel} objects.
    */
   levels?: EuiRangeLevel[];
 }
 
 export interface _SharedRangeVisualConfiguration {
   /**
-   * Pass `true` to displays an extra input control for direct manipulation.
-   * Pass `"inputWithPopover"` to only show the input but show the range in a dropdown.
+   * `true` shows a number input beside the slider. `"inputWithPopover"` shows only the inputs and opens the slider in a popover on focus.
    */
   showInput?: boolean | 'inputWithPopover';
   /**
-   * Shows static min/max labels on the sides of the range slider
+   * Shows the `min` and `max` values as labels at both ends of the track.
    */
   showLabels?: boolean;
   /**
-   * Shows a thick line from min to value
+   * Highlights the track from `min` to the value, or between the two values of a dual range.
    */
   showRange?: boolean;
   /**
-   * Shows clickable tick marks and labels at the given interval (`step`/`tickInterval`)
+   * Shows clickable tick marks and labels at every `tickInterval` (or `step`), or at the given `ticks`.
    */
   showTicks?: boolean;
 }
 
 export interface _SharedRangeInputProps {
+  /**
+   * Sets the `id` of the slider, or of the input when `showInput` is set. Generated when not passed.
+   */
   id?: string;
+  /**
+   * Sets the `name` attribute of the slider and of the input rendered by `showInput`.
+   */
   name?: string;
 
   /**
@@ -116,14 +138,11 @@ export interface _SharedRangeInputProps {
    */
   isInvalid?: boolean;
   /**
-   * Only impacts inputs rendered when the `showInput` prop is set to `"inputWithPopover"`
+   * Shows a loading indicator in the inputs. Only applies when `showInput` is `"inputWithPopover"`.
    */
   isLoading?: boolean;
   /**
-   * Only impacts input popovers rendered when the `showInput` prop is set to `"inputWithPopover"`
-   *
-   * Allows customizing the underlying [EuiInputPopover](https://eui.elastic.co/docs/components/containers/popover/),
-   * except for props controlled by the range component
+   * Props for the underlying [EuiInputPopover](https://eui.elastic.co/docs/components/containers/popover/), except those the range controls. Only applies when `showInput` is `"inputWithPopover"`.
    */
   inputPopoverProps?: Omit<
     EuiInputPopoverProps,
@@ -194,30 +213,34 @@ export interface EuiDualRangeProps
     _SharedRangeVisualConfiguration,
     _SharedRangeInputProps {
   /**
-   * Creates a draggble highlighted range area
+   * Lets the user drag the highlighted area between the thumbs to move both values together. Only available while the values are valid.
    */
   isDraggable?: boolean;
 
+  /**
+   * Called when a thumb, the draggable area or an input loses focus.
+   */
   onBlur?: (
     event: React.FocusEvent<HTMLInputElement> | React.FocusEvent<HTMLDivElement>
   ) => void;
+  /**
+   * Called when a thumb, the draggable area or an input gains focus.
+   */
   onFocus?: (
     event: React.FocusEvent<HTMLInputElement> | React.FocusEvent<HTMLDivElement>
   ) => void;
 
   /**
-   * Only impacts inputs rendered when the `showInput` prop is set to `"inputWithPopover"`.
-   * `string` | `ReactElement` or an array of these
+   * Content shown before the inputs: a `string`, a `ReactElement` or an array of these. Only applies when `showInput` is `"inputWithPopover"`.
    */
   prepend?: EuiFormControlLayoutProps['prepend'];
   /**
-   * Only impacts inputs rendered when the `showInput` prop is set to `"inputWithPopover"`.
-   * `string` | `ReactElement` or an array of these
+   * Content shown after the inputs: a `string`, a `ReactElement` or an array of these. Only applies when `showInput` is `"inputWithPopover"`.
    */
   append?: EuiFormControlLayoutProps['append'];
 
   /**
-   * Intended to be used with aria attributes. Some attributes may be overwritten.
+   * Props for the lower input shown by `showInput`, for example aria attributes. Event handlers run after the built-in ones. Cannot override `min`, `max`, `step` or `compressed`.
    */
   minInputProps?: Partial<
     Omit<
@@ -232,7 +255,7 @@ export interface EuiDualRangeProps
     >
   >;
   /**
-   *  Intended to be used with aria attributes. Some attributes may be overwritten.
+   * Props for the upper input shown by `showInput`. Same rules as `minInputProps`.
    */
   maxInputProps?: EuiDualRangeProps['minInputProps'];
 }

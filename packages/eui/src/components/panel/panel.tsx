@@ -67,18 +67,20 @@ export interface _EuiPanelProps extends CommonProps {
    */
   paddingSize?: EuiPaddingSize;
   /**
-   * Corner border radius.
+   * Corner radius of the panel: `none` for square corners, `m` for rounded ones.
    * @default m
    */
   borderRadius?: PanelBorderRadius;
   /**
-   * When true the panel will grow in height to match `EuiFlexItem`
+   * When true, the panel gets `flex-grow: 1` so it fills the free space of a flex parent such as `EuiFlexItem`.
    */
   grow?: boolean;
+  /**
+   * Ref to the panel element.
+   */
   panelRef?: Ref<HTMLDivElement>;
   /**
-   * Background color of the panel;
-   * Usually a lightened form of the brand colors
+   * Background color of the panel. See `hasBorder` and `hasShadow` for the colors they apply to.
    */
   color?: PanelColor;
 }
@@ -86,12 +88,18 @@ export interface _EuiPanelProps extends CommonProps {
 export interface _EuiPanelDivlike
   extends _EuiPanelProps,
     Omit<HTMLAttributes<HTMLDivElement>, 'color'> {
+  /**
+   * Sets the rendered element. A panel with `onClick` renders a `button` unless this is `div`. Without `onClick` it is always a `div`.
+   */
   element?: 'div';
 }
 
 export interface _EuiPanelButtonlike
   extends _EuiPanelProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'color'> {
+  /**
+   * Sets the rendered element. A panel with `onClick` renders a `button` unless this is `div`. Without `onClick` it is always a `div`.
+   */
   element?: 'button';
 }
 
@@ -101,7 +109,14 @@ export type EuiPanelProps = ExclusiveUnion<
 >;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/panel/|EuiPanel documentation}
+ * Container that groups content with a background, padding and optional border or shadow.
+ *
+ * @example
+ * ```tsx
+ * <EuiPanel>Panel content</EuiPanel>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/panel/|EuiPanel documentation}
+ * @see {@link https://eui.elastic.co/docs/components/panel.md|EuiPanel documentation as Markdown, for agents}
  */
 export const EuiPanel: FunctionComponent<EuiPanelProps> = ({
   children,

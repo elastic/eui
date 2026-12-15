@@ -17,6 +17,12 @@ import { useIsEuiTableResponsive } from './responsive_context';
 import { euiTableHeaderMobileStyles } from './table_header_mobile.styles';
 import { useComponentDefaults } from '../../provider/component_defaults';
 
+/**
+ * Header bar shown above the cards in the responsive layout, typically holding sort and select-all controls. Renders nothing above the responsive breakpoint.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableHeaderMobile documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableHeaderMobile documentation as Markdown, for agents}
+ */
 export const EuiTableHeaderMobile: FunctionComponent<
   CommonProps &
     HTMLAttributes<HTMLDivElement> &

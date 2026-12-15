@@ -15,17 +15,10 @@ import {
 } from 'react';
 import { isElement } from 'react-is';
 import { LiveProvider } from 'react-live';
-import { themes as prismThemes } from 'prism-react-renderer';
-import {
-  useEuiMemoizedStyles,
-  copyToClipboard,
-  UseEuiTheme,
-  useIsDarkMode,
-} from '@elastic/eui';
+import { EuiCodeBlock, useEuiMemoizedStyles, UseEuiTheme } from '@elastic/eui';
 import { css } from '@emotion/react';
 import { demoDefaultScope } from '@theme/Demo/default_scope';
 import { DemoContext, DemoContextObject } from './context';
-import { DemoEditor } from './editor';
 import { DemoPreview } from './preview';
 import { DemoSource } from './source';
 import { originalScope } from './scope';
@@ -42,10 +35,6 @@ export interface DemoSourceMeta {
 export type ExtraFiles = Record<string, string>;
 
 export interface DemoProps extends PropsWithChildren {
-  /**
-   * Whether the source code editor is open by default
-   */
-  isSourceOpen?: boolean;
   /**
    * Allows to pass additional variables available within the demo.
    * The key is the variable name and the value is the variable itself (component, function, object, etc).
@@ -86,12 +75,19 @@ export interface DemoProps extends PropsWithChildren {
 const getDemoStyles = (euiTheme: UseEuiTheme) => ({
   demo: css`
     --docs-demo-border-color: ${euiTheme.euiTheme.border.color};
-    --docs-demo-border-radius: ${euiTheme.euiTheme.size.s};
+    --docs-demo-border-radius: ${euiTheme.euiTheme.border.radius.panel};
 
+    background-color: ${euiTheme.euiTheme.colors.backgroundBasePlain};
     border: 1px solid var(--docs-demo-border-color);
     border-radius: var(--docs-demo-border-radius);
     margin-block: ${euiTheme.euiTheme.size.xl};
     word-break: break-word;
+  `,
+  code: css`
+    border-block-start: 1px solid var(--docs-demo-border-color);
+    background-color: ${euiTheme.euiTheme.colors.backgroundBaseSubdued};
+    border-radius: 0 0 calc(var(--docs-demo-border-radius) - 1px)
+      calc(var(--docs-demo-border-radius) - 1px);
   `,
 });
 
@@ -99,20 +95,13 @@ export const Demo = ({
   children,
   scope,
   extraFiles,
-  isSourceOpen: _isSourceOpen = false,
   previewPadding,
   previewWrapper,
   previewWrapperSource,
 }: DemoProps) => {
   const styles = useEuiMemoizedStyles(getDemoStyles);
-  const isDarkMode = useIsDarkMode();
   const [sources, setSources] = useState<DemoSourceMeta[]>([]);
-  const [isSourceOpen, setIsSourceOpen] = useState<boolean>(_isSourceOpen);
   const activeSource = sources[0] || null;
-  const prismTheme = isDarkMode ? prismThemes.dracula : prismThemes.github;
-
-  // liveProviderKey restarts the demo to its initial state
-  const [liveProviderKey, setLiveProviderKey] = useState<number>(0);
 
   const finalScope = useMemo(
     () => ({
@@ -130,40 +119,38 @@ export const Demo = ({
     []
   );
 
-  const onClickCopyToClipboard = useCallback(() => {
-    copyToClipboard(activeSource?.code || '');
-  }, [activeSource]);
-
-  const onClickReloadExample = useCallback(() => {
-    setLiveProviderKey((liveProviderKey) => liveProviderKey + 1);
-  }, []);
-
   return (
     <div css={styles.demo}>
       <DemoContext.Provider value={{ sources, addSource }}>
         <LiveProvider
-          key={liveProviderKey}
           code={activeSource?.code || ''}
           transformCode={demoCodeTransformer}
-          theme={prismTheme}
           scope={finalScope}
         >
           <DemoPreview
             padding={previewPadding}
             wrapperComponent={previewWrapper}
           />
-          <DemoActionsBar
-            isSourceOpen={isSourceOpen}
-            setSourceOpen={setIsSourceOpen}
-            activeSource={activeSource}
-            extraFiles={extraFiles}
-            sources={sources}
-            previewWrapperSource={previewWrapperSource}
-            onClickCopyToClipboard={onClickCopyToClipboard}
-            onClickReloadExample={onClickReloadExample}
-          />
-          {isSourceOpen && <DemoEditor />}
         </LiveProvider>
+        {activeSource && (
+          <div css={styles.code}>
+            <EuiCodeBlock
+              language="tsx"
+              isCopyable
+              paddingSize="m"
+              transparentBackground
+              overflowHeight={450}
+            >
+              {activeSource.code}
+            </EuiCodeBlock>
+            <DemoActionsBar
+              activeSource={activeSource}
+              sources={sources}
+              extraFiles={extraFiles}
+              previewWrapperSource={previewWrapperSource}
+            />
+          </div>
+        )}
 
         {Children.map(children, (child, index) => {
           if (isElement(child) && child.type === DemoSource) {

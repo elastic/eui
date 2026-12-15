@@ -6,9 +6,12 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLink, EuiLinkProps } from './link';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+
+import { EuiLink, EuiLinkProps, COLORS } from './link';
 
 const meta: Meta<EuiLinkProps> = {
   title: 'Navigation/EuiLink',
@@ -33,6 +36,10 @@ export const Playground: Story = {
     children: 'Elastic website',
     href: 'http://www.elastic.co/',
   },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    external: { control: 'boolean' },
+  },
 };
 
 export const External: Story = {
@@ -43,4 +50,52 @@ export const External: Story = {
     external: true,
     target: '_blank',
   },
+};
+
+export const AsButton: Story = {
+  args: { children: 'Show details', onClick: () => {} },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OpenInNewWindow: Story = {
+  args: {
+    children: 'Elastic website',
+    href: 'http://www.elastic.co/',
+    target: '_blank',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Colors: Story = {
+  render: (_args: EuiLinkProps) => (
+    <EuiFlexGroup gutterSize="m" responsive={false} wrap>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="primary">Primary</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="subdued">Subdued</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="success">Success</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="accent">Accent</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="danger">Danger</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="warning">Warning</EuiLink>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiLink color="text">Text</EuiLink>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { children: 'Disabled link', disabled: true, onClick: () => {} },
+  parameters: { vrt: { skip: true } },
 };

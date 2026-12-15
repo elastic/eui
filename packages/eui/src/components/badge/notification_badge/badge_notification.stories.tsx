@@ -11,6 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   EuiNotificationBadge,
   EuiNotificationBadgeProps,
+  COLORS,
+  SIZES,
 } from './badge_notification';
 
 const meta: Meta<EuiNotificationBadgeProps> = {
@@ -20,6 +22,10 @@ const meta: Meta<EuiNotificationBadgeProps> = {
     // Component defaults
     color: 'accent',
     size: 's',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
   },
 };
 

@@ -39,3 +39,11 @@ export const Playground: Story = {
     children: <h2>Lorem ipsum dolor sit</h2>,
   },
 };
+
+export const Uppercase: Story = {
+  args: {
+    children: <h2>Lorem ipsum dolor sit</h2>,
+    textTransform: 'uppercase',
+  },
+  parameters: { vrt: { skip: true } },
+};

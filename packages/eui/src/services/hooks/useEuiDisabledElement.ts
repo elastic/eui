@@ -12,16 +12,11 @@ import { keys } from '../../services/keys';
 
 export type EuiDisabledProps = {
   /**
-   * Controls the disabled behavior via the native `disabled` attribute.
+   * Disables the element with the native `disabled` attribute, which blocks interaction and removes it from the tab order.
    */
   isDisabled?: boolean;
   /**
-   * NOTE: Beta feature, may be changed or removed in the future
-   *
-   * Changes the native `disabled` attribute to `aria-disabled` to preserve focusability.
-   * This results in a semantically disabled button without the default browser handling of the disabled state.
-   *
-   * Use e.g. when a disabled button should have a tooltip.
+   * Beta: may change or be removed. When disabled, sets `aria-disabled` instead of the native `disabled` attribute and blocks mouse, pointer, touch and most key events, so the element stays focusable (for example to show a tooltip).
    */
   hasAriaDisabled?: boolean;
 };

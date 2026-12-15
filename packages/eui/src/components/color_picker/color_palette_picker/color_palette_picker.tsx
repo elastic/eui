@@ -109,18 +109,46 @@ export type EuiColorPalettePickerProps<T extends string> = CommonProps &
     'options' | 'itemLayoutAlign' | 'hasDividers'
   > & {
     /**
-     *  Specify what should be displayed after a selection: a `palette` or `title`
+     * What the control shows for the selected item: its `palette` or its `title`. Items of type `text` always show their title.
      */
     selectionDisplay?: 'palette' | 'title';
 
     /**
-     * An array of one of the following objects: {@link EuiColorPalettePickerPaletteText}, {@link EuiColorPalettePickerPaletteFixed}, {@link EuiColorPalettePickerPaletteGradient}
+     * The items to choose from, each a `text`, `fixed` or `gradient` palette: `EuiColorPalettePickerPaletteText`, `EuiColorPalettePickerPaletteFixed`, `EuiColorPalettePickerPaletteGradient`. Set `valueOfSelected` to an item's `value`.
      */
     palettes: EuiColorPalettePickerPaletteProps[];
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/other/palette-picker/|EuiColorPalettePicker documentation}
+ * A dropdown for choosing a color palette, shown as a gradient, fixed color blocks or text.
+ *
+ * @example
+ * ```tsx
+ * const [value, setValue] = useState('palette1');
+ *
+ * const palettes: EuiColorPalettePickerPaletteProps[] = [
+ *   {
+ *     value: 'palette1',
+ *     title: 'EUI color blind',
+ *     palette: euiPaletteColorBlind(),
+ *     type: 'fixed',
+ *   },
+ *   {
+ *     value: 'palette2',
+ *     title: 'EUI palette for status',
+ *     palette: euiPaletteForStatus(10),
+ *     type: 'gradient',
+ *   },
+ * ];
+ *
+ * <EuiColorPalettePicker
+ *   onChange={setValue}
+ *   palettes={palettes}
+ *   valueOfSelected={value}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/color-palette-picker/|EuiColorPalettePicker documentation}
+ * @see {@link https://eui.elastic.co/docs/components/color-palette-picker.md|EuiColorPalettePicker documentation as Markdown, for agents}
  */
 export const EuiColorPalettePicker: FunctionComponent<
   EuiColorPalettePickerProps<string>

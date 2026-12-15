@@ -26,97 +26,104 @@ import { euiAccordionStyles } from './accordion.styles';
 export const PADDING_SIZES = ['none', 'xs', 's', 'm', 'l', 'xl'] as const;
 export type EuiAccordionPaddingSize = (typeof PADDING_SIZES)[number];
 
+/**
+ * Section with a trigger that shows and hides its content.
+ */
 export type EuiAccordionProps = CommonProps &
   Omit<HTMLAttributes<HTMLElement>, 'id' | 'role'> & {
+    /**
+     * Id of the content region. The trigger references it with `aria-controls`.
+     */
     id: string;
     /**
-     * Applied to the entire .euiAccordion wrapper.
-     * When using `fieldset`, it will enforce `buttonElement = legend` as well.
+     * Element type of the accordion wrapper. `fieldset` also forces `buttonElement` to `legend`.
      */
     element?: 'div' | 'fieldset';
     /**
-     * Defaults to the [group role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/group_role).
-     *
-     * If your accordion contains significant enough content to be a document
-     * [landmark role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/region_role#accessibility_concerns), consider using the `region` role instead.
+     * ARIA role of the content region. Consider `region` if the content is significant enough to be a [landmark](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/region_role#accessibility_concerns).
      * @default group
      */
     role?: HTMLAttributes<HTMLElement>['role'];
     /**
-     * Class that will apply to the trigger for the accordion.
+     * Adds a class to the trigger button element.
      */
     buttonClassName?: string;
     /**
-     * Apply more props to the triggering button.
-     *
-     * Includes optional `paddingSize` prop which allows sizes of `s`, `m`, or `l`.
-     * Note: Padding will not be present on the side closest to the accordion arrow.
+     * Props passed to the trigger button. `paddingSize` (`s`, `m` or `l`) adds padding, except on the side closest to the arrow. An `id` here replaces the generated button id.
      */
     buttonProps?: CommonProps &
       HTMLAttributes<HTMLElement> & { paddingSize?: 's' | 'm' | 'l' };
     /**
-     * Class that will apply to the trigger content for the accordion.
+     * Adds a class to the element wrapping `buttonContent`.
      */
     buttonContentClassName?: string;
     /**
-     * The content of the clickable trigger
+     * Content of the trigger button, shown next to the arrow.
      */
     buttonContent?: ReactNode;
     /**
-     * Applied to the main button receiving the `onToggle` event.
-     * Anything other than the default `button` does not support removing the arrow display (for accessibility of focus).
+     * Element type of the trigger. Only `button` is itself focusable and toggles on click, so for `div` and `legend` the arrow stays visible and becomes the focusable toggle even with `arrowDisplay="none"`.
      */
     buttonElement?: 'div' | 'legend' | 'button';
     /**
-     * Extra props to pass to the EuiButtonIcon containing the arrow.
+     * Props passed to the `EuiButtonIcon` that renders the arrow.
      */
     arrowProps?: Partial<
       Omit<EuiButtonIconProps, 'iconType' | 'onClick' | 'aria-labelledby'>
     >;
     /**
-     * Will appear right aligned against the button. Useful for separate actions like deletions.
+     * Content shown at the end of the trigger row, outside the toggle button. Use it for separate actions like deletion. Replaced by a spinner when `isLoading` is set.
      */
     extraAction?: ReactNode;
     /**
-     * The accordion will start in the open state.
+     * Opens the accordion on first render. Ignored when `forceState` is set.
      */
     initialIsOpen?: boolean;
     /**
-     * Optional callback method called on open and close with a single `isOpen` parameter
+     * Called with the next open state (`isOpen`) when the user toggles the accordion. With `forceState`, the state does not change unless you update it.
      */
     onToggle?: (isOpen: boolean) => void;
     /**
-     * The padding around the exposed accordion content.
+     * Padding around the accordion content.
      */
     paddingSize?: EuiAccordionPaddingSize;
     /**
-     * Placement of the arrow indicator, or 'none' to hide it.
+     * Side of the trigger the arrow appears on, or `none` to hide it. `none` is only honored when `buttonElement` is `button`.
      */
     arrowDisplay?: 'left' | 'right' | 'none';
     /**
-     * Optional border styling. Defaults to 'none'.
+     * Adds borders around the accordion: `horizontal` for top and bottom only, `all` for every side.
      */
     borders?: 'horizontal' | 'all' | 'none';
     /**
-     * Control the opening of accordion via prop
+     * Makes the open state controlled. The accordion stays in this state and only reports toggles through `onToggle`.
      */
     forceState?: 'closed' | 'open';
     /**
-     * Change `extraAction` and children into a loading spinner
+     * Replaces `extraAction` with a loading spinner. Also replaces the content when `isLoadingMessage` is set.
      */
     isLoading?: boolean;
     /**
-     * Choose whether the loading message replaces the content. Customize the message by passing a node
+     * While `isLoading`, replaces the content with a spinner and a message. `true` shows the default message, a node shows a custom one.
      */
     isLoadingMessage?: boolean | ReactNode;
     /**
-     * Disable the open/close interaction and visually subdues the trigger
+     * Disables toggling and styles the trigger as disabled.
      */
     isDisabled?: boolean;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/accordion/|EuiAccordion documentation}
+ * A bare, collapsible section. A button toggles its content open and closed.
+ *
+ * @example
+ * ```tsx
+ * <EuiAccordion buttonContent="Click to toggle" id="accordion-docs">
+ *   Accordion content
+ * </EuiAccordion>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/accordion/|EuiAccordion documentation}
+ * @see {@link https://eui.elastic.co/docs/components/accordion.md|EuiAccordion documentation as Markdown, for agents}
  */
 export const EuiAccordion: FunctionComponent<EuiAccordionProps> = ({
   children,

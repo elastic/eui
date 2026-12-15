@@ -17,10 +17,12 @@ import {
   enableFunctionToggleControls,
   moveStorybookControlsToCategory,
 } from '../../../../.storybook/utils';
+import { useIsWithinBreakpoints } from '../../../services';
 import { EuiIcon } from '../../icon';
 import { _SingleRangeChangeEvent, EuiRangeProps } from './types';
 import { EuiRange } from './range';
 import { EuiFormAppend, EuiFormPrepend } from '../form_control_layout';
+import { EuiFormHelpText } from '../form_help_text';
 
 const meta: Meta<EuiRangeProps> = {
   title: 'Forms/EuiRange',
@@ -303,4 +305,206 @@ export const DarkMode: Story = {
     showTicks: true,
     tickInterval: 50,
   },
+};
+
+export const Basic: Story = {
+  args: { compressed: false, disabled: false, showLabels: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    showLabels: { control: 'boolean' },
+  },
+  render: function Render({ compressed, disabled, showLabels }: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        compressed={compressed}
+        disabled={disabled}
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showLabels={showLabels}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PopoverInput: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showInput="inputWithPopover"
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ValueWithUnit: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showLabels
+        showRange
+        showValue
+        valueAppend="%"
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabeledTicks: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('28');
+
+    return (
+      <EuiRange
+        aria-label="Memory"
+        max={84}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showTicks
+        ticks={[
+          { label: '1 GB', value: 0, accessibleLabel: 'one gigabyte' },
+          { label: '2GB', value: 14, accessibleLabel: 'two gigabytes' },
+          { label: '4GB', value: 28, accessibleLabel: 'four gigabytes' },
+          { label: '8GB', value: 42, accessibleLabel: 'eight gigabytes' },
+          { label: '16GB', value: 56, accessibleLabel: 'sixteen gigabytes' },
+          { label: '32GB', value: 70, accessibleLabel: 'thirty-two gigabytes' },
+          { label: '64GB', value: 84, accessibleLabel: 'sixty-four gigabytes' },
+        ]}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const RecommendedLevels: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <>
+        <EuiRange
+          aria-describedby="range-levels-help"
+          aria-label="Size"
+          levels={[
+            { min: 0, max: 20, color: 'danger' },
+            { min: 20, max: 100, color: 'success' },
+          ]}
+          max={100}
+          min={0}
+          onChange={(event) => setValue(event.currentTarget.value)}
+          showTicks
+          tickInterval={20}
+          value={value}
+        />
+        <EuiFormHelpText id="range-levels-help">
+          Recommended levels are 20 and above.
+        </EuiFormHelpText>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithInput: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showInput
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TickMarks: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('40');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showTicks
+        tickInterval={20}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ResponsiveTickInterval: Story = {
+  render: function Render(_args: EuiRangeProps) {
+    const [value, setValue] = useState('40');
+    const isSmallScreen = useIsWithinBreakpoints(['xs', 's']);
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        showTicks
+        tickInterval={isSmallScreen ? 25 : 20}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: { disabled: false, fullWidth: true },
+  argTypes: {
+    disabled: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+  },
+  render: function Render({ disabled, fullWidth }: EuiRangeProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiRange
+        aria-label="Choose a value"
+        disabled={disabled}
+        fullWidth={fullWidth}
+        max={100}
+        min={0}
+        onChange={(event) => setValue(event.currentTarget.value)}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

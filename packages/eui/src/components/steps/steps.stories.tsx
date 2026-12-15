@@ -11,6 +11,9 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepInterface } from './step';
 import { EuiSteps, EuiStepsProps } from './steps';
+import React from 'react';
+import { EuiSubSteps } from './sub_steps';
+import { EuiText } from '../text';
 
 const steps: EuiStepInterface[] = [
   {
@@ -95,4 +98,135 @@ export const HighContrast: Story = {
   ...Playground,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Basic: Story = {
+  args: { firstStepNumber: 1, titleSize: 's' },
+  argTypes: {
+    firstStepNumber: { control: 'number' },
+    titleSize: { control: 'select', options: ['m', 's', 'xs', 'xxs'] },
+  },
+  render: ({ firstStepNumber, titleSize }: EuiStepsProps) => (
+    <EuiSteps
+      firstStepNumber={firstStepNumber}
+      steps={[
+        {
+          title: 'Step 1',
+          children: (
+            <EuiText>
+              <p>Do this first</p>
+            </EuiText>
+          ),
+        },
+        {
+          title: 'Step 2',
+          children: (
+            <EuiText>
+              <p>Then this</p>
+            </EuiText>
+          ),
+        },
+      ]}
+      titleSize={titleSize}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const NestedSteps: Story = {
+  render: function Render() {
+    const steps = [
+      {
+        title: 'Install the package',
+        children: (
+          <EuiText>
+            <p>Complete these steps in order.</p>
+            <EuiSubSteps>
+              <ol>
+                <li>Open a terminal.</li>
+                <li>Run the install command.</li>
+              </ol>
+            </EuiSubSteps>
+          </EuiText>
+        ),
+      },
+      {
+        title: 'Start the server',
+        children: (
+          <EuiText>
+            <p>Run the start command.</p>
+          </EuiText>
+        ),
+      },
+    ];
+
+    return <EuiSteps steps={steps} />;
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Status: Story = {
+  render: (_args: EuiStepsProps) => (
+    <EuiSteps
+      headingElement="h2"
+      steps={[
+        {
+          title: 'Create the index',
+          status: 'complete',
+          children: (
+            <EuiText>
+              <p>The index exists.</p>
+            </EuiText>
+          ),
+        },
+        {
+          title: 'Import the data',
+          status: 'current',
+          children: (
+            <EuiText>
+              <p>Importing documents.</p>
+            </EuiText>
+          ),
+        },
+        {
+          title: 'Verify the result',
+          status: 'warning',
+          children: (
+            <EuiText>
+              <p>Some documents were skipped.</p>
+            </EuiText>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const TitleSizes: Story = {
+  render: (_args: EuiStepsProps) => (
+    <EuiSteps
+      steps={[
+        {
+          title: 'Uses the size of EuiSteps',
+          children: (
+            <EuiText>
+              <p>This step inherits the extra small title.</p>
+            </EuiText>
+          ),
+        },
+        {
+          title: 'Overrides the size',
+          titleSize: 'm',
+          children: (
+            <EuiText>
+              <p>This step sets its own title size.</p>
+            </EuiText>
+          ),
+        },
+      ]}
+      titleSize="xs"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

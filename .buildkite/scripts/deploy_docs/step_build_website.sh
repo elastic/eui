@@ -57,6 +57,7 @@ yarn workspace @elastic/eui-website build:workspaces
 
 echo "Building the website with /${bucket_directory} base path configuration"
 export DOCS_BASE_URL="/${bucket_directory}"
+export STORYBOOK_BASE_URL="$(buildkite-agent meta-data get storybook_base_url)"
 yarn workspace @elastic/eui-website build
 mv packages/website/build packages/website/build-default
 

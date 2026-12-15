@@ -21,6 +21,7 @@ import { EuiSwitch } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiSpacer } from '../spacer';
 import { EuiButton } from '../button';
+import { EuiSearchBarProps } from '../search_bar';
 
 // Set static seed so that the generated faker data is consistent between page loads
 faker.seed(8_02_2010);
@@ -350,4 +351,398 @@ export const Panelled: Story = {
   render: ({ onChange, ...props }: EuiInMemoryTableProps<User>) => (
     <PanelledDemo {...props} />
   ),
+};
+
+type DocumentationUser = {
+  id: number;
+  firstName: string;
+  lastName: string;
+  online: boolean;
+};
+
+const documentationUsers: DocumentationUser[] = [
+  { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+  { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+  { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+];
+
+const documentationColumns: Array<EuiBasicTableColumn<DocumentationUser>> = [
+  {
+    field: 'firstName',
+    name: 'First name',
+    sortable: true,
+    truncateText: true,
+  },
+  {
+    field: 'lastName',
+    name: 'Last name',
+    sortable: true,
+    truncateText: true,
+  },
+  {
+    field: 'online',
+    name: 'Online',
+    dataType: 'boolean',
+    sortable: true,
+    render: (online: boolean) => (
+      <EuiHealth color={online ? 'success' : 'danger'}>
+        {online ? 'Online' : 'Offline'}
+      </EuiHealth>
+    ),
+  },
+];
+
+export const Basic: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: (_args: EuiInMemoryTableProps<DocumentationUser>) => (
+    <EuiInMemoryTable
+      tableCaption="Users"
+      items={documentationUsers}
+      columns={documentationColumns}
+      search={true}
+      sorting={true}
+      pagination={true}
+    />
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `type User = {
+  id: number;
+  firstName: string;
+  lastName: string;
+  online: boolean;
+};
+
+const users: User[] = [
+  { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+  { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+  { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+];
+
+const columns: Array<EuiBasicTableColumn<User>> = [
+  { field: 'firstName', name: 'First name', sortable: true, truncateText: true },
+  { field: 'lastName', name: 'Last name', sortable: true, truncateText: true },
+  {
+    field: 'online',
+    name: 'Online',
+    dataType: 'boolean',
+    sortable: true,
+    render: (online: boolean) => (
+      <EuiHealth color={online ? 'success' : 'danger'}>
+        {online ? 'Online' : 'Offline'}
+      </EuiHealth>
+    ),
+  },
+];
+
+<EuiInMemoryTable
+  tableCaption="Users"
+  items={users}
+  columns={columns}
+  search={true}
+  sorting={true}
+  pagination={true}
+/>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
+export const Selection: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+      online: boolean;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace', online: true },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper', online: false },
+      { id: 3, firstName: 'Alan', lastName: 'Turing', online: true },
+    ];
+
+    const [selectedUsers, setSelectedUsers] = useState<User[]>([]);
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        itemId="id"
+        selection={{
+          selected: selectedUsers,
+          onSelectionChange: setSelectedUsers,
+        }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Search: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+      location: string;
+      online: boolean;
+    };
+
+    const users: User[] = [
+      {
+        id: 1,
+        firstName: 'Ada',
+        lastName: 'Lovelace',
+        location: 'United Kingdom',
+        online: true,
+      },
+      {
+        id: 2,
+        firstName: 'Grace',
+        lastName: 'Hopper',
+        location: 'United States',
+        online: false,
+      },
+      {
+        id: 3,
+        firstName: 'Alan',
+        lastName: 'Turing',
+        location: 'United Kingdom',
+        online: true,
+      },
+      {
+        id: 4,
+        firstName: 'Katherine',
+        lastName: 'Johnson',
+        location: 'United States',
+        online: true,
+      },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+      { field: 'location', name: 'Location' },
+      {
+        field: 'online',
+        name: 'Online',
+        dataType: 'boolean',
+        sortable: true,
+        render: (online: boolean) => (
+          <EuiHealth color={online ? 'success' : 'danger'}>
+            {online ? 'Online' : 'Offline'}
+          </EuiHealth>
+        ),
+      },
+    ];
+
+    const search: EuiSearchBarProps = {
+      box: { incremental: true, schema: true },
+      filters: [
+        {
+          type: 'is',
+          field: 'online',
+          name: 'Online',
+          negatedName: 'Offline',
+        },
+        {
+          type: 'field_value_selection',
+          field: 'location',
+          name: 'Location',
+          multiSelect: false,
+          options: [{ value: 'United Kingdom' }, { value: 'United States' }],
+        },
+      ],
+    };
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        search={search}
+        sorting={true}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCustomPanel: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+    ];
+
+    const panelProps = useEuiBasicTablePanelProps();
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        childrenBetween={
+          <div {...panelProps} style={{ padding: 12 }}>
+            A custom panel styled with useEuiBasicTablePanelProps
+          </div>
+        }
+        panelled
+        sorting={true}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Sorting: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name', sortable: true },
+      { field: 'lastName', name: 'Last name', sortable: true },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        sorting={{ sort: { field: 'lastName', direction: 'asc' } }}
+        allowNeutralSort={false}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomSortValues: StoryObj<
+  EuiInMemoryTableProps<DocumentationUser>
+> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type Animal = {
+      id: number;
+      animal: string;
+      weight: number;
+    };
+
+    const animals: Animal[] = [
+      { id: 1, animal: 'Cat', weight: 4500 },
+      { id: 2, animal: 'Elephant', weight: 5400000 },
+      { id: 3, animal: 'Rabbit', weight: 2000 },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<Animal>> = [
+      { field: 'animal', name: 'Animal', sortable: true },
+      {
+        name: 'Weight',
+        render: ({ weight }: Animal) => `${weight / 1000}kg`,
+        sortable: ({ weight }: Animal) => weight,
+      },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Animals"
+        items={animals}
+        columns={columns}
+        sorting={true}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Pagination: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [
+      { id: 1, firstName: 'Ada', lastName: 'Lovelace' },
+      { id: 2, firstName: 'Grace', lastName: 'Hopper' },
+      { id: 3, firstName: 'Alan', lastName: 'Turing' },
+      { id: 4, firstName: 'Katherine', lastName: 'Johnson' },
+      { id: 5, firstName: 'Margaret', lastName: 'Hamilton' },
+      { id: 6, firstName: 'Edsger', lastName: 'Dijkstra' },
+    ];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        pagination={{ initialPageSize: 3, pageSizeOptions: [3, 6] }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const EmptyState: StoryObj<EuiInMemoryTableProps<DocumentationUser>> = {
+  render: function Render(_args: EuiInMemoryTableProps<DocumentationUser>) {
+    type User = {
+      id: number;
+      firstName: string;
+      lastName: string;
+    };
+
+    const users: User[] = [];
+
+    const columns: Array<EuiBasicTableColumn<User>> = [
+      { field: 'firstName', name: 'First name' },
+      { field: 'lastName', name: 'Last name' },
+    ];
+
+    return (
+      <EuiInMemoryTable
+        tableCaption="Users"
+        items={users}
+        columns={columns}
+        noItemsMessage="No users yet"
+        childrenBetween="Invite people to see them here."
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

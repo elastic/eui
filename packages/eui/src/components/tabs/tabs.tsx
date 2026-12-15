@@ -30,16 +30,15 @@ export type EuiTabsProps = HTMLAttributes<HTMLDivElement> &
      */
     children?: ReactNode;
     /**
-     * Evenly stretches each tab to fill the
-     * horizontal space
+     * Stretches each tab evenly to fill the available horizontal space.
      */
     expand?: boolean;
     /**
-     * Adds a bottom border to separate it from the content after
+     * Adds a bottom border below the tabs to separate them from the content.
      */
     bottomBorder?: boolean;
     /**
-     * Sizes affect both font size and overall size.
+     * Sets the font size and overall size of all tabs.
      */
     size?: EuiTabsSizes;
   };
@@ -47,7 +46,29 @@ export type EuiTabsProps = HTMLAttributes<HTMLDivElement> &
 export type EuiTabRef = HTMLDivElement;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/tabs/|EuiTabs documentation}
+ * Container for `EuiTab` elements. Sets `role="tablist"` when it has children and moves focus between tabs with the left and right arrow keys.
+ *
+ * @example
+ * ```tsx
+ * const [selectedId, setSelectedId] = useState('cobalt');
+ *
+ * <EuiTabs>
+ *   <EuiTab
+ *     isSelected={selectedId === 'cobalt'}
+ *     onClick={() => setSelectedId('cobalt')}
+ *   >
+ *     Cobalt
+ *   </EuiTab>
+ *   <EuiTab
+ *     isSelected={selectedId === 'dextrose'}
+ *     onClick={() => setSelectedId('dextrose')}
+ *   >
+ *     Dextrose
+ *   </EuiTab>
+ * </EuiTabs>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tabs/|EuiTabs documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tabs.md|EuiTabs documentation as Markdown, for agents}
  */
 export const EuiTabs = forwardRef<EuiTabRef, EuiTabsProps>(
   (

@@ -21,22 +21,43 @@ import { logicalStyles } from '../../global_styling';
 export type EuiAspectRatioProps = HTMLAttributes<HTMLDivElement> &
   CommonProps & {
     /**
-     * Aspect ratio height. For example 9 would be widescreen video.
+     * Height part of the ratio, for example `9` in `16:9` widescreen video.
      */
     height: number;
     /**
-     * Aspect ratio width. For example 16 would be widescreen video.
+     * Width part of the ratio, for example `16` in `16:9` widescreen video.
      */
     width: number;
     /**
-     * The maximum width you want the child to stretch to.
+     * Caps the width of the child, which otherwise fills its container. Accepts a CSS width, or a number in `px`.
      */
     maxWidth?: CSSProperties['width'];
+    /**
+     * A single element that is sized to the ratio. Props, class names and styles are applied to it directly.
+     */
     children: ReactElement<any>;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/aspect-ratio/|EuiAspectRatio documentation}
+ * Keeps its single child at a fixed width-to-height ratio.
+ *
+ * @example
+ * ```tsx
+ * <EuiAspectRatio height={9} maxWidth="100%" width={16}>
+ *   <div
+ *     style={{
+ *       backgroundColor: 'gray',
+ *       display: 'flex',
+ *       alignItems: 'center',
+ *       justifyContent: 'center',
+ *     }}
+ *   >
+ *     Resize the demo window
+ *   </div>
+ * </EuiAspectRatio>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/aspect-ratio/|EuiAspectRatio documentation}
+ * @see {@link https://eui.elastic.co/docs/components/aspect-ratio.md|EuiAspectRatio documentation as Markdown, for agents}
  */
 export const EuiAspectRatio: FunctionComponent<EuiAspectRatioProps> = ({
   children,

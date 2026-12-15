@@ -38,22 +38,15 @@ export type EuiButtonSize = (typeof SIZES)[number];
 interface BaseProps extends EuiDisabledProps {
   children?: ReactNode;
   /**
-   * Make button a solid color for prominence
+   * Fills the button with a solid color for more prominence.
    */
   fill?: boolean;
   /**
-   * Any of the named color palette options.
-   *
-   * Do not use the following colors for standalone buttons directly,
-   * they exist to serve other components:
-   *  - accent
-   *  - warning
-   *  - neutral
-   *  - risk
+   * Color of the button, from the named color palette. Avoid `accent`, `warning`, `neutral` and `risk` on standalone buttons, as they exist to serve other components.
    */
   color?: EuiButtonColor;
   /**
-   * Use size `s` or `xs` in confined spaces
+   * Size of the button. Use `s` or `xs` in confined spaces. At `xs` the icon is always size `s`.
    */
   size?: EuiButtonSize;
 }
@@ -66,6 +59,9 @@ export interface EuiButtonProps
 export type EuiButtonPropsForAnchor = PropsForAnchor<
   EuiButtonProps,
   {
+    /**
+     * Ref to the rendered anchor element.
+     */
     buttonRef?: Ref<HTMLAnchorElement>;
   }
 >;
@@ -75,6 +71,9 @@ export type EuiButtonPropsForButton = EuiButtonDisplayCommonProps &
   PropsForButton<
     EuiButtonProps,
     {
+      /**
+       * Ref to the rendered button element.
+       */
       buttonRef?: Ref<HTMLButtonElement>;
     }
   >;
@@ -87,7 +86,13 @@ export type Props = ExclusiveUnion<
 /**
  * EuiButton is largely responsible for providing relevant props
  * and the logic for element-specific attributes
- * @see {@link https://eui.elastic.co/docs/components/navigation/buttons/button/|EuiButton documentation}
+ *
+ * @example
+ * ```tsx
+ * <EuiButton>Button</EuiButton>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/button/|EuiButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/button.md|EuiButton documentation as Markdown, for agents}
  */
 export const EuiButton: FunctionComponent<Props> = ({
   className,

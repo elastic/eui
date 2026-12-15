@@ -13,13 +13,22 @@ import { CommonProps } from '../common';
 import { euiGlobalToastListItemStyles } from './global_toast_list.styles';
 
 export interface EuiGlobalToastListItemProps extends CommonProps {
+  /**
+   * Fades the item out. Set while the toast is being removed.
+   */
   isDismissed?: boolean;
   /**
-   * ReactElement to render as this component's content
+   * The element to wrap. It receives the item class name and styles. Renders nothing when omitted.
    */
   children?: ReactElement;
 }
 
+/**
+ * Applies the item styles and fade-out to a single child inside `EuiGlobalToastList`.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/global-toast-list/|EuiGlobalToastListItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/global-toast-list.md|EuiGlobalToastListItem documentation as Markdown, for agents}
+ */
 export const EuiGlobalToastListItem: FunctionComponent<
   EuiGlobalToastListItemProps
 > = ({ children, className, isDismissed }) => {

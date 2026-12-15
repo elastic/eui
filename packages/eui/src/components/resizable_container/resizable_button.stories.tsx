@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiPanel } from '../panel';
@@ -69,4 +69,55 @@ export const HighContrast: Story = {
       </EuiPanel>
     </div>
   ),
+};
+
+export const CustomResizeLogic: Story = {
+  render: function Render(_args: EuiResizableButtonProps) {
+    const MIN_WIDTH = 100;
+    const KEYBOARD_STEP = 10;
+    const [width, setWidth] = useState(250);
+
+    const onMouseDown = (event: React.MouseEvent) => {
+      const startX = event.pageX;
+      const startWidth = width;
+      const onMouseMove = (moveEvent: MouseEvent) =>
+        setWidth(Math.max(startWidth + moveEvent.pageX - startX, MIN_WIDTH));
+      const onMouseUp = () => {
+        window.removeEventListener('mousemove', onMouseMove);
+        window.removeEventListener('mouseup', onMouseUp);
+      };
+      window.addEventListener('mousemove', onMouseMove);
+      window.addEventListener('mouseup', onMouseUp);
+    };
+
+    const onKeyDown = (event: React.KeyboardEvent) => {
+      if (event.key === 'ArrowRight') {
+        event.preventDefault();
+        setWidth((prev) => prev + KEYBOARD_STEP);
+      } else if (event.key === 'ArrowLeft') {
+        event.preventDefault();
+        setWidth((prev) => Math.max(prev - KEYBOARD_STEP, MIN_WIDTH));
+      }
+    };
+
+    return (
+      <EuiPanel
+        paddingSize="s"
+        style={{
+          display: 'flex',
+          justifyContent: 'flex-end',
+          blockSize: 150,
+          inlineSize: width,
+          maxInlineSize: '100%',
+        }}
+      >
+        <EuiResizableButton
+          isHorizontal
+          onMouseDown={onMouseDown}
+          onKeyDown={onKeyDown}
+        />
+      </EuiPanel>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

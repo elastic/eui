@@ -6,7 +6,8 @@
     "clear": "rimraf dist/ lib/",
     "generate": "ts-node src/main.ts",
     "build": "tsc && yarn generate && yarn typedoc",
-    "typedoc": "typedoc"
+    "typedoc": "typedoc",
+    "test": "node --require ts-node/register --test \"src/**/*.test.ts\""
   },
   "repository": {
     "type": "git",
@@ -17,13 +18,12 @@
   "dependencies": {
     "@elastic/eui": "workspace:^",
     "glob": "^14.0.6",
-    "react-docgen-typescript": "^2.2.2",
     "ts-node": "^10.9.2",
+    "typedoc": "^0.28.3",
     "typescript": "^5.8.3"
   },
   "devDependencies": {
-    "rimraf": "^6.0.1",
-    "typedoc": "^0.28.3"
+    "rimraf": "^6.0.1"
   },
   "files": [
     "dist",

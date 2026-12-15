@@ -29,11 +29,20 @@ export const RESIZE = ['vertical', 'horizontal', 'both', 'none'] as const;
 
 export type EuiTextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
   CommonProps & {
+    /**
+     * Icon shown inside the textarea. Pass an icon type, or an object with `type` and an optional `side` (`left` or `right`).
+     */
     icon?: EuiFormControlLayoutIconsProps['icon'];
+    /**
+     * Shows a loading spinner inside the textarea.
+     */
     isLoading?: boolean;
+    /**
+     * Marks the textarea as invalid: sets `aria-invalid` and shows a warning icon.
+     */
     isInvalid?: boolean;
     /**
-     * Shows a button that allows users to quickly clear the textarea
+     * Shows a button that empties the textarea, fires `onChange` and moves focus back to it.
      */
     isClearable?: boolean;
     /**
@@ -42,17 +51,36 @@ export type EuiTextAreaProps = TextareaHTMLAttributes<HTMLTextAreaElement> &
      * @default false
      */
     fullWidth?: boolean;
+    /**
+     * Uses smaller padding and, unless `rows` is set, 3 visible rows instead of 6.
+     */
     compressed?: boolean;
 
     /**
-     * Which direction, if at all, should the textarea resize
+     * Direction in which users can drag to resize the textarea. `none` disables resizing.
      * @default vertical
      */
     resize?: (typeof RESIZE)[number];
 
+    /**
+     * Ref to the `<textarea>` element.
+     */
     inputRef?: Ref<HTMLTextAreaElement>;
   };
 
+/**
+ * Multi-line text input for form fields.
+ *
+ * @example
+ * ```tsx
+ * <EuiTextArea
+ *   aria-label="Use aria labels when no actual label is in use"
+ *   placeholder="Placeholder text"
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/text-area/|EuiTextArea documentation}
+ * @see {@link https://eui.elastic.co/docs/components/text-area.md|EuiTextArea documentation as Markdown, for agents}
+ */
 export const EuiTextArea: FunctionComponent<EuiTextAreaProps> = (props) => {
   const { defaultFullWidth } = useFormContext();
   const {

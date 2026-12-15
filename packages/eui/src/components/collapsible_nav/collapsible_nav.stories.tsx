@@ -29,6 +29,7 @@ import {
   EuiPinnableListGroupItemProps,
   EuiListGroup,
   EuiPinnableListGroup,
+  EuiListGroupProps,
 } from '../list_group';
 import { EuiText } from '../text';
 import { disableStorybookControls } from '../../../.storybook/utils';
@@ -36,6 +37,8 @@ import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { logicalCSSWithFallback } from '../../global_styling/functions';
 import { useGeneratedHtmlId } from '../../services';
 import { EuiCode } from '../code';
+import { EuiSpacer } from '../spacer';
+import { EuiToolTip } from '../tool_tip';
 
 const meta: Meta<EuiCollapsibleNavProps> = {
   title: 'Navigation/EuiCollapsibleNav/EuiCollapsibleNav',
@@ -425,4 +428,191 @@ export const FullHeaderPattern: Story = {
     vrt: { selector: VRT_SELECTORS.portal },
   },
   render: ({ ...args }) => <FullHeaderPatternExample {...args} />,
+};
+
+export const Basic: Story = {
+  render: (_args: EuiCollapsibleNavProps) => (
+    <StatefulCollapsibleNav>
+      <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+        <EuiText size="s">
+          <p>Nav content</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+    </StatefulCollapsibleNav>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+
+<EuiCollapsibleNav
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  button={
+    <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+  }
+>
+  <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+    <EuiText size="s">
+      <p>Nav content</p>
+    </EuiText>
+  </EuiCollapsibleNavGroup>
+</EuiCollapsibleNav>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
+export const CollapsibleGroups: Story = {
+  render: function Render() {
+    return (
+      <>
+        <EuiCollapsibleNavGroup
+          title="Nav group"
+          iconType="logoElastic"
+          isCollapsible
+          initialIsOpen
+          background="light"
+        >
+          <EuiText size="s">
+            <p>This group starts open.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          title="Nav group"
+          iconType="logoGCPMono"
+          isCollapsible
+          initialIsOpen={false}
+          background="dark"
+        >
+          <EuiText size="s">
+            <p>This group starts closed.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const GroupContent: Story = {
+  render: function Render() {
+    const deployments: EuiListGroupProps['listItems'] = [
+      { label: 'combining-binaries', iconType: 'logoAzureMono' },
+      { label: 'stack-monitoring', iconType: 'logoAWSMono' },
+    ];
+    const links: EuiPinnableListGroupItemProps[] = [
+      { label: 'Discover' },
+      { label: 'Dashboards', pinned: true },
+      { label: 'Maps' },
+    ];
+    const hideLabel = 'Hide and never show again';
+
+    return (
+      <>
+        <EuiCollapsibleNavGroup
+          background="dark"
+          iconSize="xl"
+          iconType="logoGCPMono"
+          initialIsOpen={false}
+          isCollapsible
+          title="personal-databoard"
+        >
+          <EuiListGroup listItems={deployments} maxWidth={false} />
+          <EuiSpacer size="s" />
+          <EuiButton fullWidth>Manage deployments</EuiButton>
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          iconType="logoKibana"
+          initialIsOpen
+          isCollapsible
+          title="Kibana"
+        >
+          <EuiPinnableListGroup
+            aria-label="Kibana"
+            color="subdued"
+            listItems={links}
+            maxWidth="none"
+            onPinClick={() => {}}
+          />
+        </EuiCollapsibleNavGroup>
+        <EuiCollapsibleNavGroup
+          arrowDisplay="none"
+          background="light"
+          extraAction={
+            <EuiToolTip content={hideLabel} disableScreenReaderOutput>
+              <EuiButtonIcon aria-label={hideLabel} iconType="cross" />
+            </EuiToolTip>
+          }
+          iconType="logoSecurity"
+          initialIsOpen
+          isCollapsible
+          title="Elastic Security"
+        >
+          <EuiText size="s" color="subdued">
+            <p>Threat prevention, detection and response.</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Docked: Story = {
+  args: { isDocked: true, showButtonIfDocked: false },
+  argTypes: {
+    isDocked: { control: 'boolean' },
+    showButtonIfDocked: { control: 'boolean' },
+  },
+  render: function Render({
+    isDocked,
+    showButtonIfDocked,
+  }: EuiCollapsibleNavProps) {
+    const [isOpen, setIsOpen] = useState(true);
+
+    return (
+      <EuiCollapsibleNav
+        button={
+          <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+        }
+        isDocked={isDocked}
+        isOpen={isOpen}
+        onClose={() => setIsOpen(false)}
+        showButtonIfDocked={showButtonIfDocked}
+      >
+        <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+          <EuiText size="s">
+            <p>Nav content</p>
+          </EuiText>
+        </EuiCollapsibleNavGroup>
+      </EuiCollapsibleNav>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const GroupHeadings: Story = {
+  render: (_args: EuiCollapsibleNavProps) => (
+    <>
+      <EuiCollapsibleNavGroup
+        iconType="logoKibana"
+        title="Kibana"
+        titleSize="s"
+      >
+        <EuiText size="s">
+          <p>A group with a title and an icon.</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+      <EuiCollapsibleNavGroup
+        background="dark"
+        iconType="logoSecurity"
+        title="Elastic Security"
+      >
+        <EuiText size="s">
+          <p>A group with a dark background.</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+    </>
+  ),
+  parameters: { vrt: { skip: true } },
 };

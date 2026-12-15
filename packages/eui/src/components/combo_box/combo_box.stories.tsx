@@ -6,7 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React, { ReactElement, useCallback, useEffect, useState } from 'react';
+import React, {
+  ReactElement,
+  useCallback,
+  useEffect,
+  useState,
+  useRef,
+} from 'react';
 import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, waitFor, expect } from 'storybook/test';
@@ -20,11 +26,16 @@ import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiCode } from '../code';
 import { EuiCopy } from '../copy';
 import { EuiFlexItem } from '../flex';
+import { EuiButton } from '../button';
 import { EuiFormAppend, EuiFormRow, EuiRange } from '../form';
 import { EuiLink } from '../link';
+import { EuiPopover } from '../popover';
+import { EuiText } from '../text';
+import { useGeneratedHtmlId } from '../../services';
 
 import { EuiComboBoxOptionMatcher, EuiComboBoxOptionOption } from './types';
 import { EuiComboBox, EuiComboBoxProps } from './combo_box';
+import { EuiIcon } from '../icon';
 
 const options = [
   { label: 'Item 1' },
@@ -730,4 +741,739 @@ const StoryCustomMatcher = ({
       />
     </>
   );
+};
+
+export const Basic: Story = {
+  args: {
+    compressed: false,
+    fullWidth: false,
+    isClearable: true,
+    isInvalid: false,
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isClearable,
+    isInvalid,
+  }: EuiComboBoxProps<{}>) {
+    const options = [
+      { label: 'Apple' },
+      { label: 'Banana' },
+      { label: 'Cherry' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose fruits"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isClearable={isClearable}
+        isInvalid={isInvalid}
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomValues: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      { label: 'Kibana' },
+      { label: 'Elasticsearch' },
+      { label: 'Logstash' },
+    ];
+
+    const onCreateOption = (searchValue: string) => {
+      setSelectedOptions([...selectedOptions, { label: searchValue }]);
+    };
+
+    return (
+      <EuiFormRow
+        label="Tags"
+        helpText="Type a value and press Enter to add it."
+      >
+        <EuiComboBox
+          placeholder="Choose or add tags"
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          onCreateOption={onCreateOption}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Async: Story = {
+  render: function Render() {
+    const allOptions = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+      { label: 'Hyperion' },
+    ];
+    const [options, setOptions] = useState<EuiComboBoxOptionOption[]>([]);
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+    const onSearchChange = (searchValue: string) => {
+      clearTimeout(timeoutRef.current);
+      setIsLoading(true);
+      timeoutRef.current = setTimeout(() => {
+        // Simulates a server request
+        setIsLoading(false);
+        setOptions(
+          allOptions.filter((option) =>
+            option.label.toLowerCase().includes(searchValue.toLowerCase())
+          )
+        );
+      }, 800);
+    };
+
+    return (
+      <EuiComboBox
+        aria-label="Search moons"
+        placeholder="Search moons"
+        async
+        options={options}
+        selectedOptions={selectedOptions}
+        isLoading={isLoading}
+        onChange={setSelectedOptions}
+        onSearchChange={onSearchChange}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionGroups: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      {
+        label: 'Colors',
+        options: [
+          { label: 'Red' },
+          { label: 'Blue' },
+          { label: 'Yellow' },
+          { label: 'Green' },
+        ],
+      },
+      {
+        label: 'Sounds',
+        options: [
+          { label: 'Pop' },
+          { label: 'Hiss' },
+          { label: 'Screech' },
+          { label: 'Ding' },
+        ],
+      },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Combo box with groups"
+        placeholder="These options are grouped"
+        options={options}
+        selectedOptions={selectedOptions}
+        onChange={setSelectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SingleSelection: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([{ label: 'Titan' }]);
+    const options = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Choose a moon"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+        singleSelection={{ asPlainText: true }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomOptionContent: Story = {
+  render: function Render() {
+    const options = [
+      {
+        label: 'Titan',
+        prepend: <EuiIcon size="s" type="bell" aria-hidden={true} />,
+        toolTipContent: 'The largest moon of Saturn',
+      },
+      {
+        label: 'Enceladus',
+        append: <EuiIcon size="s" type="bolt" aria-hidden={true} />,
+        color: '#6092C0',
+      },
+      { label: 'Mimas', color: 'accent' },
+      { label: 'Dione is disabled', disabled: true },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([options[0], options[1]]);
+
+    return (
+      <EuiComboBox
+        aria-label="Moons with extra content"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MultipleSelection: Story = {
+  args: { selectionDisplay: 'collapse' },
+  render: function Render({ selectionDisplay }: EuiComboBoxProps<{}>) {
+    const options = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >(options.slice(0, 5));
+
+    return (
+      <EuiComboBox
+        aria-label="Choose moons"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+        selectionDisplay={selectionDisplay}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  argTypes: { isDisabled: { control: 'boolean' } },
+  render: function Render({ isDisabled }: EuiComboBoxProps<{}>) {
+    const options = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas', disabled: true },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([options[0]]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose a moon"
+        isDisabled={isDisabled}
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SingleSelectionWithCustomOptions: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [{ label: 'Titan' }, { label: 'Enceladus' }];
+
+    const onCreateOption = (searchValue: string) => {
+      setSelectedOptions([{ label: searchValue }]);
+    };
+
+    return (
+      <EuiComboBox
+        aria-label="Choose or add a moon"
+        onChange={setSelectedOptions}
+        onCreateOption={onCreateOption}
+        options={options}
+        selectedOptions={selectedOptions}
+        singleSelection={{ asPlainText: true }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomOptionsOnly: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const [isInvalid, setIsInvalid] = useState(false);
+
+    const onCreateOption = (searchValue: string) => {
+      // Only allow letters
+      if (!/^[a-zA-Z]+$/.test(searchValue)) {
+        return false;
+      }
+      setSelectedOptions([...selectedOptions, { label: searchValue }]);
+    };
+
+    const onSearchChange = (searchValue: string) => {
+      setIsInvalid(searchValue !== '' && !/^[a-zA-Z]+$/.test(searchValue));
+    };
+
+    return (
+      <EuiFormRow
+        label="Tags"
+        helpText="Letters only. Press Enter to add a tag."
+        isInvalid={isInvalid}
+        error={isInvalid ? 'Only letters are allowed.' : undefined}
+      >
+        <EuiComboBox
+          noSuggestions
+          isInvalid={isInvalid}
+          onChange={setSelectedOptions}
+          onCreateOption={onCreateOption}
+          onSearchChange={onSearchChange}
+          placeholder="Add tags"
+          selectedOptions={selectedOptions}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Delimiter: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    const onCreateOption = (searchValue: string) => {
+      setSelectedOptions([...selectedOptions, { label: searchValue }]);
+    };
+
+    return (
+      <EuiFormRow
+        label="Tags"
+        helpText="Paste a comma-separated list, such as: alpha, beta, gamma."
+      >
+        <EuiComboBox
+          delimiter=","
+          noSuggestions
+          onChange={setSelectedOptions}
+          onCreateOption={onCreateOption}
+          placeholder="Add tags"
+          selectedOptions={selectedOptions}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: function Render() {
+    const moons = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([moons[0]]);
+
+    return (
+      <EuiComboBox
+        append={<EuiButton size="s">Apply</EuiButton>}
+        aria-label="Choose moons"
+        onChange={setSelectedOptions}
+        options={moons}
+        prepend="Moons"
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomRenderOption: Story = {
+  render: function Render() {
+    const options = [
+      { label: 'Titan', value: { size: '5,150 km' } },
+      { label: 'Enceladus', value: { size: '504 km' } },
+      { label: 'Mimas', value: { size: '396 km' } },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      Array<EuiComboBoxOptionOption<{ size: string }>>
+    >([]);
+
+    return (
+      <EuiComboBox<{ size: string }>
+        aria-label="Choose a moon"
+        onChange={setSelectedOptions}
+        options={options}
+        renderOption={(option) => (
+          <>
+            {option.label} ({option.value?.size})
+          </>
+        )}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const PillColors: Story = {
+  render: function Render() {
+    const options = [
+      { label: 'Titan', color: '#6092C0' },
+      { label: 'Enceladus', color: 'accent' },
+      { label: 'Mimas', color: 'success' },
+      { label: 'Dione', color: 'warning' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >(options.slice(0, 3));
+
+    return (
+      <EuiComboBox
+        aria-label="Choose moons"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Tooltips: Story = {
+  render: function Render() {
+    const options = [
+      { label: 'Titan', toolTipContent: 'The largest moon of Saturn' },
+      {
+        label: 'Enceladus',
+        toolTipContent: 'Has geysers of water ice',
+        toolTipProps: { position: 'right' as const },
+      },
+      { label: 'Mimas' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose a moon"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Truncation: Story = {
+  render: function Render() {
+    const options = [
+      {
+        label:
+          'A very long option label that does not fit in the list and is cut off',
+      },
+      {
+        label:
+          'Another very long option label that is truncated from the middle',
+        truncationProps: { truncation: 'middle' as const },
+      },
+      { label: 'Short option' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose an option"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+        truncationProps={{ truncation: 'end' }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MultipleLines: Story = {
+  render: function Render() {
+    const options = [
+      {
+        label:
+          'A very long option label that wraps onto several lines instead of being truncated when the row height is auto',
+      },
+      { label: 'Short option' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose an option"
+        onChange={setSelectedOptions}
+        options={options}
+        rowHeight="auto"
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Virtualized: Story = {
+  render: function Render() {
+    const options = Array.from({ length: 5000 }, (_, i) => ({
+      label: `Option ${i + 1}`,
+    }));
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose from 5000 options"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InsidePopover: Story = {
+  render: function Render() {
+    const moons = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+    ];
+    const [isOpen, setIsOpen] = useState(true);
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiPopover
+        aria-label="Moons"
+        button={
+          <EuiButton onClick={() => setIsOpen(!isOpen)}>Choose moons</EuiButton>
+        }
+        closePopover={() => setIsOpen(false)}
+        isOpen={isOpen}
+      >
+        <div style={{ width: 300 }}>
+          <EuiComboBox
+            aria-label="Choose moons"
+            onChange={setSelectedOptions}
+            options={moons}
+            selectedOptions={selectedOptions}
+          />
+        </div>
+      </EuiPopover>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CaseSensitive: Story = {
+  args: { isCaseSensitive: true },
+  argTypes: { isCaseSensitive: { control: 'boolean' } },
+  render: function Render({ isCaseSensitive }: EuiComboBoxProps<{}>) {
+    const options = [{ label: 'Titan' }, { label: 'titanium' }];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Type t or T to see the difference"
+        isCaseSensitive={isCaseSensitive}
+        onChange={setSelectedOptions}
+        options={options}
+        placeholder="Type t or T"
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SortMatches: Story = {
+  render: function Render() {
+    const options = [
+      { label: 'Unsatisfied' },
+      { label: 'Satellite' },
+      { label: 'Saturn' },
+      { label: 'Titan' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Type sat to see the order"
+        onChange={setSelectedOptions}
+        options={options}
+        placeholder="Type sat"
+        selectedOptions={selectedOptions}
+        sortMatchesBy="startsWith"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomOptionMatcher: Story = {
+  render: function Render() {
+    const moons = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Type an exact option label"
+        onChange={setSelectedOptions}
+        optionMatcher={({ option, searchValue }) =>
+          option.label === searchValue
+        }
+        options={moons}
+        placeholder="Type an exact label, such as Titan"
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DuplicateLabels: Story = {
+  render: function Render() {
+    const options = [
+      { label: 'Titan', key: 'titan1' },
+      { label: 'Titan', key: 'titan2' },
+      { label: 'Mimas', key: 'mimas' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([options[0], options[1]]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose moons"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelledByHeading: Story = {
+  render: function Render() {
+    const moons = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+    ];
+    const headingId = useGeneratedHtmlId({ prefix: 'moons-heading' });
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiText>
+        <h4 id={headingId}>Choose your moons</h4>
+        <EuiComboBox
+          aria-labelledby={headingId}
+          onChange={setSelectedOptions}
+          options={moons}
+          selectedOptions={selectedOptions}
+        />
+      </EuiText>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

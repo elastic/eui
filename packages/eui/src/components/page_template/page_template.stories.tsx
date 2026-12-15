@@ -187,3 +187,68 @@ export const DarkMode: Story = {
   tags: ['vrt-only'],
   globals: { colorMode: 'dark' },
 };
+
+export const Sidebar: Story = {
+  render: (_args: EuiPageTemplateProps) => (
+    <EuiPageTemplate>
+      <EuiPageTemplate.Sidebar>Sidebar content</EuiPageTemplate.Sidebar>
+      <EuiPageTemplate.Header pageTitle="Page title" />
+      <EuiPageTemplate.Section grow>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+      <EuiPageTemplate.BottomBar>Bottom bar content</EuiPageTemplate.BottomBar>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const EmptyPrompt: Story = {
+  render: (_args: EuiPageTemplateProps) => (
+    <EuiPageTemplate>
+      <EuiPageTemplate.EmptyPrompt
+        title={<h2>No data yet</h2>}
+        body={<p>Add data to see it here.</p>}
+        actions={<EuiButton>Add data</EuiButton>}
+      />
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Basic: Story = {
+  args: { restrictWidth: true },
+  argTypes: {
+    restrictWidth: { control: 'select', options: [true, false, 900, '75%'] },
+  },
+  render: ({ restrictWidth }: EuiPageTemplateProps) => (
+    <EuiPageTemplate restrictWidth={restrictWidth}>
+      <EuiPageTemplate.Header
+        pageTitle="Page title"
+        description="Header description."
+      />
+      <EuiPageTemplate.Section>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const BottomBorder: Story = {
+  args: { bottomBorder: 'extended' },
+  argTypes: {
+    bottomBorder: { control: 'select', options: [true, false, 'extended'] },
+  },
+  render: ({ bottomBorder }: EuiPageTemplateProps) => (
+    <EuiPageTemplate bottomBorder={bottomBorder}>
+      <EuiPageTemplate.Header
+        pageTitle="Page title"
+        description="Header description."
+      />
+      <EuiPageTemplate.Section>
+        <EuiText>Page content</EuiText>
+      </EuiPageTemplate.Section>
+    </EuiPageTemplate>
+  ),
+  parameters: { vrt: { skip: true } },
+};

@@ -72,8 +72,8 @@ export const getColorMode = (
 /**
  * Returns a value at a given path on an object.
  * If `colorMode` is provided, will scope the value to the appropriate color mode key (LIGHT\DARK)
- * @param {object} model - Object
- * @param {string} _path - Dot-notated string to a path on the object
+ * @param model - Object
+ * @param _path - Dot-notated string to a path on the object
  * @param {string} colorMode - `light` or `dark`
  */
 export const getOn = (
@@ -116,7 +116,7 @@ export const getOn = (
  * Sets a value at a given path on an object.
  * @param {object} model - Object
  * @param {string} _path - Dot-notated string to a path on the object
- * @param {any} string -  The value to set
+ * @param value - The value to set
  */
 export const setOn = (
   model: { [key: string]: any },
@@ -190,9 +190,9 @@ export class Computed<T> {
 
 /**
  * Returns a Class (`Computed`) that stores the arbitrary computer method
- * and references to its optional dependecies.
- * @param {function} computer - Arbitrary method to be called at compute time.
- * @param {string | array} dependencies - Values that will be provided to `computer` at compute time.
+ * and references to its optional dependencies.
+ * Pass an array of dependency paths as the second argument to have their values provided to `computer` at compute time.
+ * @param computer - Arbitrary method to be called at compute time.
  */
 export function computed<T>(computer: (value: EuiThemeComputed) => T): T;
 export function computed<T>(

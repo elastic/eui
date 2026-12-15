@@ -10,8 +10,17 @@
  * @internal
  */
 export interface EuiTableSharedWidthProps {
+  /**
+   * Sets the cell width. Numbers are in `px`. Takes precedence over `style.width`, and setting both logs a warning in development.
+   */
   width?: string | number;
+  /**
+   * Sets the minimum cell width. Numbers are in `px`. Takes precedence over `style.minWidth`.
+   */
   minWidth?: string | number;
+  /**
+   * Sets the maximum cell width. Numbers are in `px`. Takes precedence over `style.maxWidth`.
+   */
   maxWidth?: string | number;
 }
 

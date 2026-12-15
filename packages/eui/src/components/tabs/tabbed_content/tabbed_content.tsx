@@ -48,11 +48,17 @@ export type EuiTabbedContentProps = CommonProps &
      * control selection state internally
      */
     initialSelectedTab?: EuiTabbedContentTab;
+    /**
+     * Called with the tab object when the user clicks a tab. Also called when `selectedTab` controls the selection, so update it from here.
+     */
     onTabClick?: (selectedTab: EuiTabbedContentTab) => void;
     /**
      * Use this prop if you want to control selection state within the owner component
      */
     selectedTab?: EuiTabbedContentTab;
+    /**
+     * Sets the font size and overall size of all tabs.
+     */
     size?: EuiTabsSizes;
     /**
      * Each tab needs id and content properties, so we can associate it with its panel for accessibility.
@@ -61,6 +67,29 @@ export type EuiTabbedContentProps = CommonProps &
     tabs: EuiTabbedContentTab[];
   };
 
+/**
+ * Tabs with a content panel that shows the content of the selected tab.
+ *
+ * @example
+ * ```tsx
+ * <EuiTabbedContent
+ *   tabs={[
+ *     {
+ *       id: 'cobalt',
+ *       name: 'Cobalt',
+ *       content: <EuiText>Cobalt content</EuiText>,
+ *     },
+ *     {
+ *       id: 'dextrose',
+ *       name: 'Dextrose',
+ *       content: <EuiText>Dextrose content</EuiText>,
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tabbed-content/|EuiTabbedContent documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tabbed-content.md|EuiTabbedContent documentation as Markdown, for agents}
+ */
 export const EuiTabbedContent: FunctionComponent<EuiTabbedContentProps> = ({
   autoFocus = 'initial',
   className,

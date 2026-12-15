@@ -17,6 +17,43 @@ export type EuiModalHeaderProps = FunctionComponent<
   HTMLAttributes<HTMLDivElement> & CommonProps
 >;
 
+/**
+ * Top section of a modal that holds its title.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+ *   {isOpen && (
+ *     <EuiModal
+ *       aria-labelledby="modalTitleId"
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiModalHeader>
+ *         <EuiModalHeaderTitle id="modalTitleId">
+ *           Save dashboard
+ *         </EuiModalHeaderTitle>
+ *       </EuiModalHeader>
+ *       <EuiModalBody>
+ *         Name your dashboard so you can find it later.
+ *       </EuiModalBody>
+ *       <EuiModalFooter>
+ *         <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+ *           Cancel
+ *         </EuiButtonEmpty>
+ *         <EuiButton fill onClick={() => setIsOpen(false)}>
+ *           Save
+ *         </EuiButton>
+ *       </EuiModalFooter>
+ *     </EuiModal>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/modal/|EuiModalHeader documentation}
+ * @see {@link https://eui.elastic.co/docs/components/modal.md|EuiModalHeader documentation as Markdown, for agents}
+ */
 export const EuiModalHeader: EuiModalHeaderProps = ({
   className,
   children,

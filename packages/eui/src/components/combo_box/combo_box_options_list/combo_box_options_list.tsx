@@ -73,6 +73,9 @@ export type EuiComboBoxOptionsListProps<T> = CommonProps & {
   setListOptionRefs: (ref: HTMLLIElement | null, index: number) => void;
   matchingOptions: Array<EuiComboBoxOptionOption<T>>;
   onCloseList: (event: Event) => void;
+  /**
+   * Called when the user adds text that isn't an existing option (on Enter or when leaving the input), with the text and all options. With `delimiter`, it's called once per value. Return `false` to reject the value. Needed to allow custom options.
+   */
   onCreateOption?: (
     searchValue: string,
     options: Array<EuiComboBoxOptionOption<T>>
@@ -84,6 +87,9 @@ export type EuiComboBoxOptionsListProps<T> = CommonProps & {
    * Array of EuiComboBoxOptionOption objects. See {@link EuiComboBoxOptionOption}
    */
   options: Array<EuiComboBoxOptionOption<T>>;
+  /**
+   * Renders the content of an option. Receives the option, the current search value and a class name to add to the rendered content, and returns a `ReactNode`.
+   */
   renderOption?: (
     option: EuiComboBoxOptionOption<T>,
     searchValue: string,
@@ -93,10 +99,16 @@ export type EuiComboBoxOptionsListProps<T> = CommonProps & {
   rowHeight: number | 'auto';
   scrollToIndex?: number;
   searchValue: string;
+  /**
+   * The currently selected options. Update them from `onChange` and `onCreateOption`. They are hidden from the list unless `singleSelection` is set.
+   */
   selectedOptions: Array<EuiComboBoxOptionOption<T>>;
   singleSelection?: boolean | EuiComboBoxSingleSelectionShape;
   delimiter?: string;
   truncationProps?: _EuiComboBoxProps<T>['truncationProps'];
+  /**
+   * Shows a return key badge on the option that has keyboard focus, hinting that Enter selects it.
+   */
   onFocusBadge?: boolean;
 };
 

@@ -18,6 +18,18 @@ export type EuiTextAlignProps = SharedTextProps &
   CloneElement &
   EuiTextAlignment;
 
+/**
+ * Aligns its content horizontally to the left, right or center.
+ *
+ * @example
+ * ```tsx
+ * <EuiTextAlign textAlign="center">
+ *   <p>Aligned paragraph.</p>
+ * </EuiTextAlign>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/text-align/|EuiTextAlign documentation}
+ * @see {@link https://eui.elastic.co/docs/components/text-align.md|EuiTextAlign documentation as Markdown, for agents}
+ */
 export const EuiTextAlign: FunctionComponent<EuiTextAlignProps> = ({
   children,
   component: Component = 'div',

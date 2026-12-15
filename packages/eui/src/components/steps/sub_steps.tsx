@@ -16,6 +16,41 @@ export type EuiSubStepsProps = FunctionComponent<
   HTMLAttributes<HTMLDivElement> & CommonProps
 >;
 
+/**
+ * A shaded container for sub-steps inside an `EuiStep`. Ordered lists in it use lowercase letters.
+ *
+ * @example
+ * ```tsx
+ * const steps = [
+ *   {
+ *     title: 'Install the package',
+ *     children: (
+ *       <EuiText>
+ *         <p>Complete these steps in order.</p>
+ *         <EuiSubSteps>
+ *           <ol>
+ *             <li>Open a terminal.</li>
+ *             <li>Run the install command.</li>
+ *           </ol>
+ *         </EuiSubSteps>
+ *       </EuiText>
+ *     ),
+ *   },
+ *   {
+ *     title: 'Start the server',
+ *     children: (
+ *       <EuiText>
+ *         <p>Run the start command.</p>
+ *       </EuiText>
+ *     ),
+ *   },
+ * ];
+ *
+ * <EuiSteps steps={steps} />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/steps/|EuiSubSteps documentation}
+ * @see {@link https://eui.elastic.co/docs/components/steps.md|EuiSubSteps documentation as Markdown, for agents}
+ */
 export const EuiSubSteps: EuiSubStepsProps = ({
   children,
   className,

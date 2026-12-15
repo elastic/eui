@@ -22,7 +22,13 @@ import { euiFieldTextStyles } from './field_text.styles';
 
 export type EuiFieldTextProps = InputHTMLAttributes<HTMLInputElement> &
   CommonProps & {
+    /**
+     * Shows an icon inside the input. Pass an icon type, or an object with `type` plus options such as `side` and `color`. Ignored when `controlOnly` is set.
+     */
     icon?: EuiFormControlLayoutProps['icon'];
+    /**
+     * Shows the invalid styling and sets `aria-invalid` on the input.
+     */
     isInvalid?: boolean;
     /**
      * Expand to fill 100% of the parent.
@@ -30,6 +36,9 @@ export type EuiFieldTextProps = InputHTMLAttributes<HTMLInputElement> &
      * @default false
      */
     fullWidth?: boolean;
+    /**
+     * Shows a loading spinner inside the input.
+     */
     isLoading?: boolean;
     /**
      * Prevents user from changing input.
@@ -37,6 +46,9 @@ export type EuiFieldTextProps = InputHTMLAttributes<HTMLInputElement> &
      * Defaults to the value of `disabled` unless explicity defined otherwise.
      */
     readOnly?: boolean;
+    /**
+     * Ref to the underlying `input` element.
+     */
     inputRef?: Ref<HTMLInputElement>;
 
     /**
@@ -64,7 +76,14 @@ export type EuiFieldTextProps = InputHTMLAttributes<HTMLInputElement> &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/text/|EuiFieldText documentation}
+ * A single-line text input with optional icon, loading state, prepend and append.
+ *
+ * @example
+ * ```tsx
+ * <EuiFieldText />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/field-text/|EuiFieldText documentation}
+ * @see {@link https://eui.elastic.co/docs/components/field-text.md|EuiFieldText documentation as Markdown, for agents}
  */
 export const EuiFieldText: FunctionComponent<EuiFieldTextProps> = (props) => {
   const { defaultFullWidth } = useFormContext();

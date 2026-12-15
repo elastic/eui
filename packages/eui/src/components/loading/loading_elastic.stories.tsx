@@ -8,7 +8,11 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingElastic, EuiLoadingElasticProps } from './loading_elastic';
+import {
+  EuiLoadingElastic,
+  EuiLoadingElasticProps,
+  SIZES,
+} from './loading_elastic';
 
 const meta: Meta<EuiLoadingElasticProps> = {
   title: 'Display/EuiLoadingElastic',
@@ -21,4 +25,8 @@ const meta: Meta<EuiLoadingElasticProps> = {
 export default meta;
 type Story = StoryObj<EuiLoadingElasticProps>;
 
-export const Playground: Story = {};
+export const Playground: Story = {
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+};

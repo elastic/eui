@@ -64,11 +64,17 @@ export const POSITIONS = ['fixed', 'absolute', 'static'] as const;
 export type EuiProgressPosition = (typeof POSITIONS)[number];
 
 export type EuiProgressProps = CommonProps & {
+  /**
+   * Sets the thickness of the bar.
+   */
   size?: EuiProgressSize;
   /**
    * One of EUI's color palette, vis colors or a valid CSS color value https://developer.mozilla.org/en-US/docs/Web/CSS/color_value
    */
   color?: EuiProgressColor | CSSProperties['color'];
+  /**
+   * `static` renders the bar in the normal flow. `absolute` pins it to the top of the nearest positioned parent, and `fixed` to the top of the viewport.
+   */
   position?: EuiProgressPosition;
 };
 
@@ -77,25 +83,33 @@ type Indeterminate = EuiProgressProps & HTMLAttributes<HTMLDivElement>;
 type Determinate = EuiProgressProps &
   Omit<ProgressHTMLAttributes<HTMLProgressElement>, 'max'> & {
     /**
-     * When set, creates determinate progress with a value/max ratio
+     * Maximum value. Setting it creates determinate progress that fills by the `value` to `max` ratio. Without it, the progress is indeterminate.
      */
     max?: number;
     /**
-     * Displays custom text or percentage
-     * Pass `true` to display the percentage value
-     * Pass a ReactNode for custom text
+     * Text shown next to the label. `true` shows `value` followed by `%`, and a node shows custom text. Only applies to determinate progress.
      * @default false
      */
     valueText?: boolean | ReactNode;
+    /**
+     * Text shown above the bar, also used as the accessible name of the progress. Only applies to determinate progress.
+     */
     label?: ReactNode;
     /**
-     * Object of props passed to the <span/> wrapping the determinate progress's label
+     * Extra props passed to the element wrapping `label`.
      */
     labelProps?: CommonProps & HTMLAttributes<HTMLSpanElement>;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/progress/|EuiProgress documentation}
+ * Thin bar showing the progress of a task, either determinate (with `max`) or indeterminate.
+ *
+ * @example
+ * ```tsx
+ * <EuiProgress label="Upload" max={100} value={70} valueText />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/progress/|EuiProgress documentation}
+ * @see {@link https://eui.elastic.co/docs/components/progress.md|EuiProgress documentation as Markdown, for agents}
  */
 export const EuiProgress: FunctionComponent<
   ExclusiveUnion<Determinate, Indeterminate>

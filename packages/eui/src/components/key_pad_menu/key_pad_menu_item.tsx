@@ -44,44 +44,46 @@ export type EuiKeyPadMenuItemCheckableType = 'single' | 'multi';
 
 export type EuiKeyPadMenuItemCommonProps = {
   /**
-   * One will be generated if not provided
+   * Sets the `id` of the item, or of its radio or checkbox input when `checkable`. Generated when not provided.
    */
   id?: string;
   /**
-   * Pass an EuiIcon, preferrably `size="l"`
+   * The icon shown above the label. Pass an `EuiIcon`, preferably with `size="l"`.
    */
   children: ReactNode;
+  /**
+   * Disables the item. Also applied when `href` fails URL validation, and disabled links render as a `button`.
+   */
   isDisabled?: boolean;
   /**
-   * Indicate if an item is the current one.
-   * Be sure to use `true` AND `false` when acting as a toggle to ensure the attribute is added for both states
+   * Marks the item as selected: sets `aria-current` on links, `aria-pressed` on buttons, or checks the input when `checkable`. Pass `false` explicitly on toggles so the attribute is set in both states.
    */
   isSelected?: boolean;
   /**
-   * The text to display beneath the icon
+   * The text shown beneath the icon.
    */
   label: ReactNode;
 };
 
 type EuiKeyPadMenuItemPropsForUncheckable = {
   /**
-   * Beta badges are unavailable if the item is checkable
+   * Leave unset to render a button or link. Beta badges are unavailable on checkable items.
    */
   checkable?: undefined;
   /**
-   * Add a badge to the card to label it as "Beta" or other non-GA state
+   * Adds a small badge to the item showing the first character of this label. The full label is the tooltip title.
    */
   betaBadgeLabel?: string;
   /**
-   * Supply an icon type if the badge should just be an icon
+   * Shows this icon in the badge instead of the first character of `betaBadgeLabel`. Needs `betaBadgeLabel`.
    */
   betaBadgeIconType?: IconType;
   /**
-   * Add a description to the beta badge (will appear in a tooltip)
+   * Content of the tooltip that opens on hover or focus of the item. Needs `betaBadgeLabel`.
    */
   betaBadgeTooltipContent?: ReactNode;
   /**
-   * Extends the wrapping EuiToolTip props when `betaBadgeLabel` is provided
+   * Props passed to the `EuiToolTip` wrapping the item, except `title` and `content`. Needs `betaBadgeLabel`.
    */
   betaBadgeTooltipProps?: Partial<Omit<EuiToolTipProps, 'title' | 'content'>>;
   /**
@@ -117,8 +119,7 @@ type EuiKeyPadMenuItemPropsForCheckable = Omit<
   } & ExclusiveUnion<
     {
       /**
-       * Type `'single'` renders the item as a `<label>` and
-       * adds a radio element.
+       * Renders the item as a `<label>` with a radio input. Items sharing the same `name` form one single-select group.
        */
       checkable: 'single';
       /**
@@ -137,8 +138,7 @@ type EuiKeyPadMenuItemPropsForCheckable = Omit<
     },
     {
       /**
-       * Type `'multi'` renders the item as a `<label>` and
-       * adds a checkbox.
+       * Renders the item as a `<label>` with a checkbox input.
        */
       checkable: 'multi';
       /**
@@ -157,6 +157,35 @@ export type EuiKeyPadMenuItemProps = CommonProps &
     >
   >;
 
+/**
+ * An icon and label tile used inside `EuiKeyPadMenu`. Renders as a button, a link, or a checkable radio or checkbox.
+ *
+ * @example
+ * ```tsx
+ * <EuiKeyPadMenu>
+ *   <EuiKeyPadMenuItem label="Dashboard">
+ *     <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Canvas">
+ *     <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Lens">
+ *     <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Visualize">
+ *     <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Graph">
+ *     <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ *   <EuiKeyPadMenuItem label="Advanced Settings">
+ *     <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+ *   </EuiKeyPadMenuItem>
+ * </EuiKeyPadMenu>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/key-pad-menu/|EuiKeyPadMenuItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/key-pad-menu.md|EuiKeyPadMenuItem documentation as Markdown, for agents}
+ */
 export const EuiKeyPadMenuItem: FunctionComponent<EuiKeyPadMenuItemProps> = ({
   id,
   isSelected,

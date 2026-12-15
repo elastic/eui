@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
@@ -23,6 +23,8 @@ import {
 } from '../../form';
 
 import { EuiFormRow, EuiFormRowProps } from './form_row';
+import { EuiAvatar } from '../../avatar';
+import { EuiLink } from '../../link';
 
 const meta: Meta<EuiFormRowProps> = {
   title: 'Forms/EuiForm/EuiFormRow',
@@ -230,4 +232,102 @@ export const TallLabelAppend: Story = {
       <EuiButtonIcon iconType="ellipsis" size="xs" aria-label="More options" />
     ),
   },
+};
+
+export const FullWidth: Story = {
+  render: function Render(_args: EuiFormRowProps) {
+    return (
+      <EuiFormRow
+        label="Full width"
+        fullWidth
+        helpText="The row and the control both need fullWidth."
+      >
+        <EuiFieldText fullWidth name="full-width" />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InlineSizing: Story = {
+  render: function Render(_args: EuiFormRowProps) {
+    return (
+      <EuiFlexGroup style={{ maxWidth: 600 }}>
+        <EuiFlexItem grow={false} style={{ width: 100 }}>
+          <EuiFormRow label="Age">
+            <EuiFieldNumber max={10} placeholder="42" />
+          </EuiFormRow>
+        </EuiFlexItem>
+        <EuiFlexItem>
+          <EuiFormRow label="Full name">
+            <EuiFieldText icon="user" placeholder="John Doe" />
+          </EuiFormRow>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiFormRow label="Avatar" display="center">
+            <EuiAvatar name="John Doe" size="s" />
+          </EuiFormRow>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiFormRow hasEmptyLabelSpace display="center">
+            <EuiButton>Save</EuiButton>
+          </EuiFormRow>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const GlobalFullWidth: Story = {
+  render: function Render(_args: EuiFormRowProps) {
+    const [value, setValue] = useState('50');
+
+    return (
+      <EuiForm fullWidth>
+        <EuiFormRow label="Search">
+          <EuiFieldText placeholder="Search..." />
+        </EuiFormRow>
+        <EuiFormRow label="Range">
+          <EuiRange
+            min={0}
+            max={100}
+            name="range"
+            onChange={(event) => setValue(event.currentTarget.value)}
+            value={value}
+          />
+        </EuiFormRow>
+        <EuiFormRow label="Opted out of full width">
+          <EuiFilePicker display="default" fullWidth={false} />
+        </EuiFormRow>
+      </EuiForm>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LabelsAndMessages: Story = {
+  args: { isInvalid: true },
+  argTypes: { isInvalid: { control: 'boolean' } },
+  render: ({ isInvalid }: EuiFormRowProps) => (
+    <EuiFormRow
+      error="Enter a valid URL."
+      helpText="The address of your server."
+      isInvalid={isInvalid}
+      label="Server URL"
+      labelAppend={<EuiLink href="#">Learn more</EuiLink>}
+    >
+      <EuiFieldText isInvalid={isInvalid} name="server-url" />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SwitchWithoutChildLabel: Story = {
+  render: (_args: EuiFormRowProps) => (
+    <EuiFormRow hasChildLabel={false} helpText="Applies to new alerts only.">
+      <EuiSwitch label="Send notifications" onChange={() => {}} checked />
+    </EuiFormRow>
+  ),
+  parameters: { vrt: { skip: true } },
 };

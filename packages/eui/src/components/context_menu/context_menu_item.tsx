@@ -41,14 +41,29 @@ export interface EuiContextMenuItemProps
   extends PropsWithChildren,
     CommonProps,
     Pick<EuiDisabledProps, 'hasAriaDisabled'> {
+  /**
+   * Icon shown before the text. Accepts an icon type or an icon element.
+   */
   icon?: EuiContextMenuItemIcon;
+  /**
+   * Shows a right chevron to signal that the item opens another panel. `EuiContextMenu` sets it for items with `panel`.
+   */
   hasPanel?: boolean;
+  /**
+   * Disables the item. Items with an invalid `href` are disabled too. Use `hasAriaDisabled` to keep it focusable.
+   */
   disabled?: boolean;
+  /**
+   * Called with the click event. Without `onClick`, `href` or `toolTipContent` the item renders as a non-interactive `div`.
+   */
   onClick?: (event: React.MouseEvent) => void;
+  /**
+   * Ref to the item's element: a `button`, link or `div`, depending on the other props.
+   */
   buttonRef?: Ref<HTMLButtonElement>;
   role?: HTMLAttributes<HTMLElement>['role'];
   /**
-   * Required if using a tooltip. Add an optional tooltip on hover
+   * Content of a tooltip shown on the right of the item on hover or focus. Needed for `toolTipProps` to apply.
    */
   toolTipContent?: ReactNode;
   /**
@@ -56,7 +71,13 @@ export interface EuiContextMenuItemProps
    * Accepts any prop that EuiToolTip does, except for `content` and `children`.
    */
   toolTipProps?: Partial<Omit<EuiToolTipProps, 'content' | 'children'>>;
+  /**
+   * Renders the item as a link to this URL. A disabled item renders as a disabled button instead.
+   */
   href?: string;
+  /**
+   * Link target. `_blank` also adds the external link icon and a secure `rel`.
+   */
   target?: string;
   rel?: string;
   /**
@@ -73,8 +94,7 @@ export interface EuiContextMenuItemProps
    */
   color?: _EuiExtendedButtonColor;
   /**
-   * Set to true to show an icon indicating that it is an external link;
-   * Defaults to true if `target="_blank"`
+   * Shows an icon indicating an external link. Only applies to links (`href`), and is on by default for `target="_blank"`; set `false` to hide it.
    */
   external?: boolean;
 }
@@ -96,6 +116,54 @@ const layoutAlignToClassNames: {
 
 export const LAYOUT_ALIGN = keysOf(layoutAlignToClassNames);
 
+/**
+ * An item of a context menu panel: a button, link or plain row, optionally with an icon, tooltip or arrow to another panel.
+ *
+ * @example
+ * ```tsx
+ * const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+ *
+ * const [rowSize, setRowSize] = useState(50);
+ *
+ * const closePopover = () => setIsPopoverOpen(false);
+ *
+ * const items = [10, 20, 50, 100].map((size) => (
+ *   <EuiContextMenuItem
+ *     key={size}
+ *     icon={size === rowSize ? 'check' : 'empty'}
+ *     aria-current={size === rowSize ? 'true' : undefined}
+ *     onClick={() => {
+ *       closePopover();
+ *       setRowSize(size);
+ *     }}
+ *   >
+ *     {size} rows
+ *   </EuiContextMenuItem>
+ * ));
+ *
+ * <EuiPopover
+ *   aria-label="Rows per page"
+ *   button={
+ *     <EuiButtonEmpty
+ *       size="s"
+ *       iconType="chevronSingleDown"
+ *       iconSide="right"
+ *       onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+ *     >
+ *       Rows per page: {rowSize}
+ *     </EuiButtonEmpty>
+ *   }
+ *   isOpen={isPopoverOpen}
+ *   closePopover={closePopover}
+ *   panelPaddingSize="none"
+ *   anchorPosition="downLeft"
+ * >
+ *   <EuiContextMenuPanel items={items} />
+ * </EuiPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/context-menu/|EuiContextMenuItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/context-menu.md|EuiContextMenuItem documentation as Markdown, for agents}
+ */
 export const EuiContextMenuItem: FunctionComponent<Props> = ({
   children,
   className,

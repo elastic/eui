@@ -9,6 +9,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiCode, EuiCodeProps } from './code';
+import React from 'react';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiCodeProps> = {
   title: 'Editors & Syntax/EuiCode',
@@ -26,4 +28,38 @@ export const Playground: Story = {
   args: {
     children: '<!-- Hello world -->',
   },
+};
+
+export const Basic: Story = {
+  args: { language: 'html', transparentBackground: false },
+  argTypes: {
+    language: {
+      control: 'select',
+      options: ['html', 'javascript', 'json', 'jsx', 'tsx', 'typescript'],
+    },
+    transparentBackground: { control: 'boolean' },
+  },
+  render: ({ language, transparentBackground }: EuiCodeProps) => (
+    <EuiCode language={language} transparentBackground={transparentBackground}>
+      {'<div>Hello</div>'}
+    </EuiCode>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const InText: Story = {
+  render: function Render() {
+    return (
+      <EuiText>
+        <p>
+          Sometimes you need to emphasize <EuiCode>code</EuiCode> like this.
+        </p>
+        <p>
+          You can also pass a language like{' '}
+          <EuiCode language="html">{'<div>asdf</div>'}</EuiCode>.
+        </p>
+      </EuiText>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

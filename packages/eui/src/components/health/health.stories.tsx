@@ -10,6 +10,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
 import { EuiHealth, EuiHealthProps } from './health';
+import { ICON_COLORS } from '../icon';
 
 const meta: Meta<EuiHealthProps> = {
   title: 'Display/EuiHealth',
@@ -30,6 +31,10 @@ export const Playground: Story = {
   args: {
     children: 'Status',
     color: 'success',
+  },
+  argTypes: {
+    color: { control: 'select', options: ICON_COLORS },
+    textSize: { control: 'select', options: ['xs', 's', 'm'] },
   },
 };
 hideStorybookControls(Playground, ['aria-label']);

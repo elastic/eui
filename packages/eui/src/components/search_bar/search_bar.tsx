@@ -83,6 +83,9 @@ type HintPopOverProps = Partial<
 >;
 
 export interface EuiSearchBarProps extends CommonProps {
+  /**
+   * Called when the query text or the parse error changes, with the parsed `query`, the `queryText` and an `error` (`null` when valid). Fires on submit, on each keystroke with `box.incremental`, and when a filter changes.
+   */
   onChange?: (args: EuiSearchBarOnChangeArgs) => void | boolean;
 
   /**
@@ -121,12 +124,12 @@ export interface EuiSearchBarProps extends CommonProps {
   toolsRight?: Tools;
 
   /**
-   * Date formatter to use when parsing date values
+   * Custom date formatter, an object with `parse` and `print` methods, used to read and write date values in the query. Defaults to the built-in formatter.
    */
   dateFormat?: object;
 
   /**
-   * Hint to render below the search bar
+   * Renders `content` in a popover below the search box while it is focused. Use `popoverProps` to customize or control the popover.
    */
   hint?: {
     content: React.ReactNode;
@@ -214,7 +217,31 @@ function notifyControllingParent(
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/search-and-filter/search-bar/|EuiSearchBar documentation}
+ * A search box with optional filters and tools that parses the typed text into a structured query.
+ *
+ * @example
+ * ```tsx
+ * <EuiSearchBar
+ *   box={{ placeholder: 'Search, for example: is:active owner:dewey' }}
+ *   filters={[
+ *     {
+ *       type: 'is',
+ *       field: 'active',
+ *       name: 'Active',
+ *       negatedName: 'Inactive',
+ *     },
+ *     {
+ *       type: 'field_value_toggle',
+ *       name: 'Mine',
+ *       field: 'owner',
+ *       value: 'dewey',
+ *     },
+ *   ]}
+ *   onChange={() => {}}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/search-bar/|EuiSearchBar documentation}
+ * @see {@link https://eui.elastic.co/docs/components/search-bar.md|EuiSearchBar documentation as Markdown, for agents}
  */
 export const EuiSearchBar = (props: EuiSearchBarProps) => {
   const {

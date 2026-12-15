@@ -10,7 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiText } from '../text';
-import { EuiSpacer, EuiSpacerProps } from './spacer';
+import { EuiSpacer, EuiSpacerProps, SIZES } from './spacer';
 
 const meta: Meta<EuiSpacerProps> = {
   title: 'Layout/EuiSpacer',
@@ -44,3 +44,12 @@ export default meta;
 type Story = StoryObj<EuiSpacerProps>;
 
 export const Playground: Story = {};
+
+export const Basic: Story = {
+  args: { size: 'm' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiSpacerProps) => <EuiSpacer size={size} />,
+  parameters: { vrt: { skip: true } },
+};

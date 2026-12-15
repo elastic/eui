@@ -39,6 +39,9 @@ import type {
  * within the managed context.
  *
  * @private
+ *
+ * @see {@link https://eui.elastic.co/docs/components/flyout/|EuiFlyoutMenu documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flyout.md|EuiFlyoutMenu documentation as Markdown, for agents}
  */
 export const EuiFlyoutMenu: FunctionComponent<
   EuiFlyoutMenuProps & EuiFlyoutMenuMaximizeState

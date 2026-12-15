@@ -56,26 +56,43 @@ const createHeaderSection = (sections: EuiHeaderSectionItemType[]) => {
 export type EuiHeaderProps = CommonProps &
   HTMLAttributes<HTMLDivElement> & {
     /**
-     * An array of objects to wrap in a {@link EuiHeaderSection}.
-     * Each section is spaced using `space-between`.
-     * See {@link EuiHeaderSections} for object details.
-     * This prop disregards the prop `children` if both are passed.
+     * Renders each object as a {@link EuiHeaderSection} (`items`) and/or {@link EuiHeaderBreadcrumbs} (`breadcrumbs`), spaced with `space-between`. Ignores `children` when set.
      */
     sections?: EuiHeaderSections[];
     /**
-     * Helper that positions the header against the window body and
-     * adds the correct amount of top padding to the window when in `fixed` mode
+     * Use `fixed` to pin the header to the top of the window. Multiple fixed headers stack below each other and set the `--euiFixedHeadersOffset` CSS variable.
      */
     position?: 'static' | 'fixed';
     /**
-     * The `default` will inherit its coloring from the light or dark theme.
-     * Or, force the header into pseudo `dark` theme for all themes.
+     * `default` follows the current light or dark color mode. `dark` forces a dark header in any color mode.
      */
     theme?: 'default' | 'dark';
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/header/|EuiHeader documentation}
+ * Top bar of an application that holds the logo, navigation, breadcrumbs and actions.
+ *
+ * @example
+ * ```tsx
+ * <EuiHeader
+ *   sections={[
+ *     {
+ *       items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+ *       breadcrumbs: [{ text: 'Management', href: '#' }, { text: 'Users' }],
+ *     },
+ *     {
+ *       items: [
+ *         <EuiHeaderLinks>
+ *           <EuiHeaderLink>Docs</EuiHeaderLink>
+ *           <EuiHeaderLink>Support</EuiHeaderLink>
+ *         </EuiHeaderLinks>,
+ *       ],
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeader documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeader documentation as Markdown, for agents}
  */
 export const EuiHeader: FunctionComponent<EuiHeaderProps> = ({
   children,

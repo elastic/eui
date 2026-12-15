@@ -104,18 +104,20 @@ const getBufferValues = (
 /**
  * Calculates the absolute positioning (relative to document.body) to place a popover element
  *
- * @param anchor {HTMLElement} Element to anchor the popover to
- * @param popover {HTMLElement} Element containing the popover content
- * @param position {string} Position the user wants. One of ["top", "right", "bottom", "left"]
- * @param [forcePosition] {boolean} If true, use only the provided `position` value and don't try any other position
- * @param [align] {string} Cross-axis alignment. One of ["top", "right", "bottom", "left"]
- * @param [buffer=16] {number} Minimum distance between the popover and the bounding container
- * @param [offset=0] {number} Distance between the popover and the anchor
- * @param [allowCrossAxis=true] {boolean} Whether to allow the popover to be positioned on the cross-axis
- * @param [container] {HTMLElement} Element the popover must be constrained to fit within
- * @param [arrowConfig] {{arrowWidth: number, arrowBuffer: number}} If
- *  present, describes the size & constraints for an arrow element, and the
- *  function return value will include an `arrow` param with position details
+ * Takes a single options object:
+ *
+ * - `anchor` - Element to anchor the popover to
+ * - `popover` - Element containing the popover content
+ * - `position` - Position the user wants. One of ["top", "right", "bottom", "left"]
+ * - `forcePosition` (optional) - If true, use only the provided `position` value and don't try any other position
+ * - `align` (optional) - Cross-axis alignment. One of ["top", "right", "bottom", "left"]
+ * - `buffer` (optional, default `16`) - Minimum distance between the popover and the bounding container
+ * - `offset` (optional, default `0`) - Distance between the popover and the anchor
+ * - `allowCrossAxis` (optional, default `true`) - Whether to allow the popover to be positioned on the cross-axis
+ * - `container` (optional) - Element the popover must be constrained to fit within
+ * - `arrowConfig` (optional) - If
+ *   present, describes the size & constraints for an arrow element, and the
+ *   function return value will include an `arrow` param with position details
  *
  * @returns {FindPopoverPositionResult} absolute page coordinates for the
  * popover, and the placement's relation to the anchor or undefined

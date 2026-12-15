@@ -13,6 +13,12 @@ import { useEuiMemoizedStyles } from '../../../services';
 import { EuiBreadcrumbs, EuiBreadcrumbsProps } from '../../breadcrumbs';
 import { euiHeaderBreadcrumbsStyles } from './header_breadcrumbs.styles';
 
+/**
+ * Application breadcrumbs for the header. Wraps `EuiBreadcrumbs` with `type="application"`, `truncate` and `max={4}` as defaults.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderBreadcrumbs documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderBreadcrumbs documentation as Markdown, for agents}
+ */
 export const EuiHeaderBreadcrumbs: FunctionComponent<EuiBreadcrumbsProps> = ({
   className,
   breadcrumbs,

@@ -37,6 +37,7 @@ import {
   EuiShowFor,
   EuiText,
   EuiTitle,
+  EuiFlexGroup,
 } from '../../components';
 import { useEuiTheme, useGeneratedHtmlId } from '../../services';
 import { EuiHeader, EuiHeaderProps } from './header';
@@ -603,4 +604,127 @@ export const ElasticNavigationPattern: Story = {
       ).toBeVisible()
     );
   }),
+};
+
+export const Basic: Story = {
+  args: { theme: 'default' },
+  argTypes: {
+    theme: { control: 'select', options: ['default', 'dark'] },
+  },
+  render: ({ theme }: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+          breadcrumbs: [{ text: 'Management', href: '#' }, { text: 'Users' }],
+        },
+        {
+          items: [
+            <EuiHeaderLinks>
+              <EuiHeaderLink>Docs</EuiHeaderLink>
+              <EuiHeaderLink>Support</EuiHeaderLink>
+            </EuiHeaderLinks>,
+          ],
+        },
+      ]}
+      theme={theme}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Stacked: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiFlexGroup direction="column" gutterSize="none">
+      <EuiFlexItem grow={false}>
+        <EuiHeader
+          theme="dark"
+          sections={[
+            {
+              items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+            },
+            {
+              items: [
+                <EuiHeaderSectionItemButton aria-label="Account menu">
+                  <EuiAvatar name="John Username" size="s" />
+                </EuiHeaderSectionItemButton>,
+              ],
+            },
+          ]}
+        />
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiHeader
+          sections={[
+            {
+              items: [
+                <EuiHeaderSectionItemButton aria-label="Space menu">
+                  <EuiAvatar type="space" name="Default Space" size="s" />
+                </EuiHeaderSectionItemButton>,
+              ],
+              breadcrumbs: [
+                { text: 'Management', href: '#' },
+                { text: 'Users' },
+              ],
+            },
+          ]}
+        />
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Notification: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+        },
+        {
+          items: [
+            <EuiHeaderSectionItemButton
+              aria-label="Updates menu with 3 new updates"
+              notification="3"
+            >
+              <EuiIcon type="cheer" size="m" aria-hidden={true} />
+            </EuiHeaderSectionItemButton>,
+            <EuiHeaderSectionItemButton
+              aria-label="Alerts menu with new alerts"
+              notification={true}
+            >
+              <EuiIcon type="bell" size="m" aria-hidden={true} />
+            </EuiHeaderSectionItemButton>,
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const LinksInPopover: Story = {
+  render: (_args: EuiHeaderProps) => (
+    <EuiHeader
+      sections={[
+        {
+          items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+        },
+        {
+          items: [
+            <EuiHeaderLinks
+              aria-label="App navigation"
+              popoverBreakpoints="all"
+            >
+              <EuiHeaderLink isActive>Docs</EuiHeaderLink>
+              <EuiHeaderLink>Code</EuiHeaderLink>
+              <EuiHeaderLink iconType="question">Help</EuiHeaderLink>
+            </EuiHeaderLinks>,
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

@@ -253,3 +253,153 @@ export const HighContrast: Story = {
     ],
   },
 };
+
+export const Basic: Story = {
+  args: { compressed: false, disabled: false, showLabels: true },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    disabled: { control: 'boolean' },
+    showLabels: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    disabled,
+    showLabels,
+  }: EuiDualRangeProps) {
+    const [value, setValue] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        compressed={compressed}
+        disabled={disabled}
+        max={100}
+        min={0}
+        onChange={(values) => setValue(values)}
+        showLabels={showLabels}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Draggable: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        isDraggable
+        max={100}
+        min={0}
+        onChange={(newValues) => setValues(newValues)}
+        showLabels
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const AccessibleInputs: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([20, 100]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        max={100}
+        maxInputProps={{ 'aria-label': 'Max value' }}
+        min={0}
+        minInputProps={{ 'aria-label': 'Min value' }}
+        onChange={(newValues) => setValues(newValues)}
+        showInput
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InputWithDropdown: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([20, 100]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        max={100}
+        maxInputProps={{ 'aria-label': 'Max value' }}
+        min={0}
+        minInputProps={{ 'aria-label': 'Min value' }}
+        onChange={(newValues) => setValues(newValues)}
+        showInput="inputWithPopover"
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TickMarks: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        max={100}
+        min={0}
+        onChange={(newValues) => setValues(newValues)}
+        showTicks
+        tickInterval={25}
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithLevels: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        levels={[
+          { min: 0, max: 20, color: 'danger' },
+          { min: 20, max: 80, color: 'success' },
+          { min: 80, max: 100, color: 'warning' },
+        ]}
+        max={100}
+        min={0}
+        onChange={(newValues) => setValues(newValues)}
+        showTicks
+        tickInterval={20}
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  render: function Render(_args: EuiDualRangeProps) {
+    const [values, setValues] = useState<EuiDualRangeProps['value']>([25, 75]);
+
+    return (
+      <EuiDualRange
+        aria-label="Choose a range"
+        fullWidth
+        max={100}
+        min={0}
+        onChange={(newValues) => setValues(newValues)}
+        value={values}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

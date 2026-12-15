@@ -56,6 +56,10 @@ export type EuiFlexGroupProps<TComponent extends ElementType = 'div'> =
   PropsWithChildren &
     CommonProps &
     ComponentPropsWithoutRef<TComponent> & {
+      /**
+       * Aligns items on the cross axis (`align-items`): vertically for `row` and horizontally for `column` directions.
+       * @default 'stretch'
+       */
       alignItems?: FlexGroupAlignItems;
       /**
        * Customize the component type that is rendered.
@@ -70,10 +74,30 @@ export type EuiFlexGroupProps<TComponent extends ElementType = 'div'> =
        * @default "div"
        */
       component?: TComponent;
+      /**
+       * Sets the main axis (`flex-direction`). The `Reverse` values reverse the visual order of items.
+       * @default 'row'
+       */
       direction?: FlexGroupDirection;
+      /**
+       * Sets the `gap` between items. `none` adds no gap.
+       * @default 'm'
+       */
       gutterSize?: EuiFlexGroupGutterSize;
+      /**
+       * Distributes items along the main axis (`justify-content`).
+       * @default 'flexStart'
+       */
       justifyContent?: FlexGroupJustifyContent;
+      /**
+       * Wraps the items and makes each `EuiFlexItem` full width below the `m` breakpoint. Has no effect on `column` directions.
+       * @default true
+       */
       responsive?: boolean;
+      /**
+       * Lets items wrap onto multiple lines instead of shrinking to fit.
+       * @default false
+       */
       wrap?: boolean;
     };
 
@@ -116,7 +140,17 @@ const EuiFlexGroupInternal = <TComponent extends ElementType>(
 // Cast forwardRef return type to work with the generic TComponent type
 // and not fallback to implicit any typing
 /**
- * @see {@link https://eui.elastic.co/docs/components/layout/flex/|EuiFlexGroup documentation}
+ * Lays out `EuiFlexItem` children in a row or column using CSS flexbox.
+ *
+ * @example
+ * ```tsx
+ * <EuiFlexGroup alignItems="center" gutterSize="m">
+ *   <EuiFlexItem grow={false}>Fits its content</EuiFlexItem>
+ *   <EuiFlexItem>Grows to fill the row</EuiFlexItem>
+ * </EuiFlexGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flex-group/|EuiFlexGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flex-group.md|EuiFlexGroup documentation as Markdown, for agents}
  */
 export const EuiFlexGroup = forwardRef(EuiFlexGroupInternal) as (<
   TComponent extends ElementType = 'div',

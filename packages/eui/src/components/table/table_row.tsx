@@ -49,6 +49,9 @@ export interface EuiTableRowProps {
    * Indicates if the row will be the expanded row
    */
   isExpandedRow?: boolean;
+  /**
+   * Makes the row clickable and focusable. Called on click, and on Enter or Space when the row has focus.
+   */
   onClick?: MouseEventHandler<HTMLTableRowElement> &
     KeyboardEventHandler<HTMLTableRowElement>;
 }
@@ -57,6 +60,39 @@ type Props = CommonProps &
   HTMLAttributes<HTMLTableRowElement> &
   EuiTableRowProps;
 
+/**
+ * Renders a `<tr>` row of an `EuiTable`.
+ *
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableRow documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableRow documentation as Markdown, for agents}
+ */
 export const EuiTableRow: FunctionComponent<Props> = ({
   children,
   className,

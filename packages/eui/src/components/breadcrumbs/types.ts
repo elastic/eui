@@ -31,26 +31,19 @@ export type EuiBreadcrumbResponsiveMaxCount = {
 
 export type EuiBreadcrumbsProps = CommonProps & {
   /**
-   * Hides extra (above the max) breadcrumbs under a collapsed item as the window gets smaller.
-   * Pass a custom {@link EuiBreadcrumbResponsiveMaxCount} object to change the number of breadcrumbs to show at the particular breakpoints.
-   *
-   * Pass `false` to turn this behavior off.
+   * Collapses breadcrumbs above a maximum count into one item as the window gets smaller. Pass a {@link EuiBreadcrumbResponsiveMaxCount} object to change the count per breakpoint, or `false` to turn this off. The count never exceeds `max`.
    *
    * Default: `{ xs: 1, s: 2, m: 4 }`
    */
   responsive?: boolean | EuiBreadcrumbResponsiveMaxCount;
 
   /**
-   * Forces all breadcrumbs to single line and
-   * truncates each breadcrumb to a particular width,
-   * except for the last item
+   * Keeps each breadcrumb on one line and truncates it past a fixed max width. The last breadcrumb is only truncated when it overflows the container. A breadcrumb's own `truncate` overrides this.
    */
   truncate?: boolean;
 
   /**
-   * Collapses the inner items past the maximum set here
-   * into a single ellipses item.
-   * Omitting or passing a `0` value will show all breadcrumbs.
+   * Maximum number of breadcrumbs shown. Inner items past it collapse into a single ellipsis item. Pass `0` or `null` to show all.
    */
   max?: number | null;
 
@@ -66,9 +59,7 @@ export type EuiBreadcrumbsProps = CommonProps & {
   type?: 'page' | 'application';
 
   /**
-   * Whether the last breadcrumb should be semantically highlighted as the
-   * current page. (improves accessibility for screen readers users)
-   * Defaults to true.
+   * Sets `aria-current="page"` on the last breadcrumb so screen readers announce it as the current page. Defaults to true.
    */
   lastBreadcrumbIsCurrentPage?: boolean;
 };

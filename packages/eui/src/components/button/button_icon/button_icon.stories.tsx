@@ -6,13 +6,19 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiToolTip } from '../../tool_tip';
 
-import { EuiButtonIcon, EuiButtonIconProps } from './button_icon';
+import {
+  EuiButtonIcon,
+  EuiButtonIconProps,
+  DISPLAYS,
+  SIZES,
+} from './button_icon';
 
 const meta: Meta<EuiButtonIconProps> = {
   title: 'Navigation/EuiButtonIcon',
@@ -98,4 +104,88 @@ const renderButtons = (button: React.JSX.Element) => {
       </EuiFlexItem>
     </>
   );
+};
+
+export const Basic: Story = {
+  args: { color: 'primary', display: 'empty', isLoading: false, size: 's' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    display: { control: 'select', options: DISPLAYS },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, display, isLoading, size }: EuiButtonIconProps) => (
+    <EuiButtonIcon
+      aria-label="Settings"
+      color={color}
+      display={display}
+      iconType="gear"
+      isLoading={isLoading}
+      size={size}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithTooltip: Story = {
+  render: () => (
+    <EuiToolTip content="Delete" disableScreenReaderOutput>
+      <EuiButtonIcon aria-label="Delete" color="danger" iconType="trash" />
+    </EuiToolTip>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Toggle: Story = {
+  render: function Render() {
+    const [isSelected, setIsSelected] = useState(false);
+
+    return (
+      <EuiToolTip content="Favorite" disableScreenReaderOutput>
+        <EuiButtonIcon
+          aria-label="Favorite"
+          display="base"
+          iconType="star"
+          isSelected={isSelected}
+          onClick={() => setIsSelected(!isSelected)}
+        />
+      </EuiToolTip>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: { isLoading: true },
+  argTypes: { isLoading: { control: 'boolean' } },
+  render: ({ isLoading }: EuiButtonIconProps) => (
+    <EuiToolTip content="Refresh" disableScreenReaderOutput>
+      <EuiButtonIcon
+        aria-label="Refresh"
+        display="base"
+        iconType="refresh"
+        isLoading={isLoading}
+      />
+    </EuiToolTip>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: { isDisabled: true },
+  argTypes: { isDisabled: { control: 'boolean' } },
+  render: ({ isDisabled }: EuiButtonIconProps) => (
+    <EuiToolTip content="Delete" disableScreenReaderOutput>
+      <EuiButtonIcon
+        aria-label="Delete"
+        display="base"
+        iconType="trash"
+        isDisabled={isDisabled}
+      />
+    </EuiToolTip>
+  ),
+  parameters: { vrt: { skip: true } },
 };

@@ -10,11 +10,9 @@
 
 /**
  * Calculates the `px` value based on a scale multiplier
+ * Curried: pass the scale first, then the theme or base value.
  * @param scale - The font scale multiplier
- * *
- * @param themeOrBase - Theme base value
- * *
- * @returns string - Rem unit aligned to baseline
+ * @returns A function that takes the theme base value, or an `EuiTheme`, and returns the rem unit aligned to the baseline
  */
 
 export const sizeToPixel =

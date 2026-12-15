@@ -12,6 +12,9 @@ import { EuiPortal } from '../portal';
 
 export interface EuiWrappingPopoverProps
   extends Omit<EuiPopoverProps, 'button'> {
+  /**
+   * Existing DOM element to anchor the popover to. It is moved next to the popover's portal while mounted and moved back on unmount.
+   */
   button: HTMLElement;
 }
 
@@ -19,6 +22,22 @@ export interface EuiWrappingPopoverProps
  * Injects the EuiPopover next to the button via EuiPortal
  * then the button element is moved into the popover dom.
  * On unmount, the button is moved back to its original location.
+ *
+ * @example
+ * ```tsx
+ * // `anchor` is any existing DOM element
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <EuiWrappingPopover
+ *   button={anchor}
+ *   isOpen={isOpen}
+ *   closePopover={() => setIsOpen(false)}
+ * >
+ *   Popover content
+ * </EuiWrappingPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/wrapping-popover/|EuiWrappingPopover documentation}
+ * @see {@link https://eui.elastic.co/docs/components/wrapping-popover.md|EuiWrappingPopover documentation as Markdown, for agents}
  */
 
 export function EuiWrappingPopover(props: EuiWrappingPopoverProps) {

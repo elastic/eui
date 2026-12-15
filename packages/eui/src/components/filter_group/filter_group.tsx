@@ -32,21 +32,31 @@ export type EuiFilterGroupProps = HTMLAttributes<HTMLDivElement> &
      */
     compressed?: boolean;
     /**
-     * Visual display variant:
-     * - `'regular'`: subdued toggle state
-     * - `'highlighted'`: highlighted toggle state
+     * Controls how selected toggle `EuiFilterButton`s look. `regular` uses a subdued selected state and `highlighted` uses a highlighted one.
      * @default 'regular'
      */
     display?: 'regular' | 'highlighted';
     /**
-     * Shows dividers between buttons.
+     * Shows dividers between the filter buttons in the group.
      * @default true
      */
     showDividers?: boolean;
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/buttons/filter-group/|EuiFilterGroup documentation}
+ * Groups related `EuiFilterButton`s into one connected control.
+ *
+ * @example
+ * ```tsx
+ * <EuiFilterGroup>
+ *   <EuiFilterButton isToggle isSelected hasActiveFilters>
+ *     Open
+ *   </EuiFilterButton>
+ *   <EuiFilterButton isToggle>Closed</EuiFilterButton>
+ * </EuiFilterGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/filter-group/|EuiFilterGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/filter-group.md|EuiFilterGroup documentation as Markdown, for agents}
  */
 export const EuiFilterGroup: FunctionComponent<EuiFilterGroupProps> = ({
   children,

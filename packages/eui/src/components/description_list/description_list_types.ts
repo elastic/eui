@@ -10,37 +10,39 @@ import { HTMLAttributes, ReactNode } from 'react';
 import { CommonProps } from '../common';
 
 export interface EuiDescriptionListProps {
+  /**
+   * Renders a title and description pair for each item. When set, `children` are ignored.
+   */
   listItems?: Array<{
     title: NonNullable<ReactNode>;
     description: NonNullable<ReactNode>;
   }>;
   /**
-   * Text alignment
+   * Aligns the text of titles and descriptions. With `center` in a `column` list, titles align right and descriptions align left.
    */
   align?: EuiDescriptionListAlignment;
   /**
-   * Smaller text and condensed spacing
+   * Renders titles and descriptions in a smaller font size.
    */
   compressed?: boolean;
   /**
-   * How should the content be styled, by default
-   * this will emphasize the title
+   * Which part gets the emphasis. `normal` emphasizes titles, `reverse` emphasizes descriptions. Does not apply to the `inline` type.
    */
   textStyle?: 'normal' | 'reverse';
   /**
-   * How each item should be laid out
+   * How items are laid out. `row` stacks titles above descriptions, `inline` flows them on one line, `column` shows titles beside descriptions. `responsiveColumn` is `column`, but switches to `row` on small screens.
    */
   type?: EuiDescriptionListType;
   /**
-   * Props object to be passed to `EuiDescriptionListTitle`
+   * Props passed to every `EuiDescriptionListTitle` rendered from `listItems`.
    */
   titleProps?: HTMLAttributes<HTMLElement> & CommonProps;
   /**
-   * Props object to be passed to `EuiDescriptionListDescription`
+   * Props passed to every `EuiDescriptionListDescription` rendered from `listItems`.
    */
   descriptionProps?: HTMLAttributes<HTMLElement> & CommonProps;
   /**
-   * Allows customizing the vertical spacing between rows.
+   * Sets the vertical space between items. Applies to the `row` and `column` types, not `inline`.
    */
   rowGutterSize?: EuiDescriptionListGutterSizes;
   /**

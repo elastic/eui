@@ -40,48 +40,51 @@ export type ExpressionColor = (typeof COLORS)[number];
 
 export type EuiExpressionProps = CommonProps & {
   /**
-   * First part of the expression
+   * Leading part of the expression, shown in `color` and uppercase unless `uppercase` is `false`.
    */
   description: ReactNode;
+  /**
+   * Props for the description `<span>`. `className` and `css` are merged with the built-in ones.
+   */
   descriptionProps?: CommonProps & HTMLAttributes<HTMLSpanElement>;
   /**
-   * Second part of the expression
+   * Trailing part of the expression, shown after the description in the default text color. Not rendered when empty.
    */
   value?: ReactNode;
+  /**
+   * Props for the value `<span>`. `className` and `css` are merged with the built-in ones.
+   */
   valueProps?: CommonProps & HTMLAttributes<HTMLSpanElement>;
   /**
-   * Color of the `description`
+   * Color of the `description` text, the focus background and the active border. The description turns `danger` when `isInvalid`.
    */
   color?: ExpressionColor;
   /**
-   * Should the `description` auto-uppercase?
+   * Transforms the `description` text to uppercase.
    */
   uppercase?: boolean;
   /**
-   * Adds an solid border at the bottom
+   * Makes the bottom border solid, in the expression's `color`.
    */
   isActive?: boolean;
   /**
-   * Turns the component into a button and adds an editable style border at the bottom
+   * Renders the expression as a `<button>` with an editable-style bottom border, and called when it is clicked.
    */
   onClick?: MouseEventHandler<HTMLButtonElement>;
   /**
-   * Sets the display style for the expression. Defaults to `inline`
+   * `inline` flows with surrounding text. `columns` shows the description and value as two columns on a full-width row.
    */
   display?: 'inline' | 'columns';
   /**
-   * Forces color to display as `danger` and shows an `error` icon
+   * Shows the description in the `danger` color and adds a warning icon.
    */
   isInvalid?: boolean;
   /**
-   * Sets a custom width for the description when using the columns layout.
-   * Set to a number for a custom width in `px`.
-   * Set to a string for a custom width in custom measurement.
-   * Defaults to `20%`
+   * Width of the description when `display` is `columns`. A number is in `px`, a string accepts any CSS size. Defaults to `20%`.
    */
   descriptionWidth?: number | string;
   /**
-   * Sets how to handle the wrapping of long text.
+   * How long text is handled. `break-word` wraps it onto new lines, `truncate` cuts it off with an ellipsis.
    */
   textWrap?: 'break-word' | 'truncate';
 };
@@ -95,7 +98,14 @@ type Spanlike = EuiExpressionProps &
   Omit<HTMLAttributes<HTMLSpanElement>, 'value'>;
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/search-and-filter/expression/|EuiExpression documentation}
+ * Shows a description and value pair, such as a query condition, that can be clickable to edit.
+ *
+ * @example
+ * ```tsx
+ * <EuiExpression description="Hello" value="World" />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/expression/|EuiExpression documentation}
+ * @see {@link https://eui.elastic.co/docs/components/expression.md|EuiExpression documentation as Markdown, for agents}
  */
 export const EuiExpression: FunctionComponent<
   ExclusiveUnion<Buttonlike, Spanlike>

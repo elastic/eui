@@ -69,6 +69,9 @@ export interface Node {
 
 export type EuiTreeViewDisplayOptions = 'default' | 'compressed';
 
+/**
+ * Hierarchical list of items that users can expand, collapse and navigate with arrow keys.
+ */
 export type CommonTreeProps = CommonProps &
   HTMLAttributes<HTMLUListElement> & {
     /**
@@ -76,21 +79,20 @@ export type CommonTreeProps = CommonProps &
      */
     children?: never;
     /**
-     * An array of EuiTreeViewNodes
+     * Nodes to render. Nodes with `children` render as expandable items.
      */
     items: Node[];
     /**
-     * Optionally use a variation with smaller text and icon sizes
+     * Use `compressed` for smaller text and icons.
      * @default default
      */
     display?: EuiTreeViewDisplayOptions;
     /**
-     * Set all items to open on initial load
+     * Expands all items that have children on first render. Later changes do not re-expand items.
      */
     expandByDefault?: boolean;
     /**
-     * Display expansion arrows next to all items
-     * that contain children
+     * Shows an expansion arrow on items with children. Items without children get blank space to stay aligned.
      */
     showExpansionArrows?: boolean;
   };
@@ -329,7 +331,17 @@ const _EuiTreeView = forwardRef<HTMLUListElement, CommonTreeProps>(
 _EuiTreeView.displayName = 'EuiTreeView';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/navigation/tree-view/|EuiTreeView documentation}
+ * Shows nested items, such as a file directory. Not for primary navigation.
+ *
+ * @example
+ * ```tsx
+ * <EuiTreeView
+ *   aria-label="Sample folder tree"
+ *   items={items}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tree-view/|EuiTreeView documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tree-view.md|EuiTreeView documentation as Markdown, for agents}
  */
 export const EuiTreeView = Object.assign(
   _EuiTreeView as ForwardRefExoticComponent<

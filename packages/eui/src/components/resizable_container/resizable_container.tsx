@@ -45,16 +45,19 @@ import {
 
 import { euiResizableContainerStyles as styles } from './resizable_container.styles';
 
+/**
+ * Lays out resizable panels and the resizer buttons between them, and manages their sizes and collapsing.
+ */
 export interface EuiResizableContainerProps
   extends Omit<HTMLAttributes<HTMLDivElement>, 'children'>,
     CommonProps {
   /**
-   * Specify the container direction
+   * Lays panels out side by side (`horizontal`) or stacked (`vertical`). Resizers then move on the matching axis.
    */
   direction?: 'vertical' | 'horizontal';
   /**
-   * Pure function which accepts Panel and Resizer components in arguments
-   * and returns a component tree
+   * Render function that receives the `Panel` and `Resizer` components and an `actions` object with `togglePanel`.
+   * Must return the panels and resizers to render; `Panel` and `Resizer` only work inside the container.
    */
   children: (
     Panel: ComponentType<EuiResizablePanelProps>,
@@ -62,19 +65,24 @@ export interface EuiResizableContainerProps
     actions: Partial<EuiResizableContainerActions>
   ) => ReactNode;
   /**
-   * Pure function which accepts an object where keys are IDs of panels, which sizes were changed,
-   * and values are actual sizes in percents
+   * Called when panel sizes change, with an object that maps the IDs of the changed panels to their new sizes in percent.
    */
   onPanelWidthChange?: ({}: { [key: string]: number }) => void;
+  /**
+   * Called after a user toggles a collapsible panel with its toggle button, with the panel ID and `{ direction }` (`left` or `right`).
+   */
   onToggleCollapsed?: ToggleCollapseCallback;
   /**
-   * Called when resizing starts
+   * Called when a resize starts, with the trigger: `pointer` for mouse or touch dragging, `key` for arrow keys.
    */
   onResizeStart?: (trigger: ResizeTrigger) => void;
   /**
-   * Called when resizing ends
+   * Called when a resize ends, once the pointer is released or the arrow key that started the resize is released or loses focus.
    */
   onResizeEnd?: () => void;
+  /**
+   * Adds inline styles to the container element.
+   */
   style?: CSSProperties;
 }
 
@@ -89,7 +97,32 @@ const initialState: EuiResizableContainerState = {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/resizable-container/|EuiResizableContainer documentation}
+ * A container of panels the user can resize by dragging or with the arrow keys, with optional collapsible panels.
+ *
+ * @example
+ * ```tsx
+ * <EuiResizableContainer style={{ height: '200px' }}>
+ *   {(EuiResizablePanel, EuiResizableButton) => (
+ *     <>
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>First panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *
+ *       <EuiResizableButton />
+ *
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>Second panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *     </>
+ *   )}
+ * </EuiResizableContainer>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container/|EuiResizableContainer documentation}
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container.md|EuiResizableContainer documentation as Markdown, for agents}
  */
 export const EuiResizableContainer: FunctionComponent<
   EuiResizableContainerProps

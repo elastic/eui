@@ -14,11 +14,31 @@ export interface EuiFormFieldsetProps
   extends CommonProps,
     HTMLAttributes<HTMLFieldSetElement> {
   /**
-   * Adds an EuiFormLegend element as the first child
+   * Props for an `EuiFormLegend` rendered as the first child of the fieldset. No legend is rendered when omitted.
    */
   legend?: EuiFormLegendProps;
 }
 
+/**
+ * A `<fieldset>` that groups related form controls, with an optional legend.
+ *
+ * @example
+ * ```tsx
+ * <EuiFormFieldset
+ *   legend={{
+ *     children: 'form legend',
+ *     display: 'visible',
+ *     compressed: false,
+ *   }}
+ * >
+ *   <EuiSwitch label="Switch 1" onChange={() => {}} checked={false} />
+ *   <EuiSpacer size="s" />
+ *   <EuiSwitch label="Switch 2" onChange={() => {}} checked={true} />
+ * </EuiFormFieldset>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form-fieldset/|EuiFormFieldset documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form-fieldset.md|EuiFormFieldset documentation as Markdown, for agents}
+ */
 export const EuiFormFieldset: FunctionComponent<EuiFormFieldsetProps> = ({
   children,
   className,

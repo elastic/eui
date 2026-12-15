@@ -8,7 +8,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiBeacon, EuiBeaconProps } from './beacon';
+import { EuiBeacon, EuiBeaconProps, COLORS } from './beacon';
 
 const meta: Meta<EuiBeaconProps> = {
   title: 'Utilities/EuiBeacon',
@@ -17,6 +17,10 @@ const meta: Meta<EuiBeaconProps> = {
     // Component defaults
     color: 'success',
     size: 12,
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'number' },
   },
 };
 

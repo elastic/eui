@@ -28,15 +28,15 @@ export type EuiTreeViewItemProps = Omit<
 > &
   CommonProps & {
     /**
-     * Required for `aria-controls` accessibility
+     * Sets the `id` of the item button.
      */
     id: string;
     /**
-     * The main button content
+     * Content of the item button, shown after the icon. Long content is truncated.
      */
     label: ReactNode;
     /**
-     * Used to render nested `EuiTreeView`s
+     * Rendered below the button inside the item, typically a nested `EuiTreeView`. Also controls whether `hasArrow` shows an arrow.
      */
     children?: ReactNode;
     /**
@@ -44,28 +44,35 @@ export type EuiTreeViewItemProps = Omit<
      */
     icon?: ReactNode;
     /**
-     * Renders an arrow if `children` exists. Otherwise renders a blank icon
+     * Shows an expansion arrow if `children` is set. Otherwise shows blank space of the same size.
      */
     hasArrow?: boolean;
     /**
-     * Adds a targetable modifier class
+     * Adds the `euiTreeView__node--active` class to the button to mark it as the active item.
      */
     isActive?: boolean;
     /**
-     * Sets the `aria-expanded` attribute
+     * Sets `aria-expanded` on the button, flips the arrow direction and styles the item as expanded.
      */
     isExpanded?: boolean;
     /**
-     * Determines default or compressed display
+     * Use `compressed` for smaller text and icons.
      */
     display?: EuiTreeViewProps['display'];
+    /**
+     * Ref to the item `<button>` element.
+     */
     buttonRef?: Ref<HTMLButtonElement>;
     /**
-     * Optional extra props to pass to the wrapping `<li>`
+     * Props passed to the wrapping `<li>`. A `className` is merged with the built-in classes.
      */
     wrapperProps?: HTMLAttributes<HTMLLIElement>;
   };
 
+/**
+ * @see {@link https://eui.elastic.co/docs/components/tree-view/|EuiTreeViewItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tree-view.md|EuiTreeViewItem documentation as Markdown, for agents}
+ */
 export const EuiTreeViewItem: FunctionComponent<EuiTreeViewItemProps> = memo(
   ({
     id,

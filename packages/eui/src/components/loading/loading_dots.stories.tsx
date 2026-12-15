@@ -216,3 +216,37 @@ export const DotColors: Story = {
     </>
   ),
 };
+
+export const Basic: Story = {
+  args: { isLoading: true, size: 'l' },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: [...SIZES] },
+  },
+  render: ({ isLoading, size }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots aria-label="Agent" isLoading={isLoading} size={size} />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Indeterminate: Story = {
+  args: { isIndeterminate: true },
+  render: ({ isIndeterminate }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots
+      aria-label="Waiting for a response"
+      isIndeterminate={isIndeterminate}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithDotsDuration: Story = {
+  args: { dotsDuration: 1000 },
+  argTypes: {
+    dotsDuration: { control: 'number' },
+  },
+  render: ({ dotsDuration }: EuiLoadingDotsProps) => (
+    <EuiLoadingDots aria-label="Agent" dotsDuration={dotsDuration} />
+  ),
+  parameters: { vrt: { skip: true } },
+};

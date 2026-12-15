@@ -23,15 +23,27 @@ export type EuiSkeletonTextProps = CommonProps &
   HTMLAttributes<HTMLDivElement> &
   _EuiSkeletonAriaProps & {
     /**
-     * Number of lines to display (between 1 to 10)
+     * Number of placeholder lines to render, from 1 to 10. The last line is shorter than the others when there is more than one.
      */
     lines?: LineRange;
     /**
-     * EuiText size to render
+     * Matches the font size of the `EuiText` the lines stand in for. `relative` sizes the lines to the parent font size.
      */
     size?: TextSize;
   };
 
+/**
+ * Placeholder lines shown while text content loads.
+ *
+ * @example
+ * ```tsx
+ * <EuiSkeletonText contentAriaLabel="Example of skeleton content loading">
+ *   <span>Content was loaded</span>
+ * </EuiSkeletonText>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/skeleton/|EuiSkeletonText documentation}
+ * @see {@link https://eui.elastic.co/docs/components/skeleton.md|EuiSkeletonText documentation as Markdown, for agents}
+ */
 export const EuiSkeletonText: FunctionComponent<EuiSkeletonTextProps> = ({
   isLoading = true,
   lines = 3,

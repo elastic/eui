@@ -14,12 +14,21 @@ import { EuiTimelineItemVerticalAlign } from './timeline_item';
 
 export interface EuiTimelineItemEventProps {
   /**
-   * Accepts any node. But preferably `EuiPanel`
+   * The event content. Any node, but preferably an `EuiPanel`.
    */
   children: ReactNode;
+  /**
+   * Aligns the event vertically against the icon: `top` or `center`.
+   */
   verticalAlign?: EuiTimelineItemVerticalAlign;
 }
 
+/**
+ * The content of an `EuiTimelineItem`, placed beside the icon.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/timeline/|EuiTimelineItemEvent documentation}
+ * @see {@link https://eui.elastic.co/docs/components/timeline.md|EuiTimelineItemEvent documentation as Markdown, for agents}
+ */
 export const EuiTimelineItemEvent: FunctionComponent<
   EuiTimelineItemEventProps
 > = ({ children, verticalAlign = 'center' }) => {

@@ -10,6 +10,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 import { EuiRadio, EuiRadioProps } from './radio';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiRadioProps> = {
   title: 'Forms/EuiRadio',
@@ -36,4 +37,36 @@ export const Playground: Story = {
     label: 'Radio label',
     value: 'radio-1',
   },
+};
+
+export const Basic: Story = {
+  args: { disabled: false },
+  argTypes: {
+    disabled: { control: 'boolean' },
+  },
+  render: function Render({ disabled }: EuiRadioProps) {
+    const [selected, setSelected] = useState('small');
+
+    return (
+      <>
+        <EuiRadio
+          checked={selected === 'small'}
+          disabled={disabled}
+          id="documentation-radio-small"
+          label="Small"
+          name="size"
+          onChange={() => setSelected('small')}
+        />
+        <EuiRadio
+          checked={selected === 'large'}
+          disabled={disabled}
+          id="documentation-radio-large"
+          label="Large"
+          name="size"
+          onChange={() => setSelected('large')}
+        />
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

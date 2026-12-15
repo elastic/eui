@@ -20,11 +20,17 @@ export type EuiSelectableMessageProps = Omit<
 > &
   CommonProps & {
     /**
-     * Match this to the `listProps.bordered` property of your `EuiSelectable` instance
+     * Adds a border. Set it to the same value as `listProps.bordered` on the parent `EuiSelectable`.
      */
     bordered?: boolean;
   };
 
+/**
+ * Message shown in place of the list of an `EuiSelectable`, for example while loading or when there are no options.
+ *
+ * @see {@link https://eui.elastic.co/docs/components/selectable/|EuiSelectableMessage documentation}
+ * @see {@link https://eui.elastic.co/docs/components/selectable.md|EuiSelectableMessage documentation as Markdown, for agents}
+ */
 export const EuiSelectableMessage: FunctionComponent<
   EuiSelectableMessageProps
 > = ({ children, className, bordered = false, ...rest }) => {

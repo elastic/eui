@@ -8,6 +8,7 @@
 
 import React, { useEffect, useState } from 'react';
 import moment from 'moment';
+import 'moment/locale/de';
 import { css } from '@emotion/react';
 import type { Meta, ReactRenderer, StoryObj } from '@storybook/react-vite';
 import { expect, fireEvent, waitFor } from 'storybook/test';
@@ -18,7 +19,11 @@ import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 
 import { EuiLink } from '../../link';
-import { ApplyTime, REFRESH_UNIT_OPTIONS } from '../types';
+import {
+  ApplyTime,
+  REFRESH_UNIT_OPTIONS,
+  OnRefreshChangeProps,
+} from '../types';
 
 import {
   EuiSuperDatePicker,
@@ -27,8 +32,11 @@ import {
   OnTimeChangeProps,
 } from './super_date_picker';
 import { EuiFieldText } from '../../form';
-import { EuiFlexGroup } from '../../flex';
-import { EuiButtonIcon } from '../../button';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiButtonIcon, EuiButtonEmpty } from '../../button';
+import { EuiOutsideClickDetector } from '../../outside_click_detector';
+import { EuiSearchBar } from '../../search_bar';
+import { EuiText } from '../../text';
 
 const meta: Meta<EuiSuperDatePickerProps> = {
   title: 'Forms/EuiSuperDatePicker/EuiSuperDatePicker',
@@ -430,3 +438,266 @@ function CustomPanel({ applyTime }: { applyTime?: ApplyTime }) {
     <EuiLink onClick={applyMyCustomTime}>Entire dataset timerange</EuiLink>
   );
 }
+
+export const Basic: Story = {
+  args: { compressed: false, isQuickSelectOnly: false, width: 'restricted' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isQuickSelectOnly: { control: 'boolean' },
+    width: { control: 'select', options: ['restricted', 'full', 'auto'] },
+  },
+  render: ({
+    compressed,
+    isQuickSelectOnly,
+    width,
+  }: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      compressed={compressed}
+      end="now"
+      isQuickSelectOnly={isQuickSelectOnly}
+      onRefreshChange={() => {}}
+      onTimeChange={() => {}}
+      start="now-15m"
+      width={width}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AutoRefresh: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+    const [isPaused, setIsPaused] = useState(false);
+    const [refreshInterval, setRefreshInterval] = useState(5000);
+    const [refreshCount, setRefreshCount] = useState(0);
+
+    const onTimeChange = ({ start, end }: OnTimeChangeProps) => {
+      setStart(start);
+      setEnd(end);
+    };
+
+    const onRefreshChange = ({
+      isPaused,
+      refreshInterval,
+    }: OnRefreshChangeProps) => {
+      setIsPaused(isPaused);
+      setRefreshInterval(refreshInterval);
+    };
+
+    return (
+      <EuiFlexGroup direction="column" alignItems="flexStart">
+        <EuiSuperDatePicker
+          start={start}
+          end={end}
+          isPaused={isPaused}
+          refreshInterval={refreshInterval}
+          onTimeChange={onTimeChange}
+          onRefreshChange={onRefreshChange}
+          onRefresh={() => setRefreshCount(refreshCount + 1)}
+        />
+        <EuiText size="s">Refreshed {refreshCount} times</EuiText>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const UpdateButton: Story = {
+  args: { showUpdateButton: 'iconOnly' },
+  argTypes: {
+    showUpdateButton: { control: 'select', options: [true, false, 'iconOnly'] },
+  },
+  render: ({ showUpdateButton }: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      end="now"
+      onTimeChange={() => {}}
+      showUpdateButton={showUpdateButton}
+      start="now-15m"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SearchBarPattern: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [isQuickSelectOnly, setIsQuickSelectOnly] = useState(false);
+
+    return (
+      <EuiFlexGroup gutterSize="s">
+        <EuiFlexItem style={{ minWidth: '50%' }}>
+          <EuiOutsideClickDetector
+            isDisabled={!isQuickSelectOnly}
+            onOutsideClick={() => setIsQuickSelectOnly(false)}
+          >
+            <EuiSearchBar
+              box={{
+                'aria-label': 'Filter using KQL',
+                append: <EuiButtonEmpty>KQL</EuiButtonEmpty>,
+                onBlur: () => setIsQuickSelectOnly(false),
+                onClick: () => setIsQuickSelectOnly(true),
+                onFocus: () => setIsQuickSelectOnly(true),
+                placeholder: 'type:visualization -dashboard',
+              }}
+            />
+          </EuiOutsideClickDetector>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiSuperDatePicker
+            end="now"
+            isQuickSelectOnly={isQuickSelectOnly}
+            onTimeChange={() => {}}
+            start="now-30m"
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const QuickSelectPanels: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        commonlyUsedRanges={[
+          { start: 'now/d', end: 'now/d', label: 'Today' },
+          { start: 'now/w', end: 'now/w', label: 'This week' },
+        ]}
+        recentlyUsedRanges={[
+          { start: 'now-7d', end: 'now' },
+          { start: 'now-30d', end: 'now' },
+        ]}
+        customQuickSelectPanels={[
+          {
+            title: 'Custom quick select panel',
+            content: (
+              <EuiText size="s">
+                <p>Your own content.</p>
+              </EuiText>
+            ),
+          },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomQuickSelectRender: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        customQuickSelectRender={({ commonlyUsedRanges, quickSelect }) => (
+          <>
+            {commonlyUsedRanges}
+            {quickSelect}
+          </>
+        )}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithTimeWindowButtons: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        showTimeWindowButtons={{ showZoomIn: true, zoomFactor: 0.25 }}
+        showUpdateButton={false}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithLocale: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('2025-03-01T00:00:00.000Z');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        dateFormat="D. MMM YYYY"
+        locale="de"
+        timeFormat="HH:mm"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithTimeZoneDisplay: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        timeZoneDisplayProps={{ timeZone: 'America/Los_Angeles' }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const MinAndMaxDate: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+
+    return (
+      <EuiSuperDatePicker
+        end={end}
+        onTimeChange={({ start, end }: OnTimeChangeProps) => {
+          setStart(start);
+          setEnd(end);
+        }}
+        start={start}
+        maxDate={moment('2028-11-01')}
+        minDate={moment('2024-10-01')}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

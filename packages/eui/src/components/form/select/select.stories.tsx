@@ -45,6 +45,9 @@ const meta: Meta<EuiSelectProps> = {
         undefined: undefined,
       },
     },
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
   args: {
     fullWidth: false,
@@ -74,4 +77,68 @@ export const Playground: Story = {
       { value: 'option-3', text: 'Option 3' },
     ],
   },
+};
+
+export const NoInitialSelection: Story = {
+  args: {
+    hasNoInitialSelection: true,
+    options: [
+      { value: 'option-1', text: 'Option 1' },
+      { value: 'option-2', text: 'Option 2' },
+      { value: 'option-3', text: 'Option 3' },
+    ],
+  },
+  argTypes: {
+    hasNoInitialSelection: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  args: {
+    append: 'per page',
+    defaultValue: '25',
+    options: [
+      { value: '10', text: '10' },
+      { value: '25', text: '25' },
+      { value: '50', text: '50' },
+    ],
+    prepend: 'Show',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const States: Story = {
+  args: {
+    compressed: false,
+    defaultValue: 'option-2',
+    disabled: false,
+    isInvalid: false,
+    isLoading: false,
+    options: [
+      { value: 'option-1', text: 'Option 1' },
+      { value: 'option-2', text: 'Option 2' },
+      { value: 'option-3', text: 'Option 3' },
+    ],
+  },
+  argTypes: {
+    disabled: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const FullWidth: Story = {
+  args: {
+    defaultValue: 'option-2',
+    fullWidth: true,
+    options: [
+      { value: 'option-1', text: 'Option 1' },
+      { value: 'option-2', text: 'Option 2' },
+      { value: 'option-3', text: 'Option 3' },
+    ],
+  },
+  argTypes: {
+    fullWidth: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
 };

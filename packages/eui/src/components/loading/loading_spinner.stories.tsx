@@ -8,13 +8,20 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiLoadingSpinner, EuiLoadingSpinnerProps } from './loading_spinner';
+import {
+  EuiLoadingSpinner,
+  EuiLoadingSpinnerProps,
+  SIZES,
+} from './loading_spinner';
 
 const meta: Meta<EuiLoadingSpinnerProps> = {
   title: 'Display/EuiLoadingSpinner',
   component: EuiLoadingSpinner,
   args: {
     size: 'm',
+  },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
   },
 };
 

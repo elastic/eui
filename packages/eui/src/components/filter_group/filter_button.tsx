@@ -35,27 +35,23 @@ import { useEuiFilterGroupContext } from './filter_group_context';
 
 export type EuiFilterButtonProps = {
   /**
-   * Highlights active filters
+   * Marks the button as having active filters. Makes the label medium weight and colors the badge with `badgeColor` instead of subdued.
    */
   hasActiveFilters?: boolean;
   /**
-   * Pass the total number of filters available and it will
-   * add a subdued notification badge showing the number
+   * Total number of available filters. Shows it in a notification badge, which stays subdued unless `hasActiveFilters` is set. Shown only when `numActiveFilters` is not set.
    */
   numFilters?: number;
   /**
-   * The number of active (selected) filters.
-   * The value will be displayed as a bright notification badge.
-   *
-   * Accepted values are integers and percentages (e.g., 20%).
-   * Passing other values is not supported and may break the layout.
+   * Number of active (selected) filters, shown in the notification badge in place of `numFilters`. Pair with `hasActiveFilters` to color the badge with `badgeColor`.
+   * Accepts integers and percentages (such as `'20%'`). Other values may break the layout.
    *
    * @example 10
    * @example '20%'
    */
   numActiveFilters?: number | string;
   /**
-   * Switches between toggle and regular button
+   * Renders a toggle button that sets `aria-pressed` from `isSelected` and fills when selected.
    * @default false
    */
   isToggle?: boolean;
@@ -67,25 +63,20 @@ export type EuiFilterButtonProps = {
    */
   isSelected?: boolean;
   /**
-   * Should the button grow to fill its container, best used for dropdown buttons
+   * Lets the button grow to fill the free space in its container. Set to `false` to size the button to its content.
    */
   grow?: boolean;
   /**
-   * Remove border after button, good for opposite filters
+   * Removes the border between this button and the next filter button, so the two read as one control.
    */
   withNext?: boolean;
   /**
-   * Change color of the counter badge
+   * Color of the notification badge. Only applies when `hasActiveFilters` is set and the button is not disabled, otherwise the badge is subdued.
    */
   badgeColor?: BadgeNotificationColor;
   /**
    * @deprecated - Will be fixed to 'text' in the future.
-   * Any of the named color palette options.
-   *
-   * Do not use the following colors for standalone buttons directly,
-   * they exist to serve other components:
-   *  - accent
-   *  - warning
+   * Any of the named color palette options. Do not use `accent` or `warning` for standalone buttons, they exist to serve other components.
    */
   color?: _EuiButtonColor;
 } & DistributiveOmit<
@@ -94,6 +85,25 @@ export type EuiFilterButtonProps = {
 > &
   EuiDisabledProps;
 
+/**
+ * A button for `EuiFilterGroup` that can show filter counts, act as a toggle or open a popover.
+ *
+ * @example
+ * ```tsx
+ * <EuiFilterGroup>
+ *   <EuiFilterButton
+ *     hasActiveFilters
+ *     iconType="chevronSingleDown"
+ *     numActiveFilters={3}
+ *     numFilters={12}
+ *   >
+ *     Status
+ *   </EuiFilterButton>
+ * </EuiFilterGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/filter-button/|EuiFilterButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/filter-button.md|EuiFilterButton documentation as Markdown, for agents}
+ */
 export const EuiFilterButton: FunctionComponent<EuiFilterButtonProps> = ({
   children,
   className,

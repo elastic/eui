@@ -29,19 +29,25 @@ export type EuiFormProps = CommonProps &
     { component: 'form' } & FormHTMLAttributes<HTMLFormElement>,
     { component?: 'div' } & HTMLAttributes<HTMLDivElement>
   > & {
+    /**
+     * Shows the error callout above the form content, unless `invalidCallout` is `none`. It does not style the form controls, set `isInvalid` on each of them.
+     */
     isInvalid?: boolean;
     /**
-     * Which HTML element to render `div` or `form`
+     * Renders a `<form>` or a `<div>`. Use `form` to get native form behavior such as `onSubmit`.
      */
     component?: 'form' | 'div';
+    /**
+     * Error messages listed in the callout, one list item per array entry. Only shown when `isInvalid` is `true`.
+     */
     error?: ReactNode | ReactNode[];
     /**
-     * Where to display the callout with the list of errors
+     * Shows the error callout `above` the form content, or hides it with `none`. The callout takes focus when it appears.
      */
     invalidCallout?: 'above' | 'none';
     /**
      * When set to `true`, all the rows/controls in this form will
-     * default to taking up 100% of the width of their continer. You
+     * default to taking up 100% of the width of their container. You
      * can specify `fullWidth={false}` on individual rows/controls to
      * disable this behavior for specific components.
      * @default false
@@ -50,7 +56,18 @@ export type EuiFormProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/layouts/row/|EuiForm documentation}
+ * A wrapper for form controls that sets shared defaults like `fullWidth` and shows a callout with the form errors.
+ *
+ * @example
+ * ```tsx
+ * <EuiForm>
+ *   <EuiFormRow>
+ *     <EuiFieldText aria-label="EuiForm demo" />
+ *   </EuiFormRow>
+ * </EuiForm>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/form/|EuiForm documentation}
+ * @see {@link https://eui.elastic.co/docs/components/form.md|EuiForm documentation as Markdown, for agents}
  */
 export const EuiForm = forwardRef<HTMLElement, EuiFormProps>(
   (

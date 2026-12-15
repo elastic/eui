@@ -12,6 +12,8 @@ import { action } from 'storybook/actions';
 
 import { EuiTab } from './tab';
 import { EuiTabs, EuiTabsProps } from './tabs';
+import { EuiIcon } from '../icon';
+import { EuiNotificationBadge } from '../badge';
 
 const tabs = [
   {
@@ -86,4 +88,67 @@ export const LongTabContent: Story = {
       </>
     ),
   },
+};
+
+export const Basic: Story = {
+  args: { bottomBorder: true, expand: false, size: 'm' },
+  argTypes: {
+    bottomBorder: { control: 'boolean' },
+    expand: { control: 'boolean' },
+    size: { control: 'select', options: ['s', 'm', 'l'] },
+  },
+  render: function Render({ bottomBorder, expand, size }: EuiTabsProps) {
+    const [selectedId, setSelectedId] = useState('cobalt');
+
+    return (
+      <EuiTabs bottomBorder={bottomBorder} expand={expand} size={size}>
+        <EuiTab
+          isSelected={selectedId === 'cobalt'}
+          onClick={() => setSelectedId('cobalt')}
+        >
+          Cobalt
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'dextrose'}
+          onClick={() => setSelectedId('dextrose')}
+        >
+          Dextrose
+        </EuiTab>
+      </EuiTabs>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const TabsWithIconAndBadge: Story = {
+  render: function Render() {
+    const [selectedId, setSelectedId] = useState('cobalt');
+
+    return (
+      <EuiTabs>
+        <EuiTab
+          isSelected={selectedId === 'cobalt'}
+          onClick={() => setSelectedId('cobalt')}
+        >
+          Cobalt
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'hydrogen'}
+          onClick={() => setSelectedId('hydrogen')}
+          prepend={<EuiIcon type="chartHeatmap" aria-hidden={true} />}
+          disabled
+        >
+          Hydrogen
+        </EuiTab>
+        <EuiTab
+          isSelected={selectedId === 'glutamate'}
+          onClick={() => setSelectedId('glutamate')}
+          append={<EuiNotificationBadge size="m">10</EuiNotificationBadge>}
+        >
+          Monosodium Glutamate
+        </EuiTab>
+      </EuiTabs>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

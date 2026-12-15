@@ -16,11 +16,11 @@ export const getColorContrast = (textColor: string, backgroundColor: string) =>
 export const wcagContrastMin = 4.5; // WCAG AA minimum contrast ratio for normal (non-large) text
 
 /**
- * Creates a new color that meets or exceeds WCAG level AA
- * @param foreground - Color to manipulate
+ * Creates a new color that meets or exceeds WCAG level AA.
+ * Curried: pass the color first, then the background.
+ * @param _foreground - Color to manipulate
  * @param ratio - Amount to change in absolute terms. 0-10.
- * *
- * @param themeOrBackground - Color to use as the contrast basis or just pass EuiTheme
+ * @returns A function that takes the background color, or an `EuiTheme` whose `colors.body` is the background, and returns the adjusted color
  */
 export const makeHighContrastColor =
   (_foreground: string, ratio = 4.85) =>
@@ -91,10 +91,10 @@ Background: ${background}`
 /**
  * Creates a new color with increased contrast
  * Disabled content only needs a contrast of at least 2 because there is no interaction available
- * @param foreground - Color to manipulate
+ * Curried: pass the color first, then the background.
+ * @param color - Color to manipulate
  * @param ratio - Amount to change in absolute terms. 0-10.
- * *
- * @param themeOrBackground - Color to use as the contrast basis
+ * @returns A function that takes the background color, or a theme whose `colors.body` is the background, and returns the adjusted color
  */
 export const makeDisabledContrastColor =
   (color: string, ratio = 2) =>

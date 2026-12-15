@@ -81,12 +81,11 @@ export type EuiSelectableSearchableProps<T> = ExclusiveUnion<
   },
   {
     /**
-     * Hooks up a search box to filter the list (boolean)
+     * Adds a search box that filters the options as the user types. Needed for `searchProps` and the `children` search node.
      */
     searchable: true;
     /**
-     * Passes props down to the `EuiFieldSearch`.
-     * {@link EuiSelectableSearchProps}
+     * Props passed to the search `EuiFieldSearch`, such as `placeholder` or `onChange`. Only available when `searchable` is `true`. {@link EuiSelectableSearchProps}
      */
     searchProps?: EuiSelectableSearchableSearchProps<T>;
   }
@@ -100,8 +99,7 @@ export type EuiSelectableProps<T = {}> = CommonProps &
   Omit<HTMLAttributes<HTMLDivElement>, 'children' | 'onChange'> &
   EuiSelectableSearchableProps<T> & {
     /**
-     * Function that takes the `list` node and then
-     * the `search` node (if `searchable` is applied)
+     * Render function that receives the `list` node, then the `search` node (undefined unless `searchable`), and returns the layout to render.
      */
     children?: (
       list: ReactElement<
@@ -110,13 +108,11 @@ export type EuiSelectableProps<T = {}> = CommonProps &
       search: ReactElement<typeof EuiSelectableSearch> | undefined
     ) => ReactNode;
     /**
-     * Array of EuiSelectableOption objects. See {@link EuiSelectableOption}
+     * The options to show. `checked` on each option sets its selected state. See {@link EuiSelectableOption}
      */
     options: Array<EuiSelectableOption<T>>;
     /**
-     * Passes back the altered `options` array with selected options having `checked: 'on'`.
-     * Also passes back the React click/keyboard event as a second argument,
-     * and the option that triggered the onChange event as a third argument.
+     * Called when the user selects or deselects an option. Receives the updated `options` array (selected options have `checked: 'on'`), the click or keyboard event, and the changed option.
      */
     onChange?: (
       options: Array<EuiSelectableOption<T>>,
@@ -124,24 +120,20 @@ export type EuiSelectableProps<T = {}> = CommonProps &
       changedOption: EuiSelectableOption<T>
     ) => void;
     /**
-     * Passes back the current active option whenever the user changes the currently
-     * highlighted option via keyboard navigation or searching.
+     * Called with the highlighted option when it changes through keyboard navigation or searching.
      */
     onActiveOptionChange?: (option: EuiSelectableOption | null) => void;
     /**
-     * Sets the single selection policy of
-     * `false`: allows multiple selection
-     * `true`: only allows one selection
-     * `always`: can and must have only one selection
+     * Limits selection. `false` allows multiple selected options, `true` allows at most one, and `always` keeps exactly one selected (it cannot be deselected).
      * @default false
      */
     singleSelection?: EuiSelectableOptionsListProps['singleSelection'];
     /**
-     * Allows marking options as `checked='off'` as well as `'on'`
+     * Adds an exclude state. Clicking an option cycles it through selected (`checked: 'on'`), excluded (`'off'`) and unset.
      */
     allowExclusions?: boolean;
     /**
-     * Show an loading indicator while you load and hook up your data
+     * Replaces the list with a loading spinner and message. `errorMessage` takes precedence.
      */
     isLoading?: boolean;
     /**
@@ -151,54 +143,39 @@ export type EuiSelectableProps<T = {}> = CommonProps &
      */
     isInvalid?: boolean;
     /**
-     * Sets the max height in pixels or pass `full` to allow
-     * the whole group to fill the height of its container and
-     * allows the list grow as well
+     * Sets the list height in pixels, or `full` to fill the height of the container. When unset, a virtualized list fits up to 7 options and then scrolls.
      */
     height?: number | 'full';
     /**
-     * See {@link EuiSelectableOptionsListPropsWithDefaults}
+     * Props passed to the options list, such as `bordered`, `showIcons`, `textWrap`, `isVirtualized` and `rowHeight`. `EuiSelectableOptionsListPropsWithDefaults`
      */
     listProps?: EuiSelectableOptionsListPropsWithDefaults;
     /**
-     * Custom render function for each option.
-     * Returns `(option, searchValue)`
+     * Renders the label content of each option, replacing the default text. Called with the option and the current search value, and must return a node.
      */
     renderOption?: (
       option: EuiSelectableOption<T>,
       searchValue: string
     ) => ReactNode;
     /**
-     * Customize the loading message. Pass a string to simply change the text,
-     * or a node to replace the whole content.
+     * Message shown while `isLoading`. Pass a string to change the text, or a node to replace the whole content.
      */
     loadingMessage?: ReactElement | string;
     /**
-     * Customize the no matches message. Pass a string to simply change the text,
-     * or a node to replace the whole content.
+     * Message shown when the search matches no options. Pass a string to change the text, or a node to replace the whole content.
      */
     noMatchesMessage?: ReactElement | string;
     /**
-     * Customize the empty message. Pass a string to simply change the text,
-     * or a node to replace the whole content.
+     * Message shown when `options` is empty. Pass a string to change the text, or a node to replace the whole content.
      */
     emptyMessage?: ReactElement | string;
     /**
-     * Add an error message.
-     * The message will be shown when the value is not `null` or `undefined`.
-     * Pass a string to simply change the text, or a node to replace the whole content.
-     *
-     * `errorMessage={hasErrors ? 'My error message' : null}`
+     * Replaces the list with an error message whenever the value is not `null` or `undefined`, for example `hasErrors ? 'My error message' : null`. Pass a string or a node.
      */
     errorMessage?: ReactElement | string | null;
     /**
-     * Control whether or not options get filtered internally (i.e., whether filtering is
-     * handled by EUI or by you, the consumer).
-     * If set to `true`, all passed `options` will be displayed regardless of the user's
-     * search input.
-     *
-     * Additionally allows passing a configuration object which enables turning off
-     * search highlighting if needed.
+     * Set to `true` when you filter the options yourself: all `options` are then shown regardless of the search input.
+     * Pass an object with `highlightSearch: false` to do the same and turn off search highlighting.
      *
      * @default false
      */
@@ -210,7 +187,7 @@ export type EuiSelectableProps<T = {}> = CommonProps &
      */
     selectableScreenReaderText?: string;
     /**
-     * Optional custom option matcher function
+     * Decides whether an option matches the search value. Defaults to a case-insensitive partial match on `searchableLabel` or `label`. Not used when `isPreFiltered` is `true`.
      *
      * @example
      * const exactEqualityMatcher: EuiSelectableOptionMatcher = ({ option, searchValue }) => {
@@ -228,7 +205,32 @@ export interface EuiSelectableState<T> {
 }
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/selection/selectable/|EuiSelectable documentation}
+ * A list of options the user can select, optionally with a search box that filters them.
+ *
+ * @example
+ * ```tsx
+ * const [options, setOptions] = useState<EuiSelectableOption[]>([
+ *   { label: 'Titan' },
+ *   { label: 'Mimas', checked: 'on' },
+ *   { label: 'Dione' },
+ * ]);
+ *
+ * <EuiSelectable
+ *   aria-label="Choose moons"
+ *   onChange={setOptions}
+ *   options={options}
+ *   searchable
+ * >
+ *   {(list, search) => (
+ *     <>
+ *       {search}
+ *       {list}
+ *     </>
+ *   )}
+ * </EuiSelectable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/selectable/|EuiSelectable documentation}
+ * @see {@link https://eui.elastic.co/docs/components/selectable.md|EuiSelectable documentation as Markdown, for agents}
  */
 export class EuiSelectable<T = {}> extends Component<
   EuiSelectableProps<T>,

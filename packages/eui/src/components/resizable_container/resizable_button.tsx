@@ -62,6 +62,31 @@ export type EuiResizableButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
 /**
  * A generic button for indicating/facilitating resizable content,
  * usable outside of the EuiResizableContainer context
+ *
+ * @example
+ * ```tsx
+ * <EuiResizableContainer style={{ height: '200px' }}>
+ *   {(EuiResizablePanel, EuiResizableButton) => (
+ *     <>
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>First panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *
+ *       <EuiResizableButton />
+ *
+ *       <EuiResizablePanel initialSize={50} minSize="30%" tabIndex={0}>
+ *         <EuiText>
+ *           <p>Second panel</p>
+ *         </EuiText>
+ *       </EuiResizablePanel>
+ *     </>
+ *   )}
+ * </EuiResizableContainer>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container/|EuiResizableButton documentation}
+ * @see {@link https://eui.elastic.co/docs/components/resizable-container.md|EuiResizableButton documentation as Markdown, for agents}
  */
 export const EuiResizableButton = forwardRef<
   HTMLButtonElement,

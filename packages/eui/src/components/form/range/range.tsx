@@ -41,7 +41,23 @@ import { euiRangeStyles } from './range.styles';
 import { EuiI18n } from '../../i18n';
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/forms/numeric/range-sliders/|EuiRange documentation}
+ * A slider to pick a value within a range. Use it when the exact value does not matter.
+ *
+ * @example
+ * ```tsx
+ * const [value, setValue] = useState('50');
+ *
+ * <EuiRange
+ *   aria-label="Choose a value"
+ *   max={100}
+ *   min={0}
+ *   onChange={(event) => setValue(event.currentTarget.value)}
+ *   showLabels
+ *   value={value}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/range/|EuiRange documentation}
+ * @see {@link https://eui.elastic.co/docs/components/range.md|EuiRange documentation as Markdown, for agents}
  */
 export const EuiRange: FunctionComponent<EuiRangeProps> = ({
   min = 0,

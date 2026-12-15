@@ -153,3 +153,154 @@ export const Open: Story = {
     ],
   },
 };
+
+export const Basic: Story = {
+  args: {
+    compressed: false,
+    fullWidth: false,
+    isInvalid: false,
+    isLoading: false,
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isInvalid,
+    isLoading,
+  }: EuiSuperSelectProps) {
+    const options = [
+      { value: 'option-1', inputDisplay: 'Option 1' },
+      { value: 'option-2', inputDisplay: 'Option 2' },
+      { value: 'option-3', inputDisplay: 'Option 3' },
+    ];
+    const [value, setValue] = useState('option-1');
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={setValue}
+        options={options}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DropdownDisplay: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState<string | undefined>();
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          {
+            value: 'option-1',
+            inputDisplay: 'Option 1',
+            dropdownDisplay: (
+              <>
+                <strong>Option 1</strong>
+                <EuiText size="s" color="subdued">
+                  <p>Has a short description giving more detail.</p>
+                </EuiText>
+              </>
+            ),
+          },
+          {
+            value: 'option-2',
+            inputDisplay: 'Option 2',
+            dropdownDisplay: (
+              <>
+                <strong>Option 2</strong>
+                <EuiText size="s" color="subdued">
+                  <p>Has a short description giving more detail.</p>
+                </EuiText>
+              </>
+            ),
+          },
+        ]}
+        placeholder="Select an option"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Truncation: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState('option-2');
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option one' },
+          {
+            value: 'option-2',
+            inputDisplay: (
+              <span className="eui-textTruncate eui-displayBlock">
+                Option two has a super long text that gets truncated
+              </span>
+            ),
+          },
+        ]}
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPlaceholder: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState<string | undefined>();
+
+    return (
+      <EuiSuperSelect
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option 1' },
+          { value: 'option-2', inputDisplay: 'Option 2' },
+        ]}
+        placeholder="Select an option"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: function Render(_args: EuiSuperSelectProps) {
+    const [value, setValue] = useState('option-1');
+
+    return (
+      <EuiSuperSelect
+        append="MB"
+        aria-label="Choose an option"
+        onChange={setValue}
+        options={[
+          { value: 'option-1', inputDisplay: 'Option 1' },
+          { value: 'option-2', inputDisplay: 'Option 2' },
+        ]}
+        prepend="Size"
+        valueOfSelected={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

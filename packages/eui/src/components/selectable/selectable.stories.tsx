@@ -16,15 +16,18 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 
-import { EuiFlexItem } from '../flex';
+import { EuiFlexItem, EuiFlexGroup } from '../flex';
 import { EuiIcon } from '../icon';
 import { EuiSelectableOption } from './selectable_option';
 import {
   EuiSelectable,
   EuiSelectableOnChangeEvent,
+  EuiSelectableOptionMatcher,
   EuiSelectableProps,
 } from './selectable';
 import { EuiLink } from '../link';
+import { EuiBadge } from '../badge';
+import { EuiHighlight } from '../highlight';
 
 const toolTipProps = {
   toolTipContent: 'This is a tooltip!',
@@ -296,4 +299,522 @@ const StatefulSelectable = ({
       )}
     </EuiSelectable>
   );
+};
+
+export const Basic: Story = {
+  args: { isInvalid: false, isLoading: false },
+  argTypes: {
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: function Render({ isInvalid, isLoading }: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={setOptions}
+        options={options}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCustomContent: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Netherlands', data: { code: 'NL' } },
+      { label: 'Czech Republic', data: { code: 'CZ' } },
+      { label: 'South Africa', data: { code: 'ZA' } },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose countries"
+        onChange={setOptions}
+        options={options}
+        renderOption={(option, searchValue) => (
+          <EuiFlexGroup alignItems="center" gutterSize="s" responsive={false}>
+            <EuiFlexItem>
+              <EuiHighlight search={searchValue}>{option.label}</EuiHighlight>
+            </EuiFlexItem>
+            <EuiFlexItem grow={false}>
+              <EuiBadge>{option.data?.code}</EuiBadge>
+            </EuiFlexItem>
+          </EuiFlexGroup>
+        )}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Searchable: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+        searchable
+        searchProps={{ placeholder: 'Search moons' }}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithSingleSelection: Story = {
+  args: { singleSelection: 'always' },
+  argTypes: {
+    singleSelection: { control: 'radio', options: [true, false, 'always'] },
+  },
+  render: function Render({ singleSelection }: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose a moon"
+        onChange={setOptions}
+        options={options}
+        singleSelection={singleSelection}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithExclusions: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan', checked: 'on' },
+      { label: 'Mimas', checked: 'off' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        allowExclusions
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithMixedOption: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan', checked: 'mixed' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        allowExclusions
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCustomMessages: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        emptyMessage="No moons to show"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithHeight: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+      { label: 'Hyperion' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        height={120}
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithFullHeight: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+      { label: 'Hyperion' },
+    ]);
+
+    return (
+      <EuiFlexGroup direction="column" style={{ height: 200 }}>
+        <EuiSelectable
+          aria-label="Choose moons"
+          height="full"
+          onChange={setOptions}
+          options={options}
+        >
+          {(list, search) => (
+            <>
+              {search}
+              {list}
+            </>
+          )}
+        </EuiSelectable>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithTruncationProps: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan Titan Titan Titan Titan Titan Titan Titan Titan Titan' },
+      {
+        label: 'Mimas Mimas Mimas Mimas Mimas Mimas Mimas Mimas Mimas Mimas',
+        truncationProps: { truncation: 'middle' },
+      },
+      {
+        label: 'Dione Dione Dione Dione Dione Dione Dione Dione Dione Dione',
+        truncationProps: { truncation: 'start' },
+      },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        listProps={{ truncationProps: { truncation: 'end' } }}
+        onChange={setOptions}
+        options={options}
+        style={{ width: 250 }}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithOptionToolTip: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      {
+        label: 'Titan',
+        toolTipContent: "Saturn's largest moon",
+        toolTipProps: { position: 'right' },
+      },
+      {
+        label: 'Mimas',
+        toolTipContent: 'Has a giant crater',
+        toolTipProps: { position: 'right' },
+      },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithDisabledOptionToolTip: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      {
+        label: 'Titan',
+        disabled: true,
+        hasAriaDisabled: true,
+        toolTipContent: 'Not available for this mission',
+        toolTipProps: { position: 'right' },
+      },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPrependAndAppend: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan', prepend: <EuiIcon type="globe" aria-hidden={true} /> },
+      { label: 'Mimas', append: <EuiBadge>Small</EuiBadge> },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithoutIcons: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        listProps={{ showIcons: false }}
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithGroupLabels: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Inner moons', isGroupLabel: true },
+      { label: 'Mimas' },
+      { label: 'Enceladus' },
+      { label: 'Outer moons', isGroupLabel: true },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithTextWrap: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      {
+        label:
+          "Pandora is one of Saturn's moons, named for a Titaness of Greek mythology",
+      },
+      { label: 'Titan' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        listProps={{ isVirtualized: false, textWrap: 'wrap' }}
+        onChange={setOptions}
+        options={options}
+        style={{ width: 250 }}
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithOptionMatcher: Story = {
+  render: function Render(_args: EuiSelectableProps) {
+    const optionMatcher: EuiSelectableOptionMatcher<unknown> = ({
+      option,
+      normalizedSearchValue,
+    }) => option.label.toLowerCase().startsWith(normalizedSearchValue);
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Tethys' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        onChange={setOptions}
+        options={options}
+        optionMatcher={optionMatcher}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

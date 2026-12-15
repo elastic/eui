@@ -6,13 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiMarkdownEditor, EuiMarkdownEditorProps } from './markdown_editor';
 import { MODE_EDITING, MODE_VIEWING } from './markdown_modes';
 import { EuiButton } from '../button';
+import { EuiMarkdownParseError } from './markdown_types';
 
 const initialContent = `## Hello world!
 
@@ -156,4 +157,142 @@ const StatefulMarkdownEditor = ({
       }}
     />
   );
+};
+
+export const Basic: Story = {
+  args: { height: 250 },
+  argTypes: { height: { control: 'number' } },
+  render: function Render({ height }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={height}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ParseErrors: Story = {
+  render: function Render() {
+    const [value, setValue] = useState(
+      '## Errors\n\nThe tooltip is empty and will error\n\n!{tooltip[]()}'
+    );
+    const [errors, setErrors] = useState<EuiMarkdownParseError[]>([]);
+    const onParse = useCallback<NonNullable<EuiMarkdownEditorProps['onParse']>>(
+      (error, { messages }) => setErrors(error ? [error] : messages),
+      []
+    );
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor with errors"
+        errors={errors}
+        height={250}
+        onChange={setValue}
+        onParse={onParse}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ReadOnly: Story = {
+  args: { readOnly: true },
+  argTypes: { readOnly: { control: 'boolean' } },
+  render: function Render({ readOnly }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Sending your comment...');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        readOnly={readOnly}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomToolbar: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        toolbarProps={{
+          right: (
+            <EuiButton iconType="check" size="s">
+              Validate
+            </EuiButton>
+          ),
+        }}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const InitialViewMode: Story = {
+  args: { initialViewMode: 'viewing' },
+  argTypes: {
+    initialViewMode: { control: 'select', options: ['editing', 'viewing'] },
+  },
+  render: function Render({ initialViewMode }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        initialViewMode={initialViewMode}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const DroppedImages: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('Drop an image here.');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        dropHandlers={[
+          {
+            supportedFiles: ['PNG', 'JPEG'],
+            accepts: (itemType) => itemType.startsWith('image/'),
+            getFormattingForItem: (item) =>
+              new Promise((resolve) => {
+                const reader = new FileReader();
+                reader.onload = () =>
+                  resolve({
+                    text: `![${item.name}](${reader.result})`,
+                    config: { block: true },
+                  });
+                reader.readAsDataURL(item);
+              }),
+          },
+        ]}
+        height={250}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

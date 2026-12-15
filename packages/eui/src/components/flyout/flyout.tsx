@@ -76,6 +76,38 @@ export type EuiFlyoutProps<T extends ElementType = 'div' | 'nav'> = Omit<
   as?: T;
 };
 
+/**
+ * Panel that slides in from the side of the screen to show extra content or actions without leaving the page.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+ *   {isOpen && (
+ *     <EuiFlyout
+ *       aria-labelledby={titleId}
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiFlyoutHeader hasBorder>
+ *         <EuiTitle size="m">
+ *           <h2 id={titleId}>Flyout title</h2>
+ *         </EuiTitle>
+ *       </EuiFlyoutHeader>
+ *       <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+ *       <EuiFlyoutFooter>
+ *         <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+ *       </EuiFlyoutFooter>
+ *     </EuiFlyout>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/flyout/|EuiFlyout documentation}
+ * @see {@link https://eui.elastic.co/docs/components/flyout.md|EuiFlyout documentation as Markdown, for agents}
+ */
 export const EuiFlyout = forwardRef<
   HTMLDivElement | HTMLElement,
   EuiFlyoutProps<'div' | 'nav'>

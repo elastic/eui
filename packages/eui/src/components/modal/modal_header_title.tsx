@@ -23,6 +23,43 @@ export type EuiModalHeaderTitleProps = FunctionComponent<
     }
 >;
 
+/**
+ * Title of a modal, rendered as an `h1` by default with the `m` title size.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <>
+ *   <EuiButton onClick={() => setIsOpen(true)}>Save dashboard</EuiButton>
+ *   {isOpen && (
+ *     <EuiModal
+ *       aria-labelledby="modalTitleId"
+ *       onClose={() => setIsOpen(false)}
+ *     >
+ *       <EuiModalHeader>
+ *         <EuiModalHeaderTitle id="modalTitleId">
+ *           Save dashboard
+ *         </EuiModalHeaderTitle>
+ *       </EuiModalHeader>
+ *       <EuiModalBody>
+ *         Name your dashboard so you can find it later.
+ *       </EuiModalBody>
+ *       <EuiModalFooter>
+ *         <EuiButtonEmpty onClick={() => setIsOpen(false)}>
+ *           Cancel
+ *         </EuiButtonEmpty>
+ *         <EuiButton fill onClick={() => setIsOpen(false)}>
+ *           Save
+ *         </EuiButton>
+ *       </EuiModalFooter>
+ *     </EuiModal>
+ *   )}
+ * </>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/modal/|EuiModalHeaderTitle documentation}
+ * @see {@link https://eui.elastic.co/docs/components/modal.md|EuiModalHeaderTitle documentation as Markdown, for agents}
+ */
 export const EuiModalHeaderTitle: EuiModalHeaderTitleProps = ({
   className,
   children,

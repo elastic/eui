@@ -9,9 +9,11 @@
 import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiProgress, COLORS } from './progress';
+import { EuiProgress, COLORS, EuiProgressProps, SIZES } from './progress';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
 
 const meta: Meta<typeof EuiProgress> = {
   title: 'Display/EuiProgress',
@@ -169,4 +171,67 @@ export const DeterminateLoading: Story = {
       </EuiFlexGroup>
     );
   },
+};
+
+export const Basic: Story = {
+  args: {
+    color: 'success',
+    size: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, size }: EuiProgressProps) => (
+    <EuiProgress
+      color={color}
+      label="Upload"
+      max={100}
+      size={size}
+      value={70}
+      valueText
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Chart: Story = {
+  render: (_args: EuiProgressProps) => (
+    <EuiPanel color="transparent" paddingSize="none" style={{ maxWidth: 240 }}>
+      <EuiProgress
+        color="success"
+        label="Basic percentage"
+        max={100}
+        size="s"
+        value={80}
+        valueText
+      />
+      <EuiSpacer size="s" />
+      <EuiProgress
+        color="success"
+        label="Another percentage"
+        max={100}
+        size="s"
+        value={45}
+        valueText
+      />
+      <EuiSpacer size="s" />
+      <EuiProgress
+        color="success"
+        label="Custom valueText"
+        max={100}
+        size="s"
+        value={40}
+        valueText={<span>4,005,678</span>}
+      />
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const FixedPosition: Story = {
+  render: (_args: EuiProgressProps) => (
+    <EuiProgress color="primary" position="fixed" size="xs" />
+  ),
+  parameters: { vrt: { skip: true } },
 };

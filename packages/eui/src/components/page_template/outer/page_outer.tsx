@@ -19,17 +19,15 @@ export interface _EuiPageOuterProps
   extends CommonProps,
     HTMLAttributes<HTMLDivElement> {
   /**
-   * Adds `flex-grow: 1` to the whole page for stretching to fit vertically.
-   * Must be wrapped inside a flexbox, preferrably with `min-height: 100vh`
+   * Adds `flex-grow: 1` so the page stretches to fill its parent. The parent must be a flex container, ideally with `min-height: 100vh`.
    */
   grow?: boolean;
   /**
-   * Changes the `flex-direction` property.
-   * Flip to `column` when not including a sidebar.
+   * Sets the `flex-direction` of the page. Use `column` when there is no sidebar. Always `column` within the `responsive` breakpoints.
    */
   direction?: PageDirections;
   /**
-   * When direction is `row`, it will flip to `column` when within these breakpoints.
+   * Breakpoints at which the page switches to a `column` direction. Also used to move the content border from the left to the top edge.
    */
   responsive?: _EuiThemeBreakpoint[];
 }

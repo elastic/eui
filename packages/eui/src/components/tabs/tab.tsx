@@ -24,7 +24,13 @@ import { euiTabStyles, euiTabContentStyles } from './tab.styles';
 import { EuiTabsContext } from './tabs_context';
 
 export interface EuiTabProps extends CommonProps {
+  /**
+   * Marks the tab as the selected one. Sets `aria-selected` and makes only the selected tab part of the tab order.
+   */
   isSelected?: boolean;
+  /**
+   * Disables the tab. A tab with an invalid `href` is also disabled.
+   */
   disabled?: boolean;
   /**
    * Places content before the tab content/children.
@@ -40,17 +46,51 @@ export interface EuiTabProps extends CommonProps {
 
 type EuiTabPropsForAnchor = EuiTabProps &
   Omit<AnchorHTMLAttributes<HTMLAnchorElement>, 'onClick' | 'href'> & {
+    /**
+     * Renders the tab as a link. Unsafe URLs are rejected and render a disabled button instead.
+     */
     href?: string;
+    /**
+     * Called when the user clicks the tab.
+     */
     onClick?: MouseEventHandler<HTMLAnchorElement>;
   };
 
 type EuiTabPropsForButton = EuiTabProps &
   Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'onClick'> & {
+    /**
+     * Called when the user clicks the tab.
+     */
     onClick?: MouseEventHandler<HTMLButtonElement>;
   };
 
 export type Props = ExclusiveUnion<EuiTabPropsForAnchor, EuiTabPropsForButton>;
 
+/**
+ * A single tab of `EuiTabs`. Renders a button, or a link when `href` is set.
+ *
+ * @example
+ * ```tsx
+ * const [selectedId, setSelectedId] = useState('cobalt');
+ *
+ * <EuiTabs>
+ *   <EuiTab
+ *     isSelected={selectedId === 'cobalt'}
+ *     onClick={() => setSelectedId('cobalt')}
+ *   >
+ *     Cobalt
+ *   </EuiTab>
+ *   <EuiTab
+ *     isSelected={selectedId === 'dextrose'}
+ *     onClick={() => setSelectedId('dextrose')}
+ *   >
+ *     Dextrose
+ *   </EuiTab>
+ * </EuiTabs>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/tabs/|EuiTab documentation}
+ * @see {@link https://eui.elastic.co/docs/components/tabs.md|EuiTab documentation as Markdown, for agents}
+ */
 export const EuiTab: FunctionComponent<Props> = ({
   isSelected,
   children,

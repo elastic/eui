@@ -12,16 +12,48 @@ import { CommonProps } from '../common';
 export type EuiTableHeaderProps = CommonProps &
   HTMLAttributes<HTMLElement> & {
     /**
-     * Children must be valid DOM structure residing within `<thead>`.
-     * Use `<td> | <th>` by default, or `<tr><th/></tr>` when `wrapWithTableRow=false`
+     * Header cells. Use `td` or `th` elements by default, or `tr` elements when `wrapWithTableRow` is `false`.
      */
     children?: ReactNode;
     /**
-     * Automatically adds a wrapping `<tr>` element around the children
+     * Wraps the children in a `<tr>`. Set to `false` to render them directly inside `<thead>`, for example to provide your own rows.
      */
     wrapWithTableRow?: boolean;
   };
 
+/**
+ * Renders the `<thead>` of an `EuiTable`.
+ *
+ * @example
+ * ```tsx
+ * <EuiTable>
+ *   <EuiTableHeader>
+ *     <EuiTableHeaderCell>Name</EuiTableHeaderCell>
+ *     <EuiTableHeaderCell align="right">Size</EuiTableHeaderCell>
+ *   </EuiTableHeader>
+ *   <EuiTableBody>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         report.pdf
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         2 MB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *     <EuiTableRow>
+ *       <EuiTableRowCell mobileOptions={{ header: 'Name' }}>
+ *         notes.txt
+ *       </EuiTableRowCell>
+ *       <EuiTableRowCell align="right" mobileOptions={{ header: 'Size' }}>
+ *         12 KB
+ *       </EuiTableRowCell>
+ *     </EuiTableRow>
+ *   </EuiTableBody>
+ * </EuiTable>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/custom-table/|EuiTableHeader documentation}
+ * @see {@link https://eui.elastic.co/docs/components/custom-table.md|EuiTableHeader documentation as Markdown, for agents}
+ */
 export const EuiTableHeader: FunctionComponent<EuiTableHeaderProps> = ({
   children,
   className,

@@ -13,6 +13,10 @@ import { disableStorybookControls } from '../../../../.storybook/utils';
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiButtonEmpty, EuiButtonEmptyProps } from './button_empty';
+import { EuiPanel } from '../../panel';
+import { EuiTitle } from '../../title';
+import { EuiHorizontalRule } from '../../horizontal_rule';
+import { EuiButton } from '../button';
 
 const meta: Meta<EuiButtonEmptyProps> = {
   title: 'Navigation/EuiButtonEmpty',
@@ -23,6 +27,12 @@ const meta: Meta<EuiButtonEmptyProps> = {
     },
     iconType: { control: 'text' },
     target: { control: 'text' },
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
   },
   args: {
     // Component defaults
@@ -106,4 +116,71 @@ const renderButtons = (button: React.JSX.Element) => {
       </EuiFlexItem>
     </>
   );
+};
+
+export const Flush: Story = {
+  render: () => (
+    <EuiFlexGroup gutterSize="s" responsive={false}>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel color="plain" hasBorder>
+          <EuiTitle size="xs">
+            <h4>Title of panel</h4>
+          </EuiTitle>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="left">Flush left</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel css={{ textAlign: 'right' }} color="plain" hasBorder>
+          <EuiButton size="s">Button</EuiButton>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="right">Flush right</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Sizes: Story = {
+  args: {
+    size: 'xs',
+    children: 'Tertiary action',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Loading: Story = {
+  args: {
+    isLoading: true,
+    iconType: 'download',
+    children: 'Downloading',
+  },
+  argTypes: {
+    isLoading: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Disabled: Story = {
+  args: {
+    isDisabled: true,
+    children: 'Tertiary action',
+  },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    hasAriaDisabled: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Selected: Story = {
+  args: {
+    isSelected: true,
+    children: 'Filters',
+  },
+  argTypes: {
+    isSelected: { control: 'boolean' },
+  },
+  parameters: { vrt: { skip: true } },
 };

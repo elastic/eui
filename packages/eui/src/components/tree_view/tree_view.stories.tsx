@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiIcon } from '../icon';
@@ -111,4 +111,191 @@ export const Playground: Story = {
       },
     ],
   },
+};
+
+const items = [
+  {
+    label: 'Item One',
+    id: 'item_one',
+    icon: <EuiIcon type="folder" aria-hidden={true} />,
+    iconWhenExpanded: <EuiIcon type="folderOpen" aria-hidden={true} />,
+    isExpanded: true,
+    children: [
+      {
+        label: 'Item A',
+        id: 'item_a',
+        icon: <EuiIcon type="document" aria-hidden={true} />,
+      },
+      {
+        label: 'Item B',
+        id: 'item_b',
+        icon: <EuiIcon type="chevronSingleRight" aria-hidden={true} />,
+        iconWhenExpanded: (
+          <EuiIcon type="chevronSingleDown" aria-hidden={true} />
+        ),
+        children: [
+          {
+            label: 'A Cloud',
+            id: 'item_cloud',
+            icon: <EuiToken iconType="tokenConstant" />,
+          },
+        ],
+      },
+    ],
+  },
+  {
+    label: 'Item Two',
+    id: 'item_two',
+  },
+];
+
+export const Basic: Story = {
+  args: {
+    display: 'default',
+    expandByDefault: false,
+    showExpansionArrows: false,
+  },
+  argTypes: {
+    display: { control: 'select', options: ['default', 'compressed'] },
+    expandByDefault: { control: 'boolean' },
+    showExpansionArrows: { control: 'boolean' },
+  },
+  render: ({
+    display,
+    expandByDefault,
+    showExpansionArrows,
+  }: EuiTreeViewProps) => (
+    <EuiTreeView
+      aria-label="Sample folder tree"
+      display={display}
+      expandByDefault={expandByDefault}
+      items={items}
+      showExpansionArrows={showExpansionArrows}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcons: Story = {
+  render: () => (
+    <EuiTreeView
+      aria-label="Folder tree with icons"
+      items={[
+        {
+          label: 'src',
+          id: 'src',
+          icon: <EuiIcon type="folder" aria-hidden={true} />,
+          iconWhenExpanded: <EuiIcon type="folderOpen" aria-hidden={true} />,
+          children: [
+            {
+              label: 'index.ts',
+              id: 'index',
+              icon: <EuiIcon type="document" aria-hidden={true} />,
+            },
+            {
+              label: 'MAX_RETRIES',
+              id: 'max_retries',
+              icon: <EuiToken iconType="tokenConstant" />,
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Expansion: Story = {
+  args: { showExpansionArrows: true },
+  argTypes: { showExpansionArrows: { control: 'boolean' } },
+  render: ({ showExpansionArrows }: EuiTreeViewProps) => (
+    <EuiTreeView
+      aria-label="Folder tree with an expanded node"
+      items={[
+        {
+          label: 'src',
+          id: 'src',
+          isExpanded: true,
+          children: [
+            { label: 'index.ts', id: 'index' },
+            {
+              label: 'components',
+              id: 'components',
+              children: [{ label: 'button.tsx', id: 'button' }],
+            },
+          ],
+        },
+        { label: 'README.md', id: 'readme' },
+      ]}
+      showExpansionArrows={showExpansionArrows}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Compressed: Story = {
+  args: { display: 'compressed' },
+  argTypes: {
+    display: { control: 'select', options: ['default', 'compressed'] },
+  },
+  render: ({ display }: EuiTreeViewProps) => (
+    <EuiTreeView
+      aria-label="Compressed folder tree"
+      display={display}
+      items={[
+        {
+          label: 'src',
+          id: 'src',
+          icon: <EuiIcon type="folder" size="s" aria-hidden={true} />,
+          iconWhenExpanded: (
+            <EuiIcon type="folderOpen" size="s" aria-hidden={true} />
+          ),
+          isExpanded: true,
+          children: [
+            {
+              label: 'MAX_RETRIES',
+              id: 'max_retries',
+              icon: <EuiToken iconType="tokenConstant" size="xs" />,
+            },
+            {
+              label: 'index.ts',
+              id: 'index',
+              icon: <EuiIcon type="document" size="s" aria-hidden={true} />,
+            },
+          ],
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithCallback: Story = {
+  render: function Render(_args: EuiTreeViewProps) {
+    const [clicks, setClicks] = useState(0);
+
+    return (
+      <EuiTreeView
+        aria-label="Folder tree with a click callback"
+        items={[
+          {
+            label: 'src',
+            id: 'src',
+            isExpanded: true,
+            children: [
+              {
+                label: `Clicked ${clicks} times`,
+                id: 'index',
+                callback: () => {
+                  setClicks(clicks + 1);
+                  return '';
+                },
+              },
+            ],
+          },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

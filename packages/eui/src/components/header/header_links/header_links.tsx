@@ -42,31 +42,52 @@ type EuiHeaderLinksPopoverButtonProps =
 export type EuiHeaderLinksProps = CommonProps &
   Omit<HTMLAttributes<HTMLElement>, 'children'> & {
     /**
-     * Takes any rendered node(s), typically of `EuiHeaderLink`s.
-     *
-     * Optionally takes a render function that will pass a callback allowing you
-     * to close the mobile popover from within your popover content.
+     * Links to render, typically `EuiHeaderLink`s. Can be a function that receives a callback to close the popover shown at small sizes.
      */
     children?: ReactNode | ((closeMobilePopover: () => void) => ReactNode);
     /**
-     * Spacing between direct children
+     * Space between the links. Only applies outside the popover.
      */
     gutterSize?: EuiHeaderLinksGutterSize;
     /**
-     * A list of named breakpoints at which to show the popover version
+     * Breakpoints at which the links collapse into a popover menu. Use `all` to always show the popover and `none` to never show it.
      */
     popoverBreakpoints?: EuiBreakpointSize[] | 'all' | 'none';
     /**
-     * Extend the functionality of the EuiPopover.button which is a EuiHeaderSectionItemButton.
-     * With the addition of `iconType` to change the display icon which defaults to `apps`
+     * Props for the button that opens the popover (an `EuiHeaderSectionItemButton`). `iconType` sets its icon, `apps` by default.
      */
     popoverButtonProps?: EuiHeaderLinksPopoverButtonProps;
     /**
-     * Extend the functionality of the EuiPopover
+     * Props passed to the `EuiPopover` shown at small sizes. `button` and `closePopover` are set by the component.
      */
     popoverProps?: Omit<EuiPopoverProps, 'button' | 'closePopover'>;
   };
 
+/**
+ * Navigation list of header links that collapses into a popover menu at small screen sizes.
+ *
+ * @example
+ * ```tsx
+ * <EuiHeader
+ *   sections={[
+ *     {
+ *       items: [<EuiHeaderLogo href="#" aria-label="Go to home page" />],
+ *       breadcrumbs: [{ text: 'Management', href: '#' }, { text: 'Users' }],
+ *     },
+ *     {
+ *       items: [
+ *         <EuiHeaderLinks>
+ *           <EuiHeaderLink>Docs</EuiHeaderLink>
+ *           <EuiHeaderLink>Support</EuiHeaderLink>
+ *         </EuiHeaderLinks>,
+ *       ],
+ *     },
+ *   ]}
+ * />
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/header/|EuiHeaderLinks documentation}
+ * @see {@link https://eui.elastic.co/docs/components/header.md|EuiHeaderLinks documentation as Markdown, for agents}
+ */
 export const EuiHeaderLinks: FunctionComponent<EuiHeaderLinksProps> = ({
   children,
   className,

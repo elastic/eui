@@ -89,3 +89,25 @@ export const MultiplePopovers: Story = {
     </EuiFilterGroup>
   ),
 };
+
+export const Basic: Story = {
+  args: { display: 'regular', fullWidth: false, showDividers: true },
+  argTypes: {
+    display: { control: 'select', options: ['regular', 'highlighted'] },
+    fullWidth: { control: 'boolean' },
+    showDividers: { control: 'boolean' },
+  },
+  render: ({ display, fullWidth, showDividers }: EuiFilterGroupProps) => (
+    <EuiFilterGroup
+      display={display}
+      fullWidth={fullWidth}
+      showDividers={showDividers}
+    >
+      <EuiFilterButton isToggle isSelected hasActiveFilters>
+        Open
+      </EuiFilterButton>
+      <EuiFilterButton isToggle>Closed</EuiFilterButton>
+    </EuiFilterGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};

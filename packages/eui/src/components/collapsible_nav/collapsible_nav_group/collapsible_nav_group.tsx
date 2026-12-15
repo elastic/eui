@@ -25,6 +25,9 @@ import { euiCollapsibleNavGroupStyles } from './collapsible_nav_group.styles';
 export const BACKGROUNDS = ['none', 'light', 'dark'] as const;
 type Background = (typeof BACKGROUNDS)[number];
 
+/**
+ * A section of a `EuiCollapsibleNav` with an optional title and icon, that can optionally collapse like an accordion.
+ */
 export interface EuiCollapsibleNavGroupInterface extends CommonProps {
   /**
    * ReactNode to render as this component's content
@@ -39,7 +42,7 @@ export interface EuiCollapsibleNavGroupInterface extends CommonProps {
    */
   iconSize?: IconSize;
   /**
-   * Further extend the props applied to EuiIcon
+   * Extra props passed to the title's `EuiIcon`. `type` and `size` come from `iconType` and `iconSize`.
    */
   iconProps?: Omit<EuiIconProps, 'type' | 'size'>;
   /**
@@ -47,12 +50,11 @@ export interface EuiCollapsibleNavGroupInterface extends CommonProps {
    */
   id?: string;
   /**
-   * Adds a background color to the entire group,
-   * applying the correct text color to the `title` only
+   * Sets the background of the whole group. `dark` also renders the group in dark color mode and uses light text for the title and accordion arrow.
    */
   background?: Background;
   /**
-   * Determines the title's heading element
+   * Element used to render the `title`. Use a heading level that fits the page outline, or `span` for no heading semantics.
    */
   titleElement?: 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'span';
   /**
@@ -96,6 +98,30 @@ export type EuiCollapsibleNavGroupProps = ExclusiveUnion<
   GroupAsDiv
 >;
 
+/**
+ * A titled group of items inside `EuiCollapsibleNav`. It can be an accordion that expands and collapses.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <EuiCollapsibleNav
+ *   isOpen={isOpen}
+ *   onClose={() => setIsOpen(false)}
+ *   button={
+ *     <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+ *   }
+ * >
+ *   <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+ *     <EuiText size="s">
+ *       <p>Nav content</p>
+ *     </EuiText>
+ *   </EuiCollapsibleNavGroup>
+ * </EuiCollapsibleNav>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/collapsible-nav/|EuiCollapsibleNavGroup documentation}
+ * @see {@link https://eui.elastic.co/docs/components/collapsible-nav.md|EuiCollapsibleNavGroup documentation as Markdown, for agents}
+ */
 export const EuiCollapsibleNavGroup: FunctionComponent<
   EuiCollapsibleNavGroupProps
 > = ({

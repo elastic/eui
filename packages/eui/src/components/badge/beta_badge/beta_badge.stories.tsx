@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiTitle } from '../../title';
 
-import { EuiBetaBadge, EuiBetaBadgeProps } from './beta_badge';
+import { EuiBetaBadge, EuiBetaBadgeProps, COLORS, SIZES } from './beta_badge';
 
 const meta: Meta<EuiBetaBadgeProps> = {
   title: 'Display/EuiBetaBadge',
@@ -57,4 +57,48 @@ export const TitleAlignment: Story = {
       </h1>
     </EuiTitle>
   ),
+};
+
+export const Basic: Story = {
+  args: { color: 'hollow', label: 'Beta', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    label: { control: 'text' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, label, size }: EuiBetaBadgeProps) => (
+    <EuiBetaBadge
+      color={color}
+      label={label}
+      size={size}
+      tooltipContent="This functionality is still under development and not ready for production usage."
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithIcon: Story = {
+  args: {
+    iconType: 'beta',
+    label: 'Beta',
+    tooltipContent:
+      'This functionality is still under development and not ready for production usage.',
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Clickable: Story = {
+  args: { href: 'https://www.elastic.co', label: 'Beta', target: '_blank' },
+  parameters: { vrt: { skip: true } },
+};
+
+export const AlignedWithTitle: Story = {
+  render: (_args: EuiBetaBadgeProps) => (
+    <EuiTitle size="s">
+      <h2>
+        Cluster overview <EuiBetaBadge alignment="middle" label="Beta" />
+      </h2>
+    </EuiTitle>
+  ),
+  parameters: { vrt: { skip: true } },
 };

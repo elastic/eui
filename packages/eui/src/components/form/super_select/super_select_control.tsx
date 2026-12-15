@@ -33,8 +33,12 @@ import { euiSuperSelectControlStyles } from './super_select.styles';
 export interface EuiSuperSelectControlProps<T>
   extends CommonProps,
     Omit<ButtonHTMLAttributes<HTMLButtonElement>, 'value' | 'placeholder'> {
+  /**
+   * Ref to the button element that toggles the options list. Ignored by `EuiSuperSelect`, which sets its own ref for focus management.
+   */
   buttonRef?: Ref<HTMLButtonElement>;
   /**
+   * Reduces the height of the control and its prepend and append nodes.
    * @default false
    */
   compressed?: boolean;
@@ -45,16 +49,27 @@ export interface EuiSuperSelectControlProps<T>
    */
   fullWidth?: boolean;
   /**
+   * Shows the invalid state styling and icon.
    * @default false
    */
   isInvalid?: boolean;
   /**
+   * Shows a loading spinner on the right side of the control.
    * @default false
    */
   isLoading?: boolean;
+  /**
+   * Applies read-only styling and disables the button, so the options cannot be opened.
+   */
   readOnly?: boolean;
 
+  /**
+   * Sets the `name` of the hidden input that holds the selected value, for native form submission.
+   */
   name?: string;
+  /**
+   * Shown instead of the selected option when no option matches the current value.
+   */
   placeholder?: ReactNode;
   value?: T;
 

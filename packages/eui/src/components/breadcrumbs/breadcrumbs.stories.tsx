@@ -9,8 +9,10 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
-import type { EuiBreadcrumbsProps } from './types';
+import type { EuiBreadcrumbsProps, EuiBreadcrumbProps } from './types';
 import { EuiBreadcrumbs } from './breadcrumbs';
+import React from 'react';
+import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
 
 const meta: Meta<EuiBreadcrumbsProps> = {
   title: 'Navigation/EuiBreadcrumbs',
@@ -94,4 +96,114 @@ export const ApplicationHighContrastDark: Story = {
     ...Playground.args,
     type: 'application',
   },
+};
+
+export const Basic: Story = {
+  args: { type: 'page' },
+  argTypes: {
+    type: { control: 'select', options: ['page', 'application'] },
+  },
+  render: ({ type }: EuiBreadcrumbsProps) => (
+    <EuiBreadcrumbs
+      aria-label="Breadcrumbs example"
+      breadcrumbs={[
+        { text: 'Animals', href: '#' },
+        { text: 'Reptiles', href: '#' },
+        { text: 'Boa constrictor' },
+      ]}
+      type={type}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Truncation: Story = {
+  render: function Render(_args: EuiBreadcrumbsProps) {
+    const breadcrumbs: EuiBreadcrumbProps[] = [
+      { text: 'Animals', href: '#' },
+      {
+        text: 'Metazoans is a real mouthful, especially for creatures without mouths',
+        href: '#',
+      },
+      { text: 'Chordates', href: '#' },
+      {
+        text: 'Nebulosa subspecies is also a real mouthful, especially for creatures without mouths',
+      },
+    ];
+
+    return (
+      <EuiBreadcrumbs
+        aria-label="Breadcrumbs with long labels"
+        breadcrumbs={breadcrumbs}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithPopover: Story = {
+  render: function Render(_args: EuiBreadcrumbsProps) {
+    const breadcrumbs: EuiBreadcrumbProps[] = [
+      { text: 'Animals', href: '#' },
+      {
+        text: 'Reptiles',
+        popoverContent: (closePopover) => (
+          <EuiContextMenuPanel
+            items={[
+              <EuiContextMenuItem key="boa" onClick={closePopover}>
+                Boa constrictor
+              </EuiContextMenuItem>,
+              <EuiContextMenuItem key="python" onClick={closePopover}>
+                Python
+              </EuiContextMenuItem>,
+            ]}
+          />
+        ),
+        popoverProps: { panelPaddingSize: 'none' },
+      },
+      { text: 'Boa constrictor' },
+    ];
+
+    return (
+      <EuiBreadcrumbs
+        aria-label="Breadcrumbs with a popover"
+        breadcrumbs={breadcrumbs}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+const animalBreadcrumbs: EuiBreadcrumbProps[] = [
+  { text: 'Animals', href: '#' },
+  { text: 'Chordates', href: '#' },
+  { text: 'Reptiles', href: '#' },
+  { text: 'Snakes', href: '#' },
+  { text: 'Boas', href: '#' },
+  { text: 'Boa constrictor' },
+];
+
+export const MaxItems: Story = {
+  args: { max: 3 },
+  argTypes: {
+    max: { control: 'number' },
+  },
+  render: ({ max }: EuiBreadcrumbsProps) => (
+    <EuiBreadcrumbs
+      aria-label="Breadcrumbs with a limit"
+      breadcrumbs={animalBreadcrumbs}
+      max={max}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Responsive: Story = {
+  render: (_args: EuiBreadcrumbsProps) => (
+    <EuiBreadcrumbs
+      aria-label="Responsive breadcrumbs"
+      breadcrumbs={animalBreadcrumbs}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

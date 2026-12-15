@@ -61,77 +61,76 @@ export type EuiListGroupItemProps = CommonProps &
   > &
   EuiDisabledProps & {
     /**
-     * By default the item will get the color `text`.
-     * You can customize the color of the item by passing a color name.
+     * Color of the item label and icon. Ignored while the item is active or disabled.
      * @default 'text'
      */
     color?: EuiListGroupItemColor;
 
     /**
-     * Content to be displayed in the list item
+     * Content of the item. Also used as the tooltip text unless `toolTipText` is set.
      */
     label: ReactNode;
 
     /**
-     * Apply styles indicating an item is active
+     * Marks the item as selected and applies the active styles, which override `color`.
      */
     isActive?: boolean;
 
     /**
-     * Make the list item label a link.
-     * While permitted, `href` and `onClick` should not be used together in most cases and may create problems.
+     * Renders the item as a link. An invalid or unsafe URL renders the item as a disabled button.
+     * Avoid combining it with `onClick`.
      */
     href?: string;
+    /**
+     * Link `rel` attribute. Secure values are added automatically when `target` is `_blank`.
+     */
     rel?: string;
+    /**
+     * Link `target` attribute, for example `_blank` to open in a new tab.
+     */
     target?: string;
     /**
-     * Set to true to show an icon indicating that it is an external link;
-     * Defaults to true if `target="_blank"`
+     * Shows an icon indicating an external link. Only applies with `href`. Defaults to `true` when `target` is `_blank`.
      */
     external?: boolean;
 
     /**
-     * Adds `EuiIcon` of `EuiIcon.type`
+     * Type of the `EuiIcon` shown before the label. Takes precedence over `icon`.
      */
     iconType?: IconType;
 
     /**
-     * Further extend the props applied to EuiIcon
+     * Extra props passed to the `EuiIcon` rendered for `iconType`. Its `css` also applies to a custom `icon`.
      */
     iconProps?: Omit<EuiIconProps, 'type'>;
 
     /**
-     * Custom node to pass as the icon. Cannot be used in conjunction
-     * with `iconType` and `iconProps`.
+     * Custom element shown before the label instead of an `EuiIcon`. Ignored when `iconType` is set.
      */
     icon?: ReactElement;
 
     /**
-     * Display tooltip on list item
+     * Shows a tooltip on the item. Also removes the native `title` attribute from the label.
      */
     showToolTip?: boolean;
 
     /**
-     * An object of {@link EuiListGroupItemExtraAction} props.
-     * Adds an `EuiButtonIcon` to the right side of the item; `iconType` is required;
-     * pass `alwaysShow` if you don't want the default behavior of only showing on hover
+     * Props for an `EuiButtonIcon` shown at the end of the item. `iconType` is required. Set `alwaysShow` to keep it visible instead of showing on hover.
      */
     extraAction?: EuiListGroupItemExtraActionProps;
 
     /**
-     * Make the list item label a button.
-     * While permitted, `href` and `onClick` should not be used together in most cases and may create problems.
+     * Renders the item as a button and is called when it is clicked. Avoid combining it with `href`.
      */
     onClick?: MouseEventHandler<HTMLButtonElement>;
 
     /**
-     * Allow link text to wrap
+     * Wraps a long label onto multiple lines instead of truncating it.
      */
     wrapText?: boolean;
 
     /**
-     * Pass-through ref reference specifically for targeting
-     * instances where the item content is rendered as a `button`
+     * Ref to the `button` element. Only set when the item renders as a button, for example with `onClick`.
      */
     buttonRef?: React.Ref<HTMLButtonElement>;
 
@@ -148,6 +147,21 @@ export type EuiListGroupItemProps = CommonProps &
     toolTipProps?: Partial<EuiToolTipProps>;
   };
 
+/**
+ * A single item of an `EuiListGroup`, rendered as a link, a button or plain text depending on `href` and `onClick`.
+ *
+ * @example
+ * ```tsx
+ * <EuiListGroup>
+ *   <EuiListGroupItem label="First item" />
+ *   <EuiListGroupItem label="Second item" />
+ *   <EuiListGroupItem label="Third item" isActive />
+ *   <EuiListGroupItem label="Fourth item" isDisabled />
+ * </EuiListGroup>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/list-group/|EuiListGroupItem documentation}
+ * @see {@link https://eui.elastic.co/docs/components/list-group.md|EuiListGroupItem documentation as Markdown, for agents}
+ */
 export const EuiListGroupItem: FunctionComponent<EuiListGroupItemProps> = ({
   label,
   isActive = false,

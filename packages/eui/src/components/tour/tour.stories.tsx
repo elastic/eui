@@ -11,7 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiFlexGroup } from '../flex';
-import { EuiButton, EuiButtonIcon } from '../button';
+import { EuiButton, EuiButtonEmpty, EuiButtonIcon } from '../button';
+import { EuiFieldText } from '../form/field_text';
 import { EuiTour, EuiTourProps } from './tour';
 import { EuiTourStep } from './tour_step';
 
@@ -120,4 +121,56 @@ const StatefulTour = (props: EuiTourProps) => {
       }}
     </EuiTour>
   );
+};
+
+export const WithRenderProp: Story = {
+  render: () => (
+    <EuiTour
+      initialState={{
+        currentTourStep: 1,
+        isTourActive: true,
+        tourPopoverWidth: 360,
+        tourSubtitle: 'Demo tour',
+      }}
+      steps={[
+        {
+          anchorPosition: 'downLeft',
+          children: <EuiFieldText aria-label="Query" placeholder="Query" />,
+          content: 'Type a query. It runs against the sample data.',
+          onFinish: () => {},
+          step: 1,
+          stepsTotal: 2,
+          title: 'Write a query',
+        },
+        {
+          anchorPosition: 'downLeft',
+          children: (
+            <EuiButton fill size="s">
+              Save
+            </EuiButton>
+          ),
+          content: 'Save the query to keep your changes.',
+          onFinish: () => {},
+          step: 2,
+          stepsTotal: 2,
+          title: 'Save',
+        },
+      ]}
+    >
+      {([stepOne, stepTwo], actions) => (
+        <EuiFlexGroup alignItems="flexStart" gutterSize="xl">
+          <EuiTourStep
+            {...stepOne}
+            footerAction={
+              <EuiButtonEmpty size="xs" onClick={actions.incrementStep}>
+                Next
+              </EuiButtonEmpty>
+            }
+          />
+          <EuiTourStep {...stepTwo} onFinish={() => actions.finishTour()} />
+        </EuiFlexGroup>
+      )}
+    </EuiTour>
+  ),
+  parameters: { vrt: { skip: true }, codeSnippet: { skip: false } },
 };

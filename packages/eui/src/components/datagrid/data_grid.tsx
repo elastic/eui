@@ -116,7 +116,31 @@ const cellPaddingsToClassMap: {
 const emptyVirtualizationOptions = {};
 
 /**
+ * A grid for large data sets with column controls, sorting, pagination, cell virtualization and keyboard navigation.
+ *
+ * @example
+ * ```tsx
+ * const columns = [{ id: 'name' }, { id: 'email' }];
+ *
+ * const data: Array<Record<string, string>> = [
+ *   { name: 'Ada Lovelace', email: 'ada@example.com' },
+ *   { name: 'Grace Hopper', email: 'grace@example.com' },
+ * ];
+ *
+ * const [visibleColumns, setVisibleColumns] = useState(
+ *   columns.map(({ id }) => id)
+ * );
+ *
+ * <EuiDataGrid
+ *   aria-label="Users"
+ *   columns={columns}
+ *   columnVisibility={{ visibleColumns, setVisibleColumns }}
+ *   renderCellValue={({ rowIndex, columnId }) => data[rowIndex][columnId]}
+ *   rowCount={data.length}
+ * />
+ * ```
  * @see {@link https://eui.elastic.co/docs/components/data-grid/|EuiDataGrid documentation}
+ * @see {@link https://eui.elastic.co/docs/components/data-grid.md|EuiDataGrid documentation as Markdown, for agents}
  */
 export const EuiDataGrid = memo(
   forwardRef<EuiDataGridRefProps, EuiDataGridProps>((props, ref) => {

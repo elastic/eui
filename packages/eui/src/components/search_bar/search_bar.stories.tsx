@@ -6,12 +6,17 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { EuiButton } from '../button';
 import { EuiSearchBar, EuiSearchBarProps } from './search_bar';
+import { Query } from './query';
+import { EuiText } from '../text';
+import { EuiFormErrorText } from '../form';
+import { EuiSpacer } from '../spacer';
+import { useGeneratedHtmlId } from '../../services';
 
 const tags = [
   { name: 'marketing', color: 'danger' },
@@ -173,4 +178,190 @@ export const WithBoxTestSubj: Story = {
       'data-test-subj': 'searchBarBox',
     },
   },
+};
+
+export const Basic: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      box={{ placeholder: 'Search, for example: is:active owner:dewey' }}
+      filters={[
+        {
+          type: 'is',
+          field: 'active',
+          name: 'Active',
+          negatedName: 'Inactive',
+        },
+        {
+          type: 'field_value_toggle',
+          name: 'Mine',
+          field: 'owner',
+          value: 'dewey',
+        },
+      ]}
+      onChange={() => {}}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithValidation: Story = {
+  render: function Render(_args: EuiSearchBarProps) {
+    const [error, setError] = useState<Error | null>(null);
+    const errorId = useGeneratedHtmlId();
+
+    return (
+      <>
+        <EuiSearchBar
+          box={{
+            placeholder: 'Type an invalid query like "tag:value OR"',
+            'aria-describedby': error ? errorId : undefined,
+          }}
+          onChange={({ error }) => setError(error)}
+          showErrorTooltip={false}
+        />
+        {error && (
+          <>
+            <EuiSpacer size="s" />
+            <EuiFormErrorText id={errorId}>
+              {`Invalid search: ${error.message}`}
+            </EuiFormErrorText>
+          </>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithSchema: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      box={{
+        placeholder: 'Try tag:cloud or followers>5',
+        schema: {
+          strict: true,
+          fields: {
+            followers: { type: 'number' },
+            tag: {
+              type: 'string',
+              validate: (value: string) => {
+                if (value !== 'cloud' && value !== 'eng') {
+                  throw new Error('unknown tag (possible values: cloud, eng)');
+                }
+              },
+            },
+          },
+        },
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Incremental: Story = {
+  render: function Render(_args: EuiSearchBarProps) {
+    const [queryText, setQueryText] = useState('');
+
+    return (
+      <>
+        <EuiSearchBar
+          box={{ incremental: true, placeholder: 'Type to search' }}
+          onChange={({ queryText }) => setQueryText(queryText)}
+        />
+        <EuiSpacer size="s" />
+        <EuiText size="s">
+          <p>Searched for: {queryText}</p>
+        </EuiText>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Controlled: Story = {
+  render: function Render(_args: EuiSearchBarProps) {
+    const [query, setQuery] = useState(Query.parse('is:active'));
+
+    return (
+      <>
+        <EuiSearchBar
+          filters={[
+            {
+              type: 'is',
+              field: 'active',
+              name: 'Active',
+              negatedName: 'Inactive',
+            },
+          ]}
+          onChange={({ query }) => {
+            if (query) setQuery(query);
+          }}
+          query={query}
+        />
+        <EuiSpacer size="s" />
+        <EuiButton onClick={() => setQuery(Query.parse(''))}>
+          Clear query
+        </EuiButton>
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithFilters: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      filters={[
+        {
+          type: 'field_value_selection',
+          field: 'tag',
+          name: 'Tag',
+          multiSelect: 'or',
+          options: [
+            { value: 'cloud', name: 'Cloud' },
+            { value: 'eng', name: 'Engineering' },
+            { value: 'sales', name: 'Sales' },
+          ],
+        },
+        { type: 'is', field: 'active', name: 'Active' },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomFilter: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      filters={[
+        {
+          type: 'custom_component',
+          component: ({ query, onChange }) => (
+            <EuiButton
+              onClick={() =>
+                onChange?.(
+                  query.addSimpleFieldValue('tag', 'cloud', false, 'eq')
+                )
+              }
+            >
+              Exclude cloud
+            </EuiButton>
+          ),
+        },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithHint: Story = {
+  render: (_args: EuiSearchBarProps) => (
+    <EuiSearchBar
+      box={{ placeholder: 'Search, for example: is:active' }}
+      hint={{
+        content: 'Use field:value to search a field, for example owner:dewey.',
+      }}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

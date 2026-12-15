@@ -79,47 +79,42 @@ type AnchorPosition = 'up' | 'right' | 'down' | 'left';
 
 export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
   /**
-   * Alignment of the popover and arrow relative to the button
+   * Side of the button the popover opens on (`up`, `down`, `left`, `right`) followed by its alignment along that side. The popover moves to another side when it does not fit.
    * @default downLeft
    */
   anchorPosition?: PopoverAnchorPosition;
   /**
-   * Style and position alteration for arrow-less attachment.
-   * Intended for use with inputs as anchors, e.g. EuiInputPopover
+   * Renders the popover attached to the anchor, without an arrow (`hasArrow` is ignored) and with a smaller gap. Intended for inputs as anchors, e.g. `EuiInputPopover`.
    */
   attachToAnchor?: boolean;
   /**
-   * Triggering element for which to align the popover to
+   * Anchor element the popover is positioned against. Rendered inside the popover's wrapper element.
    */
   button: NonNullable<ReactNode>;
   /**
-   * Callback to handle hiding of the popover
+   * Called when the popover should close, on Escape or a click outside. It should set
+   * `isOpen` to `false`. It is not called while the popover is already closed.
    */
   closePopover: NoArgCallback<void>;
   /**
-   * Restrict the popover's position within this element
+   * Keeps the popover inside this element's bounds. Falls back to the window viewport when unset.
    */
   container?: HTMLElement;
   /**
-   * CSS display type for both the popover and anchor
+   * CSS `display` of the wrapper element around the button, e.g. `block` for a full-width anchor.
    */
   display?: CSSProperties['display'];
   /**
-   * Object of props passed to EuiFocusTrap
+   * Props passed to `EuiFocusTrap`. They are applied last, so they override the popover's own focus trap settings, such as `initialFocus`.
    */
   focusTrapProps?: Partial<EuiFocusTrapProps>;
   /**
-   * Show arrow indicating to originating button
+   * Renders an arrow pointing at the button and widens the gap to it. Ignored when `attachToAnchor` is set.
    * @default false
    */
   hasArrow?: boolean;
   /**
-   * Specifies what element should initially have focus; Can be a DOM
-   * node, or a selector string (which will be passed to
-   * document.querySelector() to find the DOM node), or a function that
-   * returns a DOM node.
-   *
-   * If not passed, initial focus defaults to the popover panel.
+   * Element that gets focus when the popover opens: a DOM node, a selector string passed to `document.querySelector()`, or a function returning a DOM node. Defaults to the popover panel.
    */
   initialFocus?: FocusTarget;
   /**
@@ -131,11 +126,12 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
     position: 'before' | 'after';
   };
   /**
-   * Visibility state of the popover
+   * Renders the popover panel when `true`. Control it from state and reset it in `closePopover`.
    */
   isOpen?: boolean;
   /**
-   * Traps tab focus within the popover contents
+   * Traps focus in the popover panel, moves initial focus into it and returns focus to
+   * the anchor on close. Also announces dialog instructions to screen readers.
    */
   ownFocus?: boolean;
   /**
@@ -143,20 +139,23 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
    */
   panelClassName?: string;
   /**
-   * EuiPanel padding on all sides
+   * Padding on all sides of the popover panel. `EuiPopoverTitle` and `EuiPopoverFooter` inherit it.
    */
   panelPaddingSize?: EuiPaddingSize;
   /**
-   * Standard DOM `style` attribute. Passed to the EuiPanel
+   * Inline `style` of the panel. `top`, `left` and `z-index` are overwritten by the calculated position (use `zIndex` instead).
    */
   panelStyle?: CSSProperties;
   /**
-   * Object of props passed to EuiPanel. See {@link EuiPopoverPanelProps}
+   * Props passed to the `EuiPanel` containing the popover contents. `style`, `hasShadow`, `hasBorder` and `color` cannot be set. See `EuiPopoverPanelProps`
    */
   panelProps?: Omit<
     EuiPopoverPanelProps,
     'style' | 'hasShadow' | 'hasBorder' | 'color'
   >;
+  /**
+   * Ref callback called with the popover panel DOM node, and with `null` when it unmounts
+   */
   panelRef?: RefCallback<HTMLElement | null>;
   /**
    * Optional screen reader instructions to announce upon popover open,
@@ -165,6 +164,9 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
    * arrow navigation.
    */
   popoverScreenReaderText?: string | ReactNode;
+  /**
+   * Ref to the wrapper element that contains the `button` anchor
+   */
   popoverRef?: Ref<HTMLDivElement>;
   /**
    * When `true`, the popover's position is re-calculated when the user
@@ -173,13 +175,7 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
    */
   repositionOnScroll?: boolean;
   /**
-   * By default, popovers will attempt to position themselves along the initial
-   * axis specified. If there is not enough room either vertically or horizontally
-   * however, the popover will attempt to reposition itself along the secondary
-   * cross axis if there is room there instead.
-   *
-   * If you do not want this repositioning to occur (and it is acceptable for
-   * the popover to appear offscreen), set this to false to disable this behavior.
+   * Lets the popover move to the other axis (e.g. from above or below the button to its sides) when it does not fit along the chosen one. Set to `false` to disable, which may leave the popover partly offscreen.
    *
    * @default true
    */
@@ -190,7 +186,7 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
    */
   zIndex?: number;
   /**
-   * Distance away from the anchor that the popover will render
+   * Distance in pixels between the anchor and the popover
    * @default 4 (0 when `hasArrow=true`)
    */
   offset?: number;
@@ -215,7 +211,8 @@ export interface EuiPopoverProps extends PropsWithChildren, CommonProps {
    */
   'aria-labelledby'?: string;
   /**
-   * Function callback for when the popover positon changes
+   * Called with the resolved position of the popover relative to the anchor (`top`,
+   * `right`, `bottom` or `left`) each time the popover is positioned
    */
   onPositionChange?: (position: EuiPopoverPosition) => void;
 }
@@ -295,7 +292,26 @@ type PropsWithDefaults = Props & {
 };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/containers/popover/|EuiPopover documentation}
+ * Shows content in a floating panel anchored to a button, e.g. for menus and small forms.
+ *
+ * @example
+ * ```tsx
+ * const [isOpen, setIsOpen] = useState(false);
+ *
+ * <EuiPopover
+ *   aria-label="Example popover"
+ *   button={<EuiButton onClick={() => setIsOpen(!isOpen)}>Open</EuiButton>}
+ *   closePopover={() => setIsOpen(false)}
+ *   isOpen={isOpen}
+ * >
+ *   <EuiPopoverTitle>Popover title</EuiPopoverTitle>
+ *   <EuiText style={{ width: 240 }}>
+ *     <p>Popover content</p>
+ *   </EuiText>
+ * </EuiPopover>
+ * ```
+ * @see {@link https://eui.elastic.co/docs/components/popover/|EuiPopover documentation}
+ * @see {@link https://eui.elastic.co/docs/components/popover.md|EuiPopover documentation as Markdown, for agents}
  */
 export class EuiPopover extends Component<Props, State> {
   static contextType = EuiComponentDefaultsContext;
