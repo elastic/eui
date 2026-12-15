@@ -153,7 +153,7 @@ If you can't write a meaningful description, set the exact same string for both.
 
 ## API
 
-<!-- eui-api definitions="EuiBasicTable:basic_table/basic_table" -->
+<!-- eui-api definitions="EuiBasicTable:basic_table/basic_table,EuiTableFieldDataColumnType:basic_table/table_types,EuiTableComputedColumnType:basic_table/table_types,EuiTableActionsColumnType:basic_table/table_types,EuiTableSortingType:basic_table/table_types,EuiTableSelectionType:basic_table/table_types,Pagination:basic_table/pagination_bar,Criteria:basic_table/basic_table" -->
 
 ## Related guidance
 

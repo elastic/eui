@@ -12,7 +12,7 @@ import {
 } from 'typedoc';
 import { filterProp, PropParent } from './filter_prop';
 import { findDefaults } from './find_defaults';
-import { findComponents, propsOf } from './find_components';
+import { findComponents, findTypes, propsOf } from './find_components';
 import { formatType } from './format_type';
 import { processComponent, ProcessedComponent } from './process_component';
 
@@ -60,6 +60,46 @@ const cleanDefault = (value: string | undefined) =>
     .trim()
     .replace(/^(['"`])(.*)\1$/s, '$2');
 
+/**
+ * Types named in the `eui-api` markers of the component docs, by source file
+ * (relative to `src`, without extension).
+ */
+const typesToDocument = async (euiSrcPath: string) => {
+  const wanted = new Map<string, Set<string>>();
+  const pages = glob.sync(path.join(euiSrcPath, 'components/**/*.docs.md'));
+  for (const page of pages) {
+    const text = await fs.readFile(page, 'utf8');
+    for (const [, definitions] of text.matchAll(
+      /eui-api definitions="([^"]+)"/g
+    )) {
+      for (const definition of definitions.split(',')) {
+        const [name, file] = definition.split(':').map((part) => part.trim());
+        const key = path.join('components', file);
+        wanted.set(key, (wanted.get(key) ?? new Set()).add(name));
+      }
+    }
+  }
+
+  // Types shown with `<PropTable definition={docgen.Name} />` in hand-written pages
+  const websiteDocs = path.resolve(euiSrcPath, '../../website/docs');
+  for (const page of glob.sync(path.join(websiteDocs, '**/*.mdx'))) {
+    const text = await fs.readFile(page, 'utf8');
+    for (const [, alias, module] of text.matchAll(
+      /import (\w+) from '@elastic\/eui-docgen\/dist\/(components[^']*)'/g
+    )) {
+      const key = module.replace(/\.json$/, '');
+      for (const [, name] of text.matchAll(
+        new RegExp(`definition=\\{${alias}\\.(\\w+)\\}`, 'g')
+      )) {
+        for (const candidate of [key, `${key}/index`]) {
+          wanted.set(candidate, (wanted.get(candidate) ?? new Set()).add(name));
+        }
+      }
+    }
+  }
+  return wanted;
+};
+
 const main = async () => {
   const distPath = path.resolve(__dirname, '../dist');
   const euiPackagePath = path.resolve(__dirname, '../../eui');
@@ -86,17 +126,32 @@ const main = async () => {
   const context = new Context(app.converter, [program], project);
   context.setActiveProgram(program);
 
+  const wanted = await typesToDocument(euiSrcPath);
+
   let i = 0;
   for (const file of files) {
     const fileRelativePath = path.relative(euiSrcPath, file);
     const sourceFile = program.getSourceFile(file);
     const results: Record<string, ProcessedComponent> = {};
 
-    for (const component of sourceFile
-      ? findComponents(checker, sourceFile)
-      : []) {
+    const fileKey = fileRelativePath.replace(/\.tsx?$/, '');
+    const found = sourceFile ? findComponents(checker, sourceFile) : [];
+    const wantedTypes = wanted.get(fileKey);
+    if (sourceFile && wantedTypes) {
+      const names = new Set(found.map((component) => component.name));
+      found.push(
+        ...findTypes(checker, sourceFile, wantedTypes).filter(
+          (type) => !names.has(type.name)
+        )
+      );
+    }
+
+    for (const component of found) {
       const extendsNames: string[] = [];
-      const defaults = findDefaults(component.declaration, sourceFile!);
+      const defaults = findDefaults(
+        component.declaration,
+        component.declaration.getSourceFile()
+      );
       const props: ProcessedComponent['props'] = {};
 
       for (const { symbol, optionalInUnion } of propsOf(

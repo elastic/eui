@@ -72,7 +72,7 @@ Be consistent with how you use root items, and whether they only label a section
 
 ## API
 
-<!-- eui-api definitions="EuiSideNav:side_nav/side_nav" -->
+<!-- eui-api definitions="EuiSideNav:side_nav/side_nav,EuiSideNavItemType:side_nav/side_nav_types,EuiSideNavHeadingProps:side_nav/_side_nav_heading" -->
 
 ## Related guidance
 

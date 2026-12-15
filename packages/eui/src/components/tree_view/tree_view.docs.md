@@ -44,7 +44,7 @@ Give each tree view a descriptive `aria-label` or `aria-labelledby`. The tree bu
 
 ## API
 
-<!-- eui-api definitions="EuiTreeView:tree_view/tree_view,EuiTreeViewItem:tree_view/tree_view_item" -->
+<!-- eui-api definitions="EuiTreeView:tree_view/tree_view,EuiTreeViewItem:tree_view/tree_view_item,Node:tree_view/tree_view" -->
 
 ## Related guidance
 

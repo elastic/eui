@@ -147,7 +147,7 @@ By default, `EuiSelectable` uses a partial string match and shows all options wh
 
 ## API
 
-<!-- eui-api definitions="EuiSelectable:selectable/selectable,EuiSelectableMessage:selectable/selectable_message/selectable_message" -->
+<!-- eui-api definitions="EuiSelectable:selectable/selectable,EuiSelectableMessage:selectable/selectable_message/selectable_message,EuiSelectableOption:selectable/selectable_option,EuiSelectableSearchProps:selectable/selectable_search/selectable_search,EuiSelectableOptionsListProps:selectable/selectable_list/selectable_list,EuiSelectableListItemProps:selectable/selectable_list/selectable_list_item" -->
 
 ## Related guidance
 

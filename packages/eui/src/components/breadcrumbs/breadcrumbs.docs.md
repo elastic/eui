@@ -78,7 +78,7 @@ If your application needs breadcrumbs and tabs in the same view, follow the [`Eu
 
 ## API
 
-<!-- eui-api definitions="EuiBreadcrumbs:breadcrumbs/breadcrumbs" -->
+<!-- eui-api definitions="EuiBreadcrumbs:breadcrumbs/breadcrumbs,EuiBreadcrumbProps:breadcrumbs/types" -->
 
 ## Related guidance
 
