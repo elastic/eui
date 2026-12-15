@@ -339,7 +339,7 @@ describe('EuiPopover', () => {
 
       cy.get('[data-test-subj="firstToggle"]').realClick();
       cy.get('[data-test-subj="firstContent"]').should('exist');
-      cy.wait(100); // Wait for the popover's focus trap to become active
+      cy.get('[data-popover-open]').should('exist'); // The popover is interactive
 
       cy.get('[data-test-subj="secondToggle"]').realClick();
       cy.get('[data-test-subj="secondContent"]').should('exist');

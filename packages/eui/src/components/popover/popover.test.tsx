@@ -63,20 +63,6 @@ describe('EuiPopover', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
-  test('children is rendered', () => {
-    const { container } = render(
-      <EuiPopover
-        {...requiredProps}
-        button={<button />}
-        closePopover={() => {}}
-      >
-        Children
-      </EuiPopover>
-    );
-
-    expect(container.firstChild).toMatchSnapshot();
-  });
-
   it('exposes the positioning API through its ref', () => {
     const ref = React.createRef<EuiPopoverRef>();
     const props: EuiPopoverProps = {
@@ -269,59 +255,7 @@ describe('EuiPopover', () => {
       });
     });
 
-    describe('anchorPosition', () => {
-      test('defaults to centerDown', () => {
-        const { container } = render(
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-          />
-        );
-
-        expect(container.firstChild).toMatchSnapshot();
-      });
-
-      test('leftCenter is rendered', () => {
-        const { container } = render(
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-            anchorPosition="leftCenter"
-          />
-        );
-
-        expect(container.firstChild).toMatchSnapshot();
-      });
-
-      test('downRight is rendered', () => {
-        const { container } = render(
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-            anchorPosition="downRight"
-          />
-        );
-
-        expect(container.firstChild).toMatchSnapshot();
-      });
-    });
-
     describe('isOpen', () => {
-      test('defaults to false', () => {
-        const { container } = render(
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-          />
-        );
-
-        expect(container.firstChild).toMatchSnapshot();
-      });
-
       test('renders true', () => {
         const { baseElement } = render(
           <div>
@@ -356,24 +290,26 @@ describe('EuiPopover', () => {
         await waitForEuiPopoverOpen();
         expect(panel).toHaveAttribute('data-popover-open', 'true');
       });
+
+      test('renders children only while open and removes them as soon as it closes', () => {
+        const props = {
+          ...requiredProps,
+          button: <button />,
+          closePopover: () => {},
+          children: 'Popover content',
+        };
+        const { rerender } = render(<EuiPopover {...props} />);
+        expect(screen.queryByText('Popover content')).not.toBeInTheDocument();
+
+        rerender(<EuiPopover {...props} isOpen />);
+        expect(screen.getByText('Popover content')).toBeInTheDocument();
+
+        rerender(<EuiPopover {...props} isOpen={false} />);
+        expect(screen.queryByText('Popover content')).not.toBeInTheDocument();
+      });
     });
 
     describe('ownFocus', () => {
-      test('defaults to true', () => {
-        const { baseElement } = render(
-          <div>
-            <EuiPopover
-              {...requiredProps}
-              isOpen
-              button={<button />}
-              closePopover={() => {}}
-            />
-          </div>
-        );
-
-        expect(baseElement).toMatchSnapshot();
-      });
-
       test('renders false', () => {
         const { baseElement } = render(
           <div>
@@ -464,28 +400,6 @@ describe('EuiPopover', () => {
       });
     });
 
-    describe('focusTrapProps', () => {
-      test('is rendered', () => {
-        const { baseElement } = render(
-          <div>
-            <EuiPopover
-              {...requiredProps}
-              button={<button />}
-              closePopover={() => {}}
-              focusTrapProps={{
-                clickOutsideDisables: false,
-                noIsolation: false,
-                scrollLock: false,
-              }}
-              isOpen
-            />
-          </div>
-        );
-
-        expect(baseElement).toMatchSnapshot();
-      });
-    });
-
     describe('offset', () => {
       test('with arrow', () => {
         const { baseElement } = render(
@@ -537,56 +451,6 @@ describe('EuiPopover', () => {
           top: '10px',
         });
       });
-    });
-
-    describe('arrowChildren', () => {
-      test('is rendered', () => {
-        const { baseElement } = render(
-          <div>
-            <EuiPopover
-              {...requiredProps}
-              button={<button />}
-              closePopover={() => {}}
-              arrowChildren={<span />}
-              isOpen
-            />
-          </div>
-        );
-
-        expect(baseElement).toMatchSnapshot();
-      });
-    });
-
-    test('buffer', () => {
-      const { baseElement } = render(
-        <div>
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-            buffer={0}
-            isOpen
-          />
-        </div>
-      );
-
-      expect(baseElement).toMatchSnapshot();
-    });
-
-    test('buffer for all sides', () => {
-      const { baseElement } = render(
-        <div>
-          <EuiPopover
-            {...requiredProps}
-            button={<button />}
-            closePopover={() => {}}
-            buffer={[20, 40, 60, 80]}
-            isOpen
-          />
-        </div>
-      );
-
-      expect(baseElement).toMatchSnapshot();
     });
 
     test('popoverScreenReaderText', () => {

@@ -380,4 +380,99 @@ describe('EuiPopover', () => {
       });
     });
   });
+
+  describe('anchorPosition', () => {
+    const isOnSide: Array<
+      [
+        NonNullable<EuiPopoverProps['anchorPosition']>,
+        (a: DOMRect, p: DOMRect) => boolean
+      ]
+    > = [
+      ['downCenter', (anchor, panel) => panel.top >= anchor.bottom],
+      ['upCenter', (anchor, panel) => panel.bottom <= anchor.top],
+      ['leftCenter', (anchor, panel) => panel.right <= anchor.left],
+      ['rightCenter', (anchor, panel) => panel.left >= anchor.right],
+    ];
+
+    isOnSide.forEach(([anchorPosition, check]) => {
+      it(`places the panel on the ${anchorPosition} side of the anchor`, () => {
+        cy.viewport(1000, 800); // Enough room for the panel on every side
+        cy.mount(
+          <div style={{ padding: 300 }}>
+            <PopoverComponent anchorPosition={anchorPosition}>
+              <div style={{ width: 100, height: 60 }}>Content</div>
+            </PopoverComponent>
+          </div>
+        );
+
+        cy.get('[data-test-subj="togglePopover"]').click();
+
+        // Retries until the panel has been positioned
+        cy.get('[data-test-subj="popoverPanel"]').should(($panel) => {
+          const anchor = Cypress.$('[data-test-subj="togglePopover"]')[0];
+          expect(
+            check(
+              anchor.getBoundingClientRect(),
+              $panel[0].getBoundingClientRect()
+            )
+          ).to.equal(true);
+        });
+      });
+    });
+  });
+
+  describe('when another popover is opened', () => {
+    const TwoPopovers = () => {
+      const [isFirstOpen, setIsFirstOpen] = useState(false);
+      const [isSecondOpen, setIsSecondOpen] = useState(false);
+
+      return (
+        <>
+          <EuiPopover
+            aria-label="First popover"
+            isOpen={isFirstOpen}
+            closePopover={() => setIsFirstOpen(false)}
+            button={
+              <button
+                data-test-subj="firstToggle"
+                onClick={() => setIsFirstOpen(!isFirstOpen)}
+              >
+                First
+              </button>
+            }
+          >
+            <div data-test-subj="firstContent">First content</div>
+          </EuiPopover>
+          <div style={{ height: 200 }} />
+          <EuiPopover
+            aria-label="Second popover"
+            isOpen={isSecondOpen}
+            closePopover={() => setIsSecondOpen(false)}
+            button={
+              <button
+                data-test-subj="secondToggle"
+                onClick={() => setIsSecondOpen(!isSecondOpen)}
+              >
+                Second
+              </button>
+            }
+          >
+            <div data-test-subj="secondContent">Second content</div>
+          </EuiPopover>
+        </>
+      );
+    };
+
+    it('closes the first popover', () => {
+      cy.mount(<TwoPopovers />);
+
+      cy.get('[data-test-subj="firstToggle"]').realClick();
+      cy.get('[data-test-subj="firstContent"]').should('exist');
+      cy.get('[data-popover-open]').should('exist'); // The popover is interactive
+
+      cy.get('[data-test-subj="secondToggle"]').realClick();
+      cy.get('[data-test-subj="secondContent"]').should('exist');
+      cy.get('[data-test-subj="firstContent"]').should('not.exist');
+    });
+  });
 });

@@ -294,10 +294,9 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const [openPosition, setOpenPosition] = useState<EuiPopoverPosition | null>(
       null
     );
-    // The popover is shown right away, but only becomes interactive one frame later: the panel is
-    // marked with `data-popover-open` and the focus trap is enabled. This keeps the order in which
-    // nested focus traps (e.g. in `EuiInputPopover`) activate, and ignores events of the gesture
-    // that opened the popover (e.g. a mousedown re-dispatched by a wrapper).
+    // Shown right away, but interactive (`data-popover-open`, focus trap) one frame later. Nested
+    // focus traps (e.g. `EuiInputPopover`) then activate inner first, and events of the gesture
+    // that opened the popover (e.g. a re-dispatched mousedown) don't count as outside clicks.
     const [isOpenStable, setIsOpenStable] = useState(false);
 
     const getFocusableToggleButton = useCallback(() => {
@@ -348,21 +347,14 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
       });
     }, [getFocusableToggleButton]);
 
-    // The focus trap is only enabled a frame after opening, so Escape is also handled on the
-    // wrapper. A keypress can reach both, so each native event is only handled once.
-    const handledEscapeEvents = useRef(new WeakSet<Event>());
-
     const onEscapeKey = useCallback(
-      (event: Event | KeyboardEvent) => {
-        const nativeEvent = 'nativeEvent' in event ? event.nativeEvent : event;
-
-        if (!isOpen || handledEscapeEvents.current.has(nativeEvent)) return;
-        handledEscapeEvents.current.add(nativeEvent);
-
-        event.preventDefault();
-        event.stopPropagation();
-        closePopover();
-        handleStrandedFocus();
+      (event: Event) => {
+        if (isOpen) {
+          event.preventDefault();
+          event.stopPropagation();
+          closePopover();
+          handleStrandedFocus();
+        }
       },
       [closePopover, handleStrandedFocus, isOpen]
     );
@@ -370,7 +362,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const onKeyDown = useCallback(
       (event: KeyboardEvent) => {
         if (event.key === keys.ESCAPE) {
-          onEscapeKey(event);
+          onEscapeKey(event as unknown as Event);
         }
       },
       [onEscapeKey]
@@ -805,7 +797,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
         css={popoverStyles}
         className={classes}
         ref={setPopoverRef}
-        onKeyDown={onKeyDown}
+        {...(!ownFocus && { onKeyDown })}
         {...rest}
       >
         {typeof HTMLElement !== 'undefined' && button instanceof HTMLElement
