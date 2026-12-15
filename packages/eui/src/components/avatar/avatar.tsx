@@ -203,6 +203,7 @@ export const EuiAvatar: FunctionComponent<EuiAvatarProps> = ({
       casing={casing}
       color={namedColor}
       isDisabled={isDisabled}
+      isDecorative={isDisabled && !groupSize}
       className={className}
       style={{ ...style, ...avatarStyle }}
     >

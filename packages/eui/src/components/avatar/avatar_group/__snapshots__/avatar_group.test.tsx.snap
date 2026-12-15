@@ -3,10 +3,11 @@
 exports[`EuiAvatarGroup is rendered 1`] = `
 <div
   aria-label="People"
-  class="euiAvatarGroup euiAvatarGroup-expandOnHover testClass1 testClass2 emotion-euiAvatarGroup-overlapped-expandOnHover-euiTestCss"
+  class="euiAvatarGroup euiAvatarGroup-isExpandable testClass1 testClass2 css-e5se-euiAvatarGroup-overlapped-isExpandable-expandOnInteraction-isFocusable-euiTestCss"
   data-test-subj="test subject string"
   role="group"
   style="--euiAvatarGroup-size: 32px; --euiAvatarGroup-overlap: 9.6px; --euiAvatarGroup-count: 4;"
+  tabindex="0"
 >
   <div
     class="euiAvatarGroup__body emotion-euiAvatarGroup__body"

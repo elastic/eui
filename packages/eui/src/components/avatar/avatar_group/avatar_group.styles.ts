@@ -10,6 +10,7 @@ import { css } from '@emotion/react';
 
 import {
   euiCanAnimate,
+  euiOutline,
   logicalCSS,
   mathWithUnits,
 } from '../../../global_styling';
@@ -51,7 +52,7 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
         box-shadow: 0 0 0 ${ringWidth} ${euiTheme.colors.backgroundBasePlain};
       }
     `,
-    expandOnHover: css`
+    isExpandable: css`
       .euiAvatarGroup__body {
         position: absolute;
         ${logicalCSS('left', 0)}
@@ -63,16 +64,27 @@ export const euiAvatarGroupStyles = (euiThemeContext: UseEuiTheme) => {
           transition: margin-inline-start ${euiTheme.animation.fast} ease-in-out;
         }
       }
-
-      /* Raise the stack above siblings while the absolute body is expanded */
-      &:hover {
+    `,
+    expandOnInteraction: css`
+      &:hover,
+      &:focus-visible,
+      &:has(:focus-visible) {
         z-index: ${Number(euiTheme.levels.content) + 1};
-
-        --euiAvatarGroup-overlap: 0px;
 
         .euiAvatarGroup__item:not(:first-child) {
           ${logicalCSS('margin-left', euiTheme.size.xxs)}
         }
+      }
+    `,
+    isFocusable: css`
+      /* The expanded body overflows the group, so the ring goes on the body */
+      &:focus {
+        outline: none;
+      }
+
+      &:focus-visible .euiAvatarGroup__body {
+        ${euiOutline(euiThemeContext, 'outset')}
+        border-radius: ${euiTheme.border.radius.control};
       }
     `,
     euiAvatarGroup__body: css`

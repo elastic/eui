@@ -7,11 +7,16 @@
  */
 
 import React from 'react';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
+import { userEvent } from '@testing-library/user-event';
 import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
-import { render } from '../../../test/rtl';
+import { render, waitForEuiPopoverOpen } from '../../../test/rtl';
 
+import { EuiFlyout } from '../../flyout';
+import { EuiLink } from '../../link';
+import { EuiModal } from '../../modal';
+import { EuiPopover } from '../../popover';
 import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup } from './avatar_group';
 
@@ -132,7 +137,7 @@ describe('EuiAvatarGroup', () => {
         </EuiAvatarGroup>
       );
 
-      expect(getByRole('group')).toHaveClass('euiAvatarGroup-expandOnHover');
+      expect(getByRole('group')).toHaveClass('euiAvatarGroup-isExpandable');
     });
 
     it('keeps the stack collapsed when `disableExpand` is set', () => {
@@ -142,9 +147,215 @@ describe('EuiAvatarGroup', () => {
         </EuiAvatarGroup>
       );
 
-      expect(getByRole('group')).not.toHaveClass(
-        'euiAvatarGroup-expandOnHover'
+      expect(getByRole('group')).not.toHaveClass('euiAvatarGroup-isExpandable');
+    });
+  });
+
+  describe('keyboard', () => {
+    it('is a single Tab stop', async () => {
+      const { getByRole } = render(
+        <>
+          <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+          <button>After</button>
+        </>
       );
+
+      await act(() => userEvent.tab());
+      expect(getByRole('group')).toHaveFocus();
+
+      await act(() => userEvent.tab());
+      expect(getByRole('button', { name: 'After' })).toHaveFocus();
+    });
+
+    it('skips a surplus-only group in the tab order', async () => {
+      const { getByRole } = render(
+        <>
+          <EuiAvatarGroup legend="People" total={1} />
+          <button>After</button>
+        </>
+      );
+
+      await act(() => userEvent.tab());
+      expect(getByRole('button', { name: 'After' })).toHaveFocus();
+    });
+
+    it('is not focusable when `disableExpand` is set', () => {
+      const { getByRole } = render(
+        <EuiAvatarGroup legend="People" disableExpand>
+          {avatars}
+        </EuiAvatarGroup>
+      );
+
+      expect(getByRole('group')).not.toHaveAttribute('tabindex');
+    });
+
+    it('is not focusable when a child is already focusable', async () => {
+      const { getByRole } = render(
+        <EuiAvatarGroup legend="People">
+          <EuiLink href="#">
+            <EuiAvatar name="Raphael" />
+          </EuiLink>
+          <EuiAvatar name="Donatello" />
+        </EuiAvatarGroup>
+      );
+
+      expect(getByRole('group')).not.toHaveAttribute('tabindex');
+
+      await act(() => userEvent.tab());
+      expect(getByRole('link')).toHaveFocus();
+    });
+  });
+
+  describe('Escape', () => {
+    const expandRule = [
+      'z-index',
+      expect.any(String),
+      { target: ':hover' },
+    ] as const;
+
+    it('collapses the focused stack until focus leaves', async () => {
+      const { getByRole } = render(
+        <>
+          <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+          <button>After</button>
+        </>
+      );
+      const group = getByRole('group');
+
+      await act(() => userEvent.tab());
+      expect(group).toHaveStyleRule(...expandRule);
+
+      await act(() => userEvent.keyboard('{Escape}'));
+      expect(group).toHaveFocus();
+      expect(group).not.toHaveStyleRule(...expandRule);
+
+      await act(() => userEvent.tab());
+      await act(() => userEvent.tab({ shift: true }));
+      expect(group).toHaveFocus();
+      expect(group).toHaveStyleRule(...expandRule);
+    });
+
+    it('collapses the focused stack before Escape closes the flyout', async () => {
+      const onClose = jest.fn();
+      const { getByRole } = render(
+        <EuiFlyout aria-label="Details" onClose={onClose}>
+          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+        </EuiFlyout>
+      );
+      const group = getByRole('group', { name: 'People' });
+
+      act(() => group.focus());
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(group).toHaveFocus();
+      expect(group).not.toHaveStyleRule(...expandRule);
+      expect(onClose).not.toHaveBeenCalled();
+
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('lets the first Escape close the flyout when there is only one item', async () => {
+      const onClose = jest.fn();
+      const { getByRole } = render(
+        <EuiFlyout aria-label="Details" onClose={onClose}>
+          <EuiAvatarGroup legend="People">
+            <EuiLink href="#">
+              <EuiAvatar name="Raphael" />
+            </EuiLink>
+          </EuiAvatarGroup>
+        </EuiFlyout>
+      );
+      const link = getByRole('link', { name: 'Raphael' });
+
+      act(() => link.focus());
+      expect(link).toHaveFocus();
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('collapses the focused stack before Escape closes the modal', async () => {
+      const onClose = jest.fn();
+      const { getByRole } = render(
+        <EuiModal aria-label="Details" onClose={onClose}>
+          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+        </EuiModal>
+      );
+      const group = getByRole('group', { name: 'People' });
+
+      act(() => group.focus());
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(group).toHaveFocus();
+      expect(group).not.toHaveStyleRule(...expandRule);
+      expect(onClose).not.toHaveBeenCalled();
+
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(onClose).toHaveBeenCalledTimes(1);
+    });
+
+    it('collapses the focused stack before Escape closes the popover', async () => {
+      const closePopover = jest.fn();
+      const { getByRole } = render(
+        <EuiPopover
+          aria-label="Details"
+          button={<button>Toggle</button>}
+          isOpen
+          closePopover={closePopover}
+        >
+          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+        </EuiPopover>
+      );
+      await waitForEuiPopoverOpen();
+      const group = getByRole('group', { name: 'People' });
+
+      act(() => group.focus());
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(group).not.toHaveStyleRule(...expandRule);
+      expect(closePopover).not.toHaveBeenCalled();
+
+      await act(() => userEvent.keyboard('{Escape}'));
+
+      expect(closePopover).toHaveBeenCalledTimes(1);
+    });
+
+    it('still calls `onKeyDown` and `onBlur`', async () => {
+      const onKeyDown = jest.fn();
+      const onBlur = jest.fn();
+      const { getByRole } = render(
+        <EuiAvatarGroup legend="People" onKeyDown={onKeyDown} onBlur={onBlur}>
+          {avatars}
+        </EuiAvatarGroup>
+      );
+
+      await act(() => userEvent.tab());
+      await act(() => userEvent.keyboard('{Escape}'));
+      await act(() => userEvent.tab());
+
+      expect(onKeyDown).toHaveBeenCalledWith(
+        expect.objectContaining({ key: 'Escape' })
+      );
+      expect(onBlur).toHaveBeenCalledTimes(1);
+      expect(getByRole('group')).toHaveStyleRule(...expandRule);
+    });
+  });
+
+  describe('accessible names', () => {
+    it('gives each avatar its own name, including disabled ones', () => {
+      const { getAllByRole } = render(
+        <EuiAvatarGroup legend="People" max={3} total={10}>
+          <EuiAvatar name="Raphael" />
+          <EuiAvatar name="Donatello" isDisabled />
+        </EuiAvatarGroup>
+      );
+
+      expect(
+        getAllByRole('img').map((img) => img.getAttribute('aria-label'))
+      ).toEqual(['Raphael', 'Donatello', '8 more']);
     });
   });
 

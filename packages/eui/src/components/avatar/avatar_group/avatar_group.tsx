@@ -8,16 +8,22 @@
 
 import React, {
   CSSProperties,
+  FocusEventHandler,
   forwardRef,
   HTMLAttributes,
+  KeyboardEventHandler,
   ReactElement,
   ReactNode,
   Ref,
+  useEffect,
   useMemo,
+  useRef,
+  useState,
 } from 'react';
 import classNames from 'classnames';
+import { tabbable } from 'tabbable';
 
-import { useEuiMemoizedStyles, useEuiTheme } from '../../../services';
+import { keys, useEuiMemoizedStyles, useEuiTheme } from '../../../services';
 import { CommonProps } from '../../common';
 import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
 
@@ -89,9 +95,11 @@ export type EuiAvatarGroupProps = CommonProps &
      */
     max?: number;
     /**
-     * Hover spreads the stack so each face (and its tooltip) is easy
-     * to reach. Pass `true` to keep the cluster collapsed; name tooltips
-     * still show, and hover does not change stack order.
+     * Keeps the stack collapsed on hover and keyboard focus.
+     * Use it in tight containers where the expanded stack could extend past
+     * the container edge. Avatar tooltips still appear on hover.
+     * While expansion is on, the group is a single Tab stop unless a child is
+     * already focusable, and Escape collapses the stack until focus leaves.
      * @default false
      */
     disableExpand?: boolean;
@@ -112,6 +120,8 @@ export const EuiAvatarGroup = forwardRef(
       max = 4,
       disableExpand = false,
       style,
+      onKeyDown,
+      onBlur,
       ...rest
     }: EuiAvatarGroupProps,
     ref: Ref<HTMLDivElement>
@@ -133,19 +143,48 @@ export const EuiAvatarGroup = forwardRef(
     const visibleAvatars = avatars.slice(0, visibleAvatarCount);
     const surplusCount = resolvedTotal - visibleAvatars.length;
     const itemCount = visibleAvatars.length + (surplusCount > 0 ? 1 : 0);
-    const shouldExpandOnHover = !disableExpand;
+    const isExpandable = !disableExpand && itemCount > 1;
     const avatarSize = euiAvatarSizes(euiThemeContext)[size];
     const overlapAmount = euiAvatarGroupOverlapAmount(euiThemeContext, size);
 
+    const bodyRef = useRef<HTMLDivElement>(null);
+    const [hasTabbableChild, setHasTabbableChild] = useState(false);
+    useEffect(() => {
+      setHasTabbableChild(
+        !!bodyRef.current && tabbable(bodyRef.current).length > 0
+      );
+    }, [avatars, visibleAvatarCount]);
+    const isFocusable = isExpandable && !hasTabbableChild;
+
+    const [isCollapsed, setIsCollapsed] = useState(false);
+
+    const handleKeyDown: KeyboardEventHandler<HTMLDivElement> = (event) => {
+      onKeyDown?.(event);
+      if (event.key === keys.ESCAPE && isExpandable && !isCollapsed) {
+        event.preventDefault();
+        event.stopPropagation();
+        setIsCollapsed(true);
+      }
+    };
+
+    const handleBlur: FocusEventHandler<HTMLDivElement> = (event) => {
+      onBlur?.(event);
+      if (!event.currentTarget.contains(event.relatedTarget)) {
+        setIsCollapsed(false);
+      }
+    };
+
     const classes = classNames(
       'euiAvatarGroup',
-      { 'euiAvatarGroup-expandOnHover': shouldExpandOnHover },
+      { 'euiAvatarGroup-isExpandable': isExpandable },
       className
     );
     const cssStyles = [
       styles.euiAvatarGroup,
       styles.overlapped,
-      shouldExpandOnHover && styles.expandOnHover,
+      isExpandable && styles.isExpandable,
+      isExpandable && !isCollapsed && styles.expandOnInteraction,
+      isFocusable && styles.isFocusable,
     ];
     const inlineStyles = {
       '--euiAvatarGroup-size': avatarSize,
@@ -162,16 +201,21 @@ export const EuiAvatarGroup = forwardRef(
 
     return (
       <EuiAvatarContext.Provider value={contextValue}>
+        {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
         <div
           ref={ref}
           className={classes}
           css={cssStyles}
+          tabIndex={isFocusable ? 0 : undefined}
+          onKeyDown={handleKeyDown}
+          onBlur={handleBlur}
           {...rest}
           role="group"
           aria-label={legend}
           style={inlineStyles}
         >
           <div
+            ref={bodyRef}
             className="euiAvatarGroup__body"
             css={styles.euiAvatarGroup__body}
           >

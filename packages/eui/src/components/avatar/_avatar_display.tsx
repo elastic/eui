@@ -24,6 +24,7 @@ type EuiAvatarDisplayProps = CommonProps &
     casing?: EuiAvatarCasing;
     color?: 'plain' | 'subdued';
     isDisabled?: boolean;
+    isDecorative?: boolean;
   };
 
 export const EuiAvatarDisplay: FunctionComponent<EuiAvatarDisplayProps> = ({
@@ -33,6 +34,7 @@ export const EuiAvatarDisplay: FunctionComponent<EuiAvatarDisplayProps> = ({
   casing,
   color,
   isDisabled,
+  isDecorative,
   className,
   style,
   children,
@@ -69,8 +71,8 @@ export const EuiAvatarDisplay: FunctionComponent<EuiAvatarDisplayProps> = ({
       css={cssStyles}
       className={classes}
       style={avatarStyle}
-      aria-label={isDisabled ? undefined : label}
-      role={isDisabled ? 'presentation' : 'img'}
+      aria-label={isDecorative ? undefined : label}
+      role={isDecorative ? 'presentation' : 'img'}
       {...rest}
     >
       {children}
