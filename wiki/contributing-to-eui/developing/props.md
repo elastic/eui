@@ -101,6 +101,4 @@ interface FooProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 
 ## Props documentation from Typescript
 
-We use [react-docgen-typescript](https://github.com/styleguidist/react-docgen-typescript/) combined with some custom [props filters](../../../scripts/babel/react-docgen-typescript.js) to automatically generate our Props tab/table from our Typescript component types.
-
-> :warning: [react-docgen-typescript currently has a bug](https://github.com/styleguidist/react-docgen-typescript/issues/395) that does not correctly generate props for all components if a file has multiple components that set a `displayName`. To avoid this bug and broken props tables, keep your component files atomic / limited to 1 major component per file.
+The documentation website generates its props tables with [`eui-docgen`](../../../packages/eui-docgen), which reads the TypeScript types and JSDoc with [TypeDoc](https://typedoc.org/) and the TypeScript compiler. Storybook still uses [react-docgen-typescript](https://github.com/styleguidist/react-docgen-typescript/) with some custom [props filters](../../../scripts/babel/react-docgen-typescript.js) for its controls.

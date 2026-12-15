@@ -6,9 +6,9 @@
  * Side Public License, v 1.
  */
 
-// This file only exists for react-docgen-typescript (used by both the website
-// and Storybook), which cannot extract prop descriptions from an overloaded
-// function or from type-alias intersections with anonymous object literals.
+// This file only exists so that `eui-docgen` (website) and Storybook can find
+// the props and descriptions of an overloaded function or of type-alias
+// intersections with anonymous object literals.
 // NOTE: This file should *NOT* be exported publicly.
 // @see packages/eui-docgen
 
