@@ -294,7 +294,8 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
     const [openPosition, setOpenPosition] = useState<EuiPopoverPosition | null>(
       null
     );
-    // The focus trap is enabled one frame after opening, like before. This keeps the order in which
+    // The popover is shown right away, but only becomes interactive one frame later: the panel is
+    // marked with `data-popover-open` and the focus trap is enabled. This keeps the order in which
     // nested focus traps (e.g. in `EuiInputPopover`) activate, and ignores events of the gesture
     // that opened the popover (e.g. a mousedown re-dispatched by a wrapper).
     const [isOpenStable, setIsOpenStable] = useState(false);
@@ -759,6 +760,7 @@ export const EuiPopover = forwardRef<EuiPopoverRef, Props>(
                 {...(panelProps as EuiPopoverPanelProps)}
                 panelRef={setPanelRef}
                 isOpen={isOpen}
+                isInteractive={isOpenStable}
                 position={arrowPosition}
                 isAttached={attachToAnchor}
                 className={classNames(panelClassName, panelProps?.className)}

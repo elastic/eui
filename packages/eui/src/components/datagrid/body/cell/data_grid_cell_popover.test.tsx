@@ -107,7 +107,6 @@ describe('useCellPopover', () => {
           aria-modal="true"
           class="euiPanel euiPanel--plain euiPanel--paddingSmall euiPopover__panel euiDataGridRowCell__popover emotion-euiPanel-grow-m-s-plain-euiPopover__panel-light-isOpen-isAttached-bottom-euiDataGridRowCell__popover"
           data-autofocus="true"
-          data-popover-open="true"
           data-popover-panel="true"
           data-test-subj="euiDataGridExpansionPopover"
           id="euiPopover_generated-id_panelId"

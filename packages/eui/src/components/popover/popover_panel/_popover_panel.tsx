@@ -26,6 +26,11 @@ export type EuiPopoverPanelProps = _EuiPanelDivlike;
 
 type EuiPopoverPanelInternalProps = {
   isOpen?: boolean;
+  /**
+   * Whether the panel is ready for interaction, exposed as `data-popover-open`.
+   * Defaults to `isOpen`.
+   */
+  isInteractive?: boolean;
   isAttached?: boolean;
   position?: EuiPopoverArrowPositions | null;
 };
@@ -39,7 +44,15 @@ type EuiPopoverPanelInternalProps = {
  */
 export const EuiPopoverPanel: FunctionComponent<
   EuiPopoverPanelProps & EuiPopoverPanelInternalProps
-> = ({ children, className, isOpen, isAttached, position, ...rest }) => {
+> = ({
+  children,
+  className,
+  isOpen,
+  isInteractive = isOpen,
+  isAttached,
+  position,
+  ...rest
+}) => {
   const classes = classNames('euiPopover__panel', className);
 
   const euiThemeContext = useEuiTheme();
@@ -72,7 +85,7 @@ export const EuiPopoverPanel: FunctionComponent<
         className={classes}
         css={cssStyles}
         data-popover-panel
-        data-popover-open={isOpen || undefined}
+        data-popover-open={isInteractive || undefined}
         {...rest}
       >
         {children}

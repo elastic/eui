@@ -55,7 +55,6 @@ exports[`DataGridSortingControl renders a toolbar button/popover allowing users 
         aria-modal="true"
         class="euiPanel euiPanel--plain euiPanel--paddingSmall euiPopover__panel emotion-euiPanel-grow-m-s-plain-euiPopover__panel-light-isOpen-hasTransform-bottom"
         data-autofocus="true"
-        data-popover-open="true"
         data-popover-panel="true"
         id="euiPopover_generated-id_panelId"
         role="dialog"

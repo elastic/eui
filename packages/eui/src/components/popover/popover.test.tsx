@@ -337,7 +337,7 @@ describe('EuiPopover', () => {
         expect(baseElement).toMatchSnapshot();
       });
 
-      test('opens synchronously', () => {
+      test('opens synchronously', async () => {
         const props = {
           ...requiredProps,
           id: 'synchronous',
@@ -348,9 +348,13 @@ describe('EuiPopover', () => {
 
         rerender(<EuiPopover {...props} isOpen />);
 
-        expect(
-          baseElement.querySelector('[data-popover-panel]')
-        ).toHaveAttribute('data-popover-open', 'true');
+        const panel = baseElement.querySelector('[data-popover-panel]');
+        expect(panel).toBeInTheDocument();
+
+        // The panel is marked as open once it is interactive, one frame later
+        expect(panel).not.toHaveAttribute('data-popover-open');
+        await waitForEuiPopoverOpen();
+        expect(panel).toHaveAttribute('data-popover-open', 'true');
       });
     });
 

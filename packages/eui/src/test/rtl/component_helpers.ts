@@ -15,18 +15,11 @@ import { screen } from './custom_render';
  * Note: Because EuiPopover is portalled, we want to query `document`
  * instead of the `container` returned by RTL's render()
  */
-export const waitForEuiPopoverOpen = async () => {
-  let polls = 0;
-
+export const waitForEuiPopoverOpen = async () =>
   await waitFor(() => {
     const openPopover = document.querySelector('[data-popover-open]');
     expect(openPopover).toBeTruthy();
-
-    // Popovers with a focus trap enable it one frame after opening. `waitFor` polls
-    // less often than that, so a second successful poll means the frame has passed.
-    expect(++polls).toBeGreaterThan(1);
   });
-};
 
 export const waitForEuiPopoverClose = async () =>
   await waitFor(() => {

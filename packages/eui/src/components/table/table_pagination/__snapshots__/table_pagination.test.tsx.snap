@@ -217,7 +217,6 @@ exports[`EuiTablePagination renders 1`] = `
         aria-modal="true"
         class="euiPanel euiPanel--plain euiPopover__panel emotion-euiPanel-grow-m-plain-euiPopover__panel-light-isOpen-hasTransform-top"
         data-autofocus="true"
-        data-popover-open="true"
         data-popover-panel="true"
         id="euiPopover_generated-id_panelId"
         role="dialog"

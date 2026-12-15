@@ -429,7 +429,6 @@ exports[`EuiColorPalettePicker more props are propagated to each option 1`] = `
         aria-live="assertive"
         aria-modal="true"
         class="euiPanel euiPanel--plain euiPopover__panel emotion-euiPanel-grow-m-plain-euiPopover__panel-light-isOpen-isAttached-bottom"
-        data-popover-open="true"
         data-popover-panel="true"
         id="euiPopover_generated-id_panelId"
         role="dialog"

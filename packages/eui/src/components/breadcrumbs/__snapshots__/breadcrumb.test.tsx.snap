@@ -65,7 +65,6 @@ exports[`EuiBreadcrumbCollapsed renders a ... breadcrumb with collapsed content 
         aria-modal="true"
         class="euiPanel euiPanel--plain euiPanel--paddingMedium euiPopover__panel emotion-euiPanel-grow-m-m-plain-euiPopover__panel-light-isOpen-hasTransform-bottom"
         data-autofocus="true"
-        data-popover-open="true"
         data-popover-panel="true"
         id="euiPopover_generated-id_panelId"
         role="dialog"

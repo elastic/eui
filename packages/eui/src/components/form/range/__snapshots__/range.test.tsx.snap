@@ -452,7 +452,6 @@ exports[`EuiRange props slider should display in popover 1`] = `
         aria-live="assertive"
         aria-modal="true"
         class="euiPanel euiPanel--plain euiPanel--paddingSmall euiPopover__panel emotion-euiPanel-grow-m-s-plain-euiPopover__panel-light-isOpen-isAttached-bottom"
-        data-popover-open="true"
         data-popover-panel="true"
         data-test-subj="test"
         id="euiPopover_generated-id_panelId"
