@@ -26,7 +26,7 @@ import { useEuiMemoizedStyles, UseEuiTheme } from '@elastic/eui';
 import NavbarMobileSidebar from '../MobileSidebar';
 import { VersionSwitcherProps } from '../../../components/version_switcher';
 
-/** POC: scroll past this before the bar floats inset from the viewport edge */
+/** Scroll past this before the bar floats inset from the viewport edge */
 const FLOAT_SCROLL_THRESHOLD_PX = 12;
 
 const getStyles = ({ euiTheme }: UseEuiTheme) => {
@@ -51,7 +51,6 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => {
       --ifm-navbar-item-padding-horizontal: 0;
       --ifm-navbar-item-padding-vertical: 0;
 
-      /* POC: glass fill — opacity/blur need design input */
       --ifm-navbar-background-color: color-mix(
         in srgb,
         ${euiTheme.colors.backgroundBasePlain} 88%,

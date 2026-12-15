@@ -73,9 +73,7 @@ export const BrandColorsCards = () => {
 
   const grid = css`
     display: grid;
-    /* POC: row 1 = 2 large (span 2); row 2 = 4 compact */
     grid-template-columns: repeat(4, 1fr);
-    /* POC: needs design input — was size.l */
     gap: ${euiTheme.size.m};
     margin-block: ${euiTheme.size.m} ${euiTheme.size.xl};
 

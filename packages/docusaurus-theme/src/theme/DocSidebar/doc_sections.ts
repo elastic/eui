@@ -22,7 +22,7 @@ export const DOC_SECTIONS = [
 export type DocSectionId = (typeof DOC_SECTIONS)[number]['sidebarId'];
 
 /**
- * POC: primary sections shown in the navbar after the version switcher.
+ * Primary sections shown in the navbar after the version switcher.
  * Paths match HomepageUsers category card hrefs.
  */
 export const HOME_NAV_SECTIONS = [
@@ -43,7 +43,7 @@ export const HOME_NAV_SECTIONS = [
   },
 ] as const;
 
-/** POC: secondary sections in the navbar overflow (“More”) menu */
+/** Secondary sections in the navbar overflow (“More”) menu */
 export const HOME_NAV_OVERFLOW_SECTIONS = [
   {
     sidebarId: 'patterns',
@@ -62,7 +62,7 @@ export const HOME_NAV_OVERFLOW_SECTIONS = [
   },
 ] as const;
 
-/** POC: all sections — used by the ellipsis menu on small viewports */
+/** All sections — used by the ellipsis menu on small viewports */
 export const HOME_NAV_ALL_SECTIONS = [
   ...HOME_NAV_SECTIONS,
   ...HOME_NAV_OVERFLOW_SECTIONS,

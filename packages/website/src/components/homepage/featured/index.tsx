@@ -185,7 +185,6 @@ export const HomepageFeatured = () => {
 
   return (
     <section css={styles.section} aria-labelledby={headingId}>
-      {/* POC: needs design input — heading size and spacing */}
       <EuiTitle size="m">
         <h2 id={headingId} css={styles.heading}>
           In the family

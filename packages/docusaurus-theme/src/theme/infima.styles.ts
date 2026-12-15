@@ -1133,7 +1133,6 @@ export const getInfimaStyles = () => css`
     background: var(--ifm-navbar-search-input-background-color)
       var(--ifm-navbar-search-input-icon) no-repeat 0.75rem center / 1rem 1rem;
     border: none;
-    /* POC: use control radius (was pill 2rem) */
     border-radius: var(--ifm-navbar-search-input-border-radius, 0.375rem);
     color: var(--ifm-navbar-search-input-color);
     cursor: text;
@@ -1238,7 +1237,6 @@ export const getInfimaStyles = () => css`
   }
 
   .pagination-nav {
-    /* POC: hug-content links pinned to either end */
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -1252,7 +1250,6 @@ export const getInfimaStyles = () => css`
     inline-size: fit-content;
     max-inline-size: 100%;
     line-height: var(--ifm-heading-line-height);
-    /* POC: 8px — tighter than --ifm-global-spacing */
     padding: var(--eui-size-s);
   }
 
@@ -1271,7 +1268,6 @@ export const getInfimaStyles = () => css`
     word-break: break-word;
   }
 
-  /* POC: drop Infima « » chevrons — PaginatorNavLink uses EuiIcon instead */
 
   .pagination-nav__sublabel {
     color: var(--ifm-color-content-secondary);
@@ -1428,7 +1424,6 @@ export const getInfimaStyles = () => css`
       display: none;
     }
 
-    /* POC: keep right-side chrome (search, theme, links); only collapse left items */
     .navbar__items:not(.navbar__items--right) .navbar__item {
       display: none;
     }

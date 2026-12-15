@@ -34,7 +34,10 @@ const parentOf = (symbol: ts.Symbol): PropParent | undefined => {
   if (ts.isInterfaceDeclaration(parent)) {
     return { name: parent.name.text, fileName };
   }
-  if (ts.isTypeLiteralNode(parent) && ts.isTypeAliasDeclaration(parent.parent)) {
+  if (
+    ts.isTypeLiteralNode(parent) &&
+    ts.isTypeAliasDeclaration(parent.parent)
+  ) {
     return { name: parent.parent.name.text, fileName };
   }
   return undefined;
@@ -44,7 +47,8 @@ const parentOf = (symbol: ts.Symbol): PropParent | undefined => {
 const commentOf = (context: Context, symbol: ts.Symbol) => {
   const declarations = symbol.getDeclarations() ?? [];
   const own = declarations.filter(
-    (declaration) => !declaration.getSourceFile().fileName.includes('node_modules')
+    (declaration) =>
+      !declaration.getSourceFile().fileName.includes('node_modules')
   );
   for (const declaration of own) {
     const comment = context.getNodeComment(declaration, false);
@@ -53,7 +57,6 @@ const commentOf = (context: Context, symbol: ts.Symbol) => {
   return context.getComment(symbol, ReflectionKind.Property);
 };
 
-/** Matches the docgen output: no code fences, no quotes around strings. */
 const cleanDefault = (value: string | undefined) =>
   value
     ?.replace(/^```\w*\n?|\n?```$/g, '')
@@ -80,7 +83,6 @@ const typesToDocument = async (euiSrcPath: string) => {
     }
   }
 
-  // Types shown with `<PropTable definition={docgen.Name} />` in hand-written pages
   const websiteDocs = path.resolve(euiSrcPath, '../../website/docs');
   for (const page of glob.sync(path.join(websiteDocs, '**/*.mdx'))) {
     const text = await fs.readFile(page, 'utf8');
@@ -159,9 +161,7 @@ const main = async () => {
         component.propsType
       )) {
         const parent = parentOf(symbol);
-        if (
-          !filterProp(symbol.name, parent, component.name, extendsNames)
-        ) {
+        if (!filterProp(symbol.name, parent, component.name, extendsNames)) {
           continue;
         }
 

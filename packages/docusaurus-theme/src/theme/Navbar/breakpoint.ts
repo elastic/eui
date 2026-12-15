@@ -24,7 +24,7 @@ export const getNavbarBreakpoint = ({ euiTheme }: UseEuiTheme) => {
 };
 
 /**
- * POC: JS mirror of getNavbarBreakpoint().mobileMediaQuery.
+ * JS mirror of getNavbarBreakpoint().mobileMediaQuery.
  * Prefer this over useIsWithinMaxBreakpoint('xl') — that stays true for the
  * entire named `xl` range (until `xxl`), which is wider than our CSS cutoff.
  */

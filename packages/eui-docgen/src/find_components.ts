@@ -2,7 +2,6 @@ import * as ts from 'typescript';
 
 export interface FoundComponent {
   name: string;
-  /** The declaration the component is defined in, used to read default props */
   declaration: ts.Node;
   propsType: ts.Type;
 }
@@ -28,7 +27,10 @@ export const findComponents = (
         ? checker.getAliasedSymbol(exported)
         : exported;
     const declaration = symbol.valueDeclaration;
-    if (!declaration || declaration.getSourceFile().fileName.includes('node_modules')) {
+    if (
+      !declaration ||
+      declaration.getSourceFile().fileName.includes('node_modules')
+    ) {
       continue;
     }
 
@@ -41,7 +43,6 @@ export const findComponents = (
   return found;
 };
 
-/** An object with named properties, such as the options of a hook or a function. */
 const isOptionsObject = (checker: ts.TypeChecker, type: ts.Type) => {
   const nonNullable = checker.getNonNullableType(type);
   return (
@@ -83,7 +84,6 @@ const propsTypeOf = (
 
 export interface FoundProp {
   symbol: ts.Symbol;
-  /** True when not every variant of a union has the prop */
   optionalInUnion: boolean;
 }
 
@@ -94,11 +94,15 @@ export interface FoundProp {
  * - An intersection with a deferred conditional type, as in a generic
  *   component, has no properties as a whole, so its members are read one by one.
  */
-export const propsOf = (checker: ts.TypeChecker, type: ts.Type): FoundProp[] => {
+export const propsOf = (
+  checker: ts.TypeChecker,
+  type: ts.Type
+): FoundProp[] => {
   const nonNullable = checker.getNonNullableType(type);
   const found = new Map<string, FoundProp>();
   const add = (symbol: ts.Symbol, optionalInUnion: boolean) => {
-    if (!found.has(symbol.name)) found.set(symbol.name, { symbol, optionalInUnion });
+    if (!found.has(symbol.name))
+      found.set(symbol.name, { symbol, optionalInUnion });
   };
 
   for (const symbol of checker.getPropertiesOfType(nonNullable)) {

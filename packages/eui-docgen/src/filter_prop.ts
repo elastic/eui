@@ -1,5 +1,4 @@
 export interface PropParent {
-  /** Name of the interface or type alias that declares the prop */
   name: string;
   fileName: string;
 }

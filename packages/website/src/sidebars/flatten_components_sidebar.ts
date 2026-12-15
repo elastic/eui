@@ -7,7 +7,7 @@
  */
 
 /**
- * POC: flatten Components topic groups into one A–Z sidebar, then re-bucket
+ * Flatten Components topic groups into one A–Z sidebar, then re-bucket
  * Forms, Tables (tables + data grid), and page layout docs under the existing
  * Page template category.
  * Files stay in place (URLs unchanged); only sidebar structure changes.

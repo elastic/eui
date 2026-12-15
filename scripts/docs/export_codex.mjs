@@ -151,7 +151,6 @@ ${toDocsBuilderAdmonitions(body)
   .replaceAll('](/docs/', `](${SITE_URL}/docs/`)}
 `;
 
-/** The description of a hand-written page: its frontmatter or first paragraph. */
 export const describePage = (docsRoot, route) => {
   const base = path.join(docsRoot, route.replace(/^\/docs\//, ''));
   const file = [`${base}.mdx`, path.join(base, 'index.mdx')].find((f) =>
@@ -175,7 +174,6 @@ export const describePage = (docsRoot, route) => {
 
 const RELATED_SECTION = /^## Related guidance\n+((?:- .*\n?)+)/m;
 
-/** Turns the related guidance list into cards. `describe(href)` gives a card its text. */
 const renderRelatedCards = (list, describe) => {
   const items = [...list.matchAll(/^- \[([^\]]+)\]\(([^)]+)\)/gm)].map(
     ([, label, href]) => ({ label, href, description: describe(href) })
@@ -285,7 +283,6 @@ ${documents
   .join('\n')}
 `;
 
-/** The literal prop defaults eui-docgen found for the first component of the page's API section. */
 const defaultsOfFirstApi = (repoRoot, body) => {
   const definitions = body
     .match(API_MARKER)?.[0]

@@ -1,7 +1,7 @@
 /*!
  * <elastic-ambient-bg> — ambient dot-blob background.
  * Plain JS custom element. No dependencies.
- * POC: ported from Kibana login/splash handoff; host fills a positioned parent
+ * Ported from Kibana login/splash handoff; host fills a positioned parent
  * (docs homepage main column) instead of the full viewport.
  */
 (function () {

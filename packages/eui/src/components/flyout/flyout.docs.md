@@ -60,12 +60,16 @@ Avoid a `maxWidth` smaller than `minWidth`. It has caveats.
 
 Another way to keep the page usable while a flyout is open is to change the `type` from `overlay` to `push`.
 
-:::{warning} Push flyouts require manual accessibility management
-Push flyouts do not use a focus trap, do not close on Escape, do not have a [dialog role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) and do not include the screen reader guidance that overlay flyouts have by default.
+:::{warning} Push flyouts need an accessible name
+Push flyouts do not use a focus trap, do not close on Escape, do not have a [dialog role](https://developer.mozilla.org/en-US/docs/Web/Accessibility/ARIA/Roles/dialog_role) and do not include the screen reader guidance that overlay flyouts have by default. The page next to them stays usable.
 
-When a push flyout closes, it returns focus to the trigger element if focus was still inside the flyout or was lost to the document body. `focusTrapProps.returnFocus` customizes this the same way as for overlay flyouts. Push flyouts do not move focus into themselves when they open.
+A push flyout with an accessible name has `role="complementary"` and takes focus when it opens. The name comes from `aria-label`, `aria-labelledby`, or a `flyoutMenuProps.title` when the menu renders (set `flyoutMenuDisplayMode="always"` for a title-only menu). Without a name it gets no role and does not take focus. Flyouts rendered as `nav` keep their role.
 
-Be cautious with push flyouts and manage your own focus and screen reader experience.
+A push flyout updated in place does not move focus again, and it keeps the trigger it had when it mounted. Remount it with a `key`, or manage focus yourself, to follow a new item.
+
+When a push flyout closes, it returns focus to the trigger element if focus was still inside the flyout or was lost to the document body. `focusTrapProps.returnFocus` customizes this the same way as for overlay flyouts.
+
+Be cautious with push flyouts and manage your own screen reader experience.
 :::
 
 A push flyout still positions itself as `fixed`, but adds padding to the body element of the document to make room for its width. Because this squishes the page content, the flyout changes back to `overlay` at smaller window widths. Adjust this minimum breakpoint with `pushMinBreakpoint`.
@@ -92,7 +96,7 @@ Set `resizable` to let users drag the flyout edge with the mouse, or focus it an
 
 `EuiFlyoutResizable` is a thin wrapper around `EuiFlyout` that sets `resizable` for you. For new code, use `EuiFlyout` with `resizable`.
 
-Set reasonable numeric `minWidth` and `maxWidth` values based on the flyout content and page content that you can predict.
+Set reasonable numeric `minWidth` and `maxWidth` values based on the flyout content and page content that you can predict. Without `minWidth`, users cannot resize the flyout narrower than 200px.
 
 `onResize` is called only when the user resizes the flyout, so a width you save from it is never replaced by a shrunk one.
 
@@ -261,6 +265,35 @@ Flyouts that use a different key, or none, keep a separate, isolated history.
 :::
 
 Closing a managed flyout, with the close button or `ACTION_CLOSE_ALL`, closes all flyouts in the same history group and leaves flyouts in other groups untouched.
+
+#### Reacting to a flyout becoming active
+
+Pass `onActive` to a managed flyout to run code when it becomes the active flyout of its session. Use it to resynchronize your own state when the user navigates through the history menu or the back button, which can show a flyout without any action from your code.
+
+`onActive` fires when:
+
+- A main flyout mounts as the current session.
+- A child flyout mounts as the current child of the session.
+- A main flyout becomes the current session again, for example when the user navigates back to it, or when a newer session closes.
+- A main flyout's own child flyout opens, changes or closes. The main flyout fires again each time, even though it was already visible.
+
+`onActive` does not fire when:
+
+- The title or icon of the flyout changes.
+- Another session opens on top of the flyout, because the flyout is no longer active.
+- The flyout has `session="never"`, or is not managed.
+
+```tsx
+<EuiFlyout
+  session="start"
+  flyoutMenuProps={{ title: 'Alert overview' }}
+  onActive={() => refreshAlert(alertId)}
+>
+  {/* ... */}
+</EuiFlyout>
+```
+
+Because a main flyout also fires when its child opens or closes, keep `onActive` callbacks idempotent.
 
 #### Types of managed flyouts
 

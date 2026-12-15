@@ -38,7 +38,6 @@ const unwrapExpression = (node) =>
     ? unwrapExpression(node.expression)
     : node;
 
-/** The object literal of the file's default export (`export default meta` or an object). */
 const metaObject = (file) => {
   const exported = file.statements.find(ts.isExportAssignment)?.expression;
   let meta = unwrapExpression(exported);
@@ -67,7 +66,6 @@ const metaTitle = (source) => {
 
 const indexes = new Map();
 
-/** Maps every Storybook ID under `componentsRoot` to its story file and export name. */
 const storyIndex = (componentsRoot) => {
   if (!indexes.has(componentsRoot)) {
     const index = new Map();
@@ -170,11 +168,6 @@ const literalArgs = (args) =>
       .filter(([, value]) => value !== undefined)
   );
 
-/**
- * A story without a `render` function shows `meta.component` with the meta and
- * story `args`. The meta `args` are the component defaults, so the snippet only
- * lists the props that differ from them.
- */
 /** Formats code copied from a story, so JSX written on one line is readable. */
 const formatSource = (code) => {
   try {
@@ -223,7 +216,6 @@ const formatTemplate = (template) => {
   }
 };
 
-/** Removes the common indentation of the lines after the first, then indents them. */
 const reindent = (source, spaces) => {
   const lines = source.split('\n');
   const rest = lines.slice(1).filter((line) => line.trim());
@@ -244,6 +236,11 @@ const reindent = (source, spaces) => {
 const isStorybookOnly = (node) =>
   node.getText() === 'undefined' || /\baction\(/.test(node.getText());
 
+/**
+ * A story without a `render` function shows `meta.component` with the meta and
+ * story `args`. The meta `args` are the component defaults, so the snippet only
+ * lists the props that differ from them.
+ */
 const argsOnlyParts = (file, story, exportName) => {
   const meta = metaObject(file);
   const component = property(meta, 'component');

@@ -26,7 +26,6 @@ const flags =
   ts.TypeFormatFlags.NoTruncation |
   ts.TypeFormatFlags.UseAliasDefinedOutsideCurrentScope;
 
-/** Removes one pair of parentheses that wrap the whole text, as in `(() => void)`. */
 const unwrapParens = (text: string) => {
   if (!text.startsWith('(') || !text.endsWith(')')) return text;
   let depth = 0;
@@ -56,7 +55,10 @@ const aliasedType = (checker: ts.TypeChecker, symbol: ts.Symbol) => {
   const declaration = symbol.valueDeclaration;
   if (
     !declaration ||
-    !(ts.isPropertySignature(declaration) || ts.isPropertyDeclaration(declaration)) ||
+    !(
+      ts.isPropertySignature(declaration) ||
+      ts.isPropertyDeclaration(declaration)
+    ) ||
     !declaration.type ||
     !ts.isTypeReferenceNode(declaration.type)
   ) {
@@ -85,7 +87,6 @@ export const formatType = (
     flags
   );
   if (symbol.flags & ts.SymbolFlags.Optional) {
-    // `undefined` only repeats "optional"
     const stripped = name
       .replace(/ \| undefined$/, '')
       .replace(/^undefined \| /, '');

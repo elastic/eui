@@ -44,7 +44,6 @@ const isLongDescription = (text?: string) =>
 
 const getPropTableStyles = ({ euiTheme }: UseEuiTheme) => ({
   propTable: css`
-    // POC: keep end spacing between stacked tables; pull up under TOC heading
     margin-block-start: 0;
     margin-block-end: ${euiTheme.size.xl};
   `,
@@ -134,7 +133,6 @@ const getPropTableStyles = ({ euiTheme }: UseEuiTheme) => ({
 export const PropTable = ({
   definition,
   headingLevel = 'h3',
-  // POC: titles come from remark-injected markdown headings (TOC); default off
   showTitle = false,
   parseDescription,
 }: PropTableProps) => {
@@ -247,8 +245,7 @@ export const PropTable = ({
       {
         field: 'description',
         name: 'Description',
-        // POC: explicit width so the transfer from Default is visible (unitless
-        // widths are ignored when applied via style)
+        // Needs a unit: unitless widths are ignored when applied via style
         width: '40%',
         render(
           value: ProcessedComponentProp['description'],

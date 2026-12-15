@@ -90,7 +90,6 @@ export const getGlobalStyles = (theme: UseEuiTheme) => {
       --ifm-color-success-contrast-background: ${colors.backgroundBaseSuccess};
       --ifm-color-success-contrast-foreground: ${colors.textSuccess};
 
-      /* POC: Infima "info" has no EUI twin — map to assistance */
       --ifm-color-info: ${colors.accentSecondary};
       --ifm-color-info-dark: ${colors.textAssistance};
       --ifm-color-info-darker: ${colors.textAssistance};
@@ -155,7 +154,6 @@ export const getGlobalStyles = (theme: UseEuiTheme) => {
       --ifm-color-content-secondary: ${colors.textSubdued};
 
       /* —— Infima ← EUI: surfaces / chrome —— */
-      /* POC: one step lighter than lightestShade (shade15 → shade10) */
       --ifm-background-color: ${colors.backgroundBaseSubdued};
       --ifm-background-surface-color: ${colors.backgroundBasePlain};
       --ifm-font-color-base: ${colors.textParagraph};
@@ -176,7 +174,6 @@ export const getGlobalStyles = (theme: UseEuiTheme) => {
       --ifm-navbar-link-color: ${colors.textParagraph};
       --ifm-navbar-link-hover-color: ${colors.textPrimary};
       --ifm-navbar-link-active-color: ${colors.textPrimary};
-      /* POC: hairline over Infima drop shadow for docs chrome */
       --ifm-navbar-shadow: none;
 
       --ifm-toc-border-color: ${border.color};

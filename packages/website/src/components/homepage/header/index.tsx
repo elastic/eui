@@ -21,7 +21,6 @@ import { HomepageLogo } from './logo';
 const FIGMA_URL =
   'https://www.figma.com/community/file/1656321711577585144/elastic-ui-borealis';
 
-// POC: duplicated from the docusaurus-theme navbar `figma` icon
 const FigmaIcon = () => (
   <svg
     width="16"
@@ -57,7 +56,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
       justify-content: center;
       align-items: stretch;
       inline-size: 100%;
-      /* POC: 80px — no size token between xxxxl (64) and larger */
       padding-block: 80px;
 
       color: ${euiTheme.colors.text};
@@ -94,7 +92,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
       > h1 {
         margin: 0;
         font-size: var(--banner-title-font-size);
-        /* POC: heavier than theme bold (600) for this hero lockup only */
         font-weight: 800;
         line-height: 1;
         letter-spacing: -0.6px;

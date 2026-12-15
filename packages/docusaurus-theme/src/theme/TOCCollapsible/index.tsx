@@ -24,7 +24,6 @@ type Props = {
 };
 
 const getStyles = ({ euiTheme }: UseEuiTheme) => ({
-  // POC: gray surface instead of Infima menu active (primary blue tint)
   tocCollapsible: css`
     background-color: ${euiTheme.colors.backgroundLightText};
     border-radius: ${euiTheme.border.radius.control};

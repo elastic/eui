@@ -18,7 +18,6 @@ import {
 import './ambient_bg.js';
 
 const getStyles = (_: UseEuiTheme) => ({
-  // POC: option B — cover DocRoot main column only (right of sidebar)
   frame: css`
     position: fixed;
     z-index: 0;
@@ -33,7 +32,7 @@ const getStyles = (_: UseEuiTheme) => ({
 });
 
 /**
- * POC: animated dot-blob ambient background for the docs homepage main column.
+ * Animated dot-blob ambient background for the docs homepage main column.
  * Reduced motion is handled inside the custom element (static frame).
  */
 export const HomepageAmbientBg = () => {
@@ -49,7 +48,6 @@ export const HomepageAmbientBg = () => {
     <div css={styles.frame} aria-hidden="true">
       {createElement('elastic-ambient-bg', {
         color,
-        // POC: quieter than Kibana login defaults (0.24 / 1.1)
         opacity: '0.16',
         speed: '0.9',
         pitch: '10',

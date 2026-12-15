@@ -32,7 +32,6 @@ const indent = (code: string, spaces: number) =>
     .map((line) => (line ? ' '.repeat(spaces) + line : line))
     .join('\n');
 
-/** The files of a Create React App sandbox that renders the snippet. */
 export const getSandboxFiles = ({
   code,
   colorMode,
@@ -123,7 +122,6 @@ createRoot(document.getElementById('root')!).render(<App />);
   };
 };
 
-/** Creates the sandbox with CodeSandbox's define API and returns its URL. */
 export const createSandbox = async (
   files: NonNullable<ReturnType<typeof getSandboxFiles>>
 ) => {

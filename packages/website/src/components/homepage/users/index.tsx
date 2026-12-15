@@ -104,7 +104,6 @@ const CONTENT_DATA = [
 
 const getStyles = (euiThemeContext: UseEuiTheme) => {
   const { euiTheme } = euiThemeContext;
-  // POC: fixed icon well; was xxxl+s (56px)
   const iconSize = '48px';
 
   return {
@@ -216,7 +215,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
     title: css`
       margin: 0;
     `,
-    // POC: match EuiEmptyPrompt accent title divider (64×4)
     titleDivider: css`
       display: block;
       flex-shrink: 0;

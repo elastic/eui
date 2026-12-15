@@ -1,6 +1,5 @@
 import * as ts from 'typescript';
 
-/** Strips wrappers such as `memo(...)`, `forwardRef(...)` and `as`/parentheses. */
 const unwrap = (node: ts.Node | undefined): ts.Node | undefined => {
   if (!node) return undefined;
   if (ts.isCallExpression(node)) return unwrap(node.arguments[0]);
@@ -49,7 +48,6 @@ const fromFunction = (fn: FunctionNode, defaults: Record<string, string>) => {
   if (!param) return;
   fromBinding(param.name, defaults);
 
-  // `const { a = 1 } = props;` at the top of the body
   if (ts.isIdentifier(param.name) && fn.body && ts.isBlock(fn.body)) {
     for (const statement of fn.body.statements) {
       if (!ts.isVariableStatement(statement)) continue;

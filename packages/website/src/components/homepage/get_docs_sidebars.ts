@@ -9,7 +9,7 @@
 import type { PropSidebars } from '@docusaurus/plugin-content-docs';
 
 /**
- * POC: full sidebar trees are only in generated version metadata (hashed
+ * Full sidebar trees are only in generated version metadata (hashed
  * filename under `@generated/.../p/`). Load whatever JSON is present so the
  * homepage can reuse DocRootLayout like a docs page.
  */
@@ -28,7 +28,7 @@ export const getGeneratedDocsSidebars = (): PropSidebars => {
 
   const key = context.keys()[0];
   if (!key) {
-    throw new Error('POC: no generated docs version metadata found');
+    throw new Error('No generated docs version metadata found');
   }
 
   return context(key).version.docsSidebars;

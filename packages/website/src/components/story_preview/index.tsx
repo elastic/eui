@@ -319,7 +319,6 @@ export const StoryPreview = ({
     return () => window.removeEventListener('message', onMessage);
   }, [baseUrl, id, controls, postArgs]);
 
-  // Mount the story when its frame gets near the viewport
   useEffect(() => {
     const box = frameBoxRef.current;
     if (!box) return;
@@ -342,7 +341,6 @@ export const StoryPreview = ({
     return () => observer.disconnect();
   }, []);
 
-  // Measure the frame so a wide story can be scaled to fit it
   useEffect(() => {
     const box = frameBoxRef.current;
     if (!box || !width) return;
@@ -354,7 +352,6 @@ export const StoryPreview = ({
     return () => observer.disconnect();
   }, [width]);
 
-  // A new URL (for example after switching the color mode) loads the story again
   useEffect(() => {
     setIsLoaded(false);
     if (!isMounted) return;

@@ -78,8 +78,6 @@ export const useDocSidebarSections = (): {
     [linksById]
   );
 
-  // POC: homepage (and other non-doc routes) default to Components so the
-  // section switcher still renders when there is no active doc.
   const activeSidebarId = activeDoc?.sidebar ?? 'components';
   const activeLabel = sections.find(
     (section) => section.sidebarId === activeSidebarId

@@ -115,13 +115,11 @@ const config: Config = {
           },
           // Run before TOC extraction so PropTable names appear under ## Props
           beforeDefaultRemarkPlugins: [remarkPropTableTocHeadings],
-          // POC: Components IA — flatten topic groups, keep file paths / URLs
           sidebarItemsGenerator: async (args) => {
             const items = await args.defaultSidebarItemsGenerator(args);
             if (args.item.dirName !== 'components') {
               return items;
             }
-            // POC: helper uses a loose item shape; cast back to Docusaurus' normalized type
             return flattenComponentsSidebarItems(items) as typeof items;
           },
         },
@@ -167,7 +165,6 @@ const config: Config = {
         alt: 'Elastic UI',
         src: 'images/eui_logo.svg',
       },
-      // POC: section nav lives in DocSidebarTitle popover (not the navbar)
       items: [
         {
           href: 'https://www.figma.com/community/file/1656321711577585144/elastic-ui-borealis',

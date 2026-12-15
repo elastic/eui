@@ -23,7 +23,6 @@ const getStyles = ({ euiTheme }: UseEuiTheme) => ({
   rootScrolled: css`
     border-block-end-color: ${euiTheme.border.color};
   `,
-  // POC: static section label — section switching lives in the navbar now
   title: css`
     margin: 0;
     color: ${euiTheme.colors.textHeading};

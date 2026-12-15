@@ -86,7 +86,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
         gap: ${euiTheme.size.m};
       }
 
-      /* POC: left config items still collapse; right chrome stays put */
       .navbar__item {
         ${mobileMediaQuery} {
           display: none;
@@ -116,7 +115,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
         }
       }
     `,
-    // POC: true visual center regardless of left/right width asymmetry
     navbarItemsCenter: css`
       position: absolute;
       left: 50%;
@@ -130,7 +128,6 @@ const getStyles = (euiThemeContext: UseEuiTheme) => {
         pointer-events: auto;
       }
     `,
-    // POC: primary links on desktop; ellipsis-only on small viewports
     homeNav: css`
       display: flex;
       align-items: center;
@@ -310,7 +307,6 @@ function HomeNavOverflow({
   const history = useHistory();
   const { withBaseUrl } = useBaseUrlUtils();
   const styles = useEuiMemoizedStyles(getStyles);
-  // POC: match getNavbarBreakpoint — ellipsis carries all 6 sections when compact
   const isCompactNav = useIsNavbarCompact();
   const sections = isCompactNav
     ? HOME_NAV_ALL_SECTIONS
@@ -422,7 +418,6 @@ export default function NavbarContent({
   // Only mark active when on a real docs page in that sidebar (not homepage)
   const { activeDoc } = useActiveDocContext(undefined);
   const activeSidebarId = activeDoc?.sidebar;
-  // POC: match getNavbarBreakpoint — center search when compact, else before theme
   const isCompactNav = useIsNavbarCompact();
   const showSearch = !searchBarItem && !isRoot;
   const search = showSearch ? (

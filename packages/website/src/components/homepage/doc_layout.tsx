@@ -15,7 +15,7 @@ import { getGeneratedDocsSidebars } from './get_docs_sidebars';
 const SIDEBAR_ID = 'components';
 
 /**
- * POC: wrap homepage content in the same DocRoot shell used by docs pages,
+ * Wrap homepage content in the same DocRoot shell used by docs pages,
  * with the Components sidebar shown by default.
  */
 export const HomepageDocLayout = ({ children }: PropsWithChildren) => {

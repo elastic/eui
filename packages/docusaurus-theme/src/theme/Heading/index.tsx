@@ -38,7 +38,6 @@ const getHeadingStyles = ({ euiTheme }: UseEuiTheme) => ({
     }
   `,
 
-  // POC: section dividers for Component / Usage / Guidelines / Props, etc.
   h2: css`
     padding-block-end: ${euiTheme.size.base}; /* 16px */
     border-block-end: ${euiTheme.border.thin};
