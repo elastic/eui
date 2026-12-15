@@ -18,8 +18,7 @@ import { useEuiTheme } from '../../services';
 import {
   EuiToolTip,
   EuiToolTipProps,
-  DEFAULT_TOOLTIP_OFFSET,
-  POSITIONS,
+  DEFAULT_TOOLTIP_OFFSET, POSITIONS,
 } from './tool_tip';
 
 const meta: Meta<EuiToolTipProps> = {
@@ -66,23 +65,6 @@ export const Playground: Story = {
     children: <EuiButton autoFocus>Tooltip trigger</EuiButton>,
     content: 'tooltip content',
   },
-};
-
-export const Basic: Story = {
-  args: {
-    content: 'Tooltip text',
-    position: 'top',
-  },
-  argTypes: {
-    content: { control: 'text' },
-    position: { control: 'select', options: POSITIONS },
-  },
-  render: ({ content, position }: EuiToolTipProps) => (
-    <EuiToolTip content={content} position={position} title="Optional title">
-      <EuiButton>Hover me</EuiButton>
-    </EuiToolTip>
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 export const Disabled: Story = {
@@ -158,4 +140,21 @@ export const HighContrastMode: Story = {
     ...Playground.args,
     position: 'left',
   },
+};
+
+export const Basic: Story = {
+  args: {
+    content: 'Tooltip text',
+    position: 'top',
+  },
+  argTypes: {
+    content: { control: 'text' },
+    position: { control: 'select', options: POSITIONS },
+  },
+  render: ({ content, position }: EuiToolTipProps) => (
+    <EuiToolTip content={content} position={position} title="Optional title">
+      <EuiButton>Hover me</EuiButton>
+    </EuiToolTip>
+  ),
+  parameters: { vrt: { skip: true } },
 };

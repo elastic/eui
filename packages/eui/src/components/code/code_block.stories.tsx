@@ -15,12 +15,7 @@ import { within } from '../../../.storybook/test';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { mathWithUnits } from '../../global_styling';
 
-import {
-  EuiCodeBlock,
-  EuiCodeBlockProps,
-  FONT_SIZES,
-  PADDING_SIZES,
-} from './code_block';
+import { EuiCodeBlock, EuiCodeBlockProps, FONT_SIZES, PADDING_SIZES } from './code_block';
 import { expect, userEvent, waitFor } from 'storybook/test';
 import { EuiButton } from '../button';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
@@ -55,92 +50,6 @@ export const Playground: Story = {
   args: {
     children: htmlCode,
   },
-};
-
-export const Basic: Story = {
-  args: {
-    fontSize: 's',
-    isCopyable: true,
-    lineNumbers: true,
-    paddingSize: 'l',
-  },
-  argTypes: {
-    fontSize: { control: 'select', options: FONT_SIZES },
-    isCopyable: { control: 'boolean' },
-    lineNumbers: { control: 'boolean' },
-    paddingSize: { control: 'select', options: PADDING_SIZES },
-  },
-  render: ({
-    fontSize,
-    isCopyable,
-    lineNumbers,
-    paddingSize,
-  }: EuiCodeBlockProps) => (
-    <EuiCodeBlock
-      fontSize={fontSize}
-      isCopyable={isCopyable}
-      language="html"
-      lineNumbers={lineNumbers}
-      paddingSize={paddingSize}
-    >
-      {`<p>
-  <!-- Hello world -->
-</p>`}
-    </EuiCodeBlock>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const Scrolling: Story = {
-  render: function Render() {
-    return (
-      <EuiCodeBlock language="sql" overflowHeight={150}>
-        {`-- I'm an example of SQL
-CREATE TABLE "topic" (
-  "id" serial NOT NULL PRIMARY KEY,
-  "forum_id" integer NOT NULL,
-  "subject" varchar(255) NOT NULL
-);
-ALTER TABLE "topic"
-ADD CONSTRAINT forum_id FOREIGN KEY ("forum_id")
-REFERENCES "forum" ("id");
-insert into "topic" ("forum_id", "subject")
-values (2, 'D''artagnian');`}
-      </EuiCodeBlock>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const LineNumbers: Story = {
-  render: function Render() {
-    return (
-      <EuiCodeBlock
-        language="json"
-        fontSize="m"
-        paddingSize="m"
-        lineNumbers={{
-          start: 32,
-          highlight: '32, 34-37, 40',
-          annotations: {
-            34: 'Coordinates can be obtained from Elastic Maps',
-            38: 'Allowed types: Point, Area',
-          },
-        }}
-      >
-        {`"OriginLocation": [
-  {
-    "coordinates": [
-      -97.43309784,
-      37.64989853
-    ],
-    "type": "Point"
-  }
-],`}
-      </EuiCodeBlock>
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const StartValue: Story = {
@@ -352,4 +261,90 @@ export const VirtualizedCodeBlockScrolling: Story = {
       </EuiFlexGroup>
     );
   },
+};
+
+export const Basic: Story = {
+  args: {
+    fontSize: 's',
+    isCopyable: true,
+    lineNumbers: true,
+    paddingSize: 'l',
+  },
+  argTypes: {
+    fontSize: { control: 'select', options: FONT_SIZES },
+    isCopyable: { control: 'boolean' },
+    lineNumbers: { control: 'boolean' },
+    paddingSize: { control: 'select', options: PADDING_SIZES },
+  },
+  render: ({
+    fontSize,
+    isCopyable,
+    lineNumbers,
+    paddingSize,
+  }: EuiCodeBlockProps) => (
+    <EuiCodeBlock
+      fontSize={fontSize}
+      isCopyable={isCopyable}
+      language="html"
+      lineNumbers={lineNumbers}
+      paddingSize={paddingSize}
+    >
+      {`<p>
+  <!-- Hello world -->
+</p>`}
+    </EuiCodeBlock>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Scrolling: Story = {
+  render: function Render() {
+    return (
+      <EuiCodeBlock language="sql" overflowHeight={150}>
+        {`-- I'm an example of SQL
+CREATE TABLE "topic" (
+  "id" serial NOT NULL PRIMARY KEY,
+  "forum_id" integer NOT NULL,
+  "subject" varchar(255) NOT NULL
+);
+ALTER TABLE "topic"
+ADD CONSTRAINT forum_id FOREIGN KEY ("forum_id")
+REFERENCES "forum" ("id");
+insert into "topic" ("forum_id", "subject")
+values (2, 'D''artagnian');`}
+      </EuiCodeBlock>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const LineNumbers: Story = {
+  render: function Render() {
+    return (
+      <EuiCodeBlock
+        language="json"
+        fontSize="m"
+        paddingSize="m"
+        lineNumbers={{
+          start: 32,
+          highlight: '32, 34-37, 40',
+          annotations: {
+            34: 'Coordinates can be obtained from Elastic Maps',
+            38: 'Allowed types: Point, Area',
+          },
+        }}
+      >
+        {`"OriginLocation": [
+  {
+    "coordinates": [
+      -97.43309784,
+      37.64989853
+    ],
+    "type": "Point"
+  }
+],`}
+      </EuiCodeBlock>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

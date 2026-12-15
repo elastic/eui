@@ -11,17 +11,16 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { disableStorybookControls } from '../../../../.storybook/utils';
 
 import { VRT_SELECTORS } from '../../../../.storybook/vrt';
-import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiSpacer } from '../../spacer';
+import {
+  EuiButtonGroup,
+  EuiButtonGroupProps,
+  EuiButtonGroupOptionProps, EuiButtonGroupChildrenProps,
+} from './button_group';
+import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiToolTip } from '../../tool_tip';
 import { EuiButton } from '../button';
 import { EuiButtonIcon } from '../button_icon';
-import {
-  EuiButtonGroup,
-  EuiButtonGroupChildrenProps,
-  EuiButtonGroupProps,
-  EuiButtonGroupOptionProps,
-} from './button_group';
 
 const meta: Meta<EuiButtonGroupProps> = {
   title: 'Navigation/EuiButtonGroup',
@@ -126,78 +125,6 @@ export const MultiSelection: Story = {
     idToSelectedMap: { button1: true },
   },
   render: ({ ...args }) => <StatefulEuiButtonGroupMulti {...args} />,
-};
-
-export const SelectionVariant: StoryObj<EuiButtonGroupChildrenProps> = {
-  render: function Render(_args: EuiButtonGroupChildrenProps) {
-    const [idSelected, setIdSelected] = useState('grid');
-
-    return (
-      <EuiButtonGroup
-        legend="View"
-        variant="selection"
-        idSelected={idSelected}
-        onChange={(id) => setIdSelected(id)}
-      >
-        <EuiButton id="grid">Grid</EuiButton>
-        <EuiButton id="list">List</EuiButton>
-        <EuiButton id="table">Table</EuiButton>
-      </EuiButtonGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const SegmentedWithDividers: StoryObj<EuiButtonGroupChildrenProps> = {
-  render: (_args: EuiButtonGroupChildrenProps) => (
-    <EuiFlexGroup alignItems="flexStart" gutterSize="l" responsive={false}>
-      <EuiFlexItem grow={false}>
-        <EuiButtonGroup legend="Row actions" showDividers variant="segmented">
-          <EuiButton>Delete</EuiButton>
-          <EuiButton>Rename</EuiButton>
-          <EuiButton>Duplicate</EuiButton>
-        </EuiButtonGroup>
-      </EuiFlexItem>
-      <EuiFlexItem grow={false}>
-        <EuiButtonGroup
-          layout="vertical"
-          legend="Zoom"
-          showDividers
-          variant="segmented"
-        >
-          <EuiToolTip content="Zoom in" disableScreenReaderOutput>
-            <EuiButtonIcon aria-label="Zoom in" iconType="plusCircle" />
-          </EuiToolTip>
-          <EuiToolTip content="Zoom out" disableScreenReaderOutput>
-            <EuiButtonIcon aria-label="Zoom out" iconType="minusCircle" />
-          </EuiToolTip>
-        </EuiButtonGroup>
-      </EuiFlexItem>
-    </EuiFlexGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const Compressed: Story = {
-  render: function Render(_args: EuiButtonGroupProps) {
-    const [idSelected, setIdSelected] = useState('list');
-
-    return (
-      <EuiButtonGroup
-        buttonSize="compressed"
-        idSelected={idSelected}
-        isFullWidth
-        legend="View"
-        onChange={(id) => setIdSelected(id)}
-        options={[
-          { id: 'list', label: 'List' },
-          { id: 'grid', label: 'Grid' },
-          { id: 'table', label: 'Table' },
-        ]}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const WithTooltips: Story = {
@@ -323,4 +250,76 @@ export const HighContrast: Story = {
       </>
     );
   },
+};
+
+export const SelectionVariant: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: function Render(_args: EuiButtonGroupChildrenProps) {
+    const [idSelected, setIdSelected] = useState('grid');
+
+    return (
+      <EuiButtonGroup
+        legend="View"
+        variant="selection"
+        idSelected={idSelected}
+        onChange={(id) => setIdSelected(id)}
+      >
+        <EuiButton id="grid">Grid</EuiButton>
+        <EuiButton id="list">List</EuiButton>
+        <EuiButton id="table">Table</EuiButton>
+      </EuiButtonGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SegmentedWithDividers: StoryObj<EuiButtonGroupChildrenProps> = {
+  render: (_args: EuiButtonGroupChildrenProps) => (
+    <EuiFlexGroup alignItems="flexStart" gutterSize="l" responsive={false}>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup legend="Row actions" showDividers variant="segmented">
+          <EuiButton>Delete</EuiButton>
+          <EuiButton>Rename</EuiButton>
+          <EuiButton>Duplicate</EuiButton>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiButtonGroup
+          layout="vertical"
+          legend="Zoom"
+          showDividers
+          variant="segmented"
+        >
+          <EuiToolTip content="Zoom in" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom in" iconType="plusCircle" />
+          </EuiToolTip>
+          <EuiToolTip content="Zoom out" disableScreenReaderOutput>
+            <EuiButtonIcon aria-label="Zoom out" iconType="minusCircle" />
+          </EuiToolTip>
+        </EuiButtonGroup>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Compressed: Story = {
+  render: function Render(_args: EuiButtonGroupProps) {
+    const [idSelected, setIdSelected] = useState('list');
+
+    return (
+      <EuiButtonGroup
+        buttonSize="compressed"
+        idSelected={idSelected}
+        isFullWidth
+        legend="View"
+        onChange={(id) => setIdSelected(id)}
+        options={[
+          { id: 'list', label: 'List' },
+          { id: 'grid', label: 'Grid' },
+          { id: 'table', label: 'Table' },
+        ]}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

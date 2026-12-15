@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
@@ -56,91 +56,6 @@ export const Playground: Story = {
   render: (args: EuiMarkdownEditorProps) => (
     <StatefulMarkdownEditor {...args} />
   ),
-};
-
-export const Basic: Story = {
-  args: { height: 250 },
-  argTypes: { height: { control: 'number' } },
-  render: function Render({ height }: EuiMarkdownEditorProps) {
-    const [value, setValue] = useState('## Hello world!');
-
-    return (
-      <EuiMarkdownEditor
-        aria-label="Markdown editor"
-        height={height}
-        onChange={setValue}
-        value={value}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const ParseErrors: Story = {
-  render: function Render() {
-    const [value, setValue] = useState(
-      '## Errors\n\nThe tooltip is empty and will error\n\n!{tooltip[]()}'
-    );
-    const [errors, setErrors] = useState<EuiMarkdownParseError[]>([]);
-    const onParse = useCallback<NonNullable<EuiMarkdownEditorProps['onParse']>>(
-      (error, { messages }) => setErrors(error ? [error] : messages),
-      []
-    );
-
-    return (
-      <EuiMarkdownEditor
-        aria-label="Markdown editor with errors"
-        errors={errors}
-        height={250}
-        onChange={setValue}
-        onParse={onParse}
-        value={value}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const ReadOnly: Story = {
-  args: { readOnly: true },
-  argTypes: { readOnly: { control: 'boolean' } },
-  render: function Render({ readOnly }: EuiMarkdownEditorProps) {
-    const [value, setValue] = useState('## Sending your comment...');
-
-    return (
-      <EuiMarkdownEditor
-        aria-label="Markdown editor"
-        height={250}
-        onChange={setValue}
-        readOnly={readOnly}
-        value={value}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const CustomToolbar: Story = {
-  render: function Render() {
-    const [value, setValue] = useState('## Hello world!');
-
-    return (
-      <EuiMarkdownEditor
-        aria-label="Markdown editor"
-        height={250}
-        onChange={setValue}
-        toolbarProps={{
-          right: (
-            <EuiButton iconType="check" size="s">
-              Validate
-            </EuiButton>
-          ),
-        }}
-        value={value}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const ViewMode: Story = {
@@ -242,4 +157,89 @@ const StatefulMarkdownEditor = ({
       }}
     />
   );
+};
+
+export const Basic: Story = {
+  args: { height: 250 },
+  argTypes: { height: { control: 'number' } },
+  render: function Render({ height }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={height}
+        onChange={setValue}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ParseErrors: Story = {
+  render: function Render() {
+    const [value, setValue] = useState(
+      '## Errors\n\nThe tooltip is empty and will error\n\n!{tooltip[]()}'
+    );
+    const [errors, setErrors] = useState<EuiMarkdownParseError[]>([]);
+    const onParse = useCallback<NonNullable<EuiMarkdownEditorProps['onParse']>>(
+      (error, { messages }) => setErrors(error ? [error] : messages),
+      []
+    );
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor with errors"
+        errors={errors}
+        height={250}
+        onChange={setValue}
+        onParse={onParse}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const ReadOnly: Story = {
+  args: { readOnly: true },
+  argTypes: { readOnly: { control: 'boolean' } },
+  render: function Render({ readOnly }: EuiMarkdownEditorProps) {
+    const [value, setValue] = useState('## Sending your comment...');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        readOnly={readOnly}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomToolbar: Story = {
+  render: function Render() {
+    const [value, setValue] = useState('## Hello world!');
+
+    return (
+      <EuiMarkdownEditor
+        aria-label="Markdown editor"
+        height={250}
+        onChange={setValue}
+        toolbarProps={{
+          right: (
+            <EuiButton iconType="check" size="s">
+              Validate
+            </EuiButton>
+          ),
+        }}
+        value={value}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

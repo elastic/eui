@@ -10,18 +10,18 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiBadge } from '../badge';
-import { EuiPanel } from '../../panel';
 import { EuiBadgeGroup, EuiBadgeGroupProps, GUTTER_SIZES } from './badge_group';
+import { EuiPanel } from '../../panel';
 
 const meta: Meta<EuiBadgeGroupProps> = {
   title: 'Display/EuiBadge/EuiBadgeGroup',
   component: EuiBadgeGroup,
-  argTypes: {
-    gutterSize: { control: 'select', options: GUTTER_SIZES },
-  },
   args: {
     // Component defaults
     gutterSize: 'xs',
+  },
+  argTypes: {
+    gutterSize: { control: 'select', options: GUTTER_SIZES },
   },
 };
 

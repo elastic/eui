@@ -41,6 +41,21 @@ export const Playground: Story = {
   render: (args) => <StatefulCheckbox {...args} />,
 };
 
+const StatefulCheckbox = ({ checked, onChange, ...rest }: EuiCheckboxProps) => {
+  const [_checked, setChecked] = useState(checked);
+
+  useEffect(() => {
+    setChecked(checked);
+  }, [checked]);
+
+  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setChecked(e.target.checked);
+    onChange?.(e);
+  };
+
+  return <EuiCheckbox checked={_checked} onChange={handleOnChange} {...rest} />;
+};
+
 export const Basic: Story = {
   args: { disabled: false, label: 'Send me product updates' },
   argTypes: {
@@ -106,19 +121,4 @@ export const IndeterminateParent: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-const StatefulCheckbox = ({ checked, onChange, ...rest }: EuiCheckboxProps) => {
-  const [_checked, setChecked] = useState(checked);
-
-  useEffect(() => {
-    setChecked(checked);
-  }, [checked]);
-
-  const handleOnChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    setChecked(e.target.checked);
-    onChange?.(e);
-  };
-
-  return <EuiCheckbox checked={_checked} onChange={handleOnChange} {...rest} />;
 };

@@ -17,14 +17,13 @@ import {
   enableFunctionToggleControls,
 } from '../../../.storybook/utils';
 
-import { EuiFormRow } from '../form';
-
 import {
   EuiDatePicker,
   EuiDatePickerProps,
   euiDatePickerDefaultDateFormat,
   euiDatePickerDefaultTimeFormat,
 } from './date_picker';
+import { EuiFormRow } from '../form';
 
 const meta: Meta<EuiDatePickerProps> = {
   title: 'Forms/EuiDatePicker',
@@ -208,6 +207,39 @@ export const RestrictedDaySelect: Story = {
   },
 };
 
+export const HighContrast: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: {
+    ...TimeSelect.args,
+    ...RestrictedDaySelect.args,
+    selected: moment('01/02/1970').hours(23).minutes(0),
+  },
+};
+
+const StatefulDatePicker = ({
+  selected,
+  onChange,
+  ...rest
+}: EuiDatePickerProps) => {
+  const [selectedDate, setSelectedDate] = useState<
+    moment.Moment | null | undefined
+  >(selected);
+
+  const handleOnChange = (date: moment.Moment | null) => {
+    setSelectedDate(date);
+    onChange?.(date);
+  };
+
+  return (
+    <EuiDatePicker
+      selected={selectedDate}
+      onChange={handleOnChange}
+      {...rest}
+    />
+  );
+};
+
 export const Basic: Story = {
   args: { compressed: false, fullWidth: false, isInvalid: false },
   argTypes: {
@@ -288,37 +320,4 @@ export const LimitedChoices: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const HighContrast: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: {
-    ...TimeSelect.args,
-    ...RestrictedDaySelect.args,
-    selected: moment('01/02/1970').hours(23).minutes(0),
-  },
-};
-
-const StatefulDatePicker = ({
-  selected,
-  onChange,
-  ...rest
-}: EuiDatePickerProps) => {
-  const [selectedDate, setSelectedDate] = useState<
-    moment.Moment | null | undefined
-  >(selected);
-
-  const handleOnChange = (date: moment.Moment | null) => {
-    setSelectedDate(date);
-    onChange?.(date);
-  };
-
-  return (
-    <EuiDatePicker
-      selected={selectedDate}
-      onChange={handleOnChange}
-      {...rest}
-    />
-  );
 };

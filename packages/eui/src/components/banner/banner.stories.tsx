@@ -115,28 +115,6 @@ export const FilledPrimaryAction: Story = {
   },
 };
 
-export const Basic: Story = {
-  args: { color: 'highlighted', size: 'm' },
-  argTypes: {
-    color: { control: 'select', options: ['highlighted', 'plain'] },
-    size: { control: 'select', options: ['s', 'm'] },
-  },
-  render: ({ color, size }: EuiBannerProps) => (
-    <EuiBanner
-      actionProps={{
-        primary: { children: 'Get started', onClick: () => {} },
-        secondary: { children: 'Learn more', onClick: () => {} },
-      }}
-      color={color}
-      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
-      size={size}
-      text="Get more done with the latest improvements to your workspace."
-      title="Introducing a new feature"
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 const ContainerSizesRender = (args: EuiBannerProps) => (
   <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
     {[360, 500, 1000, 1400].map((width) => (
@@ -207,4 +185,26 @@ export const KitchenSinkCustomChildren: Story = {
       </>
     );
   },
+};
+
+export const Basic: Story = {
+  args: { color: 'highlighted', size: 'm' },
+  argTypes: {
+    color: { control: 'select', options: ['highlighted', 'plain'] },
+    size: { control: 'select', options: ['s', 'm'] },
+  },
+  render: ({ color, size }: EuiBannerProps) => (
+    <EuiBanner
+      actionProps={{
+        primary: { children: 'Get started', onClick: () => {} },
+        secondary: { children: 'Learn more', onClick: () => {} },
+      }}
+      color={color}
+      media={<img src="https://placehold.co/80x80" alt="" aria-hidden="true" />}
+      size={size}
+      text="Get more done with the latest improvements to your workspace."
+      title="Introducing a new feature"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

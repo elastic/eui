@@ -16,16 +16,12 @@ import {
   enableFunctionToggleControls,
   hideStorybookControls,
 } from '../../../../.storybook/utils';
-import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
+import { EuiTabbedContent, EuiTabbedContentProps, EuiTabbedContentTab } from './tabbed_content';
+import { EuiButton } from '../../button';
 import { SIZES } from '../tabs';
-import {
-  EuiTabbedContentTab,
-  EuiTabbedContent,
-  EuiTabbedContentProps,
-} from './tabbed_content';
 
 const tabs = [
   {

@@ -15,11 +15,11 @@ import {
 } from '../../../../../.storybook/utils';
 
 import { EuiFieldText } from '../../field_text';
-import { EuiSpacer } from '../../../spacer';
 import { EuiNotificationBadge } from '../../../badge';
+import { EuiFormAppend, type EuiFormAppendProps } from './form_append_prepend';
+import { EuiSpacer } from '../../../spacer';
 import { EuiPopover } from '../../../popover';
 import { EuiToolTip } from '../../../tool_tip';
-import { EuiFormAppend, type EuiFormAppendProps } from './form_append_prepend';
 
 const meta: Meta<EuiFormAppendProps> = {
   title: 'Forms/EuiForm/EuiFormControlLayout/Subcomponents/EuiFormAppend',

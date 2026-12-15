@@ -57,32 +57,6 @@ export const IconShape: Story = {
   },
 };
 
-export const Basic: Story = {
-  args: {
-    compressed: false,
-    isInvalid: false,
-    isLoading: false,
-    resize: 'vertical',
-  },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-    resize: { control: 'select', options: RESIZE },
-  },
-  render: ({ compressed, isInvalid, isLoading, resize }: EuiTextAreaProps) => (
-    <EuiTextArea
-      aria-label="Use aria labels when no actual label is in use"
-      compressed={compressed}
-      isInvalid={isInvalid}
-      isLoading={isLoading}
-      placeholder="Placeholder text"
-      resize={resize}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 export const Layers: Story = {
   tags: ['vrt-only'],
   render: (args) => (
@@ -109,4 +83,30 @@ export const Layers: Story = {
       </div>
     </div>
   ),
+};
+
+export const Basic: Story = {
+  args: {
+    compressed: false,
+    isInvalid: false,
+    isLoading: false,
+    resize: 'vertical',
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    resize: { control: 'select', options: RESIZE },
+  },
+  render: ({ compressed, isInvalid, isLoading, resize }: EuiTextAreaProps) => (
+    <EuiTextArea
+      aria-label="Use aria labels when no actual label is in use"
+      compressed={compressed}
+      isInvalid={isInvalid}
+      isLoading={isLoading}
+      placeholder="Placeholder text"
+      resize={resize}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

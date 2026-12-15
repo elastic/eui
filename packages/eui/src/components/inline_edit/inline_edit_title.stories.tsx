@@ -6,15 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { TITLE_SIZES } from '../title/title';
 import {
   EuiInlineEditTitle,
-  EuiInlineEditTitleProps,
-  HEADINGS,
+  EuiInlineEditTitleProps, HEADINGS,
 } from './inline_edit_title';
+import React, { useState } from 'react';
+import { TITLE_SIZES } from '../title/title';
 
 const meta: Meta<EuiInlineEditTitleProps> = {
   title: 'Forms/EuiInlineEditTitle',

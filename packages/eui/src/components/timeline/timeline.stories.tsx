@@ -9,11 +9,11 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiTimeline, EuiTimelineProps, GUTTER_SIZES } from './timeline';
 import { EuiHorizontalRule } from '../horizontal_rule';
 import { EuiSplitPanel } from '../panel';
 import { EuiText } from '../text';
 import { EuiTitle } from '../title';
-import { EuiTimeline, EuiTimelineProps, GUTTER_SIZES } from './timeline';
 import { EuiTimelineItem } from './timeline_item';
 
 const meta: Meta<EuiTimelineProps> = {
@@ -48,6 +48,12 @@ export const Playground: Story = {
       },
     ],
   },
+};
+
+export const HighContrast: Story = {
+  ...Playground,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
 };
 
 export const Basic: Story = {
@@ -112,10 +118,4 @@ export const WithSplitPanel: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const HighContrast: Story = {
-  ...Playground,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

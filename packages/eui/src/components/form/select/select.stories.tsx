@@ -27,9 +27,6 @@ const meta: Meta<EuiSelectProps> = {
     },
   },
   argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
     append: {
       control: 'radio',
       options: [undefined, 'icon', 'text'],
@@ -48,6 +45,9 @@ const meta: Meta<EuiSelectProps> = {
         undefined: undefined,
       },
     },
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
   args: {
     fullWidth: false,

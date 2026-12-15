@@ -18,8 +18,6 @@ import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { sleep } from '../../test';
 
 import { EuiPanel } from '../panel';
-import { EuiFlexGroup, EuiFlexItem } from '../flex';
-import { EuiIcon } from '../icon';
 import { EuiFlyout, EuiFlyoutBody, EuiFlyoutHeader } from '../flyout';
 import { EuiModal, EuiModalBody, EuiModalHeader } from '../modal';
 import { EuiTitle } from '../title';
@@ -27,6 +25,8 @@ import { EuiTitle } from '../title';
 import { EuiDroppable } from './droppable';
 import { EuiDraggable } from './draggable';
 import { EuiDragDropContext } from './drag_drop_context';
+import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiIcon } from '../icon';
 import { euiDragDropMove, euiDragDropReorder } from './services';
 
 const meta: Meta<DragDropContextProps> = {
@@ -74,6 +74,119 @@ export const Playground: Story = {
       </EuiDroppable>
     ),
   },
+};
+
+export const WithinFlyouts: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    vrt: {
+      selector: VRT_SELECTORS.portal,
+    },
+  },
+  args: {
+    children: (
+      <EuiDroppable droppableId="droppableArea">
+        <EuiDraggable
+          spacing="m"
+          index={0}
+          draggableId="draggable-item-1"
+          usePortal
+          data-test-subj="draggable-item-1"
+        >
+          {(_, state) => (
+            <EuiPanel hasShadow={state.isDragging}>
+              Draggable item 1 {state.isDragging && '✨'}
+            </EuiPanel>
+          )}
+        </EuiDraggable>
+        <EuiDraggable
+          spacing="m"
+          index={1}
+          draggableId="draggable-item-2"
+          usePortal
+          data-test-subj="draggable-item-2"
+        >
+          {(_, state) => (
+            <EuiPanel hasShadow={state.isDragging}>
+              Draggable item 2 {state.isDragging && '✨'}
+            </EuiPanel>
+          )}
+        </EuiDraggable>
+      </EuiDroppable>
+    ),
+  },
+  render: (args) => <VRTStory type="flyout" {...args} />,
+  play: async ({ canvasElement }: StoryContext<ReactRenderer>) => {
+    const canvas = within(canvasElement);
+
+    await waitFor(async () => {
+      expect(canvas.getByRole('dialog')).toBeInTheDocument();
+      expect(canvas.getByRole('dialog')).toBeVisible();
+    });
+
+    await waitFor(async () => {
+      await fireEvent.mouseDown(canvas.getByTestSubject('draggable-item-1'));
+      await fireEvent.mouseMove(canvas.getByTestSubject('draggable-item-1'), {
+        clientX: 0,
+        clientY: 5,
+      });
+
+      expect(
+        [...canvas.getByTestSubject('draggable-item-1').classList]
+          .join('')
+          .includes('isDragging')
+      ).toBe(true);
+    });
+
+    await sleep(150); // add a timeout to prevent differences due to animation
+  },
+};
+
+export const WithinModals: Story = {
+  tags: ['vrt-only'],
+  ...WithinFlyouts,
+  render: (args) => <VRTStory type="modal" {...args} />,
+};
+
+const VRTStory = ({
+  type,
+  ...args
+}: DragDropContextProps & { type: 'flyout' | 'modal' }) => {
+  if (type === 'flyout') {
+    return (
+      <EuiFlyout ownFocus onClose={() => {}} data-test-subj="flyoutDragDrop">
+        <EuiFlyoutHeader>
+          <EuiTitle size="s">
+            <h2>Drag & Drop inside a flyout</h2>
+          </EuiTitle>
+        </EuiFlyoutHeader>
+        <EuiFlyoutBody>
+          <EuiPanel color="subdued" paddingSize="none">
+            <EuiDragDropContext {...args} />
+          </EuiPanel>
+        </EuiFlyoutBody>
+      </EuiFlyout>
+    );
+  }
+
+  if (type === 'modal') {
+    return (
+      <EuiModal onClose={() => {}}>
+        <EuiModalHeader>
+          <EuiTitle size="s">
+            <h2>Drag & Drop inside a modal</h2>
+          </EuiTitle>
+        </EuiModalHeader>
+        <EuiModalBody>
+          <EuiPanel color="subdued" paddingSize="none">
+            <EuiDragDropContext {...args} />
+          </EuiPanel>
+        </EuiModalBody>
+      </EuiModal>
+    );
+  }
+
+  return null;
 };
 
 const ReorderExample = () => {
@@ -264,117 +377,4 @@ export const MoveBetweenLists: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const WithinFlyouts: Story = {
-  tags: ['vrt-only'],
-  parameters: {
-    vrt: {
-      selector: VRT_SELECTORS.portal,
-    },
-  },
-  args: {
-    children: (
-      <EuiDroppable droppableId="droppableArea">
-        <EuiDraggable
-          spacing="m"
-          index={0}
-          draggableId="draggable-item-1"
-          usePortal
-          data-test-subj="draggable-item-1"
-        >
-          {(_, state) => (
-            <EuiPanel hasShadow={state.isDragging}>
-              Draggable item 1 {state.isDragging && '✨'}
-            </EuiPanel>
-          )}
-        </EuiDraggable>
-        <EuiDraggable
-          spacing="m"
-          index={1}
-          draggableId="draggable-item-2"
-          usePortal
-          data-test-subj="draggable-item-2"
-        >
-          {(_, state) => (
-            <EuiPanel hasShadow={state.isDragging}>
-              Draggable item 2 {state.isDragging && '✨'}
-            </EuiPanel>
-          )}
-        </EuiDraggable>
-      </EuiDroppable>
-    ),
-  },
-  render: (args) => <VRTStory type="flyout" {...args} />,
-  play: async ({ canvasElement }: StoryContext<ReactRenderer>) => {
-    const canvas = within(canvasElement);
-
-    await waitFor(async () => {
-      expect(canvas.getByRole('dialog')).toBeInTheDocument();
-      expect(canvas.getByRole('dialog')).toBeVisible();
-    });
-
-    await waitFor(async () => {
-      await fireEvent.mouseDown(canvas.getByTestSubject('draggable-item-1'));
-      await fireEvent.mouseMove(canvas.getByTestSubject('draggable-item-1'), {
-        clientX: 0,
-        clientY: 5,
-      });
-
-      expect(
-        [...canvas.getByTestSubject('draggable-item-1').classList]
-          .join('')
-          .includes('isDragging')
-      ).toBe(true);
-    });
-
-    await sleep(150); // add a timeout to prevent differences due to animation
-  },
-};
-
-export const WithinModals: Story = {
-  tags: ['vrt-only'],
-  ...WithinFlyouts,
-  render: (args) => <VRTStory type="modal" {...args} />,
-};
-
-const VRTStory = ({
-  type,
-  ...args
-}: DragDropContextProps & { type: 'flyout' | 'modal' }) => {
-  if (type === 'flyout') {
-    return (
-      <EuiFlyout ownFocus onClose={() => {}} data-test-subj="flyoutDragDrop">
-        <EuiFlyoutHeader>
-          <EuiTitle size="s">
-            <h2>Drag & Drop inside a flyout</h2>
-          </EuiTitle>
-        </EuiFlyoutHeader>
-        <EuiFlyoutBody>
-          <EuiPanel color="subdued" paddingSize="none">
-            <EuiDragDropContext {...args} />
-          </EuiPanel>
-        </EuiFlyoutBody>
-      </EuiFlyout>
-    );
-  }
-
-  if (type === 'modal') {
-    return (
-      <EuiModal onClose={() => {}}>
-        <EuiModalHeader>
-          <EuiTitle size="s">
-            <h2>Drag & Drop inside a modal</h2>
-          </EuiTitle>
-        </EuiModalHeader>
-        <EuiModalBody>
-          <EuiPanel color="subdued" paddingSize="none">
-            <EuiDragDropContext {...args} />
-          </EuiPanel>
-        </EuiModalBody>
-      </EuiModal>
-    );
-  }
-
-  return null;
 };

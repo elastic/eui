@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import {
   disableStorybookControls,
@@ -14,6 +13,7 @@ import {
 } from '../../../../.storybook/utils';
 
 import { EuiFieldNumber, EuiFieldNumberProps } from './field_number';
+import React from 'react';
 
 const meta: Meta<EuiFieldNumberProps> = {
   title: 'Forms/EuiFieldNumber',

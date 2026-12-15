@@ -9,21 +9,15 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiExpression, EuiExpressionProps, COLORS } from './expression';
 import { useGeneratedHtmlId } from '../../services';
 import { EuiFieldNumber } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiPopover } from '../popover';
 
-import { COLORS, EuiExpression, EuiExpressionProps } from './expression';
-
 const meta: Meta<EuiExpressionProps> = {
   title: 'Forms/EuiExpression',
   component: EuiExpression,
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    display: { control: 'select', options: ['inline', 'columns'] },
-    uppercase: { control: 'boolean' },
-  },
   args: {
     // Component defaults
     color: 'success',
@@ -33,6 +27,11 @@ const meta: Meta<EuiExpressionProps> = {
     uppercase: true,
     isActive: false,
     isInvalid: false,
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    display: { control: 'select', options: ['inline', 'columns'] },
+    uppercase: { control: 'boolean' },
   },
 };
 
@@ -44,6 +43,77 @@ export const Playground: Story = {
     description: 'Hello',
     value: 'World',
   },
+};
+
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
+  render: () => (
+    <div>
+      {/* Inline */}
+      <EuiExpression description="Select" value="count(*)" onClick={() => {}} />
+      <EuiExpression
+        description="From"
+        value="kibana_sample_data_ky_counties left"
+      />
+      <EuiExpression
+        description="join"
+        value="kibana_sample_data_ky_avl right"
+        onClick={() => {}}
+      />
+      <EuiExpression
+        description="on"
+        value="left.smis = right.kytccountynmbr"
+      />
+      <EuiExpression
+        description="group by"
+        value="right.kytccountynmbr"
+        onClick={() => {}}
+        color="accent"
+      />
+      <EuiExpression description="sort by" value="count" />
+
+      {/* Columns */}
+      <EuiExpression
+        display="columns"
+        description="indices"
+        value={
+          <>
+            <p>.kibana_task_manager,</p>
+            <p>kibana_sample_data_ecommerce</p>
+          </>
+        }
+        onClick={() => {}}
+      />
+      <EuiExpression
+        display="columns"
+        description="when"
+        value="count()"
+        isActive={true}
+        onClick={() => {}}
+        // Show focus state but hide the outline for VRT
+        autoFocus
+        css={{ outline: 'none !important' }}
+      />
+      <EuiExpression
+        display="columns"
+        description="except"
+        value="kibana_sample_data_ky_counties"
+        isInvalid={true}
+      />
+      <EuiExpression
+        display="columns"
+        description="join"
+        descriptionWidth={50}
+        value="with custom description width"
+      />
+    </div>
+  ),
+};
+
+export const HighContrast: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
 };
 
 export const ColumnGroup: Story = {
@@ -127,75 +197,4 @@ export const Truncate: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const KitchenSink: Story = {
-  tags: ['vrt-only'],
-  render: () => (
-    <div>
-      {/* Inline */}
-      <EuiExpression description="Select" value="count(*)" onClick={() => {}} />
-      <EuiExpression
-        description="From"
-        value="kibana_sample_data_ky_counties left"
-      />
-      <EuiExpression
-        description="join"
-        value="kibana_sample_data_ky_avl right"
-        onClick={() => {}}
-      />
-      <EuiExpression
-        description="on"
-        value="left.smis = right.kytccountynmbr"
-      />
-      <EuiExpression
-        description="group by"
-        value="right.kytccountynmbr"
-        onClick={() => {}}
-        color="accent"
-      />
-      <EuiExpression description="sort by" value="count" />
-
-      {/* Columns */}
-      <EuiExpression
-        display="columns"
-        description="indices"
-        value={
-          <>
-            <p>.kibana_task_manager,</p>
-            <p>kibana_sample_data_ecommerce</p>
-          </>
-        }
-        onClick={() => {}}
-      />
-      <EuiExpression
-        display="columns"
-        description="when"
-        value="count()"
-        isActive={true}
-        onClick={() => {}}
-        // Show focus state but hide the outline for VRT
-        autoFocus
-        css={{ outline: 'none !important' }}
-      />
-      <EuiExpression
-        display="columns"
-        description="except"
-        value="kibana_sample_data_ky_counties"
-        isInvalid={true}
-      />
-      <EuiExpression
-        display="columns"
-        description="join"
-        descriptionWidth={50}
-        value="with custom description width"
-      />
-    </div>
-  ),
-};
-
-export const HighContrast: Story = {
-  ...KitchenSink,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

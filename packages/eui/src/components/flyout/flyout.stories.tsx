@@ -11,7 +11,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { EuiButton, EuiCallOut, EuiSpacer, EuiText, EuiTitle } from '../index';
-import { useGeneratedHtmlId } from '../../services';
 
 import {
   EuiFlyout,
@@ -22,6 +21,7 @@ import {
 } from './index';
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { DEFAULT_MENU_DISPLAY_MODE, FLYOUT_MENU_DISPLAY_MODES } from './const';
+import { useGeneratedHtmlId } from '../../services';
 
 interface FlyoutStoryArgs extends EuiFlyoutProps {
   onToggle?: (open: boolean) => void;
@@ -127,45 +127,6 @@ export const Playground: Story = {
     ),
   },
   render: ({ ...args }) => <StatefulFlyout {...args} />,
-};
-
-export const Basic: Story = {
-  args: { side: 'right', size: 'm', type: 'overlay' },
-  argTypes: {
-    side: { control: 'select', options: ['left', 'right'] },
-    size: { control: 'select', options: ['s', 'm', 'l', 'fill'] },
-    type: { control: 'select', options: ['push', 'overlay'] },
-  },
-  render: function Render({ side, size, type }: EuiFlyoutProps) {
-    const [isOpen, setIsOpen] = useState(false);
-    const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
-
-    return (
-      <>
-        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
-        {isOpen && (
-          <EuiFlyout
-            aria-labelledby={titleId}
-            onClose={() => setIsOpen(false)}
-            side={side}
-            size={size}
-            type={type}
-          >
-            <EuiFlyoutHeader hasBorder>
-              <EuiTitle size="m">
-                <h2 id={titleId}>Flyout title</h2>
-              </EuiTitle>
-            </EuiFlyoutHeader>
-            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
-            <EuiFlyoutFooter>
-              <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
-            </EuiFlyoutFooter>
-          </EuiFlyout>
-        )}
-      </>
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const WithBanner: Story = {
@@ -378,6 +339,45 @@ export const HighContrast: Story = {
       </>
     ),
   },
+};
+
+export const Basic: Story = {
+  args: { side: 'right', size: 'm', type: 'overlay' },
+  argTypes: {
+    side: { control: 'select', options: ['left', 'right'] },
+    size: { control: 'select', options: ['s', 'm', 'l', 'fill'] },
+    type: { control: 'select', options: ['push', 'overlay'] },
+  },
+  render: function Render({ side, size, type }: EuiFlyoutProps) {
+    const [isOpen, setIsOpen] = useState(false);
+    const titleId = useGeneratedHtmlId({ prefix: 'flyoutTitle' });
+
+    return (
+      <>
+        <EuiButton onClick={() => setIsOpen(true)}>Show flyout</EuiButton>
+        {isOpen && (
+          <EuiFlyout
+            aria-labelledby={titleId}
+            onClose={() => setIsOpen(false)}
+            side={side}
+            size={size}
+            type={type}
+          >
+            <EuiFlyoutHeader hasBorder>
+              <EuiTitle size="m">
+                <h2 id={titleId}>Flyout title</h2>
+              </EuiTitle>
+            </EuiFlyoutHeader>
+            <EuiFlyoutBody>Flyout body</EuiFlyoutBody>
+            <EuiFlyoutFooter>
+              <EuiButton onClick={() => setIsOpen(false)}>Close</EuiButton>
+            </EuiFlyoutFooter>
+          </EuiFlyout>
+        )}
+      </>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };
 
 export const Resizable: Story = {

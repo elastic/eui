@@ -59,31 +59,6 @@ export const Playground: Story = {
   },
 };
 
-export const InsidePageTemplate: Story = {
-  render: function Render(_args: EuiEmptyPromptProps) {
-    return (
-      <EuiPageTemplate minHeight="0">
-        <EuiPageTemplate.EmptyPrompt
-          title={<h2>Create your first visualization</h2>}
-          iconType="visualizeApp"
-          body={
-            <p>
-              There are no visualizations to display. Create one to start
-              sharing charts with your team.
-            </p>
-          }
-          actions={
-            <EuiButton color="primary" fill>
-              Create visualization
-            </EuiButton>
-          }
-        />
-      </EuiPageTemplate>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
 export const PageTemplate: Story = {
   render: ({ ...args }) => (
     <EuiPageTemplate minHeight="0">
@@ -123,6 +98,46 @@ export const PageTemplate: Story = {
   },
 };
 
+export const HighContrast: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: Playground.args,
+};
+
+export const HighContrastTransparent: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: {
+    ...Playground.args,
+    color: 'transparent',
+  },
+};
+
+export const InsidePageTemplate: Story = {
+  render: function Render(_args: EuiEmptyPromptProps) {
+    return (
+      <EuiPageTemplate minHeight="0">
+        <EuiPageTemplate.EmptyPrompt
+          title={<h2>Create your first visualization</h2>}
+          iconType="visualizeApp"
+          body={
+            <p>
+              There are no visualizations to display. Create one to start
+              sharing charts with your team.
+            </p>
+          }
+          actions={
+            <EuiButton color="primary" fill>
+              Create visualization
+            </EuiButton>
+          }
+        />
+      </EuiPageTemplate>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const Basic: Story = {
   args: { color: 'plain', layout: 'vertical' },
   argTypes: {
@@ -157,19 +172,4 @@ export const Basic: Story = {
     />
   ),
   parameters: { vrt: { skip: true } },
-};
-
-export const HighContrast: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: Playground.args,
-};
-
-export const HighContrastTransparent: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: {
-    ...Playground.args,
-    color: 'transparent',
-  },
 };

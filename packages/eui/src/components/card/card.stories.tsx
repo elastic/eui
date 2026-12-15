@@ -11,12 +11,12 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { BACKGROUND_COLORS } from '../../global_styling';
-import { EuiButtonEmpty } from '../button';
-import { EuiFlexGrid, EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiIcon } from '../icon';
-import { EuiText } from '../text';
 
 import { EuiCard, EuiCardProps } from './card';
+import { EuiButtonEmpty } from '../button';
+import { EuiFlexGrid, EuiFlexGroup, EuiFlexItem } from '../flex';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiCardProps> = {
   title: 'Display/EuiCard',
@@ -62,7 +62,11 @@ export const Playground: Story = {
     return (
       <EuiCard
         onClick={onClick ? action('onClick') : undefined}
-        icon={icon ? <EuiIcon type="logoElastic" size="xxl" /> : undefined}
+        icon={
+          icon ? (
+            <EuiIcon type="logoElastic" size="xxl" aria-hidden={true} />
+          ) : undefined
+        }
         selectable={
           selectable ? { onClick: selectableOnClick, isSelected } : undefined
         }

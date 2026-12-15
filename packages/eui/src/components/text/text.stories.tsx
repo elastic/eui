@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -14,6 +13,7 @@ faker.seed(42);
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiText, EuiTextProps, TEXT_SIZES } from './text';
+import React from 'react';
 import { ALIGNMENTS } from './text_align';
 
 const meta: Meta<EuiTextProps> = {

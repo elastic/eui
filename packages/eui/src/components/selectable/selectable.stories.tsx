@@ -16,9 +16,7 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 
-import { EuiBadge } from '../badge';
-import { EuiFlexGroup, EuiFlexItem } from '../flex';
-import { EuiHighlight } from '../highlight';
+import { EuiFlexItem, EuiFlexGroup } from '../flex';
 import { EuiIcon } from '../icon';
 import { EuiSelectableOption } from './selectable_option';
 import {
@@ -27,6 +25,8 @@ import {
   EuiSelectableProps,
 } from './selectable';
 import { EuiLink } from '../link';
+import { EuiBadge } from '../badge';
+import { EuiHighlight } from '../highlight';
 
 const toolTipProps = {
   toolTipContent: 'This is a tooltip!',
@@ -114,40 +114,6 @@ export const Playground: Story = {
     searchable: false, // required for typing
   },
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
-};
-
-export const Basic: Story = {
-  args: { isInvalid: false, isLoading: false },
-  argTypes: {
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-  },
-  render: function Render({ isInvalid, isLoading }: EuiSelectableProps) {
-    const [options, setOptions] = useState<EuiSelectableOption[]>([
-      { label: 'Titan' },
-      { label: 'Mimas', checked: 'on' },
-      { label: 'Dione' },
-    ]);
-
-    return (
-      <EuiSelectable
-        aria-label="Choose moons"
-        isInvalid={isInvalid}
-        isLoading={isLoading}
-        onChange={setOptions}
-        options={options}
-        searchable
-      >
-        {(list, search) => (
-          <>
-            {search}
-            {list}
-          </>
-        )}
-      </EuiSelectable>
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const WithSearch: Story = {
@@ -242,7 +208,7 @@ export const WithSearchAndGroups: Story = {
       {
         label: 'Group 2',
         isGroupLabel: true,
-        prepend: <EuiIcon type="warning" />,
+        prepend: <EuiIcon type="warning" aria-hidden={true} />,
         append: (
           <EuiFlexItem css={{ alignItems: 'flex-end' }}>
             <EuiLink>append</EuiLink>
@@ -301,6 +267,73 @@ export const WithTruncation: Story = {
   render: ({ ...args }: EuiSelectableProps) => <StatefulSelectable {...args} />,
 };
 
+const StatefulSelectable = ({
+  options,
+  onChange,
+  onActiveOptionChange,
+  ...rest
+}: EuiSelectableProps) => {
+  const [selectableOptions, setOptions] = useState(options);
+
+  const handleOnChange = (
+    options: EuiSelectableOption[],
+    event: EuiSelectableOnChangeEvent,
+    changedOption: EuiSelectableOption
+  ) => {
+    setOptions(options);
+    onChange?.(options, event, changedOption);
+  };
+
+  return (
+    <EuiSelectable
+      {...rest}
+      options={selectableOptions}
+      onChange={handleOnChange}
+    >
+      {(list, search) => (
+        <>
+          {search}
+          {list}
+        </>
+      )}
+    </EuiSelectable>
+  );
+};
+
+export const Basic: Story = {
+  args: { isInvalid: false, isLoading: false },
+  argTypes: {
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+  },
+  render: function Render({ isInvalid, isLoading }: EuiSelectableProps) {
+    const [options, setOptions] = useState<EuiSelectableOption[]>([
+      { label: 'Titan' },
+      { label: 'Mimas', checked: 'on' },
+      { label: 'Dione' },
+    ]);
+
+    return (
+      <EuiSelectable
+        aria-label="Choose moons"
+        isInvalid={isInvalid}
+        isLoading={isLoading}
+        onChange={setOptions}
+        options={options}
+        searchable
+      >
+        {(list, search) => (
+          <>
+            {search}
+            {list}
+          </>
+        )}
+      </EuiSelectable>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
 export const WithCustomContent: Story = {
   render: function Render(_args: EuiSelectableProps) {
     const [options, setOptions] = useState<EuiSelectableOption[]>([
@@ -336,37 +369,4 @@ export const WithCustomContent: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-const StatefulSelectable = ({
-  options,
-  onChange,
-  onActiveOptionChange,
-  ...rest
-}: EuiSelectableProps) => {
-  const [selectableOptions, setOptions] = useState(options);
-
-  const handleOnChange = (
-    options: EuiSelectableOption[],
-    event: EuiSelectableOnChangeEvent,
-    changedOption: EuiSelectableOption
-  ) => {
-    setOptions(options);
-    onChange?.(options, event, changedOption);
-  };
-
-  return (
-    <EuiSelectable
-      {...rest}
-      options={selectableOptions}
-      onChange={handleOnChange}
-    >
-      {(list, search) => (
-        <>
-          {search}
-          {list}
-        </>
-      )}
-    </EuiSelectable>
-  );
 };

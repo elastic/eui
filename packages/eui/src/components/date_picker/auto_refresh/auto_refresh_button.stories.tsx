@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -16,12 +15,13 @@ import {
 } from '../../../../.storybook/utils';
 
 import { FLUSH_TYPES } from '../../button/button_empty/button_empty';
-import { OnRefreshChangeProps, REFRESH_UNIT_OPTIONS } from '../types';
+import { REFRESH_UNIT_OPTIONS, OnRefreshChangeProps } from '../types';
 
 import {
   EuiAutoRefreshButton,
   EuiAutoRefreshButtonProps,
 } from './auto_refresh';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiAutoRefreshButtonProps> = {
   title: 'Forms/EuiAutoRefresh/EuiAutoRefreshButton',

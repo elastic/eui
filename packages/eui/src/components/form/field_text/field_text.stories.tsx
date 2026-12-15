@@ -19,14 +19,14 @@ const meta: Meta<EuiFieldTextProps> = {
   title: 'Forms/EuiFieldText',
   component: EuiFieldText,
   argTypes: {
-    compressed: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
     // For quicker/easier QA
     icon: { control: 'text' },
     prepend: { control: 'text' },
     append: { control: 'text' },
     value: { control: 'text' },
+    compressed: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
   args: {
     // Component defaults

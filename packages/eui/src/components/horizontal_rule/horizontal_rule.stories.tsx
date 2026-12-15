@@ -10,13 +10,8 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
+import { EuiHorizontalRule, EuiHorizontalRuleProps, MARGINS, SIZES } from './horizontal_rule';
 import { EuiText } from '../text';
-import {
-  EuiHorizontalRule,
-  EuiHorizontalRuleProps,
-  MARGINS,
-  SIZES,
-} from './horizontal_rule';
 
 const meta: Meta<EuiHorizontalRuleProps> = {
   title: 'Layout/EuiHorizontalRule',
@@ -43,8 +38,7 @@ export const Playground: Story = {
   argTypes: {
     margin: { control: 'select', options: MARGINS },
     size: { control: 'select', options: SIZES },
-  },
-};
+  },};
 hideStorybookControls(Playground, ['aria-label']);
 
 export const CollapsingMargins: Story = {

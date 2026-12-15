@@ -124,6 +124,36 @@ const StatefulPlayground = ({
   );
 };
 
+/* VRT */
+
+export const Open: Story = {
+  tags: ['vrt-only'],
+  ...Playground,
+  parameters: {
+    vrt: {
+      selector: VRT_SELECTORS.portal,
+    },
+  },
+  args: {
+    ...Playground.args,
+    isOpen: true,
+    options: [
+      ...options,
+      {
+        value: 'option-4',
+        inputDisplay: 'Option 4',
+        dropdownDisplay: 'Option Four',
+        disabled: true,
+      },
+      {
+        value: 'option-5',
+        inputDisplay: 'Option 5',
+        dropdownDisplay: 'Option Five',
+      },
+    ],
+  },
+};
+
 export const Basic: Story = {
   args: {
     compressed: false,
@@ -232,34 +262,4 @@ export const Truncation: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-/* VRT */
-
-export const Open: Story = {
-  tags: ['vrt-only'],
-  ...Playground,
-  parameters: {
-    vrt: {
-      selector: VRT_SELECTORS.portal,
-    },
-  },
-  args: {
-    ...Playground.args,
-    isOpen: true,
-    options: [
-      ...options,
-      {
-        value: 'option-4',
-        inputDisplay: 'Option 4',
-        dropdownDisplay: 'Option Four',
-        disabled: true,
-      },
-      {
-        value: 'option-5',
-        inputDisplay: 'Option 5',
-        dropdownDisplay: 'Option Five',
-      },
-    ],
-  },
 };

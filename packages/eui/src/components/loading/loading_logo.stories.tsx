@@ -28,5 +28,4 @@ type Story = StoryObj<EuiLoadingLogoProps>;
 export const Playground: Story = {
   argTypes: {
     size: { control: 'select', options: [...SIZES] },
-  },
-};
+  },};

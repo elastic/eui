@@ -59,76 +59,6 @@ export const Playground: Story = {
   },
 };
 
-export const Basic: Story = {
-  args: { color: 'primary', fill: false, isLoading: false, size: 'm' },
-  argTypes: {
-    color: {
-      control: 'select',
-      options: ['text', 'primary', 'success', 'danger'],
-    },
-    fill: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
-    size: { control: 'select', options: ['s', 'm'] },
-  },
-  render: ({ color, fill, isLoading, size }: EuiSplitButtonProps) => (
-    <EuiSplitButton color={color} fill={fill} isLoading={isLoading} size={size}>
-      <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
-      <EuiSplitButton.ActionSecondary
-        iconType="chevronSingleDown"
-        aria-label="More save options"
-      />
-    </EuiSplitButton>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const WithMenu: Story = {
-  render: function Render(_args: EuiSplitButtonProps) {
-    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
-
-    const menu = (
-      <EuiContextMenu
-        initialPanelId={0}
-        panels={[
-          {
-            id: 0,
-            items: [
-              {
-                name: 'Duplicate',
-                icon: 'copy',
-                onClick: () => setIsPopoverOpen(false),
-              },
-              {
-                name: 'Share',
-                icon: 'share',
-                onClick: () => setIsPopoverOpen(false),
-              },
-            ],
-          },
-        ]}
-      />
-    );
-
-    return (
-      <EuiSplitButton>
-        <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
-        <EuiSplitButton.ActionSecondary
-          aria-label="More save options"
-          iconType="chevronSingleDown"
-          onClick={() => setIsPopoverOpen(!isPopoverOpen)}
-          popoverProps={{
-            children: menu,
-            closePopover: () => setIsPopoverOpen(false),
-            isOpen: isPopoverOpen,
-            panelPaddingSize: 'none',
-          }}
-        />
-      </EuiSplitButton>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
 export const SingleSecondaryAction: Story = {
   args: {
     children: [
@@ -625,4 +555,74 @@ export const HighContrastModeDark: Story = {
   ...KitchenSink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true, colorMode: 'DARK' },
+};
+
+export const Basic: Story = {
+  args: { color: 'primary', fill: false, isLoading: false, size: 'm' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    fill: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: ['s', 'm'] },
+  },
+  render: ({ color, fill, isLoading, size }: EuiSplitButtonProps) => (
+    <EuiSplitButton color={color} fill={fill} isLoading={isLoading} size={size}>
+      <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
+      <EuiSplitButton.ActionSecondary
+        iconType="chevronSingleDown"
+        aria-label="More save options"
+      />
+    </EuiSplitButton>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const WithMenu: Story = {
+  render: function Render(_args: EuiSplitButtonProps) {
+    const [isPopoverOpen, setIsPopoverOpen] = useState(false);
+
+    const menu = (
+      <EuiContextMenu
+        initialPanelId={0}
+        panels={[
+          {
+            id: 0,
+            items: [
+              {
+                name: 'Duplicate',
+                icon: 'copy',
+                onClick: () => setIsPopoverOpen(false),
+              },
+              {
+                name: 'Share',
+                icon: 'share',
+                onClick: () => setIsPopoverOpen(false),
+              },
+            ],
+          },
+        ]}
+      />
+    );
+
+    return (
+      <EuiSplitButton>
+        <EuiSplitButton.ActionPrimary>Save</EuiSplitButton.ActionPrimary>
+        <EuiSplitButton.ActionSecondary
+          aria-label="More save options"
+          iconType="chevronSingleDown"
+          onClick={() => setIsPopoverOpen(!isPopoverOpen)}
+          popoverProps={{
+            children: menu,
+            closePopover: () => setIsPopoverOpen(false),
+            isOpen: isPopoverOpen,
+            panelPaddingSize: 'none',
+          }}
+        />
+      </EuiSplitButton>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

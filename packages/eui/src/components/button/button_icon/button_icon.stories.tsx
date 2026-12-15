@@ -12,12 +12,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 
-import {
-  DISPLAYS,
-  EuiButtonIcon,
-  EuiButtonIconProps,
-  SIZES,
-} from './button_icon';
+import { EuiButtonIcon, EuiButtonIconProps, DISPLAYS, SIZES } from './button_icon';
 
 const meta: Meta<EuiButtonIconProps> = {
   title: 'Navigation/EuiButtonIcon',
@@ -42,30 +37,6 @@ export const Playground: Story = {
   args: {
     iconType: 'faceHappy',
   },
-};
-
-export const Basic: Story = {
-  args: { color: 'primary', display: 'empty', isLoading: false, size: 's' },
-  argTypes: {
-    color: {
-      control: 'select',
-      options: ['text', 'primary', 'success', 'danger'],
-    },
-    display: { control: 'select', options: DISPLAYS },
-    isLoading: { control: 'boolean' },
-    size: { control: 'select', options: SIZES },
-  },
-  render: ({ color, display, isLoading, size }: EuiButtonIconProps) => (
-    <EuiButtonIcon
-      aria-label="Settings"
-      color={color}
-      display={display}
-      iconType="gear"
-      isLoading={isLoading}
-      size={size}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 /* VRT only */
@@ -127,4 +98,28 @@ const renderButtons = (button: React.JSX.Element) => {
       </EuiFlexItem>
     </>
   );
+};
+
+export const Basic: Story = {
+  args: { color: 'primary', display: 'empty', isLoading: false, size: 's' },
+  argTypes: {
+    color: {
+      control: 'select',
+      options: ['text', 'primary', 'success', 'danger'],
+    },
+    display: { control: 'select', options: DISPLAYS },
+    isLoading: { control: 'boolean' },
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ color, display, isLoading, size }: EuiButtonIconProps) => (
+    <EuiButtonIcon
+      aria-label="Settings"
+      color={color}
+      display={display}
+      iconType="gear"
+      isLoading={isLoading}
+      size={size}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

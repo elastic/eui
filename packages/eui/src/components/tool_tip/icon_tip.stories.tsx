@@ -16,8 +16,8 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiFlexGroup } from '../flex';
-import { EuiText } from '../text';
 import { EuiIconTip, EuiIconTipProps } from './icon_tip';
+import { EuiText } from '../text';
 import { POSITIONS } from './tool_tip';
 
 const meta: Meta<EuiIconTipProps> = {

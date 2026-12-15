@@ -21,7 +21,7 @@ import { EuiSwitch } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiSpacer } from '../spacer';
 import { EuiButton } from '../button';
-import type { EuiSearchBarProps } from '../search_bar';
+import { EuiSearchBarProps } from '../search_bar';
 
 // Set static seed so that the generated faker data is consistent between page loads
 faker.seed(8_02_2010);
@@ -209,6 +209,149 @@ const columns: Array<EuiBasicTableColumn<User>> = [
     ],
   },
 ];
+
+export const KitchenSink: Story = {
+  args: {
+    tableCaption: 'Kitchen sink story',
+    items: users,
+    itemId: 'id',
+    rowHeader: 'firstName',
+    columns,
+    pagination: {
+      initialPageSize: 5,
+      pageSizeOptions: [3, 5, 8],
+    },
+    sorting: {
+      sort: {
+        field: 'lastName',
+        direction: 'asc' as const,
+      },
+    },
+    selection: {
+      selectable: (user) => user.online,
+      selectableMessage: (selectable) =>
+        !selectable ? 'User is currently offline' : '',
+    },
+    search: {
+      box: {
+        incremental: true,
+      },
+      filters: [
+        {
+          type: 'is',
+          field: 'online',
+          name: 'Online',
+          negatedName: 'Offline',
+        },
+        {
+          type: 'field_value_selection',
+          field: 'location.country',
+          name: 'Country',
+          multiSelect: false,
+          options: users.map(({ location: { country } }) => ({
+            value: country,
+          })),
+        },
+      ],
+    },
+  },
+  // Don't pass the default Storybook action listener for `onChange`,
+  // or the automatic uncontrolled pagination & sorting won't work
+  render: ({
+    onChange,
+    tableCaption,
+    ...args
+  }: EuiInMemoryTableProps<User>) => (
+    <EuiInMemoryTable tableCaption={tableCaption} {...args} />
+  ),
+};
+
+const Toolbar = () => {
+  const [showTwo, setShowTwo] = useState(false);
+  const panelProps = useEuiBasicTablePanelProps();
+
+  return (
+    <>
+      <div {...panelProps} style={{ padding: '12px 8px' }}>
+        Hello, World! This is supposed to resemble a custom table toolbar.{' '}
+        <EuiButton
+          color="text"
+          size="s"
+          onClick={() => setShowTwo((value) => !value)}
+        >
+          {showTwo ? 'Show one' : 'Show two'}
+        </EuiButton>
+      </div>
+      {showTwo && (
+        <div {...panelProps} style={{ padding: '12px 8px' }}>
+          <span role="img" aria-label="Waving hand">
+            👋
+          </span>{' '}
+          Second panel
+        </div>
+      )}
+    </>
+  );
+};
+
+const PanelledDemo = ({
+  panelled: panelledProp,
+  tableCaption,
+  ...rest
+}: EuiInMemoryTableProps<User>) => {
+  const [panelled, setPanelled] = useState<boolean>(panelledProp ?? false);
+  const [toolbarPanelVisible, setToolbarPanelVisible] = useState(false);
+  const [paginationEnabled, setPaginationEnabled] = useState(true);
+
+  useEffect(() => {
+    setPanelled(panelledProp ?? false);
+  }, [panelledProp]);
+
+  return (
+    <>
+      <EuiFlexGroup gutterSize="m">
+        <EuiSwitch
+          label="Panelled"
+          checked={panelled}
+          onChange={() => setPanelled((value) => !value)}
+        />
+        <EuiSwitch
+          label="Toolbar panel"
+          disabled={!panelled}
+          checked={toolbarPanelVisible}
+          onChange={() => setToolbarPanelVisible((value) => !value)}
+        />
+        <EuiSwitch
+          label="Pagination enabled"
+          disabled={!panelled}
+          checked={paginationEnabled}
+          onChange={() => setPaginationEnabled((value) => !value)}
+        />
+      </EuiFlexGroup>
+      <EuiSpacer />
+      <EuiInMemoryTable
+        tableCaption={tableCaption}
+        {...rest}
+        panelled={panelled}
+        childrenBetween={toolbarPanelVisible && <Toolbar />}
+        pagination={paginationEnabled ? rest.pagination! : false}
+      />
+    </>
+  );
+};
+
+export const Panelled: Story = {
+  ...KitchenSink,
+  args: {
+    ...KitchenSink.args,
+    panelled: true,
+  },
+  // Don't pass the default Storybook action listener for `onChange`,
+  // or the automatic uncontrolled pagination & sorting won't work
+  render: ({ onChange, ...props }: EuiInMemoryTableProps<User>) => (
+    <PanelledDemo {...props} />
+  ),
+};
 
 type DocumentationUser = {
   id: number;
@@ -471,141 +614,4 @@ export const WithCustomPanel: StoryObj<
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const KitchenSink: Story = {
-  args: {
-    tableCaption: 'Kitchen sink story',
-    items: users,
-    itemId: 'id',
-    rowHeader: 'firstName',
-    columns,
-    pagination: {
-      initialPageSize: 5,
-      pageSizeOptions: [3, 5, 8],
-    },
-    sorting: {
-      sort: {
-        field: 'lastName',
-        direction: 'asc' as const,
-      },
-    },
-    selection: {
-      selectable: (user) => user.online,
-      selectableMessage: (selectable) =>
-        !selectable ? 'User is currently offline' : '',
-    },
-    search: {
-      box: {
-        incremental: true,
-      },
-      filters: [
-        {
-          type: 'is',
-          field: 'online',
-          name: 'Online',
-          negatedName: 'Offline',
-        },
-        {
-          type: 'field_value_selection',
-          field: 'location.country',
-          name: 'Country',
-          multiSelect: false,
-          options: users.map(({ location: { country } }) => ({
-            value: country,
-          })),
-        },
-      ],
-    },
-  },
-  // Don't pass the default Storybook action listener for `onChange`,
-  // or the automatic uncontrolled pagination & sorting won't work
-  render: ({ onChange, ...args }: EuiInMemoryTableProps<User>) => (
-    <EuiInMemoryTable {...args} />
-  ),
-};
-
-const Toolbar = () => {
-  const [showTwo, setShowTwo] = useState(false);
-  const panelProps = useEuiBasicTablePanelProps();
-
-  return (
-    <>
-      <div {...panelProps} style={{ padding: '12px 8px' }}>
-        Hello, World! This is supposed to resemble a custom table toolbar.{' '}
-        <EuiButton
-          color="text"
-          size="s"
-          onClick={() => setShowTwo((value) => !value)}
-        >
-          {showTwo ? 'Show one' : 'Show two'}
-        </EuiButton>
-      </div>
-      {showTwo && (
-        <div {...panelProps} style={{ padding: '12px 8px' }}>
-          <span role="img" aria-label="Waving hand">
-            👋
-          </span>{' '}
-          Second panel
-        </div>
-      )}
-    </>
-  );
-};
-
-const PanelledDemo = ({
-  panelled: panelledProp,
-  ...rest
-}: EuiInMemoryTableProps<User>) => {
-  const [panelled, setPanelled] = useState<boolean>(panelledProp ?? false);
-  const [toolbarPanelVisible, setToolbarPanelVisible] = useState(false);
-  const [paginationEnabled, setPaginationEnabled] = useState(true);
-
-  useEffect(() => {
-    setPanelled(panelledProp ?? false);
-  }, [panelledProp]);
-
-  return (
-    <>
-      <EuiFlexGroup gutterSize="m">
-        <EuiSwitch
-          label="Panelled"
-          checked={panelled}
-          onChange={() => setPanelled((value) => !value)}
-        />
-        <EuiSwitch
-          label="Toolbar panel"
-          disabled={!panelled}
-          checked={toolbarPanelVisible}
-          onChange={() => setToolbarPanelVisible((value) => !value)}
-        />
-        <EuiSwitch
-          label="Pagination enabled"
-          disabled={!panelled}
-          checked={paginationEnabled}
-          onChange={() => setPaginationEnabled((value) => !value)}
-        />
-      </EuiFlexGroup>
-      <EuiSpacer />
-      <EuiInMemoryTable
-        {...rest}
-        panelled={panelled}
-        childrenBetween={toolbarPanelVisible && <Toolbar />}
-        pagination={paginationEnabled ? rest.pagination! : false}
-      />
-    </>
-  );
-};
-
-export const Panelled: Story = {
-  ...KitchenSink,
-  args: {
-    ...KitchenSink.args,
-    panelled: true,
-  },
-  // Don't pass the default Storybook action listener for `onChange`,
-  // or the automatic uncontrolled pagination & sorting won't work
-  render: ({ onChange, ...props }: EuiInMemoryTableProps<User>) => (
-    <PanelledDemo {...props} />
-  ),
 };

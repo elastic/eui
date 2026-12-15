@@ -45,6 +45,23 @@ export const Playground: Story = {
   },
 };
 
+export const NestedAccordion: Story = {
+  render: (args) => (
+    <EuiAccordion {...args} buttonContent="Parent accordion" initialIsOpen>
+      <EuiAccordion
+        {...args}
+        data-test-subj={
+          args['data-test-subj'] && `${args['data-test-subj']}--child`
+        }
+        buttonContent="Child accordion"
+        initialIsOpen
+      >
+        Child accordion content
+      </EuiAccordion>
+    </EuiAccordion>
+  ),
+};
+
 export const Basic: Story = {
   args: { arrowDisplay: 'left', isDisabled: false },
   argTypes: {
@@ -108,21 +125,4 @@ export const InteractiveButtonContent: Story = {
     </EuiAccordion>
   ),
   parameters: { vrt: { skip: true } },
-};
-
-export const NestedAccordion: Story = {
-  render: (args) => (
-    <EuiAccordion {...args} buttonContent="Parent accordion" initialIsOpen>
-      <EuiAccordion
-        {...args}
-        data-test-subj={
-          args['data-test-subj'] && `${args['data-test-subj']}--child`
-        }
-        buttonContent="Child accordion"
-        initialIsOpen
-      >
-        Child accordion content
-      </EuiAccordion>
-    </EuiAccordion>
-  ),
 };

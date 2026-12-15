@@ -20,7 +20,7 @@ import {
   logicalCSS,
 } from '../../global_styling';
 import { useEuiTheme } from '../../services';
-import { COLORS, EuiPanel, EuiPanelProps } from './panel';
+import { EuiPanel, EuiPanelProps, COLORS } from './panel';
 import { EuiSplitPanel } from './split_panel';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiText } from '../text';
@@ -59,44 +59,6 @@ export const Playground: Story = {
   args: {
     children: 'Panel content',
   },
-};
-
-export const Grow: Story = {
-  render: (_args: EuiPanelProps) => (
-    <EuiFlexGroup gutterSize="l">
-      <EuiFlexItem>
-        <EuiPanel>
-          <EuiText>
-            <p>Panel with more content.</p>
-            <p>Panel with more content.</p>
-            <p>Panel with more content.</p>
-          </EuiText>
-        </EuiPanel>
-      </EuiFlexItem>
-      <EuiFlexItem>
-        <EuiPanel>Grows to match the tallest panel.</EuiPanel>
-      </EuiFlexItem>
-      <EuiFlexItem>
-        <EuiPanel grow={false}>Does not grow.</EuiPanel>
-      </EuiFlexItem>
-    </EuiFlexGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const Nesting: Story = {
-  render: (_args: EuiPanelProps) => (
-    <EuiPanel hasBorder={false} hasShadow>
-      Panel 1
-      <EuiPanel color="subdued">
-        Panel 2
-        <EuiPanel hasBorder hasShadow={false}>
-          Panel 3
-        </EuiPanel>
-      </EuiPanel>
-    </EuiPanel>
-  ),
-  parameters: { vrt: { skip: true } },
 };
 
 /* Verifying that borders are applied in correct order */
@@ -223,4 +185,42 @@ export const KitchensinkHighContrast: Story = {
   ...Kitchensink,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Grow: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiFlexGroup gutterSize="l">
+      <EuiFlexItem>
+        <EuiPanel>
+          <EuiText>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+            <p>Panel with more content.</p>
+          </EuiText>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel>Grows to match the tallest panel.</EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem>
+        <EuiPanel grow={false}>Does not grow.</EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Nesting: Story = {
+  render: (_args: EuiPanelProps) => (
+    <EuiPanel hasBorder={false} hasShadow>
+      Panel 1
+      <EuiPanel color="subdued">
+        Panel 2
+        <EuiPanel hasBorder hasShadow={false}>
+          Panel 3
+        </EuiPanel>
+      </EuiPanel>
+    </EuiPanel>
+  ),
+  parameters: { vrt: { skip: true } },
 };

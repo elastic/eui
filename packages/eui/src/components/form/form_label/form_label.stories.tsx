@@ -6,34 +6,28 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../../.storybook/utils';
-import { useGeneratedHtmlId } from '../../../services';
-import {
-  EuiDescribedFormGroup,
-  EuiFieldText,
-  EuiFilePicker,
-  EuiFormRow,
-  EuiSwitch,
-} from '../../form';
 
 import { EuiFormLabel, EuiFormLabelProps } from './form_label';
+import React, { useState } from 'react';
+import { useGeneratedHtmlId } from '../../../services';
+import { EuiDescribedFormGroup, EuiFieldText, EuiFilePicker, EuiFormRow, EuiSwitch } from '../../form';
 
 const meta: Meta<EuiFormLabelProps> = {
   title: 'Forms/EuiForm/EuiFormRow/Subcomponents/EuiFormLabel',
   component: EuiFormLabel,
-  argTypes: {
-    isDisabled: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-  },
   args: {
     type: 'label',
     // set up for easier testing/QA
     isFocused: false,
     isInvalid: false,
     isDisabled: false,
+  },
+  argTypes: {
+    isDisabled: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
   },
 };
 hideStorybookControls(meta, ['aria-label']);

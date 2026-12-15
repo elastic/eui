@@ -9,11 +9,10 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiCheckableCard, EuiCheckableCardProps } from './checkable_card';
 import { useGeneratedHtmlId } from '../../../services';
 import { EuiFormFieldset, EuiRadioGroup } from '../../form';
 import { EuiSpacer } from '../../spacer';
-
-import { EuiCheckableCard, EuiCheckableCardProps } from './checkable_card';
 
 const meta: Meta<EuiCheckableCardProps> = {
   title: 'Display/EuiCheckableCard',
@@ -114,6 +113,17 @@ export const WithInteractiveChildren: Story = {
   },
 };
 
+/* VRT */
+
+export const Checked: Story = {
+  tags: ['vrt-only'],
+  args: {
+    id: 'id',
+    label: 'Checkable option',
+    checked: true,
+  },
+};
+
 export const Basic: Story = {
   args: { checkableType: 'checkbox', checked: false, disabled: false },
   argTypes: {
@@ -182,15 +192,4 @@ export const WithNestedRadioGroup: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-/* VRT */
-
-export const Checked: Story = {
-  tags: ['vrt-only'],
-  args: {
-    id: 'id',
-    label: 'Checkable option',
-    checked: true,
-  },
 };

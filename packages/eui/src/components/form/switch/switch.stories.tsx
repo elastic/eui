@@ -10,9 +10,9 @@ import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
+import { EuiSwitch, EuiSwitchEvent, EuiSwitchProps } from './switch';
 import { useGeneratedHtmlId } from '../../../services';
 import { EuiFormRow } from '../form_row';
-import { EuiSwitch, EuiSwitchEvent, EuiSwitchProps } from './switch';
 
 const meta: Meta<EuiSwitchProps> = {
   title: 'Forms/EuiSwitch',
@@ -56,6 +56,43 @@ const StatefulSwitch = ({ checked, onChange, ...rest }: EuiSwitchProps) => {
   };
 
   return <EuiSwitch checked={_checked} onChange={handleOnChange} {...rest} />;
+};
+
+// adding a specific story for VRT permutation testing, excluded
+// from the sidebar via the added tag (filtering is set up in the manager.ts file)
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
+  render: () => {
+    const sizes = ['uncompressed', 'compressed', 'mini'] as const;
+    const disabledStates = [false, true];
+    const checkedStates = [true, false];
+    return (
+      <div style={{ display: 'flex', gap: 20 }}>
+        {sizes.map((size) => (
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+            {disabledStates.map((disabled) =>
+              checkedStates.map((checked) => (
+                <EuiSwitch
+                  disabled={disabled}
+                  checked={checked}
+                  onChange={() => {}}
+                  label="Label"
+                  compressed={size === 'compressed'}
+                  mini={size === 'mini'}
+                />
+              ))
+            )}
+          </div>
+        ))}
+      </div>
+    );
+  },
+};
+
+export const KitchenSinkHighContrast: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
 };
 
 export const Basic: Story = {
@@ -119,41 +156,4 @@ export const StateLabel: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-// adding a specific story for VRT permutation testing, excluded
-// from the sidebar via the added tag (filtering is set up in the manager.ts file)
-export const KitchenSink: Story = {
-  tags: ['vrt-only'],
-  render: () => {
-    const sizes = ['uncompressed', 'compressed', 'mini'] as const;
-    const disabledStates = [false, true];
-    const checkedStates = [true, false];
-    return (
-      <div style={{ display: 'flex', gap: 20 }}>
-        {sizes.map((size) => (
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
-            {disabledStates.map((disabled) =>
-              checkedStates.map((checked) => (
-                <EuiSwitch
-                  disabled={disabled}
-                  checked={checked}
-                  onChange={() => {}}
-                  label="Label"
-                  compressed={size === 'compressed'}
-                  mini={size === 'mini'}
-                />
-              ))
-            )}
-          </div>
-        ))}
-      </div>
-    );
-  },
-};
-
-export const KitchenSinkHighContrast: Story = {
-  ...KitchenSink,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

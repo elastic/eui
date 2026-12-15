@@ -6,11 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 import { EuiCheckboxGroup, EuiCheckboxGroupProps } from './checkbox_group';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiCheckboxGroupProps> = {
   title: 'Forms/EuiCheckboxGroup',
@@ -46,6 +46,12 @@ export const Playground: Story = {
   },
 };
 
+export const HighContrast: Story = {
+  ...Playground,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+};
+
 export const Basic: Story = {
   args: { compressed: false, disabled: false },
   argTypes: {
@@ -75,10 +81,4 @@ export const Basic: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const HighContrast: Story = {
-  ...Playground,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

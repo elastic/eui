@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiTitle } from '../../title';
 
-import { COLORS, EuiBetaBadge, EuiBetaBadgeProps, SIZES } from './beta_badge';
+import { EuiBetaBadge, EuiBetaBadgeProps, COLORS, SIZES } from './beta_badge';
 
 const meta: Meta<EuiBetaBadgeProps> = {
   title: 'Display/EuiBetaBadge',
@@ -44,6 +44,21 @@ export const Playground: Story = {
   ),
 };
 
+export const TitleAlignment: Story = {
+  tags: ['vrt-only'],
+  args: {
+    label: 'Beta',
+  },
+  render: (args: EuiBetaBadgeProps) => (
+    <EuiTitle size="s">
+      <h1>
+        Beta badges will also line up nicely with titles{' '}
+        <EuiBetaBadge {...args} />
+      </h1>
+    </EuiTitle>
+  ),
+};
+
 export const Basic: Story = {
   args: { color: 'hollow', label: 'Beta', size: 'm' },
   argTypes: {
@@ -60,19 +75,4 @@ export const Basic: Story = {
     />
   ),
   parameters: { vrt: { skip: true } },
-};
-
-export const TitleAlignment: Story = {
-  tags: ['vrt-only'],
-  args: {
-    label: 'Beta',
-  },
-  render: (args: EuiBetaBadgeProps) => (
-    <EuiTitle size="s">
-      <h1>
-        Beta badges will also line up nicely with titles{' '}
-        <EuiBetaBadge {...args} />
-      </h1>
-    </EuiTitle>
-  ),
 };

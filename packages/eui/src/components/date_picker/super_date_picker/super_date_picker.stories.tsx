@@ -18,11 +18,7 @@ import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 
 import { EuiLink } from '../../link';
-import {
-  ApplyTime,
-  OnRefreshChangeProps,
-  REFRESH_UNIT_OPTIONS,
-} from '../types';
+import { ApplyTime, REFRESH_UNIT_OPTIONS, OnRefreshChangeProps } from '../types';
 
 import {
   EuiSuperDatePicker,
@@ -32,7 +28,7 @@ import {
 } from './super_date_picker';
 import { EuiFieldText } from '../../form';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
-import { EuiButtonEmpty, EuiButtonIcon } from '../../button';
+import { EuiButtonIcon, EuiButtonEmpty } from '../../button';
 import { EuiOutsideClickDetector } from '../../outside_click_detector';
 import { EuiSearchBar } from '../../search_bar';
 import { EuiText } from '../../text';
@@ -96,123 +92,6 @@ enableFunctionToggleControls(Playground, [
   'onRefresh',
   'onRefreshChange',
 ]);
-
-export const Basic: Story = {
-  args: { compressed: false, isQuickSelectOnly: false, width: 'restricted' },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    isQuickSelectOnly: { control: 'boolean' },
-    width: { control: 'select', options: ['restricted', 'full', 'auto'] },
-  },
-  render: ({
-    compressed,
-    isQuickSelectOnly,
-    width,
-  }: EuiSuperDatePickerProps) => (
-    <EuiSuperDatePicker
-      compressed={compressed}
-      end="now"
-      isQuickSelectOnly={isQuickSelectOnly}
-      onRefreshChange={() => {}}
-      onTimeChange={() => {}}
-      start="now-15m"
-      width={width}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const AutoRefresh: Story = {
-  render: function Render(_args: EuiSuperDatePickerProps) {
-    const [start, setStart] = useState('now-15m');
-    const [end, setEnd] = useState('now');
-    const [isPaused, setIsPaused] = useState(false);
-    const [refreshInterval, setRefreshInterval] = useState(5000);
-    const [refreshCount, setRefreshCount] = useState(0);
-
-    const onTimeChange = ({ start, end }: OnTimeChangeProps) => {
-      setStart(start);
-      setEnd(end);
-    };
-
-    const onRefreshChange = ({
-      isPaused,
-      refreshInterval,
-    }: OnRefreshChangeProps) => {
-      setIsPaused(isPaused);
-      setRefreshInterval(refreshInterval);
-    };
-
-    return (
-      <EuiFlexGroup direction="column" alignItems="flexStart">
-        <EuiSuperDatePicker
-          start={start}
-          end={end}
-          isPaused={isPaused}
-          refreshInterval={refreshInterval}
-          onTimeChange={onTimeChange}
-          onRefreshChange={onRefreshChange}
-          onRefresh={() => setRefreshCount(refreshCount + 1)}
-        />
-        <EuiText size="s">Refreshed {refreshCount} times</EuiText>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const UpdateButton: Story = {
-  args: { showUpdateButton: 'iconOnly' },
-  argTypes: {
-    showUpdateButton: { control: 'select', options: [true, false, 'iconOnly'] },
-  },
-  render: ({ showUpdateButton }: EuiSuperDatePickerProps) => (
-    <EuiSuperDatePicker
-      end="now"
-      onTimeChange={() => {}}
-      showUpdateButton={showUpdateButton}
-      start="now-15m"
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const SearchBarPattern: Story = {
-  render: function Render(_args: EuiSuperDatePickerProps) {
-    const [isQuickSelectOnly, setIsQuickSelectOnly] = useState(false);
-
-    return (
-      <EuiFlexGroup gutterSize="s">
-        <EuiFlexItem style={{ minWidth: '50%' }}>
-          <EuiOutsideClickDetector
-            isDisabled={!isQuickSelectOnly}
-            onOutsideClick={() => setIsQuickSelectOnly(false)}
-          >
-            <EuiSearchBar
-              box={{
-                'aria-label': 'Filter using KQL',
-                append: <EuiButtonEmpty>KQL</EuiButtonEmpty>,
-                onBlur: () => setIsQuickSelectOnly(false),
-                onClick: () => setIsQuickSelectOnly(true),
-                onFocus: () => setIsQuickSelectOnly(true),
-                placeholder: 'type:visualization -dashboard',
-              }}
-            />
-          </EuiOutsideClickDetector>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiSuperDatePicker
-            end="now"
-            isQuickSelectOnly={isQuickSelectOnly}
-            onTimeChange={() => {}}
-            start="now-30m"
-          />
-        </EuiFlexItem>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
 
 export const CustomQuickSelectPanel: Story = {
   parameters: {
@@ -554,3 +433,120 @@ function CustomPanel({ applyTime }: { applyTime?: ApplyTime }) {
     <EuiLink onClick={applyMyCustomTime}>Entire dataset timerange</EuiLink>
   );
 }
+
+export const Basic: Story = {
+  args: { compressed: false, isQuickSelectOnly: false, width: 'restricted' },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    isQuickSelectOnly: { control: 'boolean' },
+    width: { control: 'select', options: ['restricted', 'full', 'auto'] },
+  },
+  render: ({
+    compressed,
+    isQuickSelectOnly,
+    width,
+  }: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      compressed={compressed}
+      end="now"
+      isQuickSelectOnly={isQuickSelectOnly}
+      onRefreshChange={() => {}}
+      onTimeChange={() => {}}
+      start="now-15m"
+      width={width}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const AutoRefresh: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [start, setStart] = useState('now-15m');
+    const [end, setEnd] = useState('now');
+    const [isPaused, setIsPaused] = useState(false);
+    const [refreshInterval, setRefreshInterval] = useState(5000);
+    const [refreshCount, setRefreshCount] = useState(0);
+
+    const onTimeChange = ({ start, end }: OnTimeChangeProps) => {
+      setStart(start);
+      setEnd(end);
+    };
+
+    const onRefreshChange = ({
+      isPaused,
+      refreshInterval,
+    }: OnRefreshChangeProps) => {
+      setIsPaused(isPaused);
+      setRefreshInterval(refreshInterval);
+    };
+
+    return (
+      <EuiFlexGroup direction="column" alignItems="flexStart">
+        <EuiSuperDatePicker
+          start={start}
+          end={end}
+          isPaused={isPaused}
+          refreshInterval={refreshInterval}
+          onTimeChange={onTimeChange}
+          onRefreshChange={onRefreshChange}
+          onRefresh={() => setRefreshCount(refreshCount + 1)}
+        />
+        <EuiText size="s">Refreshed {refreshCount} times</EuiText>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const UpdateButton: Story = {
+  args: { showUpdateButton: 'iconOnly' },
+  argTypes: {
+    showUpdateButton: { control: 'select', options: [true, false, 'iconOnly'] },
+  },
+  render: ({ showUpdateButton }: EuiSuperDatePickerProps) => (
+    <EuiSuperDatePicker
+      end="now"
+      onTimeChange={() => {}}
+      showUpdateButton={showUpdateButton}
+      start="now-15m"
+    />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const SearchBarPattern: Story = {
+  render: function Render(_args: EuiSuperDatePickerProps) {
+    const [isQuickSelectOnly, setIsQuickSelectOnly] = useState(false);
+
+    return (
+      <EuiFlexGroup gutterSize="s">
+        <EuiFlexItem style={{ minWidth: '50%' }}>
+          <EuiOutsideClickDetector
+            isDisabled={!isQuickSelectOnly}
+            onOutsideClick={() => setIsQuickSelectOnly(false)}
+          >
+            <EuiSearchBar
+              box={{
+                'aria-label': 'Filter using KQL',
+                append: <EuiButtonEmpty>KQL</EuiButtonEmpty>,
+                onBlur: () => setIsQuickSelectOnly(false),
+                onClick: () => setIsQuickSelectOnly(true),
+                onFocus: () => setIsQuickSelectOnly(true),
+                placeholder: 'type:visualization -dashboard',
+              }}
+            />
+          </EuiOutsideClickDetector>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiSuperDatePicker
+            end="now"
+            isQuickSelectOnly={isQuickSelectOnly}
+            onTimeChange={() => {}}
+            start="now-30m"
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};

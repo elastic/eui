@@ -6,12 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiText } from '../text';
 import { EuiImage } from './image';
 import { EuiImageProps, SIZES } from './image_types';
+import React from 'react';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiImageProps> = {
   title: 'Display/EuiImage',

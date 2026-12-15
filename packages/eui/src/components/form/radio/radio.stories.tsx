@@ -6,11 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 import { EuiRadio, EuiRadioProps } from './radio';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiRadioProps> = {
   title: 'Forms/EuiRadio',

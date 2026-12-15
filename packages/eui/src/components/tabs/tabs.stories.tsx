@@ -10,10 +10,10 @@ import React, { FunctionComponent, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
-import { EuiIcon } from '../icon';
-import { EuiNotificationBadge } from '../badge';
 import { EuiTab } from './tab';
 import { EuiTabs, EuiTabsProps } from './tabs';
+import { EuiIcon } from '../icon';
+import { EuiNotificationBadge } from '../badge';
 
 const tabs = [
   {
@@ -74,6 +74,20 @@ const StatefulTabs: FunctionComponent<EuiTabsProps> = (args) => {
       ))}
     </EuiTabs>
   );
+};
+
+export const LongTabContent: Story = {
+  tags: ['vrt-only'],
+  args: {
+    children: (
+      <>
+        <EuiTab>Very long tab content that should not wrap</EuiTab>
+        <EuiTab href="#" css={{ maxWidth: 200 }}>
+          Very very long tab content that should have ellipses
+        </EuiTab>
+      </>
+    ),
+  },
 };
 
 export const Basic: Story = {
@@ -137,18 +151,4 @@ export const TabsWithIconAndBadge: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const LongTabContent: Story = {
-  tags: ['vrt-only'],
-  args: {
-    children: (
-      <>
-        <EuiTab>Very long tab content that should not wrap</EuiTab>
-        <EuiTab href="#" css={{ maxWidth: 200 }}>
-          Very very long tab content that should have ellipses
-        </EuiTab>
-      </>
-    ),
-  },
 };

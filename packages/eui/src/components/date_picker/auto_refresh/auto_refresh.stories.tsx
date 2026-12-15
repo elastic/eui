@@ -6,15 +6,15 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { fireEvent, waitFor } from 'storybook/test';
 import { within } from '../../../../.storybook/test';
 import { VRT_SELECTORS } from '../../../../.storybook/vrt';
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
 
-import { OnRefreshChangeProps, REFRESH_UNIT_OPTIONS } from '../types';
+import { REFRESH_UNIT_OPTIONS, OnRefreshChangeProps } from '../types';
 import { EuiAutoRefresh, EuiAutoRefreshProps } from './auto_refresh';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiAutoRefreshProps> = {
   title: 'Forms/EuiAutoRefresh/EuiAutoRefresh',

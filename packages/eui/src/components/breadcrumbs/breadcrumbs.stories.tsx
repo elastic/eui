@@ -6,12 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
-import type { EuiBreadcrumbProps, EuiBreadcrumbsProps } from './types';
+import type { EuiBreadcrumbsProps, EuiBreadcrumbProps } from './types';
 import { EuiBreadcrumbs } from './breadcrumbs';
+import React from 'react';
 import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
 
 const meta: Meta<EuiBreadcrumbsProps> = {
@@ -52,6 +52,49 @@ export const Playground: Story = {
         text: 'Current',
       },
     ],
+  },
+};
+
+export const DarkMode: Story = {
+  tags: ['vrt-only'],
+  globals: { colorMode: 'dark' },
+  args: {
+    ...Playground.args,
+  },
+};
+
+export const Application: Story = {
+  tags: ['vrt-only'],
+  args: {
+    ...Playground.args,
+    type: 'application',
+  },
+};
+
+export const ApplicationDarkMode: Story = {
+  tags: ['vrt-only'],
+  globals: { colorMode: 'dark' },
+  args: {
+    ...Playground.args,
+    type: 'application',
+  },
+};
+
+export const ApplicationHighContrast: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: {
+    ...Playground.args,
+    type: 'application',
+  },
+};
+
+export const ApplicationHighContrastDark: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true, colorMode: 'dark' },
+  args: {
+    ...Playground.args,
+    type: 'application',
   },
 };
 
@@ -129,47 +172,4 @@ export const WithPopover: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const DarkMode: Story = {
-  tags: ['vrt-only'],
-  globals: { colorMode: 'dark' },
-  args: {
-    ...Playground.args,
-  },
-};
-
-export const Application: Story = {
-  tags: ['vrt-only'],
-  args: {
-    ...Playground.args,
-    type: 'application',
-  },
-};
-
-export const ApplicationDarkMode: Story = {
-  tags: ['vrt-only'],
-  globals: { colorMode: 'dark' },
-  args: {
-    ...Playground.args,
-    type: 'application',
-  },
-};
-
-export const ApplicationHighContrast: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: {
-    ...Playground.args,
-    type: 'application',
-  },
-};
-
-export const ApplicationHighContrastDark: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true, colorMode: 'dark' },
-  args: {
-    ...Playground.args,
-    type: 'application',
-  },
 };

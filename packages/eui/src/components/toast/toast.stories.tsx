@@ -138,70 +138,6 @@ export const WithAnimation: Story = {
   },
 };
 
-export const Basic: Story = {
-  args: {
-    color: 'success',
-    text: 'Your export has finished processing.',
-    title: 'Report created',
-  },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    text: { control: 'text' },
-    title: { control: 'text' },
-  },
-  render: ({ color, text, title }: EuiToastProps) => (
-    <EuiToast color={color} onClose={() => {}} text={text} title={title} />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const ActionButtons: Story = {
-  render: function Render() {
-    return (
-      <EuiToast
-        actionProps={{
-          primary: { children: 'Download' },
-          secondary: { children: 'Dismiss' },
-        }}
-        color="success"
-        text="Your export has finished processing."
-        title="Report created"
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const CountdownAnimation: Story = {
-  render: function Render() {
-    const [animationMs, setAnimationMs] = useState<number | undefined>(
-      undefined
-    );
-
-    useEffect(() => {
-      setAnimationMs(6000);
-    }, []);
-
-    return (
-      <EuiFlexGroup direction="column" gutterSize="m">
-        <EuiButton
-          onClick={() => setAnimationMs(animationMs != null ? undefined : 6000)}
-        >
-          {animationMs != null ? 'Reset animation' : 'Start animation'}
-        </EuiButton>
-        <EuiToast
-          animationMs={animationMs}
-          color="success"
-          onClose={() => {}}
-          text="A short toast text"
-          title="Your report is complete"
-        />
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
 export const KitchenSink: Story = {
   tags: ['vrt-only'],
   parameters: {
@@ -276,4 +212,68 @@ export const KitchenSink: Story = {
       </EuiFlexGroup>
     );
   },
+};
+
+export const Basic: Story = {
+  args: {
+    color: 'success',
+    text: 'Your export has finished processing.',
+    title: 'Report created',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    text: { control: 'text' },
+    title: { control: 'text' },
+  },
+  render: ({ color, text, title }: EuiToastProps) => (
+    <EuiToast color={color} onClose={() => {}} text={text} title={title} />
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const ActionButtons: Story = {
+  render: function Render() {
+    return (
+      <EuiToast
+        actionProps={{
+          primary: { children: 'Download' },
+          secondary: { children: 'Dismiss' },
+        }}
+        color="success"
+        text="Your export has finished processing."
+        title="Report created"
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CountdownAnimation: Story = {
+  render: function Render() {
+    const [animationMs, setAnimationMs] = useState<number | undefined>(
+      undefined
+    );
+
+    useEffect(() => {
+      setAnimationMs(6000);
+    }, []);
+
+    return (
+      <EuiFlexGroup direction="column" gutterSize="m">
+        <EuiButton
+          onClick={() => setAnimationMs(animationMs != null ? undefined : 6000)}
+        >
+          {animationMs != null ? 'Reset animation' : 'Start animation'}
+        </EuiButton>
+        <EuiToast
+          animationMs={animationMs}
+          color="success"
+          onClose={() => {}}
+          text="A short toast text"
+          title="Your report is complete"
+        />
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

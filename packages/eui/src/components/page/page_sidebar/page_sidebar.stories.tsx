@@ -10,11 +10,11 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiSkeletonText } from '../../skeleton';
-import { EuiPageBody } from '../page_body';
 import { EuiPageSection } from '../page_section';
 import { EuiPage } from '../page';
 
 import { EuiPageSidebar, EuiPageSidebarProps } from './page_sidebar';
+import { EuiPageBody } from '../page_body';
 
 const meta: Meta<EuiPageSidebarProps> = {
   title: 'Layout/EuiPage/EuiPageSidebar',
@@ -59,41 +59,6 @@ export const Playground: Story = {
   ),
 };
 
-export const Basic: Story = {
-  args: {
-    hasEmbellish: false,
-    paddingSize: 'm',
-  },
-  argTypes: {
-    hasEmbellish: { control: 'boolean' },
-    paddingSize: {
-      control: 'select',
-      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
-    },
-  },
-  render: ({ hasEmbellish, paddingSize }: EuiPageSidebarProps) => (
-    <EuiPage>
-      <EuiPageSidebar hasEmbellish={hasEmbellish} paddingSize={paddingSize}>
-        Sidebar content
-      </EuiPageSidebar>
-      <EuiPageSection>Page content</EuiPageSection>
-    </EuiPage>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
-export const Panelled: Story = {
-  render: (_args: EuiPageSidebarProps) => (
-    <EuiPage>
-      <EuiPageSidebar>Sidebar content</EuiPageSidebar>
-      <EuiPageBody panelled>
-        <EuiPageSection>Page content</EuiPageSection>
-      </EuiPageBody>
-    </EuiPage>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 export const StickyOffset: Story = {
   parameters: { controls: { include: ['sticky'] } },
   args: {
@@ -133,4 +98,39 @@ export const StickyOffset: Story = {
       </EuiPageSection>
     </EuiPage>
   ),
+};
+
+export const Basic: Story = {
+  args: {
+    hasEmbellish: false,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    hasEmbellish: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ hasEmbellish, paddingSize }: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar hasEmbellish={hasEmbellish} paddingSize={paddingSize}>
+        Sidebar content
+      </EuiPageSidebar>
+      <EuiPageSection>Page content</EuiPageSection>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
+};
+
+export const Panelled: Story = {
+  render: (_args: EuiPageSidebarProps) => (
+    <EuiPage>
+      <EuiPageSidebar>Sidebar content</EuiPageSidebar>
+      <EuiPageBody panelled>
+        <EuiPageSection>Page content</EuiPageSection>
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
 };

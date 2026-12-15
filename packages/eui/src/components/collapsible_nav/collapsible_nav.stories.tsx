@@ -28,17 +28,16 @@ import { EuiPageTemplate } from '../page_template';
 import {
   EuiPinnableListGroupItemProps,
   EuiListGroup,
-  EuiListGroupProps,
-  EuiPinnableListGroup,
+  EuiPinnableListGroup, EuiListGroupProps,
 } from '../list_group';
-import { EuiSpacer } from '../spacer';
 import { EuiText } from '../text';
-import { EuiToolTip } from '../tool_tip';
 import { disableStorybookControls } from '../../../.storybook/utils';
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
 import { logicalCSSWithFallback } from '../../global_styling/functions';
 import { useGeneratedHtmlId } from '../../services';
 import { EuiCode } from '../code';
+import { EuiSpacer } from '../spacer';
+import { EuiToolTip } from '../tool_tip';
 
 const meta: Meta<EuiCollapsibleNavProps> = {
   title: 'Navigation/EuiCollapsibleNav/EuiCollapsibleNav',
@@ -99,38 +98,6 @@ export const Playground: Story = {
   args: {
     children: 'Collapsible nav content',
     isOpen: true,
-  },
-};
-
-export const Basic: Story = {
-  render: (_args: EuiCollapsibleNavProps) => (
-    <StatefulCollapsibleNav>
-      <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
-        <EuiText size="s">
-          <p>Nav content</p>
-        </EuiText>
-      </EuiCollapsibleNavGroup>
-    </StatefulCollapsibleNav>
-  ),
-  parameters: {
-    codeSnippet: {
-      snippet: `const [isOpen, setIsOpen] = useState(false);
-
-<EuiCollapsibleNav
-  isOpen={isOpen}
-  onClose={() => setIsOpen(false)}
-  button={
-    <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
-  }
->
-  <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
-    <EuiText size="s">
-      <p>Nav content</p>
-    </EuiText>
-  </EuiCollapsibleNavGroup>
-</EuiCollapsibleNav>`,
-    },
-    vrt: { skip: true },
   },
 };
 
@@ -454,6 +421,46 @@ const FullHeaderPatternExample = () => {
   );
 };
 
+export const FullHeaderPattern: Story = {
+  parameters: {
+    layout: 'fullscreen',
+    vrt: { selector: VRT_SELECTORS.portal },
+  },
+  render: ({ ...args }) => <FullHeaderPatternExample {...args} />,
+};
+
+export const Basic: Story = {
+  render: (_args: EuiCollapsibleNavProps) => (
+    <StatefulCollapsibleNav>
+      <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+        <EuiText size="s">
+          <p>Nav content</p>
+        </EuiText>
+      </EuiCollapsibleNavGroup>
+    </StatefulCollapsibleNav>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `const [isOpen, setIsOpen] = useState(false);
+
+<EuiCollapsibleNav
+  isOpen={isOpen}
+  onClose={() => setIsOpen(false)}
+  button={
+    <EuiButton onClick={() => setIsOpen(!isOpen)}>Toggle nav</EuiButton>
+  }
+>
+  <EuiCollapsibleNavGroup title="Nav group" iconType="logoElastic">
+    <EuiText size="s">
+      <p>Nav content</p>
+    </EuiText>
+  </EuiCollapsibleNavGroup>
+</EuiCollapsibleNav>`,
+    },
+    vrt: { skip: true },
+  },
+};
+
 export const CollapsibleGroups: Story = {
   render: function Render() {
     return (
@@ -548,12 +555,4 @@ export const GroupContent: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const FullHeaderPattern: Story = {
-  parameters: {
-    layout: 'fullscreen',
-    vrt: { selector: VRT_SELECTORS.portal },
-  },
-  render: ({ ...args }) => <FullHeaderPatternExample {...args} />,
 };

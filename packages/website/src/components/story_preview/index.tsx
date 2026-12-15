@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { createSandbox, getSandboxFiles } from './code_sandbox';
 import { renderSnippetTemplate } from './snippet_template.cjs';
 import { css } from '@emotion/react';
@@ -44,6 +44,12 @@ const STORY_PREPARED_EVENT = 'storyPrepared';
 const STORY_RENDERED_EVENT = 'storyRendered';
 /** Stop showing the loader if Storybook never reports the story as rendered */
 const LOADER_TIMEOUT_MS = 15000;
+/**
+ * A story mounts when its frame comes within this distance of the viewport and
+ * then stays mounted, so its settings and state persist. Each one is a full
+ * Storybook runtime, so pages with many examples only load what readers reach.
+ */
+const MOUNT_MARGIN = '400px 0px';
 /** The smallest a wide story is scaled down to before its frame scrolls */
 const MIN_SCALE = 0.75;
 
@@ -190,6 +196,29 @@ const readChannelEvent = (data: unknown): ChannelEvent | undefined => {
   }
 };
 
+/**
+ * The args the reader changed, in the format of Storybook's `args` URL
+ * parameter, so a story that reloads starts with them. Storybook only accepts
+ * booleans, numbers and simple strings there.
+ */
+const toUrlArgs = (
+  values: Record<string, unknown>,
+  initial: Record<string, unknown>
+) =>
+  Object.entries(values)
+    .flatMap(([key, value]) => {
+      if (value === initial[key] || !/^\w+$/.test(key)) return [];
+      if (typeof value === 'boolean') return [`${key}:!${value}`];
+      if (typeof value === 'number' && Number.isFinite(value)) {
+        return [`${key}:${value}`];
+      }
+      if (typeof value === 'string' && /^[\w -]+$/.test(value)) {
+        return [`${key}:${value}`];
+      }
+      return [];
+    })
+    .join(';');
+
 export const StoryPreview = ({
   id,
   label,
@@ -206,24 +235,54 @@ export const StoryPreview = ({
   const { colorMode } = useEuiTheme();
   const styles = useEuiMemoizedStyles(getStyles);
   const [argValues, setArgValues] = useState(snippetArgs);
+  const [isMounted, setIsMounted] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isOpeningSandbox, setIsOpeningSandbox] = useState(false);
   const [controlList, setControlList] = useState<Control[]>([]);
   const frameRef = useRef<HTMLIFrameElement>(null);
   const frameBoxRef = useRef<HTMLDivElement>(null);
   const [frameBoxWidth, setFrameBoxWidth] = useState(0);
+  const argValuesRef = useRef(argValues);
+  argValuesRef.current = argValues;
   const baseUrl = siteConfig.customFields?.storybookBaseUrl;
   const euiVersion = siteConfig.customFields?.euiVersion;
 
+  // The args are read when the color mode changes, which reloads the story.
+  // Changing a control must not change the URL, it updates the story in place.
+  const urlArgs = useMemo(
+    () => toUrlArgs(argValuesRef.current, snippetArgs),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [colorMode]
+  );
   const params = new URLSearchParams({
     id,
     viewMode: 'story',
     globals: `colorMode:${colorMode.toLowerCase()}`,
   });
+  if (urlArgs) params.set('args', urlArgs);
   const src =
     typeof baseUrl === 'string'
       ? `${baseUrl.replace(/\/$/, '')}/iframe.html?${params}`
       : undefined;
+
+  const postArgs = useCallback(
+    (updatedArgs: Record<string, unknown>) => {
+      if (typeof baseUrl !== 'string') return;
+
+      frameRef.current?.contentWindow?.postMessage(
+        JSON.stringify({
+          key: 'storybook-channel',
+          event: {
+            type: 'updateStoryArgs',
+            args: [{ storyId: id, updatedArgs }],
+            from: 'docs-site',
+          },
+        }),
+        new URL(baseUrl).origin
+      );
+    },
+    [baseUrl, id]
+  );
 
   useEffect(() => {
     if (typeof baseUrl !== 'string') return;
@@ -240,7 +299,16 @@ export const StoryPreview = ({
         isRecord(payload) &&
         payload.id === id
       ) {
-        setControlList(readControls(payload, controls));
+        // After a reload the story starts with the args in its URL, and the
+        // panel shows the values the reader set
+        const stored = argValuesRef.current;
+        setControlList(
+          readControls(payload, controls).map((control) =>
+            control.name in stored
+              ? { ...control, value: stored[control.name] }
+              : control
+          )
+        );
       }
       if (channelEvent?.type === STORY_RENDERED_EVENT && payload === id) {
         setIsLoaded(true);
@@ -249,7 +317,30 @@ export const StoryPreview = ({
 
     window.addEventListener('message', onMessage);
     return () => window.removeEventListener('message', onMessage);
-  }, [baseUrl, id, controls]);
+  }, [baseUrl, id, controls, postArgs]);
+
+  // Mount the story when its frame gets near the viewport
+  useEffect(() => {
+    const box = frameBoxRef.current;
+    if (!box) return;
+    if (typeof IntersectionObserver === 'undefined') {
+      setIsMounted(true);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsMounted(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: MOUNT_MARGIN }
+    );
+    observer.observe(box);
+
+    return () => observer.disconnect();
+  }, []);
 
   // Measure the frame so a wide story can be scaled to fit it
   useEffect(() => {
@@ -266,9 +357,11 @@ export const StoryPreview = ({
   // A new URL (for example after switching the color mode) loads the story again
   useEffect(() => {
     setIsLoaded(false);
+    if (!isMounted) return;
+
     const timeout = setTimeout(() => setIsLoaded(true), LOADER_TIMEOUT_MS);
     return () => clearTimeout(timeout);
-  }, [src]);
+  }, [src, isMounted]);
 
   if (!src) return null;
 
@@ -304,17 +397,7 @@ export const StoryPreview = ({
         control.name === name ? { ...control, value } : control
       )
     );
-    frameRef.current?.contentWindow?.postMessage(
-      JSON.stringify({
-        key: 'storybook-channel',
-        event: {
-          type: 'updateStoryArgs',
-          args: [{ storyId: id, updatedArgs: { [name]: value } }],
-          from: 'docs-site',
-        },
-      }),
-      new URL(src).origin
-    );
+    postArgs({ [name]: value });
   };
 
   // Render wide stories at their own width so responsive components keep their
@@ -331,28 +414,29 @@ export const StoryPreview = ({
           style={
             width
               ? { inlineSize: width * scale, blockSize: height * scale }
-              : undefined
+              : { blockSize: height }
           }
         >
-          <iframe
-            css={isLoaded ? styles.iframe : styles.iframeLoading}
-            ref={frameRef}
-            src={src}
-            title={label}
-            height={height}
-            style={
-              width
-                ? {
-                    inlineSize: width,
-                    transform: `scale(${scale})`,
-                    transformOrigin: 'top left',
-                  }
-                : undefined
-            }
-            loading="lazy"
-          />
+          {isMounted && (
+            <iframe
+              css={isLoaded ? styles.iframe : styles.iframeLoading}
+              ref={frameRef}
+              src={src}
+              title={label}
+              height={height}
+              style={
+                width
+                  ? {
+                      inlineSize: width,
+                      transform: `scale(${scale})`,
+                      transformOrigin: 'top left',
+                    }
+                  : undefined
+              }
+            />
+          )}
         </div>
-        {!isLoaded && (
+        {isMounted && !isLoaded && (
           <div css={styles.loader} role="status" aria-label="Loading example">
             <EuiLoadingSpinner size="l" />
           </div>

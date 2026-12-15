@@ -16,9 +16,6 @@ import { EuiForm, EuiFormProps } from './form';
 const meta: Meta<EuiFormProps> = {
   title: 'Forms/EuiForm',
   component: EuiForm,
-  argTypes: {
-    fullWidth: { control: 'boolean' },
-  },
   args: {
     component: 'div',
     invalidCallout: 'above',
@@ -26,6 +23,9 @@ const meta: Meta<EuiFormProps> = {
     fullWidth: false,
     isInvalid: false,
     error: '',
+  },
+  argTypes: {
+    fullWidth: { control: 'boolean' },
   },
 };
 

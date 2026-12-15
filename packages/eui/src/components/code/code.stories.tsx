@@ -6,12 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiText } from '../text';
-
 import { EuiCode, EuiCodeProps } from './code';
+import React from 'react';
+import { EuiText } from '../text';
 
 const meta: Meta<EuiCodeProps> = {
   title: 'Editors & Syntax/EuiCode',

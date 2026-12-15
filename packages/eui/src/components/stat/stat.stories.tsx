@@ -6,16 +6,15 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
+import { EuiStat, EuiStatProps, ALIGNMENTS } from './stat';
+import React from 'react';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiIcon } from '../icon';
 import { EuiPanel } from '../panel';
 import { EuiTextColor } from '../text';
 import { TITLE_SIZES } from '../title/title';
-
-import { ALIGNMENTS, EuiStat, EuiStatProps } from './stat';
 
 const meta: Meta<EuiStatProps> = {
   title: 'Display/EuiStat',

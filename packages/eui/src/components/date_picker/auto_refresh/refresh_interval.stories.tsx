@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -16,6 +15,7 @@ import {
   EuiRefreshInterval,
   EuiRefreshIntervalProps,
 } from './refresh_interval';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiRefreshIntervalProps> = {
   title: 'Forms/EuiRefreshInterval',

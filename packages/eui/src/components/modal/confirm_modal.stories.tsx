@@ -6,15 +6,11 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
-import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
 import { BUTTON_COLORS } from '../../global_styling/mixins/_button';
-import { EuiButton } from '../button';
-import { EuiFieldText, EuiFormRow } from '../form';
 import {
   CANCEL_BUTTON,
   CONFIRM_BUTTON,
@@ -22,6 +18,10 @@ import {
   EuiConfirmModalProps,
 } from './confirm_modal';
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
+import React, { useState } from 'react';
+import { EXTENDED_BUTTON_COLORS } from '../../global_styling';
+import { EuiButton } from '../button';
+import { EuiFieldText, EuiFormRow } from '../form';
 
 const meta: Meta<EuiConfirmModalProps> = {
   title: 'Layout/EuiConfirmModal',

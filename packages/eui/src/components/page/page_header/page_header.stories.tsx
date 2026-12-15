@@ -11,8 +11,8 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import { EuiButton } from '../../button';
-import { EuiIcon } from '../../icon';
 import { EuiPageHeader, EuiPageHeaderProps } from '../page_header';
+import { EuiIcon } from '../../icon';
 
 const meta: Meta<EuiPageHeaderProps> = {
   title: 'Layout/EuiPage/EuiPageHeader/EuiPageHeader',

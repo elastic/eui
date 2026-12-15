@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useRef, useState, useCallback } from 'react';
+import React, { useState, useCallback, useRef } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -15,20 +15,11 @@ import { EuiButton } from '../../button';
 import { EuiSpacer } from '../../spacer';
 import { EuiText } from '../../text';
 
-import {
-  EuiFilePicker,
-  EuiFilePickerProps,
-  EuiFilePickerRef,
-} from './file_picker';
+import { EuiFilePicker, EuiFilePickerProps, EuiFilePickerRef } from './file_picker';
 
 const meta: Meta<EuiFilePickerProps> = {
   title: 'Forms/EuiFilePicker',
   component: EuiFilePicker,
-  argTypes: {
-    display: { control: 'select', options: ['default', 'large'] },
-    initialPromptText: { control: 'text' },
-    multiple: { control: 'boolean' },
-  },
   args: {
     initialPromptText: 'Select or drag and drop a file',
     compressed: false,
@@ -38,8 +29,14 @@ const meta: Meta<EuiFilePickerProps> = {
     fullWidth: false,
     isInvalid: false,
     isLoading: false,
+    multiple: false,
     id: '',
     name: '',
+  },
+  argTypes: {
+    display: { control: 'select', options: ['default', 'large'] },
+    initialPromptText: { control: 'text' },
+    multiple: { control: 'boolean' },
   },
 };
 enableFunctionToggleControls(meta, ['onChange']);

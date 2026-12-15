@@ -6,7 +6,8 @@
  * Side Public License, v 1.
  */
 
-import React, { useCallback, useRef, useState } from 'react';
+import React, { ReactElement, useCallback, useEffect, useState, useRef } from 'react';
+import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { userEvent, waitFor, expect } from 'storybook/test';
 
@@ -17,13 +18,14 @@ import {
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiCode } from '../code';
+import { EuiCopy } from '../copy';
 import { EuiFlexItem } from '../flex';
-import { EuiFormRow } from '../form';
-import { EuiIcon } from '../icon';
+import { EuiFormAppend, EuiFormRow, EuiRange } from '../form';
 import { EuiLink } from '../link';
 
 import { EuiComboBoxOptionMatcher, EuiComboBoxOptionOption } from './types';
 import { EuiComboBox, EuiComboBoxProps } from './combo_box';
+import { EuiIcon } from '../icon';
 
 const options = [
   { label: 'Item 1' },
@@ -87,50 +89,6 @@ export const Playground: Story = {
   render: (args) => <StatefulComboBox {...args} />,
 };
 
-export const Basic: Story = {
-  args: {
-    compressed: false,
-    fullWidth: false,
-    isClearable: true,
-    isInvalid: false,
-  },
-  argTypes: {
-    compressed: { control: 'boolean' },
-    fullWidth: { control: 'boolean' },
-    isClearable: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-  },
-  render: function Render({
-    compressed,
-    fullWidth,
-    isClearable,
-    isInvalid,
-  }: EuiComboBoxProps<{}>) {
-    const options = [
-      { label: 'Apple' },
-      { label: 'Banana' },
-      { label: 'Cherry' },
-    ];
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([]);
-
-    return (
-      <EuiComboBox
-        aria-label="Choose fruits"
-        compressed={compressed}
-        fullWidth={fullWidth}
-        isClearable={isClearable}
-        isInvalid={isInvalid}
-        onChange={setSelectedOptions}
-        options={options}
-        selectedOptions={selectedOptions}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
 export const MultipleInstances: Story = {
   tags: ['vrt-only'],
   parameters: { vrt: { skip: true } },
@@ -176,185 +134,6 @@ export const WithOnCreateOption: Story = {
     selectedOptions: [],
   },
   render: (args) => <StatefulComboBox {...args} onCreateOption={() => {}} />,
-};
-
-export const CustomValues: Story = {
-  render: function Render() {
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([]);
-    const options = [
-      { label: 'Kibana' },
-      { label: 'Elasticsearch' },
-      { label: 'Logstash' },
-    ];
-
-    const onCreateOption = (searchValue: string) => {
-      setSelectedOptions([...selectedOptions, { label: searchValue }]);
-    };
-
-    return (
-      <EuiFormRow
-        label="Tags"
-        helpText="Type a value and press Enter to add it."
-      >
-        <EuiComboBox
-          placeholder="Choose or add tags"
-          options={options}
-          selectedOptions={selectedOptions}
-          onChange={setSelectedOptions}
-          onCreateOption={onCreateOption}
-        />
-      </EuiFormRow>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const Async: Story = {
-  render: function Render() {
-    const allOptions = [
-      { label: 'Titan' },
-      { label: 'Enceladus' },
-      { label: 'Mimas' },
-      { label: 'Dione' },
-      { label: 'Iapetus' },
-      { label: 'Phoebe' },
-      { label: 'Rhea' },
-      { label: 'Tethys' },
-      { label: 'Hyperion' },
-    ];
-    const [options, setOptions] = useState<EuiComboBoxOptionOption[]>([]);
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([]);
-    const [isLoading, setIsLoading] = useState(false);
-    const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
-
-    const onSearchChange = (searchValue: string) => {
-      clearTimeout(timeoutRef.current);
-      setIsLoading(true);
-      timeoutRef.current = setTimeout(() => {
-        // Simulates a server request
-        setIsLoading(false);
-        setOptions(
-          allOptions.filter((option) =>
-            option.label.toLowerCase().includes(searchValue.toLowerCase())
-          )
-        );
-      }, 800);
-    };
-
-    return (
-      <EuiComboBox
-        aria-label="Search moons"
-        placeholder="Search moons"
-        async
-        options={options}
-        selectedOptions={selectedOptions}
-        isLoading={isLoading}
-        onChange={setSelectedOptions}
-        onSearchChange={onSearchChange}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const OptionGroups: Story = {
-  render: function Render() {
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([]);
-    const options = [
-      {
-        label: 'Colors',
-        options: [
-          { label: 'Red' },
-          { label: 'Blue' },
-          { label: 'Yellow' },
-          { label: 'Green' },
-        ],
-      },
-      {
-        label: 'Sounds',
-        options: [
-          { label: 'Pop' },
-          { label: 'Hiss' },
-          { label: 'Screech' },
-          { label: 'Ding' },
-        ],
-      },
-    ];
-
-    return (
-      <EuiComboBox
-        aria-label="Combo box with groups"
-        placeholder="These options are grouped"
-        options={options}
-        selectedOptions={selectedOptions}
-        onChange={setSelectedOptions}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const SingleSelection: Story = {
-  render: function Render() {
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([{ label: 'Titan' }]);
-    const options = [
-      { label: 'Titan' },
-      { label: 'Enceladus' },
-      { label: 'Mimas' },
-      { label: 'Dione' },
-    ];
-
-    return (
-      <EuiComboBox
-        aria-label="Choose a moon"
-        onChange={setSelectedOptions}
-        options={options}
-        selectedOptions={selectedOptions}
-        singleSelection={{ asPlainText: true }}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const CustomOptionContent: Story = {
-  render: function Render() {
-    const options = [
-      {
-        label: 'Titan',
-        prepend: <EuiIcon size="s" type="bell" aria-hidden={true} />,
-        toolTipContent: 'The largest moon of Saturn',
-      },
-      {
-        label: 'Enceladus',
-        append: <EuiIcon size="s" type="bolt" aria-hidden={true} />,
-        color: '#6092C0',
-      },
-      { label: 'Mimas', color: 'accent' },
-      { label: 'Dione is disabled', disabled: true },
-    ];
-    const [selectedOptions, setSelectedOptions] = useState<
-      EuiComboBoxOptionOption[]
-    >([options[0], options[1]]);
-
-    return (
-      <EuiComboBox
-        aria-label="Moons with extra content"
-        onChange={setSelectedOptions}
-        options={options}
-        selectedOptions={selectedOptions}
-      />
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const WithCustomOptionIds: Story = {
@@ -621,6 +400,215 @@ export const IconsAndManyOptionsSelected: Story = {
   render: (args) => <StatefulComboBox {...args} />,
 };
 
+type AppendRenderer = (
+  selectedOptions: Array<EuiComboBoxOptionOption<{}>>
+) => EuiComboBoxProps<{}>['append'];
+
+const ResizableComboBox = ({
+  appendRenderer,
+  ...args
+}: EuiComboBoxProps<{}> & { appendRenderer?: AppendRenderer }) => {
+  const [width, setWidth] = useState(480);
+
+  return (
+    <>
+      <EuiFormRow label="Width (px)" display="rowCompressed">
+        <EuiRange
+          min={280}
+          max={1000}
+          step={10}
+          value={width}
+          onChange={(e) => setWidth(Number(e.currentTarget.value))}
+          showValue
+          compressed
+          aria-label="Combo box width"
+        />
+      </EuiFormRow>
+      <div style={{ inlineSize: width, maxInlineSize: '100%' }}>
+        <StatefulComboBox {...args} appendRenderer={appendRenderer} fullWidth />
+      </div>
+    </>
+  );
+};
+
+const appendCopyButton: AppendRenderer = (selectedOptions) => (
+  <EuiCopy
+    textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
+    beforeMessage="Copy selected options"
+    // The button has the same accessible name, so don't announce it twice. A
+    // successful copy is still announced by the live region of `EuiCopy`.
+    tooltipProps={{ disableScreenReaderOutput: true }}
+  >
+    {(copy) => (
+      <EuiFormAppend
+        element="button"
+        iconLeft="copy"
+        aria-label="Copy selected options"
+        onClick={copy}
+      />
+    )}
+  </EuiCopy>
+);
+
+const manyOptions = [
+  'docs-checkout-*',
+  'docs-checkout-payments-system-*',
+  'audit-payments-*',
+  'events-2026.11.*',
+  'logs-nginx-*',
+  'metrics-system-*',
+  'traces-apm-*',
+  'profiling-*',
+].map((label) => ({ label }));
+
+export const MultiSelectWithPrependAndAppend: Story = {
+  parameters: {
+    controls: {
+      include: [
+        'prepend',
+        'compressed',
+        'selectionDisplay',
+        'options',
+        'selectedOptions',
+        // Function toggles need their control (and its action mapping), otherwise
+        // the raw `true` arg is used as the callback
+        'onChange',
+        'onCreateOption',
+        'isDisabled',
+      ],
+    },
+    vrt: { selector: '#story-wrapper .euiComboBox' },
+    codeSnippet: {
+      // A function, to only list the props that matter: the generator would print
+      // all args (including the long option lists and the default props)
+      snippet: ({ args }: { args: EuiComboBoxProps<{}> }) => `
+        <EuiComboBox
+          aria-label="Select items"
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          selectionDisplay="${args.selectionDisplay}"
+          ${typeof args.prepend === 'string' ? `prepend="${args.prepend}"` : ''}
+          ${args.compressed ? 'compressed' : ''}
+          ${args.isDisabled ? 'isDisabled' : ''}
+          append={
+            <EuiCopy
+              textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
+              beforeMessage="Copy selected options"
+              tooltipProps={{ disableScreenReaderOutput: true }}
+            >
+              {(copy) => (
+                <EuiFormAppend
+                  element="button"
+                  iconLeft="copy"
+                  aria-label="Copy selected options"
+                  onClick={copy}
+                />
+              )}
+            </EuiCopy>
+          }
+        />
+      `,
+    },
+  },
+  args: {
+    singleSelection: false,
+    prepend: 'Documents',
+    selectionDisplay: 'wrap',
+    options: manyOptions,
+    selectedOptions: manyOptions,
+  },
+  render: (args) => (
+    <ResizableComboBox {...args} appendRenderer={appendCopyButton} />
+  ),
+};
+
+export const MultiSelectCollapse: Story = {
+  ...MultiSelectWithPrependAndAppend,
+  args: {
+    ...MultiSelectWithPrependAndAppend.args,
+    selectionDisplay: 'collapse',
+  },
+  // Behavior (keyboard, resizing) is covered by unit and Cypress tests. This only
+  // makes sure the overflow has been calculated before the screenshot is taken.
+  play: playDecorator(async ({ bodyElement }) => {
+    const canvas = within(bodyElement);
+    await waitFor(() =>
+      expect(canvas.getByTestSubject('comboBoxCollapsedBadge')).toBeVisible()
+    );
+  }),
+};
+
+const ContainerSizingRow = ({
+  label,
+  inline,
+  children,
+}: {
+  label: string;
+  inline?: boolean;
+  children: ReactElement;
+}) => (
+  <div
+    css={({ euiTheme }) => css`
+      margin-block-end: ${euiTheme.size.base};
+    `}
+  >
+    <EuiFormRow
+      label={label}
+      css={css`
+        ${inline ? 'display: inline-block;' : 'max-inline-size: 400px;'}
+      `}
+    >
+      {children}
+    </EuiFormRow>
+  </div>
+);
+
+export const MultiSelectCollapseContainerSizing: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      include: ['selectionDisplay', 'compressed', 'selectedOptions'],
+    },
+  },
+  args: {
+    singleSelection: false,
+    selectionDisplay: 'collapse',
+    options: options,
+    selectedOptions: options,
+  },
+  // Makes sure the overflow has been calculated before the screenshot is taken.
+  play: playDecorator(async ({ bodyElement }) => {
+    const canvas = within(bodyElement);
+    await waitFor(() =>
+      expect(
+        canvas.getAllByTestSubject('comboBoxCollapsedBadge')[0]
+      ).toBeVisible()
+    );
+  }),
+  render: (args) => (
+    <>
+      <ContainerSizingRow label="Block container (400px)">
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (full)" inline>
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (1)" inline>
+        <StatefulComboBox
+          {...args}
+          selectedOptions={
+            args.selectedOptions?.[0] ? [args.selectedOptions[0]] : []
+          }
+        />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (0)" inline>
+        <StatefulComboBox {...args} selectedOptions={[]} />
+      </ContainerSizingRow>
+    </>
+  ),
+};
+
 /**
  * Helpers
  */
@@ -629,9 +617,15 @@ const StatefulComboBox = ({
   singleSelection,
   onCreateOption,
   onChange,
+  append,
+  appendRenderer,
   ...args
-}: EuiComboBoxProps<{}>) => {
+}: EuiComboBoxProps<{}> & { appendRenderer?: AppendRenderer }) => {
   const [selectedOptions, setSelectedOptions] = useState(args.selectedOptions);
+  useEffect(() => {
+    setSelectedOptions(args.selectedOptions);
+  }, [args.selectedOptions]);
+
   const handleOnChange: EuiComboBoxProps<{}>['onChange'] = (
     options,
     ...args
@@ -660,6 +654,7 @@ const StatefulComboBox = ({
           : Boolean(singleSelection)
       }
       {...args}
+      append={appendRenderer ? appendRenderer(selectedOptions ?? []) : append}
       selectedOptions={selectedOptions}
       onChange={handleOnChange}
       onCreateOption={onCreateOption ? _onCreateOption : undefined}
@@ -736,4 +731,227 @@ const StoryCustomMatcher = ({
       />
     </>
   );
+};
+
+export const Basic: Story = {
+  args: {
+    compressed: false,
+    fullWidth: false,
+    isClearable: true,
+    isInvalid: false,
+  },
+  argTypes: {
+    compressed: { control: 'boolean' },
+    fullWidth: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+  },
+  render: function Render({
+    compressed,
+    fullWidth,
+    isClearable,
+    isInvalid,
+  }: EuiComboBoxProps<{}>) {
+    const options = [
+      { label: 'Apple' },
+      { label: 'Banana' },
+      { label: 'Cherry' },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+
+    return (
+      <EuiComboBox
+        aria-label="Choose fruits"
+        compressed={compressed}
+        fullWidth={fullWidth}
+        isClearable={isClearable}
+        isInvalid={isInvalid}
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomValues: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      { label: 'Kibana' },
+      { label: 'Elasticsearch' },
+      { label: 'Logstash' },
+    ];
+
+    const onCreateOption = (searchValue: string) => {
+      setSelectedOptions([...selectedOptions, { label: searchValue }]);
+    };
+
+    return (
+      <EuiFormRow
+        label="Tags"
+        helpText="Type a value and press Enter to add it."
+      >
+        <EuiComboBox
+          placeholder="Choose or add tags"
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          onCreateOption={onCreateOption}
+        />
+      </EuiFormRow>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Async: Story = {
+  render: function Render() {
+    const allOptions = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+      { label: 'Iapetus' },
+      { label: 'Phoebe' },
+      { label: 'Rhea' },
+      { label: 'Tethys' },
+      { label: 'Hyperion' },
+    ];
+    const [options, setOptions] = useState<EuiComboBoxOptionOption[]>([]);
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const timeoutRef = useRef<ReturnType<typeof setTimeout>>();
+
+    const onSearchChange = (searchValue: string) => {
+      clearTimeout(timeoutRef.current);
+      setIsLoading(true);
+      timeoutRef.current = setTimeout(() => {
+        // Simulates a server request
+        setIsLoading(false);
+        setOptions(
+          allOptions.filter((option) =>
+            option.label.toLowerCase().includes(searchValue.toLowerCase())
+          )
+        );
+      }, 800);
+    };
+
+    return (
+      <EuiComboBox
+        aria-label="Search moons"
+        placeholder="Search moons"
+        async
+        options={options}
+        selectedOptions={selectedOptions}
+        isLoading={isLoading}
+        onChange={setSelectedOptions}
+        onSearchChange={onSearchChange}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const OptionGroups: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([]);
+    const options = [
+      {
+        label: 'Colors',
+        options: [
+          { label: 'Red' },
+          { label: 'Blue' },
+          { label: 'Yellow' },
+          { label: 'Green' },
+        ],
+      },
+      {
+        label: 'Sounds',
+        options: [
+          { label: 'Pop' },
+          { label: 'Hiss' },
+          { label: 'Screech' },
+          { label: 'Ding' },
+        ],
+      },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Combo box with groups"
+        placeholder="These options are grouped"
+        options={options}
+        selectedOptions={selectedOptions}
+        onChange={setSelectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const SingleSelection: Story = {
+  render: function Render() {
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([{ label: 'Titan' }]);
+    const options = [
+      { label: 'Titan' },
+      { label: 'Enceladus' },
+      { label: 'Mimas' },
+      { label: 'Dione' },
+    ];
+
+    return (
+      <EuiComboBox
+        aria-label="Choose a moon"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+        singleSelection={{ asPlainText: true }}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const CustomOptionContent: Story = {
+  render: function Render() {
+    const options = [
+      {
+        label: 'Titan',
+        prepend: <EuiIcon size="s" type="bell" aria-hidden={true} />,
+        toolTipContent: 'The largest moon of Saturn',
+      },
+      {
+        label: 'Enceladus',
+        append: <EuiIcon size="s" type="bolt" aria-hidden={true} />,
+        color: '#6092C0',
+      },
+      { label: 'Mimas', color: 'accent' },
+      { label: 'Dione is disabled', disabled: true },
+    ];
+    const [selectedOptions, setSelectedOptions] = useState<
+      EuiComboBoxOptionOption[]
+    >([options[0], options[1]]);
+
+    return (
+      <EuiComboBox
+        aria-label="Moons with extra content"
+        onChange={setSelectedOptions}
+        options={options}
+        selectedOptions={selectedOptions}
+      />
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

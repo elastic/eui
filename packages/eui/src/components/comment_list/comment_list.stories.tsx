@@ -12,14 +12,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiText } from '../text';
 import { EuiTextArea } from '../form';
 import { EuiAvatar } from '../avatar';
-import { EuiButton, EuiButtonIcon } from '../button';
-import { EuiMarkdownEditor, EuiMarkdownFormat } from '../markdown_editor';
-import { EuiSpacer } from '../spacer';
+import { EuiButtonIcon, EuiButton } from '../button';
 import { EuiBadge } from '../badge';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 
-import { EuiComment } from './comment';
 import { EuiCommentList, EuiCommentListProps } from './comment_list';
+import { EuiMarkdownEditor, EuiMarkdownFormat } from '../markdown_editor';
+import { EuiSpacer } from '../spacer';
+import { EuiComment } from './comment';
 
 const meta: Meta<EuiCommentListProps> = {
   title: 'Display/EuiComment/EuiCommentList',

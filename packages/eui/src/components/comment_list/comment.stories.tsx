@@ -9,13 +9,13 @@
 import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiAvatar } from '../avatar';
 import { EuiButtonIcon } from '../button';
+
+import { EuiComment, EuiCommentProps } from './comment';
+import { EuiAvatar } from '../avatar';
 import { EuiContextMenu, EuiContextMenuProps } from '../context_menu';
 import { EuiPopover } from '../popover';
 import { EuiToolTip } from '../tool_tip';
-
-import { EuiComment, EuiCommentProps } from './comment';
 import { EuiCommentList } from './comment_list';
 
 /**

@@ -8,7 +8,7 @@
 
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { COLORS, EuiLink, EuiLinkProps } from './link';
+import { EuiLink, EuiLinkProps, COLORS } from './link';
 
 const meta: Meta<EuiLinkProps> = {
   title: 'Navigation/EuiLink',

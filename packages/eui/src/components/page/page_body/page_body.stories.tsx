@@ -6,28 +6,6 @@
  * Side Public License, v 1.
  */
 
-export const Basic: Story = {
-  args: {
-    panelled: true,
-    paddingSize: 'm',
-  },
-  argTypes: {
-    panelled: { control: 'boolean' },
-    paddingSize: {
-      control: 'select',
-      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
-    },
-  },
-  render: ({ panelled, paddingSize }: EuiPageBodyProps) => (
-    <EuiPage>
-      <EuiPageBody panelled={panelled} paddingSize={paddingSize}>
-        Page content
-      </EuiPageBody>
-    </EuiPage>
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
@@ -72,4 +50,34 @@ export const Playground: Story = {
     panelled: true,
     paddingSize: 'm',
   },
+};
+
+/*
+ * Copyright Elasticsearch B.V. and/or licensed to Elasticsearch B.V. under one
+ * or more contributor license agreements. Licensed under the Elastic License
+ * 2.0 and the Server Side Public License, v 1; you may not use this file except
+ * in compliance with, at your election, the Elastic License 2.0 or the Server
+ * Side Public License, v 1.
+ */
+
+export const Basic: Story = {
+  args: {
+    panelled: true,
+    paddingSize: 'm',
+  },
+  argTypes: {
+    panelled: { control: 'boolean' },
+    paddingSize: {
+      control: 'select',
+      options: ['none', 'xs', 's', 'm', 'l', 'xl'],
+    },
+  },
+  render: ({ panelled, paddingSize }: EuiPageBodyProps) => (
+    <EuiPage>
+      <EuiPageBody panelled={panelled} paddingSize={paddingSize}>
+        Page content
+      </EuiPageBody>
+    </EuiPage>
+  ),
+  parameters: { vrt: { skip: true } },
 };

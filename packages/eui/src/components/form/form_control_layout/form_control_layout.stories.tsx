@@ -49,7 +49,6 @@ const meta: Meta<EuiFormControlLayoutProps> = {
   title: 'Forms/EuiForm/EuiFormControlLayout',
   component: EuiFormControlLayout,
   argTypes: {
-    isLoading: { control: 'boolean' },
     isDropdown: {
       control: 'radio',
       // `false` and `true` are passed through as-is, `button` is mapped
@@ -80,6 +79,7 @@ const meta: Meta<EuiFormControlLayoutProps> = {
         undefined: undefined,
       },
     },
+    isLoading: { control: 'boolean' },
   },
   args: {
     fullWidth: false,
@@ -122,63 +122,6 @@ export const Playground: Story = {
       </EuiFormControlLayout>
     );
   },
-};
-
-export const States: Story = {
-  render: () => {
-    const field = (
-      props: { type?: string; readOnly?: boolean; id?: string } = {}
-    ) => (
-      <EuiFieldText
-        aria-label="Use aria labels when no actual label is in use"
-        controlOnly
-        {...props}
-      />
-    );
-
-    return (
-      <EuiFlexGroup gutterSize="l" responsive={false} wrap>
-        <EuiFormControlLayout icon="magnify">
-          {field({ type: 'search' })}
-        </EuiFormControlLayout>
-        <EuiFormControlLayout isLoading>{field()}</EuiFormControlLayout>
-        <EuiFormControlLayout clear={{ onClick: () => {} }}>
-          {field()}
-        </EuiFormControlLayout>
-        <EuiFormControlLayout isInvalid>{field()}</EuiFormControlLayout>
-        <EuiFormControlLayout
-          clear={{ onClick: () => {} }}
-          icon={{ type: 'stopFill', color: 'success', side: 'left' }}
-          isDropdown
-        >
-          {field()}
-        </EuiFormControlLayout>
-        <EuiFormControlLayout
-          isLoading
-          clear={{ onClick: () => {} }}
-          icon={{ type: 'bolt', side: 'right' }}
-          isDropdown
-        >
-          {field()}
-        </EuiFormControlLayout>
-        <EuiFormControlLayout
-          prepend={<EuiFormPrepend inputId="docs-layout-label" label="Label" />}
-        >
-          {field({ id: 'docs-layout-label' })}
-        </EuiFormControlLayout>
-        <EuiFormControlLayout
-          append={<EuiFormAppend element="button" label="Button" />}
-          prepend={
-            <EuiFormPrepend inputId="docs-layout-read-only" label="Read only" />
-          }
-          readOnly
-        >
-          {field({ id: 'docs-layout-read-only', readOnly: true })}
-        </EuiFormControlLayout>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
 };
 
 export const IconShape: Story = {
@@ -769,7 +712,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: 1;
+                            z-index: ${Number(euiTheme.levels.content) + 1};
                             color: ${euiTheme.colors.textDisabled};
 
                             &:is(:hover, :active) {
@@ -834,9 +777,9 @@ export const AppendPrependAPIKitchenSink: Story = {
             id="textField-101"
             placeholder="Text field"
             prepend={[
-              <EuiIcon type="faceHappy" />,
+              <EuiIcon type="faceHappy" aria-hidden={true} />,
               'Prepended',
-              <EuiIcon type="faceSad" />,
+              <EuiIcon type="faceSad" aria-hidden={true} />,
               <EuiNotificationBadge color="subdued">1</EuiNotificationBadge>,
             ]}
           />
@@ -845,7 +788,7 @@ export const AppendPrependAPIKitchenSink: Story = {
             {...childProps}
             id="textField-102"
             placeholder="Text field"
-            prepend={<EuiIcon type="vectorSquare" />}
+            prepend={<EuiIcon type="vectorSquare" aria-hidden={true} />}
             append={
               <EuiToolTip content="content">
                 <EuiText size="s" tabIndex={0}>
@@ -868,7 +811,7 @@ export const AppendPrependAPIKitchenSink: Story = {
               >
                 <EuiFlexGroup gutterSize="s" alignItems="center">
                   Appended
-                  <EuiIcon type="faceSad" size="s" />
+                  <EuiIcon type="faceSad" size="s" aria-hidden={true} />
                   <EuiNotificationBadge color="subdued">1</EuiNotificationBadge>
                 </EuiFlexGroup>
               </EuiButtonEmpty>
@@ -930,7 +873,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                     iconSide="right"
                     onClick={() => setPopoverOpenB(!isPopoverOpenB)}
                   >
-                    <EuiIcon type="calendar" />
+                    <EuiIcon type="calendar" aria-label="Calendar" />
                   </EuiButtonEmpty>
                 }
                 closePopover={() => setPopoverOpenB(false)}
@@ -957,7 +900,7 @@ export const AppendPrependAPIKitchenSink: Story = {
                     numActiveFilters={1}
                     onClick={() => setPopoverOpenB(!isPopoverOpenB)}
                   >
-                    <EuiIcon type="filter" />
+                    <EuiIcon type="filter" aria-label="Filter" />
                   </EuiFilterButton>
                 }
                 closePopover={() => setPopoverOpenB(false)}
@@ -1055,11 +998,11 @@ export const AppendPrependAPIKitchenSink: Story = {
                             display: flex;
                             align-items: center;
                             justify-content: center;
-                            z-index: 1;
+                            z-index: ${Number(euiTheme.levels.content) + 1};
                             color: ${euiTheme.colors.textDisabled};
                           `}
                         >
-                          <EuiIcon type="dragHorizontal" />
+                          <EuiIcon type="dragHorizontal" aria-hidden={true} />
 
                           <EuiToolTip
                             content="String"
@@ -1247,4 +1190,61 @@ const FormControlButtonWithPopover = (
       </EuiInputPopover>
     </EuiFormControlLayout>
   );
+};
+
+export const States: Story = {
+  render: () => {
+    const field = (
+      props: { type?: string; readOnly?: boolean; id?: string } = {}
+    ) => (
+      <EuiFieldText
+        aria-label="Use aria labels when no actual label is in use"
+        controlOnly
+        {...props}
+      />
+    );
+
+    return (
+      <EuiFlexGroup gutterSize="l" responsive={false} wrap>
+        <EuiFormControlLayout icon="magnify">
+          {field({ type: 'search' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isLoading>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout clear={{ onClick: () => {} }}>
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout isInvalid>{field()}</EuiFormControlLayout>
+        <EuiFormControlLayout
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'stopFill', color: 'success', side: 'left' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          isLoading
+          clear={{ onClick: () => {} }}
+          icon={{ type: 'bolt', side: 'right' }}
+          isDropdown
+        >
+          {field()}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          prepend={<EuiFormPrepend inputId="docs-layout-label" label="Label" />}
+        >
+          {field({ id: 'docs-layout-label' })}
+        </EuiFormControlLayout>
+        <EuiFormControlLayout
+          append={<EuiFormAppend element="button" label="Button" />}
+          prepend={
+            <EuiFormPrepend inputId="docs-layout-read-only" label="Read only" />
+          }
+          readOnly
+        >
+          {field({ id: 'docs-layout-read-only', readOnly: true })}
+        </EuiFormControlLayout>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

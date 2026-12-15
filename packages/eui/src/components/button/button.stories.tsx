@@ -59,54 +59,6 @@ export const Playground: Story = {
 };
 disableStorybookControls(Playground, ['buttonRef']);
 
-export const AriaDisabled: Story = {
-  render: function Render(_args: EuiButtonProps) {
-    return (
-      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
-        <EuiFlexItem grow={false}>
-          <EuiButton fill isDisabled>
-            Natively disabled
-          </EuiButton>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiButton fill hasAriaDisabled isDisabled>
-            With hasAriaDisabled
-          </EuiButton>
-        </EuiFlexItem>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
-export const Toggle: Story = {
-  render: function Render(_args: EuiButtonProps) {
-    const [textToggle, setTextToggle] = useState(false);
-    const [visualToggle, setVisualToggle] = useState(true);
-
-    return (
-      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
-        <EuiFlexItem grow={false}>
-          <EuiButton onClick={() => setTextToggle((isOn) => !isOn)}>
-            {textToggle ? 'Toggled' : 'Toggle me'}
-          </EuiButton>
-        </EuiFlexItem>
-        <EuiFlexItem grow={false}>
-          <EuiButton
-            fill={visualToggle}
-            iconType={visualToggle ? 'starFill' : 'star'}
-            isSelected={visualToggle}
-            onClick={() => setVisualToggle((isOn) => !isOn)}
-          >
-            Autosave
-          </EuiButton>
-        </EuiFlexItem>
-      </EuiFlexGroup>
-    );
-  },
-  parameters: { vrt: { skip: true } },
-};
-
 /* VRT only */
 
 export const KitchenSink: Story = {
@@ -162,6 +114,61 @@ const renderButtons = (button: React.JSX.Element) => {
           )}
         </EuiFlexGroup>
       </EuiFlexItem>
+      <EuiFlexItem grow={false}>
+        <EuiFlexGroup direction="column" gutterSize="s">
+          {EXTENDED_BUTTON_COLORS.map((color) =>
+            React.cloneElement(button, { key: color, size: 'xs', color })
+          )}
+        </EuiFlexGroup>
+      </EuiFlexItem>
     </>
   );
+};
+
+export const AriaDisabled: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill isDisabled>
+            Natively disabled
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton fill hasAriaDisabled isDisabled>
+            With hasAriaDisabled
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
+};
+
+export const Toggle: Story = {
+  render: function Render(_args: EuiButtonProps) {
+    const [textToggle, setTextToggle] = useState(false);
+    const [visualToggle, setVisualToggle] = useState(true);
+
+    return (
+      <EuiFlexGroup gutterSize="s" responsive={false} wrap>
+        <EuiFlexItem grow={false}>
+          <EuiButton onClick={() => setTextToggle((isOn) => !isOn)}>
+            {textToggle ? 'Toggled' : 'Toggle me'}
+          </EuiButton>
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiButton
+            fill={visualToggle}
+            iconType={visualToggle ? 'starFill' : 'star'}
+            isSelected={visualToggle}
+            onClick={() => setVisualToggle((isOn) => !isOn)}
+          >
+            Autosave
+          </EuiButton>
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  },
+  parameters: { vrt: { skip: true } },
 };

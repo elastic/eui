@@ -6,15 +6,14 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../../.storybook/utils';
 import {
   EuiPinnableListGroup,
-  EuiPinnableListGroupItemProps,
-  EuiPinnableListGroupProps,
+  EuiPinnableListGroupProps, EuiPinnableListGroupItemProps,
 } from './pinnable_list_group';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiPinnableListGroupProps> = {
   title: 'Display/EuiPinnableListGroup',

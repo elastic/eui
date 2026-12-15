@@ -72,6 +72,24 @@ const FilterButtonPopover = ({ label = 'Composers' }: { label?: string }) => {
   );
 };
 
+export const WithPopover: Story = {
+  render: ({ ...args }) => (
+    <EuiFilterGroup {...args}>
+      <FilterButtonPopover />
+    </EuiFilterGroup>
+  ),
+};
+
+export const MultiplePopovers: Story = {
+  render: ({ ...args }) => (
+    <EuiFilterGroup {...args}>
+      <FilterButtonPopover />
+      <FilterButtonPopover />
+      <FilterButtonPopover />
+    </EuiFilterGroup>
+  ),
+};
+
 export const Basic: Story = {
   args: { display: 'regular', fullWidth: false, showDividers: true },
   argTypes: {
@@ -92,22 +110,4 @@ export const Basic: Story = {
     </EuiFilterGroup>
   ),
   parameters: { vrt: { skip: true } },
-};
-
-export const WithPopover: Story = {
-  render: ({ ...args }) => (
-    <EuiFilterGroup {...args}>
-      <FilterButtonPopover />
-    </EuiFilterGroup>
-  ),
-};
-
-export const MultiplePopovers: Story = {
-  render: ({ ...args }) => (
-    <EuiFilterGroup {...args}>
-      <FilterButtonPopover />
-      <FilterButtonPopover />
-      <FilterButtonPopover />
-    </EuiFilterGroup>
-  ),
 };

@@ -11,10 +11,10 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
 import { EuiButton } from '../button';
+import { EuiSearchBar, EuiSearchBarProps } from './search_bar';
 import { EuiFormErrorText } from '../form';
 import { EuiSpacer } from '../spacer';
 import { useGeneratedHtmlId } from '../../services';
-import { EuiSearchBar, EuiSearchBarProps } from './search_bar';
 
 const tags = [
   { name: 'marketing', color: 'danger' },

@@ -12,13 +12,13 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { EuiForm } from '../form';
 import { EuiFormRow } from '../form_row';
 import { EuiFieldText } from '../field_text';
-import { EuiFilePicker } from '../file_picker';
-import { EuiSelect } from '../select';
 
 import {
   EuiDescribedFormGroup,
   EuiDescribedFormGroupProps,
 } from './described_form_group';
+import { EuiFilePicker } from '../file_picker';
+import { EuiSelect } from '../select';
 
 const meta: Meta<EuiDescribedFormGroupProps> = {
   title: 'Forms/EuiForm/EuiDescribedFormGroup',

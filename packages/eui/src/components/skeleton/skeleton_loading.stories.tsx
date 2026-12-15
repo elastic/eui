@@ -23,15 +23,15 @@ import {
 const meta: Meta<EuiSkeletonLoadingProps> = {
   title: 'Display/EuiSkeletonLoading/EuiSkeletonLoading',
   component: EuiSkeletonLoading,
-  argTypes: {
-    isLoading: { control: 'boolean' },
-  },
   args: {
     isLoading: true,
     announceLoadingStatus: false,
     announceLoadedStatus: true,
     // set up for easier teasting/QA
     ariaLiveProps: {},
+  },
+  argTypes: {
+    isLoading: { control: 'boolean' },
   },
 };
 hideStorybookControls(meta, ['aria-label']);

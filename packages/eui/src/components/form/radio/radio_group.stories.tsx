@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../../.storybook/utils';
@@ -41,6 +41,38 @@ export const Playground: Story = {
       display: 'visible',
     },
   },
+  render: (args: EuiRadioGroupProps) => <StatefulRadioGroup {...args} />,
+};
+
+const StatefulRadioGroup = ({
+  idSelected,
+  onChange,
+  ...rest
+}: EuiRadioGroupProps) => {
+  const [_idSelected, setIdSelected] = useState(idSelected);
+
+  useEffect(() => {
+    setIdSelected(idSelected);
+  }, [idSelected]);
+
+  const handleOnChange: EuiRadioGroupProps['onChange'] = (id, value) => {
+    setIdSelected(id);
+    onChange?.(id, value);
+  };
+
+  return (
+    <EuiRadioGroup
+      idSelected={_idSelected}
+      onChange={handleOnChange}
+      {...rest}
+    />
+  );
+};
+
+export const HighContrast: Story = {
+  ...Playground,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
 };
 
 export const Basic: Story = {
@@ -69,10 +101,4 @@ export const Basic: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const HighContrast: Story = {
-  ...Playground,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

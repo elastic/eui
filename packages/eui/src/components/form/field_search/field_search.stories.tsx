@@ -22,10 +22,6 @@ const meta: Meta<EuiFieldSearchProps> = {
   title: 'Forms/EuiFieldSearch',
   component: EuiFieldSearch,
   argTypes: {
-    compressed: { control: 'boolean' },
-    isClearable: { control: 'boolean' },
-    isInvalid: { control: 'boolean' },
-    isLoading: { control: 'boolean' },
     append: {
       control: 'radio',
       options: [undefined, 'icon', 'text'],
@@ -44,6 +40,10 @@ const meta: Meta<EuiFieldSearchProps> = {
         undefined: undefined,
       },
     },
+    compressed: { control: 'boolean' },
+    isClearable: { control: 'boolean' },
+    isInvalid: { control: 'boolean' },
+    isLoading: { control: 'boolean' },
   },
   args: {
     isLoading: false,

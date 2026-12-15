@@ -75,22 +75,187 @@ export const Playground: Story = {
   args: {
     children: [
       <EuiKeyPadMenuItem label="Dashboard">
-        <EuiIcon type="dashboardApp" size="l" />
+        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Canvas">
-        <EuiIcon type="canvasApp" size="l" />
+        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Lens">
-        <EuiIcon type="lensApp" size="l" />
+        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Visualize">
-        <EuiIcon type="visualizeApp" size="l" />
+        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Graph">
-        <EuiIcon type="graphApp" size="l" />
+        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
       <EuiKeyPadMenuItem label="Advanced Settings">
-        <EuiIcon type="advancedSettingsApp" size="l" />
+        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+    ],
+  },
+};
+
+export const CheckableSingle: Story = {
+  args: {
+    children: [
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-0"
+        label="Dashboard"
+        checkable="single"
+        name="single-checkable-radio"
+        onChange={onChange}
+      >
+        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-1"
+        label="Canvas"
+        checkable="single"
+        name="single-checkable-radio"
+        onChange={onChange}
+        isSelected
+      >
+        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-2"
+        label="Lens"
+        checkable="single"
+        name="single-checkable-radio"
+        onChange={onChange}
+      >
+        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-3"
+        label="Visualize"
+        checkable="single"
+        name="single-checkable-radio"
+        isDisabled
+        onChange={onChange}
+      >
+        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-4"
+        label="Graph"
+        checkable="single"
+        name="single-checkable-radio"
+        onChange={onChange}
+      >
+        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-5"
+        label="Advanced Settings"
+        checkable="single"
+        name="single-checkable-radio"
+        onChange={onChange}
+      >
+        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+    ],
+    checkable: {
+      legend: 'Single checkable EuiKeyPadMenu',
+    },
+  },
+  render: (args) => <StatefulKeyPadMenu {...args} checkableType="single" />,
+};
+
+export const CheckableMulti: Story = {
+  args: {
+    children: [
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-0"
+        label="Dashboard"
+        checkable="multi"
+        onChange={onChange}
+      >
+        <EuiIcon type="dashboardApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-1"
+        label="Canvas"
+        checkable="multi"
+        onChange={onChange}
+        isSelected
+      >
+        <EuiIcon type="canvasApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-2"
+        label="Lens"
+        checkable="multi"
+        onChange={onChange}
+      >
+        <EuiIcon type="lensApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-3"
+        label="Visualize"
+        checkable="multi"
+        isDisabled
+        onChange={onChange}
+      >
+        <EuiIcon type="visualizeApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-4"
+        label="Graph"
+        checkable="multi"
+        onChange={onChange}
+      >
+        <EuiIcon type="graphApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        id="keyPadMenuItem-5"
+        label="Advanced Settings"
+        checkable="multi"
+        onChange={onChange}
+      >
+        <EuiIcon type="advancedSettingsApp" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+    ],
+    checkable: {
+      legend: 'Multi checkable EuiKeyPadMenu',
+    },
+  },
+  render: (args) => <StatefulKeyPadMenu {...args} checkableType="multi" />,
+};
+
+export const HighContrast: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: {
+    children: [
+      <EuiKeyPadMenuItem label="Button" autoFocus>
+        <EuiIcon type="grid" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem label="Link" href="#">
+        <EuiIcon type="link" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        label="Badge"
+        betaBadgeLabel="External"
+        betaBadgeTooltipContent="This module is an external app."
+        betaBadgeIconType="external"
+      >
+        <EuiIcon type="beta" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem label="Selected" isSelected>
+        <EuiIcon type="faceHappy" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem label="Disabled" isDisabled>
+        <EuiIcon type="faceSad" size="l" aria-hidden={true} />
+      </EuiKeyPadMenuItem>,
+      <EuiKeyPadMenuItem
+        label="Selected and disabled"
+        isSelected
+        isDisabled
+        href="#"
+      >
+        <EuiIcon type="faceNeutral" size="l" aria-hidden={true} />
       </EuiKeyPadMenuItem>,
     ],
   },
@@ -195,169 +360,4 @@ export const CheckableWithLegend: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const CheckableSingle: Story = {
-  args: {
-    children: [
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-0"
-        label="Dashboard"
-        checkable="single"
-        name="single-checkable-radio"
-        onChange={onChange}
-      >
-        <EuiIcon type="dashboardApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-1"
-        label="Canvas"
-        checkable="single"
-        name="single-checkable-radio"
-        onChange={onChange}
-        isSelected
-      >
-        <EuiIcon type="canvasApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-2"
-        label="Lens"
-        checkable="single"
-        name="single-checkable-radio"
-        onChange={onChange}
-      >
-        <EuiIcon type="lensApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-3"
-        label="Visualize"
-        checkable="single"
-        name="single-checkable-radio"
-        isDisabled
-        onChange={onChange}
-      >
-        <EuiIcon type="visualizeApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-4"
-        label="Graph"
-        checkable="single"
-        name="single-checkable-radio"
-        onChange={onChange}
-      >
-        <EuiIcon type="graphApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-5"
-        label="Advanced Settings"
-        checkable="single"
-        name="single-checkable-radio"
-        onChange={onChange}
-      >
-        <EuiIcon type="advancedSettingsApp" size="l" />
-      </EuiKeyPadMenuItem>,
-    ],
-    checkable: {
-      legend: 'Single checkable EuiKeyPadMenu',
-    },
-  },
-  render: (args) => <StatefulKeyPadMenu {...args} checkableType="single" />,
-};
-
-export const CheckableMulti: Story = {
-  args: {
-    children: [
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-0"
-        label="Dashboard"
-        checkable="multi"
-        onChange={onChange}
-      >
-        <EuiIcon type="dashboardApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-1"
-        label="Canvas"
-        checkable="multi"
-        onChange={onChange}
-        isSelected
-      >
-        <EuiIcon type="canvasApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-2"
-        label="Lens"
-        checkable="multi"
-        onChange={onChange}
-      >
-        <EuiIcon type="lensApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-3"
-        label="Visualize"
-        checkable="multi"
-        isDisabled
-        onChange={onChange}
-      >
-        <EuiIcon type="visualizeApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-4"
-        label="Graph"
-        checkable="multi"
-        onChange={onChange}
-      >
-        <EuiIcon type="graphApp" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        id="keyPadMenuItem-5"
-        label="Advanced Settings"
-        checkable="multi"
-        onChange={onChange}
-      >
-        <EuiIcon type="advancedSettingsApp" size="l" />
-      </EuiKeyPadMenuItem>,
-    ],
-    checkable: {
-      legend: 'Multi checkable EuiKeyPadMenu',
-    },
-  },
-  render: (args) => <StatefulKeyPadMenu {...args} checkableType="multi" />,
-};
-
-export const HighContrast: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: {
-    children: [
-      <EuiKeyPadMenuItem label="Button" autoFocus>
-        <EuiIcon type="grid" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem label="Link" href="#">
-        <EuiIcon type="link" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        label="Badge"
-        betaBadgeLabel="External"
-        betaBadgeTooltipContent="This module is an external app."
-        betaBadgeIconType="external"
-      >
-        <EuiIcon type="beta" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem label="Selected" isSelected>
-        <EuiIcon type="faceHappy" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem label="Disabled" isDisabled>
-        <EuiIcon type="faceSad" size="l" />
-      </EuiKeyPadMenuItem>,
-      <EuiKeyPadMenuItem
-        label="Selected and disabled"
-        isSelected
-        isDisabled
-        href="#"
-      >
-        <EuiIcon type="faceNeutral" size="l" />
-      </EuiKeyPadMenuItem>,
-    ],
-  },
 };

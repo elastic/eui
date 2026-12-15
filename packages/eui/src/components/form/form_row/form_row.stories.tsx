@@ -10,9 +10,8 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
-import { EuiButton } from '../../button';
+import { EuiButton, EuiButtonIcon } from '../../button';
 import { EuiSpacer } from '../../spacer';
-import { EuiAvatar } from '../../avatar';
 import {
   EuiForm,
   EuiFieldText,
@@ -24,6 +23,7 @@ import {
 } from '../../form';
 
 import { EuiFormRow, EuiFormRowProps } from './form_row';
+import { EuiAvatar } from '../../avatar';
 
 const meta: Meta<EuiFormRowProps> = {
   title: 'Forms/EuiForm/EuiFormRow',
@@ -221,6 +221,17 @@ const RenderInlineLayout = ({ compressed }: { compressed: boolean }) => (
     </EuiFlexItem>
   </EuiFlexGroup>
 );
+
+export const TallLabelAppend: Story = {
+  tags: ['vrt-only'],
+  args: {
+    children: <EuiFieldText />,
+    label: 'Text field label',
+    labelAppend: (
+      <EuiButtonIcon iconType="ellipsis" size="xs" aria-label="More options" />
+    ),
+  },
+};
 
 export const FullWidth: Story = {
   render: function Render(_args: EuiFormRowProps) {

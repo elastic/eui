@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { action } from 'storybook/actions';
 
@@ -14,9 +13,9 @@ import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepHorizontalProps } from './step_horizontal';
 import {
   EuiStepsHorizontal,
-  EuiStepsHorizontalProps,
-  SIZES,
+  EuiStepsHorizontalProps, SIZES,
 } from './steps_horizontal';
+import React from 'react';
 
 const onClick = action('onClick');
 
@@ -80,25 +79,6 @@ export const Playground: Story = {
   },
 };
 
-export const Basic: Story = {
-  args: { size: 'm' },
-  argTypes: {
-    size: { control: 'select', options: SIZES },
-  },
-  render: ({ size }: EuiStepsHorizontalProps) => (
-    <EuiStepsHorizontal
-      size={size}
-      steps={[
-        { title: 'Completed step 1', status: 'complete', onClick: () => {} },
-        { title: 'Selected step 2', status: 'current', onClick: () => {} },
-        { title: 'Incomplete step 3', onClick: () => {} },
-        { title: 'Disabled step 4', status: 'disabled', onClick: () => {} },
-      ]}
-    />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 export const UnorderedSteps: Story = {
   tags: ['vrt-only'],
   parameters: {
@@ -116,4 +96,23 @@ export const HighContrast: Story = {
   ...Playground,
   tags: ['vrt-only'],
   globals: { highContrastMode: true },
+};
+
+export const Basic: Story = {
+  args: { size: 'm' },
+  argTypes: {
+    size: { control: 'select', options: SIZES },
+  },
+  render: ({ size }: EuiStepsHorizontalProps) => (
+    <EuiStepsHorizontal
+      size={size}
+      steps={[
+        { title: 'Completed step 1', status: 'complete', onClick: () => {} },
+        { title: 'Selected step 2', status: 'current', onClick: () => {} },
+        { title: 'Incomplete step 3', onClick: () => {} },
+        { title: 'Disabled step 4', status: 'disabled', onClick: () => {} },
+      ]}
+    />
+  ),
+  parameters: { vrt: { skip: true } },
 };

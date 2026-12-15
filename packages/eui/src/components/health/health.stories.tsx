@@ -9,8 +9,8 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
-import { ICON_COLORS } from '../icon';
 import { EuiHealth, EuiHealthProps } from './health';
+import { ICON_COLORS } from '../icon';
 
 const meta: Meta<EuiHealthProps> = {
   title: 'Display/EuiHealth',

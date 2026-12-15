@@ -69,22 +69,6 @@ export const Playground: Story = {
   },
 };
 
-export const Basic: Story = {
-  render: (_args: EuiIllustrationProps) => (
-    <div css={css({ maxWidth: 240 })}>
-      <EuiIllustration type={illustrations.dashboard} />
-    </div>
-  ),
-  parameters: {
-    codeSnippet: {
-      snippet: `import { dashboard } from '@elastic/eui-illustrations';
-
-<EuiIllustration type={dashboard} />`,
-    },
-    vrt: { skip: true },
-  },
-};
-
 const EUI_EMPTY_PROMPT_SNIPPET = `
 import { dashboard } from '@elastic/eui-illustrations';
 
@@ -193,4 +177,20 @@ const SizingExample = ({ fullWidth = false }: { fullWidth?: boolean }) => {
       <EuiIllustration type={vrtFixture} alt="" fullWidth={fullWidth} />
     </div>
   );
+};
+
+export const Basic: Story = {
+  render: (_args: EuiIllustrationProps) => (
+    <div css={css({ maxWidth: 240 })}>
+      <EuiIllustration type={illustrations.dashboard} />
+    </div>
+  ),
+  parameters: {
+    codeSnippet: {
+      snippet: `import { dashboard } from '@elastic/eui-illustrations';
+
+<EuiIllustration type={dashboard} />`,
+    },
+    vrt: { skip: true },
+  },
 };

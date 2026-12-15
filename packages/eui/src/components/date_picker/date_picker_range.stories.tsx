@@ -105,6 +105,68 @@ export const RestrictedSelection: Story = {
   render: (args) => <StatefulPlayground {...args} />,
 };
 
+/**
+ * VRT only stories
+ */
+
+export const FullWidth: Story = {
+  tags: ['vrt-only'],
+  args: {
+    startDateControl: <EuiDatePicker />,
+    endDateControl: <EuiDatePicker />,
+    fullWidth: true,
+  },
+  render: (args) => <StatefulPlayground {...args} />,
+};
+
+export const HighContrast: Story = {
+  ...RestrictedSelection,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+};
+
+/**
+ * Helpers
+ */
+
+const StatefulPlayground = ({
+  startDateControl,
+  endDateControl,
+  ...rest
+}: EuiDatePickerRangeProps) => {
+  const [selectedStartDate, setSelectedStartDate] = useState<moment.Moment>(
+    startDateControl?.props.selected ?? moment('01/01/1970')
+  );
+  const [selectedEndDate, setSelectedEndDate] = useState<moment.Moment>(
+    endDateControl?.props.selected ?? moment('01/07/1970')
+  );
+
+  const startControl =
+    startDateControl &&
+    React.cloneElement(startDateControl, {
+      selected: selectedStartDate,
+      onChange: setSelectedStartDate,
+      startDate: selectedStartDate,
+      endDate: selectedEndDate,
+    });
+  const endControl =
+    endDateControl &&
+    React.cloneElement(endDateControl, {
+      selected: selectedEndDate,
+      onChange: setSelectedEndDate,
+      startDate: selectedStartDate,
+      endDate: selectedEndDate,
+    });
+
+  return (
+    <EuiDatePickerRange
+      startDateControl={startControl}
+      endDateControl={endControl}
+      {...rest}
+    />
+  );
+};
+
 export const Basic: Story = {
   args: { compressed: false, fullWidth: false, isInvalid: false },
   argTypes: {
@@ -220,66 +282,4 @@ export const LinkedRange: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-/**
- * VRT only stories
- */
-
-export const FullWidth: Story = {
-  tags: ['vrt-only'],
-  args: {
-    startDateControl: <EuiDatePicker />,
-    endDateControl: <EuiDatePicker />,
-    fullWidth: true,
-  },
-  render: (args) => <StatefulPlayground {...args} />,
-};
-
-export const HighContrast: Story = {
-  ...RestrictedSelection,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-};
-
-/**
- * Helpers
- */
-
-const StatefulPlayground = ({
-  startDateControl,
-  endDateControl,
-  ...rest
-}: EuiDatePickerRangeProps) => {
-  const [selectedStartDate, setSelectedStartDate] = useState<moment.Moment>(
-    startDateControl?.props.selected ?? moment('01/01/1970')
-  );
-  const [selectedEndDate, setSelectedEndDate] = useState<moment.Moment>(
-    endDateControl?.props.selected ?? moment('01/07/1970')
-  );
-
-  const startControl =
-    startDateControl &&
-    React.cloneElement(startDateControl, {
-      selected: selectedStartDate,
-      onChange: setSelectedStartDate,
-      startDate: selectedStartDate,
-      endDate: selectedEndDate,
-    });
-  const endControl =
-    endDateControl &&
-    React.cloneElement(endDateControl, {
-      selected: selectedEndDate,
-      onChange: setSelectedEndDate,
-      startDate: selectedStartDate,
-      endDate: selectedEndDate,
-    });
-
-  return (
-    <EuiDatePickerRange
-      startDateControl={startControl}
-      endDateControl={endControl}
-      {...rest}
-    />
-  );
 };

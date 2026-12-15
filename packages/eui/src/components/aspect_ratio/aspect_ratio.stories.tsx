@@ -21,10 +21,6 @@ export default meta;
 type Story = StoryObj<EuiAspectRatioProps>;
 
 export const Playground: Story = {
-  argTypes: {
-    height: { control: 'number' },
-    width: { control: 'number' },
-  },
   args: {
     height: 9,
     width: 16,
@@ -41,6 +37,10 @@ export const Playground: Story = {
         Resize the demo window
       </div>
     ),
+  },
+  argTypes: {
+    height: { control: 'number' },
+    width: { control: 'number' },
   },
 };
 disableStorybookControls(Playground, ['children']);

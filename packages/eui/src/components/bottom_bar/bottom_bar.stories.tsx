@@ -6,13 +6,13 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { VRT_SELECTORS } from '../../../.storybook/vrt';
+import { EuiBottomBar, EuiBottomBarProps } from './bottom_bar';
+import React from 'react';
 import { EuiPanel } from '../panel';
 import { EuiText } from '../text';
-import { EuiBottomBar, EuiBottomBarProps } from './bottom_bar';
 
 const meta: Meta<EuiBottomBarProps> = {
   title: 'Layout/EuiBottomBar',

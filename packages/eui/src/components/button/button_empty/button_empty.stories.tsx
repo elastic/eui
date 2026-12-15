@@ -12,27 +12,27 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 import { disableStorybookControls } from '../../../../.storybook/utils';
 import { EXTENDED_BUTTON_COLORS } from '../../../global_styling';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
+import { EuiButtonEmpty, EuiButtonEmptyProps } from './button_empty';
 import { EuiPanel } from '../../panel';
 import { EuiTitle } from '../../title';
 import { EuiHorizontalRule } from '../../horizontal_rule';
 import { EuiButton } from '../button';
-import { EuiButtonEmpty, EuiButtonEmptyProps } from './button_empty';
 
 const meta: Meta<EuiButtonEmptyProps> = {
   title: 'Navigation/EuiButtonEmpty',
   component: EuiButtonEmpty,
   argTypes: {
+    flush: {
+      options: [undefined, 'left', 'right', 'both'],
+    },
+    iconType: { control: 'text' },
+    target: { control: 'text' },
     color: {
       control: 'select',
       options: ['text', 'primary', 'success', 'danger'],
     },
     isLoading: { control: 'boolean' },
     size: { control: 'select', options: ['xs', 's', 'm'] },
-    flush: {
-      options: [undefined, 'left', 'right', 'both'],
-    },
-    iconType: { control: 'text' },
-    target: { control: 'text' },
   },
   args: {
     // Component defaults
@@ -57,30 +57,6 @@ export const Playground: Story = {
   },
 };
 disableStorybookControls(Playground, ['buttonRef']);
-
-export const Flush: Story = {
-  render: () => (
-    <EuiFlexGroup gutterSize="s" responsive={false}>
-      <EuiFlexItem css={{ width: 240 }} grow={false}>
-        <EuiPanel color="plain" hasBorder>
-          <EuiTitle size="xs">
-            <h4>Title of panel</h4>
-          </EuiTitle>
-          <EuiHorizontalRule />
-          <EuiButtonEmpty flush="left">Flush left</EuiButtonEmpty>
-        </EuiPanel>
-      </EuiFlexItem>
-      <EuiFlexItem css={{ width: 240 }} grow={false}>
-        <EuiPanel css={{ textAlign: 'right' }} color="plain" hasBorder>
-          <EuiButton size="s">Button</EuiButton>
-          <EuiHorizontalRule />
-          <EuiButtonEmpty flush="right">Flush right</EuiButtonEmpty>
-        </EuiPanel>
-      </EuiFlexItem>
-    </EuiFlexGroup>
-  ),
-  parameters: { vrt: { skip: true } },
-};
 
 /* VRT only */
 
@@ -140,4 +116,28 @@ const renderButtons = (button: React.JSX.Element) => {
       </EuiFlexItem>
     </>
   );
+};
+
+export const Flush: Story = {
+  render: () => (
+    <EuiFlexGroup gutterSize="s" responsive={false}>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel color="plain" hasBorder>
+          <EuiTitle size="xs">
+            <h4>Title of panel</h4>
+          </EuiTitle>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="left">Flush left</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+      <EuiFlexItem css={{ width: 240 }} grow={false}>
+        <EuiPanel css={{ textAlign: 'right' }} color="plain" hasBorder>
+          <EuiButton size="s">Button</EuiButton>
+          <EuiHorizontalRule />
+          <EuiButtonEmpty flush="right">Flush right</EuiButtonEmpty>
+        </EuiPanel>
+      </EuiFlexItem>
+    </EuiFlexGroup>
+  ),
+  parameters: { vrt: { skip: true } },
 };

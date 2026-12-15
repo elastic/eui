@@ -10,19 +10,15 @@ import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
+import { EuiSkeletonText, EuiSkeletonTextProps } from './skeleton_text';
 import { EuiPanel } from '../panel';
 import { EuiSpacer } from '../spacer';
 import { EuiSwitch } from '../form';
 import { EuiText } from '../text';
-import { EuiSkeletonText, EuiSkeletonTextProps } from './skeleton_text';
 
 const meta: Meta<EuiSkeletonTextProps> = {
   title: 'Display/EuiSkeletonLoading/EuiSkeletonText',
   component: EuiSkeletonText,
-  argTypes: {
-    lines: { control: 'number' },
-    size: { control: 'select', options: ['xs', 's', 'm'] },
-  },
   args: {
     isLoading: true,
     lines: 3,
@@ -32,6 +28,10 @@ const meta: Meta<EuiSkeletonTextProps> = {
     announceLoadedStatus: true,
     ariaLiveProps: {},
     ariaWrapperProps: {},
+  },
+  argTypes: {
+    lines: { control: 'number' },
+    size: { control: 'select', options: ['xs', 's', 'm'] },
   },
 };
 hideStorybookControls(meta, ['aria-label']);

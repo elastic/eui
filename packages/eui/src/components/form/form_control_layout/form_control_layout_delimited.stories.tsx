@@ -133,6 +133,93 @@ export const Playground: Story = {
   },
 };
 
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
+  render: function Render() {
+    const isDesktop = useIsWithinMinBreakpoint('xl');
+    return (
+      <EuiForm
+        fullWidth={isDesktop}
+        css={{ display: 'flex', flexDirection: 'column', gap: 10 }}
+      >
+        <EuiFormControlLayoutDelimited
+          startControl={
+            <EuiFieldNumber controlOnly placeholder="0" autoFocus />
+          }
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          compressed
+          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          append="px"
+          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          icon="vectorSquare"
+          startControl={<EuiFieldNumber placeholder="0" controlOnly />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          clear={{ onClick: () => {} }}
+          isLoading
+          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          prepend="Add"
+          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
+          delimiter="+"
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          prepend="Merge"
+          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
+          delimiter={<EuiIcon type="merge" aria-label="to" />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
+        />
+        <EuiFormControlLayoutDelimited
+          readOnly
+          prepend="Read only"
+          startControl={<EuiFieldNumber controlOnly placeholder="0" readOnly />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" readOnly />}
+        />
+        <EuiFormControlLayoutDelimited
+          isDisabled
+          prepend="Disabled"
+          startControl={<EuiFieldNumber controlOnly placeholder="0" disabled />}
+          endControl={<EuiFieldNumber controlOnly placeholder="100" disabled />}
+        />
+        <EuiFormControlLayoutDelimited
+          isInvalid
+          prepend="Invalid"
+          startControl={
+            <EuiFieldNumber isInvalid controlOnly placeholder="0" />
+          }
+          endControl={
+            <EuiFieldNumber isInvalid controlOnly placeholder="100" />
+          }
+        />
+      </EuiForm>
+    );
+  },
+};
+
+export const HighContrast: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+};
+
+export const HighContrastDarkMode: Story = {
+  ...KitchenSink,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true, colorMode: 'dark' },
+};
+
 export const Basic: Story = {
   args: { compressed: false, delimiter: 'to', isInvalid: false },
   argTypes: {
@@ -237,91 +324,4 @@ export const States: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const KitchenSink: Story = {
-  tags: ['vrt-only'],
-  render: function Render() {
-    const isDesktop = useIsWithinMinBreakpoint('xl');
-    return (
-      <EuiForm
-        fullWidth={isDesktop}
-        css={{ display: 'flex', flexDirection: 'column', gap: 10 }}
-      >
-        <EuiFormControlLayoutDelimited
-          startControl={
-            <EuiFieldNumber controlOnly placeholder="0" autoFocus />
-          }
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          compressed
-          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          append="px"
-          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          icon="vectorSquare"
-          startControl={<EuiFieldNumber placeholder="0" controlOnly />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          clear={{ onClick: () => {} }}
-          isLoading
-          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          prepend="Add"
-          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          delimiter="+"
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          prepend="Merge"
-          startControl={<EuiFieldNumber controlOnly placeholder="0" />}
-          delimiter={<EuiIcon type="merge" />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" />}
-        />
-        <EuiFormControlLayoutDelimited
-          readOnly
-          prepend="Read only"
-          startControl={<EuiFieldNumber controlOnly placeholder="0" readOnly />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" readOnly />}
-        />
-        <EuiFormControlLayoutDelimited
-          isDisabled
-          prepend="Disabled"
-          startControl={<EuiFieldNumber controlOnly placeholder="0" disabled />}
-          endControl={<EuiFieldNumber controlOnly placeholder="100" disabled />}
-        />
-        <EuiFormControlLayoutDelimited
-          isInvalid
-          prepend="Invalid"
-          startControl={
-            <EuiFieldNumber isInvalid controlOnly placeholder="0" />
-          }
-          endControl={
-            <EuiFieldNumber isInvalid controlOnly placeholder="100" />
-          }
-        />
-      </EuiForm>
-    );
-  },
-};
-
-export const HighContrast: Story = {
-  ...KitchenSink,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-};
-
-export const HighContrastDarkMode: Story = {
-  ...KitchenSink,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true, colorMode: 'dark' },
 };

@@ -10,12 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiFacetButton } from './facet_button';
-import {
-  EuiFacetGroup,
-  EuiFacetGroupProps,
-  GUTTER_SIZES,
-  LAYOUTS,
-} from './facet_group';
+import { EuiFacetGroup, EuiFacetGroupProps, GUTTER_SIZES, LAYOUTS } from './facet_group';
 
 const meta: Meta<EuiFacetGroupProps> = {
   title: 'Navigation/EuiFacetGroup',

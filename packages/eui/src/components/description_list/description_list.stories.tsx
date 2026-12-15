@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -17,12 +16,9 @@ const listItems = Array.from({ length: 3 }, () => ({
   description: faker.lorem.sentences(2),
 }));
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
-import {
-  CHILD_TYPES,
-  EuiDescriptionListProps,
-  TEXT_STYLES,
-} from './description_list_types';
+import { EuiDescriptionListProps, CHILD_TYPES, TEXT_STYLES } from './description_list_types';
 import { EuiDescriptionList } from './description_list';
+import React from 'react';
 
 const meta: Meta<EuiDescriptionListProps> = {
   title: 'Display/EuiDescriptionList',

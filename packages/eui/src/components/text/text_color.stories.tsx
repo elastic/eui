@@ -13,7 +13,7 @@ import { faker } from '@faker-js/faker';
 faker.seed(42);
 
 import { hideStorybookControls } from '../../../.storybook/utils';
-import { COLORS, EuiTextColor, EuiTextColorProps } from './text_color';
+import { EuiTextColor, EuiTextColorProps, COLORS } from './text_color';
 
 const meta: Meta<EuiTextColorProps> = {
   title: 'Display/EuiText/EuiTextColor',

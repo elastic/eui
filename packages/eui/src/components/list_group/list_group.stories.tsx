@@ -11,7 +11,7 @@ import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiListGroup, EuiListGroupProps } from './list_group';
-import { COLORS, EuiListGroupItem } from './list_group_item';
+import { EuiListGroupItem, COLORS } from './list_group_item';
 
 const meta: Meta<EuiListGroupProps> = {
   title: 'Display/EuiListGroup/EuiListGroup',

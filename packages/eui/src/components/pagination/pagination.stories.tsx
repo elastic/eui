@@ -10,11 +10,11 @@ import React, { FunctionComponent, useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { enableFunctionToggleControls } from '../../../.storybook/utils';
+import { EuiPagination, EuiPaginationProps } from './pagination';
 import { EuiButtonEmpty } from '../button';
 import { EuiContextMenuItem, EuiContextMenuPanel } from '../context_menu';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
 import { EuiPopover } from '../popover';
-import { EuiPagination, EuiPaginationProps } from './pagination';
 
 const meta: Meta<EuiPaginationProps> = {
   title: 'Navigation/EuiPagination/EuiPagination',
@@ -37,6 +37,29 @@ export const Playground: Story = {
     pageCount: 10,
   },
   render: (args) => <StatefulPagination {...args} />,
+};
+
+const StatefulPagination: FunctionComponent<EuiPaginationProps> = ({
+  activePage: _activePage,
+  onPageClick,
+  ...args
+}) => {
+  const [activePage, setActivePage] = useState(_activePage);
+
+  useEffect(() => {
+    setActivePage(_activePage);
+  }, [_activePage]);
+
+  return (
+    <EuiPagination
+      {...args}
+      activePage={activePage}
+      onPageClick={(page) => {
+        setActivePage(page);
+        onPageClick?.(page);
+      }}
+    />
+  );
 };
 
 export const Basic: Story = {
@@ -122,27 +145,4 @@ export const RowsPerPage: Story = {
     );
   },
   parameters: { vrt: { skip: true } },
-};
-
-const StatefulPagination: FunctionComponent<EuiPaginationProps> = ({
-  activePage: _activePage,
-  onPageClick,
-  ...args
-}) => {
-  const [activePage, setActivePage] = useState(_activePage);
-
-  useEffect(() => {
-    setActivePage(_activePage);
-  }, [_activePage]);
-
-  return (
-    <EuiPagination
-      {...args}
-      activePage={activePage}
-      onPageClick={(page) => {
-        setActivePage(page);
-        onPageClick?.(page);
-      }}
-    />
-  );
 };

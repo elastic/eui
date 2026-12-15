@@ -9,14 +9,14 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { EuiEmptyPrompt } from '../empty_prompt';
 import { EuiFlexGroup } from '../flex';
 import { EuiSkeletonText } from '../skeleton';
 import { EuiPageSidebar } from './page_sidebar';
 import { EuiPageBody } from './page_body';
-import { EuiPageHeader } from './page_header';
 import { EuiPageSection } from './page_section';
 import { EuiPage, EuiPageProps } from './page';
+import { EuiEmptyPrompt } from '../empty_prompt';
+import { EuiPageHeader } from './page_header';
 
 const meta: Meta<EuiPageProps> = {
   title: 'Layout/EuiPage/EuiPage',
@@ -49,6 +49,42 @@ export const Playground: Story = {
     </EuiFlexGroup>
   ),
 };
+
+export const RestrictWidth: Story = {
+  parameters: { controls: { include: ['restrictWidth'] } },
+  args: {
+    restrictWidth: '80vw',
+  },
+  render: ({ ...args }) => <EuiPage {...args}>{_pageContent}</EuiPage>,
+};
+
+// Shared page children
+const _pageContent = (
+  <>
+    <EuiPageSidebar paddingSize="l">
+      <EuiSkeletonText
+        lines={10}
+        size="m"
+        isLoading={true}
+        contentAriaLabel="Page sidebar mock text"
+      />
+    </EuiPageSidebar>
+    <EuiPageBody paddingSize="none" panelled={true}>
+      <EuiPageSection
+        contentProps={{
+          css: { inlineSize: '100vw', maxInlineSize: '100%' },
+        }}
+      >
+        <EuiSkeletonText
+          lines={10}
+          size="m"
+          isLoading={true}
+          contentAriaLabel="Page body mock text"
+        />
+      </EuiPageSection>
+    </EuiPageBody>
+  </>
+);
 
 export const Basic: Story = {
   args: {
@@ -106,39 +142,3 @@ export const Configuration: Story = {
   },
   parameters: { vrt: { skip: true } },
 };
-
-export const RestrictWidth: Story = {
-  parameters: { controls: { include: ['restrictWidth'] } },
-  args: {
-    restrictWidth: '80vw',
-  },
-  render: ({ ...args }) => <EuiPage {...args}>{_pageContent}</EuiPage>,
-};
-
-// Shared page children
-const _pageContent = (
-  <>
-    <EuiPageSidebar paddingSize="l">
-      <EuiSkeletonText
-        lines={10}
-        size="m"
-        isLoading={true}
-        contentAriaLabel="Page sidebar mock text"
-      />
-    </EuiPageSidebar>
-    <EuiPageBody paddingSize="none" panelled={true}>
-      <EuiPageSection
-        contentProps={{
-          css: { inlineSize: '100vw', maxInlineSize: '100%' },
-        }}
-      >
-        <EuiSkeletonText
-          lines={10}
-          size="m"
-          isLoading={true}
-          contentAriaLabel="Page body mock text"
-        />
-      </EuiPageSection>
-    </EuiPageBody>
-  </>
-);

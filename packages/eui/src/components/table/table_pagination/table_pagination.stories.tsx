@@ -6,7 +6,6 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import {
@@ -18,6 +17,7 @@ import {
   EuiTablePaginationProps,
 } from './table_pagination';
 import { euiTablePaginationDefaults } from './table_pagination_defaults';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiTablePaginationProps> = {
   title: 'Tabular Content/EuiTable/EuiTablePagination',

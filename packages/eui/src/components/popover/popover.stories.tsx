@@ -17,16 +17,16 @@ import {
 import { within } from '../../../.storybook/test';
 import { playDecorator } from '../../../.storybook/vrt';
 import { EuiButton } from '../button';
-import { EuiFieldText } from '../form';
 import { EuiFlexGroup } from '../flex';
 import { EuiText } from '../text';
-import { EuiConfirmModal } from '../modal';
-import { EuiPanel } from '../panel';
-import { EuiSpacer } from '../spacer';
 
 import { EuiPopoverTitle } from './popover_title';
 import { EuiPopoverFooter } from './popover_footer';
 import { EuiPopover, EuiPopoverProps } from './popover';
+import { EuiFieldText } from '../form';
+import { EuiConfirmModal } from '../modal';
+import { EuiPanel } from '../panel';
+import { EuiSpacer } from '../spacer';
 
 const meta: Meta<EuiPopoverProps> = {
   title: 'Layout/EuiPopover/EuiPopover',

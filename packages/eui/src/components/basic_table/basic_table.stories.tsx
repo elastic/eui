@@ -16,9 +16,6 @@ import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { useEuiTheme } from '../../services';
 import { EuiLink } from '../link';
 import { EuiHealth } from '../health';
-import { EuiButtonIcon } from '../button';
-import { EuiToolTip } from '../tool_tip';
-import { EuiText } from '../text';
 
 import type {
   CriteriaWithPagination,
@@ -28,6 +25,9 @@ import { EuiBasicTable, EuiBasicTableProps } from './basic_table';
 import { EuiIcon } from '../icon';
 import { Pagination } from './pagination_bar';
 import { useEuiBasicTablePanelProps } from './use_panel_props';
+import { EuiButtonIcon } from '../button';
+import { EuiToolTip } from '../tool_tip';
+import { EuiText } from '../text';
 
 // Set static seed so that the generated faker data is consistent between page loads
 faker.seed(8_02_2010);
@@ -256,6 +256,440 @@ export const Playground: Story = {
       action('onChange')(criteria),
   },
   render: (args: EuiBasicTableProps<User>) => <StatefulPlayground {...args} />,
+};
+
+export const MarkedRow: Story = {
+  ...Playground,
+  parameters: {
+    codeSnippet: {
+      snippet: `
+      <EuiBasicTable rowProps={(user: User) => ({
+        className: user.online ? 'euiTableRow--marked' : '',
+      })}  />`,
+    },
+    controls: {
+      include: [
+        'rowProps',
+        'columns',
+        'items',
+        'hasBackground',
+        'scrollableInline',
+      ],
+    },
+  },
+  args: {
+    ...Playground.args,
+    rowProps: (user: User) => ({
+      className: user.online ? 'euiTableRow--marked' : '',
+      onClick: () => {},
+    }),
+  },
+  render: (args: EuiBasicTableProps<User>) => <StatefulPlayground {...args} />,
+};
+
+export const ExpandedRow: Story = {
+  parameters: {
+    controls: {
+      include: [
+        'columns',
+        'items',
+        'itemIdToExpandedRowMap',
+        'hasBackground',
+        'scrollableInline',
+      ],
+    },
+  },
+  args: {
+    tableCaption: 'EuiBasicTable playground',
+    items: users,
+    itemId: 'id',
+    rowHeader: 'firstName',
+    columns,
+    itemIdToExpandedRowMap: {
+      1: (
+        <div>
+          <strong>Expanded row 1</strong>
+          <p>lorem ipsum dolor sit</p>
+        </div>
+      ),
+    },
+  },
+};
+
+type NestedTableProps = {
+  hasLeadingIcon?: boolean;
+  hasBackground?: boolean;
+};
+
+const NestedTable = ({
+  hasLeadingIcon = false,
+  hasBackground = true,
+}: NestedTableProps) => {
+  const { euiTheme } = useEuiTheme();
+
+  const _items = users.slice(0, 3);
+  const _columns = hasLeadingIcon
+    ? [
+        {
+          name: '',
+          render: () => <EuiIcon type="warning" aria-hidden={true} />,
+          width: euiTheme.size.xl,
+        },
+        ...columns,
+      ]
+    : columns;
+
+  return (
+    <EuiBasicTable
+      tableCaption="EuiBasicTable playground"
+      items={_items}
+      itemId="id"
+      rowHeader="firstName"
+      columns={_columns}
+      hasBackground={hasBackground}
+    />
+  );
+};
+
+export const ExpandedNestedTable: Story = {
+  parameters: {
+    controls: {
+      include: [
+        'columns',
+        'items',
+        'itemIdToExpandedRowMap',
+        'hasBackground',
+        'scrollableInline',
+      ],
+    },
+  },
+  args: {
+    tableCaption: 'EuiBasicTable playground',
+    items: users,
+    itemId: 'id',
+    rowHeader: 'firstName',
+    columns,
+    itemIdToExpandedRowMap: {
+      1: <NestedTable />,
+      3: <NestedTable hasLeadingIcon />,
+    },
+    selection: {
+      selectable: (user) => user.online,
+      selectableMessage: (selectable) =>
+        !selectable ? 'User is currently offline' : '',
+      onSelectionChange: action('onSelectionChange'),
+    },
+  },
+  render: function Render({
+    itemIdToExpandedRowMap,
+    hasBackground,
+    ...rest
+  }: EuiBasicTableProps<User>) {
+    // story-only logic to inject hasBackground into nested tables
+    // do not use in consumer code, set hasBackground directly on the nested table instead
+    const _itemIdToExpandedRowMap = Object.fromEntries(
+      Object.entries(itemIdToExpandedRowMap || {}).map(([key, value]) => [
+        key,
+        React.isValidElement(value)
+          ? React.cloneElement(value, { hasBackground } as NestedTableProps)
+          : value,
+      ])
+    );
+
+    return (
+      <StatefulPlayground
+        // only passed to ensure same base size, casting to prevent showing the pagination controls
+        pagination={{ pageSize: 5 } as Pagination}
+        hasBackground={hasBackground}
+        itemIdToExpandedRowMap={_itemIdToExpandedRowMap}
+        {...rest}
+      />
+    );
+  },
+};
+
+export const EmptyTable: Story = {
+  args: {
+    ...Playground.args,
+    items: [],
+    noItemsMessage: 'No users found',
+  },
+};
+
+const columnsWithFooter: Array<EuiBasicTableColumn<User>> = [
+  {
+    ...columns[0],
+    footer: ({ items }: { items: User[] }) => (
+      <strong>{items.length} users</strong>
+    ),
+  },
+  {
+    ...columns[1],
+    footer: 'Last names',
+  },
+  {
+    ...columns[2],
+    footer: <em>Multiple locations</em>,
+  },
+  {
+    ...columns[3],
+    footer: ({ items }: { items: User[] }) => {
+      const onlineCount = items.filter((u) => u.online).length;
+      return (
+        <EuiHealth color={onlineCount > 0 ? 'success' : 'subdued'}>
+          {onlineCount} / {items.length} online
+        </EuiHealth>
+      );
+    },
+  },
+];
+
+export const WithFooter: Story = {
+  args: {
+    tableCaption: 'EuiBasicTable with footer',
+    items: users.slice(0, 5),
+    itemId: 'id',
+    rowHeader: 'firstName',
+    columns: columnsWithFooter,
+  },
+};
+
+export const DarkMode: Story = {
+  tags: ['vrt-only'],
+  globals: { colorMode: 'dark' },
+  args: {
+    ...ExpandedRow.args,
+    responsiveBreakpoint: true,
+  },
+};
+
+export const HighContrastMobile: Story = {
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+  args: {
+    ...ExpandedRow.args,
+    responsiveBreakpoint: true,
+  },
+};
+
+export const LargeExpandedRow: Story = {
+  tags: ['vrt-only'],
+  args: {
+    tableCaption: 'EuiBasicTable playground',
+    items: users,
+    itemId: 'id',
+    rowHeader: 'firstName',
+    columns,
+    css: css`
+      margin-block-start: -300px;
+    `,
+    itemIdToExpandedRowMap: {
+      1: (
+        <div
+          css={css`
+            block-size: 100vh;
+          `}
+        >
+          <strong>Expanded row 1</strong>
+          <p>lorem ipsum dolor sit</p>
+        </div>
+      ),
+    },
+  },
+};
+
+export const ExpandedNestedTableWithoutBackground: Story = {
+  tags: ['vrt-only'],
+  args: {
+    ...ExpandedNestedTable.args,
+    hasBackground: false,
+    itemIdToExpandedRowMap: {
+      1: <NestedTable hasBackground={false} />,
+      3: <NestedTable hasBackground={false} hasLeadingIcon />,
+    },
+  },
+};
+
+const StatefulPlayground = ({
+  items,
+  pagination,
+  sorting,
+  tableCaption,
+  ...rest
+}: EuiBasicTableProps<User>) => {
+  const [_items, setItems] = useState<User[]>([]);
+
+  const updateItems = useCallback(() => {
+    let sortedItems = [...items];
+
+    if (sorting?.sort) {
+      const { field, direction } = sorting?.sort;
+      const directionIndex = direction === 'desc' ? -1 : 1;
+
+      sortedItems = sortedItems.sort((a, b) =>
+        a[field]! > b[field]! ? directionIndex : -directionIndex
+      );
+    }
+
+    setItems(() => {
+      return [...sortedItems].splice(
+        0,
+        pagination?.pageSize ?? initialPageSize
+      );
+    });
+  }, [items, pagination, sorting]);
+
+  useEffect(() => {
+    updateItems();
+  }, [items, pagination, sorting, updateItems]);
+
+  return (
+    <EuiBasicTable
+      items={_items}
+      pagination={pagination!}
+      sorting={sorting}
+      tableCaption={tableCaption}
+      {...rest}
+    />
+  );
+};
+
+const scrollableColumns: Array<EuiBasicTableColumn<User>> = [
+  {
+    field: 'firstName',
+    name: 'First Name',
+    sortable: true,
+    truncateText: true,
+    mobileOptions: {
+      render: (user: User) => (
+        <span>
+          {user.firstName} {user.lastName}
+        </span>
+      ),
+      header: false,
+      truncateText: false,
+      enlarge: true,
+      width: '100%',
+    },
+    width: '300px',
+  },
+  {
+    field: 'lastName',
+    name: 'Last Name',
+    truncateText: true,
+    sortable: true,
+    mobileOptions: {
+      show: false,
+    },
+    width: '300px',
+  },
+  {
+    field: 'location',
+    name: 'Location',
+    nameTooltip: {
+      content: 'The city and country in which this person resides',
+    },
+    truncateText: true,
+    textOnly: true,
+    render: (location: User['location']) => {
+      return `${location.city}, ${location.country}`;
+    },
+    width: '400px',
+  },
+  {
+    field: 'online',
+    name: 'Online',
+    dataType: 'boolean',
+    nameTooltip: {
+      content: 'Current online status',
+    },
+    render: (online: User['online']) => {
+      const color = online ? 'success' : 'danger';
+      const label = online ? 'Online' : 'Offline';
+      return <EuiHealth color={color}>{label}</EuiHealth>;
+    },
+    sortable: true,
+    mobileOptions: {
+      show: false,
+    },
+  },
+  {
+    name: 'Actions',
+    sticky: true,
+    actions: [
+      {
+        name: 'User profile',
+        description: ({ firstName, lastName }) =>
+          `Visit ${firstName} ${lastName}'s profile`,
+        icon: 'link',
+        color: 'primary',
+        type: 'icon',
+        href: ({ id }) => `${window.location.href}?id=${id}`,
+        target: '_self',
+        'data-test-subj': 'action-outboundlink',
+      },
+      {
+        name: (user: User) => (user.id ? 'Delete' : 'Remove'),
+        description: ({ firstName, lastName }) =>
+          `Delete ${firstName} ${lastName}`,
+        icon: 'trash',
+        color: 'danger',
+        type: 'icon',
+        onClick: () => {},
+        'data-test-subj': ({ id }) => `action-delete-${id}`,
+      },
+      {
+        name: 'Edit',
+        description: 'Edit this user',
+        icon: 'pencil',
+        type: 'icon',
+        onClick: () => {},
+        'data-test-subj': 'action-edit',
+      },
+    ],
+  },
+];
+
+export const Scrollable: Story = {
+  args: {
+    ...Playground.args,
+    scrollableInline: true,
+    stickyScrollbar: true,
+    stickyHeader: true,
+    responsiveBreakpoint: false,
+    tableLayout: 'auto',
+    columns: scrollableColumns,
+  },
+};
+
+export const Panelled: Story = {
+  args: {
+    ...Playground.args,
+    panelled: true,
+  },
+};
+
+export const PanelledScrollableWithToolbar: Story = {
+  tags: ['vrt-only'],
+  args: {
+    ...Scrollable.args,
+    panelled: true,
+  },
+  render: function Render(args: EuiBasicTableProps<User>) {
+    const panelProps = useEuiBasicTablePanelProps();
+    return (
+      <>
+        <div {...panelProps} style={{ padding: '12px 8px' }}>
+          Toolbar
+        </div>
+        <EuiBasicTable
+          tableCaption="Panelled scrollable table"
+          {...args}
+          panelled
+        />
+      </>
+    );
+  },
 };
 
 export const Basic: Story = {
@@ -520,436 +954,4 @@ export const RowActions: Story = {
     />
   ),
   parameters: { vrt: { skip: true } },
-};
-
-export const MarkedRow: Story = {
-  ...Playground,
-  parameters: {
-    codeSnippet: {
-      snippet: `
-      <EuiBasicTable rowProps={(user: User) => ({
-        className: user.online ? 'euiTableRow--marked' : '',
-      })}  />`,
-    },
-    controls: {
-      include: [
-        'rowProps',
-        'columns',
-        'items',
-        'hasBackground',
-        'scrollableInline',
-      ],
-    },
-  },
-  args: {
-    ...Playground.args,
-    rowProps: (user: User) => ({
-      className: user.online ? 'euiTableRow--marked' : '',
-      onClick: () => {},
-    }),
-  },
-  render: (args: EuiBasicTableProps<User>) => <StatefulPlayground {...args} />,
-};
-
-export const ExpandedRow: Story = {
-  parameters: {
-    controls: {
-      include: [
-        'columns',
-        'items',
-        'itemIdToExpandedRowMap',
-        'hasBackground',
-        'scrollableInline',
-      ],
-    },
-  },
-  args: {
-    tableCaption: 'EuiBasicTable playground',
-    items: users,
-    itemId: 'id',
-    rowHeader: 'firstName',
-    columns,
-    itemIdToExpandedRowMap: {
-      1: (
-        <div>
-          <strong>Expanded row 1</strong>
-          <p>lorem ipsum dolor sit</p>
-        </div>
-      ),
-    },
-  },
-};
-
-type NestedTableProps = {
-  hasLeadingIcon?: boolean;
-  hasBackground?: boolean;
-};
-
-const NestedTable = ({
-  hasLeadingIcon = false,
-  hasBackground = true,
-}: NestedTableProps) => {
-  const { euiTheme } = useEuiTheme();
-
-  const _items = users.slice(0, 3);
-  const _columns = hasLeadingIcon
-    ? [
-        {
-          name: '',
-          render: () => <EuiIcon type="warning" />,
-          width: euiTheme.size.xl,
-        },
-        ...columns,
-      ]
-    : columns;
-
-  return (
-    <EuiBasicTable
-      tableCaption="EuiBasicTable playground"
-      items={_items}
-      itemId="id"
-      rowHeader="firstName"
-      columns={_columns}
-      hasBackground={hasBackground}
-    />
-  );
-};
-
-export const ExpandedNestedTable: Story = {
-  parameters: {
-    controls: {
-      include: [
-        'columns',
-        'items',
-        'itemIdToExpandedRowMap',
-        'hasBackground',
-        'scrollableInline',
-      ],
-    },
-  },
-  args: {
-    tableCaption: 'EuiBasicTable playground',
-    items: users,
-    itemId: 'id',
-    rowHeader: 'firstName',
-    columns,
-    itemIdToExpandedRowMap: {
-      1: <NestedTable />,
-      3: <NestedTable hasLeadingIcon />,
-    },
-    selection: {
-      selectable: (user) => user.online,
-      selectableMessage: (selectable) =>
-        !selectable ? 'User is currently offline' : '',
-      onSelectionChange: action('onSelectionChange'),
-    },
-  },
-  render: function Render({
-    itemIdToExpandedRowMap,
-    hasBackground,
-    ...rest
-  }: EuiBasicTableProps<User>) {
-    // story-only logic to inject hasBackground into nested tables
-    // do not use in consumer code, set hasBackground directly on the nested table instead
-    const _itemIdToExpandedRowMap = Object.fromEntries(
-      Object.entries(itemIdToExpandedRowMap || {}).map(([key, value]) => [
-        key,
-        React.isValidElement(value)
-          ? React.cloneElement(value, { hasBackground } as NestedTableProps)
-          : value,
-      ])
-    );
-
-    return (
-      <StatefulPlayground
-        // only passed to ensure same base size, casting to prevent showing the pagination controls
-        pagination={{ pageSize: 5 } as Pagination}
-        hasBackground={hasBackground}
-        itemIdToExpandedRowMap={_itemIdToExpandedRowMap}
-        {...rest}
-      />
-    );
-  },
-};
-
-export const EmptyTable: Story = {
-  args: {
-    ...Playground.args,
-    items: [],
-    noItemsMessage: 'No users found',
-  },
-};
-
-const columnsWithFooter: Array<EuiBasicTableColumn<User>> = [
-  {
-    ...columns[0],
-    footer: ({ items }: { items: User[] }) => (
-      <strong>{items.length} users</strong>
-    ),
-  },
-  {
-    ...columns[1],
-    footer: 'Last names',
-  },
-  {
-    ...columns[2],
-    footer: <em>Multiple locations</em>,
-  },
-  {
-    ...columns[3],
-    footer: ({ items }: { items: User[] }) => {
-      const onlineCount = items.filter((u) => u.online).length;
-      return (
-        <EuiHealth color={onlineCount > 0 ? 'success' : 'subdued'}>
-          {onlineCount} / {items.length} online
-        </EuiHealth>
-      );
-    },
-  },
-];
-
-export const WithFooter: Story = {
-  args: {
-    tableCaption: 'EuiBasicTable with footer',
-    items: users.slice(0, 5),
-    itemId: 'id',
-    rowHeader: 'firstName',
-    columns: columnsWithFooter,
-  },
-};
-
-export const DarkMode: Story = {
-  tags: ['vrt-only'],
-  globals: { colorMode: 'dark' },
-  args: {
-    ...ExpandedRow.args,
-    responsiveBreakpoint: true,
-  },
-};
-
-export const HighContrastMobile: Story = {
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
-  args: {
-    ...ExpandedRow.args,
-    responsiveBreakpoint: true,
-  },
-};
-
-export const LargeExpandedRow: Story = {
-  tags: ['vrt-only'],
-  args: {
-    tableCaption: 'EuiBasicTable playground',
-    items: users,
-    itemId: 'id',
-    rowHeader: 'firstName',
-    columns,
-    css: css`
-      margin-block-start: -300px;
-    `,
-    itemIdToExpandedRowMap: {
-      1: (
-        <div
-          css={css`
-            block-size: 100vh;
-          `}
-        >
-          <strong>Expanded row 1</strong>
-          <p>lorem ipsum dolor sit</p>
-        </div>
-      ),
-    },
-  },
-};
-
-export const ExpandedNestedTableWithoutBackground: Story = {
-  tags: ['vrt-only'],
-  args: {
-    ...ExpandedNestedTable.args,
-    hasBackground: false,
-    itemIdToExpandedRowMap: {
-      1: <NestedTable hasBackground={false} />,
-      3: <NestedTable hasBackground={false} hasLeadingIcon />,
-    },
-  },
-};
-
-const StatefulPlayground = ({
-  items,
-  pagination,
-  sorting,
-  ...rest
-}: EuiBasicTableProps<User>) => {
-  const [_items, setItems] = useState<User[]>([]);
-
-  const updateItems = useCallback(() => {
-    let sortedItems = [...items];
-
-    if (sorting?.sort) {
-      const { field, direction } = sorting?.sort;
-      const directionIndex = direction === 'desc' ? -1 : 1;
-
-      sortedItems = sortedItems.sort((a, b) =>
-        a[field]! > b[field]! ? directionIndex : -directionIndex
-      );
-    }
-
-    setItems(() => {
-      return [...sortedItems].splice(
-        0,
-        pagination?.pageSize ?? initialPageSize
-      );
-    });
-  }, [items, pagination, sorting]);
-
-  useEffect(() => {
-    updateItems();
-  }, [items, pagination, sorting, updateItems]);
-
-  return (
-    <EuiBasicTable
-      items={_items}
-      pagination={pagination!}
-      sorting={sorting}
-      {...rest}
-    />
-  );
-};
-
-const scrollableColumns: Array<EuiBasicTableColumn<User>> = [
-  {
-    field: 'firstName',
-    name: 'First Name',
-    sortable: true,
-    truncateText: true,
-    mobileOptions: {
-      render: (user: User) => (
-        <span>
-          {user.firstName} {user.lastName}
-        </span>
-      ),
-      header: false,
-      truncateText: false,
-      enlarge: true,
-      width: '100%',
-    },
-    width: '300px',
-  },
-  {
-    field: 'lastName',
-    name: 'Last Name',
-    truncateText: true,
-    sortable: true,
-    mobileOptions: {
-      show: false,
-    },
-    width: '300px',
-  },
-  {
-    field: 'location',
-    name: 'Location',
-    nameTooltip: {
-      content: 'The city and country in which this person resides',
-    },
-    truncateText: true,
-    textOnly: true,
-    render: (location: User['location']) => {
-      return `${location.city}, ${location.country}`;
-    },
-    width: '400px',
-  },
-  {
-    field: 'online',
-    name: 'Online',
-    dataType: 'boolean',
-    nameTooltip: {
-      content: 'Current online status',
-    },
-    render: (online: User['online']) => {
-      const color = online ? 'success' : 'danger';
-      const label = online ? 'Online' : 'Offline';
-      return <EuiHealth color={color}>{label}</EuiHealth>;
-    },
-    sortable: true,
-    mobileOptions: {
-      show: false,
-    },
-  },
-  {
-    name: 'Actions',
-    sticky: true,
-    actions: [
-      {
-        name: 'User profile',
-        description: ({ firstName, lastName }) =>
-          `Visit ${firstName} ${lastName}'s profile`,
-        icon: 'link',
-        color: 'primary',
-        type: 'icon',
-        href: ({ id }) => `${window.location.href}?id=${id}`,
-        target: '_self',
-        'data-test-subj': 'action-outboundlink',
-      },
-      {
-        name: (user: User) => (user.id ? 'Delete' : 'Remove'),
-        description: ({ firstName, lastName }) =>
-          `Delete ${firstName} ${lastName}`,
-        icon: 'trash',
-        color: 'danger',
-        type: 'icon',
-        onClick: () => {},
-        'data-test-subj': ({ id }) => `action-delete-${id}`,
-      },
-      {
-        name: 'Edit',
-        description: 'Edit this user',
-        icon: 'pencil',
-        type: 'icon',
-        onClick: () => {},
-        'data-test-subj': 'action-edit',
-      },
-    ],
-  },
-];
-
-export const Scrollable: Story = {
-  args: {
-    ...Playground.args,
-    scrollableInline: true,
-    stickyScrollbar: true,
-    stickyHeader: true,
-    responsiveBreakpoint: false,
-    tableLayout: 'auto',
-    columns: scrollableColumns,
-  },
-};
-
-export const Panelled: Story = {
-  args: {
-    ...Playground.args,
-    panelled: true,
-  },
-};
-
-export const PanelledScrollableWithToolbar: Story = {
-  tags: ['vrt-only'],
-  args: {
-    ...Scrollable.args,
-    panelled: true,
-  },
-  render: function Render(args: EuiBasicTableProps<User>) {
-    const panelProps = useEuiBasicTablePanelProps();
-    return (
-      <>
-        <div {...panelProps} style={{ padding: '12px 8px' }}>
-          Toolbar
-        </div>
-        <EuiBasicTable
-          tableCaption="Panelled scrollable table"
-          {...args}
-          panelled
-        />
-      </>
-    );
-  },
 };

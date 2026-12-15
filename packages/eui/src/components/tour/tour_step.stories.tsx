@@ -14,10 +14,10 @@ import {
   enableFunctionToggleControls,
 } from '../../../.storybook/utils';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
-import { EuiButton, EuiButtonEmpty, EuiButtonIcon } from '../button';
+import { EuiButtonIcon, EuiButton, EuiButtonEmpty } from '../button';
+import { EuiTourStep, EuiTourStepProps } from './tour_step';
 import { EuiFieldText } from '../form/field_text';
 import { popoverAnchorPosition } from '../popover/popover';
-import { EuiTourStep, EuiTourStepProps } from './tour_step';
 import { useEuiTour } from './useEuiTour';
 
 const meta: Meta<EuiTourStepProps> = {

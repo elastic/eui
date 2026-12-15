@@ -6,10 +6,10 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { EuiInlineEditText, EuiInlineEditTextProps } from './inline_edit_text';
+import React, { useState } from 'react';
 
 const meta: Meta<EuiInlineEditTextProps> = {
   title: 'Forms/EuiInlineEditText',

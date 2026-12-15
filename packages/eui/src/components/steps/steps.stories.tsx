@@ -6,12 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiStepInterface } from './step';
 import { EuiSteps, EuiStepsProps } from './steps';
+import React from 'react';
 import { EuiSubSteps } from './sub_steps';
 import { EuiText } from '../text';
 
@@ -81,6 +81,25 @@ export const Playground: Story = {
   },
 };
 
+export const UnorderedSteps: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      include: ['steps', 'titleSize'],
+    },
+  },
+  args: {
+    steps,
+    titleSize: 'xxs',
+  },
+};
+
+export const HighContrast: Story = {
+  ...Playground,
+  tags: ['vrt-only'],
+  globals: { highContrastMode: true },
+};
+
 export const Basic: Story = {
   args: { firstStepNumber: 1, titleSize: 's' },
   argTypes: {
@@ -144,23 +163,4 @@ export const NestedSteps: Story = {
     return <EuiSteps steps={steps} />;
   },
   parameters: { vrt: { skip: true } },
-};
-
-export const UnorderedSteps: Story = {
-  tags: ['vrt-only'],
-  parameters: {
-    controls: {
-      include: ['steps', 'titleSize'],
-    },
-  },
-  args: {
-    steps,
-    titleSize: 'xxs',
-  },
-};
-
-export const HighContrast: Story = {
-  ...Playground,
-  tags: ['vrt-only'],
-  globals: { highContrastMode: true },
 };

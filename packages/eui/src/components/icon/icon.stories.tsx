@@ -9,14 +9,9 @@
 import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import {
-  EuiIcon,
-  EuiIconProps,
-  SIZES as ICON_SIZES,
-  TYPES as ICON_TYPES,
-} from './icon';
-import { COLORS } from './named_colors';
+import { EuiIcon, EuiIconProps, TYPES as ICON_TYPES, SIZES as ICON_SIZES } from './icon';
 import { EuiFlexGroup, EuiFlexItem } from '../flex';
+import { COLORS } from './named_colors';
 
 const meta: Meta<EuiIconProps> = {
   title: 'Display/EuiIcon',
@@ -36,21 +31,6 @@ type Story = StoryObj<EuiIconProps>;
 
 export const Playground: Story = {};
 
-export const Basic: Story = {
-  args: {
-    color: 'primary',
-    size: 'm',
-  },
-  argTypes: {
-    color: { control: 'select', options: COLORS },
-    size: { control: 'select', options: ICON_SIZES },
-  },
-  render: ({ color, size }: EuiIconProps) => (
-    <EuiIcon color={color} size={size} title="Grid" type="grid" />
-  ),
-  parameters: { vrt: { skip: true } },
-};
-
 export const AllIcons: Story = {
   tags: ['vrt-only'],
   parameters: {
@@ -65,4 +45,19 @@ export const AllIcons: Story = {
       ))}
     </EuiFlexGroup>
   ),
+};
+
+export const Basic: Story = {
+  args: {
+    color: 'primary',
+    size: 'm',
+  },
+  argTypes: {
+    color: { control: 'select', options: COLORS },
+    size: { control: 'select', options: ICON_SIZES },
+  },
+  render: ({ color, size }: EuiIconProps) => (
+    <EuiIcon color={color} size={size} title="Grid" type="grid" />
+  ),
+  parameters: { vrt: { skip: true } },
 };

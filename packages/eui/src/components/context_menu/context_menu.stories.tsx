@@ -16,12 +16,12 @@ import { logicalCSS, useEuiScrollBar } from '../../global_styling';
 import { EuiPopover } from '../popover';
 import { EuiButton, EuiButtonEmpty } from '../button';
 import { EuiIcon } from '../icon';
-import { EuiPanel } from '../panel';
 import { EuiSpacer } from '../spacer';
-import { EuiText } from '../text';
 
 import { EuiContextMenu, EuiContextMenuProps } from './context_menu';
 import { EuiContextMenuPanelTitle } from './context_menu_panel_title';
+import { EuiPanel } from '../panel';
+import { EuiText } from '../text';
 import { EuiContextMenuPanel } from './context_menu_panel';
 import { EuiContextMenuItem } from './context_menu_item';
 
@@ -73,7 +73,9 @@ const panels: EuiContextMenuProps['panels'] = [
       },
       {
         name: 'Pass an icon as a component to customize it',
-        icon: <EuiIcon type="trash" size="m" color="danger" />,
+        icon: (
+          <EuiIcon type="trash" size="m" color="danger" aria-hidden={true} />
+        ),
         onClick: noop,
       },
       {

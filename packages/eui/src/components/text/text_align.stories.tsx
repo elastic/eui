@@ -13,7 +13,7 @@ import { faker } from '@faker-js/faker';
 faker.seed(42);
 
 import { hideStorybookControls } from '../../../.storybook/utils';
-import { ALIGNMENTS, EuiTextAlign, EuiTextAlignProps } from './text_align';
+import { EuiTextAlign, EuiTextAlignProps, ALIGNMENTS } from './text_align';
 
 const meta: Meta<EuiTextAlignProps> = {
   title: 'Display/EuiText/EuiTextAlign',
