@@ -70,6 +70,30 @@ test.describe('EuiSuperDatePickerObject', () => {
     expect(await datePicker.needsUpdating()).toBe(false);
   });
 
+  test('needsUpdating is true until the update button is pressed', async ({
+    page,
+  }) => {
+    await page.goto(PLAYGROUND_URL);
+    const datePicker = new EuiSuperDatePickerObject(page, TEST_SUBJ);
+
+    // revealing the dates opens the start popover, type a new start there
+    await datePicker.showDatesButton.click();
+    await page.getByTestId('superDatePickerAbsoluteTab').click();
+    const input = page.getByTestId('superDatePickerAbsoluteDateInput');
+    await input.clear();
+    await input.pressSequentially(START);
+    await input.press('Enter');
+    await page.keyboard.press('Escape');
+
+    expect(await datePicker.needsUpdating()).toBe(true);
+    await expect(datePicker.applyButton).toHaveText('Update');
+
+    await datePicker.refresh();
+
+    expect(await datePicker.needsUpdating()).toBe(false);
+    expect((await datePicker.getRange()).start).toBe(START);
+  });
+
   test('refresh presses the update button from a Locator scope', async ({
     page,
   }) => {
@@ -78,10 +102,19 @@ test.describe('EuiSuperDatePickerObject', () => {
       page.locator('#storybook-root'),
       TEST_SUBJ
     );
+    await datePicker.applyButton.evaluate((button) => {
+      button.addEventListener('click', () => {
+        document.body.dataset.refreshed = 'true';
+      });
+    });
 
     await expect(datePicker.applyButton).toHaveText('Refresh');
     await datePicker.refresh();
-    await expect(datePicker.applyButton).toHaveText('Refresh');
+
+    await expect(page.locator('body')).toHaveAttribute(
+      'data-refreshed',
+      'true'
+    );
     expect(await datePicker.getText()).toBe('Last 15 minutes');
   });
 });
