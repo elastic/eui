@@ -39,6 +39,12 @@ import { EuiAvatarGroupSurplus } from './avatar_group_surplus';
 /** One avatar plus the `+N` surplus indicator. */
 const MIN_SLOTS = 2;
 
+type AvatarGroupStyle = CSSProperties & Record<`--${string}`, string | number>;
+
+const getItemStyle = (index: number): AvatarGroupStyle => ({
+  '--euiAvatarGroup-index': index,
+});
+
 function flattenAvatarGroupChildren(children: ReactNode): ReactElement[] {
   const result: ReactElement[] = [];
   React.Children.forEach(children, (child) => {
@@ -184,7 +190,7 @@ export const EuiAvatarGroup = forwardRef(
       '--euiAvatarGroup-overlap': overlapAmount,
       '--euiAvatarGroup-count': itemCount,
       ...style,
-    } as CSSProperties;
+    } satisfies AvatarGroupStyle;
 
     const contextValue = useMemo(() => ({ size, type }), [size, type]);
 
@@ -218,11 +224,7 @@ export const EuiAvatarGroup = forwardRef(
                 key={avatar.key ?? index}
                 className="euiAvatarGroup__item"
                 css={styles.euiAvatarGroup__item}
-                style={
-                  {
-                    ['--euiAvatarGroup-index' as string]: index,
-                  } as CSSProperties
-                }
+                style={getItemStyle(index)}
               >
                 {avatar}
               </div>
@@ -231,11 +233,7 @@ export const EuiAvatarGroup = forwardRef(
               <div
                 className="euiAvatarGroup__item"
                 css={styles.euiAvatarGroup__item}
-                style={
-                  {
-                    ['--euiAvatarGroup-index' as string]: visibleAvatars.length,
-                  } as CSSProperties
-                }
+                style={getItemStyle(visibleAvatars.length)}
               >
                 <EuiAvatarGroupSurplus
                   count={surplusCount}
