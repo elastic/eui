@@ -14,38 +14,27 @@ import { requiredProps } from '../../../test/required_props';
 import { render, waitForEuiPopoverOpen } from '../../../test/rtl';
 
 import { EuiFlyout } from '../../flyout';
-import { EuiLink } from '../../link';
 import { EuiModal } from '../../modal';
 import { EuiPopover } from '../../popover';
-import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup } from './avatar_group';
 
-const avatars = (
-  <>
-    <EuiAvatar name="Raphael" />
-    <EuiAvatar name="Donatello" />
-    <EuiAvatar name="Leonardo" />
-    <EuiAvatar name="Michelangelo" />
-  </>
-);
+const avatars = [
+  { name: 'Raphael' },
+  { name: 'Donatello' },
+  { name: 'Leonardo' },
+  { name: 'Michelangelo' },
+];
 
-const overflowingAvatars = (
-  <>
-    {avatars}
-    <EuiAvatar name="April O'Neil" />
-  </>
-);
+const overflowingAvatars = [...avatars, { name: "April O'Neil" }];
 
 describe('EuiAvatarGroup', () => {
   shouldRenderCustomStyles(
-    <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+    <EuiAvatarGroup legend="People" avatars={avatars} />
   );
 
   test('is rendered', () => {
     const { container } = render(
-      <EuiAvatarGroup legend="People" {...requiredProps}>
-        {avatars}
-      </EuiAvatarGroup>
+      <EuiAvatarGroup legend="People" {...requiredProps} avatars={avatars} />
     );
 
     expect(container.firstChild).toMatchSnapshot();
@@ -53,7 +42,7 @@ describe('EuiAvatarGroup', () => {
 
   it('labels the group with `legend`', () => {
     const { getByRole } = render(
-      <EuiAvatarGroup legend="Assignees">{avatars}</EuiAvatarGroup>
+      <EuiAvatarGroup legend="Assignees" avatars={avatars} />
     );
 
     expect(getByRole('group')).toHaveAccessibleName('Assignees');
@@ -62,9 +51,11 @@ describe('EuiAvatarGroup', () => {
   describe('size', () => {
     it('is inherited by child avatars', () => {
       const { container } = render(
-        <EuiAvatarGroup legend="People" size="s">
-          <EuiAvatar name="Raphael" />
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          size="s"
+          avatars={[{ name: 'Raphael' }]}
+        />
       );
 
       expect(container.querySelector('.euiAvatar--s')).toBeTruthy();
@@ -77,9 +68,12 @@ describe('EuiAvatarGroup', () => {
       'uses the group size ($expectedSize) for an avatar with its own size and the surplus',
       ({ groupSize, expectedSize }) => {
         const { getByRole } = render(
-          <EuiAvatarGroup legend="People" size={groupSize} total={2}>
-            <EuiAvatar name="Raphael" size="l" />
-          </EuiAvatarGroup>
+          <EuiAvatarGroup
+            legend="People"
+            size={groupSize}
+            total={2}
+            avatars={[{ name: 'Raphael', size: 'l' }]}
+          />
         );
 
         expect(getByRole('img', { name: 'Raphael' })).toHaveClass(
@@ -95,9 +89,11 @@ describe('EuiAvatarGroup', () => {
   describe('type', () => {
     it('is inherited by child avatars', () => {
       const { container } = render(
-        <EuiAvatarGroup legend="Spaces" type="space">
-          <EuiAvatar name="Kibana" />
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="Spaces"
+          type="space"
+          avatars={[{ name: 'Kibana' }]}
+        />
       );
 
       expect(container.querySelector('.euiAvatar--space')).toBeTruthy();
@@ -107,7 +103,7 @@ describe('EuiAvatarGroup', () => {
   describe('overflow', () => {
     it('shows 3 avatars and a +N surplus when there are more than 4 avatars', () => {
       const { getAllByRole, getByTestSubject } = render(
-        <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" avatars={overflowingAvatars} />
       );
 
       // 3 visible avatars + surplus
@@ -119,7 +115,7 @@ describe('EuiAvatarGroup', () => {
 
     it('does not render a surplus when 4 or fewer avatars fit', () => {
       const { queryByTestSubject } = render(
-        <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" avatars={avatars} />
       );
 
       expect(
@@ -131,10 +127,10 @@ describe('EuiAvatarGroup', () => {
   describe('disableExpand', () => {
     it('enables expansion by default', () => {
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People">
-          <EuiAvatar name="Raphael" />
-          <EuiAvatar name="Donatello" />
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          avatars={[{ name: 'Raphael' }, { name: 'Donatello' }]}
+        />
       );
 
       expect(getByRole('group')).toHaveClass('euiAvatarGroup-isExpandable');
@@ -142,9 +138,11 @@ describe('EuiAvatarGroup', () => {
 
     it('keeps the stack collapsed when `disableExpand` is set', () => {
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People" disableExpand>
-          {overflowingAvatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          disableExpand
+          avatars={overflowingAvatars}
+        />
       );
 
       expect(getByRole('group')).not.toHaveClass('euiAvatarGroup-isExpandable');
@@ -155,7 +153,7 @@ describe('EuiAvatarGroup', () => {
     it('is a single Tab stop', async () => {
       const { getByRole } = render(
         <>
-          <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="People" avatars={overflowingAvatars} />
           <button>After</button>
         </>
       );
@@ -181,28 +179,24 @@ describe('EuiAvatarGroup', () => {
 
     it('is not focusable when `disableExpand` is set', () => {
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People" disableExpand>
-          {avatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" disableExpand avatars={avatars} />
       );
 
       expect(getByRole('group')).not.toHaveAttribute('tabindex');
     });
 
-    it('is not focusable when a child is already focusable', async () => {
+    it('is not focusable when an avatar is already tabbable', async () => {
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People">
-          <EuiLink href="#">
-            <EuiAvatar name="Raphael" />
-          </EuiLink>
-          <EuiAvatar name="Donatello" />
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          avatars={[{ name: 'Raphael', tabIndex: 0 }, { name: 'Donatello' }]}
+        />
       );
 
       expect(getByRole('group')).not.toHaveAttribute('tabindex');
 
       await act(() => userEvent.tab());
-      expect(getByRole('link')).toHaveFocus();
+      expect(getByRole('img', { name: 'Raphael' })).toHaveFocus();
     });
   });
 
@@ -216,7 +210,7 @@ describe('EuiAvatarGroup', () => {
     it('collapses the focused stack until focus leaves', async () => {
       const { getByRole } = render(
         <>
-          <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="People" avatars={overflowingAvatars} />
           <button>After</button>
         </>
       );
@@ -239,7 +233,7 @@ describe('EuiAvatarGroup', () => {
       const onClose = jest.fn();
       const { getByRole } = render(
         <EuiFlyout aria-label="Details" onClose={onClose}>
-          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="People" avatars={avatars} />
         </EuiFlyout>
       );
       const group = getByRole('group', { name: 'People' });
@@ -260,17 +254,16 @@ describe('EuiAvatarGroup', () => {
       const onClose = jest.fn();
       const { getByRole } = render(
         <EuiFlyout aria-label="Details" onClose={onClose}>
-          <EuiAvatarGroup legend="People">
-            <EuiLink href="#">
-              <EuiAvatar name="Raphael" />
-            </EuiLink>
-          </EuiAvatarGroup>
+          <EuiAvatarGroup
+            legend="People"
+            avatars={[{ name: 'Raphael', tabIndex: 0 }]}
+          />
         </EuiFlyout>
       );
-      const link = getByRole('link', { name: 'Raphael' });
+      const avatar = getByRole('img', { name: 'Raphael' });
 
-      act(() => link.focus());
-      expect(link).toHaveFocus();
+      act(() => avatar.focus());
+      expect(avatar).toHaveFocus();
       await act(() => userEvent.keyboard('{Escape}'));
 
       expect(onClose).toHaveBeenCalledTimes(1);
@@ -280,7 +273,7 @@ describe('EuiAvatarGroup', () => {
       const onClose = jest.fn();
       const { getByRole } = render(
         <EuiModal aria-label="Details" onClose={onClose}>
-          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="People" avatars={avatars} />
         </EuiModal>
       );
       const group = getByRole('group', { name: 'People' });
@@ -306,7 +299,7 @@ describe('EuiAvatarGroup', () => {
           isOpen
           closePopover={closePopover}
         >
-          <EuiAvatarGroup legend="People">{avatars}</EuiAvatarGroup>
+          <EuiAvatarGroup legend="People" avatars={avatars} />
         </EuiPopover>
       );
       await waitForEuiPopoverOpen();
@@ -327,9 +320,12 @@ describe('EuiAvatarGroup', () => {
       const onKeyDown = jest.fn();
       const onBlur = jest.fn();
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People" onKeyDown={onKeyDown} onBlur={onBlur}>
-          {avatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          onKeyDown={onKeyDown}
+          onBlur={onBlur}
+          avatars={avatars}
+        />
       );
 
       await act(() => userEvent.tab());
@@ -347,10 +343,15 @@ describe('EuiAvatarGroup', () => {
   describe('accessible names', () => {
     it('gives each avatar its own name, including disabled ones', () => {
       const { getAllByRole } = render(
-        <EuiAvatarGroup legend="People" max={3} total={10}>
-          <EuiAvatar name="Raphael" />
-          <EuiAvatar name="Donatello" isDisabled />
-        </EuiAvatarGroup>
+        <EuiAvatarGroup
+          legend="People"
+          max={3}
+          total={10}
+          avatars={[
+            { name: 'Raphael' },
+            { name: 'Donatello', isDisabled: true },
+          ]}
+        />
       );
 
       expect(
@@ -360,7 +361,7 @@ describe('EuiAvatarGroup', () => {
   });
 
   describe('total', () => {
-    it('renders only the surplus when a group without children has a positive total', () => {
+    it('renders only the surplus when a group without avatars has a positive total', () => {
       const { container, getByRole, rerender } = render(
         <EuiAvatarGroup legend="People" />
       );
@@ -372,21 +373,17 @@ describe('EuiAvatarGroup', () => {
       expect(getByRole('img', { name: '3 more' })).toHaveTextContent('+3');
     });
 
-    it('ignores a total lower than the number of child avatars', () => {
+    it('ignores a total lower than the number of avatars supplied', () => {
       const { getByRole } = render(
-        <EuiAvatarGroup legend="People" max={2} total={1}>
-          {avatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" max={2} total={1} avatars={avatars} />
       );
 
       expect(getByRole('img', { name: '3 more' })).toHaveTextContent('+3');
     });
 
-    it('adds extra avatars to the surplus beyond the rendered children', () => {
+    it('adds extra avatars to the surplus beyond the supplied avatars', () => {
       const { getByTestSubject } = render(
-        <EuiAvatarGroup legend="People" total={10}>
-          {avatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" total={10} avatars={avatars} />
       );
 
       expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveTextContent(
@@ -398,9 +395,7 @@ describe('EuiAvatarGroup', () => {
   describe('max', () => {
     it('sets the number of slots, including the surplus', () => {
       const { getAllByRole, getByTestSubject } = render(
-        <EuiAvatarGroup legend="People" max={3}>
-          {overflowingAvatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" max={3} avatars={overflowingAvatars} />
       );
 
       // 2 visible avatars + surplus
@@ -412,9 +407,7 @@ describe('EuiAvatarGroup', () => {
 
     it('shows every avatar without a surplus when they all fit', () => {
       const { getAllByRole, queryByTestSubject } = render(
-        <EuiAvatarGroup legend="People" max={5}>
-          {overflowingAvatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" max={5} avatars={overflowingAvatars} />
       );
 
       expect(getAllByRole('img')).toHaveLength(5);
@@ -425,9 +418,7 @@ describe('EuiAvatarGroup', () => {
 
     it('treats values below 2 as 2', () => {
       const { getAllByRole, getByTestSubject } = render(
-        <EuiAvatarGroup legend="People" max={0}>
-          {overflowingAvatars}
-        </EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" max={0} avatars={overflowingAvatars} />
       );
 
       // 1 visible avatar + surplus
@@ -446,9 +437,11 @@ describe('EuiAvatarGroup', () => {
       'formats the overflow badge for %i remaining avatars',
       (count, label) => {
         const { getByTestSubject } = render(
-          <EuiAvatarGroup legend="People" total={count + 1}>
-            <EuiAvatar name="Raphael" />
-          </EuiAvatarGroup>
+          <EuiAvatarGroup
+            legend="People"
+            total={count + 1}
+            avatars={[{ name: 'Raphael' }]}
+          />
         );
         const badge = getByTestSubject('euiAvatarGroup-surplus');
 
@@ -459,7 +452,7 @@ describe('EuiAvatarGroup', () => {
 
     it('exposes the remaining count to assistive technology', () => {
       const { getByTestSubject } = render(
-        <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" avatars={overflowingAvatars} />
       );
 
       expect(getByTestSubject('euiAvatarGroup-surplus')).toHaveAccessibleName(
@@ -469,7 +462,7 @@ describe('EuiAvatarGroup', () => {
 
     it('shows a tooltip with the remaining count on hover', () => {
       const { getByTestSubject, getByRole, queryByRole } = render(
-        <EuiAvatarGroup legend="People">{overflowingAvatars}</EuiAvatarGroup>
+        <EuiAvatarGroup legend="People" avatars={overflowingAvatars} />
       );
 
       expect(queryByRole('tooltip')).not.toBeInTheDocument();

@@ -12,8 +12,7 @@ import React, {
   forwardRef,
   HTMLAttributes,
   KeyboardEventHandler,
-  ReactElement,
-  ReactNode,
+  Key,
   Ref,
   useEffect,
   useMemo,
@@ -25,7 +24,8 @@ import { tabbable } from 'tabbable';
 
 import { keys, useEuiMemoizedStyles, useEuiTheme } from '../../../services';
 import { CommonProps } from '../../common';
-import type { EuiAvatarSize, EuiAvatarType } from '../avatar';
+import { EuiAvatar } from '../avatar';
+import type { EuiAvatarProps, EuiAvatarSize, EuiAvatarType } from '../avatar';
 
 import { euiAvatarSizes } from '../avatar.styles';
 
@@ -39,35 +39,22 @@ import { EuiAvatarGroupSurplus } from './avatar_group_surplus';
 /** One avatar plus the `+N` surplus indicator. */
 const MIN_SLOTS = 2;
 
+type AvatarGroupItem = EuiAvatarProps & { key?: Key };
+const EMPTY_AVATARS: readonly AvatarGroupItem[] = [];
+
 type AvatarGroupStyle = CSSProperties & Record<`--${string}`, string | number>;
 
 const getItemStyle = (index: number): AvatarGroupStyle => ({
   '--euiAvatarGroup-index': index,
 });
 
-function flattenAvatarGroupChildren(children: ReactNode): ReactElement[] {
-  const result: ReactElement[] = [];
-  React.Children.forEach(children, (child) => {
-    if (!React.isValidElement(child)) return;
-    if (child.type === React.Fragment) {
-      result.push(
-        ...flattenAvatarGroupChildren(
-          (child as ReactElement<{ children: ReactNode }>).props.children
-        )
-      );
-    } else {
-      result.push(child);
-    }
-  });
-  return result;
-}
-
 export type EuiAvatarGroupProps = CommonProps &
-  HTMLAttributes<HTMLDivElement> & {
+  Omit<HTMLAttributes<HTMLDivElement>, 'children'> & {
     /**
-     * `EuiAvatar` elements to stack.
+     * Props for each `EuiAvatar` in the group.
+     * Provide a stable `key` if the avatars can be reordered.
      */
-    children?: ReactNode;
+    avatars?: readonly AvatarGroupItem[];
     /**
      * Accessible name for the group, such as `"Assignees"`.
      */
@@ -84,8 +71,8 @@ export type EuiAvatarGroupProps = CommonProps &
      */
     type?: EuiAvatarType;
     /**
-     * Total number of avatars, when you don't pass all of them as children.
-     * Values below the number of children are ignored.
+     * Total number of avatars, including those omitted from `avatars`.
+     * Values below the length of `avatars` are ignored.
      */
     total?: number;
     /**
@@ -109,7 +96,7 @@ export type EuiAvatarGroupProps = CommonProps &
 export const EuiAvatarGroup = forwardRef(
   (
     {
-      children,
+      avatars = EMPTY_AVATARS,
       className,
       legend,
       size = 'm',
@@ -126,11 +113,6 @@ export const EuiAvatarGroup = forwardRef(
   ) => {
     const euiThemeContext = useEuiTheme();
     const styles = useEuiMemoizedStyles(euiAvatarGroupStyles);
-
-    const avatars = useMemo(
-      () => flattenAvatarGroupChildren(children),
-      [children]
-    );
 
     const maxSlots = Math.max(Math.floor(max), MIN_SLOTS);
     const resolvedTotal = Math.max(total ?? avatars.length, avatars.length);
@@ -219,14 +201,14 @@ export const EuiAvatarGroup = forwardRef(
             className="euiAvatarGroup__body"
             css={styles.euiAvatarGroup__body}
           >
-            {visibleAvatars.map((avatar, index) => (
+            {visibleAvatars.map(({ key, ...avatar }, index) => (
               <div
-                key={avatar.key ?? index}
+                key={key ?? `euiAvatarGroupItem-${index}`}
                 className="euiAvatarGroup__item"
                 css={styles.euiAvatarGroup__item}
                 style={getItemStyle(index)}
               >
-                {avatar}
+                <EuiAvatar {...avatar} />
               </div>
             ))}
             {surplusCount > 0 && (

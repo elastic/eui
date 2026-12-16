@@ -219,7 +219,7 @@ export default () => (
 
 ## Avatar group
 
-Use **EuiAvatarGroup** to stack avatars, such as case assignees. Use `max` to limit visible slots and `total` to include avatars omitted from `children`. The overflow badge shows `+N` through 99 and `99+` above that. Hover over the badge for the exact count.
+Use **EuiAvatarGroup** to stack avatars, such as case assignees. Pass the props for each `EuiAvatar` in the `avatars` array. Use `max` to limit visible slots. If you pass only some avatars, set `total` to the full count. The overflow badge shows `+N` through 99 and `99+` above that. Hover over the badge for the exact count.
 
 The stack expands on hover and keyboard focus. Set `disableExpand` when space is limited. Avatar names appear in tooltips on hover.
 
@@ -229,27 +229,37 @@ Use `legend` to name the group for assistive technology. An expandable group add
 
 ```tsx interactive
 import React from 'react';
-import { EuiAvatar, EuiAvatarGroup, EuiSpacer, EuiTitle } from '@elastic/eui';
+import { EuiAvatarGroup, EuiSpacer, EuiTitle } from '@elastic/eui';
 
 export default () => (
   <div>
-    <EuiAvatarGroup legend="Assignees" max={4} total={12}>
-      <EuiAvatar name="Raphael" />
-      <EuiAvatar name="Donatello" />
-      <EuiAvatar name="Leonardo" />
-      <EuiAvatar name="Michelangelo" />
-      <EuiAvatar name="Splinter" />
-    </EuiAvatarGroup>
+    <EuiAvatarGroup
+      legend="Assignees"
+      max={4}
+      total={12}
+      avatars={[
+        { name: 'Raphael' },
+        { name: 'Donatello' },
+        { name: 'Leonardo' },
+        { name: 'Michelangelo' },
+        { name: 'Splinter' },
+      ]}
+    />
     <EuiSpacer />
     <EuiTitle size="xs">
       <h3>With image</h3>
     </EuiTitle>
     <EuiSpacer />
-    <EuiAvatarGroup legend="Photo collections" max={4} total={120}>
-      <EuiAvatar name="Cats" imageUrl="https://picsum.photos/id/40/64" />
-      <EuiAvatar name="Nature" imageUrl="https://picsum.photos/id/13/64" />
-      <EuiAvatar name="Travel" imageUrl="https://picsum.photos/id/57/64" />
-    </EuiAvatarGroup>
+    <EuiAvatarGroup
+      legend="Photo collections"
+      max={4}
+      total={120}
+      avatars={[
+        { name: 'Cats', imageUrl: 'https://picsum.photos/id/40/64' },
+        { name: 'Nature', imageUrl: 'https://picsum.photos/id/13/64' },
+        { name: 'Travel', imageUrl: 'https://picsum.photos/id/57/64' },
+      ]}
+    />
   </div>
 );
 ```

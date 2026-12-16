@@ -103,11 +103,12 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
      * `user` = circle
      * `space` = rounded square
      *
-     * Inherits from {@link EuiAvatarGroup} when unset.
+     * {@link EuiAvatarGroup} supplies the default type for entries in `avatars`.
      */
     type?: EuiAvatarType;
     /**
-     * The size of the avatar. Inside {@link EuiAvatarGroup}, the group's size takes precedence.
+     * The size of the avatar.
+     * {@link EuiAvatarGroup} sets the size for every entry in `avatars`.
      * @default m
      */
     size?: EuiAvatarSize;

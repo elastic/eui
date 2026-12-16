@@ -12,15 +12,16 @@
 
 import React from 'react';
 
-import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup } from './avatar_group';
 
 const surplusSelector = '[data-test-subj="euiAvatarGroup-surplus"]';
 const avatarGroup = (
-  <EuiAvatarGroup data-test-subj="avatarGroup" legend="Assignees" total={150}>
-    <EuiAvatar name="Raphael" />
-    <EuiAvatar name="Donatello" />
-  </EuiAvatarGroup>
+  <EuiAvatarGroup
+    data-test-subj="avatarGroup"
+    legend="Assignees"
+    total={150}
+    avatars={[{ name: 'Raphael' }, { name: 'Donatello' }]}
+  />
 );
 
 describe('EuiAvatarGroup accessibility', () => {

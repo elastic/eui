@@ -13,7 +13,6 @@ import { EuiCode } from '../../code';
 import { EuiFlexGroup } from '../../flex';
 import { EuiPanel } from '../../panel';
 import { EuiTitle } from '../../title';
-import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup, EuiAvatarGroupProps } from './avatar_group';
 
 const meta: Meta<EuiAvatarGroupProps> = {
@@ -31,20 +30,18 @@ const meta: Meta<EuiAvatarGroupProps> = {
 export default meta;
 type Story = StoryObj<EuiAvatarGroupProps>;
 
-const avatars = (
-  <>
-    <EuiAvatar name="April O'Neil" />
-    <EuiAvatar name="Leonardo" />
-    <EuiAvatar name="Michelangelo" initials="Mi" />
-    <EuiAvatar name="Raphael" />
-    <EuiAvatar name="Donatello" />
-  </>
-);
+const avatars = [
+  { name: "April O'Neil" },
+  { name: 'Leonardo' },
+  { name: 'Michelangelo', initials: 'Mi' },
+  { name: 'Raphael' },
+  { name: 'Donatello' },
+];
 
 export const Playground: Story = {
   args: {
     legend: 'Team members',
-    children: avatars,
+    avatars,
   },
 };
 
@@ -71,41 +68,51 @@ export const KitchenSink: Story = {
     return (
       <EuiFlexGroup direction="column" gutterSize="l" alignItems="flexStart">
         <KitchenSinkRow label='size="m" | size="s"'>
-          <EuiAvatarGroup legend="Team members">{avatars}</EuiAvatarGroup>
-          <EuiAvatarGroup legend="Team members (s)" size="s">
-            {avatars}
-          </EuiAvatarGroup>
+          <EuiAvatarGroup legend="Team members" avatars={avatars} />
+          <EuiAvatarGroup
+            legend="Team members (s)"
+            size="s"
+            avatars={avatars}
+          />
         </KitchenSinkRow>
 
         <KitchenSinkRow label="total={150}">
-          <EuiAvatarGroup legend="Watchers" total={150}>
-            {avatars}
-          </EuiAvatarGroup>
-          <EuiAvatarGroup legend="Watchers (s)" total={150} size="s">
-            {avatars}
-          </EuiAvatarGroup>
+          <EuiAvatarGroup legend="Watchers" total={150} avatars={avatars} />
+          <EuiAvatarGroup
+            legend="Watchers (s)"
+            total={150}
+            size="s"
+            avatars={avatars}
+          />
         </KitchenSinkRow>
 
         <KitchenSinkRow label="two avatars">
-          <EuiAvatarGroup legend="Pair">
-            <EuiAvatar name="Raphael" />
-            <EuiAvatar name="Donatello" />
-          </EuiAvatarGroup>
+          <EuiAvatarGroup
+            legend="Pair"
+            avatars={[{ name: 'Raphael' }, { name: 'Donatello' }]}
+          />
         </KitchenSinkRow>
 
         <KitchenSinkRow label='type="space"'>
-          <EuiAvatarGroup legend="Spaces" type="space" total={8}>
-            <EuiAvatar name="Marketing" />
-            <EuiAvatar name="Engineering" />
-            <EuiAvatar name="Sales" />
-          </EuiAvatarGroup>
+          <EuiAvatarGroup
+            legend="Spaces"
+            type="space"
+            total={8}
+            avatars={[
+              { name: 'Marketing' },
+              { name: 'Engineering' },
+              { name: 'Sales' },
+            ]}
+          />
         </KitchenSinkRow>
 
         <KitchenSinkRow label="disableExpand, in a tight container">
           <EuiPanel hasBorder paddingSize="s" hasShadow={false} grow={false}>
-            <EuiAvatarGroup legend="Assignees" disableExpand>
-              {avatars}
-            </EuiAvatarGroup>
+            <EuiAvatarGroup
+              legend="Assignees"
+              disableExpand
+              avatars={avatars}
+            />
           </EuiPanel>
         </KitchenSinkRow>
 
@@ -114,9 +121,10 @@ export const KitchenSink: Story = {
             <EuiTitle size="s">
               <h2>Investigation</h2>
             </EuiTitle>
-            <EuiAvatarGroup legend="Investigation assignees">
-              {avatars}
-            </EuiAvatarGroup>
+            <EuiAvatarGroup
+              legend="Investigation assignees"
+              avatars={avatars}
+            />
           </EuiFlexGroup>
         </KitchenSinkRow>
       </EuiFlexGroup>
