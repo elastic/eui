@@ -91,7 +91,7 @@ export type EuiAvatarGroupProps = CommonProps &
   };
 
 /**
- * @see {@link https://eui.elastic.co/docs/components/display/avatar/|EuiAvatar documentation}
+ * @see {@link https://eui.elastic.co/docs/components/display/avatar-group/|EuiAvatarGroup documentation}
  */
 export const EuiAvatarGroup = forwardRef(
   (

@@ -1,10 +1,12 @@
 ---
-keywords: [EuiAvatar, EuiAvatarGroup]
+keywords: [EuiAvatar]
 ---
 
 # Avatar
 
 The **EuiAvatar** component typically creates a user icon. It will accept `name` (required) and `image` props and will configure the display and accessibility as needed. By default, the background colors come from the set of colors used for visualizations. Otherwise you can pass a hex value to the `color` prop.
+
+To stack avatars, see [Avatar group](./avatar-group.mdx).
 
 :::accessibility Accessibility note
 The `name` prop provides a meaningful label for both assistive technology (`aria-label`) and sighted users (tooltip content). The avatar itself is not interactive and is not a keyboard focus stop.
@@ -217,57 +219,8 @@ export default () => (
 );
 ```
 
-## Avatar group
-
-Use **EuiAvatarGroup** to stack avatars, such as case assignees. Pass the props for each `EuiAvatar` in the `avatars` array. Use `max` to limit visible slots. If you pass only some avatars, set `total` to the full count. The overflow badge shows `+N` through 99 and `99+` above that. Hover over the badge for the exact count.
-
-The stack expands on hover and keyboard focus. Set `disableExpand` when space is limited. Avatar names appear in tooltips on hover.
-
-:::accessibility Accessibility note
-Use `legend` to name the group for assistive technology. An expandable group adds one Tab stop unless a child is already tabbable. Press Escape to collapse the focused stack.
-:::
-
-```tsx interactive
-import React from 'react';
-import { EuiAvatarGroup, EuiSpacer, EuiTitle } from '@elastic/eui';
-
-export default () => (
-  <div>
-    <EuiAvatarGroup
-      legend="Assignees"
-      max={4}
-      total={12}
-      avatars={[
-        { name: 'Raphael' },
-        { name: 'Donatello' },
-        { name: 'Leonardo' },
-        { name: 'Michelangelo' },
-        { name: 'Splinter' },
-      ]}
-    />
-    <EuiSpacer />
-    <EuiTitle size="xs">
-      <h3>With image</h3>
-    </EuiTitle>
-    <EuiSpacer />
-    <EuiAvatarGroup
-      legend="Photo collections"
-      max={4}
-      total={120}
-      avatars={[
-        { name: 'Cats', imageUrl: 'https://picsum.photos/id/40/64' },
-        { name: 'Nature', imageUrl: 'https://picsum.photos/id/13/64' },
-        { name: 'Travel', imageUrl: 'https://picsum.photos/id/57/64' },
-      ]}
-    />
-  </div>
-);
-```
-
 ## Props
 
 import docgen from '@elastic/eui-docgen/dist/components/avatar';
 
 <PropTable definition={docgen.EuiAvatar} />
-
-<PropTable definition={docgen.EuiAvatarGroup} />
