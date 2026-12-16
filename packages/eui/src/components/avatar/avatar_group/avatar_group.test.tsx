@@ -372,6 +372,16 @@ describe('EuiAvatarGroup', () => {
       expect(getByRole('img', { name: '3 more' })).toHaveTextContent('+3');
     });
 
+    it('ignores a total lower than the number of child avatars', () => {
+      const { getByRole } = render(
+        <EuiAvatarGroup legend="People" max={2} total={1}>
+          {avatars}
+        </EuiAvatarGroup>
+      );
+
+      expect(getByRole('img', { name: '3 more' })).toHaveTextContent('+3');
+    });
+
     it('adds extra avatars to the surplus beyond the rendered children', () => {
       const { getByTestSubject } = render(
         <EuiAvatarGroup legend="People" total={10}>
