@@ -23,7 +23,16 @@ const _avatarSize = ({
   `;
 };
 
-export const euiAvatarStyles = ({ euiTheme }: UseEuiTheme) => {
+export const euiAvatarSizes = ({ euiTheme }: UseEuiTheme) => ({
+  s: euiTheme.size.l,
+  m: euiTheme.size.xl,
+  l: euiTheme.size.xxl,
+  xl: euiTheme.size.xxxxl,
+});
+
+export const euiAvatarStyles = (euiThemeContext: UseEuiTheme) => {
+  const { euiTheme } = euiThemeContext;
+  const sizes = euiAvatarSizes(euiThemeContext);
   const borderRadius = {
     user: '50%',
     space: euiTheme.border.radius.control,
@@ -65,25 +74,25 @@ export const euiAvatarStyles = ({ euiTheme }: UseEuiTheme) => {
     // Sizes
     s: css(
       _avatarSize({
-        size: euiTheme.size.l,
+        size: sizes.s,
         fontSize: euiTheme.size.m,
       })
     ),
     m: css(
       _avatarSize({
-        size: euiTheme.size.xl,
+        size: sizes.m,
         fontSize: mathWithUnits(euiTheme.size.base, (x) => x * 0.9),
       })
     ),
     l: css(
       _avatarSize({
-        size: euiTheme.size.xxl,
+        size: sizes.l,
         fontSize: mathWithUnits(euiTheme.size.l, (x) => x * 0.8),
       })
     ),
     xl: css(
       _avatarSize({
-        size: euiTheme.size.xxxxl,
+        size: sizes.xl,
         fontSize: mathWithUnits(euiTheme.size.xl, (x) => x * 0.8),
       })
     ),
