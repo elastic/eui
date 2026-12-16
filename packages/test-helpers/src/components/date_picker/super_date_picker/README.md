@@ -40,4 +40,4 @@ Set `data-test-subj` on `<EuiSuperDatePicker>`. EUI spreads it onto the wrapper 
 
 ## Deliberately excluded
 
-Relative dates, the quick select form ("Last 3 hours" typed in the popover), recently used ranges and auto refresh. Each has a test subject in `selectors.superDatePicker`, use `quickMenu` or the page with them. `EuiAutoRefresh` deserves its own object.
+Relative dates, the quick select form ("Last 3 hours" typed in the popover), recently used ranges and auto refresh. `selectors.superDatePicker` exposes the date tab and auto refresh test subjects. The quick select form and recently used ranges have none, use role queries inside `quickMenu` for them. `EuiAutoRefresh` deserves its own object.

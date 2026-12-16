@@ -28,4 +28,4 @@ Set `data-test-subj` on `<EuiDatePicker>`. EUI spreads it onto the wrapper `<spa
 
 ## Deliberately excluded
 
-Clicking days, months or times in the calendar. Typing the date is faster and independent of the calendar layout. For calendar interactions use `popover` with role queries. `EuiDatePickerRange` is two `EuiDatePicker`s, give each its own `data-test-subj` and object.
+Clicking days, months or times in the calendar. Typing the date is faster and independent of the calendar layout. For calendar interactions use `popover` with role queries. `EuiDatePickerRange` is not supported. It renders control-only date pickers without the wrapper this object locates and rewrites their test subjects.
