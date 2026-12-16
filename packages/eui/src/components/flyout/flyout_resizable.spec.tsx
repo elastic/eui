@@ -133,6 +133,48 @@ describe('EuiFlyoutResizable', () => {
       cy.get('.euiFlyout').should('have.css', 'inline-size', '100px');
     });
 
+    describe('default minimum width', () => {
+      [800, 's'].forEach((size) => {
+        it(`stops a mouse drag at 200px without a min width (size=${size})`, () => {
+          cy.mount(<EuiFlyoutResizable onClose={onClose} size={size} />);
+          cy.get('.euiFlyout').should('be.visible');
+          cy.get('[data-test-subj="euiResizableButton"]')
+            .trigger('mousedown', { clientX: 400 })
+            .trigger('mousemove', { clientX: 2000 });
+          cy.get('.euiFlyout').should('have.css', 'inline-size', '200px');
+        });
+      });
+
+      it('stops keyboard resizing at 200px without a min width', () => {
+        cy.mount(<EuiFlyoutResizable onClose={onClose} size={300} />);
+        cy.get('[data-test-subj="euiResizableButton"]').focus();
+
+        cy.repeatRealPress('ArrowRight', 15);
+        cy.get('.euiFlyout').should('have.css', 'inline-size', '200px');
+
+        cy.repeatRealPress('ArrowLeft', 2);
+        cy.get('.euiFlyout').should('have.css', 'inline-size', '220px');
+      });
+
+      it('reports the clamped width to onResize', () => {
+        const onResize = cy.stub();
+        cy.mount(
+          <EuiFlyoutResizable
+            onClose={onClose}
+            size={800}
+            onResize={onResize}
+          />
+        );
+        cy.get('[data-test-subj="euiResizableButton"]')
+          .trigger('mousedown', { clientX: 400 })
+          .trigger('mousemove', { clientX: 2000 })
+          .trigger('mouseup')
+          .then(() => {
+            expect(onResize).to.have.been.calledWith(200);
+          });
+      });
+    });
+
     describe('direction', () => {
       it('reverses the calculations for left side flyouts', () => {
         cy.mount(

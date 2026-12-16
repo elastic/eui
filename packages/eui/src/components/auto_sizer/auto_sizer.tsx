@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import type { ComponentProps } from 'react';
+import React, { forwardRef, type ComponentProps } from 'react';
 import type {
   Size,
   HorizontalSize,
@@ -20,4 +20,9 @@ export type EuiAutoSizeVertical = VerticalSize;
 
 import AutoSizer from 'react-virtualized-auto-sizer';
 
-export class EuiAutoSizer extends AutoSizer {}
+export type EuiAutoSizer = AutoSizer;
+
+export const EuiAutoSizer = forwardRef<AutoSizer, EuiAutoSizerProps>(
+  (props, ref) => <AutoSizer ref={ref} {...props} />
+);
+EuiAutoSizer.displayName = 'EuiAutoSizer';
