@@ -65,14 +65,14 @@ describe('EuiAvatarGroup', () => {
       { groupSize: 's' as const, expectedSize: 's' },
       { groupSize: undefined, expectedSize: 'm' },
     ])(
-      'uses the group size ($expectedSize) for an avatar with its own size and the surplus',
+      'uses the group size ($expectedSize) for the avatar and the surplus',
       ({ groupSize, expectedSize }) => {
         const { getByRole } = render(
           <EuiAvatarGroup
             legend="People"
             size={groupSize}
             total={2}
-            avatars={[{ name: 'Raphael', size: 'l' }]}
+            avatars={[{ name: 'Raphael' }]}
           />
         );
 

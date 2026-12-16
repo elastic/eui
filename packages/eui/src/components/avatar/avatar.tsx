@@ -108,7 +108,6 @@ export type EuiAvatarProps = Omit<HTMLAttributes<HTMLDivElement>, 'color'> &
     type?: EuiAvatarType;
     /**
      * The size of the avatar.
-     * {@link EuiAvatarGroup} sets the size for every entry in `avatars`.
      * @default m
      */
     size?: EuiAvatarSize;

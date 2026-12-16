@@ -23,7 +23,7 @@ import classNames from 'classnames';
 import { tabbable } from 'tabbable';
 
 import { keys, useEuiMemoizedStyles, useEuiTheme } from '../../../services';
-import { CommonProps } from '../../common';
+import { CommonProps, DistributiveOmit } from '../../common';
 import { EuiAvatar } from '../avatar';
 import type { EuiAvatarProps, EuiAvatarSize, EuiAvatarType } from '../avatar';
 
@@ -39,7 +39,7 @@ import { EuiAvatarGroupSurplus } from './avatar_group_surplus';
 /** One avatar plus the `+N` surplus indicator. */
 const MIN_SLOTS = 2;
 
-type AvatarGroupItem = EuiAvatarProps & { key?: Key };
+type AvatarGroupItem = DistributiveOmit<EuiAvatarProps, 'size'> & { key?: Key };
 const EMPTY_AVATARS: readonly AvatarGroupItem[] = [];
 
 type AvatarGroupStyle = CSSProperties & Record<`--${string}`, string | number>;
@@ -61,7 +61,6 @@ export type EuiAvatarGroupProps = CommonProps &
     legend: string;
     /**
      * Size of all avatars and the overflow badge.
-     * Overrides sizes set on individual avatars.
      * @default m
      */
     size?: EuiAvatarSize;
