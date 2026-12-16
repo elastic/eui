@@ -52,6 +52,8 @@ import { EuiFieldPasswordSelectors } from './components/form/field_password/sele
 import { EuiRadioGroupSelectors } from './components/form/radio/selectors';
 import { EuiFilePickerSelectors } from './components/form/file_picker/selectors';
 import { EuiStepsSelectors } from './components/steps/selectors';
+import { EuiStatSelectors } from './components/stat/selectors';
+import { EuiDescriptionListSelectors } from './components/description_list/selectors';
 
 /**
  * Stable selectors of every Component Object, keyed by component.
@@ -106,4 +108,6 @@ export const selectors = {
   radioGroup: EuiRadioGroupSelectors,
   filePicker: EuiFilePickerSelectors,
   steps: EuiStepsSelectors,
+  stat: EuiStatSelectors,
+  descriptionList: EuiDescriptionListSelectors,
 } as const;
