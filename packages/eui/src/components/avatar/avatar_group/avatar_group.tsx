@@ -194,6 +194,7 @@ export const EuiAvatarGroup = forwardRef(
 
     return (
       <EuiAvatarContext.Provider value={contextValue}>
+        {/* Escape collapses the stack while keeping focus in the group. */}
         {/* eslint-disable-next-line jsx-a11y/no-noninteractive-element-interactions */}
         <div
           ref={ref}
