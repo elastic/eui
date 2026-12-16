@@ -17,7 +17,7 @@ import { EuiAvatar } from '../avatar';
 import { EuiAvatarGroup, EuiAvatarGroupProps } from './avatar_group';
 
 const meta: Meta<EuiAvatarGroupProps> = {
-  title: 'Display/EuiAvatar/EuiAvatarGroup',
+  title: 'Display/EuiAvatarGroup',
   component: EuiAvatarGroup,
   args: {
     // Component defaults
