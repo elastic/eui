@@ -7,11 +7,11 @@
  */
 
 import React from 'react';
-import { act, fireEvent } from '@testing-library/react';
+import { act, fireEvent, waitFor } from '@testing-library/react';
 import { userEvent } from '@testing-library/user-event';
 import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
-import { render, waitForEuiPopoverOpen } from '../../../test/rtl';
+import { render } from '../../../test/rtl';
 
 import { EuiFlyout } from '../../flyout';
 import { EuiModal } from '../../modal';
@@ -292,22 +292,28 @@ describe('EuiAvatarGroup', () => {
 
     it('collapses the focused stack before Escape closes the popover', async () => {
       const closePopover = jest.fn();
+      const onActivation = jest.fn();
       const { getByRole } = render(
         <EuiPopover
           aria-label="Details"
           button={<button>Toggle</button>}
           isOpen
           closePopover={closePopover}
+          focusTrapProps={{ onActivation }}
         >
           <EuiAvatarGroup legend="People" avatars={avatars} />
         </EuiPopover>
       );
-      await waitForEuiPopoverOpen();
-      const group = getByRole('group', { name: 'People' });
+      await waitFor(() => expect(onActivation).toHaveBeenCalled());
 
+      const group = getByRole('group', { name: 'People' });
       act(() => group.focus());
+      expect(group).toHaveFocus();
+      expect(group).toHaveStyleRule(...expandRule);
+
       await act(() => userEvent.keyboard('{Escape}'));
 
+      expect(group).toHaveFocus();
       expect(group).not.toHaveStyleRule(...expandRule);
       expect(closePopover).not.toHaveBeenCalled();
 
