@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { act } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { css } from '@emotion/react';
 
 import { euiMaxBreakpoint } from '../../global_styling/mixins/_responsive';
@@ -21,7 +21,8 @@ import {
   UseEuiTheme,
 } from '../../services/theme';
 import { shouldRenderCustomStyles } from '../../test/internal';
-import { render } from '../../test/rtl';
+import { render, waitForEuiPopoverOpen } from '../../test/rtl';
+import { EuiDatePicker } from '../date_picker';
 import { EuiFlyout } from '../flyout';
 import { useIsPushed } from '../flyout/hooks';
 import { EuiModal } from '../modal';
@@ -435,13 +436,13 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     expect(getByTestSubject('push-probe').textContent).toBe('true');
   });
 
-  it('keeps EuiFlyout and EuiModal shell styles in viewport mode inside a container', () => {
+  it('keeps EuiFlyout, EuiModal, and portaled EuiDatePicker styles in viewport mode inside a container', async () => {
     const getHeadStyles = () =>
       Array.from(document.head.querySelectorAll('style'))
         .map((el) => el.textContent)
         .join('\n');
 
-    const { getByTestSubject } = render(
+    const { container, getByTestSubject } = render(
       <EuiBreakpointContainer>
         <EuiFlyout
           aria-label="Push flyout"
@@ -455,12 +456,17 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
         <EuiModal aria-label="Test modal" onClose={() => {}}>
           <BreakpointProbe testId="modal-child" />
         </EuiModal>
+        <EuiDatePicker aria-label="Date picker" onChange={() => {}} />
       </EuiBreakpointContainer>
     );
+
+    fireEvent.focus(container.querySelector('input.euiDatePicker')!);
+    await waitForEuiPopoverOpen();
 
     const headStyles = getHeadStyles();
     expect(headStyles).not.toContain('@container euiBreakpointContainer');
     expect(headStyles).toContain('@media only screen and (max-width: 767px)');
+    expect(headStyles).toContain('@media only screen and (max-width: 574px)');
     expect(
       getByTestSubject('push-flyout-child').getAttribute('data-styles')
     ).toContain('@media only screen and (max-width: 767px)');
