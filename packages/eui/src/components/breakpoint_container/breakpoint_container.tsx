@@ -8,6 +8,7 @@
 
 import React, {
   ComponentPropsWithoutRef,
+  ComponentRef,
   ElementType,
   ForwardedRef,
   forwardRef,
@@ -27,6 +28,7 @@ import {
   EUI_BREAKPOINT_CONTAINER,
   EUI_BREAKPOINT_CONTAINER_ATTRIBUTE,
   EuiBreakpointContainerContext,
+  EuiBreakpointContainerEnabledContext,
 } from '../../services/breakpoint';
 import { useCombinedRefs } from '../../services';
 import { CommonProps } from '../common';
@@ -64,8 +66,9 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
     component = 'div' as TComponent,
     ...rest
   }: EuiBreakpointContainerProps<TComponent>,
-  ref: ForwardedRef<TComponent>
+  ref: ForwardedRef<ComponentRef<TComponent>>
 ): ReactElement<EuiBreakpointContainerProps<TComponent>, TComponent> => {
+  const parentEnabled = useContext(EuiBreakpointContainerEnabledContext);
   const parentContainer = useContext(EuiBreakpointContainerContext);
   const [containerElement, setContainerElement] = useState<HTMLElement | null>(
     null
@@ -88,7 +91,7 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
       className={classes}
       css={breakpointContainerCSS}
     >
-      <Global styles={bodyFallbackStyles} />
+      {!parentEnabled && <Global styles={bodyFallbackStyles} />}
       <BreakpointScopeProviders
         enabled={true}
         container={containerElement ?? parentContainer}
@@ -110,7 +113,7 @@ export const EuiBreakpointContainer = forwardRef(
   EuiBreakpointContainerInternal
 ) as (<
   TComponent extends ElementType = 'div',
-  TComponentRef = ReactElement<unknown, TComponent>
+  TComponentRef = ComponentRef<TComponent>
 >(
   props: EuiBreakpointContainerProps<TComponent> & {
     ref?: Ref<TComponentRef>;

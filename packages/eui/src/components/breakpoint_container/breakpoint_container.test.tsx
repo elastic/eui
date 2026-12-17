@@ -149,18 +149,27 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
         .map((el) => el.textContent)
         .join('\n');
 
+    let capturedMainEl: HTMLElement | null = null;
     const { getByTestSubject, rerender, unmount } = render(
       <>
         <BreakpointProbe testId="outside" />
-        <EuiBreakpointContainer component="main" data-test-subj="first">
+        <EuiBreakpointContainer
+          component="main"
+          data-test-subj="first"
+          ref={(el) => {
+            capturedMainEl = el;
+          }}
+        >
           <BreakpointProbe testId="inside-first" />
           <EuiBreakpointContainer data-test-subj="nested">
             <BreakpointProbe testId="inside-nested" />
           </EuiBreakpointContainer>
         </EuiBreakpointContainer>
+        <EuiBreakpointContainer data-test-subj="sibling" />
       </>
     );
 
+    expect(capturedMainEl).toBe(getByTestSubject('first'));
     expect(getByTestSubject('first').tagName).toBe('MAIN');
     expect(getByTestSubject('first')).toHaveAttribute(
       'data-eui-breakpoint-container'
@@ -203,7 +212,7 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     });
     expect(getByTestSubject('inside-first').textContent).toBe('s');
 
-    // Unmounting one of two containers leaves the body fallback intact for the remaining one.
+    // Unmounting one sibling top-level container leaves the body fallback intact for the remaining one.
     rerender(
       <>
         <BreakpointProbe testId="outside" />

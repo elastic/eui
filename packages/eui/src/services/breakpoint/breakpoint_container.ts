@@ -51,7 +51,11 @@ export const getEuiBreakpointContainer = (
  */
 export const getContentInlineSize = (element: HTMLElement): number => {
   const rect = element.getBoundingClientRect();
-  const computed = element.ownerDocument.defaultView!.getComputedStyle(element);
+  const view = element.ownerDocument?.defaultView;
+  if (!view) {
+    return Math.max(0, rect.width);
+  }
+  const computed = view.getComputedStyle(element);
   const borders =
     (parseFloat(computed.borderLeftWidth) || 0) +
     (parseFloat(computed.borderRightWidth) || 0);
@@ -84,8 +88,8 @@ export const observeInlineSize = (
   }
 
   resizeObserver ??= new ResizeObserver((entries) => {
-    entries.forEach(({ target, contentBoxSize }) => {
-      const inlineSize = contentBoxSize?.[0]?.inlineSize;
+    entries.forEach(({ target, contentBoxSize, contentRect }) => {
+      const inlineSize = contentBoxSize?.[0]?.inlineSize ?? contentRect?.width;
       if (typeof inlineSize === 'number') {
         listeners.get(target)?.forEach((callback) => callback(inlineSize));
       }
