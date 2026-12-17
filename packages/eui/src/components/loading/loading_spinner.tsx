@@ -44,7 +44,8 @@ export type EuiLoadingSpinnerProps = CommonProps &
     /**
      * Sets the color of the track (`border`) and of the moving arc (`highlight`).
      * Each key accepts any valid CSS color value as a `string`.
-     * @default 'currentColor'
+     * By default, the arc uses `currentColor` and the track uses a translucent
+     * mix of the arc color.
      * See {@link EuiLoadingSpinnerColor}
      */
     color?: EuiLoadingSpinnerColor;
@@ -66,10 +67,6 @@ export const EuiLoadingSpinner: FunctionComponent<EuiLoadingSpinnerProps> = ({
   const styles = useEuiMemoizedStyles(euiLoadingSpinnerStyles);
   const cssStyles = [styles.euiLoadingSpinner, styles[size]];
 
-  const track =
-    color?.border && color.border.toLowerCase() !== 'currentcolor'
-      ? color.border
-      : undefined;
   const customColorStyle = {
     ...style,
     ...(color?.highlight
@@ -77,9 +74,9 @@ export const EuiLoadingSpinner: FunctionComponent<EuiLoadingSpinnerProps> = ({
           [ARC_COLOR_PROPERTY]: color.highlight,
         }
       : {}),
-    ...(track
+    ...(color?.border
       ? {
-          [TRACK_COLOR_PROPERTY]: track,
+          [TRACK_COLOR_PROPERTY]: color.border,
         }
       : {}),
   } as CSSProperties;

@@ -211,18 +211,7 @@ export const EuiButtonIcon: FunctionComponent<Props> = ({
     // so it gets the default size
     const loadingSize = iconSize === 'original' ? undefined : iconSize;
 
-    // When the button is disabled the text gets gray
-    // and in some buttons the background gets a light gray
-    // for better contrast we want to change the border of the spinner
-    // to have the same color of the text. This way we ensure the borders
-    // are always visible. The default spinner color could be very light.
-    const loadingSpinnerColor = isDisabled
-      ? { border: 'currentcolor' }
-      : undefined;
-
-    buttonIcon = (
-      <EuiLoadingSpinner size={loadingSize} color={loadingSpinnerColor} />
-    );
+    buttonIcon = <EuiLoadingSpinner size={loadingSize} />;
   }
 
   // <a> elements don't respect the `disabled` attribute. So if we're disabled, we'll just pretend
