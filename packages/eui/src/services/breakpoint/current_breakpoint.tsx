@@ -42,33 +42,19 @@ export const CurrentEuiBreakpointContext =
 export const ViewportEuiBreakpointContext =
   createContext<CurrentEuiBreakpoint>(undefined);
 
-/**
- * Returns the current breakpoint based on window width.
- * Typically only called by the top-level `EuiProvider` (to reduce the number
- * of window resize listeners on the page). Also conditionally called if a
- * nested `EuiThemeProvider` defines a `modify.breakpoint` override
- */
-export const CurrentEuiBreakpointProvider: FunctionComponent<
-  PropsWithChildren<{
-    /**
-     * When this provider has no container and a parent breakpoint is available,
-     * reuse that breakpoint instead of adding a window resize listener.
-     * @default false
-     */
-    reuseParentOnViewport?: boolean;
-  }>
-> = ({ children, reuseParentOnViewport = false }) => {
+const BreakpointProviderInternal: FunctionComponent<
+  PropsWithChildren<{ reuseParentViewport: boolean }>
+> = ({ children, reuseParentViewport }) => {
   // Obtain the breakpoints map from the EUI theme
   const {
     euiTheme: { breakpoint: breakpoints },
   } = useEuiTheme();
   const container = useContext(EuiBreakpointContainerContext);
-  const parentBreakpoint = useContext(CurrentEuiBreakpointContext);
   const parentViewportBreakpoint = useContext(ViewportEuiBreakpointContext);
-  const shouldReuseParent =
-    reuseParentOnViewport &&
+  const shouldReuseParentViewport =
+    reuseParentViewport &&
     container === null &&
-    parentBreakpoint !== undefined;
+    parentViewportBreakpoint !== undefined;
 
   // Ensure the breakpoints map is sorted from largest value to smallest
   const sortedBreakpoints: _EuiThemeBreakpoints = useMemo(
@@ -83,45 +69,70 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
     [sortedBreakpoints]
   );
 
-  const [measuredBreakpoint, setCurrentBreakpoint] =
-    useState<CurrentEuiBreakpoint>(() => {
-      if (typeof window === 'undefined') {
-        return undefined;
-      }
-      if (container) {
-        return getBreakpoint(getContentInlineSize(container));
-      }
-      if (shouldReuseParent) {
-        return parentBreakpoint;
-      }
-      return getBreakpoint(window.innerWidth);
+  const measureCurrent = () => {
+    if (typeof window === 'undefined' || shouldReuseParentViewport) {
+      return undefined;
+    }
+    if (container) {
+      return getBreakpoint(getContentInlineSize(container));
+    }
+    return getBreakpoint(window.innerWidth);
+  };
+
+  const [measured, setMeasured] = useState<{
+    container: HTMLElement | null;
+    getBreakpoint: typeof getBreakpoint;
+    shouldReuseParentViewport: boolean;
+    breakpoint: CurrentEuiBreakpoint;
+  }>(() => ({
+    container,
+    getBreakpoint,
+    shouldReuseParentViewport,
+    breakpoint: measureCurrent(),
+  }));
+
+  if (
+    measured.container !== container ||
+    measured.getBreakpoint !== getBreakpoint ||
+    measured.shouldReuseParentViewport !== shouldReuseParentViewport
+  ) {
+    setMeasured({
+      container,
+      getBreakpoint,
+      shouldReuseParentViewport,
+      breakpoint: measureCurrent(),
     });
+  }
 
   useIsomorphicLayoutEffect(() => {
     if (container) {
-      setCurrentBreakpoint(getBreakpoint(getContentInlineSize(container)));
       return observeInlineSize(container, (inlineSize) => {
-        setCurrentBreakpoint(getBreakpoint(inlineSize));
+        const next = getBreakpoint(inlineSize);
+        setMeasured((prev) =>
+          prev.breakpoint === next ? prev : { ...prev, breakpoint: next }
+        );
       });
     }
 
-    if (shouldReuseParent) {
+    if (shouldReuseParentViewport) {
       return;
     }
 
-    setCurrentBreakpoint(getBreakpoint(window.innerWidth));
     const onWindowResize = throttle(() => {
-      setCurrentBreakpoint(getBreakpoint(window.innerWidth));
+      const next = getBreakpoint(window.innerWidth);
+      setMeasured((prev) =>
+        prev.breakpoint === next ? prev : { ...prev, breakpoint: next }
+      );
     }, 50);
 
     window.addEventListener('resize', onWindowResize);
 
     return () => window.removeEventListener('resize', onWindowResize);
-  }, [container, getBreakpoint, shouldReuseParent]);
+  }, [container, getBreakpoint, shouldReuseParentViewport]);
 
-  const currentBreakpoint = shouldReuseParent
-    ? parentBreakpoint
-    : measuredBreakpoint;
+  const currentBreakpoint = shouldReuseParentViewport
+    ? parentViewportBreakpoint
+    : measured.breakpoint;
   const viewportBreakpoint = container
     ? parentViewportBreakpoint
     : currentBreakpoint;
@@ -133,3 +144,30 @@ export const CurrentEuiBreakpointProvider: FunctionComponent<
     </ViewportEuiBreakpointContext.Provider>
   );
 };
+
+/**
+ * Returns the current breakpoint based on window width.
+ * Typically only called by the top-level `EuiProvider` (to reduce the number
+ * of window resize listeners on the page). Also conditionally called if a
+ * nested `EuiThemeProvider` defines a `modify.breakpoint` override
+ */
+export const CurrentEuiBreakpointProvider: FunctionComponent<
+  PropsWithChildren
+> = ({ children }) => (
+  <BreakpointProviderInternal reuseParentViewport={false}>
+    {children}
+  </BreakpointProviderInternal>
+);
+
+/**
+ * Internal breakpoint provider for `EuiBreakpointContainer`, `EuiBreakpointScope`,
+ * and portal scopes. Reuses the ancestor viewport breakpoint when unscoped so
+ * nested scopes don't attach duplicate window resize listeners.
+ */
+export const ScopedEuiBreakpointProvider: FunctionComponent<
+  PropsWithChildren
+> = ({ children }) => (
+  <BreakpointProviderInternal reuseParentViewport={true}>
+    {children}
+  </BreakpointProviderInternal>
+);

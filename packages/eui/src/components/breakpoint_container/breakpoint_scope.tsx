@@ -9,10 +9,10 @@
 import React, { FunctionComponent, PropsWithChildren, useContext } from 'react';
 
 import {
-  CurrentEuiBreakpointProvider,
   EuiBreakpointContainerContext,
   EuiBreakpointContainerEnabledContext,
   getEuiBreakpointContainer,
+  ScopedEuiBreakpointProvider,
 } from '../../services/breakpoint';
 import { EuiEmotionThemeProvider } from '../../services/theme/emotion';
 
@@ -20,17 +20,12 @@ const BreakpointScopeProviders: FunctionComponent<
   PropsWithChildren<{
     enabled: boolean;
     container: HTMLElement | null;
-    reuseParentOnViewport?: boolean;
   }>
-> = ({ enabled, container, reuseParentOnViewport = true, children }) => (
+> = ({ enabled, container, children }) => (
   <EuiBreakpointContainerEnabledContext.Provider value={enabled}>
     <EuiEmotionThemeProvider>
       <EuiBreakpointContainerContext.Provider value={container}>
-        <CurrentEuiBreakpointProvider
-          reuseParentOnViewport={reuseParentOnViewport}
-        >
-          {children}
-        </CurrentEuiBreakpointProvider>
+        <ScopedEuiBreakpointProvider>{children}</ScopedEuiBreakpointProvider>
       </EuiBreakpointContainerContext.Provider>
     </EuiEmotionThemeProvider>
   </EuiBreakpointContainerEnabledContext.Provider>
@@ -60,14 +55,12 @@ export const EuiBreakpointScope: FunctionComponent<EuiBreakpointScopeProps> = ({
   element,
   children,
 }) => {
-  const parentContainer = useContext(EuiBreakpointContainerContext);
   const container = element ? getEuiBreakpointContainer(element) : null;
 
   return (
     <BreakpointScopeProviders
       enabled={container !== null}
       container={container}
-      reuseParentOnViewport={parentContainer === null}
     >
       {children}
     </BreakpointScopeProviders>
@@ -82,6 +75,8 @@ EuiBreakpointScope.displayName = 'EuiBreakpointScope';
  * outside any container (e.g. `document.body`) from an already-scoped parent,
  * falls back to `node.ownerDocument.body` so CSS rules computed above the
  * portal and hooks/styles inside the portal measure the same `body` box.
+ * Short-circuits when both parent and target are unscoped so non-adopting apps
+ * pay no extra provider overhead per portal.
  */
 export const EuiPortalBreakpointScope: FunctionComponent<
   PropsWithChildren<{ node: Element }>
@@ -91,11 +86,12 @@ export const EuiPortalBreakpointScope: FunctionComponent<
   const container =
     nearestContainer ?? (parentEnabled ? node.ownerDocument.body : null);
 
+  if (container === null) {
+    return <>{children}</>;
+  }
+
   return (
-    <BreakpointScopeProviders
-      enabled={container !== null}
-      container={container}
-    >
+    <BreakpointScopeProviders enabled={true} container={container}>
       {children}
     </BreakpointScopeProviders>
   );

@@ -15,7 +15,11 @@ import {
   getContentInlineSize,
   useCurrentEuiBreakpoint,
 } from '../../services/breakpoint';
-import { useEuiMemoizedStyles, UseEuiTheme } from '../../services/theme';
+import {
+  useEuiMemoizedStyles,
+  useEuiTheme,
+  UseEuiTheme,
+} from '../../services/theme';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
 import { useIsPushed } from '../flyout/hooks';
@@ -140,7 +144,12 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
   shouldRenderCustomStyles(<EuiBreakpointContainer />);
 
   it('scopes children to the container, isolates memoized styles by mode, and injects the body fallback rule', () => {
-    const { getByTestSubject, unmount } = render(
+    const getHeadStyles = () =>
+      Array.from(document.head.querySelectorAll('style'))
+        .map((el) => el.textContent)
+        .join('\n');
+
+    const { getByTestSubject, rerender, unmount } = render(
       <>
         <BreakpointProbe testId="outside" />
         <EuiBreakpointContainer component="main" data-test-subj="first">
@@ -156,11 +165,9 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     expect(getByTestSubject('first')).toHaveAttribute(
       'data-eui-breakpoint-container'
     );
-    expect(
-      Array.from(document.head.querySelectorAll('style'))
-        .map((el) => el.textContent)
-        .join('\n')
-    ).toContain('body{container:euiBreakpointContainer/inline-size;}');
+    expect(getHeadStyles()).toContain(
+      'body{container:euiBreakpointContainer/inline-size;}'
+    );
 
     const outsideStyles =
       getByTestSubject('outside').getAttribute('data-styles')!;
@@ -196,15 +203,26 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     });
     expect(getByTestSubject('inside-first').textContent).toBe('s');
 
+    // Unmounting one of two containers leaves the body fallback intact for the remaining one.
+    rerender(
+      <>
+        <BreakpointProbe testId="outside" />
+        <EuiBreakpointContainer component="main" data-test-subj="first">
+          <BreakpointProbe testId="inside-first" />
+        </EuiBreakpointContainer>
+      </>
+    );
+    expect(getHeadStyles()).toContain(
+      'body{container:euiBreakpointContainer/inline-size;}'
+    );
+
     unmount();
-    expect(
-      Array.from(document.head.querySelectorAll('style'))
-        .map((el) => el.textContent)
-        .join('\n')
-    ).not.toContain('body{container:euiBreakpointContainer/inline-size;}');
+    expect(getHeadStyles()).not.toContain(
+      'body{container:euiBreakpointContainer/inline-size;}'
+    );
   });
 
-  it('scopes EuiBreakpointScope to the nearest ancestor container and re-measures window immediately when unscoped', () => {
+  it('scopes EuiBreakpointScope to the nearest ancestor container without torn renders and re-measures window when unscoped', () => {
     const hostContainer = document.createElement('div');
     hostContainer.setAttribute('data-eui-breakpoint-container', '');
     mockElementWidth(hostContainer, 640);
@@ -215,9 +233,26 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     const outsideTarget = document.createElement('div');
     document.body.appendChild(outsideTarget);
 
+    const observedRenders: Array<{
+      breakpointContainer: boolean | undefined;
+      breakpoint: string | undefined;
+    }> = [];
+    const RenderObserver = () => {
+      const { breakpointContainer } = useEuiTheme();
+      const breakpoint = useCurrentEuiBreakpoint();
+      observedRenders.push({ breakpointContainer, breakpoint });
+      return <BreakpointProbe testId="scoped" />;
+    };
+
     const { getByTestSubject, rerender } = render(
+      <EuiBreakpointScope element={null}>
+        <RenderObserver />
+      </EuiBreakpointScope>
+    );
+
+    rerender(
       <EuiBreakpointScope element={mountTarget}>
-        <BreakpointProbe testId="scoped" />
+        <RenderObserver />
       </EuiBreakpointScope>
     );
 
@@ -225,6 +260,10 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     expect(getByTestSubject('scoped').getAttribute('data-styles')).toContain(
       '@container euiBreakpointContainer (width < 768px)'
     );
+    expect(observedRenders).toEqual([
+      { breakpointContainer: false, breakpoint: 'xl' },
+      { breakpointContainer: true, breakpoint: 's' },
+    ]);
 
     rerender(
       <EuiBreakpointScope element={outsideTarget}>
