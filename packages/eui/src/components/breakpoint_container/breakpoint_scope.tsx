@@ -75,8 +75,6 @@ EuiBreakpointScope.displayName = 'EuiBreakpointScope';
  * outside any container (e.g. `document.body`) from an already-scoped parent,
  * falls back to `node.ownerDocument.body` so CSS rules computed above the
  * portal and hooks/styles inside the portal measure the same `body` box.
- * Short-circuits when both parent and target are unscoped so non-adopting apps
- * pay no extra provider overhead per portal.
  */
 export const EuiPortalBreakpointScope: FunctionComponent<
   PropsWithChildren<{ node: Element }>
@@ -86,6 +84,8 @@ export const EuiPortalBreakpointScope: FunctionComponent<
   const container =
     nearestContainer ?? (parentEnabled ? node.ownerDocument.body : null);
 
+  // Skip provider overhead for portals in unscoped apps; assumes an ancestor
+  // EuiBreakpointScope doesn't toggle between null and a container while open.
   if (container === null) {
     return <>{children}</>;
   }

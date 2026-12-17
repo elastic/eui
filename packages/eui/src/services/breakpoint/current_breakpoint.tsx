@@ -51,6 +51,8 @@ const BreakpointProviderInternal: FunctionComponent<
   } = useEuiTheme();
   const container = useContext(EuiBreakpointContainerContext);
   const parentViewportBreakpoint = useContext(ViewportEuiBreakpointContext);
+  // Reuse the ancestor viewport breakpoint to avoid extra window resize listeners
+  // (assumes nested modify.breakpoint themes aren't reset to viewport mode inside a container).
   const shouldReuseParentViewport =
     reuseParentViewport &&
     container === null &&
