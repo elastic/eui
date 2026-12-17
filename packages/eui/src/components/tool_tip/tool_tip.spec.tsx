@@ -18,6 +18,10 @@ import { EuiModal } from '../modal';
 import { EuiPopover } from '../popover';
 import { EuiToolTip } from './tool_tip';
 import { testRepositionOnScroll } from '../../test/cypress/test_reposition_on_scroll';
+import {
+  setStableScrollbarGutter,
+  resetScrollbarGutter,
+} from '../../test/cypress/scrollbar_gutter';
 
 describe('EuiToolTip', () => {
   it('shows the tooltip on hover and hides it on mouseout', () => {
@@ -373,6 +377,45 @@ describe('EuiToolTip', () => {
           shouldReposition: false,
           propValue: false,
           componentDefaultValue: true,
+        });
+      });
+    });
+  });
+
+  describe('with `scrollbar-gutter: stable` on the root element', () => {
+    afterEach(() => {
+      resetScrollbarGutter();
+    });
+
+    [false, true].forEach((withScrollbar) => {
+      it(`centers a tooltip on an anchor in the right half of the page ${
+        withScrollbar ? 'with' : 'without'
+      } a scrollbar`, () => {
+        setStableScrollbarGutter({ withScrollbar });
+        cy.mount(
+          <div
+            css={{ display: 'flex', justifyContent: 'flex-end', padding: 100 }}
+          >
+            <EuiToolTip
+              content="Tooltip"
+              position="top"
+              data-test-subj="tooltip"
+            >
+              <EuiButton data-test-subj="anchor">Anchor</EuiButton>
+            </EuiToolTip>
+          </div>
+        );
+        cy.get('[data-test-subj="anchor"]').trigger('mouseover');
+        cy.get('[data-test-subj="tooltip"]').should('exist');
+
+        cy.get('[data-test-subj="anchor"]').then(($anchor) => {
+          const anchor = $anchor[0].getBoundingClientRect();
+          cy.get('[data-test-subj="tooltip"]').should(($tooltip) => {
+            const tooltip = $tooltip[0].getBoundingClientRect();
+            const anchorCenter = anchor.left + anchor.width / 2;
+            const tooltipCenter = tooltip.left + tooltip.width / 2;
+            expect(tooltipCenter).to.be.closeTo(anchorCenter, 1);
+          });
         });
       });
     });

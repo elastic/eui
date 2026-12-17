@@ -21,6 +21,10 @@ import React, {
 import { EuiButton, EuiConfirmModal } from '../../components';
 import { EuiPopover, EuiPopoverProps } from './popover';
 import { testRepositionOnScroll } from '../../test/cypress/test_reposition_on_scroll';
+import {
+  setStableScrollbarGutter,
+  resetScrollbarGutter,
+} from '../../test/cypress/scrollbar_gutter';
 
 const PopoverToggle: FC<{ onClick: MouseEventHandler<HTMLButtonElement> }> = ({
   onClick,
@@ -376,6 +380,40 @@ describe('EuiPopover', () => {
           expect(portal).to.have.lengthOf(1);
           expect(sibling).to.have.lengthOf(1);
           expect(sibling.get(0).nextElementSibling).to.equal(portal.get(0));
+        });
+      });
+    });
+  });
+
+  describe('with `scrollbar-gutter: stable` on the root element', () => {
+    afterEach(() => {
+      resetScrollbarGutter();
+    });
+
+    [false, true].forEach((withScrollbar) => {
+      it(`keeps a popover at the right edge inside the layout viewport ${
+        withScrollbar ? 'with' : 'without'
+      } a scrollbar`, () => {
+        setStableScrollbarGutter({ withScrollbar }).then((layoutWidth) => {
+          cy.mount(
+            <div css={{ display: 'flex', justifyContent: 'flex-end' }}>
+              <EuiPopover
+                button={<EuiButton>Anchor</EuiButton>}
+                isOpen={true}
+                closePopover={() => {}}
+                aria-label="Scrollbar gutter test popover"
+                anchorPosition="downCenter"
+                buffer={0}
+                panelProps={{ 'data-test-subj': 'popoverPanel' }}
+              >
+                <div css={{ inlineSize: 300 }}>Popover content</div>
+              </EuiPopover>
+            </div>
+          );
+          cy.get('[data-test-subj="popoverPanel"]').should(($panel) => {
+            const panel = $panel[0].getBoundingClientRect();
+            expect(panel.right).to.be.at.most(layoutWidth + 0.5);
+          });
         });
       });
     });

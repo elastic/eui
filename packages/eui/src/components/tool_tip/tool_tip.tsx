@@ -30,6 +30,7 @@ import {
   keys,
 } from '../../services';
 import { getRepositionOnScroll } from '../../services/popover/reposition_on_scroll';
+import { getViewportWidth } from '../../services/popover/viewport_width';
 import { type EuiPopoverPosition } from '../../services/popover';
 import { EuiResizeObserver } from '../observer/resize_observer';
 import { EuiPortal } from '../portal';
@@ -225,8 +226,7 @@ export const EuiToolTip = forwardRef<EuiToolTipRef, EuiToolTipProps>(
       // once for a subsequent position correction) and cause a flash rerender and reposition.
       // To prevent this, we can orient from the right so that text line wrapping does not occur, negating
       // the second resizeObserver callback call.
-      const windowWidth =
-        document.documentElement.clientWidth || window.innerWidth;
+      const windowWidth = getViewportWidth();
       const useRightValue = windowWidth / 2 < left;
 
       const newToolTipStyles: ToolTipStyles = {

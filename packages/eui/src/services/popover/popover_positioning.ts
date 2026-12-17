@@ -7,6 +7,7 @@
  */
 
 import { EuiPopoverPosition } from './types';
+import { getViewportWidth } from './viewport_width';
 
 type Dimension = 'height' | 'width';
 
@@ -141,8 +142,8 @@ export function findPopoverPosition({
   // calculate the window's bounds
   // window.(innerWidth|innerHeight) do not account for scrollbars
   // so prefer the clientWidth/clientHeight of the DOM if available
-  const documentWidth =
-    document.documentElement.clientWidth || window.innerWidth;
+  // (see getViewportWidth for why clientWidth alone isn't enough)
+  const documentWidth = getViewportWidth();
   const documentHeight =
     document.documentElement.clientHeight || window.innerHeight;
   const windowBoundingBox: EuiClientRect = {
