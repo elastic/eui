@@ -53,9 +53,7 @@ describe('EuiPanel', () => {
       test('is false by default when the color is transparent', () => {
         const { container } = render(<EuiPanel color="transparent" />);
 
-        expect(container.firstChild).not.toHaveStyleRule('border', undefined, {
-          target: '::after',
-        });
+expect(container.firstChild).not.toHaveStyleRule('border', expect.anything(), { target: '::after' });
       });
       test('can be true when the color is transparent', () => {
         const { container } = render(
