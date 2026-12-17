@@ -28,7 +28,7 @@ import { CurrentCustomBreakpointPreview } from './current_custom_breakpoint_prev
 For most of your usages we recommend using the [responsive utilities](../../utilities/breakpoints.mdx) **instead** of consuming the theme values directly.
 
 :::tip Container-scoped breakpoints
-By default, the hooks below measure the browser window and generate `@media` queries. Inside [`EuiBreakpointContainer`](../../../../utilities/container-queries.mdx#breakpoint-containers) (Beta) — or [`EuiBreakpointScope`](../../../../utilities/container-queries.mdx#nested-react-roots) for separate React roots — they measure the nearest breakpoint container's content-box width and generate `@container` queries instead.
+Inside [`EuiBreakpointContainer`](../../../../utilities/container-queries.mdx#breakpoint-containers) (Beta) (or [`EuiBreakpointScope`](../../../../utilities/container-queries.mdx#nested-react-roots) for separate React roots), these hooks measure the container width and emit `@container` queries instead of viewport `@media`.
 :::
 
 ## Default values

@@ -160,12 +160,14 @@ so that the calculation can be done on the right element.
 
 ## Breakpoint containers <EuiBetaBadge size="s" label="Beta" color="accent" /> {#breakpoint-containers}
 
-`euiContainerQuery` lets an individual component query its own parent box. When an application shell has persistent sidebars, navigation panels, or push flyouts that narrow the main content region, wrapping that region in **EuiBreakpointContainer** switches EUI's responsive components (`EuiFlexGroup`, `EuiPageTemplate`, `EuiShowFor`), CSS breakpoint mixins (`euiBreakpoint`, `euiMinBreakpoint`, `euiMaxBreakpoint`), and JS breakpoint hooks (`useCurrentEuiBreakpoint`, `useIsWithinBreakpoints`) to measure the container width instead of the browser window.
+Wrap a main content region in **EuiBreakpointContainer** when sidebars, navigation panels, or push flyouts make it narrower than the browser window.
 
-Elements outside **EuiBreakpointContainer** continue to resolve against the viewport (`@media` and `window.innerWidth`). Portals rendered via **EuiPortal** automatically re-scope to their target DOM node — resetting to viewport mode when portaled to `document.body`, or following a nearer **EuiBreakpointContainer** when inserted inside one. When writing custom portaled components, compute responsive styles inside **EuiPortal** so they pick up the portal target's breakpoint scope.
+- **Inside the container:** EUI responsive components (`EuiFlexGroup`, `EuiPageTemplate`, `EuiShowFor`), breakpoint mixins (`euiBreakpoint`, `euiMinBreakpoint`, `euiMaxBreakpoint`), and breakpoint hooks (`useCurrentEuiBreakpoint`, `useIsWithinBreakpoints`) measure the container width instead of the window.
+- **Outside the container:** Everything keeps viewport `@media` and `window.innerWidth`.
+- **Portals:** **EuiPortal** follows its target DOM node (viewport mode when portaled to `document.body`, or the nearest **EuiBreakpointContainer** when inserted inside one). For custom portaled components, compute responsive styles inside **EuiPortal**.
 
 :::note Inline-size containment
-**EuiBreakpointContainer** sets `container: euiBreakpointContainer / inline-size`, so its width must come from its parent layout (such as a block wrapper, grid track, or flex item) rather than shrinking to fit its children.
+**EuiBreakpointContainer** sets `container: euiBreakpointContainer / inline-size`. Its width must come from its parent layout (block wrapper, grid track, or flex item), not shrink-to-fit content.
 :::
 
 <Demo isSourceOpen>
@@ -228,7 +230,7 @@ Elements outside **EuiBreakpointContainer** continue to resolve against the view
 
 ### Nested React roots {#nested-react-roots}
 
-React context does not cross separate `createRoot` or `ReactDOM.render` calls. If an application mounts nested React roots inside an ancestor **EuiBreakpointContainer**, wrap the nested root's provider children with **EuiBreakpointScope** and pass the DOM element where that root is mounted:
+React context does not cross separate `createRoot` or `ReactDOM.render` calls. Wrap a nested root's children in **EuiBreakpointScope** with its mount element so it picks up an ancestor **EuiBreakpointContainer**:
 
 ```tsx
 <EuiProvider>
@@ -238,7 +240,7 @@ React context does not cross separate `createRoot` or `ReactDOM.render` calls. I
 </EuiProvider>
 ```
 
-`EuiBreakpointScope` resolves `element.closest('[data-eui-breakpoint-container]')` synchronously during render. Roots mounted inside a container follow that container, while roots mounted outside stay in viewport mode.
+`EuiBreakpointScope` checks `element.closest('[data-eui-breakpoint-container]')` during render. Roots outside any container stay in viewport mode.
 
 ## Props
 
