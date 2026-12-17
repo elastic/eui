@@ -135,7 +135,10 @@ export interface _EuiThemeTitle {
    */
   weight: keyof _EuiThemeFontWeights;
   /**
-   * Letter-spacing applied to titles and headings
+   * Letter-spacing applied to titles and headings.
+   *
+   * The larger title sizes (`s`, `m` and `l`) are `0.4px` tighter. This only
+   * applies to `px` values; other units are used as is for all sizes.
    */
   letterSpacing: CSSProperties['letterSpacing'];
 }

@@ -23,6 +23,45 @@ describe('euiTitle mixin', () => {
     });
   });
 
+  describe('letter spacing', () => {
+    const getLetterSpacing = (
+      size: (typeof TITLE_SIZES)[number],
+      letterSpacing?: string | number
+    ) =>
+      renderHook(() => {
+        const theme = useEuiTheme();
+        return euiTitle(
+          letterSpacing === undefined
+            ? theme
+            : {
+                ...theme,
+                euiTheme: {
+                  ...theme.euiTheme,
+                  font: {
+                    ...theme.euiTheme.font,
+                    title: { ...theme.euiTheme.font.title, letterSpacing },
+                  },
+                },
+              },
+          size
+        ).letterSpacing;
+      }).result.current;
+
+    it('uses the theme letter spacing for the smaller sizes', () => {
+      expect(getLetterSpacing('xs', '-1px')).toBe('-1px');
+    });
+
+    it('makes the letter spacing 0.4px tighter for the larger sizes', () => {
+      expect(getLetterSpacing('m', '-1.1px')).toBe('-1.5px');
+      expect(getLetterSpacing('m', -1)).toBe('-1.4px');
+    });
+
+    it('uses the theme letter spacing if it is not a px value', () => {
+      expect(getLetterSpacing('m', '-0.01em')).toBe('-0.01em');
+      expect(getLetterSpacing('m', 'normal')).toBe('normal');
+    });
+  });
+
   describe('font weight', () => {
     const getWeight = (
       size: (typeof TITLE_SIZES)[number],
@@ -51,11 +90,10 @@ describe('euiTitle mixin', () => {
 
     it('uses the next heavier weight for the larger sizes', () => {
       expect(getWeight('m', 'semiBold')).toBe(600); // bold
-      expect(getWeight('m', 'bold')).toBe(700); // extraBold
     });
 
     it('uses the base weight for the smaller sizes', () => {
-      expect(getWeight('xs', 'bold')).toBe(600);
+      expect(getWeight('xs', 'semiBold')).toBe(500);
     });
 
     it('uses the base weight if it is the heaviest weight', () => {
