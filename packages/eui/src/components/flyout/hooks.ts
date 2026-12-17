@@ -8,11 +8,14 @@
 
 import { useContext } from 'react';
 import { useIsWithinMinBreakpoint, useEuiTheme } from '../../services';
-import { EuiBreakpointContainerContext } from '../../services/breakpoint';
-import { ViewportEuiBreakpointContext } from '../../services/breakpoint/current_breakpoint';
+import {
+  EuiBreakpointContainerContext,
+  ViewportEuiBreakpointContext,
+} from '../../services/breakpoint';
 import { EuiFlyoutProps } from './flyout';
 import { usePropsWithComponentDefaults } from '../provider/component_defaults';
 import { DEFAULT_PUSH_MIN_BREAKPOINT, DEFAULT_TYPE } from './const';
+
 /**
  * Determines if a flyout should be rendered in a "pushed" state based on its
  * configuration and the current window or container size.

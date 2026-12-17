@@ -162,7 +162,7 @@ so that the calculation can be done on the right element.
 
 `euiContainerQuery` lets an individual component query its own parent box. When an application shell has persistent sidebars, navigation panels, or push flyouts that narrow the main content region, wrapping that region in **EuiBreakpointContainer** switches EUI's responsive components (`EuiFlexGroup`, `EuiPageTemplate`, `EuiShowFor`), CSS breakpoint mixins (`euiBreakpoint`, `euiMinBreakpoint`, `euiMaxBreakpoint`), and JS breakpoint hooks (`useCurrentEuiBreakpoint`, `useIsWithinBreakpoints`) to measure the container width instead of the browser window.
 
-Elements outside **EuiBreakpointContainer** continue to resolve against the viewport (`@media` and `window.innerWidth`). Portals rendered via **EuiPortal** automatically re-scope to their target DOM node (`document.body` by default, or a nearer **EuiBreakpointContainer** when inserted inside one).
+Elements outside **EuiBreakpointContainer** continue to resolve against the viewport (`@media` and `window.innerWidth`). Portals rendered via **EuiPortal** automatically re-scope to their target DOM node — resetting to viewport mode when portaled to `document.body`, or following a nearer **EuiBreakpointContainer** when inserted inside one. When writing custom portaled components, compute responsive styles inside **EuiPortal** so they pick up the portal target's breakpoint scope.
 
 :::note Inline-size containment
 **EuiBreakpointContainer** sets `container: euiBreakpointContainer / inline-size`, so its width must come from its parent layout (such as a block wrapper, grid track, or flex item) rather than shrinking to fit its children.

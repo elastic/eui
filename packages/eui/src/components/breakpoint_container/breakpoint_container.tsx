@@ -20,7 +20,6 @@ import React, {
   useMemo,
   useState,
 } from 'react';
-import { Global } from '@emotion/react';
 import classNames from 'classnames';
 
 import { euiContainerCSS } from '../../global_styling/mixins/_container_query';
@@ -28,7 +27,6 @@ import {
   EUI_BREAKPOINT_CONTAINER,
   EUI_BREAKPOINT_CONTAINER_ATTRIBUTE,
   EuiBreakpointContainerContext,
-  EuiBreakpointContainerEnabledContext,
 } from '../../services/breakpoint';
 import { useCombinedRefs } from '../../services';
 import { CommonProps } from '../common';
@@ -38,9 +36,6 @@ const breakpointContainerCSS = euiContainerCSS(
   'inline-size',
   EUI_BREAKPOINT_CONTAINER
 );
-const bodyFallbackStyles = {
-  body: { container: `${EUI_BREAKPOINT_CONTAINER} / inline-size` },
-};
 
 /**
  * @beta
@@ -54,7 +49,9 @@ export type EuiBreakpointContainerProps<
      * HTML element or React component rendered as the breakpoint container.
      * Its inline size must be determined from outside (not shrink-to-fit
      * content), and callers should wrap rather than overriding `container-name`
-     * on this element.
+     * on this element. Children are wrapped in a context provider, so
+     * components that inspect direct children (such as `EuiPageTemplate`)
+     * should be rendered inside rather than passed as `component`.
      */
     component?: TComponent;
   };
@@ -68,7 +65,6 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
   }: EuiBreakpointContainerProps<TComponent>,
   ref: ForwardedRef<ComponentRef<TComponent>>
 ): ReactElement<EuiBreakpointContainerProps<TComponent>, TComponent> => {
-  const parentEnabled = useContext(EuiBreakpointContainerEnabledContext);
   const parentContainer = useContext(EuiBreakpointContainerContext);
   const [containerElement, setContainerElement] = useState<HTMLElement | null>(
     null
@@ -91,7 +87,6 @@ const EuiBreakpointContainerInternal = <TComponent extends ElementType>(
       className={classes}
       css={breakpointContainerCSS}
     >
-      {!parentEnabled && <Global styles={bodyFallbackStyles} />}
       <BreakpointScopeProviders
         enabled={true}
         container={containerElement ?? parentContainer}

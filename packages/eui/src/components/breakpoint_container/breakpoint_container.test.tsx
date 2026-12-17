@@ -22,7 +22,9 @@ import {
 } from '../../services/theme';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
+import { EuiFlyout } from '../flyout';
 import { useIsPushed } from '../flyout/hooks';
+import { EuiModal } from '../modal';
 import { _EuiPageBottomBar as EuiPageBottomBar } from '../page_template/bottom_bar/page_bottom_bar';
 import { EuiPortal } from '../portal';
 import { EuiBreakpointContainer } from './breakpoint_container';
@@ -143,14 +145,14 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
 
   shouldRenderCustomStyles(<EuiBreakpointContainer />);
 
-  it('scopes children to the container, isolates memoized styles by mode, and injects the body fallback rule', () => {
+  it('scopes children to the container, isolates memoized styles by mode, and avoids body containment', () => {
     const getHeadStyles = () =>
       Array.from(document.head.querySelectorAll('style'))
         .map((el) => el.textContent)
         .join('\n');
 
     let capturedMainEl: HTMLElement | null = null;
-    const { getByTestSubject, rerender, unmount } = render(
+    const { getByTestSubject } = render(
       <>
         <BreakpointProbe testId="outside" />
         <EuiBreakpointContainer
@@ -165,7 +167,6 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
             <BreakpointProbe testId="inside-nested" />
           </EuiBreakpointContainer>
         </EuiBreakpointContainer>
-        <EuiBreakpointContainer data-test-subj="sibling" />
       </>
     );
 
@@ -174,9 +175,8 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
     expect(getByTestSubject('first')).toHaveAttribute(
       'data-eui-breakpoint-container'
     );
-    expect(getHeadStyles()).toContain(
-      'body{container:euiBreakpointContainer/inline-size;}'
-    );
+    // Avoid `body { container: ... }` so `body { overflow: hidden }` scroll lock keeps working.
+    expect(getHeadStyles()).not.toContain('body{container:');
 
     const outsideStyles =
       getByTestSubject('outside').getAttribute('data-styles')!;
@@ -211,24 +211,6 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
       );
     });
     expect(getByTestSubject('inside-first').textContent).toBe('s');
-
-    // Unmounting one sibling top-level container leaves the body fallback intact for the remaining one.
-    rerender(
-      <>
-        <BreakpointProbe testId="outside" />
-        <EuiBreakpointContainer component="main" data-test-subj="first">
-          <BreakpointProbe testId="inside-first" />
-        </EuiBreakpointContainer>
-      </>
-    );
-    expect(getHeadStyles()).toContain(
-      'body{container:euiBreakpointContainer/inline-size;}'
-    );
-
-    unmount();
-    expect(getHeadStyles()).not.toContain(
-      'body{container:euiBreakpointContainer/inline-size;}'
-    );
   });
 
   it('scopes EuiBreakpointScope to the nearest ancestor container without torn renders and re-measures window when unscoped', () => {
@@ -383,10 +365,10 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
       getByTestSubject('portal-probe').getAttribute('data-styles')
     ).toContain('@container euiBreakpointContainer (width < 768px)');
 
-    expect(getByTestSubject('body-portal-probe').textContent).toBe('l');
+    expect(getByTestSubject('body-portal-probe').textContent).toBe('xl');
     expect(
       getByTestSubject('body-portal-probe').getAttribute('data-styles')
-    ).toContain('@container euiBreakpointContainer (width < 768px)');
+    ).toContain('@media only screen and (max-width: 767px)');
 
     targetContainer.remove();
   });
@@ -451,5 +433,39 @@ describe('EuiBreakpointContainer and EuiBreakpointScope', () => {
 
     expect(getByTestSubject('narrow-app-probe').textContent).toBe('s');
     expect(getByTestSubject('push-probe').textContent).toBe('true');
+  });
+
+  it('keeps EuiFlyout and EuiModal shell styles in viewport mode inside a container', () => {
+    const getHeadStyles = () =>
+      Array.from(document.head.querySelectorAll('style'))
+        .map((el) => el.textContent)
+        .join('\n');
+
+    const { getByTestSubject } = render(
+      <EuiBreakpointContainer>
+        <EuiFlyout
+          aria-label="Push flyout"
+          type="push"
+          size="m"
+          onClose={() => {}}
+          ownFocus={false}
+        >
+          <BreakpointProbe testId="push-flyout-child" />
+        </EuiFlyout>
+        <EuiModal aria-label="Test modal" onClose={() => {}}>
+          <BreakpointProbe testId="modal-child" />
+        </EuiModal>
+      </EuiBreakpointContainer>
+    );
+
+    const headStyles = getHeadStyles();
+    expect(headStyles).not.toContain('@container euiBreakpointContainer');
+    expect(headStyles).toContain('@media only screen and (max-width: 767px)');
+    expect(
+      getByTestSubject('push-flyout-child').getAttribute('data-styles')
+    ).toContain('@media only screen and (max-width: 767px)');
+    expect(
+      getByTestSubject('modal-child').getAttribute('data-styles')
+    ).toContain('@media only screen and (max-width: 767px)');
   });
 });

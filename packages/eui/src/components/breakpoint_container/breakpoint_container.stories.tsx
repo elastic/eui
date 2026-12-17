@@ -89,7 +89,7 @@ const ResizableDemo = () => {
           >
             <EuiFlyoutHeader hasBorder>
               <EuiTitle size="m">
-                <h2>Portaled flyout (follows body fallback)</h2>
+                <h2>Portaled flyout (resets to viewport)</h2>
               </EuiTitle>
             </EuiFlyoutHeader>
             <EuiFlyoutBody>

@@ -19,7 +19,7 @@ import { EuiBreakpointContainer } from './breakpoint_container';
 import { EuiBreakpointScope } from './breakpoint_scope';
 
 describe('EuiBreakpointContainer and EuiBreakpointScope SSR', () => {
-  it('renders children synchronously and registers the body fallback in the Emotion cache', () => {
+  it('renders children synchronously without injecting body containment', () => {
     const ssrCache = createCache({ key: 'ssr' });
     const html = renderToString(
       <EuiProvider cache={ssrCache}>
@@ -34,8 +34,8 @@ describe('EuiBreakpointContainer and EuiBreakpointScope SSR', () => {
     expect(html).toContain('<main');
     expect(html).toContain('data-eui-breakpoint-container=""');
     expect(html).toContain('<span>server content</span>');
-    expect(Object.values(ssrCache.inserted).join('\n')).toContain(
-      'body{container:euiBreakpointContainer/inline-size;}'
+    expect(Object.values(ssrCache.inserted).join('\n')).not.toContain(
+      'body{container:'
     );
   });
 });

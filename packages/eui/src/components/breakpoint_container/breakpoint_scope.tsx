@@ -71,27 +71,27 @@ EuiBreakpointScope.displayName = 'EuiBreakpointScope';
 
 /**
  * Internal portal re-scoping wrapper shared by `EuiPortal` and
- * `_EuiPageBottomBar`. Resolves the nearest container of `node`; when portaled
- * outside any container (e.g. `document.body`) from an already-scoped parent,
- * falls back to `node.ownerDocument.body` so CSS rules computed above the
- * portal and hooks/styles inside the portal measure the same `body` box.
+ * `_EuiPageBottomBar`. Resolves the nearest `EuiBreakpointContainer` of `node`,
+ * resetting to viewport mode (`@media` and `window`) when portaled outside any
+ * container (e.g. `document.body`).
  */
 export const EuiPortalBreakpointScope: FunctionComponent<
   PropsWithChildren<{ node: Element }>
 > = ({ node, children }) => {
   const parentEnabled = useContext(EuiBreakpointContainerEnabledContext);
-  const nearestContainer = getEuiBreakpointContainer(node);
-  const container =
-    nearestContainer ?? (parentEnabled ? node.ownerDocument.body : null);
+  const container = getEuiBreakpointContainer(node);
 
   // Skip provider overhead for portals in unscoped apps; assumes an ancestor
   // EuiBreakpointScope doesn't toggle between null and a container while open.
-  if (container === null) {
+  if (!parentEnabled && container === null) {
     return <>{children}</>;
   }
 
   return (
-    <BreakpointScopeProviders enabled={true} container={container}>
+    <BreakpointScopeProviders
+      enabled={container !== null}
+      container={container}
+    >
       {children}
     </BreakpointScopeProviders>
   );
