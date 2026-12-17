@@ -57,6 +57,7 @@ declare module '@elastic/eui-theme-borealis/lib/eui_theme_borealis_light.json' {
     euiFontWeightMedium: number;
     euiFontWeightSemiBold: number;
     euiFontWeightBold: number;
+    euiFontWeightExtraBold: number;
     euiCodeFontWeightRegular: number;
     euiCodeFontWeightBold: number;
     euiFormMaxWidth: string;

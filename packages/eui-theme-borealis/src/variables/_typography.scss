@@ -52,19 +52,19 @@ $euiTitles: (
   's': (
     'font-size': $euiFontSizeL,
     'line-height': lineHeightFromBaseline(4),
-    'font-weight': $euiFontWeightBold,
+    'font-weight': $euiFontWeightExtraBold,
     'letter-spacing': -0.2px,
   ),
   'm': (
     'font-size': $euiFontSizeXL,
     'line-height': lineHeightFromBaseline(4),
-    'font-weight': $euiFontWeightBold,
+    'font-weight': $euiFontWeightExtraBold,
     'letter-spacing': -0.2px,
   ),
   'l': (
     'font-size': $euiFontSizeXXL,
     'line-height': lineHeightFromBaseline(5),
-    'font-weight': $euiFontWeightBold,
+    'font-weight': $euiFontWeightExtraBold,
     'letter-spacing': -0.2px,
   ),
 );

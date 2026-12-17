@@ -88,6 +88,7 @@ export const EuiThemeFontWeights = [
   'medium',
   'semiBold',
   'bold',
+  'extraBold',
 ] as const;
 
 export type _EuiThemeFontWeight = (typeof EuiThemeFontWeights)[number];
@@ -103,6 +104,8 @@ export type _EuiThemeFontWeights = {
   semiBold: CSSProperties['fontWeight'];
   /** - Default value: 600 */
   bold: CSSProperties['fontWeight'];
+  /** - Default value: 700 */
+  extraBold: CSSProperties['fontWeight'];
 };
 
 /**
@@ -126,7 +129,9 @@ export interface _EuiThemeBody {
 
 export interface _EuiThemeTitle {
   /**
-   * A font weight key for setting the base weight for titles and headings
+   * A font weight key for setting the base weight for titles and headings.
+   * Applies for smaller sizes (xxxs, xxs, and xs). Larger title sizes (s, m and l)
+   * use the next heavier weight in the theme font scale if available.
    */
   weight: keyof _EuiThemeFontWeights;
   /**
