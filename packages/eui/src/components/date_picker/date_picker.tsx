@@ -64,6 +64,8 @@ const unsupportedProps = [
   'popperPlacement',
   // An internal EUI styling concern that consumers shouldn't need to access
   'defaultInputProps',
+  // An internal EUI styling concern used to scope calendar styles inside the popover portal
+  'calendarContainer',
 ] as const;
 
 type UnsupportedProps = (typeof unsupportedProps)[number];
@@ -280,7 +282,6 @@ export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
           <ReactDatePicker
             adjustDateOnChange={adjustDateOnChange}
             calendarClassName={calendarClassName}
-            calendarContainer={EuiCalendarContainer}
             className={classes}
             defaultInputProps={defaultInputProps}
             customInput={customInput}
@@ -315,6 +316,7 @@ export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
             popperPlacement={popoverPlacement}
             data-test-subj={dataTestSubj}
             {...rest}
+            calendarContainer={EuiCalendarContainer}
           />
         );
       }}
