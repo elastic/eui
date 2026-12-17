@@ -22,4 +22,48 @@ describe('euiTitle mixin', () => {
       });
     });
   });
+
+  describe('font weight', () => {
+    const getWeight = (
+      size: (typeof TITLE_SIZES)[number],
+      titleWeight: 'semiBold' | 'bold' | 'extraBold',
+      removeKey?: 'extraBold'
+    ) =>
+      renderHook(() => {
+        const theme = useEuiTheme();
+        const weight = { ...theme.euiTheme.font.weight };
+        if (removeKey) delete (weight as any)[removeKey];
+        return euiTitle(
+          {
+            ...theme,
+            euiTheme: {
+              ...theme.euiTheme,
+              font: {
+                ...theme.euiTheme.font,
+                weight,
+                title: { ...theme.euiTheme.font.title, weight: titleWeight },
+              },
+            },
+          },
+          size
+        ).fontWeight;
+      }).result.current;
+
+    it('uses the next heavier weight for the larger sizes', () => {
+      expect(getWeight('m', 'semiBold')).toBe(600); // bold
+      expect(getWeight('m', 'bold')).toBe(700); // extraBold
+    });
+
+    it('uses the base weight for the smaller sizes', () => {
+      expect(getWeight('xs', 'bold')).toBe(600);
+    });
+
+    it('uses the base weight if it is the heaviest weight', () => {
+      expect(getWeight('m', 'extraBold')).toBe(700);
+    });
+
+    it('uses the base weight if the next weight is not defined by the theme', () => {
+      expect(getWeight('m', 'bold', 'extraBold')).toBe(600);
+    });
+  });
 });
