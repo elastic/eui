@@ -15,6 +15,7 @@ import {
   _EuiThemeFontScale,
   _FontScaleOptions,
   logicalCSS,
+  EuiThemeFontWeights,
 } from '../../global_styling';
 import { EuiTitleSize } from './title';
 
@@ -46,13 +47,22 @@ export const euiTitle = (
     l: 'xxl',
   };
 
+  const isLargeSize = ['s', 'm', 'l'].includes(scale);
+  const smallFontWeight = euiTheme.font.title.weight;
+  const largeFontWeight =
+    EuiThemeFontWeights[EuiThemeFontWeights.indexOf(smallFontWeight) + 1];
+  const fontWeight =
+    isLargeSize && euiTheme.font.weight[largeFontWeight] != null
+      ? largeFontWeight
+      : smallFontWeight;
+
   return {
     ...euiFontSize(
       euiThemeContext,
       titleScaleToFontSizeScaleMap[scale],
       options
     ),
-    fontWeight: euiTheme.font.weight[euiTheme.font.title.weight],
+    fontWeight: euiTheme.font.weight[fontWeight],
     color: euiTheme.colors.textHeading,
     letterSpacing: euiTheme.font.title.letterSpacing,
   };
