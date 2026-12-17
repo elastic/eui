@@ -31,6 +31,10 @@ const meta: Meta<EuiPanelProps> = {
     element: {
       options: [undefined, 'div', 'button'],
     },
+    hasBorder: {
+      control: 'radio',
+      options: [undefined, true, false],
+    },
     ['aria-label']: {
       if: { arg: 'onClick', eq: true },
     },
@@ -40,7 +44,6 @@ const meta: Meta<EuiPanelProps> = {
     borderRadius: 'm',
     color: 'plain',
     hasShadow: false,
-    hasBorder: true,
     grow: true,
   },
 };
