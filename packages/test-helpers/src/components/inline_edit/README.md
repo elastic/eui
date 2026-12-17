@@ -1,6 +1,6 @@
 # EuiInlineEditObject
 
-Playwright Component Object for [EuiInlineEditText and EuiInlineEditTitle](https://eui.elastic.co/docs/components/forms/inline-edit/).
+Playwright Component Object for [EuiInlineEditText and EuiInlineEditTitle](https://eui.elastic.co/docs/components/forms/text/inline-edit/).
 
 ## Usage
 
@@ -20,7 +20,7 @@ Set `data-test-subj` on `<EuiInlineEditText>` or `<EuiInlineEditTitle>`. EUI spr
 | Member | Description |
 |---|---|
 | `readModeButton` | The read mode button showing the value. Absent while editing. |
-| `input` | The edit mode text input. Absent in read mode. |
+| `input` | The edit mode text input, located by role so an `editModeProps.inputProps` test subject override still works. Absent in read mode. |
 | `saveButton` | The edit mode save button. |
 | `cancelButton` | The edit mode cancel button. |
 | `isEditing()` | Whether the input is shown instead of the read mode button. |

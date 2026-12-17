@@ -13,7 +13,7 @@ import { EuiInlineEditSelectors } from '../../../components/inline_edit/selector
 
 /**
  * Playwright Component Object for {@link
- * https://eui.elastic.co/docs/components/forms/inline-edit/ EuiInlineEditText and EuiInlineEditTitle}.
+ * https://eui.elastic.co/docs/components/forms/text/inline-edit/ EuiInlineEditText and EuiInlineEditTitle}.
  *
  * `testSubj` must be set on the inline edit component itself, EUI spreads it
  * onto the wrapper `<div>`. Both variants share the same markup.
@@ -21,7 +21,7 @@ import { EuiInlineEditSelectors } from '../../../components/inline_edit/selector
 export class EuiInlineEditObject extends BaseObject {
   /** The read mode button showing the value. Absent while editing. */
   readonly readModeButton: Locator;
-  /** The edit mode text input. Absent in read mode. */
+  /** The edit mode text input, located by role so an `inputProps` test subject override still works. Absent in read mode. */
   readonly input: Locator;
   /** The edit mode save button. */
   readonly saveButton: Locator;
@@ -37,7 +37,7 @@ export class EuiInlineEditObject extends BaseObject {
     this.readModeButton = this.root.getByTestId(
       EuiInlineEditSelectors.READ_MODE_BUTTON_TEST_SUBJ
     );
-    this.input = this.root.getByTestId(EuiInlineEditSelectors.INPUT_TEST_SUBJ);
+    this.input = this.root.getByRole('textbox');
     this.saveButton = this.root.getByTestId(
       EuiInlineEditSelectors.SAVE_BUTTON_TEST_SUBJ
     );

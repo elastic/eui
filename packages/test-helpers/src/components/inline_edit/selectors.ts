@@ -8,7 +8,7 @@
 
 /**
  * Stable selectors for
- * {@link https://eui.elastic.co/docs/components/forms/inline-edit/|EuiInlineEditText and EuiInlineEditTitle}.
+ * {@link https://eui.elastic.co/docs/components/forms/text/inline-edit/|EuiInlineEditText and EuiInlineEditTitle}.
  * `*_SELECTOR` values are CSS, `*_TEST_SUBJ` values are `data-test-subj` names EUI sets itself.
  */
 export const EuiInlineEditSelectors = {
