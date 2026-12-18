@@ -173,35 +173,48 @@ Wrap a main content region in **EuiBreakpointContainer** when sidebars, navigati
 <Demo isSourceOpen>
   ```tsx
   import React from 'react';
+  import { css } from '@emotion/react';
   import {
+    EuiBadge,
     EuiBreakpointContainer,
-    EuiFlexGroup,
-    EuiFlexItem,
     EuiPanel,
     EuiResizableContainer,
+    EuiShowFor,
     EuiSpacer,
     EuiText,
     useCurrentEuiBreakpoint,
+    useEuiMaxBreakpoint,
   } from '@elastic/eui';
 
   const ContainerContent = () => {
     const breakpoint = useCurrentEuiBreakpoint();
+    const gridStyles = css`
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      ${useEuiMaxBreakpoint('s')} {
+        grid-template-columns: 1fr;
+      }
+    `;
+
     return (
       <>
         <EuiText size="s">
           <p>
-            Active container breakpoint: <strong>{breakpoint}</strong>
+            Active container breakpoint: <strong>{breakpoint}</strong>{' '}
+            <EuiShowFor sizes={['xs']}>
+              <EuiBadge color="warning">xs (&lt; 575px)</EuiBadge>
+            </EuiShowFor>
+            <EuiShowFor sizes={['s', 'm', 'l', 'xl']}>
+              <EuiBadge color="success">s+ (&gt;= 575px)</EuiBadge>
+            </EuiShowFor>
           </p>
         </EuiText>
         <EuiSpacer size="s" />
-        <EuiFlexGroup>
-          <EuiFlexItem>
-            <EuiPanel hasBorder>Stacks below m (768px)</EuiPanel>
-          </EuiFlexItem>
-          <EuiFlexItem>
-            <EuiPanel hasBorder>Second column</EuiPanel>
-          </EuiFlexItem>
-        </EuiFlexGroup>
+        <div css={gridStyles}>
+          <EuiPanel hasBorder>Stacks below s (575px)</EuiPanel>
+          <EuiPanel hasBorder>Second column</EuiPanel>
+        </div>
       </>
     );
   };
@@ -210,15 +223,15 @@ Wrap a main content region in **EuiBreakpointContainer** when sidebars, navigati
     <EuiResizableContainer style={{ minHeight: 220 }}>
       {(EuiResizablePanel, EuiResizableButton) => (
         <>
-          <EuiResizablePanel initialSize={70} minSize="280px">
+          <EuiResizablePanel initialSize={85} minSize="240px">
             <EuiBreakpointContainer>
               <ContainerContent />
             </EuiBreakpointContainer>
           </EuiResizablePanel>
           <EuiResizableButton />
-          <EuiResizablePanel initialSize={30} minSize="180px" color="subdued">
+          <EuiResizablePanel initialSize={15} minSize="40px" color="subdued">
             <EuiText size="s">
-              <p>Drag the divider to narrow the breakpoint container.</p>
+              <p>Drag left to narrow.</p>
             </EuiText>
           </EuiResizablePanel>
         </>
