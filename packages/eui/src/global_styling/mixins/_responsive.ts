@@ -6,10 +6,34 @@
  * Side Public License, v 1.
  */
 
+import { EUI_BREAKPOINT_CONTAINER } from '../../services/breakpoint/breakpoint_container';
 import { sortMapBySmallToLargeValues } from '../../services/breakpoint/_sorting';
 import { useEuiTheme, UseEuiTheme } from '../../services/theme/hooks';
 import { _EuiThemeBreakpoint } from '../variables';
+import { euiContainerQuery } from './_container_query';
 
+const formatBreakpointQuery = (
+  breakpointContainer: boolean | undefined,
+  min?: number,
+  max?: number
+) => {
+  const conditions = (
+    breakpointContainer
+      ? [min && `(width >= ${min}px)`, max && `(width < ${max}px)`]
+      : [min && `(min-width: ${min}px)`, max && `(max-width: ${max - 1}px)`]
+  ).filter((c): c is string => Boolean(c));
+
+  if (!conditions.length) {
+    return '@media only screen';
+  }
+  if (breakpointContainer) {
+    return euiContainerQuery(
+      conditions.join(' and '),
+      EUI_BREAKPOINT_CONTAINER
+    );
+  }
+  return ['@media only screen', ...conditions].join(' and ');
+};
 /**
  * Generates a CSS media query rule string based on the input breakpoint *ranges*.
  * Examples with default theme breakpoints:
@@ -24,7 +48,7 @@ import { _EuiThemeBreakpoint } from '../variables';
  * euiBreakpoint(['l', 'xl']) becomes `@media only screen and (min-width: 992px)`
  */
 export const euiBreakpoint = (
-  { euiTheme }: UseEuiTheme,
+  { euiTheme, breakpointContainer }: UseEuiTheme,
   sizes: [_EuiThemeBreakpoint, ..._EuiThemeBreakpoint[]]
 ) => {
   // Ensure we inherit any theme breakpoint overrides & sort by small to large
@@ -50,13 +74,11 @@ export const euiBreakpoint = (
     maxBreakpointSize = euiTheme.breakpoint[orderedBreakpoints[nextBreakpoint]];
   }
 
-  return [
-    '@media only screen',
-    minBreakpointSize ? `(min-width: ${minBreakpointSize}px)` : false, // If 0, don't render a min-width
-    maxBreakpointSize ? `(max-width: ${maxBreakpointSize - 1}px)` : false, // If undefined, don't render a max-width
-  ]
-    .filter(Boolean)
-    .join(' and ');
+  return formatBreakpointQuery(
+    breakpointContainer,
+    minBreakpointSize,
+    maxBreakpointSize
+  );
 };
 
 export const useEuiBreakpoint = (
@@ -82,12 +104,12 @@ export const useEuiBreakpoint = (
  */
 
 export const euiMinBreakpoint = (
-  { euiTheme }: UseEuiTheme,
+  { euiTheme, breakpointContainer }: UseEuiTheme,
   size: _EuiThemeBreakpoint
 ) => {
   const minBreakpointSize = euiTheme.breakpoint[size];
   if (minBreakpointSize) {
-    return `@media only screen and (min-width: ${minBreakpointSize}px)`;
+    return formatBreakpointQuery(breakpointContainer, minBreakpointSize);
   } else {
     console.warn(`Invalid min breakpoint size: ${size}`);
     return '@media only screen';
@@ -100,12 +122,16 @@ export const useEuiMinBreakpoint = (size: _EuiThemeBreakpoint) => {
 };
 
 export const euiMaxBreakpoint = (
-  { euiTheme }: UseEuiTheme,
+  { euiTheme, breakpointContainer }: UseEuiTheme,
   size: _EuiThemeBreakpoint
 ) => {
   const maxBreakpointSize = euiTheme.breakpoint[size];
   if (maxBreakpointSize) {
-    return `@media only screen and (max-width: ${maxBreakpointSize - 1}px)`;
+    return formatBreakpointQuery(
+      breakpointContainer,
+      undefined,
+      maxBreakpointSize
+    );
   } else {
     console.warn(`Invalid max breakpoint size: ${size}`);
     return '@media only screen';

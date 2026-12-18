@@ -64,6 +64,8 @@ const unsupportedProps = [
   'popperPlacement',
   // An internal EUI styling concern that consumers shouldn't need to access
   'defaultInputProps',
+  // An internal EUI styling concern used to scope calendar styles inside the popover portal
+  'calendarContainer',
 ] as const;
 
 type UnsupportedProps = (typeof unsupportedProps)[number];
@@ -168,6 +170,26 @@ interface EuiExtendedDatePickerProps
 
 export type EuiDatePickerProps = CommonProps & EuiExtendedDatePickerProps;
 
+// Resolve calendar styles inside the calendar container so portaled date pickers
+// inherit EuiPopover's breakpoint scope (viewport) while inline ones stay container-scoped.
+const EuiCalendarContainer = ({
+  className,
+  children,
+  arrowProps = {},
+}: {
+  className?: string;
+  children?: React.ReactNode;
+  arrowProps?: React.HTMLAttributes<HTMLDivElement>;
+}) => {
+  const calendarStyles = useEuiMemoizedStyles(euiReactDatePickerStyles);
+  return (
+    <div className={classNames(className, calendarStyles.euiReactDatePicker)}>
+      <div className="react-datepicker__triangle" {...arrowProps} />
+      {children}
+    </div>
+  );
+};
+
 export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
   adjustDateOnChange = true,
   append,
@@ -229,8 +251,6 @@ export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
         ]
       : []),
   ];
-  const calendarStyles = useEuiMemoizedStyles(euiReactDatePickerStyles);
-
   const classes = classNames('euiDatePicker', className);
 
   // Passed to the default EuiFieldText input, not passed to custom inputs
@@ -261,10 +281,7 @@ export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
         return (
           <ReactDatePicker
             adjustDateOnChange={adjustDateOnChange}
-            calendarClassName={classNames(
-              calendarClassName,
-              calendarStyles.euiReactDatePicker
-            )}
+            calendarClassName={calendarClassName}
             className={classes}
             defaultInputProps={defaultInputProps}
             customInput={customInput}
@@ -299,6 +316,7 @@ export const EuiDatePicker: FunctionComponent<EuiDatePickerProps> = ({
             popperPlacement={popoverPlacement}
             data-test-subj={dataTestSubj}
             {...rest}
+            calendarContainer={EuiCalendarContainer}
           />
         );
       }}

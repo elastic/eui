@@ -8,6 +8,7 @@
 
 import { renderHook } from '../../test/rtl';
 import { EuiThemeBreakpoints, _EuiThemeBreakpoint } from '../variables';
+import type { UseEuiTheme } from '../../services/theme/hooks';
 import {
   useEuiBreakpoint,
   euiBreakpoint,
@@ -220,5 +221,35 @@ describe('custom theme breakpoints', () => {
         '"@media only screen and (max-width: 699px)"'
       );
     });
+  });
+});
+
+describe('breakpointContainer mode', () => {
+  const containerTheme = {
+    euiTheme: {
+      breakpoint: {
+        xl: 1200,
+        l: 992,
+        m: 768,
+        s: 575,
+        xs: 0,
+      },
+    },
+    breakpointContainer: true,
+  } as unknown as UseEuiTheme; // Minimal partial theme shape for unit testing breakpoint helpers
+
+  it('emits named @container queries with range syntax while keeping empty ranges on @media', () => {
+    expect(euiBreakpoint(containerTheme, ['s'])).toBe(
+      '@container euiBreakpointContainer (width >= 575px) and (width < 768px)'
+    );
+    expect(euiMinBreakpoint(containerTheme, 'm')).toBe(
+      '@container euiBreakpointContainer (width >= 768px)'
+    );
+    expect(euiMaxBreakpoint(containerTheme, 'm')).toBe(
+      '@container euiBreakpointContainer (width < 768px)'
+    );
+    expect(euiBreakpoint(containerTheme, ['xs', 'xl'])).toBe(
+      '@media only screen'
+    );
   });
 });
