@@ -61,6 +61,7 @@ describe('EuiComboBox', () => {
 
     return (
       <EuiComboBox
+        aria-label="Combo box"
         options={options}
         selectedOptions={selectedOptions}
         onCreateOption={onCreateOption}
@@ -73,6 +74,7 @@ describe('EuiComboBox', () => {
     it('keeps focus on the input box when clicking a disabled item', () => {
       cy.realMount(
         <EuiComboBox
+          aria-label="Combo box"
           data-test-subj="combobox"
           options={[
             { label: 'Item 1' },
@@ -201,7 +203,7 @@ describe('EuiComboBox', () => {
 
   describe('input auto sizing', () => {
     it('resizes the width of the input based to fit the search text', () => {
-      cy.realMount(<EuiComboBox options={[]} />);
+      cy.realMount(<EuiComboBox aria-label="Combo box" options={[]} />);
       cy.get('[data-test-subj="comboBoxSearchInput"]').should(
         'have.attr',
         'style',
@@ -218,7 +220,12 @@ describe('EuiComboBox', () => {
     });
 
     it('correctly resets the input size when the search value is cleared', () => {
-      cy.realMount(<EuiComboBox options={[{ label: 'Test 1 2 3' }]} />);
+      cy.realMount(
+        <EuiComboBox
+          aria-label="Combo box"
+          options={[{ label: 'Test 1 2 3' }]}
+        />
+      );
       cy.get('[data-test-subj="comboBoxSearchInput"]').realClick();
 
       cy.realType('Test 1 2 3');
@@ -238,7 +245,7 @@ describe('EuiComboBox', () => {
     });
 
     it('does not exceed the maximum possible width of the input wrapper', () => {
-      cy.realMount(<EuiComboBox options={[]} />);
+      cy.realMount(<EuiComboBox aria-label="Combo box" options={[]} />);
       cy.get('[data-test-subj="comboBoxSearchInput"]').realClick();
       cy.realType(
         'Lorem ipsum dolor sit amet, consectetur adipiscing elit......'
@@ -259,6 +266,7 @@ describe('EuiComboBox', () => {
     it('allows setting a minimum popover width', () => {
       cy.mount(
         <EuiComboBox
+          aria-label="Combo box"
           options={[{ label: 'Test' }]}
           selectedOptions={[]}
           onChange={() => {}}
@@ -1048,7 +1056,7 @@ describe('EuiComboBox', () => {
             closePopover={() => {}}
             button={<EuiButton>Toggle popover</EuiButton>}
           >
-            <EuiComboBox options={[{ label: 'Test' }]} />
+            <EuiComboBox aria-label="Combo box" options={[{ label: 'Test' }]} />
           </EuiPopover>
         </EuiFlyout>
       );

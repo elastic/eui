@@ -23,7 +23,7 @@ jest.mock('../validatable_control', () => ({
 }));
 
 describe('EuiSelect', () => {
-  shouldRenderCustomStyles(<EuiSelect />);
+  shouldRenderCustomStyles(<EuiSelect aria-label="Select" />);
 
   it('is rendered', () => {
     const { container } = render(
@@ -37,6 +37,7 @@ describe('EuiSelect', () => {
     it('options are rendered', () => {
       const { container } = render(
         <EuiSelect
+          aria-label="Select"
           options={[
             { value: '1', text: 'Option #1' },
             { value: '2', text: 'Option #2' },
@@ -48,19 +49,19 @@ describe('EuiSelect', () => {
     });
 
     it('isInvalid is rendered', () => {
-      const { container } = render(<EuiSelect isInvalid />);
+      const { container } = render(<EuiSelect aria-label="Select" isInvalid />);
 
       expect(container.firstChild).toMatchSnapshot();
     });
 
     it('fullWidth is rendered', () => {
-      const { container } = render(<EuiSelect fullWidth />);
+      const { container } = render(<EuiSelect aria-label="Select" fullWidth />);
 
       expect(container.firstChild).toMatchSnapshot();
     });
 
     it('isLoading is rendered', () => {
-      const { container } = render(<EuiSelect isLoading />);
+      const { container } = render(<EuiSelect aria-label="Select" isLoading />);
 
       expect(container.firstChild).toMatchSnapshot();
     });
@@ -68,6 +69,7 @@ describe('EuiSelect', () => {
     it('disabled options are rendered', () => {
       const { container } = render(
         <EuiSelect
+          aria-label="Select"
           options={[
             { value: '1', text: 'Option #1', disabled: false },
             { value: '2', text: 'Option #2', disabled: true },
@@ -81,6 +83,7 @@ describe('EuiSelect', () => {
     it('value option is rendered', () => {
       const { container } = render(
         <EuiSelect
+          aria-label="Select"
           options={[
             { value: '1', text: 'Option #1' },
             { value: '2', text: 'Option #2' },
@@ -98,6 +101,7 @@ describe('EuiSelect', () => {
     it('renders with an extra option at the top', () => {
       const { container } = render(
         <EuiSelect
+          aria-label="Select"
           hasNoInitialSelection
           options={[
             { value: '1', text: 'Option #1' },
@@ -151,7 +155,7 @@ describe('EuiSelect', () => {
     test('fullWidth from <EuiForm />', () => {
       const { container } = render(
         <EuiForm fullWidth>
-          <EuiSelect />
+          <EuiSelect aria-label="Select" />
         </EuiForm>
       );
 

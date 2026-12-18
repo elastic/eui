@@ -45,11 +45,37 @@ export const KitchenSink: Story = {
   tags: ['vrt-only'],
   render: () => (
     <EuiFlexGroup direction="row" gutterSize="s" wrap responsive={false}>
-      {renderButtons(<EuiButtonIcon iconType="faceHappy" display="base" />)}
-      {renderButtons(<EuiButtonIcon iconType="faceHappy" display="fill" />)}
-      {renderButtons(<EuiButtonIcon iconType="faceHappy" display="empty" />)}
-      {renderButtons(<EuiButtonIcon iconType="faceHappy" isLoading />)}
-      {renderButtons(<EuiButtonIcon iconType="faceHappy" isDisabled />)}
+      {renderButtons(
+        <EuiButtonIcon
+          aria-label="Happy face"
+          iconType="faceHappy"
+          display="base"
+        />
+      )}
+      {renderButtons(
+        <EuiButtonIcon
+          aria-label="Happy face"
+          iconType="faceHappy"
+          display="fill"
+        />
+      )}
+      {renderButtons(
+        <EuiButtonIcon
+          aria-label="Happy face"
+          iconType="faceHappy"
+          display="empty"
+        />
+      )}
+      {renderButtons(
+        <EuiButtonIcon aria-label="Happy face" iconType="faceHappy" isLoading />
+      )}
+      {renderButtons(
+        <EuiButtonIcon
+          aria-label="Happy face"
+          iconType="faceHappy"
+          isDisabled
+        />
+      )}
     </EuiFlexGroup>
   ),
 };

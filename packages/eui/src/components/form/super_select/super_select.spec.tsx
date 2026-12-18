@@ -43,7 +43,7 @@ describe('EuiSuperSelect', () => {
   it('opens the popover on specific key presses', () => {
     cy.realMount(
       <>
-        <EuiSuperSelect options={options} />
+        <EuiSuperSelect aria-label="Super select" options={options} />
         <button>other focusable element</button>
       </>
     );
@@ -105,7 +105,9 @@ describe('EuiSuperSelect', () => {
   });
 
   it('does not allow keyboard navigating past first or last options', () => {
-    cy.realMount(<EuiSuperSelect options={options} />);
+    cy.realMount(
+      <EuiSuperSelect aria-label="Super select" options={options} />
+    );
 
     cy.realPress('Tab');
     cy.realPress('Enter');
@@ -123,6 +125,7 @@ describe('EuiSuperSelect', () => {
   it('navigates past disabled options', () => {
     cy.realMount(
       <EuiSuperSelect
+        aria-label="Super select"
         options={[
           { value: 'disabled1', inputDisplay: 'disabled', disabled: true },
           { value: 'enabled1', inputDisplay: 'enabled 1' },

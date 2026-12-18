@@ -109,6 +109,7 @@ describe('EuiExpression', () => {
       <div data-test-subj="cy-expression-popover-1">
         <EuiPopoverTitle>When</EuiPopoverTitle>
         <EuiSelect
+          aria-label="Aggregation"
           compressed
           value={example1.value}
           onChange={changeExample1}
@@ -129,6 +130,7 @@ describe('EuiExpression', () => {
         <EuiFlexGroup gutterSize="s">
           <EuiFlexItem grow={false} style={{ width: 150 }}>
             <EuiSelect
+              aria-label="Comparison operator"
               compressed
               value={example2.description}
               onChange={changeExample2Description}

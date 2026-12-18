@@ -82,6 +82,7 @@ describe('EuiBreadcrumbs', () => {
     test('setting truncate on breadcrumbs parents cascades down to all children', () => {
       const { container } = render(
         <EuiBreadcrumbs
+          aria-label="Breadcrumbs"
           breadcrumbs={[{ text: 'A' }, { text: 'B' }]}
           truncate={false}
         />
@@ -96,6 +97,7 @@ describe('EuiBreadcrumbs', () => {
       const { getByTestSubject } = render(
         <>
           <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
             breadcrumbs={[
               { text: 'A', 'data-test-subj': 'A', truncate: false },
               { text: 'B', 'data-test-subj': 'B' },
@@ -103,6 +105,7 @@ describe('EuiBreadcrumbs', () => {
             truncate
           />
           <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
             breadcrumbs={[
               { text: 'C', 'data-test-subj': 'C', truncate: true },
               { text: 'D', 'data-test-subj': 'D' },
@@ -124,6 +127,7 @@ describe('EuiBreadcrumbs', () => {
         it('sets a isTruncatedLast style that allows the last breadcrumb to occupy the remaining width of the breadcrumbs line', () => {
           const { getByTestSubject } = render(
             <EuiBreadcrumbs
+              aria-label="Breadcrumbs"
               breadcrumbs={[
                 { text: 'A' },
                 { text: 'B', 'data-test-subj': 'last' },
@@ -141,6 +145,7 @@ describe('EuiBreadcrumbs', () => {
         it('uses the normal isTruncated if truncate is true', () => {
           const { getByTestSubject } = render(
             <EuiBreadcrumbs
+              aria-label="Breadcrumbs"
               breadcrumbs={[
                 { text: 'A' },
                 { text: 'B', 'data-test-subj': 'last', truncate: true },
@@ -156,6 +161,7 @@ describe('EuiBreadcrumbs', () => {
         it('does not set any truncation classes if truncate is false', () => {
           const { getByTestSubject } = render(
             <EuiBreadcrumbs
+              aria-label="Breadcrumbs"
               breadcrumbs={[
                 { text: 'A' },
                 { text: 'B', 'data-test-subj': 'last', truncate: false },
@@ -175,14 +181,22 @@ describe('EuiBreadcrumbs', () => {
     describe('responsive', () => {
       test('is rendered', () => {
         const { container } = render(
-          <EuiBreadcrumbs breadcrumbs={breadcrumbs} responsive />
+          <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
+            breadcrumbs={breadcrumbs}
+            responsive
+          />
         );
         expect(container.firstChild).toMatchSnapshot();
       });
 
       test('is rendered as false', () => {
         const { container } = render(
-          <EuiBreadcrumbs breadcrumbs={breadcrumbs} responsive={false} />
+          <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
+            breadcrumbs={breadcrumbs}
+            responsive={false}
+          />
         );
         expect(container.firstChild).toMatchSnapshot();
       });
@@ -190,6 +204,7 @@ describe('EuiBreadcrumbs', () => {
       test('is rendered with custom breakpoints', () => {
         const { container } = render(
           <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
             breadcrumbs={breadcrumbs}
             responsive={{ xs: 1, s: 1, m: 1, l: 1, xl: 1 }}
           />
@@ -201,21 +216,33 @@ describe('EuiBreadcrumbs', () => {
     describe('max', () => {
       test('renders 1 item', () => {
         const { container } = render(
-          <EuiBreadcrumbs breadcrumbs={breadcrumbs} max={1} />
+          <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
+            breadcrumbs={breadcrumbs}
+            max={1}
+          />
         );
         expect(container.firstChild).toMatchSnapshot();
       });
 
       test('renders all items with null', () => {
         const { container } = render(
-          <EuiBreadcrumbs breadcrumbs={breadcrumbs} max={null} />
+          <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
+            breadcrumbs={breadcrumbs}
+            max={null}
+          />
         );
         expect(container.firstChild).toMatchSnapshot();
       });
 
       test("doesn't break when max exceeds the number of breadcrumbs", () => {
         const { container } = render(
-          <EuiBreadcrumbs breadcrumbs={breadcrumbs} max={20} />
+          <EuiBreadcrumbs
+            aria-label="Breadcrumbs"
+            breadcrumbs={breadcrumbs}
+            max={20}
+          />
         );
         expect(container.firstChild).toMatchSnapshot();
       });

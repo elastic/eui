@@ -60,7 +60,12 @@ export const Playground: Story = {
         minWidth: 300,
         maxWidth: 600,
         decoration: 'beacon',
-        children: <EuiButtonIcon iconType="question" />,
+        children: (
+          <EuiButtonIcon
+            aria-label="Open first tour step"
+            iconType="question"
+          />
+        ),
         onFinish: () => {},
         anchorPosition: 'downCenter',
       },
@@ -72,7 +77,9 @@ export const Playground: Story = {
         minWidth: 300,
         maxWidth: 600,
         decoration: 'beacon',
-        children: <EuiButtonIcon iconType="popper" />,
+        children: (
+          <EuiButtonIcon aria-label="Open second tour step" iconType="popper" />
+        ),
         onFinish: () => {},
         anchorPosition: 'rightCenter',
       },

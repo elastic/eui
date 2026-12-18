@@ -64,6 +64,6 @@ export const Playground: Story = {
     content: 'Tour step content',
     isStepOpen: true,
     stepsTotal: 3,
-    children: <EuiButtonIcon iconType="question" />,
+    children: <EuiButtonIcon aria-label="Open tour step" iconType="question" />,
   },
 };
