@@ -10,23 +10,50 @@ import {
   _EuiThemeSize,
   euiCanAnimate,
   logicalSizeCSS,
-  logicalShorthandCSS,
-  mathWithUnits,
 } from '../../global_styling';
-import { preventForcedColors } from '../../global_styling/functions/high_contrast';
+import { highContrastModeStyles } from '../../global_styling/functions/high_contrast';
 import { UseEuiTheme } from '../../services';
-import {
-  EuiLoadingSpinnerSize,
-  EuiLoadingSpinnerColor,
-} from './loading_spinner';
+import { EuiLoadingSpinnerSize } from './loading_spinner';
 
-const _loadingSpinner = keyframes`
+export const ARC_COLOR_PROPERTY = '--euiLoadingSpinnerArc';
+export const TRACK_COLOR_PROPERTY = '--euiLoadingSpinnerTrack';
+
+/** Arc length per half, in degrees.
+ * Should be long enough that the clip edge at the join
+ * cuts the arc and not its round end, and short enough that its far
+ * end stays clear of the other half's clip edge.
+ */
+export const ARC_LENGTH = 150;
+export const ARC_START = 135;
+const JOIN_ANGLE = 270;
+
+const _spinnerTurn = keyframes`
   from {
     transform: rotate(0deg);
   }
 
   to {
-    transform: rotate(359deg);
+    transform: rotate(360deg);
+  }
+`;
+
+/**
+ * Rotation of a half-ring, used by both independently, so the arc grows and shrinks.
+ * At the ends the arc starts at the join: it has left its clip box except for
+ * its round cap, so the caps form a single dot and the spinner is never empty.
+ *
+ * NOTE: We only use `transform` and `scale`, to keep the animation on
+ * the compositor, animation on the main thread would stall under load.
+ */
+const _spinnerHalf = keyframes`
+  from {
+    transform: rotate(${JOIN_ANGLE - ARC_START}deg);
+  }
+  50% {
+    transform: rotate(8deg);
+  }
+  to {
+    transform: rotate(${JOIN_ANGLE - ARC_START}deg);
   }
 `;
 
@@ -40,81 +67,134 @@ const spinnerSizes: {
   xxl: 'xxl',
 };
 
-export const euiSpinnerBorderColorsCSS = (
-  { euiTheme, highContrastMode }: UseEuiTheme,
-  colors: EuiLoadingSpinnerColor = {}
-): string => {
-  let {
-    border = euiTheme.components.loadingSpinnerBorder,
-    highlight = euiTheme.components.loadingSpinnerHighlight,
-  } = colors;
-
-  if (highContrastMode === 'forced') {
-    border = euiTheme.colors.lightestShade;
-    highlight = euiTheme.colors.fullShade;
-  }
-  return `${highlight} ${border} ${border} ${border}`;
-};
+/** Length of one grow-and-shrink cycle, in multiples of `animation.extraSlow` */
+const CYCLE_MULTIPLE = 3;
+/** Rotation speed */
+const TURNS_PER_CYCLE = 1.75;
+const RING_WEIGHT = 2;
+const RING_WEIGHT_SMALL = RING_WEIGHT * 1.2;
+const TRACK_COLOR_MIX = { light: 18, dark: 24, highContrast: 50 };
 
 export const euiLoadingSpinnerStyles = (euiThemeContext: UseEuiTheme) => {
-  const { euiTheme, highContrastMode } = euiThemeContext;
+  const { euiTheme, colorMode, highContrastMode } = euiThemeContext;
+  const { extraSlow } = euiTheme.animation;
+  const cycle = `calc(${extraSlow} * ${CYCLE_MULTIPLE})`;
+  const turn = `calc(${cycle} / ${TURNS_PER_CYCLE})`;
 
-  const smallerBorderWidth = highContrastMode
-    ? euiTheme.border.width.thick
-    : mathWithUnits(euiTheme.border.width.thin, (x) => x * 1.5);
-  const largerBorderWidth = highContrastMode
-    ? mathWithUnits(euiTheme.border.thick, (x) => x * 2)
-    : euiTheme.border.width.thick;
+  const trackMix = highContrastMode
+    ? TRACK_COLOR_MIX.highContrast
+    : colorMode === 'DARK'
+    ? TRACK_COLOR_MIX.dark
+    : TRACK_COLOR_MIX.light;
+
+  const sizeCSS = (size: EuiLoadingSpinnerSize) => {
+    const dimension = euiTheme.size[spinnerSizes[size]];
+
+    return `
+      ${logicalSizeCSS(dimension, dimension)}
+      --euiLoadingSpinnerWeight: ${
+        size === 's' ? RING_WEIGHT_SMALL : RING_WEIGHT
+      };
+    `;
+  };
 
   return {
     euiLoadingSpinner: css`
+      position: relative;
       flex-shrink: 0; /* Ensures it never scales down below its intended size */
-      display: inline-block;
-      border-radius: 50%;
-      border: ${largerBorderWidth} solid ${euiTheme.border.color};
-      ${logicalShorthandCSS(
-        'border-color',
-        euiSpinnerBorderColorsCSS(euiThemeContext)
-      )}
-      ${preventForcedColors(euiThemeContext)}
+      display: inline-flex;
+      direction: ltr;
 
       ${euiCanAnimate} {
-        animation: ${_loadingSpinner} 0.6s infinite linear;
+        animation: ${_spinnerTurn} ${turn} linear infinite;
       }
+    `,
+    // Shows one half of the ring. The right half mirrors the left.
+    clip: css`
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      inline-size: 50%;
+      overflow: hidden;
+
+      /* Place the box on the right and mirror the ring inside it. Mirroring the
+      box (a transform) makes the browser anti-alias its clip edge separately,
+      which leaves a hairline at the join at some zoom levels. */
+      &:last-of-type {
+        inset-inline-start: 50%;
+
+        > svg {
+          inset-inline-start: -100%;
+          scale: -1 1;
+        }
+      }
+    `,
+    arc: css`
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 0;
+      overflow: visible;
+      fill: none;
+      stroke-width: var(--euiLoadingSpinnerWeight);
+      /* Rest pose, without motion */
+      transform: rotate(60deg);
+
+      /* The ring must be exactly twice as wide as its clip box, or it is off
+      center and wobbles. Uses increased specificity to protect against too broad
+      descendant svg rules. */
+      && {
+        inline-size: 200%;
+        block-size: 100%;
+      }
+
+      ${euiCanAnimate} {
+        animation: ${_spinnerHalf} ${cycle} linear infinite;
+      }
+
+      .euiLoadingSpinner__arc {
+        stroke: var(${ARC_COLOR_PROPERTY}, currentColor);
+        stroke-linecap: round;
+      }
+
+      .euiLoadingSpinner__track {
+        stroke: var(
+          ${TRACK_COLOR_PROPERTY},
+          color-mix(
+            in srgb,
+            var(${ARC_COLOR_PROPERTY}, currentColor) ${trackMix}%,
+            transparent
+          )
+        );
+      }
+
+      ${highContrastModeStyles(euiThemeContext, {
+        forced: `
+          .euiLoadingSpinner__arc {
+            stroke: currentColor;
+          }
+
+          .euiLoadingSpinner__track {
+            stroke: transparent;
+          }
+        `,
+      })}
     `,
 
     // Sizes
     s: css`
-      ${logicalSizeCSS(
-        euiTheme.size[spinnerSizes.s],
-        euiTheme.size[spinnerSizes.s]
-      )}
-      border-width: ${smallerBorderWidth};
+      ${sizeCSS('s')}
     `,
     m: css`
-      ${logicalSizeCSS(
-        euiTheme.size[spinnerSizes.m],
-        euiTheme.size[spinnerSizes.m]
-      )}
-      border-width: ${smallerBorderWidth};
+      ${sizeCSS('m')}
     `,
     l: css`
-      ${logicalSizeCSS(
-        euiTheme.size[spinnerSizes.l],
-        euiTheme.size[spinnerSizes.l]
-      )}
+      ${sizeCSS('l')}
     `,
     xl: css`
-      ${logicalSizeCSS(
-        euiTheme.size[spinnerSizes.xl],
-        euiTheme.size[spinnerSizes.xl]
-      )}
+      ${sizeCSS('xl')}
     `,
     xxl: css`
-      ${logicalSizeCSS(
-        euiTheme.size[spinnerSizes.xxl],
-        euiTheme.size[spinnerSizes.xxl]
-      )}
+      ${sizeCSS('xxl')}
     `,
   };
 };

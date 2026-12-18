@@ -95,6 +95,7 @@ export const euiStepNumberStyles = (euiThemeContext: UseEuiTheme) => {
     `,
     loading: css`
       background: transparent;
+      color: ${euiTheme.colors.textParagraph};
       ${highContrastModeStyles(euiThemeContext, {
         preferred: 'border: none;',
       })}
