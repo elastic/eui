@@ -8,47 +8,6 @@
 
 import { useMemo, useState } from 'react';
 
-interface colorStopsType {
-  stop: number;
-  color: string;
-}
-
-const generateRandomColor = () =>
-  // https://www.paulirish.com/2009/random-hex-color-code-snippets/
-  `#${Math.floor(Math.random() * 16777215).toString(16)}`;
-
-/**
- * @deprecated
- */
-export const useColorStopsState = (
-  useRandomColor: boolean = false,
-  initialColorStops: colorStopsType[] = [
-    {
-      stop: 20,
-      color: '#54B399',
-    },
-    {
-      stop: 50,
-      color: '#D36086',
-    },
-    {
-      stop: 65,
-      color: '#9170B8',
-    },
-  ]
-) => {
-  const [addColor, setAddColor] = useState(generateRandomColor());
-  const [colorStops, setColorStops] = useState(initialColorStops);
-
-  const updateColorStops = (colorStops: colorStopsType[]) => {
-    setColorStops(colorStops);
-    if (useRandomColor) {
-      setAddColor(generateRandomColor());
-    }
-  };
-  return [colorStops, updateColorStops, addColor];
-};
-
 export type EuiSetColorMethod = (
   text: string,
   { hex, isValid }: { hex: string; isValid: boolean }
