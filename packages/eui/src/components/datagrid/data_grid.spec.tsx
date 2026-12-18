@@ -129,6 +129,76 @@ describe('EuiDataGrid', () => {
     });
   });
 
+  describe('column widths', { retries: 0 }, () => {
+    // clientWidth rounds up at some fractional widths, so sweep the range
+    const panelWidths = Array.from({ length: 20 }, (_, i) => 500 + i * 0.05);
+
+    const unsizedGrids: Record<string, Partial<EuiDataGridProps>> = {
+      'a single unsized column': {
+        columns: [{ id: 'A' }],
+        columnVisibility: {
+          visibleColumns: ['A'],
+          setVisibleColumns: () => {},
+        },
+      },
+      'unsized columns and a control column': {
+        columns: [{ id: 'A' }, { id: 'B' }, { id: 'C' }],
+        columnVisibility: {
+          visibleColumns: ['A', 'B', 'C'],
+          setVisibleColumns: () => {},
+        },
+        leadingControlColumns: [
+          {
+            id: 'rowNumber',
+            width: 40,
+            headerCellRender: () => (
+              <EuiScreenReaderOnly>
+                <span>Row number</span>
+              </EuiScreenReaderOnly>
+            ),
+            rowCellRender: ({ rowIndex }) => rowIndex + 1,
+          },
+        ],
+      },
+    };
+
+    Object.entries(unsizedGrids).forEach(([name, gridProps]) => {
+      panelWidths.forEach((width) => {
+        it(`fits ${name} in a ${width.toFixed(2)}px wide panel`, () => {
+          cy.realMount(
+            // A fixed position keeps the rounding of clientWidth stable
+            <div
+              style={{ position: 'fixed', top: 0, left: 0, width, height: 300 }}
+            >
+              <EuiDataGrid
+                {...baseProps}
+                toolbarVisibility={false}
+                {...gridProps}
+              />
+            </div>
+          );
+
+          cy.get(
+            '.euiDataGrid__virtualized > :first-child'
+          ).waitForPositionToSettle({ includeSize: true });
+
+          // Headless Chrome hides scroll bars, so compare the widths directly
+          cy.get('.euiDataGrid__virtualized').should(($virtualized) => {
+            const virtualized = $virtualized[0];
+            const scrollBarWidth =
+              virtualized.offsetWidth - virtualized.clientWidth;
+            const contentWidth =
+              parseFloat(getComputedStyle(virtualized).width) - scrollBarWidth;
+            const columnsWidth = parseFloat(
+              (virtualized.firstElementChild as HTMLElement).style.width
+            );
+            expect(columnsWidth).to.be.at.most(contentWidth);
+          });
+        });
+      });
+    });
+  });
+
   describe('focus management', () => {
     const columns: EuiDataGridColumn[] = [
       {

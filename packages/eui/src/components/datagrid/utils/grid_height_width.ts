@@ -16,6 +16,7 @@ import {
 import { IS_JEST_ENVIRONMENT } from '../../../utils';
 import { useUpdateEffect, useForceRender } from '../../../services';
 import { useResizeObserver } from '../../observer/resize_observer';
+import { hasResizeObserver } from '../../observer/resize_observer/resize_observer';
 import { EuiDataGridRowHeightsOptions } from '../data_grid_types';
 import { RowHeightUtilsType } from './row_heights';
 import { DataGridSortedContext } from './sorting';
@@ -170,47 +171,43 @@ export const useUnconstrainedHeight = ({
   ]);
 };
 
+const useContentBoxWidth = (element: HTMLElement | null) => {
+  const [contentBoxWidth, setContentBoxWidth] = useState(0);
+
+  useEffect(() => {
+    if (!element || !hasResizeObserver) return;
+
+    const observer = new window.ResizeObserver(([entry]) => {
+      setContentBoxWidth(entry.contentBoxSize[0].inlineSize);
+    });
+    observer.observe(element);
+
+    return () => observer.disconnect();
+  }, [element]);
+
+  return contentBoxWidth;
+};
+
 /**
  * Returns the size of the cell container minus the scroll bar width.
- * To do so, this hook is listening for size changes of the container itself,
- * as well as pagination changes to make sure every update is caught.
- *
- * This is necessary because there is no callback/event fired by the browser
- * indicating the scroll bar state has changed.
- * @param resizeRef the wrapper element containging the data grid
- * @param pageSize the currently applied page size
  */
 export const useVirtualizeContainerWidth = (
   virtualizeContainer: HTMLDivElement | null,
-  gridWidth: number,
-  pageSize: number | undefined
+  gridWidth: number
 ) => {
-  const [virtualizeContainerWidth, setVirtualizeContainerWidth] = useState(0);
-  useResizeObserver(virtualizeContainer);
+  const contentBoxWidth = useContentBoxWidth(virtualizeContainer);
 
   // re-render data grid on size changes
   const forceRender = useForceRender();
   useUpdateEffect(forceRender, [gridWidth, forceRender]);
 
-  useEffect(() => {
-    if (virtualizeContainer?.clientWidth) {
-      setVirtualizeContainerWidth(virtualizeContainer.clientWidth);
-    }
-  }, [virtualizeContainer?.clientWidth]);
+  // `clientWidth` rounds to the nearest pixel, so columns sized from it can
+  // overflow the real content box. Round the fractional width down instead.
+  const contentWidth = !virtualizeContainer
+    ? 0
+    : contentBoxWidth
+    ? Math.floor(contentBoxWidth)
+    : virtualizeContainer.clientWidth;
 
-  useEffect(() => {
-    // wait for layout to settle, then measure virtualize container
-    const timerId = setTimeout(() => {
-      if (virtualizeContainer?.clientWidth) {
-        const containerWidth = virtualizeContainer.clientWidth;
-        setVirtualizeContainerWidth(containerWidth);
-      }
-    }, 100);
-
-    return () => clearTimeout(timerId);
-  }, [pageSize, virtualizeContainer]);
-
-  // Use clientWidth of the virtualization container to take scroll bar into account
-  // If that's not possible, fall back to the width of the wrapper element
-  return virtualizeContainerWidth || gridWidth;
+  return contentWidth || gridWidth;
 };

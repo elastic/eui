@@ -115,6 +115,11 @@ const cellPaddingsToClassMap: {
 
 const emptyVirtualizationOptions = {};
 
+const isFlexibleWidth = (width: EuiDataGridProps['width']) =>
+  width == null ||
+  (typeof width === 'string' &&
+    (width.trim() === '' || width === 'auto' || width.trim().endsWith('%')));
+
 /**
  * @see {@link https://eui.elastic.co/docs/components/data-grid/|EuiDataGrid documentation}
  */
@@ -462,7 +467,11 @@ export const EuiDataGrid = memo(
             <EuiFocusTrap
               disabled={!isFullScreen}
               className="euiDataGrid__focusWrap"
-              css={styles.euiDataGrid__focusWrap}
+              css={[
+                styles.euiDataGrid__focusWrap.euiDataGrid__focusWrap,
+                (isFullScreen || isFlexibleWidth(width)) &&
+                  styles.euiDataGrid__focusWrap.autoWidth,
+              ]}
             >
               <div
                 css={cssStyles}
