@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import moment from 'moment';
 
@@ -54,6 +54,63 @@ export const Playground: Story = {
   render: (args) => <StatefulPlayground {...args} />,
 };
 enableFunctionToggleControls(Playground, ['onFocus', 'onBlur']);
+
+export const Clear: Story = {
+  parameters: {
+    controls: {
+      include: ['compressed', 'fullWidth', 'disabled', 'readOnly'],
+    },
+  },
+  args: {
+    startDateControl: <EuiDatePicker />,
+    endDateControl: <EuiDatePicker />,
+  },
+  render: function Render({ startDateControl, endDateControl, ...rest }) {
+    const [startDate, setStartDate] = useState<moment.Moment | null>(
+      moment('01/01/1970')
+    );
+    const [endDate, setEndDate] = useState<moment.Moment | null>(
+      moment('01/07/1970')
+    );
+    // `setFocus` exists on the react-datepicker instance but isn't typed
+    const startDateRef = useRef<{ setFocus: () => void } | null>(null);
+
+    return (
+      <EuiDatePickerRange
+        {...rest}
+        clear={
+          startDate || endDate
+            ? {
+                onClick: () => {
+                  // The button unmounts once both dates are empty
+                  startDateRef.current?.setFocus();
+                  setStartDate(null);
+                  setEndDate(null);
+                },
+              }
+            : undefined
+        }
+        startDateControl={
+          <EuiDatePicker
+            inputRef={startDateRef as any}
+            selected={startDate}
+            onChange={setStartDate}
+            startDate={startDate}
+            endDate={endDate}
+          />
+        }
+        endDateControl={
+          <EuiDatePicker
+            selected={endDate}
+            onChange={setEndDate}
+            startDate={startDate}
+            endDate={endDate}
+          />
+        }
+      />
+    );
+  },
+};
 
 export const Inline: Story = {
   parameters: {
