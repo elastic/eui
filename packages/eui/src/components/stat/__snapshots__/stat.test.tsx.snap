@@ -14,7 +14,7 @@ exports[`EuiStat is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -52,7 +52,7 @@ exports[`EuiStat props center is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -90,7 +90,7 @@ exports[`EuiStat props default is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -129,7 +129,7 @@ exports[`EuiStat props l is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -148,7 +148,7 @@ exports[`EuiStat props left is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -249,7 +249,7 @@ exports[`EuiStat props render with custom title element 1`] = `
     </p>
   </div>
   <div
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     <div>
       title
@@ -270,7 +270,7 @@ exports[`EuiStat props right is rendered 1`] = `
     </p>
   </div>
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>
@@ -339,7 +339,7 @@ exports[`EuiStat props title and description are reversed 1`] = `
   class="euiStat emotion-euiStat-left"
 >
   <p
-    class="euiTitle euiStat__title emotion-euiTitle-l-euiStat__title-default"
+    class="euiTitle euiStat__title css-p0m0-euiTitle-l-euiStat__title-default"
   >
     title
   </p>

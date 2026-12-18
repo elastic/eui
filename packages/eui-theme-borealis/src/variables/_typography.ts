@@ -46,6 +46,7 @@ export const fontWeight: _EuiThemeFontWeights = {
   medium: 450,
   semiBold: 500,
   bold: 600,
+  extraBold: 700,
 };
 
 export const font: _EuiThemeFont = {

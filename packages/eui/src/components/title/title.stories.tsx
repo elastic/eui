@@ -10,6 +10,7 @@ import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
 import { hideStorybookControls } from '../../../.storybook/utils';
+import { EuiFlexGroup } from '../flex';
 import { EuiTitle, EuiTitleProps, TEXT_TRANSFORM, TITLE_SIZES } from './title';
 
 const meta: Meta<EuiTitleProps> = {
@@ -38,4 +39,22 @@ export const Playground: Story = {
   args: {
     children: <h2>Lorem ipsum dolor sit</h2>,
   },
+};
+
+export const KitchenSink: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      disable: true,
+    },
+  },
+  render: (args) => (
+    <EuiFlexGroup direction="column" gutterSize="m">
+      {TITLE_SIZES.map((size) => (
+        <EuiTitle key={size} {...args} size={size}>
+          <h2>{`Lorem ipsum dolor sit (${size})`}</h2>
+        </EuiTitle>
+      ))}
+    </EuiFlexGroup>
+  ),
 };

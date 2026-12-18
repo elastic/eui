@@ -6,6 +6,8 @@ keywords: [EuiTitle]
 
 **EuiTitle** styles the page, section, and content headings we use in Kibana. They can contain any markup, but usually contain a heading tag of some sort. Unlike **EuiText** they are margin neutral and more suitable for general layout design.
 
+The `s`, `m` and `l` sizes use the next heavier font weight than the other sizes. The base weight comes from [`euiTheme.font.title.weight`](../../getting-started/theming/tokens/typography/font-settings.mdx).
+
 ```tsx interactive
 import React from 'react';
 import { EuiTitle, EuiHorizontalRule, EuiSpacer, EuiCode } from '@elastic/eui';

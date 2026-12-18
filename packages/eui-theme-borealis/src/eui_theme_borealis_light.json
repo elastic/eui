@@ -56,6 +56,7 @@
   "euiFontWeightMedium": 450,
   "euiFontWeightSemiBold": 500,
   "euiFontWeightBold": 600,
+  "euiFontWeightExtraBold": 700,
   "euiCodeFontWeightRegular": 400,
   "euiCodeFontWeightBold": 600,
   "euiFormMaxWidth": "400px",
@@ -230,20 +231,20 @@
     "s": {
       "font-size": "20px",
       "line-height": "1.7143rem",
-      "font-weight": 600,
-      "letter-spacing": "-0.2px"
+      "font-weight": 700,
+      "letter-spacing": "-0.6px"
     },
     "m": {
       "font-size": "24px",
       "line-height": "2rem",
-      "font-weight": 600,
-      "letter-spacing": "-0.2px"
+      "font-weight": 700,
+      "letter-spacing": "-0.6px"
     },
     "l": {
       "font-size": "30px",
       "line-height": "2.5714rem",
-      "font-weight": 600,
-      "letter-spacing": "-0.2px"
+      "font-weight": 700,
+      "letter-spacing": "-0.6px"
     }
   },
   "euiZLevel0": 0,
