@@ -90,7 +90,9 @@ export const Expander: Story = {
     isExpander: true,
     width: '32px',
     align: 'center',
-    children: <EuiButtonIcon iconType="chevronSingleDown" />,
+    children: (
+      <EuiButtonIcon aria-label="Expand row" iconType="chevronSingleDown" />
+    ),
   },
 };
 
@@ -104,6 +106,6 @@ export const Actions: Story = {
     hasActions: true,
     width: '32px',
     align: 'center',
-    children: <EuiButtonIcon iconType="copy" />,
+    children: <EuiButtonIcon aria-label="Copy" iconType="copy" />,
   },
 };

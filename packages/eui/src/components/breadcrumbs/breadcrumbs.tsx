@@ -76,6 +76,7 @@ export const EuiBreadcrumbs: FunctionComponent<EuiBreadcrumbsProps> = ({
             {...sharedProps}
             isFirstBreadcrumb={isFirstBreadcrumb}
           >
+            {/* eslint-disable-next-line @elastic/eui/no-unnamed-interactive-element -- EuiBreadcrumbs provides its own translated default aria-label. */}
             <EuiBreadcrumbs
               breadcrumbs={breadcrumb.overflowBreadcrumbs}
               lastBreadcrumbIsCurrentPage={false}

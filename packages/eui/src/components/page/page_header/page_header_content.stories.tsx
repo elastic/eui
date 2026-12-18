@@ -114,7 +114,10 @@ export const LegacyChildrenOnly: Story = {
   args: {
     children: (
       <EuiFlexGroup direction="column" gutterSize="s">
-        <EuiBreadcrumbs breadcrumbs={breadcrumbs} />
+        <EuiBreadcrumbs
+          aria-label="Page breadcrumbs"
+          breadcrumbs={breadcrumbs}
+        />
         <EuiFlexGroup alignItems="stretch">
           <EuiFlexItem>
             <EuiFlexGroup>

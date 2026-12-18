@@ -22,13 +22,17 @@ describe('EuiPagination', () => {
   describe('props', () => {
     describe('pageCount', () => {
       test('is rendered', () => {
-        const { container } = render(<EuiPagination pageCount={10} />);
+        const { container } = render(
+          <EuiPagination aria-label="Pagination" pageCount={10} />
+        );
 
         expect(container.firstChild).toMatchSnapshot();
       });
 
       test('can be 0', () => {
-        const { container } = render(<EuiPagination pageCount={0} />);
+        const { container } = render(
+          <EuiPagination aria-label="Pagination" pageCount={0} />
+        );
 
         expect(container.firstChild).toMatchSnapshot();
       });
@@ -37,7 +41,11 @@ describe('EuiPagination', () => {
     describe('activePage', () => {
       test('is rendered', () => {
         const { container } = render(
-          <EuiPagination activePage={5} pageCount={10} />
+          <EuiPagination
+            aria-label="Pagination"
+            activePage={5}
+            pageCount={10}
+          />
         );
 
         expect(container.firstChild).toMatchSnapshot();
@@ -45,7 +53,11 @@ describe('EuiPagination', () => {
 
       test('can be -1', () => {
         const { container } = render(
-          <EuiPagination pageCount={0} activePage={-1} />
+          <EuiPagination
+            aria-label="Pagination"
+            pageCount={0}
+            activePage={-1}
+          />
         );
 
         expect(container.firstChild).toMatchSnapshot();
@@ -54,7 +66,9 @@ describe('EuiPagination', () => {
 
     describe('compressed', () => {
       test('is rendered', () => {
-        const { container } = render(<EuiPagination compressed />);
+        const { container } = render(
+          <EuiPagination aria-label="Pagination" compressed />
+        );
 
         expect(container.firstChild).toMatchSnapshot();
       });
@@ -62,7 +76,7 @@ describe('EuiPagination', () => {
 
     test('aria-controls is rendered', () => {
       const { container } = render(
-        <EuiPagination aria-controls={'idOfTable'} />
+        <EuiPagination aria-label="Pagination" aria-controls={'idOfTable'} />
       );
 
       expect(container.firstChild).toMatchSnapshot();
@@ -70,13 +84,17 @@ describe('EuiPagination', () => {
 
     describe('responsive', () => {
       test('can be false', () => {
-        const { container } = render(<EuiPagination responsive={false} />);
+        const { container } = render(
+          <EuiPagination aria-label="Pagination" responsive={false} />
+        );
 
         expect(container.firstChild).toMatchSnapshot();
       });
 
       test('can be customized', () => {
-        const { container } = render(<EuiPagination responsive={['xs']} />);
+        const { container } = render(
+          <EuiPagination aria-label="Pagination" responsive={['xs']} />
+        );
 
         expect(container.firstChild).toMatchSnapshot();
       });

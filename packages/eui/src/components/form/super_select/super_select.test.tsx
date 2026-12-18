@@ -22,9 +22,12 @@ const options = [
 ];
 
 describe('EuiSuperSelect', () => {
-  shouldRenderCustomStyles(<EuiSuperSelect options={options} />, {
-    childProps: ['popoverProps'],
-  });
+  shouldRenderCustomStyles(
+    <EuiSuperSelect aria-label="Super select" options={options} />,
+    {
+      childProps: ['popoverProps'],
+    }
+  );
 
   const openDropdown = () => {
     fireEvent.click(screen.getByRole('button'));
@@ -46,6 +49,7 @@ describe('EuiSuperSelect', () => {
 
     const { queryByTestSubject } = render(
       <EuiSuperSelect
+        aria-label="Super select"
         options={[
           // @ts-expect-error - it's possible consumers won't be using TS
           { value: null, 'data-test-subj': 'not-rendered' },
@@ -116,6 +120,7 @@ describe('EuiSuperSelect', () => {
 
   it('does not set `aria-labelledby` when no external label is passed', () => {
     const { getByTestSubject } = render(
+      // eslint-disable-next-line @elastic/eui/no-unnamed-interactive-element -- The selected value provides the fallback accessible name in this test.
       <EuiSuperSelect
         options={options}
         valueOfSelected="2"
@@ -131,7 +136,7 @@ describe('EuiSuperSelect', () => {
   describe('props', () => {
     test('fullWidth', () => {
       const { container } = render(
-        <EuiSuperSelect options={options} fullWidth />
+        <EuiSuperSelect aria-label="Super select" options={options} fullWidth />
       );
 
       expect(container.firstChild).toMatchSnapshot();
@@ -139,7 +144,11 @@ describe('EuiSuperSelect', () => {
 
     test('compressed', () => {
       const { container } = render(
-        <EuiSuperSelect options={options} compressed />
+        <EuiSuperSelect
+          aria-label="Super select"
+          options={options}
+          compressed
+        />
       );
 
       expect(container.firstChild).toMatchSnapshot();
@@ -147,7 +156,12 @@ describe('EuiSuperSelect', () => {
 
     test('prepend and append', () => {
       const { container } = render(
-        <EuiSuperSelect options={options} prepend="prepend" append="append" />
+        <EuiSuperSelect
+          aria-label="Super select"
+          options={options}
+          prepend="prepend"
+          append="append"
+        />
       );
 
       expect(container.firstChild).toMatchSnapshot();
@@ -155,7 +169,11 @@ describe('EuiSuperSelect', () => {
 
     test('valueOfSelected', () => {
       const { getByRole } = render(
-        <EuiSuperSelect options={options} valueOfSelected="2" />
+        <EuiSuperSelect
+          aria-label="Super select"
+          options={options}
+          valueOfSelected="2"
+        />
       );
 
       expect(getByRole('button')).toHaveTextContent('Option #2');
@@ -164,6 +182,7 @@ describe('EuiSuperSelect', () => {
     test('options.dropdownDisplay', () => {
       const { queryByText } = render(
         <EuiSuperSelect
+          aria-label="Super select"
           options={[
             {
               value: '1',
@@ -184,6 +203,7 @@ describe('EuiSuperSelect', () => {
     test('options.rest', () => {
       const { getByTestSubject } = render(
         <EuiSuperSelect
+          aria-label="Super select"
           options={[
             {
               value: '2',
@@ -201,7 +221,7 @@ describe('EuiSuperSelect', () => {
 
     it('does not open the listbox if no options are provided', () => {
       const { queryByRole, getByRole } = render(
-        <EuiSuperSelect options={[]} />
+        <EuiSuperSelect aria-label="Super select" options={[]} />
       );
 
       fireEvent.click(getByRole('button'));
@@ -211,6 +231,7 @@ describe('EuiSuperSelect', () => {
     test('popoverProps', () => {
       render(
         <EuiSuperSelect
+          aria-label="Super select"
           options={options}
           popoverProps={{
             className: 'goes-on-outermost-wrapper',
@@ -234,6 +255,7 @@ describe('EuiSuperSelect', () => {
 
       const { getByTestSubject } = render(
         <EuiSuperSelect
+          aria-label="Super select"
           options={[{ value: 'value1', 'data-test-subj': 'option1' }]}
           onChange={onChange}
         />
@@ -255,7 +277,7 @@ describe('EuiSuperSelect', () => {
 
       const ref = createRef<EuiSuperSelectRef>();
       const { queryByRole } = render(
-        <EuiSuperSelect ref={ref} options={options} />
+        <EuiSuperSelect aria-label="Super select" ref={ref} options={options} />
       );
 
       expect(queryByRole('listbox')).not.toBeInTheDocument();
@@ -284,14 +306,20 @@ describe('EuiSuperSelect', () => {
 
     it('defaults to string values', () => {
       <EuiSuperSelect
+        aria-label="Super select"
         options={[{ value: 'string' }]}
         valueOfSelected="string"
       />;
     });
 
     it('allows customizing the value type via TS generic', () => {
-      <EuiSuperSelect<number> options={[{ value: 2 }]} valueOfSelected={2} />;
       <EuiSuperSelect<number>
+        aria-label="Super select"
+        options={[{ value: 2 }]}
+        valueOfSelected={2}
+      />;
+      <EuiSuperSelect<number>
+        aria-label="Super select"
         // @ts-expect-error should error since it expects a number
         options={[{ value: 'should error' }]}
         // @ts-expect-error should error since it expects a number
@@ -299,10 +327,12 @@ describe('EuiSuperSelect', () => {
       />;
 
       <EuiSuperSelect<boolean>
+        aria-label="Super select"
         options={[{ value: true }]}
         valueOfSelected={true}
       />;
       <EuiSuperSelect<number>
+        aria-label="Super select"
         // @ts-expect-error should error since it expects a number
         options={[{ value: 'should error' }]}
         // @ts-expect-error should error since it expects a number
@@ -310,6 +340,7 @@ describe('EuiSuperSelect', () => {
       />;
 
       <EuiSuperSelect<string | boolean | number>
+        aria-label="Super select"
         options={[{ value: '' }, { value: false }, { value: 0 }]}
         valueOfSelected={false}
       />;
@@ -317,13 +348,20 @@ describe('EuiSuperSelect', () => {
 
     it('errors on nullish values', () => {
       // @ts-expect-error - 'null is not assignable to never'
-      <EuiSuperSelect options={[{ value: null }]} />;
+      <EuiSuperSelect aria-label="Super select" options={[{ value: null }]} />;
       // @ts-expect-error - 'value is missing'
-      <EuiSuperSelect<boolean> options={[{}]} />;
-      // @ts-expect-error - should not allow the generic to be nullable
-      <EuiSuperSelect<string | undefined> options={[{ value: undefined }]} />;
-      // @ts-expect-error - 'null is not assignable to undefined'
-      <EuiSuperSelect options={[]} valueOfSelected={null} />;
+      <EuiSuperSelect<boolean> aria-label="Super select" options={[{}]} />;
+      <EuiSuperSelect<string | undefined>
+        aria-label="Super select"
+        // @ts-expect-error - should not allow the generic to be nullable
+        options={[{ value: undefined }]}
+      />;
+      <EuiSuperSelect
+        aria-label="Super select"
+        options={[]}
+        // @ts-expect-error - 'null is not assignable to undefined'
+        valueOfSelected={null}
+      />;
     });
   });
 });

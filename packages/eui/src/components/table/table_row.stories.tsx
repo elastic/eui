@@ -86,13 +86,16 @@ export const Playground: Story = {
                   Copy
                 </EuiButtonEmpty>
               ) : (
-                <EuiButtonIcon iconType="copy" />
+                <EuiButtonIcon aria-label="Copy" iconType="copy" />
               )}
             </EuiTableRowCell>
           )}
           {isExpandable && (
             <EuiTableRowCell width="1%" isExpander={true}>
-              <EuiButtonIcon iconType="chevronSingleDown" />
+              <EuiButtonIcon
+                aria-label="Expand row"
+                iconType="chevronSingleDown"
+              />
             </EuiTableRowCell>
           )}
         </EuiTableRow>
