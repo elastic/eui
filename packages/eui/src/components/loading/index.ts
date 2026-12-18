@@ -22,3 +22,5 @@ export type {
 export { EuiLoadingDots } from './loading_dots';
 export type { EuiLoadingTextProps } from './loading_text';
 export { EuiLoadingText } from './loading_text';
+export type { EuiLoadingElasticRingProps } from './loading_elastic_ring';
+export { EuiLoadingElasticRing } from './loading_elastic_ring';
