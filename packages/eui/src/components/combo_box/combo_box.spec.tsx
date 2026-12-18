@@ -197,6 +197,43 @@ describe('EuiComboBox', () => {
         cy.get('[data-test-subj=comboBoxOptionsList]').should('have.length', 1);
       });
     });
+
+    describe('scrolling the options list', () => {
+      const manyOptions = Array.from({ length: 30 }, (_, i) => ({
+        label: `Item ${i + 1}`,
+      }));
+
+      const assertActiveOptionIsVisible = (position: number) => {
+        cy.get('[data-test-subj=comboBoxSearchInput]')
+          .invoke('attr', 'aria-activedescendant')
+          .then((id) => {
+            cy.get(`[id="${id}"]`)
+              .should('have.attr', 'aria-posinset', String(position))
+              .and('be.visible');
+          });
+      };
+
+      [undefined, 'auto' as const].forEach((rowHeight) => {
+        it(`keeps the active option in view (rowHeight: ${
+          rowHeight ?? 'default'
+        })`, () => {
+          cy.realMount(
+            <EuiComboBox
+              aria-label="Scrolling test"
+              options={manyOptions}
+              rowHeight={rowHeight}
+            />
+          );
+          cy.get('[data-test-subj=comboBoxSearchInput]').realClick();
+
+          for (let i = 0; i < 20; i++) cy.realPress('ArrowDown');
+          assertActiveOptionIsVisible(20);
+
+          for (let i = 0; i < 19; i++) cy.realPress('ArrowUp');
+          assertActiveOptionIsVisible(1);
+        });
+      });
+    });
   });
 
   describe('input auto sizing', () => {

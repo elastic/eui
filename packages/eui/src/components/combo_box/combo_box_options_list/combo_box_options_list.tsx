@@ -7,12 +7,13 @@
  */
 
 import React, {
-  Component,
-  ContextType,
   ReactNode,
   RefCallback,
-  RefObject,
-  createRef,
+  useCallback,
+  useContext,
+  useLayoutEffect,
+  useMemo,
+  useRef,
 } from 'react';
 import classNames from 'classnames';
 import {
@@ -22,10 +23,7 @@ import {
   VariableSizeListProps,
 } from 'react-window';
 
-import {
-  RenderWithEuiStylesMemoizer,
-  htmlIdGenerator,
-} from '../../../services';
+import { htmlIdGenerator, useEuiMemoizedStyles } from '../../../services';
 import { CommonProps } from '../../common';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiHighlight } from '../../highlight';
@@ -109,536 +107,557 @@ const hitEnterBadge = (
   />
 );
 
-export class EuiComboBoxOptionsList<T> extends Component<
-  EuiComboBoxOptionsListProps<T>
-> {
-  listRef: VariableSizeList | null = null;
-  listBoxRef: RefObject<HTMLUListElement> = createRef();
-  optionRefs: Record<number, HTMLLIElement | null> = {};
+export const EuiComboBoxOptionsList = <T,>(
+  props: Omit<EuiComboBoxOptionsListProps<T>, 'rowHeight'> &
+    Partial<Pick<EuiComboBoxOptionsListProps<T>, 'rowHeight'>>
+) => {
+  const {
+    'data-test-subj': dataTestSubj,
+    activeOptionIndex,
+    areAllOptionsSelected,
+    customOptionText,
+    fullWidth,
+    getSelectedOptionForSearchValue,
+    isCaseSensitive = false,
+    isLoading,
+    listRef,
+    matchingOptions,
+    onCloseList,
+    onCreateOption,
+    onOptionClick,
+    onOptionEnterKey,
+    onScroll,
+    options,
+    renderOption,
+    rootId,
+    rowHeight = 29, // row height of default option renderer
+    scrollToIndex,
+    searchValue,
+    selectedOptions,
+    singleSelection,
+    delimiter,
+    onFocusBadge,
+    truncationProps,
+    listboxAriaLabel,
+    setListOptionRefs,
+    ...rest
+  } = props;
 
-  static contextType = EuiInputPopoverWidthContext;
-  declare context: ContextType<typeof EuiInputPopoverWidthContext>;
+  const inputPopoverWidth = useContext(EuiInputPopoverWidthContext);
+  const styles = useEuiMemoizedStyles(euiComboBoxOptionListStyles);
+  const groupLabelStyles = useEuiMemoizedStyles(
+    euiSelectableListGroupLabelStyles
+  );
 
-  static defaultProps = {
-    'data-test-subj': '',
-    rowHeight: 29, // row height of default option renderer
-    isCaseSensitive: false,
+  const virtualizedListRef = useRef<VariableSizeList | null>(null);
+  const optionRefs = useRef<Record<number, HTMLLIElement | null>>({});
+  const optionWidth = useRef<number | undefined>(undefined);
+
+  // `VariableSizeList` renders `ListRow` and `ListInnerElement` as component types,
+  // so they must keep the same identity across renders or every row remounts.
+  // They read the latest props from this ref instead.
+  const latestProps = {
+    ...props,
+    rowHeight,
+    isCaseSensitive,
+    groupLabelStyles,
   };
+  const latest = useRef(latestProps);
+  latest.current = latestProps;
 
-  componentDidUpdate(prevProps: EuiComboBoxOptionsListProps<T>) {
-    const { activeOptionIndex, rowHeight } = this.props;
+  const hasMounted = useRef(false);
+  // Reset on unmount so StrictMode's replayed mount doesn't count as an update
+  useLayoutEffect(
+    () => () => {
+      hasMounted.current = false;
+    },
+    []
+  );
+  const prevActiveOptionIndex = useRef(activeOptionIndex);
+  // A layout effect, like the `componentDidUpdate` it replaces: with `useEffect`,
+  // arrowing back up the virtualized list can leave the active option out of view
+  useLayoutEffect(() => {
+    const prevIndex = prevActiveOptionIndex.current;
+    prevActiveOptionIndex.current = activeOptionIndex;
+
+    if (!hasMounted.current) {
+      hasMounted.current = true;
+      return;
+    }
 
     if (
-      this.listRef &&
+      virtualizedListRef.current &&
       typeof activeOptionIndex !== 'undefined' &&
-      activeOptionIndex !== prevProps.activeOptionIndex &&
+      activeOptionIndex !== prevIndex &&
       rowHeight !== 'auto'
     ) {
       // NOTE: The 'auto' setting results in the item being scrolled to the top/end edge;
       // We could consider changing it to 'center' to keep items further way from the listbox edges.
-      this.listRef.scrollToItem(activeOptionIndex, 'auto');
+      virtualizedListRef.current.scrollToItem(activeOptionIndex, 'auto');
     } else if (rowHeight === 'auto') {
-      this.optionRefs[activeOptionIndex ?? 0]?.scrollIntoView?.({
+      optionRefs.current[activeOptionIndex ?? 0]?.scrollIntoView?.({
         block: 'nearest',
       });
     }
-  }
+  });
 
-  setListRef = (ref: VariableSizeList | null) => {
-    this.listRef = ref;
-  };
+  const setOptionRef = useCallback(
+    (ref: HTMLLIElement | null, index: number) => {
+      optionRefs.current[index] = ref;
+      latest.current.setListOptionRefs?.(ref, index);
+    },
+    []
+  );
 
-  setOptionRef = (ref: HTMLLIElement | null, index: number) => {
-    this.optionRefs[index] = ref;
-    this.props.setListOptionRefs?.(ref, index);
-  };
+  const setOptionWidth = useCallback((width: number) => {
+    optionWidth.current = width;
+  }, []);
 
-  ListInnerElement: VariableSizeListProps['innerElementType'] = ({
-    children,
-    ...rest
-  }) => {
-    return (
-      <ul {...rest} {...this.getListInnerElementProps()}>
-        {children}
-      </ul>
-    );
-  };
-
-  ListRow = ({ data, index, style }: ListChildComponentProps) => {
-    const option = data[index];
-    const {
-      key,
-      className,
-      isGroupLabelOption,
-      label,
-      value,
-      prepend,
-      append,
-      truncationProps: _truncationProps,
-      toolTipContent,
-      toolTipProps,
-      title,
-      ...rest
-    } = option;
-    const {
-      options,
-      singleSelection,
-      selectedOptions,
-      onOptionClick,
-      activeOptionIndex,
-      renderOption,
-      searchValue,
-      rootId,
-      matchingOptions,
-      onFocusBadge,
-      rowHeight,
-    } = this.props;
-
-    const optionIndex = matchingOptions.indexOf(option);
-
-    const hasTruncationProps = this.props.truncationProps || _truncationProps;
-    const truncationProps = hasTruncationProps
-      ? // Individual truncation settings should override component prop
-        { ...this.props.truncationProps, ..._truncationProps }
-      : undefined;
-
-    if (isGroupLabelOption) {
-      return (
-        <RenderWithEuiStylesMemoizer>
-          {(stylesMemoizer) => {
-            const styles = stylesMemoizer(euiSelectableListGroupLabelStyles);
-
-            return (
-              <li
-                key={key ?? label}
-                style={style}
-                role="presentation"
-                className="euiComboBoxTitle"
-                css={styles.groupLabel}
-              >
-                {prepend}
-                {label}
-                {append}
-              </li>
-            );
-          }}
-        </RenderWithEuiStylesMemoizer>
-      );
-    }
-
-    let checked: FilterChecked | undefined = undefined;
-    if (
-      singleSelection &&
-      selectedOptions.length &&
-      selectedOptions[0].label === label &&
-      selectedOptions[0].key === key
-    ) {
-      checked = 'on';
-    }
-
-    const optionIsFocused = activeOptionIndex === index;
-    const optionIsDisabled =
-      option.hasOwnProperty('disabled') && option.disabled === true;
-    const hasOnFocusBadge =
-      onFocusBadge && optionIsFocused && !optionIsDisabled;
-
-    const hasNativeTruncation =
-      !hasTruncationProps && !searchValue && rowHeight !== 'auto';
-
-    return (
-      <EuiListItemLayout
-        element="li"
-        role="option"
-        // uses `aria-selected` over `aria-checked` for multi-selection as the selected options are removed from the list
-        selectionMode="selected"
-        className={classNames('euiComboBoxOption', className)}
-        ref={(node: HTMLLIElement | null) => this.setOptionRef(node, index)}
-        // uses the original `options` array for the index to ensure a stable `id`, otherwise `aria-activedescendant`
-        // loses focus on selecting an option (due to actively removing it from the list)
-        id={rootId(`_option-${options.indexOf(option)}`)}
-        key={option.key ?? option.label}
-        prepend={option.prepend}
-        append={
-          hasOnFocusBadge ? (
-            <>
-              {option.append}
-              {hitEnterBadge}
-            </>
-          ) : (
-            option.append
-          )
-        }
-        checked={checked}
-        isFocused={optionIsFocused}
-        isSelected={!optionIsDisabled && checked !== undefined}
-        isDisabled={optionIsDisabled}
-        isSingleSelection={!!singleSelection}
-        showIndicator={!!singleSelection}
-        textWrap={rowHeight !== 'auto' ? 'truncate' : 'wrap'}
-        tooltipProps={
-          toolTipContent && !optionIsDisabled
-            ? {
-                ...toolTipProps,
-                content: toolTipContent,
-              }
-            : undefined
-        }
-        style={style}
-        aria-setsize={matchingOptions.length}
-        aria-posinset={optionIndex + 1}
-        contentProps={{
-          className: 'euiComboBoxOption__content',
-        }}
-        textProps={{
-          // `title` must not be set on the option element itself - it would
-          // become the option's accessible description, causing screen readers
-          // to announce the option name twice
-          title:
-            title ??
-            (hasNativeTruncation && !toolTipContent ? label : undefined),
-        }}
-        onClick={() => {
-          if (onOptionClick) {
-            onOptionClick(option);
-          }
-        }}
-        {...rest}
-      >
-        {renderOption
-          ? renderOption(option, searchValue, 'euiComboBoxOption__renderOption')
-          : rowHeight === 'auto'
-          ? this.renderVariableHeightOption(label)
-          : this.renderTruncatedOption(label, truncationProps)}
-      </EuiListItemLayout>
-    );
-  };
-
-  getListInnerElementProps = () => {
+  const getListInnerElementProps = useCallback(() => {
     return {
-      'aria-label': this.props.listboxAriaLabel,
-      id: this.props.rootId('listbox'),
+      'aria-label': latest.current.listboxAriaLabel,
+      id: latest.current.rootId('listbox'),
       role: 'listbox',
       'aria-multiselectable':
-        this.props.singleSelection === false ? true : undefined,
+        latest.current.singleSelection === false ? true : undefined,
       tabIndex: 0,
     };
-  };
+  }, []);
 
-  optionWidth: number | undefined;
-  setOptionWidth = (width: number) => {
-    this.optionWidth = width;
-  };
+  const ListInnerElement = useMemo<VariableSizeListProps['innerElementType']>(
+    () =>
+      ({ children, ...rest }) => {
+        return (
+          <ul {...rest} {...getListInnerElementProps()}>
+            {children}
+          </ul>
+        );
+      },
+    [getListInnerElementProps]
+  );
 
-  renderTruncatedOption = (
-    text: string,
-    truncationProps?: EuiComboBoxOptionsListProps<T>['truncationProps']
-  ) => {
-    const searchValue = this.props.searchValue.trim();
+  const ListRow = useCallback(
+    ({ data, index, style }: ListChildComponentProps) => {
+      const option = data[index];
+      const {
+        key,
+        className,
+        isGroupLabelOption,
+        label,
+        value,
+        prepend,
+        append,
+        truncationProps: _truncationProps,
+        toolTipContent,
+        toolTipProps,
+        title,
+        ...rest
+      } = option;
+      const {
+        options,
+        singleSelection,
+        selectedOptions,
+        onOptionClick,
+        activeOptionIndex,
+        renderOption,
+        searchValue,
+        isCaseSensitive,
+        rootId,
+        matchingOptions,
+        onFocusBadge,
+        rowHeight,
+        groupLabelStyles,
+      } = latest.current;
 
-    if (!truncationProps && !searchValue) {
-      // Default to CSS text-overflow
-      return text;
-    }
+      const optionIndex = matchingOptions.indexOf(option);
 
-    if (!searchValue) {
-      return (
-        <EuiTextTruncate
-          width={this.optionWidth}
-          onResize={this.setOptionWidth}
-          {...truncationProps}
-          text={text}
-        >
-          {(text) => text}
-        </EuiTextTruncate>
-      );
-    }
+      const hasTruncationProps =
+        latest.current.truncationProps || _truncationProps;
+      const truncationProps = hasTruncationProps
+        ? // Individual truncation settings should override component prop
+          { ...latest.current.truncationProps, ..._truncationProps }
+        : undefined;
 
-    const searchPositionStart = this.props.isCaseSensitive
-      ? text.indexOf(searchValue)
-      : text.toLowerCase().indexOf(searchValue.toLowerCase());
-    const searchPositionCenter =
-      searchPositionStart + Math.floor(searchValue.length / 2);
-
-    return (
-      <EuiTextTruncate
-        width={this.optionWidth}
-        onResize={this.setOptionWidth}
-        {...truncationProps}
-        // When searching, don't allow overriding the truncation settings
-        truncation="startEnd"
-        truncationPosition={searchPositionCenter}
-        text={text}
-      >
-        {(text) => this.renderHighlightedOptionText(text, searchValue)}
-      </EuiTextTruncate>
-    );
-  };
-
-  renderVariableHeightOption = (text: string) => {
-    const searchValue = this.props.searchValue.trim();
-
-    if (!searchValue) {
-      return text;
-    }
-
-    return this.renderHighlightedOptionText(text, searchValue);
-  };
-
-  renderHighlightedOptionText = (text: string, searchValue: string) => {
-    return (
-      <>
-        {text.length >= searchValue.length ? (
-          <EuiHighlight
-            search={searchValue}
-            strict={this.props.isCaseSensitive}
+      if (isGroupLabelOption) {
+        return (
+          <li
+            key={key ?? label}
+            style={style}
+            role="presentation"
+            className="euiComboBoxTitle"
+            css={groupLabelStyles.groupLabel}
           >
-            {text}
-          </EuiHighlight>
-        ) : (
-          // If the available truncated text is shorter than the full search string,
-          // just highlight the entire truncated text
-          <EuiMark>{text}</EuiMark>
-        )}
-      </>
-    );
-  };
+            {prepend}
+            {label}
+            {append}
+          </li>
+        );
+      }
 
-  getItemSize = (index: number): number => {
-    const { rowHeight } = this.props as { rowHeight: number };
-    const option = this.props.matchingOptions[index];
+      let checked: FilterChecked | undefined = undefined;
+      if (
+        singleSelection &&
+        selectedOptions.length &&
+        selectedOptions[0].label === label &&
+        selectedOptions[0].key === key
+      ) {
+        checked = 'on';
+      }
+
+      const optionIsFocused = activeOptionIndex === index;
+      const optionIsDisabled =
+        option.hasOwnProperty('disabled') && option.disabled === true;
+      const hasOnFocusBadge =
+        onFocusBadge && optionIsFocused && !optionIsDisabled;
+
+      const hasNativeTruncation =
+        !hasTruncationProps && !searchValue && rowHeight !== 'auto';
+
+      const renderHighlightedOptionText = (
+        text: string,
+        searchValue: string
+      ) => {
+        return (
+          <>
+            {text.length >= searchValue.length ? (
+              <EuiHighlight search={searchValue} strict={isCaseSensitive}>
+                {text}
+              </EuiHighlight>
+            ) : (
+              // If the available truncated text is shorter than the full search string,
+              // just highlight the entire truncated text
+              <EuiMark>{text}</EuiMark>
+            )}
+          </>
+        );
+      };
+
+      const renderTruncatedOption = (
+        text: string,
+        truncationProps?: EuiComboBoxOptionsListProps<T>['truncationProps']
+      ) => {
+        const trimmedSearchValue = searchValue.trim();
+
+        if (!truncationProps && !trimmedSearchValue) {
+          // Default to CSS text-overflow
+          return text;
+        }
+
+        if (!trimmedSearchValue) {
+          return (
+            <EuiTextTruncate
+              width={optionWidth.current}
+              onResize={setOptionWidth}
+              {...truncationProps}
+              text={text}
+            >
+              {(text) => text}
+            </EuiTextTruncate>
+          );
+        }
+
+        const searchPositionStart = isCaseSensitive
+          ? text.indexOf(trimmedSearchValue)
+          : text.toLowerCase().indexOf(trimmedSearchValue.toLowerCase());
+        const searchPositionCenter =
+          searchPositionStart + Math.floor(trimmedSearchValue.length / 2);
+
+        return (
+          <EuiTextTruncate
+            width={optionWidth.current}
+            onResize={setOptionWidth}
+            {...truncationProps}
+            // When searching, don't allow overriding the truncation settings
+            truncation="startEnd"
+            truncationPosition={searchPositionCenter}
+            text={text}
+          >
+            {(text) => renderHighlightedOptionText(text, trimmedSearchValue)}
+          </EuiTextTruncate>
+        );
+      };
+
+      const renderVariableHeightOption = (text: string) => {
+        const trimmedSearchValue = searchValue.trim();
+
+        if (!trimmedSearchValue) {
+          return text;
+        }
+
+        return renderHighlightedOptionText(text, trimmedSearchValue);
+      };
+
+      return (
+        <EuiListItemLayout
+          element="li"
+          role="option"
+          // uses `aria-selected` over `aria-checked` for multi-selection as the selected options are removed from the list
+          selectionMode="selected"
+          className={classNames('euiComboBoxOption', className)}
+          ref={(node: HTMLLIElement | null) => setOptionRef(node, index)}
+          // uses the original `options` array for the index to ensure a stable `id`, otherwise `aria-activedescendant`
+          // loses focus on selecting an option (due to actively removing it from the list)
+          id={rootId(`_option-${options.indexOf(option)}`)}
+          key={option.key ?? option.label}
+          prepend={option.prepend}
+          append={
+            hasOnFocusBadge ? (
+              <>
+                {option.append}
+                {hitEnterBadge}
+              </>
+            ) : (
+              option.append
+            )
+          }
+          checked={checked}
+          isFocused={optionIsFocused}
+          isSelected={!optionIsDisabled && checked !== undefined}
+          isDisabled={optionIsDisabled}
+          isSingleSelection={!!singleSelection}
+          showIndicator={!!singleSelection}
+          textWrap={rowHeight !== 'auto' ? 'truncate' : 'wrap'}
+          tooltipProps={
+            toolTipContent && !optionIsDisabled
+              ? {
+                  ...toolTipProps,
+                  content: toolTipContent,
+                }
+              : undefined
+          }
+          style={style}
+          aria-setsize={matchingOptions.length}
+          aria-posinset={optionIndex + 1}
+          contentProps={{
+            className: 'euiComboBoxOption__content',
+          }}
+          textProps={{
+            // `title` must not be set on the option element itself - it would
+            // become the option's accessible description, causing screen readers
+            // to announce the option name twice
+            title:
+              title ??
+              (hasNativeTruncation && !toolTipContent ? label : undefined),
+          }}
+          onClick={() => {
+            if (onOptionClick) {
+              onOptionClick(option);
+            }
+          }}
+          {...rest}
+        >
+          {renderOption
+            ? renderOption(
+                option,
+                searchValue,
+                'euiComboBoxOption__renderOption'
+              )
+            : rowHeight === 'auto'
+            ? renderVariableHeightOption(label)
+            : renderTruncatedOption(label, truncationProps)}
+        </EuiListItemLayout>
+      );
+    },
+    [setOptionRef, setOptionWidth]
+  );
+
+  const getItemSize = useCallback((index: number): number => {
+    const { rowHeight, matchingOptions } = latest.current as {
+      rowHeight: number;
+      matchingOptions: Array<EuiComboBoxOptionOption<T>>;
+    };
+    const option = matchingOptions[index];
 
     return getListItemSize(index, rowHeight, !!option?.isGroupLabelOption);
-  };
+  }, []);
 
-  render() {
-    const {
-      'data-test-subj': dataTestSubj,
-      activeOptionIndex,
-      areAllOptionsSelected,
-      customOptionText,
-      fullWidth,
-      getSelectedOptionForSearchValue,
-      isCaseSensitive,
-      isLoading,
-      listRef,
-      matchingOptions,
-      onCloseList,
-      onCreateOption,
-      onOptionClick,
-      onOptionEnterKey,
-      onScroll,
-      options,
-      renderOption,
-      rootId,
-      rowHeight,
-      scrollToIndex,
-      searchValue,
-      selectedOptions,
-      singleSelection,
-      delimiter,
-      onFocusBadge,
-      truncationProps,
-      listboxAriaLabel,
-      setListOptionRefs,
-      ...rest
-    } = this.props;
+  let emptyStateContent: ReactNode;
 
-    let emptyStateContent: ReactNode;
+  if (isLoading) {
+    emptyStateContent = (
+      <EuiFlexGroup gutterSize="s" justifyContent="center" responsive={false}>
+        <EuiFlexItem grow={false}>
+          <EuiLoadingSpinner size="m" />
+        </EuiFlexItem>
+        <EuiFlexItem grow={false}>
+          <EuiI18n
+            token="euiComboBoxOptionsList.loadingOptions"
+            default="Loading options"
+          />
+        </EuiFlexItem>
+      </EuiFlexGroup>
+    );
+  } else if (searchValue && matchingOptions && matchingOptions.length === 0) {
+    if (onCreateOption && getSelectedOptionForSearchValue) {
+      if (delimiter && searchValue.includes(delimiter)) {
+        emptyStateContent = (
+          <div className="euiComboBoxOption__contentWrapper">
+            <p className="euiComboBoxOption__emptyStateText">
+              <EuiI18n
+                token="euiComboBoxOptionsList.delimiterMessage"
+                default="Add each item separated by {delimiter}"
+                values={{ delimiter: <strong>{delimiter}</strong> }}
+              />
+            </p>
+            {hitEnterBadge}
+          </div>
+        );
+      } else {
+        const selectedOptionForValue = getSelectedOptionForSearchValue({
+          isCaseSensitive,
+          searchValue,
+          selectedOptions,
+        });
+        if (selectedOptionForValue) {
+          // Disallow duplicate custom options.
+          emptyStateContent = (
+            <p>
+              <EuiI18n
+                token="euiComboBoxOptionsList.alreadyAdded"
+                default="{label} has already been added"
+                values={{
+                  label: <strong>{selectedOptionForValue.label}</strong>,
+                }}
+              />
+            </p>
+          );
+        } else {
+          const highlightSearchValue = (text: string, searchValue: string) => {
+            const reg = new RegExp(/(\{searchValue})/, 'gi');
+            const parts = text.split(reg);
+            return (
+              <p className="euiComboBoxOption__emptyStateText">
+                {parts.map((part, idx) =>
+                  part.match(reg) ? (
+                    <strong key={idx}>{searchValue}</strong>
+                  ) : (
+                    part
+                  )
+                )}
+              </p>
+            );
+          };
 
-    if (isLoading) {
-      emptyStateContent = (
-        <EuiFlexGroup gutterSize="s" justifyContent="center" responsive={false}>
-          <EuiFlexItem grow={false}>
-            <EuiLoadingSpinner size="m" />
-          </EuiFlexItem>
-          <EuiFlexItem grow={false}>
-            <EuiI18n
-              token="euiComboBoxOptionsList.loadingOptions"
-              default="Loading options"
-            />
-          </EuiFlexItem>
-        </EuiFlexGroup>
-      );
-    } else if (searchValue && matchingOptions && matchingOptions.length === 0) {
-      if (onCreateOption && getSelectedOptionForSearchValue) {
-        if (delimiter && searchValue.includes(delimiter)) {
           emptyStateContent = (
             <div className="euiComboBoxOption__contentWrapper">
-              <p className="euiComboBoxOption__emptyStateText">
-                <EuiI18n
-                  token="euiComboBoxOptionsList.delimiterMessage"
-                  default="Add each item separated by {delimiter}"
-                  values={{ delimiter: <strong>{delimiter}</strong> }}
-                />
-              </p>
+              {customOptionText ? (
+                highlightSearchValue(customOptionText, searchValue)
+              ) : (
+                <p className="euiComboBoxOption__emptyStateText">
+                  <EuiI18n
+                    token="euiComboBoxOptionsList.createCustomOption"
+                    default="Add {searchValue} as a custom option"
+                    values={{
+                      searchValue: <strong>{searchValue}</strong>,
+                    }}
+                  />
+                </p>
+              )}
               {hitEnterBadge}
             </div>
           );
-        } else {
-          const selectedOptionForValue = getSelectedOptionForSearchValue({
-            isCaseSensitive,
-            searchValue,
-            selectedOptions,
-          });
-          if (selectedOptionForValue) {
-            // Disallow duplicate custom options.
-            emptyStateContent = (
-              <p>
-                <EuiI18n
-                  token="euiComboBoxOptionsList.alreadyAdded"
-                  default="{label} has already been added"
-                  values={{
-                    label: <strong>{selectedOptionForValue.label}</strong>,
-                  }}
-                />
-              </p>
-            );
-          } else {
-            const highlightSearchValue = (
-              text: string,
-              searchValue: string
-            ) => {
-              const reg = new RegExp(/(\{searchValue})/, 'gi');
-              const parts = text.split(reg);
-              return (
-                <p className="euiComboBoxOption__emptyStateText">
-                  {parts.map((part, idx) =>
-                    part.match(reg) ? (
-                      <strong key={idx}>{searchValue}</strong>
-                    ) : (
-                      part
-                    )
-                  )}
-                </p>
-              );
-            };
-
-            emptyStateContent = (
-              <div className="euiComboBoxOption__contentWrapper">
-                {customOptionText ? (
-                  highlightSearchValue(customOptionText, searchValue)
-                ) : (
-                  <p className="euiComboBoxOption__emptyStateText">
-                    <EuiI18n
-                      token="euiComboBoxOptionsList.createCustomOption"
-                      default="Add {searchValue} as a custom option"
-                      values={{
-                        searchValue: <strong>{searchValue}</strong>,
-                      }}
-                    />
-                  </p>
-                )}
-                {hitEnterBadge}
-              </div>
-            );
-          }
         }
-      } else {
-        emptyStateContent = (
-          <p>
-            <EuiI18n
-              token="euiComboBoxOptionsList.noMatchingOptions"
-              default="{searchValue} doesn't match any options"
-              values={{ searchValue: <strong>{searchValue}</strong> }}
-            />
-          </p>
-        );
       }
-    } else if (!options.length) {
+    } else {
       emptyStateContent = (
         <p>
           <EuiI18n
-            token="euiComboBoxOptionsList.noAvailableOptions"
-            default="There aren't any options available"
-          />
-        </p>
-      );
-    } else if (areAllOptionsSelected) {
-      emptyStateContent = (
-        <p>
-          <EuiI18n
-            token="euiComboBoxOptionsList.allOptionsSelected"
-            default="You've selected all available options"
+            token="euiComboBoxOptionsList.noMatchingOptions"
+            default="{searchValue} doesn't match any options"
+            values={{ searchValue: <strong>{searchValue}</strong> }}
           />
         </p>
       );
     }
-
-    let boundedHeight: number = LIST_MAX_HEIGHT;
-
-    if (rowHeight !== 'auto') {
-      const numVisibleOptions =
-        matchingOptions.length < 7 ? matchingOptions.length : 7;
-      const height = numVisibleOptions * (rowHeight + 1); // Add one for the border
-      // bounded by max-height of .euiComboBoxOptionsList
-      boundedHeight = height > LIST_MAX_HEIGHT ? LIST_MAX_HEIGHT : height;
-    }
-
-    /* We need to consider the panel padding (2 * 8px) but should only subtract it if
-    the panel width has already been set. */
-    const listWidth =
-      this.context && this.context > 0 ? this.context - 16 : this.context;
-
-    return (
-      <RenderWithEuiStylesMemoizer>
-        {(stylesMemoizer) => {
-          const styles = stylesMemoizer(euiComboBoxOptionListStyles);
-          return (
-            <div
-              css={[
-                styles.euiComboBoxOptionList,
-                rowHeight === 'auto' && styles.hasRowHeightAuto,
-              ]}
-              className="euiComboBoxOptionsList"
-              data-test-subj={classNames('comboBoxOptionsList', dataTestSubj)}
-              ref={listRef}
-              {...rest}
-              onMouseDown={(e) => {
-                // prevent focus shifting; expected behavior to keep focus in the input
-                e.preventDefault();
-              }}
-            >
-              {emptyStateContent ? (
-                <EuiText
-                  size="xs"
-                  css={styles.euiComboBoxOptionsList__empty}
-                  className="euiComboBoxOptionsList__empty"
-                >
-                  {emptyStateContent}
-                </EuiText>
-              ) : rowHeight === 'auto' ? (
-                <ul ref={this.listBoxRef} {...this.getListInnerElementProps()}>
-                  {matchingOptions.map((_, index) => (
-                    <this.ListRow
-                      data={matchingOptions}
-                      index={index}
-                      key={index} // same as VariableSizeList's default
-                      style={{}}
-                    />
-                  ))}
-                </ul>
-              ) : (
-                <VariableSizeList
-                  css={styles.euiComboBoxOptionList__virtualization}
-                  className="euiComboBoxOptionsList__virtualization"
-                  height={boundedHeight}
-                  onScroll={onScroll}
-                  itemCount={matchingOptions.length}
-                  itemSize={this.getItemSize}
-                  itemData={matchingOptions}
-                  // Prevents scrollbar jump before VariableSizeList populates the cached size
-                  estimatedItemSize={rowHeight}
-                  ref={this.setListRef}
-                  innerElementType={this.ListInnerElement}
-                  width={listWidth}
-                >
-                  {this.ListRow}
-                </VariableSizeList>
-              )}
-            </div>
-          );
-        }}
-      </RenderWithEuiStylesMemoizer>
+  } else if (!options.length) {
+    emptyStateContent = (
+      <p>
+        <EuiI18n
+          token="euiComboBoxOptionsList.noAvailableOptions"
+          default="There aren't any options available"
+        />
+      </p>
+    );
+  } else if (areAllOptionsSelected) {
+    emptyStateContent = (
+      <p>
+        <EuiI18n
+          token="euiComboBoxOptionsList.allOptionsSelected"
+          default="You've selected all available options"
+        />
+      </p>
     );
   }
-}
+
+  let boundedHeight: number = LIST_MAX_HEIGHT;
+
+  if (rowHeight !== 'auto') {
+    const numVisibleOptions =
+      matchingOptions.length < 7 ? matchingOptions.length : 7;
+    const height = numVisibleOptions * (rowHeight + 1); // Add one for the border
+    // bounded by max-height of .euiComboBoxOptionsList
+    boundedHeight = height > LIST_MAX_HEIGHT ? LIST_MAX_HEIGHT : height;
+  }
+
+  /* We need to consider the panel padding (2 * 8px) but should only subtract it if
+  the panel width has already been set. */
+  const listWidth =
+    inputPopoverWidth && inputPopoverWidth > 0
+      ? inputPopoverWidth - 16
+      : inputPopoverWidth;
+
+  return (
+    <div
+      css={[
+        styles.euiComboBoxOptionList,
+        rowHeight === 'auto' && styles.hasRowHeightAuto,
+      ]}
+      className="euiComboBoxOptionsList"
+      data-test-subj={classNames('comboBoxOptionsList', dataTestSubj)}
+      ref={listRef}
+      {...rest}
+      onMouseDown={(e) => {
+        // prevent focus shifting; expected behavior to keep focus in the input
+        e.preventDefault();
+      }}
+    >
+      {emptyStateContent ? (
+        <EuiText
+          size="xs"
+          css={styles.euiComboBoxOptionsList__empty}
+          className="euiComboBoxOptionsList__empty"
+        >
+          {emptyStateContent}
+        </EuiText>
+      ) : rowHeight === 'auto' ? (
+        <ul {...getListInnerElementProps()}>
+          {matchingOptions.map((_, index) => (
+            <ListRow
+              data={matchingOptions}
+              index={index}
+              key={index} // same as VariableSizeList's default
+              style={{}}
+            />
+          ))}
+        </ul>
+      ) : (
+        <VariableSizeList
+          css={styles.euiComboBoxOptionList__virtualization}
+          className="euiComboBoxOptionsList__virtualization"
+          height={boundedHeight}
+          onScroll={onScroll}
+          itemCount={matchingOptions.length}
+          itemSize={getItemSize}
+          itemData={matchingOptions}
+          // Prevents scrollbar jump before VariableSizeList populates the cached size
+          estimatedItemSize={rowHeight}
+          ref={virtualizedListRef}
+          innerElementType={ListInnerElement}
+          width={listWidth}
+        >
+          {ListRow}
+        </VariableSizeList>
+      )}
+    </div>
+  );
+};
