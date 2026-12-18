@@ -27,7 +27,7 @@ jobs:
     steps:
       - name: Fetch ephemeral GitHub token
         id: fetch_ephemeral_token
-        uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
+        uses: elastic/ci-gh-actions/fetch-github-token@e83b5e609930a537c025a3ddd3c465e54e43bff1 # v1.5.5
         with:
           vault-instance: ci-prod
           vault-role: token-policy-7be06106709a
