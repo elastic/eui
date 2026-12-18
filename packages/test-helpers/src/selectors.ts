@@ -54,6 +54,8 @@ import { EuiFilePickerSelectors } from './components/form/file_picker/selectors'
 import { EuiStepsSelectors } from './components/steps/selectors';
 import { EuiStatSelectors } from './components/stat/selectors';
 import { EuiDescriptionListSelectors } from './components/description_list/selectors';
+import { EuiDatePickerSelectors } from './components/date_picker/selectors';
+import { EuiSuperDatePickerSelectors } from './components/date_picker/super_date_picker/selectors';
 
 /**
  * Stable selectors of every Component Object, keyed by component.
@@ -110,4 +112,6 @@ export const selectors = {
   steps: EuiStepsSelectors,
   stat: EuiStatSelectors,
   descriptionList: EuiDescriptionListSelectors,
+  datePicker: EuiDatePickerSelectors,
+  superDatePicker: EuiSuperDatePickerSelectors,
 } as const;
