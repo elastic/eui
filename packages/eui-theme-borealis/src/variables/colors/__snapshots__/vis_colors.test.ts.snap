@@ -1,0 +1,165 @@
+// Jest Snapshot v1, https://goo.gl/fbAQLP
+
+exports[`Borealis vis colors dark 1`] = `
+{
+  "euiColorVis": {
+    "euiColorVis0": "#16C5C0",
+    "euiColorVis1": "#A6EDEA",
+    "euiColorVis2": "#61A2FF",
+    "euiColorVis3": "#BFDBFF",
+    "euiColorVis4": "#EE72A6",
+    "euiColorVis5": "#FFC7DB",
+    "euiColorVis6": "#F6726A",
+    "euiColorVis7": "#FFC9C2",
+    "euiColorVis8": "#EAAE01",
+    "euiColorVis9": "#FCD883",
+  },
+  "euiColorVisText": {
+    "euiColorVisText0": "#16C5C0",
+    "euiColorVisText1": "#A6EDEA",
+    "euiColorVisText2": "#61A2FF",
+    "euiColorVisText3": "#BFDBFF",
+    "euiColorVisText4": "#EE72A6",
+    "euiColorVisText5": "#FFC7DB",
+    "euiColorVisText6": "#F6726A",
+    "euiColorVisText7": "#FFC9C2",
+    "euiColorVisText8": "#EAAE01",
+    "euiColorVisText9": "#FCD883",
+  },
+  "euiPaletteColorBlind": [
+    "#16C5C0",
+    "#A6EDEA",
+    "#61A2FF",
+    "#BFDBFF",
+    "#EE72A6",
+    "#FFC7DB",
+    "#F6726A",
+    "#FFC9C2",
+    "#EAAE01",
+    "#FCD883",
+  ],
+}
+`;
+
+exports[`Borealis vis colors dark high contrast 1`] = `
+{
+  "euiColorVis": {
+    "euiColorVis0": "#16C5C0",
+    "euiColorVis1": "#A6EDEA",
+    "euiColorVis2": "#61A2FF",
+    "euiColorVis3": "#BFDBFF",
+    "euiColorVis4": "#EE72A6",
+    "euiColorVis5": "#FFC7DB",
+    "euiColorVis6": "#F6726A",
+    "euiColorVis7": "#FFC9C2",
+    "euiColorVis8": "#EAAE01",
+    "euiColorVis9": "#FCD883",
+  },
+  "euiColorVisText": {
+    "euiColorVisText0": "#16C5C0",
+    "euiColorVisText1": "#A6EDEA",
+    "euiColorVisText2": "#61A2FF",
+    "euiColorVisText3": "#BFDBFF",
+    "euiColorVisText4": "#EE72A6",
+    "euiColorVisText5": "#FFC7DB",
+    "euiColorVisText6": "#F6726A",
+    "euiColorVisText7": "#FFC9C2",
+    "euiColorVisText8": "#EAAE01",
+    "euiColorVisText9": "#FCD883",
+  },
+  "euiPaletteColorBlind": [
+    "#16C5C0",
+    "#A6EDEA",
+    "#61A2FF",
+    "#BFDBFF",
+    "#EE72A6",
+    "#FFC7DB",
+    "#F6726A",
+    "#FFC9C2",
+    "#EAAE01",
+    "#FCD883",
+  ],
+}
+`;
+
+exports[`Borealis vis colors light 1`] = `
+{
+  "euiColorVis": {
+    "euiColorVis0": "#16C5C0",
+    "euiColorVis1": "#A6EDEA",
+    "euiColorVis2": "#61A2FF",
+    "euiColorVis3": "#BFDBFF",
+    "euiColorVis4": "#EE72A6",
+    "euiColorVis5": "#FFC7DB",
+    "euiColorVis6": "#F6726A",
+    "euiColorVis7": "#FFC9C2",
+    "euiColorVis8": "#EAAE01",
+    "euiColorVis9": "#FCD883",
+  },
+  "euiColorVisText": {
+    "euiColorVisText0": "#065B58",
+    "euiColorVisText1": "#047471",
+    "euiColorVisText2": "#154399",
+    "euiColorVisText3": "#0B64DD",
+    "euiColorVisText4": "#A11262",
+    "euiColorVisText5": "#D13680",
+    "euiColorVisText6": "#A71627",
+    "euiColorVisText7": "#DA3737",
+    "euiColorVisText8": "#6A4906",
+    "euiColorVisText9": "#966B03",
+  },
+  "euiPaletteColorBlind": [
+    "#16C5C0",
+    "#A6EDEA",
+    "#61A2FF",
+    "#BFDBFF",
+    "#EE72A6",
+    "#FFC7DB",
+    "#F6726A",
+    "#FFC9C2",
+    "#EAAE01",
+    "#FCD883",
+  ],
+}
+`;
+
+exports[`Borealis vis colors light high contrast 1`] = `
+{
+  "euiColorVis": {
+    "euiColorVis0": "#065B58",
+    "euiColorVis1": "#009E99",
+    "euiColorVis2": "#154399",
+    "euiColorVis3": "#2476F0",
+    "euiColorVis4": "#831652",
+    "euiColorVis5": "#D13680",
+    "euiColorVis6": "#7F1F27",
+    "euiColorVis7": "#DA3737",
+    "euiColorVis8": "#6A4906",
+    "euiColorVis9": "#AD7E00",
+  },
+  "euiColorVisText": {
+    "euiColorVisText0": "#065B58",
+    "euiColorVisText1": "#047471",
+    "euiColorVisText2": "#154399",
+    "euiColorVisText3": "#0B64DD",
+    "euiColorVisText4": "#A11262",
+    "euiColorVisText5": "#D13680",
+    "euiColorVisText6": "#A71627",
+    "euiColorVisText7": "#DA3737",
+    "euiColorVisText8": "#6A4906",
+    "euiColorVisText9": "#966B03",
+  },
+  "euiPaletteColorBlind": [
+    "#065B58",
+    "#009E99",
+    "#154399",
+    "#2476F0",
+    "#831652",
+    "#D13680",
+    "#7F1F27",
+    "#DA3737",
+    "#6A4906",
+    "#AD7E00",
+  ],
+}
+`;
