@@ -15,6 +15,8 @@ import {
   _EuiThemeFontScale,
   _FontScaleOptions,
   logicalCSS,
+  mathWithUnits,
+  EuiThemeFontWeights,
 } from '../../global_styling';
 import { EuiTitleSize } from './title';
 
@@ -27,6 +29,27 @@ type EuiThemeTitle = {
   fontWeight: CSSProperties['fontWeight'];
   color: CSSProperties['color'];
   letterSpacing?: CSSProperties['letterSpacing'];
+};
+
+const LARGE_TITLE_LETTER_SPACING_OFFSET = -0.4;
+
+/**
+ * Tightens `px` letter spacing for the larger title sizes.
+ * Other units and keywords are returned as is.
+ */
+const getLargeTitleLetterSpacing = (
+  letterSpacing: CSSProperties['letterSpacing']
+): CSSProperties['letterSpacing'] => {
+  const isPx =
+    typeof letterSpacing === 'number' ||
+    (typeof letterSpacing === 'string' && /^-?[\d.]+px$/.test(letterSpacing));
+  if (!isPx) return letterSpacing;
+
+  return mathWithUnits(
+    letterSpacing,
+    (x) => Math.round((x + LARGE_TITLE_LETTER_SPACING_OFFSET) * 100) / 100,
+    'px'
+  );
 };
 
 export const euiTitle = (
@@ -46,15 +69,26 @@ export const euiTitle = (
     l: 'xxl',
   };
 
+  const isLargeSize = ['s', 'm', 'l'].includes(scale);
+  const smallFontWeight = euiTheme.font.title.weight;
+  const largeFontWeight =
+    EuiThemeFontWeights[EuiThemeFontWeights.indexOf(smallFontWeight) + 1];
+  const fontWeight =
+    isLargeSize && euiTheme.font.weight[largeFontWeight] != null
+      ? largeFontWeight
+      : smallFontWeight;
+
   return {
     ...euiFontSize(
       euiThemeContext,
       titleScaleToFontSizeScaleMap[scale],
       options
     ),
-    fontWeight: euiTheme.font.weight[euiTheme.font.title.weight],
+    fontWeight: euiTheme.font.weight[fontWeight],
     color: euiTheme.colors.textHeading,
-    letterSpacing: euiTheme.font.title.letterSpacing,
+    letterSpacing: isLargeSize
+      ? getLargeTitleLetterSpacing(euiTheme.font.title.letterSpacing)
+      : euiTheme.font.title.letterSpacing,
   };
 };
 
