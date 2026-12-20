@@ -63,7 +63,7 @@ export const EuiButtonDisplayContent: FunctionComponent<
   size = 'm',
   textProps,
   isLoading = false,
-  isDisabled = false,
+  isDisabled: _isDisabled, // Not passed on to the DOM
   iconType,
   iconSize = 'm',
   iconSide = 'left',
@@ -74,16 +74,7 @@ export const EuiButtonDisplayContent: FunctionComponent<
   // Add an icon to the button if one exists.
   const icon = useMemo(() => {
     if (isLoading) {
-      // When the button is disabled the text gets gray
-      // and in some buttons the background gets a light gray
-      // for better contrast we want to change the border of the spinner
-      // to have the same color of the text. This way we ensure the borders
-      // are always visible. The default spinner color could be very light.
-      const loadingSpinnerColor = isDisabled
-        ? { border: 'currentcolor' }
-        : undefined;
-
-      return <EuiLoadingSpinner size={iconSize} color={loadingSpinnerColor} />;
+      return <EuiLoadingSpinner size={iconSize} />;
     }
     if (iconType) {
       return (
@@ -95,7 +86,7 @@ export const EuiButtonDisplayContent: FunctionComponent<
         />
       );
     }
-  }, [iconType, iconSize, isLoading, isDisabled]);
+  }, [iconType, iconSize, isLoading]);
 
   const isText = typeof children === 'string';
   const doNotRenderTextWrapper = textProps === false;

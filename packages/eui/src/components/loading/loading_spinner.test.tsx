@@ -10,7 +10,15 @@ import React from 'react';
 import { requiredProps } from '../../test/required_props';
 import { render } from '../../test/rtl';
 
-import { EuiLoadingSpinner, SIZES } from './loading_spinner';
+import {
+  EuiLoadingSpinner,
+  EuiLoadingSpinnerProps,
+  SIZES,
+} from './loading_spinner';
+import {
+  ARC_COLOR_PROPERTY,
+  TRACK_COLOR_PROPERTY,
+} from './loading_spinner.styles';
 
 describe('EuiLoadingSpinner', () => {
   test('is rendered', () => {
@@ -42,5 +50,32 @@ describe('EuiLoadingSpinner', () => {
     );
 
     expect(container).toMatchSnapshot();
+  });
+
+  describe('color', () => {
+    const getStyle = (color: EuiLoadingSpinnerProps['color']) => {
+      const { container } = render(<EuiLoadingSpinner color={color} />);
+      return (container.firstChild as HTMLElement).style;
+    };
+
+    test('sets the arc and the track independently', () => {
+      const style = getStyle({ border: 'white', highlight: 'black' });
+
+      expect(style.getPropertyValue(TRACK_COLOR_PROPERTY)).toBe('white');
+      expect(style.getPropertyValue(ARC_COLOR_PROPERTY)).toBe('black');
+    });
+
+    test('sets only the key that is passed', () => {
+      const style = getStyle({ highlight: 'black' });
+
+      expect(style.getPropertyValue(ARC_COLOR_PROPERTY)).toBe('black');
+      expect(style.getPropertyValue(TRACK_COLOR_PROPERTY)).toBe('');
+    });
+
+    test('passes `currentColor` as the track color on to the track', () => {
+      const style = getStyle({ border: 'currentColor', highlight: 'black' });
+
+      expect(style.getPropertyValue(TRACK_COLOR_PROPERTY)).toBe('currentColor');
+    });
   });
 });
