@@ -515,10 +515,6 @@ export const useContainerCallbacks = ({
           changedPanelSizes: state.changedPanelSizes,
         };
       }
-      case 'EUI_RESIZABLE_ONCHANGE': {
-        onPanelWidthChange!(sizesOnly(state.panels));
-        return state;
-      }
       // TODO: Implement more generic version of
       // 'EUI_RESIZABLE_DRAG_MOVE' to expose to consumers
       case 'EUI_RESIZABLE_RESIZE': {

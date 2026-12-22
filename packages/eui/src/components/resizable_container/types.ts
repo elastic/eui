@@ -144,9 +144,6 @@ export interface ActionFocus {
 interface ActionBlur {
   type: 'EUI_RESIZABLE_BUTTON_BLUR';
 }
-interface ActionOnChange {
-  type: 'EUI_RESIZABLE_ONCHANGE';
-}
 
 export type EuiResizableContainerAction =
   | ActionReset
@@ -161,8 +158,7 @@ export type EuiResizableContainerAction =
   | ActionResize
   | ActionToggle
   | ActionFocus
-  | ActionBlur
-  | ActionOnChange;
+  | ActionBlur;
 
 export interface EuiResizableContainerActions {
   reset: () => void;
