@@ -222,16 +222,17 @@ export const useContainerCallbacks = ({
           nextPanel.minSize,
           state.containerSize
         );
-        const prevPanelSize = pxToPercent(
-          state.prevPanelStartPx + delta,
-          state.containerSize
-        );
-        const nextPanelSize = pxToPercent(
-          state.nextPanelStartPx - delta,
-          state.containerSize
-        );
+        const prevPanelPx = state.prevPanelStartPx + delta;
+        const nextPanelPx = state.nextPanelStartPx - delta;
+        const prevPanelSize = pxToPercent(prevPanelPx, state.containerSize);
+        const nextPanelSize = pxToPercent(nextPanelPx, state.containerSize);
 
-        if (prevPanelSize >= prevPanelMin && nextPanelSize >= nextPanelMin) {
+        if (
+          prevPanelPx >= 0 &&
+          nextPanelPx >= 0 &&
+          prevPanelSize >= prevPanelMin &&
+          nextPanelSize >= nextPanelMin
+        ) {
           return withChangedSizes({
             ...state,
             panels: {

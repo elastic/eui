@@ -116,5 +116,11 @@ describe('useContainerCallbacks', () => {
 
     expect(onPanelWidthChange).toHaveBeenLastCalledWith({ prev: 40, next: 60 });
     expect(onPanelWidthChange).toHaveBeenCalledTimes(1);
+
+    // Past the container edge the move is ignored instead of growing `next`
+    renderHookAct(() => {
+      result.current[0].dragMove({ position: -200, ...ids });
+    });
+    expect(onPanelWidthChange).toHaveBeenCalledTimes(1);
   });
 });
