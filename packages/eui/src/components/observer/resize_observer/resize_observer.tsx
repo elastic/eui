@@ -9,11 +9,12 @@
 import {
   ReactNode,
   useCallback,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   FunctionComponent,
 } from 'react';
+import { flushSync } from 'react-dom';
 import { useObserver } from '../use_observer';
 
 export interface EuiResizeObserverProps {
@@ -66,8 +67,20 @@ const makeResizeObserver = (
 ) => {
   let observer;
   if (hasResizeObserver) {
-    observer = new window.ResizeObserver(callback);
+    let isSettingUp = true;
+    observer = new window.ResizeObserver((entries, observer) => {
+      // Browsers call back before paint, but under React 18 `createRoot` state
+      // set here would render after paint. Flush it to keep the legacy timing.
+      // Test mocks may call back from `observe()` during React's commit, where
+      // `flushSync` can't run.
+      if (isSettingUp) {
+        callback(entries, observer);
+      } else {
+        flushSync(() => callback(entries, observer));
+      }
+    });
     observer.observe(node);
+    isSettingUp = false;
   }
   return observer;
 };
@@ -98,8 +111,14 @@ export const useResizeObserver = (
     [dimension]
   );
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (container != null) {
+      // Measure before the first paint; the observer only calls back after it.
+      // Matches `borderBoxSize` unless the element is transformed, in which
+      // case the observer corrects it before the next paint.
+      const { width, height } = container.getBoundingClientRect();
+      setSize({ width, height });
+
       const observer = makeResizeObserver(container, ([entry]) => {
         const { inlineSize, blockSize } = entry.borderBoxSize[0];
         setSize({

@@ -12,6 +12,25 @@ import { sleep } from '../../../test';
 import { render } from '../../../test/rtl';
 import { act } from '@testing-library/react';
 
+// jsdom has no ResizeObserver. This one mimics mocks that call back
+// synchronously from `observe()` when `mockSyncResize` is set.
+jest.mock('./resize_observer', () => {
+  globalThis.ResizeObserver = class {
+    mockCallback: ResizeObserverCallback;
+    constructor(mockCallback: ResizeObserverCallback) {
+      this.mockCallback = mockCallback;
+    }
+    observe(target: Element) {
+      if (!(globalThis as any).mockSyncResize) return;
+      const borderBoxSize = [{ inlineSize: 100, blockSize: 20 }];
+      this.mockCallback([{ target, borderBoxSize }] as any, this as any);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+  return jest.requireActual('./resize_observer');
+});
+
 export async function waitforResizeObserver(period = 30) {
   // `period` defaults to 30 because its the delay used by the ResizeObserver polyfill
   await sleep(period);
@@ -121,5 +140,36 @@ describe.skip('testResizeObservers', () => {
       // Expect two more calls because children changed (re-render) & resize observer reacted
       expect(Wrapper).toHaveBeenCalledTimes(5);
     });
+  });
+});
+
+describe('useResizeObserver initial size', () => {
+  const Component = () => {
+    const [ref, setRef] = useState<HTMLDivElement | null>(null);
+    const { width, height } = useResizeObserver(ref);
+    return <div ref={setRef}>{`${width}x${height}`}</div>;
+  };
+
+  afterEach(() => {
+    jest.restoreAllMocks();
+    delete (globalThis as any).mockSyncResize;
+  });
+
+  it('returns the element size on mount without waiting for the observer', () => {
+    jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockReturnValue({ width: 200, height: 50 } as DOMRect);
+
+    const { container } = render(<Component />);
+
+    expect(container).toHaveTextContent('200x50');
+  });
+
+  it('accepts observers that call back synchronously from observe()', () => {
+    (globalThis as any).mockSyncResize = true;
+
+    const { container } = render(<Component />);
+
+    expect(container).toHaveTextContent('100x20');
   });
 });
