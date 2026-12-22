@@ -138,6 +138,8 @@ module.exports = {
     'react-hooks/set-state-in-render': 'error',
     'react-hooks/globals': 'error',
     'react-hooks/error-boundaries': 'error',
+    'react-hooks/use-memo': 'error',
+    'react-hooks/void-use-memo': 'error',
     // Existing violations are fixed incrementally; promote to 'error' once clean
     'react-hooks/refs': 'warn',
     'react-hooks/immutability': 'warn',
