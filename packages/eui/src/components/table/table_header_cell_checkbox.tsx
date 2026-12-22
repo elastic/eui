@@ -11,6 +11,7 @@ import React, {
   ThHTMLAttributes,
   ReactNode,
   useEffect,
+  useLayoutEffect,
   useRef,
 } from 'react';
 import classNames from 'classnames';
@@ -61,7 +62,7 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
 
   const renderHeaderCellRef = useRef<EuiTableStoreRenderHeaderCell>();
 
-  renderHeaderCellRef.current = (extraProps) => {
+  const renderHeaderCell: EuiTableStoreRenderHeaderCell = (extraProps) => {
     const classes = classNames('euiTableHeaderCellCheckbox', className);
     const style = resolveWidthPropsAsStyle(_style, {
       width,
@@ -83,6 +84,13 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
       </th>
     );
   };
+
+  // Hand the closure to the sticky header only once this render commits.
+  // Writing it during render would leak closures from renders React
+  // discards (e.g. an interrupted transition) into the sticky header.
+  useLayoutEffect(() => {
+    renderHeaderCellRef.current = renderHeaderCell;
+  });
 
   useEffect(() => {
     // Don't register the column inside the sticky header as the original
@@ -112,5 +120,5 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
     });
   });
 
-  return renderHeaderCellRef.current({});
+  return renderHeaderCell({});
 };

@@ -12,6 +12,7 @@ import React, {
   ThHTMLAttributes,
   ReactNode,
   useEffect,
+  useLayoutEffect,
   useCallback,
   useRef,
 } from 'react';
@@ -221,7 +222,7 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
   const hideForMobile = isResponsive && mobileOptions?.show === false;
 
   const renderHeaderCellRef = useRef<EuiTableStoreRenderHeaderCell>();
-  renderHeaderCellRef.current = (extraProps) => {
+  const renderHeaderCell: EuiTableStoreRenderHeaderCell = (extraProps) => {
     if (hideForDesktop || hideForMobile) return null;
 
     const classes = classNames('euiTableHeaderCell', className);
@@ -295,6 +296,13 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
     );
   };
 
+  // Hand the closure to the sticky header only once this render commits.
+  // Writing it during render would leak closures from renders React
+  // discards (e.g. an interrupted transition) into the sticky header.
+  useLayoutEffect(() => {
+    renderHeaderCellRef.current = renderHeaderCell;
+  });
+
   const handleResize = useCallback<ResizeObserverCallback>(
     (entries) => {
       const entry = entries[0];
@@ -362,5 +370,5 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
     });
   });
 
-  return renderHeaderCellRef.current({ ref: selfRef });
+  return renderHeaderCell({ ref: selfRef });
 };
