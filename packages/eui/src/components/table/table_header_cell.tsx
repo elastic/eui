@@ -12,7 +12,6 @@ import React, {
   ThHTMLAttributes,
   ReactNode,
   useEffect,
-  useLayoutEffect,
   useCallback,
   useRef,
 } from 'react';
@@ -296,10 +295,9 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
     );
   };
 
-  // Hand the closure to the sticky header only once this render commits.
-  // Writing it during render would leak closures from renders React
-  // discards (e.g. an interrupted transition) into the sticky header.
-  useLayoutEffect(() => {
+  // Update the ref only after commit so discarded renders
+  // (e.g. interrupted transitions) don't leak into the sticky header.
+  useEffect(() => {
     renderHeaderCellRef.current = renderHeaderCell;
   });
 
