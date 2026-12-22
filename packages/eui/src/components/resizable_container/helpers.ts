@@ -7,6 +7,7 @@
  */
 
 import {
+  useLayoutEffect,
   useMemo,
   useReducer,
   MouseEvent as ReactMouseEvent,
@@ -14,6 +15,7 @@ import {
 } from 'react';
 
 import { assertNever } from '../common';
+import { useLatest } from '../../services';
 import {
   EuiResizablePanelController,
   EuiResizableButtonController,
@@ -123,16 +125,12 @@ export const useContainerCallbacks = ({
         : containerRef.current!.getBoundingClientRect().height;
     };
 
-    const runSideEffect = (panels: EuiResizableContainerState['panels']) => {
-      if (onPanelWidthChange) {
-        onPanelWidthChange(sizesOnly(panels));
-      }
-    };
-
-    const withSideEffect = (newState: EuiResizableContainerState) => {
-      runSideEffect(newState.panels);
-      return newState;
-    };
+    // `onPanelWidthChange` runs in a layout effect after commit; calling it
+    // here would update the consumer's state while this component renders
+    const withChangedSizes = (newState: EuiResizableContainerState) => ({
+      ...newState,
+      changedPanelSizes: sizesOnly(newState.panels),
+    });
 
     switch (action.type) {
       case 'EUI_RESIZABLE_CONTAINER_INIT': {
@@ -198,7 +196,9 @@ export const useContainerCallbacks = ({
         return {
           ...state,
           isDragging: true,
-          currentResizerPos: position,
+          dragStartPos: position,
+          prevPanelStartPx: state.panels[prevPanelId].getSizePx(),
+          nextPanelStartPx: state.panels[nextPanelId].getSizePx(),
           prevPanelId,
           nextPanelId,
         };
@@ -210,7 +210,9 @@ export const useContainerCallbacks = ({
         const { position, prevPanelId, nextPanelId } = action.payload;
         const prevPanel = state.panels[prevPanelId];
         const nextPanel = state.panels[nextPanelId];
-        const delta = position - state.currentResizerPos;
+        // Measure from the drag start, not from the live DOM: with concurrent
+        // rendering several moves can be queued before the DOM is updated
+        const delta = position - state.dragStartPos;
 
         const prevPanelMin = getPanelMinSize(
           prevPanel.minSize,
@@ -221,18 +223,17 @@ export const useContainerCallbacks = ({
           state.containerSize
         );
         const prevPanelSize = pxToPercent(
-          prevPanel.getSizePx() + delta,
+          state.prevPanelStartPx + delta,
           state.containerSize
         );
         const nextPanelSize = pxToPercent(
-          nextPanel.getSizePx() - delta,
+          state.nextPanelStartPx - delta,
           state.containerSize
         );
 
         if (prevPanelSize >= prevPanelMin && nextPanelSize >= nextPanelMin) {
-          return withSideEffect({
+          return withChangedSizes({
             ...state,
-            currentResizerPos: position,
             panels: {
               ...state.panels,
               [prevPanelId]: {
@@ -272,7 +273,7 @@ export const useContainerCallbacks = ({
         );
 
         if (prevPanelSize >= prevPanelMin && nextPanelSize >= nextPanelMin) {
-          return withSideEffect({
+          return withChangedSizes({
             ...state,
             isDragging: false,
             panels: {
@@ -448,7 +449,7 @@ export const useContainerCallbacks = ({
           );
         }
 
-        return withSideEffect({
+        return withChangedSizes({
           ...state,
           panels: {
             ...state.panels,
@@ -510,6 +511,7 @@ export const useContainerCallbacks = ({
           panels: state.panels,
           resizers: state.resizers,
           containerSize: state.containerSize,
+          changedPanelSizes: state.changedPanelSizes,
         };
       }
       case 'EUI_RESIZABLE_ONCHANGE': {
@@ -528,6 +530,14 @@ export const useContainerCallbacks = ({
   }
 
   const [reducerState, dispatch] = useReducer(reducer, initialState, init);
+
+  const onPanelWidthChangeRef = useLatest(onPanelWidthChange);
+  const { changedPanelSizes } = reducerState;
+  useLayoutEffect(() => {
+    if (changedPanelSizes) {
+      onPanelWidthChangeRef.current?.(changedPanelSizes);
+    }
+  }, [changedPanelSizes, onPanelWidthChangeRef]);
 
   const actions: EuiResizableContainerActions = useMemo(() => {
     return {

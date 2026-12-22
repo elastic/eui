@@ -49,7 +49,10 @@ export type EuiResizableButtonKeyEvent = KeyboardEvent<HTMLButtonElement>;
 
 export interface EuiResizableContainerState {
   isDragging: boolean;
-  currentResizerPos: number;
+  dragStartPos: number;
+  prevPanelStartPx: number;
+  nextPanelStartPx: number;
+  changedPanelSizes: { [key: string]: number } | null;
   prevPanelId: string | null;
   nextPanelId: string | null;
   containerSize: number;

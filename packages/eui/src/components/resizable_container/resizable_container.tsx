@@ -80,7 +80,10 @@ export interface EuiResizableContainerProps
 
 const initialState: EuiResizableContainerState = {
   isDragging: false,
-  currentResizerPos: -1,
+  dragStartPos: -1,
+  prevPanelStartPx: 0,
+  nextPanelStartPx: 0,
+  changedPanelSizes: null,
   prevPanelId: null,
   nextPanelId: null,
   containerSize: 1,
