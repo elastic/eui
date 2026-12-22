@@ -324,6 +324,18 @@ describe('EuiCard', () => {
     expect(container.firstChild).toMatchSnapshot();
   });
 
+  test('selectable re-enables when the card stops being disabled', () => {
+    const selectable = { onClick: () => {} };
+    const { getByRole, rerender } = render(
+      <EuiCard title="Card title" selectable={selectable} isDisabled />
+    );
+    expect(getByRole('switch')).toBeDisabled();
+
+    rerender(<EuiCard title="Card title" selectable={selectable} />);
+    expect(getByRole('switch')).toBeEnabled();
+    expect(getByRole('switch')).toHaveTextContent('Select');
+  });
+
   test('betaBadgeProps renders href', () => {
     const { container } = render(
       <EuiCard
