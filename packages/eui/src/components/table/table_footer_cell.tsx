@@ -20,7 +20,7 @@ import { resolveWidthPropsAsStyle } from './utils';
 import { EuiTableCellContent } from './_table_cell_content';
 import {
   euiTableHeaderFooterCellStyles,
-  _useEuiTableStickyCellStyles,
+  useEuiTableStickyCellStyles,
 } from './table_cells_shared.styles';
 import { EuiTableVariantContext } from './table_context';
 import { EuiTableSharedWidthProps, EuiTableStickyCellOptions } from './types';
@@ -72,7 +72,7 @@ export const EuiTableFooterCell: FunctionComponent<EuiTableFooterCellProps> = ({
     maxWidth,
   });
   const styles = useEuiMemoizedStyles(euiTableHeaderFooterCellStyles);
-  const stickyStyles = _useEuiTableStickyCellStyles(sticky);
+  const stickyStyles = useEuiTableStickyCellStyles(sticky);
   const cssStyles = [
     styles.euiTableFooterCell.euiTableFooterCell,
     hasBackground && styles.euiTableFooterCell.hasBackground,

@@ -16,15 +16,15 @@ import React, {
 } from 'react';
 import classNames from 'classnames';
 
-import { _EuiPageOuter as EuiPageOuter, _EuiPageOuterProps } from './outer';
-import { _EuiPageInner as EuiPageInner, _EuiPageInnerProps } from './inner';
+import { EuiPageOuter, _EuiPageOuterProps } from './outer';
+import { EuiPageInner, _EuiPageInnerProps } from './inner';
 import { ComponentTypes } from './inner/page_inner';
 import {
-  _EuiPageBottomBar as EuiPageBottomBar,
+  EuiPageBottomBar,
   _EuiPageBottomBarProps,
 } from './bottom_bar/page_bottom_bar';
 import {
-  _EuiPageEmptyPrompt as EuiPageEmptyPrompt,
+  EuiPageEmptyPrompt,
   _EuiPageEmptyPromptProps,
 } from './empty_prompt/page_empty_prompt';
 import {
@@ -84,7 +84,9 @@ export type EuiPageTemplateProps = _EuiPageOuterProps &
  * Consumed via `EuiPageTemplate`,
  * it controls and propogates most of the shared props per direct child
  */
-export const _EuiPageTemplate: FunctionComponent<EuiPageTemplateProps> = ({
+export const EuiPageTemplateComponent: FunctionComponent<
+  EuiPageTemplateProps
+> = ({
   children,
   // Shared props
   responsive = ['xs', 's'],
@@ -119,8 +121,9 @@ export const _EuiPageTemplate: FunctionComponent<EuiPageTemplateProps> = ({
       if (!React.isValidElement(child)) return; // Skip non-components
 
       if (
-        child.type === _EuiPageSidebar ||
-        child.props.__EMOTION_TYPE_PLEASE_DO_NOT_USE__ === _EuiPageSidebar
+        child.type === EuiPageTemplateSidebar ||
+        child.props.__EMOTION_TYPE_PLEASE_DO_NOT_USE__ ===
+          EuiPageTemplateSidebar
       ) {
         sidebar.push(child);
       } else {
@@ -210,54 +213,60 @@ export const _EuiPageTemplate: FunctionComponent<EuiPageTemplateProps> = ({
     </TemplateContext.Provider>
   );
 };
-_EuiPageTemplate.displayName = 'EuiPageTemplate';
+EuiPageTemplateComponent.displayName = 'EuiPageTemplate';
 
-const _EuiPageSidebar: FunctionComponent<EuiPageSidebarProps> = (props) => {
+const EuiPageTemplateSidebar: FunctionComponent<EuiPageSidebarProps> = (
+  props
+) => {
   const { sidebar } = useContext(TemplateContext);
 
   return <EuiPageSidebar {...sidebar} {...props} />;
 };
-_EuiPageSidebar.displayName = 'EuiPageTemplate.Sidebar';
+EuiPageTemplateSidebar.displayName = 'EuiPageTemplate.Sidebar';
 
-const _EuiPageSection: FunctionComponent<EuiPageSectionProps> = (props) => {
+const EuiPageTemplateSection: FunctionComponent<EuiPageSectionProps> = (
+  props
+) => {
   const { section } = useContext(TemplateContext);
 
   return <EuiPageSection {...section} {...props} />;
 };
-_EuiPageSection.displayName = 'EuiPageTemplate.Section';
+EuiPageTemplateSection.displayName = 'EuiPageTemplate.Section';
 
-const _EuiPageHeader: FunctionComponent<EuiPageHeaderProps> = (props) => {
+const EuiPageTemplateHeader: FunctionComponent<EuiPageHeaderProps> = (
+  props
+) => {
   const { header } = useContext(TemplateContext);
 
   return <EuiPageHeader {...header} {...props} />;
 };
-_EuiPageHeader.displayName = 'EuiPageTemplate.Header';
+EuiPageTemplateHeader.displayName = 'EuiPageTemplate.Header';
 
-const _EuiPageEmptyPrompt: FunctionComponent<_EuiPageEmptyPromptProps> = (
-  props
-) => {
+const EuiPageTemplateEmptyPrompt: FunctionComponent<
+  _EuiPageEmptyPromptProps
+> = (props) => {
   const { emptyPrompt } = useContext(TemplateContext);
 
   return <EuiPageEmptyPrompt {...emptyPrompt} {...props} />;
 };
-_EuiPageEmptyPrompt.displayName = 'EuiPageTemplate.EmptyPrompt';
+EuiPageTemplateEmptyPrompt.displayName = 'EuiPageTemplate.EmptyPrompt';
 
-const _EuiPageBottomBar: FunctionComponent<_EuiPageBottomBarProps> = (
+const EuiPageTemplateBottomBar: FunctionComponent<_EuiPageBottomBarProps> = (
   props
 ) => {
   const { bottomBar } = useContext(TemplateContext);
 
   return <EuiPageBottomBar {...bottomBar} {...props} />;
 };
-_EuiPageBottomBar.displayName = 'EuiPageTemplate.BottomBar';
+EuiPageTemplateBottomBar.displayName = 'EuiPageTemplate.BottomBar';
 
 /**
  * @see {@link https://eui.elastic.co/docs/components/templates/page-template/|EuiPageTemplate documentation}
  */
-export const EuiPageTemplate = Object.assign(_EuiPageTemplate, {
-  Sidebar: _EuiPageSidebar,
-  Header: _EuiPageHeader,
-  Section: _EuiPageSection,
-  BottomBar: _EuiPageBottomBar,
-  EmptyPrompt: _EuiPageEmptyPrompt,
+export const EuiPageTemplate = Object.assign(EuiPageTemplateComponent, {
+  Sidebar: EuiPageTemplateSidebar,
+  Header: EuiPageTemplateHeader,
+  Section: EuiPageTemplateSection,
+  BottomBar: EuiPageTemplateBottomBar,
+  EmptyPrompt: EuiPageTemplateEmptyPrompt,
 });

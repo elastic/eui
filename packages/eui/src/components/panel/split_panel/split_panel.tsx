@@ -38,7 +38,7 @@ export type _EuiSplitPanelInnerProps = HTMLAttributes<HTMLDivElement> &
  * Consumed via `EuiSplitPanel.Inner`.
  * Extends most `EuiPanelProps`.
  */
-export const _EuiSplitPanelInner: FunctionComponent<
+export const EuiSplitPanelInner: FunctionComponent<
   _EuiSplitPanelInnerProps
 > = ({ children, className, ...rest }) => {
   const borderDirection = useContext(SplitPanelInnerBorderDirection);
@@ -72,7 +72,7 @@ export const _EuiSplitPanelInner: FunctionComponent<
 
 export type _EuiSplitPanelOuterProps = HTMLAttributes<HTMLDivElement> & {
   /**
-   * Any number of _EuiSplitPanelInner components
+   * Any number of EuiSplitPanel.Inner components
    */
   children?: ReactNode;
   /**
@@ -90,7 +90,7 @@ export type _EuiSplitPanelOuterProps = HTMLAttributes<HTMLDivElement> & {
  * Consumed via `EuiSplitPanel.Outer`.
  * Extends most `EuiPanelProps`.
  */
-export const _EuiSplitPanelOuter: FunctionComponent<
+export const EuiSplitPanelOuter: FunctionComponent<
   _EuiSplitPanelOuterProps
 > = ({
   children,
@@ -133,6 +133,6 @@ const SplitPanelInnerBorderDirection =
   createContext<_EuiSplitPanelOuterProps['direction']>(undefined);
 
 export const EuiSplitPanel = {
-  Outer: _EuiSplitPanelOuter,
-  Inner: _EuiSplitPanelInner,
+  Outer: EuiSplitPanelOuter,
+  Inner: EuiSplitPanelInner,
 };

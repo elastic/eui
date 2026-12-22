@@ -53,7 +53,7 @@ export type _EuiPageInnerProps<T extends ComponentTypes = 'main'> =
       responsive?: _EuiThemeBreakpoint[];
     };
 
-export const _EuiPageInner = <T extends ComponentTypes>({
+export const EuiPageInner = <T extends ComponentTypes>({
   children,
   component: Component = 'main' as T,
   panelled,

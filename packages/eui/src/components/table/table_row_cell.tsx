@@ -29,7 +29,7 @@ import type {
   EuiTableStickyCellOptions,
   EuiTableSharedWidthProps,
 } from './types';
-import { _useEuiTableStickyCellStyles } from './table_cells_shared.styles';
+import { useEuiTableStickyCellStyles } from './table_cells_shared.styles';
 
 interface EuiTableRowCellSharedPropsShape extends EuiTableSharedWidthProps {
   /**
@@ -162,7 +162,7 @@ export const EuiTableRowCell: FunctionComponent<Props> = ({
 }) => {
   const isResponsive = useEuiTableIsResponsive();
   const styles = useEuiMemoizedStyles(euiTableRowCellStyles);
-  const stickyStyles = _useEuiTableStickyCellStyles(sticky);
+  const stickyStyles = useEuiTableStickyCellStyles(sticky);
   const cssStyles = [
     styles.euiTableRowCell,
     setScopeRow && styles.rowHeader,

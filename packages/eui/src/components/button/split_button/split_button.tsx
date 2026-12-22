@@ -67,7 +67,9 @@ export type EuiSplitButtonProps = CommonProps &
     ];
   };
 
-export const _EuiSplitButton: FunctionComponent<EuiSplitButtonProps> = ({
+export const EuiSplitButtonComponent: FunctionComponent<
+  EuiSplitButtonProps
+> = ({
   className,
   children,
   size = 'm',
@@ -185,7 +187,7 @@ export const _EuiSplitButton: FunctionComponent<EuiSplitButtonProps> = ({
   );
 };
 
-export const EuiSplitButton = Object.assign(_EuiSplitButton, {
+export const EuiSplitButton = Object.assign(EuiSplitButtonComponent, {
   ActionPrimary: EuiSplitButtonActionPrimary,
   ActionSecondary: EuiSplitButtonActionSecondary,
 });

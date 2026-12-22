@@ -133,6 +133,15 @@ module.exports = {
 
     'react-hooks/rules-of-hooks': 'error',
     'react-hooks/exhaustive-deps': 'warn',
+    'react-hooks/static-components': 'error',
+    'react-hooks/purity': 'error',
+    'react-hooks/set-state-in-render': 'error',
+    'react-hooks/globals': 'error',
+    'react-hooks/error-boundaries': 'error',
+    // Existing violations are fixed incrementally; promote to 'error' once clean
+    'react-hooks/refs': 'warn',
+    'react-hooks/immutability': 'warn',
+    'react-hooks/set-state-in-effect': 'warn',
 
     '@typescript-eslint/array-type': ['error', { default: 'array-simple' }],
     '@typescript-eslint/ban-types': 'off',

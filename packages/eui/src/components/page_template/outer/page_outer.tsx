@@ -34,7 +34,7 @@ export interface _EuiPageOuterProps
   responsive?: _EuiThemeBreakpoint[];
 }
 
-export const _EuiPageOuter: FunctionComponent<_EuiPageOuterProps> = ({
+export const EuiPageOuter: FunctionComponent<_EuiPageOuterProps> = ({
   children,
   grow = true,
   direction = 'row',

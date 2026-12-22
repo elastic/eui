@@ -12,9 +12,9 @@ import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
 import { render } from '../../../test/rtl';
 
-import { _EuiPageInner as EuiPageInner } from './page_inner';
+import { EuiPageInner } from './page_inner';
 
-describe('_EuiPageInner', () => {
+describe('EuiPageInner', () => {
   shouldRenderCustomStyles(<EuiPageInner />);
 
   test('is rendered', () => {

@@ -7,4 +7,4 @@
  */
 
 export type { _EuiPageInnerProps } from './page_inner';
-export { _EuiPageInner } from './page_inner';
+export { EuiPageInner } from './page_inner';

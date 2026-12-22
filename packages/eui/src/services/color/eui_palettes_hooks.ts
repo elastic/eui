@@ -29,62 +29,62 @@ import {
 } from './eui_palettes';
 
 export const useEuiPaletteColorBlind = (args?: EuiPaletteColorBlindProps) => {
-  return _useEuiPaletteFn(euiPaletteColorBlind, args);
+  return useEuiPaletteFn(euiPaletteColorBlind, args);
 };
 
 export const useEuiPaletteColorBlindBehindText = (
   args?: EuiPaletteColorBlindProps
 ) => {
-  return _useEuiPaletteFn(euiPaletteColorBlindBehindText, args);
+  return useEuiPaletteFn(euiPaletteColorBlindBehindText, args);
 };
 
 export const useEuiPaletteForStatus = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteForStatus, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteForStatus, steps);
 };
 
 export const useEuiPaletteForTemperature = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteForTemperature, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteForTemperature, steps);
 };
 
 export const useEuiPaletteComplementary = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteComplementary, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteComplementary, steps);
 };
 
 export const useEuiPaletteRed = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteRed, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteRed, steps);
 };
 
 export const useEuiPaletteGreen = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteGreen, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteGreen, steps);
 };
 
 export const useEuiPaletteSkyBlue = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteSkyBlue, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteSkyBlue, steps);
 };
 
 export const useEuiPaletteYellow = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteYellow, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteYellow, steps);
 };
 
 export const useEuiPaletteOrange = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteOrange, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteOrange, steps);
 };
 
 export const useEuiPaletteCool = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteCool, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteCool, steps);
 };
 
 export const useEuiPaletteWarm = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteWarm, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteWarm, steps);
 };
 
 export const useEuiPaletteGray = (steps: number) => {
-  return _useEuiPaletteWithStepsFn(euiPaletteGray, steps);
+  return useEuiPaletteWithStepsFn(euiPaletteGray, steps);
 };
 
 /* Internal helper utils */
 
-const _useEuiPaletteFn = (
+const useEuiPaletteFn = (
   palleteFn: (args: EuiPaletteColorBlindProps) => EuiPalette,
   args?: EuiPaletteRotationProps
 ) => {
@@ -99,7 +99,7 @@ const _useEuiPaletteFn = (
   }, [colors, args, palleteFn]);
 };
 
-const _useEuiPaletteWithStepsFn = (
+const useEuiPaletteWithStepsFn = (
   palleteFn: (steps: number, args: EuiPaletteCommonProps) => EuiPalette,
   steps: number
 ) => {
