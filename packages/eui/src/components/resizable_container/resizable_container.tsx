@@ -12,6 +12,7 @@ import React, {
   useEffect,
   useRef,
   useCallback,
+  useMemo,
   CSSProperties,
   FunctionComponent,
   HTMLAttributes,
@@ -258,35 +259,37 @@ export const EuiResizableContainer: FunctionComponent<
     actions.resizerBlur();
   }, [actions, resizeEnd]);
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const EuiResizableButton = useCallback(
-    euiResizableButtonWithControls({
-      onKeyDown,
-      onKeyUp,
-      onMouseDown,
-      onTouchStart: onMouseDown,
-      onFocus: actions.resizerFocus,
-      onBlur,
-      isHorizontal,
-      registration: {
-        register: actions.registerResizer,
-        deregister: actions.deregisterResizer,
-      },
-    }),
+  const EuiResizableButton = useMemo(
+    () =>
+      euiResizableButtonWithControls({
+        onKeyDown,
+        onKeyUp,
+        onMouseDown,
+        onTouchStart: onMouseDown,
+        onFocus: actions.resizerFocus,
+        onBlur,
+        isHorizontal,
+        registration: {
+          register: actions.registerResizer,
+          deregister: actions.deregisterResizer,
+        },
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [actions, isHorizontal]
   );
 
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  const EuiResizablePanel = useCallback(
-    euiResizablePanelWithControls({
-      isHorizontal,
-      registration: {
-        register: actions.registerPanel,
-        deregister: actions.deregisterPanel,
-      },
-      onToggleCollapsed,
-      onToggleCollapsedInternal: actions.togglePanel,
-    }),
+  const EuiResizablePanel = useMemo(
+    () =>
+      euiResizablePanelWithControls({
+        isHorizontal,
+        registration: {
+          register: actions.registerPanel,
+          deregister: actions.deregisterPanel,
+        },
+        onToggleCollapsed,
+        onToggleCollapsedInternal: actions.togglePanel,
+      }),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [actions, isHorizontal]
   );
 

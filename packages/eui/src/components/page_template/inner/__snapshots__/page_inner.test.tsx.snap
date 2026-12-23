@@ -1,18 +1,18 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`_EuiPageInner border is rendered 1`] = `
+exports[`EuiPageInner border is rendered 1`] = `
 <main
   class="emotion-euiPageInner-left"
 />
 `;
 
-exports[`_EuiPageInner component renders HTML tag strings 1`] = `
+exports[`EuiPageInner component renders HTML tag strings 1`] = `
 <div
   class="emotion-euiPageInner"
 />
 `;
 
-exports[`_EuiPageInner component renders custom React components 1`] = `
+exports[`EuiPageInner component renders custom React components 1`] = `
 <div>
   <div>
     hello
@@ -23,7 +23,7 @@ exports[`_EuiPageInner component renders custom React components 1`] = `
 </div>
 `;
 
-exports[`_EuiPageInner is rendered 1`] = `
+exports[`EuiPageInner is rendered 1`] = `
 <main
   aria-label="aria-label"
   class="testClass1 testClass2 emotion-euiPageInner-euiTestCss"
@@ -31,43 +31,43 @@ exports[`_EuiPageInner is rendered 1`] = `
 />
 `;
 
-exports[`_EuiPageInner paddingSize l is rendered 1`] = `
+exports[`EuiPageInner paddingSize l is rendered 1`] = `
 <main
   class="emotion-euiPageInner-l"
 />
 `;
 
-exports[`_EuiPageInner paddingSize m is rendered 1`] = `
+exports[`EuiPageInner paddingSize m is rendered 1`] = `
 <main
   class="emotion-euiPageInner-m"
 />
 `;
 
-exports[`_EuiPageInner paddingSize none is rendered 1`] = `
+exports[`EuiPageInner paddingSize none is rendered 1`] = `
 <main
   class="emotion-euiPageInner"
 />
 `;
 
-exports[`_EuiPageInner paddingSize s is rendered 1`] = `
+exports[`EuiPageInner paddingSize s is rendered 1`] = `
 <main
   class="emotion-euiPageInner-s"
 />
 `;
 
-exports[`_EuiPageInner paddingSize xl is rendered 1`] = `
+exports[`EuiPageInner paddingSize xl is rendered 1`] = `
 <main
   class="emotion-euiPageInner-xl"
 />
 `;
 
-exports[`_EuiPageInner paddingSize xs is rendered 1`] = `
+exports[`EuiPageInner paddingSize xs is rendered 1`] = `
 <main
   class="emotion-euiPageInner-xs"
 />
 `;
 
-exports[`_EuiPageInner panelled is rendered 1`] = `
+exports[`EuiPageInner panelled is rendered 1`] = `
 <main
   class="emotion-euiPageInner-panelled"
 />

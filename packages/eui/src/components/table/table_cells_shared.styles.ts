@@ -145,7 +145,7 @@ const euiTableStickyCellStyles = ({ euiTheme }: UseEuiTheme) => {
 /**
  * @internal
  */
-export const _useEuiTableStickyCellStyles = (
+export const useEuiTableStickyCellStyles = (
   options?: EuiTableStickyCellOptions
 ) => {
   const styles = useEuiMemoizedStyles(euiTableStickyCellStyles);

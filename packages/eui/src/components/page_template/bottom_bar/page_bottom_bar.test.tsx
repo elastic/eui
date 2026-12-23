@@ -12,9 +12,9 @@ import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
 import { render } from '../../../test/rtl';
 
-import { _EuiPageBottomBar as EuiPageBottomBar } from './page_bottom_bar';
+import { EuiPageBottomBar } from './page_bottom_bar';
 
-describe('_EuiPageBottomBar', () => {
+describe('EuiPageBottomBar', () => {
   shouldRenderCustomStyles(<EuiPageBottomBar />);
 
   test('is rendered', () => {

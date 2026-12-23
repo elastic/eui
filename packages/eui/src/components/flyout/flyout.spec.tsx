@@ -442,21 +442,21 @@ describe('EuiFlyout', () => {
     });
 
     describe('managed flyouts', () => {
+      const CloseAllButton = () => {
+        const { closeAllFlyouts } = useFlyoutManager()!;
+        return (
+          <button
+            data-test-subj="closeAllFromManager"
+            onClick={closeAllFlyouts}
+          >
+            Close all from the manager
+          </button>
+        );
+      };
+
       const ManagedFlyouts = () => {
         const [isMainOpen, setIsMainOpen] = useState(false);
         const [isChildOpen, setIsChildOpen] = useState(false);
-
-        const CloseAllButton = () => {
-          const { closeAllFlyouts } = useFlyoutManager()!;
-          return (
-            <button
-              data-test-subj="closeAllFromManager"
-              onClick={closeAllFlyouts}
-            >
-              Close all from the manager
-            </button>
-          );
-        };
 
         return (
           <EuiFlyoutManager>

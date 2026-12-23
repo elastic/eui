@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`_EuiPageBottomBar is rendered 1`] = `
+exports[`EuiPageBottomBar is rendered 1`] = `
 <div>
   <section
     aria-label="aria-label"
@@ -30,7 +30,7 @@ exports[`_EuiPageBottomBar is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize l is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize l is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -59,7 +59,7 @@ exports[`_EuiPageBottomBar paddingSize l is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize m is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize m is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -88,7 +88,7 @@ exports[`_EuiPageBottomBar paddingSize m is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize none is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize none is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -117,7 +117,7 @@ exports[`_EuiPageBottomBar paddingSize none is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize s is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize s is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -146,7 +146,7 @@ exports[`_EuiPageBottomBar paddingSize s is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize xl is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize xl is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -175,7 +175,7 @@ exports[`_EuiPageBottomBar paddingSize xl is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar paddingSize xs is rendered 1`] = `
+exports[`EuiPageBottomBar paddingSize xs is rendered 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -204,7 +204,7 @@ exports[`_EuiPageBottomBar paddingSize xs is rendered 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar restrict width can be set to a custom number 1`] = `
+exports[`EuiPageBottomBar restrict width can be set to a custom number 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -234,7 +234,7 @@ exports[`_EuiPageBottomBar restrict width can be set to a custom number 1`] = `
 </div>
 `;
 
-exports[`_EuiPageBottomBar restrict width can be set to a custom value and measurement 1`] = `
+exports[`EuiPageBottomBar restrict width can be set to a custom value and measurement 1`] = `
 <div>
   <section
     aria-label="Page level controls"
@@ -264,7 +264,7 @@ exports[`_EuiPageBottomBar restrict width can be set to a custom value and measu
 </div>
 `;
 
-exports[`_EuiPageBottomBar restrict width can be set to a default 1`] = `
+exports[`EuiPageBottomBar restrict width can be set to a default 1`] = `
 <div>
   <section
     aria-label="Page level controls"
