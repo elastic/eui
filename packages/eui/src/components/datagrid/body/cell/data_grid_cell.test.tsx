@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { createRef, useEffect } from 'react';
+import React, { useEffect } from 'react';
 import { act, fireEvent } from '@testing-library/react';
 import { render } from '../../../../test/rtl';
 import { RowHeightUtils } from '../../utils/__mocks__/row_heights';
@@ -56,10 +56,9 @@ describe('EuiDataGridCell', () => {
     initialProps: Partial<EuiDataGridCellProps> = {},
     focusContext?: DataGridFocusContextShape
   ) => {
-    const ref = createRef<EuiDataGridCell>();
     let props = { ...requiredProps, ...initialProps };
     const ui = () => {
-      const cell = <EuiDataGridCell ref={ref} {...props} />;
+      const cell = <EuiDataGridCell {...props} />;
       return focusContext ? (
         <DataGridFocusContext.Provider value={focusContext}>
           {cell}
@@ -73,8 +72,7 @@ describe('EuiDataGridCell', () => {
       props = { ...props, ...nextProps };
       result.rerender(ui());
     };
-    const getInstance = () => ref.current!;
-    return { ...result, setProps, getInstance };
+    return { ...result, setProps };
   };
 
   beforeEach(() => jest.clearAllMocks());
@@ -184,129 +182,129 @@ describe('EuiDataGridCell', () => {
     });
   });
 
-  describe('shouldComponentUpdate', () => {
-    let shouldComponentUpdate: jest.SpyInstance;
-    let component: ReturnType<typeof renderCell>;
+  describe('memoization', () => {
+    it('re-renders when isExpandable changes', () => {
+      const { getByTestSubject, setProps } = renderCell();
+      const cell = getByTestSubject('dataGridRowCell');
 
-    beforeEach(() => {
-      shouldComponentUpdate = jest.spyOn(
-        EuiDataGridCell.prototype,
-        'shouldComponentUpdate'
+      setProps({ isExpandable: false });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).not.toHaveBeenCalled();
+
+      setProps({ isExpandable: true });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).toHaveBeenCalledTimes(1);
+    });
+
+    it('re-renders when isLastCopyColumn changes', () => {
+      const { container, setProps } = renderCell();
+      const getMarker = () =>
+        container.querySelector(
+          '.euiDataGridRowCell > [data-tabular-copy-marker]'
+        );
+      expect(getMarker()).toHaveAttribute('data-tabular-copy-marker', 'tab');
+
+      setProps({ isLastCopyColumn: true });
+      expect(getMarker()).toHaveAttribute(
+        'data-tabular-copy-marker',
+        'newline'
       );
-      component = renderCell();
-      shouldComponentUpdate.mockClear();
-    });
-    afterEach(() => {
-      shouldComponentUpdate.mockRestore();
     });
 
-    describe('should return true', () => {
-      afterEach(() => {
-        expect(shouldComponentUpdate).toHaveReturnedWith(true);
-      });
+    it('re-renders when pagination changes', () => {
+      const pagination = {
+        pageIndex: 0,
+        pageSize: 10,
+        pageSizeOptions: [10],
+        onChangePage: jest.fn(),
+        onChangeItemsPerPage: jest.fn(),
+      };
+      const { getByTestSubject, setProps } = renderCell({ pagination });
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'aria-rowindex',
+        '1'
+      );
 
-      describe('when props change:', () => {
-        it('rowIndex', () => {
-          component.setProps({ rowIndex: 1 });
-        });
-        it('visibleRowIndex', () => {
-          component.setProps({ visibleRowIndex: 1 });
-        });
-        it('colIndex', () => {
-          component.setProps({ colIndex: 1 });
-        });
-        it('columnId', () => {
-          component.setProps({ columnId: 'test' });
-        });
-        it('columnType', () => {
-          component.setProps({ columnType: 'string' });
-        });
-        it('width', () => {
-          component.setProps({ width: 30 });
-        });
-        it('rowHeightsOptions', () => {
-          component.setProps({ rowHeightsOptions: { defaultHeight: 'auto' } });
-        });
-        it('gridStyles.fontSize', () => {
-          component.setProps({ gridStyles: { fontSize: 's' } });
-        });
-        it('gridStyles.cellPadding', () => {
-          component.setProps({ gridStyles: { cellPadding: 'l' } });
-        });
-        it('renderCellValue', () => {
-          component.setProps({ renderCellValue: () => <div>test</div> });
-        });
-        it('renderCellPopover', () => {
-          component.setProps({ renderCellPopover: () => <div>test</div> });
-        });
-        it('interactiveCellId', () => {
-          component.setProps({ interactiveCellId: 'test' });
-        });
-        it('popoverContext.popoverIsOpen', () => {
-          component.setProps({
-            popoverContext: { ...mockPopoverContext, popoverIsOpen: true },
-          });
-        });
-        it('popoverContext.cellLocation', () => {
-          component.setProps({
-            popoverContext: {
-              ...mockPopoverContext,
-              cellLocation: { rowIndex: 5, colIndex: 5 },
-            },
-          });
-        });
-        it('style', () => {
-          component.setProps({ style: {} });
-          component.setProps({ style: { top: 0 } });
-          component.setProps({ style: { top: 0, left: 0 } });
-          component.setProps({ style: { top: 0, left: 0, width: 50 } });
-          component.setProps({
-            style: { top: 0, left: 0, width: 50, height: 10 },
-          });
-        });
-        it('cellContext', () => {
-          component.setProps({ cellContext: { someData: true } });
-          component.setProps({ cellContext: { someData: false } });
-        });
-      });
-
-      describe('when state changes:', () => {
-        it('cellProps', () => {
-          act(() => {
-            component.getInstance().setState({ cellProps: {} });
-          });
-        });
-        it('isFocused', () => {
-          act(() => {
-            component.getInstance().setState({ isFocused: true });
-          });
-        });
-      });
+      setProps({ pagination: { ...pagination, pageIndex: 1 } });
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'aria-rowindex',
+        '11'
+      );
     });
 
-    it('should not update for prop/state changes not specified above', () => {
-      component.setProps({
-        className: 'test',
-        gridStyles: { header: 'underline' },
+    it('re-renders when column changes', () => {
+      const { getByTestSubject, setProps } = renderCell({
+        column: { id: 'someColumn', isExpandable: false },
+        isExpandable: false,
       });
-      expect(shouldComponentUpdate).toHaveReturnedWith(false);
+      const cell = getByTestSubject('dataGridRowCell');
+
+      setProps({
+        column: {
+          id: 'someColumn',
+          isExpandable: false,
+          cellActions: [() => null],
+        },
+      });
+      fireEvent.keyDown(cell, { key: 'Enter' });
+      expect(mockPopoverContext.openCellPopover).toHaveBeenCalledTimes(1);
+    });
+
+    it('does not re-render the cell for unrelated prop changes', () => {
+      const { getByTestSubject, setProps } = renderCell();
+
+      setProps({ className: 'test' });
+      expect(getByTestSubject('dataGridRowCell')).not.toHaveClass('test');
+    });
+
+    it('re-renders the cell for rowIndex changes', () => {
+      const { getByTestSubject, setProps } = renderCell();
+
+      setProps({ className: 'test', rowIndex: 5 });
+      const cell = getByTestSubject('dataGridRowCell');
+      expect(cell).toHaveClass('test');
+      expect(cell).toHaveAttribute('data-gridcell-row-index', '5');
     });
   });
 
   describe('componentDidUpdate', () => {
-    it('resets cell props when the cell is moved (columnId) or sorted (rowIndex)', () => {
-      const setState = jest.spyOn(EuiDataGridCell.prototype, 'setState');
-      const component = renderCell();
-      setState.mockClear();
+    describe('resets cell props when the cell is', () => {
+      const SetCellPropsOnMount: EuiDataGridProps['renderCellValue'] = ({
+        setCellProps,
+      }) => {
+        useEffect(() => {
+          setCellProps({ className: 'customCellProps' });
+        }, []); // eslint-disable-line react-hooks/exhaustive-deps
+        return 'cell render';
+      };
 
-      component.setProps({ columnId: 'newColumnId' });
-      expect(setState).toHaveBeenCalledWith({ cellProps: {} });
-      expect(setState).toHaveBeenCalledTimes(1);
+      test('moved (columnId)', () => {
+        const { getByTestSubject, setProps } = renderCell({
+          renderCellValue: SetCellPropsOnMount,
+        });
+        expect(getByTestSubject('dataGridRowCell')).toHaveClass(
+          'customCellProps'
+        );
 
-      component.setProps({ rowIndex: 1 });
-      expect(setState).toHaveBeenCalledWith({ cellProps: {} });
-      expect(setState).toHaveBeenCalledTimes(2);
-      setState.mockRestore();
+        setProps({ columnId: 'newColumnId' });
+        expect(getByTestSubject('dataGridRowCell')).not.toHaveClass(
+          'customCellProps'
+        );
+      });
+
+      test('sorted (rowIndex)', () => {
+        const { getByTestSubject, setProps } = renderCell({
+          renderCellValue: SetCellPropsOnMount,
+        });
+        expect(getByTestSubject('dataGridRowCell')).toHaveClass(
+          'customCellProps'
+        );
+
+        setProps({ rowIndex: 1 });
+        expect(getByTestSubject('dataGridRowCell')).not.toHaveClass(
+          'customCellProps'
+        );
+      });
     });
 
     it("handles the cell popover by forwarding the cell's DOM node and contents to the parent popover context", () => {
@@ -388,12 +386,15 @@ describe('EuiDataGridCell', () => {
 
     it('mounts the cell with focus state if the current cell should be focused', () => {
       const focusSpy = jest.spyOn(HTMLElement.prototype, 'focus');
-      const { getInstance } = renderCell(
+      const { getByTestSubject } = renderCell(
         { colIndex: 3, visibleRowIndex: 3 },
         { ...mockFocusContext, focusedCell: [3, 3] }
       );
 
-      expect(getInstance().state.isFocused).toEqual(true);
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'tabIndex',
+        '0'
+      );
       expect(focusSpy).toHaveBeenCalledWith({ preventScroll: true });
       expect(mockFocusContext.setIsFocusedCellInView).toHaveBeenCalledWith(
         true
@@ -447,27 +448,70 @@ describe('EuiDataGridCell', () => {
     });
   });
 
-  describe('isFocusedCell', () => {
-    it("returns true if the current focusedCell[x,y] matches the cell's colIndex and visibleRowIndex", () => {
-      const { getInstance } = renderCell(
+  describe('focus state', () => {
+    it("is focusable when the current focusedCell[x,y] matches the cell's colIndex and visibleRowIndex", () => {
+      const { getByTestSubject } = renderCell(
         { colIndex: 5, visibleRowIndex: 10 },
         { ...mockFocusContext, focusedCell: [5, 10] }
       );
 
-      expect(getInstance().isFocusedCell()).toEqual(true);
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'tabIndex',
+        '0'
+      );
     });
 
-    it("returns false if the current focusedCell[x,y] does not match the cell's colIndex and visibleRowIndex", () => {
-      const { getInstance } = renderCell(
+    it("is not focusable when the current focusedCell[x,y] does not match the cell's colIndex and visibleRowIndex", () => {
+      const { getByTestSubject } = renderCell(
         { colIndex: 3, visibleRowIndex: 4 },
         { ...mockFocusContext, focusedCell: [1, 2] }
       );
 
-      expect(getInstance().isFocusedCell()).toEqual(false);
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'tabIndex',
+        '-1'
+      );
+    });
+
+    it('updates focus state when notified by the focus context', () => {
+      const focusSpy = jest.spyOn(HTMLElement.prototype, 'focus');
+      const { getByTestSubject } = renderCell({}, mockFocusContext);
+      const [, onFocusUpdate] = mockFocusContext.onFocusUpdate.mock.lastCall;
+
+      act(() => onFocusUpdate(true));
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'tabIndex',
+        '0'
+      );
+      expect(focusSpy).toHaveBeenCalledWith({ preventScroll: false });
+
+      act(() => onFocusUpdate(false));
+      expect(getByTestSubject('dataGridRowCell')).toHaveAttribute(
+        'tabIndex',
+        '-1'
+      );
+      focusSpy.mockRestore();
+    });
+
+    it('re-focuses the cell when unfocused and focused again in the same batch', () => {
+      const focusSpy = jest.spyOn(HTMLElement.prototype, 'focus');
+      renderCell({}, mockFocusContext);
+      const [, onFocusUpdate] = mockFocusContext.onFocusUpdate.mock.lastCall;
+
+      act(() => onFocusUpdate(true));
+      (document.activeElement as HTMLElement)?.blur();
+      focusSpy.mockClear();
+
+      act(() => {
+        onFocusUpdate(false);
+        onFocusUpdate(true);
+      });
+      expect(focusSpy).toHaveBeenCalledTimes(1);
+      focusSpy.mockRestore();
     });
   });
 
-  describe('isPopoverOpen', () => {
+  describe('popover open state', () => {
     const props = {
       ...requiredProps,
       popoverContext: {
@@ -480,32 +524,43 @@ describe('EuiDataGridCell', () => {
       isExpandable: true,
     };
 
-    it('returns true if the cell is expandable, the popover is open, and the cell location matches', () => {
-      const { getInstance } = renderCell(props);
+    it('is open if the cell is expandable, the popover is open, and the cell location matches', () => {
+      const { getByTestSubject } = renderCell(props);
 
-      expect(getInstance().isPopoverOpen()).toEqual(true);
+      expect(getByTestSubject('dataGridRowCell')).toHaveClass(
+        'euiDataGridRowCell--open'
+      );
     });
 
-    it('returns false if popoverContext.popoverIsOpen is false', () => {
-      const { getInstance } = renderCell({
+    it('is closed if popoverContext.popoverIsOpen is false', () => {
+      const { getByTestSubject } = renderCell({
         ...props,
         popoverContext: { ...props.popoverContext, popoverIsOpen: false },
       });
-      expect(getInstance().isPopoverOpen()).toEqual(false);
+      expect(getByTestSubject('dataGridRowCell')).not.toHaveClass(
+        'euiDataGridRowCell--open'
+      );
     });
 
-    it("returns false if popoverContext.cellLocation does not match the cell's colIndex and visibleRowIndex", () => {
-      const { getInstance } = renderCell({
+    it("is closed if popoverContext.cellLocation does not match the cell's colIndex and visibleRowIndex", () => {
+      const { getByTestSubject } = renderCell({
         ...props,
         colIndex: 3,
         visibleRowIndex: 4,
       });
-      expect(getInstance().isPopoverOpen()).toEqual(false);
+      expect(getByTestSubject('dataGridRowCell')).not.toHaveClass(
+        'euiDataGridRowCell--open'
+      );
     });
 
-    it('returns false if the cell is not expandable', () => {
-      const { getInstance } = renderCell({ ...props, isExpandable: false });
-      expect(getInstance().isPopoverOpen()).toEqual(false);
+    it('is closed if the cell is not expandable', () => {
+      const { getByTestSubject } = renderCell({
+        ...props,
+        isExpandable: false,
+      });
+      expect(getByTestSubject('dataGridRowCell')).not.toHaveClass(
+        'euiDataGridRowCell--open'
+      );
     });
   });
 
@@ -589,8 +644,9 @@ describe('EuiDataGridCell', () => {
     describe('recalculateLineHeight', () => {
       const setRowHeight = jest.fn();
 
+      // `gridStyles.fontSize` is one of the props that triggers a line height recalculation
       const callMethod = (component: ReturnType<typeof renderCell>) =>
-        component.getInstance().recalculateLineHeight();
+        component.setProps({ gridStyles: { fontSize: 'l' } });
 
       describe('default height', () => {
         it('observes the first cell for size changes and calls this.props.setRowHeight on change', () => {
