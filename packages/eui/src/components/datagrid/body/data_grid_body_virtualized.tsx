@@ -359,7 +359,8 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         defaultRowHeight,
         headerRowHeight,
         footerRowHeight,
-        hasHorizontalOverflow: columnsWidth > gridWidth,
+        // Rounded: summing fractional default widths can exceed gridWidth by a float error
+        hasHorizontalOverflow: Math.round(columnsWidth) > Math.round(gridWidth),
         outerGridRef,
         innerGridRef,
       });

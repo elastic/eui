@@ -198,7 +198,8 @@ const useScrollBarThickness = (
     outerGrid.style.overflowX = 'scroll';
     setThickness(outerGrid.offsetHeight - outerGrid.clientHeight);
     outerGrid.style.overflowX = overflowX;
-  }, [outerGridRef, isNeeded, thickness]);
+    // No dependencies: the grid element may mount after the first commit
+  });
   return thickness ?? 0;
 };
 
