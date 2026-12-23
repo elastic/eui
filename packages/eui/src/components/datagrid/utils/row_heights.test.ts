@@ -434,9 +434,13 @@ describe('RowHeightVirtualizationUtils', () => {
         expect(resetRowSpy).not.toHaveBeenCalled();
       });
 
-      it('calls rerenderGridBody', () => {
-        expect(rerenderGridBodyRef.current).toHaveBeenCalledTimes(0);
+      it('re-renders the grid body once per batch of row heights', () => {
         rowHeightUtils.setRowHeight(1, 'a', 34, 1);
+        rowHeightUtils.setRowHeight(2, 'a', 34, 2);
+        expect(rerenderGridBodyRef.current).not.toHaveBeenCalled();
+
+        jest.runAllTimers();
+
         expect(rerenderGridBodyRef.current).toHaveBeenCalledTimes(1);
       });
     });
@@ -496,6 +500,28 @@ describe('RowHeightVirtualizationUtils', () => {
 
         expect(gridRef.current?.resetAfterRowIndex).toHaveBeenCalledTimes(1);
         expect(gridRef.current?.resetAfterRowIndex).toHaveBeenCalledWith(97);
+      });
+    });
+
+    describe('flushPendingReset', () => {
+      it('resets the grid without waiting for the timer', () => {
+        rowHeightUtils.setRowHeight(42, 'a', 37, 42);
+
+        rowHeightUtils.flushPendingReset();
+
+        expect(gridRef.current?.resetAfterRowIndex).toHaveBeenCalledWith(42);
+        expect(rerenderGridBodyRef.current).toHaveBeenCalledTimes(1);
+
+        jest.runAllTimers();
+
+        expect(gridRef.current?.resetAfterRowIndex).toHaveBeenCalledTimes(1);
+      });
+
+      it('does nothing when no row height changed', () => {
+        rowHeightUtils.flushPendingReset();
+
+        expect(gridRef.current?.resetAfterRowIndex).not.toHaveBeenCalled();
+        expect(rerenderGridBodyRef.current).not.toHaveBeenCalled();
       });
     });
   });

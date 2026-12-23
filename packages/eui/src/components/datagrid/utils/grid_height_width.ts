@@ -7,7 +7,7 @@
  */
 
 import {
-  useEffect,
+  useLayoutEffect,
   useState,
   useContext,
   MutableRefObject,
@@ -42,7 +42,7 @@ export const useFinalGridDimensions = ({
   const [fullScreenHeight, setFullScreenHeight] = useState(0);
 
   // Set the wrapper height on load, whenever the grid wrapper resizes, and whenever rowCount changes
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!wrapperRef.current) return;
     const wrapperHeight = wrapperRef.current.getBoundingClientRect().height;
 
@@ -66,7 +66,7 @@ export const useFinalGridDimensions = ({
   ]);
 
   // Set the wrapper width on load and whenever the grid wrapper resizes
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (!wrapperRef.current) return;
     const wrapperWidth = wrapperRef.current.getBoundingClientRect().width;
 
@@ -172,43 +172,27 @@ export const useUnconstrainedHeight = ({
 
 /**
  * Returns the size of the cell container minus the scroll bar width.
- * To do so, this hook is listening for size changes of the container itself,
- * as well as pagination changes to make sure every update is caught.
  *
- * This is necessary because there is no callback/event fired by the browser
- * indicating the scroll bar state has changed.
- * @param resizeRef the wrapper element containging the data grid
- * @param pageSize the currently applied page size
+ * There is no browser event for the scroll bar appearing or disappearing,
+ * so the width is read after every commit of the grid body (which re-renders
+ * on container resizes, grid width changes and row height changes)
+ * @param virtualizeContainer the outer element of the virtualized grid
+ * @param gridWidth the width of the wrapper element containing the data grid
  */
 export const useVirtualizeContainerWidth = (
   virtualizeContainer: HTMLDivElement | null,
-  gridWidth: number,
-  pageSize: number | undefined
+  gridWidth: number
 ) => {
   const [virtualizeContainerWidth, setVirtualizeContainerWidth] = useState(0);
   useResizeObserver(virtualizeContainer);
 
-  // re-render data grid on size changes
-  const forceRender = useForceRender();
-  useUpdateEffect(forceRender, [gridWidth, forceRender]);
-
-  useEffect(() => {
+  // No dependencies on purpose: the scroll bar can toggle on any commit.
+  // React bails out of the update when the width is unchanged
+  useLayoutEffect(() => {
     if (virtualizeContainer?.clientWidth) {
       setVirtualizeContainerWidth(virtualizeContainer.clientWidth);
     }
-  }, [virtualizeContainer?.clientWidth]);
-
-  useEffect(() => {
-    // wait for layout to settle, then measure virtualize container
-    const timerId = setTimeout(() => {
-      if (virtualizeContainer?.clientWidth) {
-        const containerWidth = virtualizeContainer.clientWidth;
-        setVirtualizeContainerWidth(containerWidth);
-      }
-    }, 100);
-
-    return () => clearTimeout(timerId);
-  }, [pageSize, virtualizeContainer]);
+  });
 
   // Use clientWidth of the virtualization container to take scroll bar into account
   // If that's not possible, fall back to the width of the wrapper element
