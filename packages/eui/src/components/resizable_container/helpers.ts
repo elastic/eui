@@ -192,13 +192,19 @@ export const useContainerCallbacks = ({
         };
       }
       case 'EUI_RESIZABLE_DRAG_START': {
-        const { position, prevPanelId, nextPanelId } = action.payload;
+        const {
+          position,
+          prevPanelId,
+          nextPanelId,
+          prevPanelStartPx,
+          nextPanelStartPx,
+        } = action.payload;
         return {
           ...state,
           isDragging: true,
           dragStartPos: position,
-          prevPanelStartPx: state.panels[prevPanelId].getSizePx(),
-          nextPanelStartPx: state.panels[nextPanelId].getSizePx(),
+          prevPanelStartPx,
+          nextPanelStartPx,
           prevPanelId,
           nextPanelId,
         };
@@ -564,15 +570,8 @@ export const useContainerCallbacks = ({
           type: 'EUI_RESIZABLE_BUTTON_DEREGISTER',
           payload: { resizerId },
         }),
-      dragStart: ({
-        prevPanelId,
-        nextPanelId,
-        position,
-      }: ActionDragStart['payload']) =>
-        dispatch({
-          type: 'EUI_RESIZABLE_DRAG_START',
-          payload: { position, prevPanelId, nextPanelId },
-        }),
+      dragStart: (payload: ActionDragStart['payload']) =>
+        dispatch({ type: 'EUI_RESIZABLE_DRAG_START', payload }),
       dragMove: ({
         prevPanelId,
         nextPanelId,

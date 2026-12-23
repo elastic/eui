@@ -76,7 +76,13 @@ interface ActionInit {
 
 export interface ActionDragStart {
   type: 'EUI_RESIZABLE_DRAG_START';
-  payload: { prevPanelId: string; nextPanelId: string; position: number };
+  payload: {
+    prevPanelId: string;
+    nextPanelId: string;
+    position: number;
+    prevPanelStartPx: number;
+    nextPanelStartPx: number;
+  };
 }
 
 export interface ActionDragMove {
@@ -167,11 +173,7 @@ export interface EuiResizableContainerActions {
   deregisterPanel: (panelId: EuiResizablePanelController['id']) => void;
   registerResizer: (resizer: EuiResizableButtonController) => void;
   deregisterResizer: (resizerId: EuiResizableButtonController['id']) => void;
-  dragStart: ({
-    prevPanelId,
-    nextPanelId,
-    position,
-  }: ActionDragStart['payload']) => void;
+  dragStart: (payload: ActionDragStart['payload']) => void;
   dragMove: ({
     prevPanelId,
     nextPanelId,
