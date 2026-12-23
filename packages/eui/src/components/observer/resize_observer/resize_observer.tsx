@@ -111,14 +111,10 @@ export const useResizeObserver = (
     [dimension]
   );
 
+  // Observing during commit (not in a passive effect) makes the browser report
+  // the initial size before the first paint
   useLayoutEffect(() => {
     if (container != null) {
-      // Measure before the first paint; the observer only calls back after it.
-      // Matches `borderBoxSize` unless the element is transformed, in which
-      // case the observer corrects it before the next paint.
-      const { width, height } = container.getBoundingClientRect();
-      setSize({ width, height });
-
       const observer = makeResizeObserver(container, ([entry]) => {
         const { inlineSize, blockSize } = entry.borderBoxSize[0];
         setSize({

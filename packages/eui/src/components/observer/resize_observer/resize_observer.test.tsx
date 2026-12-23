@@ -143,7 +143,7 @@ describe.skip('testResizeObservers', () => {
   });
 });
 
-describe('useResizeObserver initial size', () => {
+describe('useResizeObserver', () => {
   const Component = () => {
     const [ref, setRef] = useState<HTMLDivElement | null>(null);
     const { width, height } = useResizeObserver(ref);
@@ -151,18 +151,7 @@ describe('useResizeObserver initial size', () => {
   };
 
   afterEach(() => {
-    jest.restoreAllMocks();
     delete (globalThis as any).mockSyncResize;
-  });
-
-  it('returns the element size on mount without waiting for the observer', () => {
-    jest
-      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
-      .mockReturnValue({ width: 200, height: 50 } as DOMRect);
-
-    const { container } = render(<Component />);
-
-    expect(container).toHaveTextContent('200x50');
   });
 
   it('accepts observers that call back synchronously from observe()', () => {
