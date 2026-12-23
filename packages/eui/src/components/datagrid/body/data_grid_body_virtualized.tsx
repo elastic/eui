@@ -241,12 +241,8 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
       /**
        * Scroll bars
        */
-      const {
-        scrollBarHeight,
-        hasVerticalScroll,
-        hasHorizontalScroll,
-        scrollBorderOverlay,
-      } = useScrollBars(outerGridRef, gridStyles.border);
+      const { hasVerticalScroll, hasHorizontalScroll, scrollBorderOverlay } =
+        useScrollBars(outerGridRef, gridStyles.border);
 
       /**
        * Widths
@@ -271,6 +267,12 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         defaultColumnWidth,
         onColumnResize,
       });
+
+      const columnsWidth = useMemo(() => {
+        let width = 0;
+        for (let i = 0; i < visibleColCount; i++) width += getColumnWidth(i);
+        return width;
+      }, [getColumnWidth, visibleColCount]);
 
       /**
        * Header & footer
@@ -357,7 +359,8 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         defaultRowHeight,
         headerRowHeight,
         footerRowHeight,
-        scrollBarHeight,
+        hasHorizontalOverflow: columnsWidth > gridWidth,
+        outerGridRef,
         innerGridRef,
       });
 
