@@ -81,7 +81,10 @@ export interface EuiResizableContainerProps
 
 const initialState: EuiResizableContainerState = {
   isDragging: false,
-  currentResizerPos: -1,
+  dragStartPos: -1,
+  prevPanelStartPx: 0,
+  nextPanelStartPx: 0,
+  changedPanelSizes: null,
   prevPanelId: null,
   nextPanelId: null,
   containerSize: 1,
@@ -169,8 +172,19 @@ export const EuiResizableContainer: FunctionComponent<
       const prevPanelId = prevPanel!.id;
       const nextPanelId = nextPanel!.id;
       const position = getPosition(event, isHorizontal);
+      // Read the DOM here rather than in the reducer, which React may re-run
+      const getSizePx = (panel: Element) =>
+        isHorizontal
+          ? panel.getBoundingClientRect().width
+          : panel.getBoundingClientRect().height;
       resizeStart('pointer');
-      actions.dragStart({ position, prevPanelId, nextPanelId });
+      actions.dragStart({
+        position,
+        prevPanelId,
+        nextPanelId,
+        prevPanelStartPx: getSizePx(prevPanel),
+        nextPanelStartPx: getSizePx(nextPanel),
+      });
 
       // Window event listeners instead of React events are used to continue
       // detecting movement even if the user's mouse leaves the container

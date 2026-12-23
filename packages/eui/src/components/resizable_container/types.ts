@@ -49,7 +49,10 @@ export type EuiResizableButtonKeyEvent = KeyboardEvent<HTMLButtonElement>;
 
 export interface EuiResizableContainerState {
   isDragging: boolean;
-  currentResizerPos: number;
+  dragStartPos: number;
+  prevPanelStartPx: number;
+  nextPanelStartPx: number;
+  changedPanelSizes: { [key: string]: number } | null;
   prevPanelId: string | null;
   nextPanelId: string | null;
   containerSize: number;
@@ -73,7 +76,13 @@ interface ActionInit {
 
 export interface ActionDragStart {
   type: 'EUI_RESIZABLE_DRAG_START';
-  payload: { prevPanelId: string; nextPanelId: string; position: number };
+  payload: {
+    prevPanelId: string;
+    nextPanelId: string;
+    position: number;
+    prevPanelStartPx: number;
+    nextPanelStartPx: number;
+  };
 }
 
 export interface ActionDragMove {
@@ -141,9 +150,6 @@ export interface ActionFocus {
 interface ActionBlur {
   type: 'EUI_RESIZABLE_BUTTON_BLUR';
 }
-interface ActionOnChange {
-  type: 'EUI_RESIZABLE_ONCHANGE';
-}
 
 export type EuiResizableContainerAction =
   | ActionReset
@@ -158,8 +164,7 @@ export type EuiResizableContainerAction =
   | ActionResize
   | ActionToggle
   | ActionFocus
-  | ActionBlur
-  | ActionOnChange;
+  | ActionBlur;
 
 export interface EuiResizableContainerActions {
   reset: () => void;
@@ -168,11 +173,7 @@ export interface EuiResizableContainerActions {
   deregisterPanel: (panelId: EuiResizablePanelController['id']) => void;
   registerResizer: (resizer: EuiResizableButtonController) => void;
   deregisterResizer: (resizerId: EuiResizableButtonController['id']) => void;
-  dragStart: ({
-    prevPanelId,
-    nextPanelId,
-    position,
-  }: ActionDragStart['payload']) => void;
+  dragStart: (payload: ActionDragStart['payload']) => void;
   dragMove: ({
     prevPanelId,
     nextPanelId,
