@@ -7,7 +7,7 @@
  */
 
 import React, { useState } from 'react';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { requiredProps } from '../../test';
 import { shouldRenderCustomStyles } from '../../test/internal';
 import { render } from '../../test/rtl';
@@ -378,5 +378,61 @@ describe('EuiResizableContainer', () => {
       // Without `useLatest`, the rerender count doesn't correctly update due to `onResizeEnd`
       // not being memoized and causing a stale `resizeEnd` closure to be called on event end
     });
+  });
+  test('keeps a controlled drag in sync with the cursor when moves are batched', () => {
+    // jsdom has no layout: the container is 1000px wide, and the panels keep
+    // their initial size like the DOM does until React commits the moves
+    const sizesPx: Record<string, number> = { left: 300, right: 700 };
+    const getBoundingClientRect = jest
+      .spyOn(HTMLElement.prototype, 'getBoundingClientRect')
+      .mockImplementation(function (this: HTMLElement) {
+        const width = sizesPx[this.id] ?? 1000;
+        return { width, height: 500 } as DOMRect;
+      });
+
+    const ControlledContainer = () => {
+      const [sizes, setSizes] = useState({ left: 30, right: 70 });
+      return (
+        <EuiResizableContainer
+          onPanelWidthChange={(newSizes) =>
+            setSizes((prev) => ({ ...prev, ...newSizes }))
+          }
+        >
+          {(EuiResizablePanel, EuiResizableButton) => (
+            <>
+              <EuiResizablePanel id="left" size={sizes.left} paddingSize="none">
+                {`left ${sizes.left}`}
+              </EuiResizablePanel>
+              <EuiResizableButton data-test-subj="resizer" />
+              <EuiResizablePanel
+                id="right"
+                size={sizes.right}
+                paddingSize="none"
+              >
+                {`right ${sizes.right}`}
+              </EuiResizablePanel>
+            </>
+          )}
+        </EuiResizableContainer>
+      );
+    };
+    const { getByTestSubject, getByText } = render(<ControlledContainer />);
+
+    fireEvent.mouseDown(getByTestSubject('resizer'), { clientX: 300 });
+    act(() => {
+      fireEvent.mouseMove(window, { clientX: 340 });
+      fireEvent.mouseMove(window, { clientX: 370 });
+      fireEvent.mouseMove(window, { clientX: 400 });
+    });
+    expect(getByText('left 40')).toBeInTheDocument();
+    expect(getByText('right 60')).toBeInTheDocument();
+
+    // Past the container edge the panels stay at the last valid size
+    fireEvent.mouseMove(window, { clientX: -500 });
+    fireEvent.mouseUp(window);
+    expect(getByText('left 40')).toBeInTheDocument();
+    expect(getByText('right 60')).toBeInTheDocument();
+
+    getBoundingClientRect.mockRestore();
   });
 });

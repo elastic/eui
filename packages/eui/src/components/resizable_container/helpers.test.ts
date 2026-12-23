@@ -6,18 +6,9 @@
  * Side Public License, v 1.
  */
 
-import { renderHook, renderHookAct } from '../../test/rtl';
-import {
-  pxToPercent,
-  sizesOnly,
-  getPanelMinSize,
-  useContainerCallbacks,
-} from './helpers';
+import { pxToPercent, sizesOnly, getPanelMinSize } from './helpers';
 
-import {
-  EuiResizableContainerRegistry,
-  EuiResizablePanelController,
-} from './types';
+import { EuiResizableContainerRegistry } from './types';
 
 describe('pxToPercent', () => {
   it('should convert px to percent of whole', () => {
@@ -60,67 +51,5 @@ describe('getPanelMinSize', () => {
     expect(getPanelMinSize(['30px', '29%'], 100)).toEqual(30);
     expect(getPanelMinSize(['99px', '95%'], 100)).toEqual(99);
     expect(getPanelMinSize(['50px', '50%'], 150)).toEqual(50);
-  });
-});
-
-describe('useContainerCallbacks', () => {
-  it('moves panels by the full distance when drag moves are batched before the DOM updates', () => {
-    const onPanelWidthChange = jest.fn();
-    const { result } = renderHook(() =>
-      useContainerCallbacks({
-        initialState: {
-          isDragging: false,
-          dragStartPos: -1,
-          prevPanelStartPx: 0,
-          nextPanelStartPx: 0,
-          changedPanelSizes: null,
-          prevPanelId: null,
-          nextPanelId: null,
-          containerSize: 1000,
-          isHorizontal: true,
-          panels: {},
-          resizers: {},
-        },
-        containerRef: { current: null },
-        onPanelWidthChange,
-      })
-    );
-    // `getSizePx` keeps returning the pre-drag size, like the DOM does
-    // until React commits the queued moves
-    const panel = (
-      id: string,
-      sizePx: number
-    ): EuiResizablePanelController => ({
-      id,
-      size: sizePx / 10,
-      prevSize: sizePx / 10,
-      getSizePx: () => sizePx,
-      minSize: ['0px', '0px'],
-      isCollapsed: false,
-      position: 'middle',
-    });
-
-    renderHookAct(() => {
-      result.current[0].registerPanel(panel('prev', 370));
-      result.current[0].registerPanel(panel('next', 630));
-    });
-    const ids = { prevPanelId: 'prev', nextPanelId: 'next' };
-    renderHookAct(() => {
-      result.current[0].dragStart({ position: 370, ...ids });
-    });
-    renderHookAct(() => {
-      result.current[0].dragMove({ position: 380, ...ids });
-      result.current[0].dragMove({ position: 390, ...ids });
-      result.current[0].dragMove({ position: 400, ...ids });
-    });
-
-    expect(onPanelWidthChange).toHaveBeenLastCalledWith({ prev: 40, next: 60 });
-    expect(onPanelWidthChange).toHaveBeenCalledTimes(1);
-
-    // Past the container edge the move is ignored instead of growing `next`
-    renderHookAct(() => {
-      result.current[0].dragMove({ position: -200, ...ids });
-    });
-    expect(onPanelWidthChange).toHaveBeenCalledTimes(1);
   });
 });
