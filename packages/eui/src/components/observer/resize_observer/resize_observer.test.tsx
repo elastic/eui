@@ -19,6 +19,7 @@ jest.mock('./resize_observer', () => {
     mockCallback: ResizeObserverCallback;
     constructor(mockCallback: ResizeObserverCallback) {
       this.mockCallback = mockCallback;
+      (globalThis as any).mockResizeObserver = this;
     }
     observe(target: Element) {
       if (!(globalThis as any).mockSyncResize) return;
@@ -152,6 +153,23 @@ describe('useResizeObserver', () => {
 
   afterEach(() => {
     delete (globalThis as any).mockSyncResize;
+  });
+
+  it('renders size changes synchronously from the observer callback', () => {
+    const { container } = render(<Component />);
+    const observer = (globalThis as any).mockResizeObserver;
+    const borderBoxSize = [{ inlineSize: 300, blockSize: 40 }];
+
+    // Outside `act()`, React only renders synchronously if the callback
+    // flushes the update itself
+    const isActEnvironment = (globalThis as any).IS_REACT_ACT_ENVIRONMENT;
+    (globalThis as any).IS_REACT_ACT_ENVIRONMENT = false;
+    try {
+      observer.mockCallback([{ borderBoxSize }], observer);
+      expect(container).toHaveTextContent('300x40');
+    } finally {
+      (globalThis as any).IS_REACT_ACT_ENVIRONMENT = isActEnvironment;
+    }
   });
 
   it('accepts observers that call back synchronously from observe()', () => {
