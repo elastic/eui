@@ -7,6 +7,7 @@
  */
 
 import {
+  useCallback,
   useEffect,
   useLayoutEffect,
   useState,
@@ -44,9 +45,7 @@ export const useFinalGridDimensions = ({
   const [fullScreenHeight, setFullScreenHeight] = useState(0);
 
   // Set the wrapper height on load, whenever the grid wrapper resizes, and whenever rowCount changes
-  // Passive like useVirtualizeContainerWidth: the height follows the scroll bars,
-  // which can flip each other and loop synchronously in a layout effect
-  useEffect(() => {
+  const measureHeight = useCallback(() => {
     if (!wrapperRef.current) return;
     const wrapperHeight = wrapperRef.current.getBoundingClientRect().height;
 
@@ -61,13 +60,15 @@ export const useFinalGridDimensions = ({
         setHeight(wrapperHeight);
       }
     }
-  }, [
-    rowCount,
-    isFullScreen,
-    wrapperDimensions.height,
-    unconstrainedHeight,
-    wrapperRef,
-  ]);
+  }, [isFullScreen, unconstrainedHeight, wrapperRef]);
+  // Before paint until the height is known, so the grid doesn't mount every
+  // row at its unconstrained height. This sets the height at most once
+  useLayoutEffect(() => {
+    if (height === undefined) measureHeight();
+  }, [measureHeight, height, rowCount, wrapperDimensions.height]);
+  // Passive after that, like useVirtualizeContainerWidth: the height follows
+  // the scroll bars, which can flip each other and loop in a layout effect
+  useEffect(measureHeight, [measureHeight, rowCount, wrapperDimensions.height]);
 
   // Set the wrapper width on load and whenever the grid wrapper resizes
   useLayoutEffect(() => {
@@ -175,10 +176,10 @@ export const useUnconstrainedHeight = ({
 };
 
 /**
- * Returns the size of the cell container minus the scroll bar width.
+ * Returns the width of the cell container minus the scroll bar width.
  *
  * There is no browser event for the scroll bar appearing or disappearing,
- * so the width is read after every commit of the grid body (which re-renders
+ * so its width is read after every commit of the grid body (which re-renders
  * on container resizes, grid width changes and row height changes)
  * @param virtualizeContainerRef ref to the outer element of the virtualized grid
  * @param gridWidth the width of the wrapper element containing the data grid
@@ -187,22 +188,21 @@ export const useVirtualizeContainerWidth = (
   virtualizeContainerRef: RefObject<HTMLDivElement | null>,
   gridWidth: number
 ) => {
-  const [virtualizeContainerWidth, setVirtualizeContainerWidth] = useState(0);
+  const [scrollBarWidth, setScrollBarWidth] = useState(0);
   useResizeObserver(virtualizeContainerRef.current);
 
+  const readScrollBarWidth = () => {
+    const container = virtualizeContainerRef.current;
+    if (container) {
+      setScrollBarWidth(container.offsetWidth - container.clientWidth);
+    }
+  };
   // No dependencies on purpose: the scroll bar can toggle on any commit.
-  // React bails out of the update when the width is unchanged.
-  // Reads the ref here because the container mounts after the first render.
   // Passive on purpose: a horizontal scroll bar can flip the vertical one, and
   // in a layout effect that loop re-renders synchronously until React throws
-  useEffect(() => {
-    const clientWidth = virtualizeContainerRef.current?.clientWidth;
-    if (clientWidth) {
-      setVirtualizeContainerWidth(clientWidth);
-    }
-  });
+  useEffect(readScrollBarWidth);
 
-  // Use clientWidth of the virtualization container to take scroll bar into account
-  // If that's not possible, fall back to the width of the wrapper element
-  return virtualizeContainerWidth || gridWidth;
+  // Derived from gridWidth rather than the container's clientWidth, so a grid
+  // width change applies in the same render instead of after the effect
+  return gridWidth - scrollBarWidth;
 };
