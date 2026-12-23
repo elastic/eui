@@ -523,6 +523,29 @@ describe('RowHeightVirtualizationUtils', () => {
         expect(gridRef.current?.resetAfterRowIndex).not.toHaveBeenCalled();
         expect(rerenderGridBodyRef.current).not.toHaveBeenCalled();
       });
+
+      it('keeps the reset pending until the grid ref is attached', () => {
+        const lateGridRef: MutableRefObject<ImperativeGridApi | null> = {
+          current: null,
+        };
+        const utils = new RowHeightVirtualizationUtils(
+          lateGridRef,
+          outerGridElementRef,
+          gridItemsRenderedRef,
+          rerenderGridBodyRef
+        );
+        utils.setRowHeight(5, 'a', 37, 5);
+
+        utils.flushPendingReset();
+        expect(rerenderGridBodyRef.current).not.toHaveBeenCalled();
+
+        const resetAfterRowIndex = jest.fn();
+        lateGridRef.current = { resetAfterRowIndex } as any;
+        utils.flushPendingReset();
+
+        expect(resetAfterRowIndex).toHaveBeenCalledWith(5);
+        expect(rerenderGridBodyRef.current).toHaveBeenCalledTimes(1);
+      });
     });
   });
 

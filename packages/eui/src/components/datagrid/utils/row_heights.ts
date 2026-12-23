@@ -265,9 +265,11 @@ export class RowHeightVirtualizationUtils extends RowHeightUtils {
   }
 
   // Cells measure in componentDidMount, so a reset requested during a commit
-  // can run in that same commit (before paint) instead of after the timeout
+  // can run in that same commit (before paint) instead of after the timeout.
+  // On the grid's mount commit, `onItemsRendered` runs before the grid ref is
+  // attached: keep the reset pending for the body's layout effect
   flushPendingReset() {
-    if (this.timerId == null) return;
+    if (this.timerId == null || this.gridRef.current == null) return;
     clearTimeout(this.timerId);
     this.resetGrid();
   }

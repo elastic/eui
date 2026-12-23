@@ -252,7 +252,7 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
        * Widths
        */
       const virtualizeContainerWidth = useVirtualizeContainerWidth(
-        outerGridRef.current,
+        outerGridRef,
         gridWidth
       );
 
