@@ -7,6 +7,7 @@
  */
 
 import {
+  useEffect,
   useLayoutEffect,
   useState,
   useContext,
@@ -43,7 +44,9 @@ export const useFinalGridDimensions = ({
   const [fullScreenHeight, setFullScreenHeight] = useState(0);
 
   // Set the wrapper height on load, whenever the grid wrapper resizes, and whenever rowCount changes
-  useLayoutEffect(() => {
+  // Passive like useVirtualizeContainerWidth: the height follows the scroll bars,
+  // which can flip each other and loop synchronously in a layout effect
+  useEffect(() => {
     if (!wrapperRef.current) return;
     const wrapperHeight = wrapperRef.current.getBoundingClientRect().height;
 
@@ -189,8 +192,10 @@ export const useVirtualizeContainerWidth = (
 
   // No dependencies on purpose: the scroll bar can toggle on any commit.
   // React bails out of the update when the width is unchanged.
-  // Reads the ref here because the container mounts after the first render
-  useLayoutEffect(() => {
+  // Reads the ref here because the container mounts after the first render.
+  // Passive on purpose: a horizontal scroll bar can flip the vertical one, and
+  // in a layout effect that loop re-renders synchronously until React throws
+  useEffect(() => {
     const clientWidth = virtualizeContainerRef.current?.clientWidth;
     if (clientWidth) {
       setVirtualizeContainerWidth(clientWidth);
