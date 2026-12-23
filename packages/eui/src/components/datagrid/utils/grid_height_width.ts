@@ -204,5 +204,5 @@ export const useVirtualizeContainerWidth = (
 
   // Derived from gridWidth rather than the container's clientWidth, so a grid
   // width change applies in the same render instead of after the effect
-  return gridWidth - scrollBarWidth;
+  return Math.max(0, gridWidth - scrollBarWidth);
 };
