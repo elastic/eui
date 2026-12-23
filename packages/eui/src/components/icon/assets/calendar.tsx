@@ -28,10 +28,10 @@ const EuiIconCalendar = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M4 12H3v-1h1zm3 0H6v-1h1zm3 0H9v-1h1zm3 0h-1v-1h1zm-9-2H3V9h1zm3 0H6V9h1zm3 0H9V9h1zm3 0h-1V9h1zM4 8H3V7h1zm3 0H6V7h1zm3 0H9V7h1zm3 0h-1V7h1z" />
+    <path d="M4 12H3v-1h1v1Zm3 0H6v-1h1v1Zm3 0H9v-1h1v1Zm3 0h-1v-1h1v1Zm-9-2H3V9h1v1Zm3 0H6V9h1v1Zm3 0H9V9h1v1Zm3 0h-1V9h1v1ZM4 8H3V7h1v1Zm3 0H6V7h1v1Zm3 0H9V7h1v1Zm3 0h-1V7h1v1Z" />
     <path
       fillRule="evenodd"
-      d="M5 2h6V1h1v1h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2V1h1zM2 13h12V6H2zm0-8h12V3h-2v1h-1V3H5v1H4V3H2z"
+      d="M5 2h6V1h1v1h2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h2V1h1v1ZM2 13h12V6H2v7Zm0-8h12V3h-2v1h-1V3H5v1H4V3H2v2Z"
       clipRule="evenodd"
     />
   </svg>

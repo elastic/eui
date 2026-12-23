@@ -28,10 +28,10 @@ const EuiIconBriefcase = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
+    <path d="M8 10a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
     <path
       fillRule="evenodd"
-      d="M10 1a1 1 0 0 1 1 1v2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2a1 1 0 0 1 1-1zM2 14h12V9H2zm0-6h12V5H2zm4-4h4V2H6z"
+      d="M10 1a1 1 0 0 1 1 1v2h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h3V2a1 1 0 0 1 1-1h4ZM2 14h12V9H2v5Zm0-6h12V5H2v3Zm4-4h4V2H6v2Z"
       clipRule="evenodd"
     />
   </svg>

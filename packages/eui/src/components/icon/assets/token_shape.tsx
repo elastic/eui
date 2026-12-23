@@ -30,7 +30,7 @@ const EuiIconTokenShape = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M13 10v3h-3v-1H6v1H3v-3h1V6H3V3h3v1h4V3h3v3h-1v4zm-8 1H4v1h1zm7 0h-1v1h1zM5 4H4v1h1zm7 0h-1v1h1zm-1 2h-1V5H6v1H5v4h1v1h4v-1h1z"
+      d="M13 10v3h-3v-1H6v1H3v-3h1V6H3V3h3v1h4V3h3v3h-1v4h1Zm-8 1H4v1h1v-1Zm7 0h-1v1h1v-1ZM5 4H4v1h1V4Zm7 0h-1v1h1V4Zm-1 2h-1V5H6v1H5v4h1v1h4v-1h1V6Z"
     />
   </svg>
 );

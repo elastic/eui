@@ -28,7 +28,7 @@ const EuiIconAnomalySwimLane = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M1 5V1h4v4zm3-1V2H2v2zm7 1V1h4v4zm1-1h2V2h-2zM1 10V6h4v4zm3-1V7H2v2zm2 6v-4h4v4zm1-1h2v-2H7zm4 1v-4h4v4zm1-1h2v-2h-2zm-1-8h4v4h-4zM6 6h4v4H6zm-5 5h4v4H1zM6 1h4v4H6z" />
+    <path d="M1 5V1h4v4H1Zm3-1V2H2v2h2Zm7 1V1h4v4h-4Zm1-1h2V2h-2v2ZM1 10V6h4v4H1Zm3-1V7H2v2h2Zm2 6v-4h4v4H6Zm1-1h2v-2H7v2Zm4 1v-4h4v4h-4Zm1-1h2v-2h-2v2Zm-1-8h4v4h-4V6ZM6 6h4v4H6V6Zm-5 5h4v4H1v-4ZM6 1h4v4H6V1Z" />
   </svg>
 );
 export const icon = EuiIconAnomalySwimLane;

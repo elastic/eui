@@ -28,13 +28,13 @@ const EuiIconChartTagCloud = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M7 14H5v-1h2zm4 0H8v-1h3zm-3-2H3v-1h5zm5 0H9v-1h4z" />
+    <path d="M7 14H5v-1h2v1Zm4 0H8v-1h3v1Zm-3-2H3v-1h5v1Zm5 0H9v-1h4v1Z" />
     <path
       fillRule="evenodd"
-      d="M14 6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-.995-.897L1 9V7a1 1 0 0 1 1-1zM2 9h12V7H2z"
+      d="M14 6a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H2a1 1 0 0 1-.995-.897L1 9V7a1 1 0 0 1 1-1h12ZM2 9h12V7H2v2Z"
       clipRule="evenodd"
     />
-    <path d="M6 5H3V4h3zm7 0H7V4h6zm-3-2H6V2h4z" />
+    <path d="M6 5H3V4h3v1Zm7 0H7V4h6v1Zm-3-2H6V2h4v1Z" />
   </svg>
 );
 export const icon = EuiIconChartTagCloud;

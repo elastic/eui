@@ -28,8 +28,8 @@ const EuiIconChartLine = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M1 1v13a1 1 0 0 0 1 1h13v-1H2V1z" />
-    <path d="m9.5 9.207 4.854-4.853-.707-.708L9.5 7.793l-2-2-4.854 4.853.708.708L7.5 7.207z" />
+    <path d="M1 1v13a1 1 0 0 0 1 1h13v-1H2V1H1Z" />
+    <path d="m9.5 9.207 4.854-4.853-.707-.708L9.5 7.793l-2-2-4.854 4.853.708.708L7.5 7.207l2 2Z" />
   </svg>
 );
 export const icon = EuiIconChartLine;

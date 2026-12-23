@@ -28,9 +28,9 @@ const EuiIconProductDashboard = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m8.528 10.265.972-.972 1.5 1.5 1.646-1.647.707.708L11 12.207l-1.5-1.5-1.028 1.028-3-3.5-2.118 2.119-.708-.708 2.882-2.881z" />
-    <path d="M9 8H8V6h1zm2 0h-1V5h1zm2 0h-1V4h1zM7 5H3V4h4z" />
-    <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 13h12V3H2z" />
+    <path d="m8.528 10.265.972-.972 1.5 1.5 1.646-1.647.707.708L11 12.207l-1.5-1.5-1.028 1.028-3-3.5-2.118 2.119-.708-.708 2.882-2.881 3 3.5Z" />
+    <path d="M9 8H8V6h1v2Zm2 0h-1V5h1v3Zm2 0h-1V4h1v4ZM7 5H3V4h4v1Z" />
+    <path d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h12ZM2 13h12V3H2v10Z" />
   </svg>
 );
 export const icon = EuiIconProductDashboard;

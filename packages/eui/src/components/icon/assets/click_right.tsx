@@ -30,7 +30,7 @@ const EuiIconClickRight = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M8 1a5 5 0 0 1 5 5v4a5 5 0 0 1-10 0V6a5 5 0 0 1 5-5m0 1a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V8H8zm1 5h3V6a4 4 0 0 0-3-3.874z"
+      d="M8 1a5 5 0 0 1 5 5v4a5 5 0 0 1-10 0V6a5 5 0 0 1 5-5Zm0 1a4 4 0 0 0-4 4v4a4 4 0 0 0 8 0V8H8V2Zm1 5h3V6a4.002 4.002 0 0 0-3-3.874V7Z"
       clipRule="evenodd"
     />
   </svg>

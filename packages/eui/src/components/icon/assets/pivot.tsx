@@ -28,7 +28,7 @@ const EuiIconPivot = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M13 9h-1V4.707l-8.646 8.646-.708-.707L11.293 4H7V3h6z" />
+    <path d="M13 9h-1V4.707l-8.646 8.646-.708-.707L11.293 4H7V3h6v6Z" />
   </svg>
 );
 export const icon = EuiIconPivot;

@@ -30,12 +30,12 @@ const EuiIconThermometer = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M8 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4m0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2"
+      d="M8 9a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm0 1a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
       clipRule="evenodd"
     />
     <path
       fillRule="evenodd"
-      d="M8 1a2 2 0 0 1 2 2v4.537a4 4 0 1 1-4 0V3a2 2 0 0 1 2-2m0 1a1 1 0 0 0-1 1v5.174A2.999 2.999 0 0 0 8 14a3 3 0 0 0 1-5.826V8H8V7h1V6H8V5h1V4H8V3h1a1 1 0 0 0-1-1"
+      d="M8 1a2 2 0 0 1 2 2v4.537a4 4 0 1 1-4 0V3a2 2 0 0 1 2-2Zm0 1a1 1 0 0 0-1 1v5.174A2.999 2.999 0 0 0 8 14a3 3 0 0 0 1-5.826V8H8V7h1V6H8V5h1V4H8V3h1a1 1 0 0 0-1-1Z"
       clipRule="evenodd"
     />
   </svg>

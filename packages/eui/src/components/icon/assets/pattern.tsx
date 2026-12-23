@@ -28,10 +28,10 @@ const EuiIconPattern = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M5 13H3v-1h2zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1m6.5 1H8v-1h5zm-5-3H3V9h5zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1m3.5 1h-2V9h2zM5 7H3V6h2zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1M13 7H8V6h5zM8 4H3V3h5zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1M13 4h-2V3h2z" />
+    <path d="M5 13H3v-1h2v1Zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1Zm6.5 1H8v-1h5v1Zm-5-3H3V9h5v1Zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1Zm3.5 1h-2V9h2v1ZM5 7H3V6h2v1Zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1ZM13 7H8V6h5v1ZM8 4H3V3h5v1Zm1.5-1a.5.5 0 1 1 0 1 .5.5 0 0 1 0-1ZM13 4h-2V3h2v1Z" />
     <path
       fillRule="evenodd"
-      d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 14h12V2H2z"
+      d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12ZM2 14h12V2H2v12Z"
       clipRule="evenodd"
     />
   </svg>

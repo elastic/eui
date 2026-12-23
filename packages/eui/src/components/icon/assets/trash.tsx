@@ -28,10 +28,10 @@ const EuiIconTrash = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M7 6H6v6h1zm2.997 0h-1v6h1z" />
+    <path d="M7 6H6v6h1V6Zm2.997 0h-1v6h1V6Z" />
     <path
       fillRule="evenodd"
-      d="M5 2v1H2v1h1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4h1V3h-3V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1m5 0H6v1h4zM4 14V4h8v10z"
+      d="M5 2v1H2v1h1v10a1 1 0 0 0 1 1h8a1 1 0 0 0 1-1V4h1V3h-3V2a1 1 0 0 0-1-1H6a1 1 0 0 0-1 1Zm5 0H6v1h4V2ZM4 14V4h8v10H4Z"
       clipRule="evenodd"
     />
   </svg>

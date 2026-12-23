@@ -28,10 +28,10 @@ const EuiIconChartBarHorizontalStack = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1z" />
+    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1v13Z" />
     <path
       fillRule="evenodd"
-      d="M8 10a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1zm-4 2h1v-1H4zm2 0h2v-1H6zm4-6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1zM4 8h3V7H4zm4 0h2V7H8zm4-6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM4 3v1h5V3zm6 0v1h2V3z"
+      d="M8 10a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-1a1 1 0 0 1 1-1h4Zm-4 2h1v-1H4v1Zm2 0h2v-1H6v1Zm4-6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6ZM4 8h3V7H4v1Zm4 0h2V7H8v1Zm4-6a1 1 0 0 1 1 1v1a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h8ZM4 3v1h5V3H4Zm6 0v1h2V3h-2Z"
       clipRule="evenodd"
     />
   </svg>

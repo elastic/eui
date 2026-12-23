@@ -28,7 +28,7 @@ const EuiIconAxisYLeft = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M3 2H2v12h1v1H0v-1h1V2H0V1h3zm3 13H4v-1h2zm3 0H7v-1h2zm3 0h-2v-1h2zm3 0h-2v-1h2zM7 5h-.433L8 6.719 9.433 5H9V4h2.5v1h-.766L8.5 7.68V10h1v1h-3v-1h1V7.68L5.266 5H4.5V4H7z" />
+    <path d="M3 2H2v12h1v1H0v-1h1V2H0V1h3v1Zm3 13H4v-1h2v1Zm3 0H7v-1h2v1Zm3 0h-2v-1h2v1Zm3 0h-2v-1h2v1ZM7 5h-.433L8 6.719 9.433 5H9V4h2.5v1h-.766L8.5 7.68V10h1v1h-3v-1h1V7.68L5.266 5H4.5V4H7v1Z" />
   </svg>
 );
 export const icon = EuiIconAxisYLeft;

@@ -28,10 +28,10 @@ const EuiIconCommandLine = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m6.707 9-2.853 2.854-.708-.707L5.293 9 3.146 6.854l.708-.708zM13 11H8v-1h5z" />
+    <path d="m6.707 9-2.853 2.854-.708-.707L5.293 9 3.146 6.854l.708-.708L6.707 9ZM13 11H8v-1h5v1Z" />
     <path
       fillRule="evenodd"
-      d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM2 13h12V5H2zm0-9h12V3H2z"
+      d="M14 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h12ZM2 13h12V5H2v8Zm0-9h12V3H2v1Z"
       clipRule="evenodd"
     />
   </svg>

@@ -30,12 +30,12 @@ const EuiIconTag = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M11 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4m1 2a1 1 0 1 0-2 0 1 1 0 0 0 2 0"
+      d="M11 3a2 2 0 1 1 0 4 2 2 0 0 1 0-4Zm1 2a1 1 0 1 0-2 0 1 1 0 0 0 2 0Z"
       clipRule="evenodd"
     />
     <path
       fillRule="evenodd"
-      d="M12 1a1 1 0 0 1 .707.293l2 2A1 1 0 0 1 15 4v3a1 1 0 0 1-.293.707l-7 7a1 1 0 0 1-1.414 0l-5-5a1 1 0 0 1 0-1.414l7-7A1 1 0 0 1 9 1zm2 3v3l-7 7-5-5 7-7h3z"
+      d="M12 1a1 1 0 0 1 .707.293l2 2A1 1 0 0 1 15 4v3a1 1 0 0 1-.293.707l-7 7a1 1 0 0 1-1.414 0l-5-5a1 1 0 0 1 0-1.414l7-7A1 1 0 0 1 9 1h3Zm2 3v3l-7 7-5-5 7-7h3l2 2Z"
       clipRule="evenodd"
     />
   </svg>

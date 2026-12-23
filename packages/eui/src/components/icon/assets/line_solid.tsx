@@ -28,7 +28,7 @@ const EuiIconLineSolid = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m15.354 1.354-14 14-.708-.707 14-14z" />
+    <path d="m15.354 1.354-14 14-.708-.707 14-14 .707.707Z" />
   </svg>
 );
 export const icon = EuiIconLineSolid;

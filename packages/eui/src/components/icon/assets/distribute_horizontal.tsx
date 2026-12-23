@@ -28,7 +28,7 @@ const EuiIconDistributeHorizontal = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 1v14H1V1zm13 0v14h-1V1zM6 4v8h4V4zm5 8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1z" />
+    <path d="M2 1v14H1V1h1Zm13 0v14h-1V1h1ZM6 4v8h4V4H6Zm5 8a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v8Z" />
   </svg>
 );
 export const icon = EuiIconDistributeHorizontal;

@@ -28,9 +28,9 @@ const EuiIconMlDataVisualizer = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 20v10h10v2H0V20zm30 0v12H20v-2h10V20zM12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16m0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12m0-6v2H2v10H0V0zm20 0v12h-2V2H20V0z" />
+    <path d="M2 20v10h10v2H0V20h2zm30 0v12H20v-2h10V20h2zM12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2a6 6 0 1 0 0 12 6 6 0 0 0 0-12zm0-6v2H2v10H0V0h12zm20 0v12h-2V2H20V0h12z" />
     <path
-      d="M21.997 12.251q-.027 1.035-.253 2.006a6 6 0 1 1-7.487 7.487q-.97.226-2.006.253a8 8 0 1 0 9.746-9.746"
+      d="M21.997 12.251c-.017.689-.104 1.36-.253 2.006a6 6 0 1 1-7.487 7.487c-.646.15-1.317.236-2.006.253a8 8 0 1 0 9.746-9.746z"
       className="euiIcon__fillSecondary"
     />
   </svg>

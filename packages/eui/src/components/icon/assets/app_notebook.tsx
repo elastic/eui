@@ -28,7 +28,7 @@ const EuiIconAppNotebook = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M25 2h-5V0h-2v2h-3V0h-2v2h-3V0H8v2H3v26h22zm-2 24H5V4h3v2h2V4h3v2h2V4h3v2h2V4h3z" />
+    <path d="M25 2h-5V0h-2v2h-3V0h-2v2h-3V0H8v2H3v26h22V2Zm-2 24H5V4h3v2h2V4h3v2h2V4h3v2h2V4h3v22Z" />
     <path d="M27 7v23H8v2h21V7z" />
     <path d="M8 12h12v2H8zM8 17h12v2H8z" className="euiIcon__fillSecondary" />
   </svg>

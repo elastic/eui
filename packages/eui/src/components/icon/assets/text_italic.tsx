@@ -28,7 +28,7 @@ const EuiIconTextItalic = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M11.5 3v1H9.401l-1.778 8H9.5v1h-5v-1h2.099l1.778-8H6.5V3z" />
+    <path d="M11.5 3v1H9.401l-1.778 8H9.5v1h-5v-1h2.099l1.778-8H6.5V3h5Z" />
   </svg>
 );
 export const icon = EuiIconTextItalic;

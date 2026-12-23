@@ -28,7 +28,7 @@ const EuiIconFilterIgnore = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m15.354 1.354-14 14-.708-.707 14-14zM9 13H7v-1h2zm2-4v1H8.121l1-1zm2-3v1h-1.879l1-1zM6.879 7H3V6h4.879zM15 4h-.879L15 3.121zM9.879 4H1V3h9.879z" />
+    <path d="m15.354 1.354-14 14-.708-.707 14-14 .707.707ZM9 13H7v-1h2v1Zm2-4v1H8.121l1-1H11Zm2-3v1h-1.879l1-1H13ZM6.879 7H3V6h4.879l-1 1ZM15 4h-.879L15 3.121V4ZM9.879 4H1V3h9.879l-1 1Z" />
   </svg>
 );
 export const icon = EuiIconFilterIgnore;

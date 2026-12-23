@@ -28,7 +28,7 @@ const EuiIconMenuRight = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 11v1h8v-1zm9.146-5.146L12.793 7.5H2v1h10.793l-1.646 1.646.707.707L14.707 8l-2.854-2.854zM2 4v1h8V4z" />
+    <path d="M2 11v1h8v-1H2Zm9.146-5.146L12.793 7.5H2v1h10.793l-1.646 1.646.707.707L14.707 8l-2.854-2.854-.707.708ZM2 4v1h8V4H2Z" />
   </svg>
 );
 export const icon = EuiIconMenuRight;

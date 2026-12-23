@@ -30,12 +30,12 @@ const EuiIconChartMetric = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M8 4a2 2 0 0 1 1.398 3.428 2.5 2.5 0 1 1-2.798 0A2 2 0 0 1 8 4m0 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3m0-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2"
+      d="M8 4a2 2 0 0 1 1.398 3.428 2.5 2.5 0 1 1-2.798 0A2 2 0 0 1 8 4Zm0 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3Zm0-3a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z"
       clipRule="evenodd"
     />
     <path
       fillRule="evenodd"
-      d="M13 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zM3 13h10V3H3z"
+      d="M13 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h10ZM3 13h10V3H3v10Z"
       clipRule="evenodd"
     />
   </svg>

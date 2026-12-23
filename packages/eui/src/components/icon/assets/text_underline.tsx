@@ -28,7 +28,7 @@ const EuiIconTextUnderline = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M14 15H2v-1h12zM6 4H5v5a3 3 0 1 0 6 0V4h-1V3h3v1h-1v5a4 4 0 0 1-8 0V4H3V3h3z" />
+    <path d="M14 15H2v-1h12v1ZM6 4H5v5a3 3 0 1 0 6 0V4h-1V3h3v1h-1v5a4 4 0 0 1-8 0V4H3V3h3v1Z" />
   </svg>
 );
 export const icon = EuiIconTextUnderline;

@@ -29,7 +29,7 @@ const EuiIconInfoFill = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1M6.5 7v1h1v3H6v1h4v-1H8.5V7zM8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2" />
+    <path d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1ZM6.5 7v1h1v3H6v1h4v-1H8.5V7h-2ZM8 4a1 1 0 1 0 0 2 1 1 0 0 0 0-2Z" />
   </svg>
 );
 export const icon = EuiIconInfoFill;

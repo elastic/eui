@@ -28,7 +28,7 @@ const EuiIconAxisYRight = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M3 15H1v-1h2zm3 0H4v-1h2zm3 0H7v-1h2zm3 0h-2v-1h2zm4-13h-1v12h1v1h-3v-1h1V2h-1V1h3zM7 4v1h-.433L8 6.719 9.433 5H9V4h2.5v1h-.766L8.5 7.68V10h1v1h-3v-1h1V7.68L5.266 5H4.5V4z" />
+    <path d="M3 15H1v-1h2v1Zm3 0H4v-1h2v1Zm3 0H7v-1h2v1Zm3 0h-2v-1h2v1Zm4-13h-1v12h1v1h-3v-1h1V2h-1V1h3v1ZM7 4v1h-.433L8 6.719 9.433 5H9V4h2.5v1h-.766L8.5 7.68V10h1v1h-3v-1h1V7.68L5.266 5H4.5V4H7Z" />
   </svg>
 );
 export const icon = EuiIconAxisYRight;

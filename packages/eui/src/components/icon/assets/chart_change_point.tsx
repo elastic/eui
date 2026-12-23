@@ -28,8 +28,8 @@ const EuiIconChartChangePoint = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1z" />
-    <path d="M14 7H9v6H3v-1h5V6h6zm-2.646-5.646L8.5 4.207 5.646 1.354l.708-.708L8.5 2.793 10.646.646z" />
+    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1v13Z" />
+    <path d="M14 7H9v6H3v-1h5V6h6v1Zm-2.646-5.646L8.5 4.207 5.646 1.354l.708-.708L8.5 2.793 10.646.646l.707.708Z" />
   </svg>
 );
 export const icon = EuiIconChartChangePoint;

@@ -30,7 +30,7 @@ const EuiIconChevronSingleLeft = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="m5.707 8 5.647-5.646-.707-.708L4.292 8l6.353 6.354.708-.707z"
+      d="m5.707 8 5.647-5.646-.707-.708L4.292 8l6.353 6.354.708-.707L5.707 8Z"
       clipRule="evenodd"
     />
   </svg>

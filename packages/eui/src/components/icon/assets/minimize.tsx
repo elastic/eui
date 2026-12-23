@@ -28,7 +28,7 @@ const EuiIconMinimize = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M15.354 1.354 10.707 6H14v1H9V2h1v3.293L14.646.646zM5.293 10H2V9h5v5H6v-3.293l-4.646 4.647-.708-.707z" />
+    <path d="M15.354 1.354 10.707 6H14v1H9V2h1v3.293L14.646.646l.708.708ZM5.293 10H2V9h5v5H6v-3.293l-4.646 4.647-.708-.707L5.293 10Z" />
   </svg>
 );
 export const icon = EuiIconMinimize;

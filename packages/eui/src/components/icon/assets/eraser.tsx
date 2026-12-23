@@ -30,10 +30,10 @@ const EuiIconEraser = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M9.37 2.225a1 1 0 0 1 1.337.068l4 4a1 1 0 0 1 0 1.414L9.414 13H12v1H3.586l-2.293-2.293a1 1 0 0 1 0-1.414l8-8zM2 11l2 2h4l1.647-1.646-4-4zm7.707-1H11l1-1H8.707zm-2-2H13l1-1H6.707zM7 6h6l-1-1H8zm2-2h2l-1-1z"
+      d="M9.37 2.225a1 1 0 0 1 1.337.068l4 4a1 1 0 0 1 0 1.414L9.414 13H12v1H3.586l-2.293-2.293a1 1 0 0 1 0-1.414l8-8 .076-.068ZM2 11l2 2h4l1.647-1.646-4-4L2 11Zm7.707-1H11l1-1H8.707l1 1Zm-2-2H13l1-1H6.707l1 1ZM7 6h6l-1-1H8L7 6Zm2-2h2l-1-1-1 1Z"
       clipRule="evenodd"
     />
-    <path d="M15 14h-2v-1h2z" />
+    <path d="M15 14h-2v-1h2v1Z" />
   </svg>
 );
 export const icon = EuiIconEraser;
