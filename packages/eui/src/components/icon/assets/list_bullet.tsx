@@ -28,7 +28,7 @@ const EuiIconListBullet = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M4 13H1v-1h3v1Zm11 0H6v-1h9v1ZM4 8.5H1v-1h3v1Zm11 0H6v-1h9v1ZM4 4H1V3h3v1Zm11 0H6V3h9v1Z" />
+    <path d="M4 13H1v-1h3zm11 0H6v-1h9zM4 8.5H1v-1h3zm11 0H6v-1h9zM4 4H1V3h3zm11 0H6V3h9z" />
   </svg>
 );
 export const icon = EuiIconListBullet;

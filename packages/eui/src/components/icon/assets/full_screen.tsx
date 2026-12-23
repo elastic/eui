@@ -28,13 +28,13 @@ const EuiIconFullScreen = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 13h2v1H1v-3h1v2Zm13 1h-3v-1h2v-2h1v3Z" />
+    <path d="M2 13h2v1H1v-3h1zm13 1h-3v-1h2v-2h1z" />
     <path
       fillRule="evenodd"
-      d="M12.102 4.005A1 1 0 0 1 13 5v6a1 1 0 0 1-.898.995L12 12H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h8l.102.005ZM4 11h8V5H4v6Z"
+      d="M12.102 4.005A1 1 0 0 1 13 5v6a1 1 0 0 1-.898.995L12 12H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1h8zM4 11h8V5H4z"
       clipRule="evenodd"
     />
-    <path d="M4 3H2v2H1V2h3v1Zm11 2h-1V3h-2V2h3v3Z" />
+    <path d="M4 3H2v2H1V2h3zm11 2h-1V3h-2V2h3z" />
   </svg>
 );
 export const icon = EuiIconFullScreen;

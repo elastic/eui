@@ -28,18 +28,18 @@ const EuiIconTableTime = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M12 11h2v1h-3V9h1v2Z" />
+    <path d="M12 11h2v1h-3V9h1z" />
     <path
       fillRule="evenodd"
-      d="M11.5 7a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9Zm0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"
+      d="M11.5 7a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9m0 1a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7"
       clipRule="evenodd"
     />
     <path
       fillRule="evenodd"
-      d="M14 1a1 1 0 0 1 1 1v5.257a5.507 5.507 0 0 0-1-.656V5H2v9h4.602c.182.358.402.693.656 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12ZM2 4h12V2H2v2Z"
+      d="M14 1a1 1 0 0 1 1 1v5.257a5.5 5.5 0 0 0-1-.656V5H2v9h4.602q.274.538.656 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 4h12V2H2z"
       clipRule="evenodd"
     />
-    <path d="M5 13H3v-1h2v1Zm0-3H3V9h2v1Zm0-3H3V6h2v1Zm3 0H6V6h2v1Z" />
+    <path d="M5 13H3v-1h2zm0-3H3V9h2zm0-3H3V6h2zm3 0H6V6h2z" />
   </svg>
 );
 export const icon = EuiIconTableTime;

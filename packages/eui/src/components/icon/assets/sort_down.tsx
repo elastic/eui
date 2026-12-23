@@ -28,7 +28,7 @@ const EuiIconSortDown = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8.5 2v10.793l3.146-3.147.707.707L8 14.707l-4.354-4.354.708-.707L7.5 12.793V2h1Z" />
+    <path d="M8.5 2v10.793l3.146-3.147.707.707L8 14.707l-4.354-4.354.708-.707L7.5 12.793V2z" />
   </svg>
 );
 export const icon = EuiIconSortDown;

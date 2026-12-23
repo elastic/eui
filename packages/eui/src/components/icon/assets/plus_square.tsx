@@ -28,10 +28,10 @@ const EuiIconPlusSquare = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8.5 7.5H12v1H8.5V12h-1V8.5H4v-1h3.5V4h1v3.5Z" />
+    <path d="M8.5 7.5H12v1H8.5V12h-1V8.5H4v-1h3.5V4h1z" />
     <path
       fillRule="evenodd"
-      d="M13 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-.995-.898L2 13V3a1 1 0 0 1 1-1h10ZM3 13h10V3H3v10Z"
+      d="M13 2a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H3a1 1 0 0 1-.995-.898L2 13V3a1 1 0 0 1 1-1zM3 13h10V3H3z"
       clipRule="evenodd"
     />
   </svg>

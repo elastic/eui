@@ -28,10 +28,10 @@ const EuiIconTransitionTopIn = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8.5 7v3.793l1.646-1.647.707.708L8 12.707 5.146 9.854l.708-.708L7.5 10.793V7h1Z" />
+    <path d="M8.5 7v3.793l1.646-1.647.707.708L8 12.707 5.146 9.854l.708-.708L7.5 10.793V7z" />
     <path
       fillRule="evenodd"
-      d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1h12ZM2 14h12V6H2v8Zm0-9.793V5h.793l3-3H4.207L2 4.207ZM4.207 5h1.586l3-3H7.207l-3 3Zm3 0h1.586l3-3h-1.586l-3 3Zm3 0h1.586L14 2.793V2h-.793l-3 3Zm3 0H14v-.793L13.207 5ZM2 2.793 2.793 2H2v.793Z"
+      d="M14 1a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2a1 1 0 0 1 1-1zM2 14h12V6H2zm0-9.793V5h.793l3-3H4.207zM4.207 5h1.586l3-3H7.207zm3 0h1.586l3-3h-1.586zm3 0h1.586L14 2.793V2h-.793zm3 0H14v-.793zM2 2.793 2.793 2H2z"
       clipRule="evenodd"
     />
   </svg>

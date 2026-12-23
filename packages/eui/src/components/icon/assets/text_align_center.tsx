@@ -28,7 +28,7 @@ const EuiIconTextAlignCenter = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M5 4V3h6v1H5ZM3 7V6h10v1H3Zm2 3V9h6v1H5Zm-2 3v-1h10v1H3Z" />
+    <path d="M5 4V3h6v1zM3 7V6h10v1zm2 3V9h6v1zm-2 3v-1h10v1z" />
   </svg>
 );
 export const icon = EuiIconTextAlignCenter;

@@ -28,7 +28,7 @@ const EuiIconTokenTokenCount = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8 4H3v3h5V4ZM13 9H8v3h5V9ZM10 4h3v3h-3V4ZM6 9H3v3h3V9Z" />
+    <path d="M8 4H3v3h5zM13 9H8v3h5zM10 4h3v3h-3zM6 9H3v3h3z" />
   </svg>
 );
 export const icon = EuiIconTokenTokenCount;

@@ -28,7 +28,7 @@ const EuiIconTokenBinary = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path fillRule="evenodd" d="M12 4H4v8h8V4ZM8.5 5.5h-3v5h3v-5Z" />
+    <path fillRule="evenodd" d="M12 4H4v8h8zM8.5 5.5h-3v5h3z" />
   </svg>
 );
 export const icon = EuiIconTokenBinary;

@@ -28,10 +28,10 @@ const EuiIconTable = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M5 6H3v1h2V6Zm1 0h2v1H6V6ZM5 9H3v1h2V9Zm1 0h2v1H6V9Zm-1 3H3v1h2v-1Zm1 0h2v1H6v-1Zm7-6H9v1h4V6ZM9 9h4v1H9V9Zm4 3H9v1h4v-1Z" />
+    <path d="M5 6H3v1h2zm1 0h2v1H6zM5 9H3v1h2zm1 0h2v1H6zm-1 3H3v1h2zm1 0h2v1H6zm7-6H9v1h4zM9 9h4v1H9zm4 3H9v1h4z" />
     <path
       fillRule="evenodd"
-      d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1H2Zm0 3V2h12v2H2Zm0 1h12v9H2V5Z"
+      d="M2 1a1 1 0 0 0-1 1v12a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V2a1 1 0 0 0-1-1zm0 3V2h12v2zm0 1h12v9H2z"
       clipRule="evenodd"
     />
   </svg>

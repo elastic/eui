@@ -32,13 +32,10 @@ const EuiIconWarningStatic = ({
     <path
       fill="#FACB3D"
       fillRule="evenodd"
-      d="M8 1a1 1 0 0 1 .863.496l7 12A1 1 0 0 1 15 15H1a1 1 0 0 1-.864-1.504l7-12A1 1 0 0 1 8 1Z"
+      d="M8 1a1 1 0 0 1 .863.496l7 12A1 1 0 0 1 15 15H1a1 1 0 0 1-.864-1.504l7-12A1 1 0 0 1 8 1"
       clipRule="evenodd"
     />
-    <path
-      fill="#825803"
-      d="M7 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0ZM7.5 10V5h1v5h-1Z"
-    />
+    <path fill="#825803" d="M7 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.5 10V5h1v5z" />
   </svg>
 );
 export const icon = EuiIconWarningStatic;

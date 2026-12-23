@@ -28,7 +28,7 @@ const EuiIconLineDot = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 13a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Zm3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2Z" />
+    <path d="M2 13a1 1 0 1 1 0 2 1 1 0 0 1 0-2m3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2m3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2m3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2m3-3a1 1 0 1 1 0 2 1 1 0 0 1 0-2" />
   </svg>
 );
 export const icon = EuiIconLineDot;

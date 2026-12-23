@@ -28,7 +28,7 @@ const EuiIconWordWrapDisabled = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M14 3.5 12 2v1H2v1h10v1l2-1.5zM12 9V8H2V7h10V6l2 1.5L12 9zm0 3v1l2-1.5-2-1.5v1H2v1h10z" />
+    <path d="M14 3.5 12 2v1H2v1h10v1zM12 9V8H2V7h10V6l2 1.5zm0 3v1l2-1.5-2-1.5v1H2v1z" />
   </svg>
 );
 export const icon = EuiIconWordWrapDisabled;

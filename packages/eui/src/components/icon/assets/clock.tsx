@@ -28,10 +28,10 @@ const EuiIconClock = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8.5 7.5V4h-1v4.5H12v-1H8.5Z" />
+    <path d="M8.5 7.5V4h-1v4.5H12v-1z" />
     <path
       fillRule="evenodd"
-      d="M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0Zm-1 0A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z"
+      d="M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-1 0A6 6 0 1 1 2 8a6 6 0 0 1 12 0"
       clipRule="evenodd"
     />
   </svg>

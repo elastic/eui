@@ -28,8 +28,8 @@ const EuiIconExternal = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M11 2h2.293L6.646 8.646l.708.708L14 2.707V5h1V1h-4v1Z" />
-    <path d="M3 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7h-1v6H3V3h6V2H3Z" />
+    <path d="M11 2h2.293L6.646 8.646l.708.708L14 2.707V5h1V1h-4z" />
+    <path d="M3 2a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V7h-1v6H3V3h6V2z" />
   </svg>
 );
 export const icon = EuiIconExternal;

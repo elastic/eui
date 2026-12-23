@@ -28,10 +28,10 @@ const EuiIconStorage = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M5 5H3V4h2v1Zm0 2H3V6h2v1Zm-1 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2Zm5-7v3H8V4h1Zm4 3V4h-1v3h1Z" />
+    <path d="M5 5H3V4h2zm0 2H3V6h2zm-1 4a1 1 0 1 0 0-2 1 1 0 0 0 0 2m5-7v3H8V4zm4 3V4h-1v3z" />
     <path
       fillRule="evenodd"
-      d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1v1h-1v-1H4v1H3v-1H2a1 1 0 0 1-1-1V3Zm5 0H2v9h4V3Zm1 0v9h3V3H7Zm4 0v9h3V3h-3Z"
+      d="M1 3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-1v1h-1v-1H4v1H3v-1H2a1 1 0 0 1-1-1zm5 0H2v9h4zm1 0v9h3V3zm4 0v9h3V3z"
       clipRule="evenodd"
     />
   </svg>

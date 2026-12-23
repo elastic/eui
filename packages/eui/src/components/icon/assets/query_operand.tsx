@@ -28,7 +28,7 @@ const EuiIconQueryOperand = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M4.354 5.354 1.707 8l2.647 2.646-.708.707L.293 8l3.353-3.354.708.708ZM15.707 8l-3.354 3.354-.707-.707L14.293 8l-2.646-2.646.707-.708L15.707 8ZM11 10H5V9h6v1Zm0-3H5V6h6v1Z" />
+    <path d="M4.354 5.354 1.707 8l2.647 2.646-.708.707L.293 8l3.353-3.354zM15.707 8l-3.354 3.354-.707-.707L14.293 8l-2.646-2.646.707-.708zM11 10H5V9h6zm0-3H5V6h6z" />
   </svg>
 );
 export const icon = EuiIconQueryOperand;

@@ -28,7 +28,7 @@ const EuiIconTextBold = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M10 10a1 1 0 0 0-1-1H7v2h2a1 1 0 0 0 1-1ZM9 6a1 1 0 0 0-1-1H7v2h1a1 1 0 0 0 1-1Zm2 0c0 .535-.143 1.037-.389 1.472A3 3 0 0 1 9 13H4v-2h1V5H4V3h4a3 3 0 0 1 3 3Z" />
+    <path d="M10 10a1 1 0 0 0-1-1H7v2h2a1 1 0 0 0 1-1M9 6a1 1 0 0 0-1-1H7v2h1a1 1 0 0 0 1-1m2 0c0 .535-.143 1.037-.389 1.472A3 3 0 0 1 9 13H4v-2h1V5H4V3h4a3 3 0 0 1 3 3" />
   </svg>
 );
 export const icon = EuiIconTextBold;

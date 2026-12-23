@@ -28,7 +28,7 @@ const EuiIconAlignBottomLeft = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 14V1H1v13a1 1 0 0 0 1 1h13v-1H2Zm6-6v4H4V8h4Zm-5 4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v4Z" />
+    <path d="M2 14V1H1v13a1 1 0 0 0 1 1h13v-1zm6-6v4H4V8zm-5 4a1 1 0 0 0 1 1h4a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1z" />
   </svg>
 );
 export const icon = EuiIconAlignBottomLeft;

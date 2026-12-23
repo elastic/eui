@@ -28,7 +28,7 @@ const EuiIconLineBreak = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M9.854 10.854 8.707 12H12a1 1 0 1 0 0-2h-2V9h2a2 2 0 1 1 0 4H8.707l1.147 1.146-.708.707L6.793 12.5l2.353-2.354.708.707ZM5 12v1H2v-1h3Zm3-3v1H2V9h6Zm6-3v1H2V6h12Zm0-3v1H2V3h12Z" />
+    <path d="M9.854 10.854 8.707 12H12a1 1 0 1 0 0-2h-2V9h2a2 2 0 1 1 0 4H8.707l1.147 1.146-.708.707L6.793 12.5l2.353-2.354zM5 12v1H2v-1zm3-3v1H2V9zm6-3v1H2V6zm0-3v1H2V3z" />
   </svg>
 );
 export const icon = EuiIconLineBreak;

@@ -28,10 +28,10 @@ const EuiIconArchive = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M10.854 7.854 8 10.707 5.146 7.854l.708-.708L8 9.293l2.146-2.147.707.708Z" />
+    <path d="M10.854 7.854 8 10.707 5.146 7.854l.708-.708L8 9.293l2.146-2.147z" />
     <path
       fillRule="evenodd"
-      d="M14 2a1 1 0 0 1 1 1v2h-1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5H1V3a1 1 0 0 1 1-1h12ZM3 13h10V5H3v8ZM2 4h12V3H2v1Z"
+      d="M14 2a1 1 0 0 1 1 1v2h-1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V5H1V3a1 1 0 0 1 1-1zM3 13h10V5H3zM2 4h12V3H2z"
       clipRule="evenodd"
     />
   </svg>

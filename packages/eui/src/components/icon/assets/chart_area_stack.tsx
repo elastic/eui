@@ -28,10 +28,10 @@ const EuiIconChartAreaStack = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 14.354h13v1H2a1 1 0 0 1-1-1v-13h1v13Z" />
+    <path d="M2 14.354h13v1H2a1 1 0 0 1-1-1v-13h1z" />
     <path
       fillRule="evenodd"
-      d="M14 13.354H3V7.646l4.5-4.5 2 2 4.5-4.5v12.707ZM9.5 10.56l-2-2-3.5 3.5v.293h9V7.06l-3.5 3.5Zm0-4-2-2L4 8.06v2.585l3.5-3.5 2 2 3.5-3.5V3.061l-3.5 3.5Z"
+      d="M14 13.354H3V7.646l4.5-4.5 2 2 4.5-4.5zM9.5 10.56l-2-2-3.5 3.5v.293h9V7.06zm0-4-2-2L4 8.06v2.585l3.5-3.5 2 2 3.5-3.5V3.061l-3.5 3.5Z"
       clipRule="evenodd"
     />
   </svg>

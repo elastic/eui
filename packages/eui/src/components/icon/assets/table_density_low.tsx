@@ -28,10 +28,10 @@ const EuiIconTableDensityLow = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M3 7h2v1H3V7Zm5 0H6v1h2V7Zm1 0h4v1H9V7Zm-4 4H3v1h2v-1Zm1 0h2v1H6v-1Zm7 0H9v1h4v-1Z" />
+    <path d="M3 7h2v1H3zm5 0H6v1h2zm1 0h4v1H9zm-4 4H3v1h2zm1 0h2v1H6zm7 0H9v1h4z" />
     <path
       fillRule="evenodd"
-      d="M1 2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V2Zm1 0v2h12V2H2Zm12 3H2v9h12V5Z"
+      d="M1 2a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1zm1 0v2h12V2zm12 3H2v9h12z"
       clipRule="evenodd"
     />
   </svg>

@@ -28,25 +28,25 @@ const EuiIconChartHeatmap = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1v13Z" />
+    <path d="M2 14h13v1H2a1 1 0 0 1-1-1V1h1z" />
     <path
       fillRule="evenodd"
-      d="M5 10a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L5 13H4l-.103-.005a1 1 0 0 1-.892-.893L3 12v-1a1 1 0 0 1 1-1h1Zm-1 2h1v-1H4v1Zm9-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.898.995L13 13h-1l-.102-.005a1 1 0 0 1-.893-.893L11 12v-1a1 1 0 0 1 1-1h1Zm-1 2h1v-1h-1v1Z"
+      d="M5 10a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L5 13H4l-.103-.005a1 1 0 0 1-.892-.893L3 12v-1a1 1 0 0 1 1-1zm-1 2h1v-1H4zm9-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.898.995L13 13h-1l-.102-.005a1 1 0 0 1-.893-.893L11 12v-1a1 1 0 0 1 1-1zm-1 2h1v-1h-1z"
       clipRule="evenodd"
     />
-    <path d="M9 12H8v-1h1v1Z" />
+    <path d="M9 12H8v-1h1z" />
     <path
       fillRule="evenodd"
-      d="M5 6a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L5 9H4l-.103-.005a1 1 0 0 1-.892-.892L3 8V7a1 1 0 0 1 1-1h1ZM4 8h1V7H4v1Zm5-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L9 9H8l-.103-.005a1 1 0 0 1-.892-.892L7 8V7a1 1 0 0 1 1-1h1ZM8 8h1V7H8v1Z"
+      d="M5 6a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L5 9H4l-.103-.005a1 1 0 0 1-.892-.892L3 8V7a1 1 0 0 1 1-1zM4 8h1V7H4zm5-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L9 9H8l-.103-.005a1 1 0 0 1-.892-.892L7 8V7a1 1 0 0 1 1-1zM8 8h1V7H8z"
       clipRule="evenodd"
     />
-    <path d="M13 8h-1V7h1v1Z" />
+    <path d="M13 8h-1V7h1z" />
     <path
       fillRule="evenodd"
-      d="M9 2a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L9 5H8l-.103-.005a1 1 0 0 1-.892-.892L7 4V3a1 1 0 0 1 1-1h1ZM8 4h1V3H8v1Zm5-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.898.995L13 5h-1l-.102-.005a1 1 0 0 1-.893-.892L11 4V3a1 1 0 0 1 1-1h1Zm-1 2h1V3h-1v1Z"
+      d="M9 2a1 1 0 0 1 1 1v1a1 1 0 0 1-.897.995L9 5H8l-.103-.005a1 1 0 0 1-.892-.892L7 4V3a1 1 0 0 1 1-1zM8 4h1V3H8zm5-2a1 1 0 0 1 1 1v1a1 1 0 0 1-.898.995L13 5h-1l-.102-.005a1 1 0 0 1-.893-.892L11 4V3a1 1 0 0 1 1-1zm-1 2h1V3h-1z"
       clipRule="evenodd"
     />
-    <path d="M5 4H4V3h1v1Z" />
+    <path d="M5 4H4V3h1z" />
   </svg>
 );
 export const icon = EuiIconChartHeatmap;

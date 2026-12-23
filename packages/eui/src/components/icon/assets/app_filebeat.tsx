@@ -32,7 +32,7 @@ const EuiIconAppFilebeat = ({
       d="M8 18h16v2H8zM8 13h9v2H8zM8 23h16v2H8z"
       className="euiIcon__fillSecondary"
     />
-    <path d="M21.41 0H5a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V8.59L21.41 0ZM22 3.41 26.59 8H22V3.41ZM27 30H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h15v8h8v19a1 1 0 0 1-1 1Z" />
+    <path d="M21.41 0H5a3 3 0 0 0-3 3v26a3 3 0 0 0 3 3h22a3 3 0 0 0 3-3V8.59zM22 3.41 26.59 8H22zM27 30H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h15v8h8v19a1 1 0 0 1-1 1" />
   </svg>
 );
 export const icon = EuiIconAppFilebeat;

@@ -28,7 +28,7 @@ const EuiIconTokenNamespace = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m7.556 8.416-.804-1.68h-.036v5.64H5V4h1.992l2.292 3.96.804 1.68h.036V4h1.716v8.376H9.848l-2.292-3.96Z" />
+    <path d="m7.556 8.416-.804-1.68h-.036v5.64H5V4h1.992l2.292 3.96.804 1.68h.036V4h1.716v8.376H9.848z" />
   </svg>
 );
 export const icon = EuiIconTokenNamespace;

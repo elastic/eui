@@ -28,10 +28,10 @@ const EuiIconMaximize = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M13.293 2H10V1h5v5h-1V2.707L9.354 7.354l-.708-.708L13.293 2Z" />
+    <path d="M13.293 2H10V1h5v5h-1V2.707L9.354 7.354l-.708-.708z" />
     <path
       fillRule="evenodd"
-      d="M2.707 14H6v1H1v-5h1v3.293l4.646-4.647.708.708L2.707 14Z"
+      d="M2.707 14H6v1H1v-5h1v3.293l4.646-4.647.708.708z"
       clipRule="evenodd"
     />
   </svg>

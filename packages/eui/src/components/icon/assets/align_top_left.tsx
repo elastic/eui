@@ -28,7 +28,7 @@ const EuiIconAlignTopLeft = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M3 3v11H2V3a1 1 0 0 1 1-1h11v1H3Zm6 6V5H5v4h4ZM4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5Z" />
+    <path d="M3 3v11H2V3a1 1 0 0 1 1-1h11v1zm6 6V5H5v4zM4 5a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z" />
   </svg>
 );
 export const icon = EuiIconAlignTopLeft;

@@ -30,7 +30,7 @@ const EuiIconDocument = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M3 2a1 1 0 0 1 1-1h4.707L13 5.293V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V2Zm5 0H4v12h8V6H9a1 1 0 0 1-1-1V2Zm1 .707L11.293 5H9V2.707Z"
+      d="M3 2a1 1 0 0 1 1-1h4.707L13 5.293V14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zm5 0H4v12h8V6H9a1 1 0 0 1-1-1zm1 .707L11.293 5H9z"
       clipRule="evenodd"
     />
   </svg>

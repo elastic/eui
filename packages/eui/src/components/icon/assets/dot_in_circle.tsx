@@ -31,10 +31,10 @@ const EuiIconDotInCircle = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M8 .5c4.136 0 7.5 3.364 7.5 7.5s-3.364 7.5-7.5 7.5S.5 12.136.5 8 3.864.5 8 .5Zm0 .882a6.618 6.618 0 1 0 0 13.236A6.618 6.618 0 0 0 8 1.382Z"
+      d="M8 .5c4.136 0 7.5 3.364 7.5 7.5s-3.364 7.5-7.5 7.5S.5 12.136.5 8 3.864.5 8 .5m0 .882a6.618 6.618 0 1 0 0 13.236A6.618 6.618 0 0 0 8 1.382"
       clipRule="evenodd"
     />
-    <path d="M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0Z" />
+    <path d="M9 8a1 1 0 1 1-2 0 1 1 0 0 1 2 0" />
   </svg>
 );
 export const icon = EuiIconDotInCircle;

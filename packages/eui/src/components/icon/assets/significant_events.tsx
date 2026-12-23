@@ -28,13 +28,13 @@ const EuiIconSignificantEvents = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8.5 15h-1v-3h1v3ZM4.354 12.354l-1.5 1.5-.708-.707 1.5-1.5.708.707ZM13.854 13.146l-.707.707-1.5-1.5.707-.707 1.5 1.5Z" />
+    <path d="M8.5 15h-1v-3h1zM4.354 12.354l-1.5 1.5-.708-.707 1.5-1.5zM13.854 13.147l-.707.707-1.5-1.5.707-.707z" />
     <path
       fillRule="evenodd"
-      d="M10 5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1h4Zm-4 5h4V6H6v4Z"
+      d="M10 5a1 1 0 0 1 1 1v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm-4 5h4V6H6z"
       clipRule="evenodd"
     />
-    <path d="M4.005 8.495h-3v-1h3v1ZM15.005 8.495h-3v-1h3v1ZM4.354 3.646l-.708.708-1.5-1.5.708-.708 1.5 1.5ZM13.854 2.854l-1.5 1.5-.707-.708 1.5-1.5.707.708ZM8.5 4h-1V1h1v3Z" />
+    <path d="M4.005 8.495h-3v-1h3zM15.005 8.495h-3v-1h3zM4.354 3.646l-.708.708-1.5-1.5.708-.708zM13.854 2.854l-1.5 1.5-.707-.708 1.5-1.5zM8.5 4h-1V1h1z" />
   </svg>
 );
 export const icon = EuiIconSignificantEvents;

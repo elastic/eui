@@ -28,7 +28,7 @@ const EuiIconReturn = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M14 9a1 1 0 0 0 1-1V4h-1v4H2.707l2.647-2.646-.708-.708L.793 8.5l3.853 3.854.708-.707L2.707 9H14Z" />
+    <path d="M14 9a1 1 0 0 0 1-1V4h-1v4H2.707l2.647-2.646-.708-.708L.793 8.5l3.853 3.854.708-.707L2.707 9z" />
   </svg>
 );
 export const icon = EuiIconReturn;

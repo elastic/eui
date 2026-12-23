@@ -28,10 +28,10 @@ const EuiIconFaceSad = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M8 9a3 3 0 0 1 2.75 1.8l-.916.4a2 2 0 0 0-3.668 0l-.916-.4A3 3 0 0 1 8 9ZM5 6.5a.5.5 0 0 0 1 0V6h1v.5a1.5 1.5 0 1 1-3 0V6h1v.5Zm5 0a.5.5 0 0 0 1 0V6h1v.5a1.5 1.5 0 0 1-3 0V6h1v.5Z" />
+    <path d="M8 9a3 3 0 0 1 2.75 1.8l-.916.4a2 2 0 0 0-3.668 0l-.916-.4A3 3 0 0 1 8 9M5 6.5a.5.5 0 0 0 1 0V6h1v.5a1.5 1.5 0 1 1-3 0V6h1zm5 0a.5.5 0 0 0 1 0V6h1v.5a1.5 1.5 0 0 1-3 0V6h1z" />
     <path
       fillRule="evenodd"
-      d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1Zm0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2Z"
+      d="M8 1a7 7 0 1 1 0 14A7 7 0 0 1 8 1m0 1a6 6 0 1 0 0 12A6 6 0 0 0 8 2"
       clipRule="evenodd"
     />
   </svg>

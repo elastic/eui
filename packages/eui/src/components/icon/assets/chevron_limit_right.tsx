@@ -30,7 +30,7 @@ const EuiIconChevronLimitRight = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M8.293 8 2.646 2.354l.708-.708L9.707 8l-6.353 6.354-.708-.707L8.293 8ZM12 13V3h1v10h-1Z"
+      d="M8.293 8 2.646 2.354l.708-.708L9.707 8l-6.353 6.354-.708-.707zM12 13V3h1v10z"
       clipRule="evenodd"
     />
   </svg>

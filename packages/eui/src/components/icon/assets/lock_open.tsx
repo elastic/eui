@@ -30,7 +30,7 @@ const EuiIconLockOpen = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M5 4a3 3 0 0 1 6 0v1h1V4a4 4 0 0 0-8 0v4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5V4ZM3 15V9h10v6H3Z"
+      d="M5 4a3 3 0 0 1 6 0v1h1V4a4 4 0 0 0-8 0v4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9a1 1 0 0 0-1-1H5zM3 15V9h10v6z"
       clipRule="evenodd"
     />
   </svg>

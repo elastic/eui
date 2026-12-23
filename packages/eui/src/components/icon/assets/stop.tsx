@@ -28,7 +28,7 @@ const EuiIconStop = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M3 3v10h10V3H3Zm11 10a1 1 0 0 1-1 1H3a1 1 0 0 1-.995-.898L2 13V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v10Z" />
+    <path d="M3 3v10h10V3zm11 10a1 1 0 0 1-1 1H3a1 1 0 0 1-.995-.898L2 13V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1z" />
   </svg>
 );
 export const icon = EuiIconStop;

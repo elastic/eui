@@ -28,7 +28,7 @@ const EuiIconLogoAzureMono = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m17.448 4-9.414 8.01L0 26.157h7.243L17.448 4ZM18.7 5.874l-4.018 11.11 7.704 9.497L7.441 29h24.494L18.7 5.874Z" />
+    <path d="m17.448 4-9.414 8.01L0 26.157h7.243zM18.7 5.874l-4.018 11.11 7.704 9.497L7.441 29h24.494z" />
   </svg>
 );
 export const icon = EuiIconLogoAzureMono;

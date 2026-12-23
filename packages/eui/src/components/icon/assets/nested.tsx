@@ -30,7 +30,7 @@ const EuiIconNested = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M6 2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5v4h4v-1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1H5a1 1 0 0 1-1-1V7H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1h3Zm4 11h3v-3h-3v3ZM3 6h3V3H3v3Z"
+      d="M6 2a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5v4h4v-1a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-1H5a1 1 0 0 1-1-1V7H3a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm4 11h3v-3h-3zM3 6h3V3H3z"
       clipRule="evenodd"
     />
   </svg>

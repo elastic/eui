@@ -30,10 +30,10 @@ const EuiIconSymlink = ({
     {title ? <title id={titleId}>{title}</title> : null}
     <path
       fillRule="evenodd"
-      d="M4 2a1 1 0 0 1 1-1h4.707L14 5.293V14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3h1v3h8V6h-3a1 1 0 0 1-1-1V2H5v6H4V2Zm6 .707L12.293 5H10V2.707Z"
+      d="M4 2a1 1 0 0 1 1-1h4.707L14 5.293V14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-3h1v3h8V6h-3a1 1 0 0 1-1-1V2H5v6H4zm6 .707L12.293 5H10z"
       clipRule="evenodd"
     />
-    <path d="M10.207 9.5 7.354 6.646l-.708.708L8.293 9H3a1 1 0 0 0-1 1v4h1v-4h5.293l-1.647 1.646.708.708L10.207 9.5Z" />
+    <path d="M10.207 9.5 7.354 6.646l-.708.708L8.293 9H3a1 1 0 0 0-1 1v4h1v-4h5.293l-1.647 1.646.708.708z" />
   </svg>
 );
 export const icon = EuiIconSymlink;

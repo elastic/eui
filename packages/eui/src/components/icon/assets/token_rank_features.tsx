@@ -28,7 +28,7 @@ const EuiIconTokenRankFeatures = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M13 4v8h-2V6H9v4H5v2H3V8h4V4h6Z" />
+    <path d="M13 4v8h-2V6H9v4H5v2H3V8h4V4z" />
   </svg>
 );
 export const icon = EuiIconTokenRankFeatures;

@@ -28,10 +28,10 @@ const EuiIconCheckCircle = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="m7 10.707 4.354-4.353-.708-.708L7 9.293 5.354 7.646l-.708.708L7 10.707Z" />
+    <path d="m7 10.707 4.354-4.353-.708-.708L7 9.293 5.354 7.646l-.708.708z" />
     <path
       fillRule="evenodd"
-      d="M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0Zm-1 0A6 6 0 1 1 2 8a6 6 0 0 1 12 0Z"
+      d="M15 8A7 7 0 1 1 1 8a7 7 0 0 1 14 0m-1 0A6 6 0 1 1 2 8a6 6 0 0 1 12 0"
       clipRule="evenodd"
     />
   </svg>

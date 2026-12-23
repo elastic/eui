@@ -28,7 +28,7 @@ const EuiIconFilterInclude = ({
     {...props}
   >
     {title ? <title id={titleId}>{title}</title> : null}
-    <path d="M14 12h2v1h-2v2h-1v-2h-2v-1h2v-2h1v2Zm-6 1H6v-1h2v1Zm2-3H4V9h6v1Zm2-3H2V6h10v1Zm2-3H0V3h14v1Z" />
+    <path d="M14 12h2v1h-2v2h-1v-2h-2v-1h2v-2h1zm-6 1H6v-1h2zm2-3H4V9h6zm2-3H2V6h10zm2-3H0V3h14z" />
   </svg>
 );
 export const icon = EuiIconFilterInclude;
