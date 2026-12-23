@@ -193,7 +193,12 @@ const useScrollBarThickness = (
   const [thickness, setThickness] = useState<number | undefined>(undefined);
   useLayoutEffect(() => {
     const outerGrid = outerGridRef.current;
-    if (!isNeeded || thickness !== undefined || !outerGrid) return;
+    // A hidden grid (e.g. in a `display: none` tab) would measure 0 for good
+    if (!isNeeded || thickness !== undefined || !outerGrid?.offsetHeight) {
+      return;
+    }
+    // Forced on because the bar may not show yet: this runs before the grid
+    // gets its new, narrower width
     const { overflowX } = outerGrid.style;
     outerGrid.style.overflowX = 'scroll';
     setThickness(outerGrid.offsetHeight - outerGrid.clientHeight);
