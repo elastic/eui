@@ -711,6 +711,39 @@ describe('EuiDataGrid', () => {
     });
   });
 
+  describe('width', () => {
+    const getFocusWrap = (width?: EuiDataGridProps['width']) => {
+      const { container } = render(
+        <EuiDataGrid
+          {...requiredProps}
+          columns={[{ id: 'A' }]}
+          columnVisibility={{
+            visibleColumns: ['A'],
+            setVisibleColumns: () => {},
+          }}
+          rowCount={1}
+          renderCellValue={() => 'value'}
+          width={width}
+        />
+      );
+      return container.querySelector('.euiDataGrid__focusWrap')!;
+    };
+
+    it.each([undefined, '', 'auto', '100%', '50%'])(
+      'lets the wrapper shrink inside flex parents when width is %p',
+      (width) => {
+        expect(getFocusWrap(width)).toHaveStyleRule('min-inline-size', '0');
+      }
+    );
+
+    it.each([300, '300px'])(
+      'keeps the previous flex behavior when width is a fixed %p',
+      (width) => {
+        expect(getFocusWrap(width)).not.toHaveStyleRule('min-inline-size', '0');
+      }
+    );
+  });
+
   describe('cell rendering', () => {
     it('supports hooks', () => {
       const RenderCellValueWithHooks: RenderCellValue = ({

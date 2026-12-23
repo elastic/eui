@@ -15,12 +15,14 @@
  * @param stabilityCount The number of times the position has been stable.
  * @param retries The number of remaining retries.
  * @param prevRect The element's rect from the previous check.
+ * @param includeSize Whether a changing width or height also counts as unsettled.
  */
 export function waitForPositionToSettle(
   subject: JQuery<HTMLElement>,
   stabilityCount = 0,
   retries = 40, // 40 * 50ms = 2s timeout
-  prevRect?: DOMRect
+  prevRect?: DOMRect,
+  includeSize = false
 ): Cypress.Chainable<JQuery<HTMLElement>> {
   const STABILITY_THRESHOLD = 3; // require 3 consecutive stable checks
 
@@ -34,7 +36,10 @@ export function waitForPositionToSettle(
   if (
     prevRect &&
     currentRect.top === prevRect.top &&
-    currentRect.left === prevRect.left
+    currentRect.left === prevRect.left &&
+    (!includeSize ||
+      (currentRect.width === prevRect.width &&
+        currentRect.height === prevRect.height))
   ) {
     nextStabilityCount++;
   } else {
@@ -52,7 +57,8 @@ export function waitForPositionToSettle(
       subject,
       nextStabilityCount,
       retries - 1,
-      currentRect
+      currentRect,
+      includeSize
     );
   });
 }
@@ -60,7 +66,16 @@ export function waitForPositionToSettle(
 Cypress.Commands.add(
   'waitForPositionToSettle',
   { prevSubject: 'element' },
-  (subject: JQuery<HTMLElement>) => {
-    return waitForPositionToSettle(subject);
+  (
+    subject: JQuery<HTMLElement>,
+    { includeSize = false }: { includeSize?: boolean } = {}
+  ) => {
+    return waitForPositionToSettle(
+      subject,
+      undefined,
+      undefined,
+      undefined,
+      includeSize
+    );
   }
 );
