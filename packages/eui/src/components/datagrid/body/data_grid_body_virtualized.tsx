@@ -13,7 +13,7 @@ import React, {
   createContext,
   useCallback,
   useContext,
-  useEffect,
+  useLayoutEffect,
   useRef,
   useMemo,
   MutableRefObject,
@@ -45,7 +45,11 @@ import {
   useVirtualizeContainerWidth,
 } from '../utils/grid_height_width';
 import { useDefaultColumnWidth, useColumnWidths } from '../utils/col_widths';
-import { useRowHeightUtils, useDefaultRowHeight } from '../utils/row_heights';
+import {
+  useRowHeightUtils,
+  useDefaultRowHeight,
+  RowHeightVirtualizationUtils,
+} from '../utils/row_heights';
 import { useScrollBars, useScroll } from '../utils/scrolling';
 import { IS_JEST_ENVIRONMENT } from '../../../utils';
 
@@ -248,9 +252,8 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
        * Widths
        */
       const virtualizeContainerWidth = useVirtualizeContainerWidth(
-        outerGridRef.current,
-        gridWidth,
-        pagination?.pageSize
+        outerGridRef,
+        gridWidth
       );
 
       // compute the default column width from the container's width and count of visible columns
@@ -373,13 +376,13 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
       /**
        * Grid resets
        */
-      useEffect(() => {
+      useLayoutEffect(() => {
         if (gridRef.current) {
           gridRef.current.resetAfterColumnIndex(0);
         }
       }, [gridRef, columns, columnWidths, defaultColumnWidth]);
 
-      useEffect(() => {
+      useLayoutEffect(() => {
         if (gridRef.current && rowHeightsOptions) {
           gridRef.current.resetAfterRowIndex(0);
         }
@@ -391,18 +394,26 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         gridStyles?.fontSize,
       ]);
 
-      useEffect(() => {
+      useLayoutEffect(() => {
         if (gridRef.current) {
           gridRef.current.resetAfterRowIndex(0);
         }
       }, [gridRef, getRowHeight]);
 
+      // Apply row heights measured by cells mounted in this commit before paint
+      const flushPendingRowReset = useCallback(() => {
+        (rowHeightUtils as RowHeightVirtualizationUtils).flushPendingReset();
+      }, [rowHeightUtils]);
+      useLayoutEffect(flushPendingRowReset);
+
       const onItemsRendered = useCallback(
         (itemsRendered: GridOnItemsRenderedProps) => {
           gridItemsRendered.current = itemsRendered;
+          // Cells scrolled into view mount without re-rendering the body
+          flushPendingRowReset();
           virtualizationOptions?.onItemsRendered?.(itemsRendered);
         },
-        [gridItemsRendered, virtualizationOptions]
+        [gridItemsRendered, virtualizationOptions, flushPendingRowReset]
       );
 
       const itemData = useMemo(() => {

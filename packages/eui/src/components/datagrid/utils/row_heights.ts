@@ -234,10 +234,7 @@ export class RowHeightVirtualizationUtils extends RowHeightUtils {
       visibleRowIndex
     );
 
-    // When an auto row height is updated, force a re-render
-    // of the grid body to update the unconstrained height
     if (didModify) {
-      this.rerenderGridBodyRef.current?.();
       this.resetRow(visibleRowIndex);
     }
     return didModify; // Mostly just here for typing
@@ -260,8 +257,21 @@ export class RowHeightVirtualizationUtils extends RowHeightUtils {
   }
 
   resetGrid() {
+    this.timerId = undefined;
     this.gridRef.current?.resetAfterRowIndex(this.lastUpdatedRow);
     this.lastUpdatedRow = Infinity;
+    // Re-render the grid body so it picks up the new unconstrained height
+    this.rerenderGridBodyRef.current?.();
+  }
+
+  // Cells measure in componentDidMount, so a reset requested during a commit
+  // can run in that same commit (before paint) instead of after the timeout.
+  // On the grid's mount commit, `onItemsRendered` runs before the grid ref is
+  // attached: keep the reset pending for the body's layout effect
+  flushPendingReset() {
+    if (this.timerId == null || this.gridRef.current == null) return;
+    clearTimeout(this.timerId);
+    this.resetGrid();
   }
 
   compensateForLayoutShift(

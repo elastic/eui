@@ -231,6 +231,8 @@ export class EuiDataGridCell extends Component<
         this.cellContentsRef,
         lineCount
       );
+      // `line-height: normal` (and jsdom) can't be converted to pixels
+      if (!Number.isFinite(height)) return;
 
       if (shouldUseHeightsCache) {
         const { columnId, visibleRowIndex } = this.props;
@@ -266,6 +268,14 @@ export class EuiDataGridCell extends Component<
     // Check if popover should be open on mount (typically only occurs if
     // openCellPopover() is manually called on a location that's out of view)
     this.handleCellPopover();
+
+    // Measure during the commit so the grid body can apply row heights before
+    // the first paint. The content ResizeObserver path resets the grid in a
+    // timeout, after paint. Skipped when the cell isn't laid out (jsdom)
+    if (this.cellContentsRef && this.cellContentsRef.offsetHeight > 0) {
+      this.recalculateAutoHeight();
+      this.recalculateLineHeight();
+    }
   }
 
   isFocusedCell = () => {
