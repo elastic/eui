@@ -1,0 +1,1 @@
+- Reduced the bundle size by about 26 KB (gzipped) by no longer importing the full `lodash` library

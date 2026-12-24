@@ -9,7 +9,6 @@
 import isEqual from 'lodash/isEqual';
 
 import { _EuiThemeVisColors } from '../global_styling';
-import { uniqueId } from 'lodash';
 
 export const VIS_COLOR_STORE_EVENTS = {
   UPDATE: 'UPDATE',
@@ -26,6 +25,7 @@ export type _EuiVisColorStore = {
 
 class EuiVisColorStoreImpl implements _EuiVisColorStore {
   private _visColors: _EuiVisColorStore['visColors'];
+  private eventIdCounter = 0;
   private events: Record<VisColorStoreEvents, Map<EventId, any>> = {} as Record<
     VisColorStoreEvents,
     Map<EventId, any>
@@ -52,7 +52,7 @@ class EuiVisColorStoreImpl implements _EuiVisColorStore {
       this.events[eventName] = new Map();
     }
 
-    const id = uniqueId(`${eventName}_`);
+    const id = `${eventName}_${++this.eventIdCounter}`;
 
     this.events[eventName].set(id, callback);
     return id;
