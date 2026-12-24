@@ -100,8 +100,8 @@ export const useUnconstrainedHeight = ({
   defaultRowHeight,
   headerRowHeight,
   footerRowHeight,
+  scrollBarHeight,
   hasHorizontalOverflow,
-  outerGridRef,
   innerGridRef,
 }: {
   rowHeightUtils: RowHeightUtilsType;
@@ -111,8 +111,8 @@ export const useUnconstrainedHeight = ({
   defaultRowHeight: number;
   headerRowHeight: number;
   footerRowHeight: number;
+  scrollBarHeight: number;
   hasHorizontalOverflow: boolean;
-  outerGridRef: React.MutableRefObject<HTMLDivElement | null>;
   innerGridRef: React.MutableRefObject<HTMLDivElement | null>;
 }) => {
   const { getCorrectRowIndex } = useContext(DataGridSortedContext);
@@ -124,14 +124,6 @@ export const useUnconstrainedHeight = ({
   );
   const forceRender = useForceRender();
   useUpdateEffect(forceRender, [innerWidth]);
-
-  // Whether the horizontal scroll bar shows is decided from the column
-  // widths, not read from the DOM: the DOM bar also depends on the vertical
-  // bar, which depends on this height, and the two can flip each other forever
-  const scrollBarHeight = useScrollBarThickness(
-    outerGridRef,
-    hasHorizontalOverflow
-  );
 
   return useMemo(() => {
     let knownHeight = 0; // tracks the pixel height of rows we know the size of
@@ -165,6 +157,9 @@ export const useUnconstrainedHeight = ({
       knownHeight + // computed pixel height of the known rows
       headerRowHeight + // account for header
       footerRowHeight + // account for footer
+      // Gated by the column widths, not only the DOM bar: the DOM bar also
+      // depends on the vertical bar, which depends on this height, and the
+      // two can flip each other forever
       (hasHorizontalOverflow ? scrollBarHeight : 0); // account for horizontal scrollbar
 
     return unconstrainedHeight;
@@ -180,32 +175,6 @@ export const useUnconstrainedHeight = ({
     hasHorizontalOverflow,
     scrollBarHeight,
   ]);
-};
-
-/**
- * Measures the horizontal scroll bar's thickness once, the first time it is
- * needed, by forcing the bar on. 0 with overlay scroll bars
- */
-const useScrollBarThickness = (
-  outerGridRef: MutableRefObject<HTMLDivElement | null>,
-  isNeeded: boolean
-) => {
-  const [thickness, setThickness] = useState<number | undefined>(undefined);
-  useLayoutEffect(() => {
-    const outerGrid = outerGridRef.current;
-    // A hidden grid (e.g. in a `display: none` tab) would measure 0 for good
-    if (!isNeeded || thickness !== undefined || !outerGrid?.offsetHeight) {
-      return;
-    }
-    // Forced on because the bar may not show yet: this runs before the grid
-    // gets its new, narrower width
-    const { overflowX } = outerGrid.style;
-    outerGrid.style.overflowX = 'scroll';
-    setThickness(outerGrid.offsetHeight - outerGrid.clientHeight);
-    outerGrid.style.overflowX = overflowX;
-    // No dependencies: the grid element may mount after the first commit
-  });
-  return thickness ?? 0;
 };
 
 /**

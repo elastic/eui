@@ -241,8 +241,12 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
       /**
        * Scroll bars
        */
-      const { hasVerticalScroll, hasHorizontalScroll, scrollBorderOverlay } =
-        useScrollBars(outerGridRef, gridStyles.border);
+      const {
+        scrollBarHeight,
+        hasVerticalScroll,
+        hasHorizontalScroll,
+        scrollBorderOverlay,
+      } = useScrollBars(outerGridRef, gridStyles.border);
 
       /**
        * Widths
@@ -359,12 +363,12 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         defaultRowHeight,
         headerRowHeight,
         footerRowHeight,
+        scrollBarHeight,
         // gridWidth is 0 until its resize observer reports, while columns
         // already fall back to 100px. Rounded: summing fractional default
         // widths can exceed gridWidth by a float error
         hasHorizontalOverflow:
           gridWidth > 0 && Math.round(columnsWidth) > Math.round(gridWidth),
-        outerGridRef,
         innerGridRef,
       });
 
