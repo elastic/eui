@@ -8,7 +8,6 @@
 
 import { useState } from 'react';
 import isEqual from 'lodash/isEqual';
-import { useUpdateEffect } from './useUpdateEffect';
 
 /**
  * This hook is mostly a performance concern for third-party objs/arrays that EUI
@@ -18,13 +17,15 @@ import { useUpdateEffect } from './useUpdateEffect';
 export const useDeepEqual = <T = Record<string, any> | any[] | undefined>(
   object: T
 ): T => {
-  const [memoizedObject, setMemoizedObject] = useState(object);
+  const [memoizedObject, setMemoizedObject] = useState(() => object);
 
-  useUpdateEffect(() => {
-    if (!isEqual(object, memoizedObject)) {
-      setMemoizedObject(object);
-    }
-  }, [object]);
+  // Updating state during render (not in an effect) makes React re-render
+  // before committing, so the previous value is never painted
+  // https://react.dev/reference/react/useState#storing-information-from-previous-renders
+  if (memoizedObject !== object && !isEqual(object, memoizedObject)) {
+    setMemoizedObject(() => object);
+    return object;
+  }
 
   return memoizedObject;
 };
