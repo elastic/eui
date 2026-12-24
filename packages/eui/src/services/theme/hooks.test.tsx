@@ -35,6 +35,7 @@ describe('useEuiTheme', () => {
       colorMode: 'LIGHT',
       highContrastMode: false,
       modifications: {},
+      breakpointContainer: false,
     });
   });
 
@@ -75,7 +76,7 @@ describe('withEuiTheme', () => {
   it('provides underlying class components with a `theme` prop', () => {
     const { container } = render(<Component />);
     expect(container.firstChild!.textContent).toEqual(
-      'euiTheme,colorMode,highContrastMode,modifications'
+      'euiTheme,colorMode,highContrastMode,modifications,breakpointContainer'
     );
   });
 });
@@ -88,7 +89,7 @@ describe('RenderWithEuiTheme', () => {
       </RenderWithEuiTheme>
     );
     expect(container.firstChild!.textContent).toEqual(
-      'euiTheme,colorMode,highContrastMode,modifications'
+      'euiTheme,colorMode,highContrastMode,modifications,breakpointContainer'
     );
   });
 });

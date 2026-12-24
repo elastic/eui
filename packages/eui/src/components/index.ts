@@ -26,6 +26,8 @@ export * from './bottom_bar';
 
 export * from './breadcrumbs';
 
+export * from './breakpoint_container';
+
 export * from './button';
 
 export * from './call_out';

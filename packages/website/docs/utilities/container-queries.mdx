@@ -157,3 +157,109 @@ so that the calculation can be done on the right element.
   };
 ```
 </Demo>
+
+## Breakpoint containers <EuiBetaBadge size="s" label="Beta" color="accent" /> {#breakpoint-containers}
+
+Wrap a main content region in **EuiBreakpointContainer** when sidebars, navigation panels, or push flyouts make it narrower than the browser window.
+
+- **Inside the container:** EUI responsive components (`EuiFlexGroup`, `EuiPageTemplate`, `EuiShowFor`), breakpoint mixins (`euiBreakpoint`, `euiMinBreakpoint`, `euiMaxBreakpoint`), and breakpoint hooks (`useCurrentEuiBreakpoint`, `useIsWithinBreakpoints`) measure the container width instead of the window.
+- **Outside the container:** Everything keeps viewport `@media` and `window.innerWidth`.
+- **Portals:** **EuiPortal** follows its target DOM node (viewport mode when portaled to `document.body`, or the nearest **EuiBreakpointContainer** when inserted inside one). For custom portaled components, compute responsive styles inside **EuiPortal**.
+
+:::note Inline-size containment
+**EuiBreakpointContainer** sets `container: euiBreakpointContainer / inline-size`. Its width must come from its parent layout (block wrapper, grid track, or flex item), not shrink-to-fit content.
+:::
+
+<Demo isSourceOpen>
+  ```tsx
+  import React from 'react';
+  import { css } from '@emotion/react';
+  import {
+    EuiBadge,
+    EuiBreakpointContainer,
+    EuiPanel,
+    EuiResizableContainer,
+    EuiShowFor,
+    EuiSpacer,
+    EuiText,
+    useCurrentEuiBreakpoint,
+    useEuiMaxBreakpoint,
+  } from '@elastic/eui';
+
+  const ContainerContent = () => {
+    const breakpoint = useCurrentEuiBreakpoint();
+    const gridStyles = css`
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      ${useEuiMaxBreakpoint('s')} {
+        grid-template-columns: 1fr;
+      }
+    `;
+
+    return (
+      <>
+        <EuiText size="s">
+          <p>
+            Active container breakpoint: <strong>{breakpoint}</strong>{' '}
+            <EuiShowFor sizes={['xs']}>
+              <EuiBadge color="warning">xs (&lt; 575px)</EuiBadge>
+            </EuiShowFor>
+            <EuiShowFor sizes={['s', 'm', 'l', 'xl']}>
+              <EuiBadge color="success">s+ (&gt;= 575px)</EuiBadge>
+            </EuiShowFor>
+          </p>
+        </EuiText>
+        <EuiSpacer size="s" />
+        <div css={gridStyles}>
+          <EuiPanel hasBorder>Stacks below s (575px)</EuiPanel>
+          <EuiPanel hasBorder>Second column</EuiPanel>
+        </div>
+      </>
+    );
+  };
+
+  export default () => (
+    <EuiResizableContainer style={{ minHeight: 220 }}>
+      {(EuiResizablePanel, EuiResizableButton) => (
+        <>
+          <EuiResizablePanel initialSize={85} minSize="240px">
+            <EuiBreakpointContainer>
+              <ContainerContent />
+            </EuiBreakpointContainer>
+          </EuiResizablePanel>
+          <EuiResizableButton />
+          <EuiResizablePanel initialSize={15} minSize="40px" color="subdued">
+            <EuiText size="s">
+              <p>Drag left to narrow.</p>
+            </EuiText>
+          </EuiResizablePanel>
+        </>
+      )}
+    </EuiResizableContainer>
+  );
+  ```
+</Demo>
+
+### Nested React roots {#nested-react-roots}
+
+React context does not cross separate `createRoot` or `ReactDOM.render` calls. Wrap a nested root's children in **EuiBreakpointScope** with its mount element so it picks up an ancestor **EuiBreakpointContainer**:
+
+```tsx
+<EuiProvider>
+  <EuiBreakpointScope element={mountElement}>
+    <NestedApplication />
+  </EuiBreakpointScope>
+</EuiProvider>
+```
+
+`EuiBreakpointScope` checks `element.closest('[data-eui-breakpoint-container]')` during render. Roots outside any container stay in viewport mode.
+
+## Props
+
+import breakpointContainerDocgen from '@elastic/eui-docgen/dist/components/breakpoint_container/breakpoint_container';
+import breakpointScopeDocgen from '@elastic/eui-docgen/dist/components/breakpoint_container/breakpoint_scope';
+
+<PropTable definition={breakpointContainerDocgen.EuiBreakpointContainer} />
+
+<PropTable definition={breakpointScopeDocgen.EuiBreakpointScope} />
