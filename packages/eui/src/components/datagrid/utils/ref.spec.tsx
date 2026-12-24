@@ -189,6 +189,8 @@ describe('useImperativeGridRef', () => {
     it('allows the consumer to manually close any open popovers', () => {
       cy.get('[data-gridcell-row-index="0"]').should('exist');
       ref.current!.setFocusedCell({ colIndex: 0, rowIndex: 0 });
+      // Focus moves in an effect, so Enter can land before it otherwise
+      cy.focused().should('have.attr', 'data-gridcell-row-index', '0');
       cy.realPress('Enter');
       cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
         'have.length',
