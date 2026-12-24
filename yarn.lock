@@ -7418,6 +7418,7 @@ __metadata:
     dedent: "npm:^0.7.0"
     diff-match-patch: "npm:^1.0.5"
     dts-generator: "npm:^3.0.0"
+    esbuild: "npm:^0.27.0 || ^0.28.0"
     eslint: "npm:^8.41.0"
     eslint-config-prettier: "npm:^8.8.0"
     eslint-import-resolver-webpack: "npm:^0.13.2"
