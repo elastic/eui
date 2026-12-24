@@ -9,7 +9,7 @@
 import { css, keyframes } from '@emotion/react';
 import {
   euiCanAnimate,
-  euiShadowLarge,
+  euiShadowXSmall,
   mathWithUnits,
 } from '@elastic/eui-theme-common';
 
@@ -72,7 +72,7 @@ export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
       container-name: ${CONTAINER_NAME};
       position: relative;
       border-radius: ${borderRadius};
-      ${euiShadowLarge(euiThemeContext, { borderAllInHighContrastMode: true })}
+      ${euiShadowXSmall(euiThemeContext, { borderAllInHighContrastMode: true })}
 
       ${logicalCSS('padding-top', paddingTop)}
       ${logicalCSS('padding-bottom', euiTheme.size.base)}
@@ -81,7 +81,9 @@ export const euiToastStyles = (euiThemeContext: UseEuiTheme) => {
       ${logicalCSS('width', '100%')}
 
       ${euiTextBreakWord()} /* Prevent long lines from overflowing */
-      ${euiPanelBorderStyles(euiThemeContext)}
+      ${euiPanelBorderStyles(euiThemeContext, {
+        borderColor: euiTheme.border.color,
+      })}
     `,
     decor: css`
       position: absolute;
