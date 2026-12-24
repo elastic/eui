@@ -6,5 +6,5 @@
  * Side Public License, v 1.
  */
 
-export type { EuiFieldSearchProps } from './field_search';
+export type { EuiFieldSearchProps, EuiFieldSearchRef } from './field_search';
 export { EuiFieldSearch } from './field_search';
