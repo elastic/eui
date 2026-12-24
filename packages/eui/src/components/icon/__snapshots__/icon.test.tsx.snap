@@ -11384,6 +11384,25 @@ exports[`EuiIcon props type thermometer is rendered 1`] = `
 </svg>
 `;
 
+exports[`EuiIcon props type thread is rendered 1`] = `
+<svg
+  class="euiIcon emotion-euiIcon-m-isLoaded"
+  data-icon-type="thread"
+  data-is-loaded="true"
+  height="16"
+  role="presentation"
+  viewBox="0 0 16 16"
+  width="16"
+  xmlns="http://www.w3.org/2000/svg"
+>
+  <path
+    clip-rule="evenodd"
+    d="M4.5 2A1.5 1.5 0 0 1 5 4.912V8a1.5 1.5 0 0 0 1.5 1.5H8V9a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2a1 1 0 0 1-1 1H9a1 1 0 0 1-1-1v-.5H6.5A2.5 2.5 0 0 1 4 8V4.912A1.498 1.498 0 0 1 4.5 2M9 11h4V9H9zM4.5 3a.5.5 0 1 0 0 1 .5.5 0 0 0 0-1"
+    fill-rule="evenodd"
+  />
+</svg>
+`;
+
 exports[`EuiIcon props type thumbDown is rendered 1`] = `
 <svg
   class="euiIcon emotion-euiIcon-m-isLoaded"

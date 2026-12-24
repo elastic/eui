@@ -46,6 +46,23 @@ describe('useDeepEqual', () => {
     expect(first).not.toBe(second);
   });
 
+  it('returns the new value on the same render the input changes', () => {
+    const renderedValues: Array<{ hello: string }> = [];
+    const { rerender } = renderHook(
+      (props: { hello: string }) => {
+        const value = useDeepEqual(props);
+        renderedValues.push(value);
+        return value;
+      },
+      { initialProps: { hello: 'world' } }
+    );
+
+    renderedValues.length = 0;
+    rerender({ hello: 'universe' });
+
+    expect(renderedValues[0]).toEqual({ hello: 'universe' });
+  });
+
   it('also works for arrays', () => {
     const { result, rerender } = renderHook(useDeepEqual, {
       initialProps: ['bar', 'baz'],

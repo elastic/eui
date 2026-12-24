@@ -1947,6 +1947,9 @@ export const typeToPathMap = {
   trash: withMetadata(() => import('./assets/trash'), {
     synonyms: ['trash', 'delete', 'remove', 'bin', 'garbage', 'discard'],
   }),
+  thread: withMetadata(() => import('./assets/thread'), {
+    synonyms: ['thread', 'discussion', 'conversation', 'message'],
+  }),
   unfold: () => import('./assets/unfold'), // Deprecated in favor of `maximize`
   upgradeAssistantApp: withMetadata(
     () => import('./assets/app_upgrade_assistant'),
