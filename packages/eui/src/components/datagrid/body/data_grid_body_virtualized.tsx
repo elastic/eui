@@ -7,6 +7,7 @@
  */
 
 import classNames from 'classnames';
+import { flushSync } from 'react-dom';
 import React, {
   forwardRef,
   FunctionComponent,
@@ -188,7 +189,8 @@ const OuterElement = forwardRef<HTMLDivElement, OuterElementProps>(
           // positions react-window reports back through its `onScroll` prop.
           scrollPositionRef.current = scrollPosition;
         }
-        onScroll(event);
+        // Render newly scrolled-in rows before paint, see `flushSyncScroll`
+        flushSync(() => onScroll(event));
       },
       [onScroll, direction, scrollPositionRef]
     );
