@@ -362,4 +362,55 @@ describe('Cell outline styles', () => {
       });
     });
   });
+
+  describe('first-row cell actions placement', () => {
+    it('places first-row actions below the cell without overlapping the header in a single-row grid', () => {
+      cy.realMount(<EuiDataGrid {...baseProps} />);
+      cy.repeatRealPress('Tab', 4);
+      cy.realPress('ArrowDown');
+
+      cy.wait(ANIMATION.DURATION + ANIMATION.BUFFER);
+      getActionsHeight().then((height) => expect(height).to.eq(22));
+
+      cy.get('.euiDataGridHeader').then(($header) => {
+        const headerBottom = $header[0].getBoundingClientRect().bottom;
+        getExpandableRowCell().then(($cell) => {
+          const cellBottom = $cell[0].getBoundingClientRect().bottom;
+          getActions().then(($actions) => {
+            const actionsRect = $actions[0].getBoundingClientRect();
+            expect(actionsRect.top).to.be.at.least(headerBottom - 2);
+            expect(actionsRect.top).to.be.at.least(cellBottom - 2);
+          });
+        });
+      });
+    });
+
+    it('keeps ordinary subsequent-row actions above the cell', () => {
+      cy.realMount(<EuiDataGrid {...baseProps} rowCount={3} />);
+      cy.repeatRealPress('Tab', 4);
+      cy.realPress('ArrowDown');
+      cy.realPress('ArrowDown');
+
+      cy.wait(ANIMATION.DURATION + ANIMATION.BUFFER);
+      cy.get(
+        '.euiDataGridRowCell[data-gridcell-visible-row-index="1"][data-gridcell-column-id="expandable"]'
+      ).then(($cell) => {
+        const cellTop = $cell[0].getBoundingClientRect().top;
+        getActions().then(($actions) => {
+          const actionsRect = $actions[0].getBoundingClientRect();
+          expect(actionsRect.bottom).to.be.at.most(cellTop + 2);
+        });
+      });
+    });
+
+    it('keeps first-row actions visible and clickable when moving the pointer from cell to actions', () => {
+      cy.realMount(<EuiDataGrid {...baseProps} />);
+      getExpandableRowCell().realHover();
+      cy.wait(ANIMATION.DELAY + ANIMATION.DURATION + ANIMATION.BUFFER);
+      getActions().should('be.visible');
+
+      cy.get('[data-test-subj="euiDataGridCellExpandButton"]').realClick();
+      getCellExpansionPopover().should('be.visible');
+    });
+  });
 });

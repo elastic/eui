@@ -120,6 +120,154 @@ describe('EuiDataGridCellActions', () => {
       expect(getAllByTestSubject('mockCellAction')).toHaveLength(3);
     });
   });
+
+  describe('portaled below placement', () => {
+    it('portals actions below the cell and cleans up listeners on unmount', () => {
+      const addSpy = jest.spyOn(window, 'addEventListener');
+      const removeSpy = jest.spyOn(window, 'removeEventListener');
+
+      const gridEl = document.createElement('div');
+      gridEl.className = 'euiDataGrid';
+      const headerEl = document.createElement('div');
+      headerEl.className = 'euiDataGridHeader';
+      const contentEl = document.createElement('div');
+      contentEl.className = 'euiDataGrid__content';
+      const rowEl = document.createElement('div');
+      rowEl.className = 'euiDataGridRow euiDataGridRow--marked';
+      const cellEl = document.createElement('div');
+      cellEl.className = 'euiDataGridRowCell';
+
+      rowEl.appendChild(cellEl);
+      contentEl.appendChild(rowEl);
+      gridEl.appendChild(headerEl);
+      gridEl.appendChild(contentEl);
+      document.body.appendChild(gridEl);
+
+      jest.spyOn(headerEl, 'getBoundingClientRect').mockReturnValue({
+        top: 0,
+        bottom: 37,
+        left: 0,
+        right: 300,
+        width: 300,
+        height: 37,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      });
+      jest.spyOn(contentEl, 'getBoundingClientRect').mockReturnValue({
+        top: 0,
+        bottom: 73,
+        left: 0,
+        right: 300,
+        width: 300,
+        height: 73,
+        x: 0,
+        y: 0,
+        toJSON: () => {},
+      });
+      const cellRectSpy = jest
+        .spyOn(cellEl, 'getBoundingClientRect')
+        .mockReturnValue({
+          top: 37,
+          bottom: 73,
+          left: 24,
+          right: 149,
+          width: 125,
+          height: 36,
+          x: 24,
+          y: 37,
+          toJSON: () => {},
+        });
+
+      const { unmount } = render(
+        <EuiDataGridCellActions
+          {...requiredProps}
+          placement="below"
+          cellEl={cellEl}
+          isFocused
+        />
+      );
+
+      const portalWrapper = gridEl.nextElementSibling?.querySelector(
+        '.euiDataGridRowCell__actionsWrapper'
+      ) as HTMLElement | null;
+      expect(portalWrapper).toBeInTheDocument();
+      expect(portalWrapper).toHaveClass(
+        'euiDataGridRowCell__actionsWrapper--below'
+      );
+      expect(portalWrapper?.style.top).toBe('73px');
+      expect(portalWrapper?.style.left).toBe('24px');
+      expect(portalWrapper?.style.visibility).toBe('visible');
+
+      const actionsEl = portalWrapper?.querySelector(
+        '.euiDataGridRowCell__actions'
+      );
+      expect(actionsEl).toHaveClass('euiDataGridRowCell__actions--below');
+      expect(actionsEl).toHaveClass('euiDataGridRowCell__actions--marked');
+
+      // Simulate scrolling the first row completely under the sticky header
+      cellRectSpy.mockReturnValue({
+        top: 0,
+        bottom: 36,
+        left: 24,
+        right: 149,
+        width: 125,
+        height: 36,
+        x: 24,
+        y: 0,
+        toJSON: () => {},
+      });
+      const scrollCall = addSpy.mock.calls.find(([evt]) => evt === 'scroll');
+      expect(scrollCall).toBeDefined();
+
+      unmount();
+      expect(removeSpy).toHaveBeenCalledWith(
+        'scroll',
+        scrollCall![1],
+        expect.objectContaining({ capture: true })
+      );
+      gridEl.remove();
+      addSpy.mockRestore();
+      removeSpy.mockRestore();
+    });
+
+    it('applies hoverZone and hoverColor classes when hovered without focus', () => {
+      const cellEl = document.createElement('div');
+      document.body.appendChild(cellEl);
+      jest.spyOn(cellEl, 'getBoundingClientRect').mockReturnValue({
+        top: 40,
+        bottom: 76,
+        left: 10,
+        right: 135,
+        width: 125,
+        height: 36,
+        x: 10,
+        y: 40,
+        toJSON: () => {},
+      });
+
+      render(
+        <EuiDataGridCellActions
+          {...requiredProps}
+          placement="below"
+          cellEl={cellEl}
+          isHovered
+          isFocused={false}
+        />
+      );
+
+      const wrapper = document.querySelector(
+        '.euiDataGridRowCell__actionsWrapper--below'
+      ) as HTMLElement;
+      const actions = wrapper.querySelector('.euiDataGridRowCell__actions');
+      expect(wrapper).toHaveClass(
+        'euiDataGridRowCell__actionsWrapper--hoverZone'
+      );
+      expect(wrapper.style.minWidth).toBe('63px');
+      expect(actions).toHaveClass('euiDataGridRowCell__actions--hoverColor');
+      cellEl.remove();
+    });
+  });
 });
 
 describe('EuiDataGridCellPopoverActions', () => {
