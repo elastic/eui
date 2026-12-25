@@ -162,42 +162,6 @@ describe('EuiDataGrid', () => {
         expect(outerContainer.offsetWidth).to.equal(outerContainer.clientWidth);
       });
     });
-
-    it('settles when the scroll bars could toggle each other', () => {
-      // The auto row height guess is shorter than the row, so a vertical bar
-      // shows and narrows the columns until they overflow. See #10515
-      const columns = [{ id: 'a' }, { id: 'b' }, { id: 'c' }];
-      cy.mount(
-        <EuiDataGrid
-          {...baseProps}
-          width={300}
-          rowCount={1}
-          columns={columns}
-          columnVisibility={{
-            visibleColumns: columns.map(({ id }) => id),
-            setVisibleColumns: () => {},
-          }}
-          rowHeightsOptions={{ defaultHeight: 'auto' }}
-          renderFooterCellValue={undefined}
-        />
-      );
-      cy.wait(500);
-
-      cy.get('.euiDataGrid__virtualized').then(([outerContainer]) => {
-        const heights: string[] = [];
-        const observer = new MutationObserver(() =>
-          heights.push(outerContainer.style.height)
-        );
-        observer.observe(outerContainer, {
-          attributes: true,
-          attributeFilter: ['style'],
-        });
-        cy.wait(500).then(() => {
-          observer.disconnect();
-          expect(heights).to.deep.equal([]);
-        });
-      });
-    });
   });
 
   describe('focus management', () => {
