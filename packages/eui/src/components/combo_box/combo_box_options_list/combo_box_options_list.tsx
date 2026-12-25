@@ -51,6 +51,7 @@ import {
   euiComboBoxOptionListStyles,
   LIST_MAX_HEIGHT,
 } from './combo_box_options_list.styles';
+import { FlushSyncOuterElement } from '../../../services/react_window';
 
 export type EuiComboBoxOptionsListProps<T> = CommonProps & {
   activeOptionIndex?: number;
@@ -630,6 +631,7 @@ export class EuiComboBoxOptionsList<T> extends Component<
                   estimatedItemSize={rowHeight}
                   ref={this.setListRef}
                   innerElementType={this.ListInnerElement}
+                  outerElementType={FlushSyncOuterElement}
                   width={listWidth}
                 >
                   {this.ListRow}
