@@ -289,6 +289,39 @@ describe('EuiSelectable', () => {
     });
   });
 
+  describe('virtualized scrolling', () => {
+    it('renders options scrolled into view before paint', () => {
+      const manyOptions = Array.from({ length: 1000 }, (_, i) => ({
+        label: `Option ${i}`,
+      }));
+      cy.mount(<EuiSelectableListboxOnly options={manyOptions} height={300} />);
+      cy.get('[role="option"]').should('exist');
+
+      cy.get('[role="listbox"]')
+        .then(([listbox]) => {
+          const scroller = listbox.parentElement!;
+          scroller.scrollTop = 300;
+          // Read layout in the same frame as the scroll, before paint
+          return new Cypress.Promise<number>((resolve) =>
+            requestAnimationFrame(() => {
+              const visibleBottom =
+                scroller.getBoundingClientRect().top + scroller.clientHeight;
+              const lastOption = listbox.lastElementChild!;
+              resolve(
+                Math.max(
+                  0,
+                  Math.round(
+                    visibleBottom - lastOption.getBoundingClientRect().bottom
+                  )
+                )
+              );
+            })
+          );
+        })
+        .then((blankPixels) => expect(blankPixels).to.equal(0));
+    });
+  });
+
   describe('truncation', () => {
     const sharedProps = {
       style: { width: 240 },

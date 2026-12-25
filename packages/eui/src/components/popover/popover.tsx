@@ -17,6 +17,7 @@ import React, {
   PropsWithChildren,
   ContextType,
 } from 'react';
+import { flushSync } from 'react-dom';
 import classNames from 'classnames';
 import { focusable, type FocusableElement } from 'tabbable';
 
@@ -367,7 +368,7 @@ export class EuiPopover extends Component<Props, State> {
     this.repositionOnScroll = createRepositionOnScroll(() => ({
       repositionOnScroll: this.props.repositionOnScroll,
       componentDefaults: this.context.EuiPopover,
-      repositionFn: this.positionPopoverFixed,
+      repositionFn: this.repositionOnScrollFn,
     }));
   }
 
@@ -648,6 +649,12 @@ export class EuiPopover extends Component<Props, State> {
 
   positionPopoverFixed = () => {
     this.positionPopover(true);
+  };
+
+  // Scroll events fire before paint, but under React 18 `createRoot` state set
+  // here would render after paint, leaving the panel a frame behind its anchor
+  repositionOnScrollFn = () => {
+    flushSync(this.positionPopoverFixed);
   };
 
   positionPopoverFluid = () => {

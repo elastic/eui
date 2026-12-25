@@ -63,6 +63,41 @@ describe('EuiDataGrid', () => {
     });
   });
 
+  describe('virtualized scrolling', () => {
+    it('renders rows scrolled into view before paint', () => {
+      cy.mount(
+        <EuiDataGrid
+          {...baseProps}
+          rowCount={1000}
+          height={400}
+          // A sticky footer would cover a blank area at the bottom
+          renderFooterCellValue={undefined}
+        />
+      );
+      cy.get('[data-gridcell-visible-row-index="0"]').should('exist');
+
+      cy.get('.euiDataGrid__virtualized')
+        .then(([scroller]) => {
+          scroller.scrollTop = 300;
+          // Read layout in the same frame as the scroll, before paint
+          return new Cypress.Promise<number>((resolve) =>
+            requestAnimationFrame(() => {
+              const visibleBottom =
+                scroller.getBoundingClientRect().top + scroller.clientHeight;
+              const rowBottoms = Array.from(
+                scroller.querySelectorAll('[role="row"]'),
+                (row) => row.getBoundingClientRect().bottom
+              );
+              resolve(
+                Math.max(0, Math.round(visibleBottom - Math.max(...rowBottoms)))
+              );
+            })
+          );
+        })
+        .then((blankPixels) => expect(blankPixels).to.equal(0));
+    });
+  });
+
   describe('height calculation', async () => {
     // TODO: Fix me
     it.skip('computes a new unconstrained height when switching to auto height', () => {

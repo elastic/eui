@@ -67,5 +67,37 @@ describe('useWindowMediaMatcher', () => {
       unmount();
       expect(mockRemoveEventListener).toHaveBeenCalledTimes(1);
     });
+
+    it('removes the listener from the same MediaQueryList it was added to', () => {
+      // Browsers return a new MediaQueryList on every matchMedia call
+      const mediaQueryLists: Array<{
+        addEventListener: jest.Mock;
+        removeEventListener: jest.Mock;
+      }> = [];
+      Object.defineProperty(window, 'matchMedia', {
+        writable: true,
+        value: jest.fn((query) => {
+          const mediaQueryList = {
+            matches: false,
+            media: query,
+            addEventListener: jest.fn(),
+            removeEventListener: jest.fn(),
+          };
+          mediaQueryLists.push(mediaQueryList);
+          return mediaQueryList;
+        }),
+      });
+
+      const { unmount } = renderHook(useMockMediaQuery);
+      unmount();
+
+      const withListener = mediaQueryLists.find(
+        ({ addEventListener }) => addEventListener.mock.calls.length
+      )!;
+      expect(withListener.removeEventListener).toHaveBeenCalledWith(
+        'change',
+        withListener.addEventListener.mock.calls[0][1]
+      );
+    });
   });
 });
