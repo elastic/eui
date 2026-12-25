@@ -22,4 +22,11 @@ export const useUpdateEffect = (effect: Function, deps: unknown[]) => {
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
+
+  // Skip the effect again when StrictMode unmounts and remounts effects
+  useEffect(() => {
+    return () => {
+      hasMounted.current = false;
+    };
+  }, []);
 };

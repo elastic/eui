@@ -61,6 +61,7 @@ export const EuiCopy: FunctionComponent<EuiCopyProps> = ({
   // then is a no-op that React 17 additionally warns about, so skip it.
   const isMountedRef = useRef(true);
   useEffect(() => {
+    isMountedRef.current = true;
     return () => {
       isMountedRef.current = false;
     };
