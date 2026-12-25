@@ -43,17 +43,19 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
       /* Sit below sticky column headers */
       z-index: ${levels.stickyHeader - 1};
 
-      /* The first row of cell actions need to be visible above the cell headers,
-       * but other cell actions that scroll past the sticky headers should not */
-      .euiDataGridRowCell[data-gridcell-visible-row-index='0'] > & {
-        z-index: ${levels.stickyHeader + 1};
-      }
-
       /* Increase non-visible hover zone, to reduce UX friction for
        * users mousing from the cell diagonally over to the actions */
-      ${cellSelectors.hoverZone} & {
+      ${cellSelectors.hoverZone} &,
+      &.euiDataGridRowCell__actionsWrapper--hoverZone {
         ${logicalCSS('min-width', '50%')}
         ${logicalCSS('padding-right', euiTheme.size.base)}
+      }
+
+      &.euiDataGridRowCell__actionsWrapper--below {
+        position: fixed;
+        ${logicalCSS('left', 'auto')}
+        ${logicalCSS('bottom', 'auto')}
+        z-index: ${levels.stickyHeader + 1};
       }
     `,
 
@@ -81,25 +83,50 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
         background-color: inherit;
       }
 
+      &.euiDataGridRowCell__actions--below {
+        ${logicalCSS('margin-bottom', 0)}
+        ${logicalCSS('margin-top', 0)}
+        border-radius: ${cellOutline.borderRadius};
+        ${logicalCSS('border-top-left-radius', 0)}
+
+        &::after {
+          ${logicalCSS('top', 'auto')}
+          ${logicalCSS('bottom', '100%')}
+        }
+      }
+
       /* When hovered and not focused, cell actions should match the gray focus outline */
-      ${cellSelectors.hoverColor} & {
+      ${cellSelectors.hoverColor} &,
+      .euiDataGridRowCell__actionsWrapper--below:not(:focus-within)
+        &.euiDataGridRowCell__actions--hoverColor {
         background-color: ${cellOutline.hoverColor};
         border-color: ${cellOutline.hoverColor};
+      }
+
+      &.euiDataGridRowCell__actions--marked {
+        background-color: ${cellOutline.markedColor};
+        border-color: ${cellOutline.markedColor};
       }
 
       ${euiCanAnimate} {
         transform: scaleY(0);
         transform-origin: bottom;
 
-        ${cellSelectors.showAnimation} & {
+        &.euiDataGridRowCell__actions--below {
+          transform-origin: top;
+        }
+
+        ${cellSelectors.showAnimation} &,
+        &.euiDataGridRowCell__actions--showAnimation {
           animation-duration: ${euiTheme.animation.fast};
-          animation-name: ${slideUp};
+          animation-name: ${slideOpen};
           animation-iteration-count: 1;
           animation-fill-mode: forwards;
         }
 
         /* Delay the actions showing on hover only, show instantly otherwise */
-        ${cellSelectors.hoverAnimation} & {
+        ${cellSelectors.hoverAnimation} &,
+        &.euiDataGridRowCell__actions--hoverAnimation {
           animation-delay: ${euiTheme.animation.slow};
         }
       }
@@ -135,7 +162,7 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
   };
 };
 
-const slideUp = keyframes`
+const slideOpen = keyframes`
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 `;
