@@ -147,7 +147,7 @@ export const useScrollCellIntoView = ({
       // get scroll position/height/width calculations and determine what level
       // of scroll adjustment the cell needs
       const getCell = () =>
-        outerGridRef.current!.querySelector<HTMLDivElement>(
+        outerGridRef.current?.querySelector<HTMLDivElement>(
           `[data-gridcell-column-index="${colIndex}"][data-gridcell-visible-row-index="${rowIndex}"]`
         );
       let cell = getCell();
@@ -157,8 +157,12 @@ export const useScrollCellIntoView = ({
       const cellIsInView = !!getCell();
       if (!cellIsInView) {
         gridRef.current.scrollToItem({ rowIndex, columnIndex: colIndex });
-        await new Promise(requestAnimationFrame); // The cell does not immediately render - we need to wait an async tick
-        cell = getCell();
+        // The cell does not immediately render. A concurrent root can take
+        // more than one frame, so wait a few frames for it.
+        for (let i = 0; i < 5 && !cell; i++) {
+          await new Promise(requestAnimationFrame);
+          cell = getCell();
+        }
       }
       if (!cell) return; // If for some reason we can't find a valid cell, short-circuit
 
