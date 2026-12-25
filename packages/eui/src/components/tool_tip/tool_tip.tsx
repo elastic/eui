@@ -20,6 +20,7 @@ import React, {
   type FocusEvent as ReactFocusEvent,
   HTMLAttributes,
 } from 'react';
+import { flushSync } from 'react-dom';
 import classNames from 'classnames';
 
 import { CommonProps } from '../common';
@@ -331,13 +332,16 @@ export const EuiToolTip = forwardRef<EuiToolTipRef, EuiToolTipProps>(
         repositionFn: positionToolTip,
         componentDefaults: componentDefaultsContext.EuiToolTip,
       });
+      // Scroll events fire before paint, but under React 18 `createRoot` state
+      // set here would render after paint, leaving the tooltip a frame behind
+      const onScroll = () => flushSync(positionToolTip);
 
       if (shouldReposition) {
-        window.addEventListener('scroll', positionToolTip, true);
+        window.addEventListener('scroll', onScroll, true);
       }
 
       return () => {
-        window.removeEventListener('scroll', positionToolTip, true);
+        window.removeEventListener('scroll', onScroll, true);
       };
     }, [
       repositionOnScroll,
