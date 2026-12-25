@@ -119,13 +119,9 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
         ${cellSelectors.showAnimation} &,
         &.euiDataGridRowCell__actions--showAnimation {
           animation-duration: ${euiTheme.animation.fast};
-          animation-name: ${slideUp};
+          animation-name: ${slideOpen};
           animation-iteration-count: 1;
           animation-fill-mode: forwards;
-        }
-
-        &.euiDataGridRowCell__actions--below.euiDataGridRowCell__actions--showAnimation {
-          animation-name: ${slideDown};
         }
 
         /* Delay the actions showing on hover only, show instantly otherwise */
@@ -166,12 +162,7 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
   };
 };
 
-const slideUp = keyframes`
-  from { transform: scaleY(0); }
-  to { transform: scaleY(1); }
-`;
-
-const slideDown = keyframes`
+const slideOpen = keyframes`
   from { transform: scaleY(0); }
   to { transform: scaleY(1); }
 `;

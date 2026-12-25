@@ -7,6 +7,7 @@
  */
 
 import React from 'react';
+import { act } from '@testing-library/react';
 import { render } from '../../../../test/rtl';
 
 import { EuiDataGridColumnCellAction } from '../../data_grid_types';
@@ -122,7 +123,8 @@ describe('EuiDataGridCellActions', () => {
   });
 
   describe('portaled below placement', () => {
-    it('portals actions below the cell and cleans up listeners on unmount', () => {
+    it('portals actions below the cell, tracks scroll visibility, and cleans up listeners on unmount', () => {
+      jest.useFakeTimers();
       const addSpy = jest.spyOn(window, 'addEventListener');
       const removeSpy = jest.spyOn(window, 'removeEventListener');
 
@@ -198,6 +200,7 @@ describe('EuiDataGridCellActions', () => {
       expect(portalWrapper?.style.top).toBe('73px');
       expect(portalWrapper?.style.left).toBe('24px');
       expect(portalWrapper?.style.visibility).toBe('visible');
+      expect(portalWrapper?.style.pointerEvents).toBe('');
 
       const actionsEl = portalWrapper?.querySelector(
         '.euiDataGridRowCell__actions'
@@ -217,6 +220,34 @@ describe('EuiDataGridCellActions', () => {
         y: 0,
         toJSON: () => {},
       });
+      act(() => {
+        window.dispatchEvent(new Event('scroll'));
+        jest.runOnlyPendingTimers();
+      });
+      expect(portalWrapper?.style.visibility).toBe('hidden');
+      expect(portalWrapper?.style.pointerEvents).toBe('none');
+
+      // Restore visibility after scrolling back into view
+      cellRectSpy.mockReturnValue({
+        top: 37,
+        bottom: 73,
+        left: 40,
+        right: 165,
+        width: 125,
+        height: 36,
+        x: 40,
+        y: 37,
+        toJSON: () => {},
+      });
+      act(() => {
+        window.dispatchEvent(new Event('scroll'));
+        jest.runOnlyPendingTimers();
+      });
+      expect(portalWrapper?.style.visibility).toBe('visible');
+      expect(portalWrapper?.style.pointerEvents).toBe('');
+      expect(portalWrapper?.style.top).toBe('73px');
+      expect(portalWrapper?.style.left).toBe('40px');
+
       const scrollCall = addSpy.mock.calls.find(([evt]) => evt === 'scroll');
       expect(scrollCall).toBeDefined();
 
@@ -229,6 +260,7 @@ describe('EuiDataGridCellActions', () => {
       gridEl.remove();
       addSpy.mockRestore();
       removeSpy.mockRestore();
+      jest.useRealTimers();
     });
 
     it('applies hoverZone and hoverColor classes when hovered without focus', () => {

@@ -13,7 +13,7 @@ import React, {
   useCallback,
   useLayoutEffect,
   useMemo,
-  useState,
+  useRef,
 } from 'react';
 import classNames from 'classnames';
 
@@ -66,25 +66,36 @@ export const EuiDataGridCellActions = ({
   onMouseLeave?: MouseEventHandler<HTMLDivElement>;
 }) => {
   const styles = useEuiMemoizedStyles(euiDataGridCellActionsStyles);
-  const [wrapperNode, setWrapperNode] = useState<HTMLDivElement | null>(null);
+  const isPortaledBelow = placement === 'below' && Boolean(cellEl);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const updatePositionRef = useRef<(() => void) | null>(null);
+
   const setWrapperRef = useCallback(
     (node: HTMLDivElement | null) => {
-      setWrapperNode(node);
+      wrapperRef.current = node;
       onWrapperRef?.(node);
+      if (node && isPortaledBelow) {
+        updatePositionRef.current?.();
+      }
     },
-    [onWrapperRef]
+    [isPortaledBelow, onWrapperRef]
   );
 
-  const isPortaledBelow = placement === 'below' && Boolean(cellEl);
   const isHoveredOnly = isHovered && !isFocused && !isPopoverOpen;
-  const isClosing = Boolean(cellEl?.hasAttribute('data-keyboard-closing'));
+  const isHoveredOnlyRef = useRef(isHoveredOnly);
+  isHoveredOnlyRef.current = isHoveredOnly;
+  const isClosing =
+    isPortaledBelow && Boolean(cellEl?.hasAttribute('data-keyboard-closing'));
   const isMarked =
+    isPortaledBelow &&
     Boolean(cellEl?.closest('.euiDataGridRow--marked')) &&
     (isFocused || isPopoverOpen);
 
   useLayoutEffect(() => {
-    const wrapper = wrapperNode;
-    if (!isPortaledBelow || !cellEl || !wrapper) return;
+    if (!isPortaledBelow || !cellEl) {
+      updatePositionRef.current = null;
+      return;
+    }
 
     const gridEl = cellEl.closest('.euiDataGrid') as HTMLElement | null;
     const scrollContainer = (cellEl.closest('.euiDataGrid__virtualized') ??
@@ -97,6 +108,9 @@ export const EuiDataGridCellActions = ({
 
     const updatePosition = () => {
       rafId = null;
+      const wrapper = wrapperRef.current;
+      if (!wrapper) return;
+
       const cellRect = cellEl.getBoundingClientRect();
       const containerRect = scrollContainer?.getBoundingClientRect();
       const headerRect = headerEl?.getBoundingClientRect();
@@ -120,16 +134,21 @@ export const EuiDataGridCellActions = ({
 
       if (wrapper.style.top === '') wrapper.style.top = '0px';
       if (wrapper.style.left === '') wrapper.style.left = '0px';
-      wrapper.style.minWidth = isHoveredOnly
+      wrapper.style.minWidth = isHoveredOnlyRef.current
         ? `${Math.round(cellRect.width * 0.5)}px`
         : '';
 
       const wrapperRect = wrapper.getBoundingClientRect();
-      const cbTop = wrapperRect.top - (parseFloat(wrapper.style.top) || 0);
-      const cbLeft = wrapperRect.left - (parseFloat(wrapper.style.left) || 0);
+      const hasLayout = wrapperRect.width > 0 || wrapperRect.height > 0;
+      const cbTop = hasLayout
+        ? wrapperRect.top - (parseFloat(wrapper.style.top) || 0)
+        : 0;
+      const cbLeft = hasLayout
+        ? wrapperRect.left - (parseFloat(wrapper.style.left) || 0)
+        : 0;
       const isRtl = getComputedStyle(cellEl).direction === 'rtl';
 
-      const targetLeft = isRtl
+      const unclampedLeft = isRtl
         ? (containerRect
             ? Math.min(cellRect.right, containerRect.right)
             : cellRect.right) - wrapperRect.width
@@ -137,9 +156,21 @@ export const EuiDataGridCellActions = ({
         ? Math.max(cellRect.left, containerRect.left)
         : cellRect.left;
 
+      const maxViewportLeft = Math.max(
+        0,
+        window.innerWidth - wrapperRect.width
+      );
+      const targetLeft = Math.min(Math.max(0, unclampedLeft), maxViewportLeft);
+
+      const maxViewportTop = Math.max(
+        0,
+        window.innerHeight - wrapperRect.height
+      );
+      const targetTop = Math.min(cellRect.bottom, maxViewportTop);
+
       wrapper.style.visibility = 'visible';
       wrapper.style.pointerEvents = '';
-      wrapper.style.top = `${cellRect.bottom - cbTop}px`;
+      wrapper.style.top = `${targetTop - cbTop}px`;
       wrapper.style.left = `${targetLeft - cbLeft}px`;
     };
 
@@ -149,6 +180,7 @@ export const EuiDataGridCellActions = ({
       }
     };
 
+    updatePositionRef.current = updatePosition;
     updatePosition();
 
     window.addEventListener('scroll', scheduleUpdate, {
@@ -163,15 +195,32 @@ export const EuiDataGridCellActions = ({
       resizeObserver.observe(cellEl);
     }
 
+    let mutationObserver: MutationObserver | undefined;
+    if (typeof window.MutationObserver !== 'undefined') {
+      mutationObserver = new window.MutationObserver(scheduleUpdate);
+      mutationObserver.observe(cellEl, {
+        attributes: true,
+        attributeFilter: ['style'],
+      });
+      if (cellEl.parentElement) {
+        mutationObserver.observe(cellEl.parentElement, {
+          attributes: true,
+          attributeFilter: ['style'],
+        });
+      }
+    }
+
     return () => {
+      updatePositionRef.current = null;
       if (rafId != null) {
         window.cancelAnimationFrame(rafId);
       }
       window.removeEventListener('scroll', scheduleUpdate, { capture: true });
       window.removeEventListener('resize', scheduleUpdate);
       resizeObserver?.disconnect();
+      mutationObserver?.disconnect();
     };
-  }, [isPortaledBelow, cellEl, isHoveredOnly, wrapperNode]);
+  }, [isPortaledBelow, cellEl, colIndex, rowIndex]);
 
   // Note: The cell expand button/expansion popover is *always* rendered if
   // column.cellActions is present (regardless of column.isExpandable).
