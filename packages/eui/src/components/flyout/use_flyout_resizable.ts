@@ -9,6 +9,7 @@
 import React, {
   useCallback,
   useEffect,
+  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -138,10 +139,11 @@ export const useEuiFlyoutResizable = ({
     _setFlyoutWidth(width);
   }, []);
 
-  // Must use state for the flyout ref in order for the useEffect to be correctly called after render
+  // Must use state for the flyout ref in order for the effect to be correctly called after render
   const [flyoutRef, setFlyoutRef] = useState<HTMLElement | null>(null);
 
-  useEffect(() => {
+  // A layout effect, so the flyout is never painted at its unclamped width
+  useLayoutEffect(() => {
     if (!enabled) return; // Don't measure when resizing is disabled
     if (!flyoutWidth && flyoutRef) {
       setFlyoutWidth(getFlyoutMinMaxWidth(flyoutRef.offsetWidth));
