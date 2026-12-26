@@ -7,6 +7,8 @@
  */
 
 import {
+  useCallback,
+  useEffect,
   useLayoutEffect,
   useState,
   useContext,
@@ -43,7 +45,7 @@ export const useFinalGridDimensions = ({
   const [fullScreenHeight, setFullScreenHeight] = useState(0);
 
   // Set the wrapper height on load, whenever the grid wrapper resizes, and whenever rowCount changes
-  useLayoutEffect(() => {
+  const measureHeight = useCallback(() => {
     if (!wrapperRef.current) return;
     const wrapperHeight = wrapperRef.current.getBoundingClientRect().height;
 
@@ -58,13 +60,15 @@ export const useFinalGridDimensions = ({
         setHeight(wrapperHeight);
       }
     }
-  }, [
-    rowCount,
-    isFullScreen,
-    wrapperDimensions.height,
-    unconstrainedHeight,
-    wrapperRef,
-  ]);
+  }, [isFullScreen, unconstrainedHeight, wrapperRef]);
+  // Before paint until the height is known, so the grid doesn't mount every
+  // row at its unconstrained height. This sets the height at most once
+  useLayoutEffect(() => {
+    if (height === undefined) measureHeight();
+  }, [measureHeight, height, rowCount, wrapperDimensions.height]);
+  // Passive after that, like useVirtualizeContainerWidth: the height follows
+  // the scroll bars, which can flip each other and loop in a layout effect
+  useEffect(measureHeight, [measureHeight, rowCount, wrapperDimensions.height]);
 
   // Set the wrapper width on load and whenever the grid wrapper resizes
   useLayoutEffect(() => {
@@ -193,13 +197,16 @@ export const useVirtualizeContainerWidth = (
   const [scrollBarWidth, setScrollBarWidth] = useState(0);
   useResizeObserver(virtualizeContainerRef.current);
 
-  // No dependencies on purpose: the scroll bar can toggle on any commit
-  useLayoutEffect(() => {
+  const readScrollBarWidth = () => {
     const container = virtualizeContainerRef.current;
     if (container) {
       setScrollBarWidth(container.offsetWidth - container.clientWidth);
     }
-  });
+  };
+  // No dependencies on purpose: the scroll bar can toggle on any commit.
+  // Passive on purpose: a horizontal scroll bar can flip the vertical one, and
+  // in a layout effect that loop re-renders synchronously until React throws
+  useEffect(readScrollBarWidth);
 
   // Derived from gridWidth rather than the container's clientWidth, so a grid
   // width change applies in the same render instead of after the effect
