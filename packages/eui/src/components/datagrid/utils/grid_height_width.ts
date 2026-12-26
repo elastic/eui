@@ -105,6 +105,7 @@ export const useUnconstrainedHeight = ({
   headerRowHeight,
   footerRowHeight,
   scrollBarHeight,
+  hasHorizontalOverflow,
   innerGridRef,
 }: {
   rowHeightUtils: RowHeightUtilsType;
@@ -115,6 +116,7 @@ export const useUnconstrainedHeight = ({
   headerRowHeight: number;
   footerRowHeight: number;
   scrollBarHeight: number;
+  hasHorizontalOverflow: boolean;
   innerGridRef: React.MutableRefObject<HTMLDivElement | null>;
 }) => {
   const { getCorrectRowIndex } = useContext(DataGridSortedContext);
@@ -159,7 +161,10 @@ export const useUnconstrainedHeight = ({
       knownHeight + // computed pixel height of the known rows
       headerRowHeight + // account for header
       footerRowHeight + // account for footer
-      scrollBarHeight; // account for horizontal scrollbar
+      // Gated by the column widths, not only the DOM bar: the DOM bar also
+      // depends on the vertical bar, which depends on this height, and the
+      // two can flip each other forever
+      (hasHorizontalOverflow ? scrollBarHeight : 0); // account for horizontal scrollbar
 
     return unconstrainedHeight;
   }, [
@@ -171,6 +176,7 @@ export const useUnconstrainedHeight = ({
     getCorrectRowIndex,
     rowHeightUtils,
     rowHeightsOptions,
+    hasHorizontalOverflow,
     scrollBarHeight,
   ]);
 };
