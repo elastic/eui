@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { StrictMode } from 'react';
 import { render } from '@testing-library/react';
 
 import { useUpdateEffect } from './useUpdateEffect';
@@ -32,6 +32,14 @@ describe('useUpdateEffect', () => {
     render(<MockComponent />);
 
     expect(mockEffect).not.toHaveBeenCalled();
+  });
+
+  it('does not invoke the passed effect on initial mount in StrictMode', () => {
+    const { rerender } = render(<MockComponent />, { wrapper: StrictMode });
+    expect(mockEffect).not.toHaveBeenCalled();
+
+    rerender(<MockComponent test={true} />);
+    expect(mockEffect).toHaveBeenCalledTimes(1);
   });
 
   it('invokes the passed effect on each component update/rerender', () => {

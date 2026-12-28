@@ -253,6 +253,8 @@ export const EuiGlobalToastList: FunctionComponent<EuiGlobalToastListProps> = ({
         if (toastIdToTimerMap.current.hasOwnProperty(toastId)) {
           const timer = toastIdToTimerMap.current[toastId]; // eslint-disable-line react-hooks/exhaustive-deps
           timer.clear();
+          // Lets toasts be rescheduled when StrictMode remounts effects
+          delete toastIdToTimerMap.current[toastId];
         }
       }
     };

@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { StrictMode } from 'react';
 import { act, fireEvent } from '@testing-library/react';
 import { requiredProps } from '../../test';
 import { render, within } from '../../test/rtl';
@@ -154,6 +154,23 @@ describe('EuiGlobalToastList', () => {
           jest.advanceTimersByTime(1);
         });
         expect(dismissToastSpy).toHaveBeenCalled();
+      });
+
+      test('toastLifeTimeMs dismisses initial toasts in StrictMode', () => {
+        const dismissToastSpy = jest.fn();
+        render(
+          <EuiGlobalToastList
+            toasts={[{ id: 'b' }]}
+            dismissToast={dismissToastSpy}
+            toastLifeTimeMs={10}
+          />,
+          { wrapper: StrictMode }
+        );
+
+        act(() => {
+          jest.advanceTimersByTime(10 + TOAST_FADE_OUT_MS);
+        });
+        expect(dismissToastSpy).toHaveBeenCalledTimes(1);
       });
 
       test('toastLifeTimeMs is overrideable by individidual toasts', () => {

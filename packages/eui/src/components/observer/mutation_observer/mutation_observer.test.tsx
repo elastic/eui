@@ -6,7 +6,12 @@
  * Side Public License, v 1.
  */
 
-import React, { FunctionComponent, useState, PropsWithChildren } from 'react';
+import React, {
+  FunctionComponent,
+  useState,
+  PropsWithChildren,
+  StrictMode,
+} from 'react';
 import { EuiMutationObserver, useMutationObserver } from './mutation_observer';
 import { sleep } from '../../../test';
 import { render } from '../../../test/rtl';
@@ -40,6 +45,24 @@ describe('EuiMutationObserver', () => {
 
     rerender(<Wrapper value={6} />);
 
+    await waitforMutationObserver();
+
+    expect(onMutation).toHaveBeenCalledTimes(1);
+  });
+
+  it('watches for a mutation in StrictMode', async () => {
+    const onMutation = jest.fn();
+    const { getByText } = render(
+      <EuiMutationObserver
+        observerOptions={{ attributes: true }}
+        onMutation={onMutation}
+      >
+        {(mutationRef) => <div ref={mutationRef}>Hello World</div>}
+      </EuiMutationObserver>,
+      { wrapper: StrictMode }
+    );
+
+    getByText('Hello World').setAttribute('data-test-ref', '1');
     await waitforMutationObserver();
 
     expect(onMutation).toHaveBeenCalledTimes(1);

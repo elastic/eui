@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { StrictMode } from 'react';
 import { fireEvent } from '@testing-library/react';
 import { render } from '../../test/rtl';
 import { requiredProps } from '../../test';
@@ -84,6 +84,19 @@ describe('EuiCopy', () => {
 
       fireEvent.blur(getByRole('button'));
       expect(queryByRole('tooltip')).not.toBeInTheDocument();
+    });
+
+    it('shows afterMessage in StrictMode', () => {
+      const { getByRole } = render(
+        <EuiCopy textToCopy="some text" afterMessage="successfully copied">
+          {(copy) => <button onClick={copy}>Click to copy input text</button>}
+        </EuiCopy>,
+        { wrapper: StrictMode }
+      );
+
+      fireEvent.click(getByRole('button'));
+
+      expect(getByRole('tooltip')).toHaveTextContent('successfully copied');
     });
 
     it('announces `afterMessage` with an `aria-live` region after copy', () => {
