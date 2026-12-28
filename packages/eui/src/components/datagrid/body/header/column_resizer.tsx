@@ -27,33 +27,36 @@ export const EuiDataGridColumnResizer: FunctionComponent<
   const styles = useEuiMemoizedStyles(euiDataGridColumnResizerStyles);
 
   const [offset, setOffset] = useState(0);
+  // `mouseup` can arrive before React renders the last `mousemove`,
+  // so the drag end reads the offset from here instead of state
+  const offsetRef = useRef(0);
   const initialX = useRef(0);
 
   // Handlers are bound to `window`, so they must stay stable to be removed
   // and read current values from a ref
-  const latest = useLatest({ columnId, columnWidth, setColumnWidth, offset });
+  const latest = useLatest({ columnId, columnWidth, setColumnWidth });
 
   const onMouseMove = useCallback(
     (e: { pageX: number }) => {
       const { columnWidth } = latest.current!;
 
-      setOffset(
-        Math.max(
-          e.pageX - initialX.current,
-          -(columnWidth - MINIMUM_COLUMN_WIDTH)
-        )
+      offsetRef.current = Math.max(
+        e.pageX - initialX.current,
+        -(columnWidth - MINIMUM_COLUMN_WIDTH)
       );
+      setOffset(offsetRef.current);
     },
     [latest]
   );
 
   const onMouseUp = useCallback(() => {
-    const { columnId, columnWidth, setColumnWidth, offset } = latest.current!;
+    const { columnId, columnWidth, setColumnWidth } = latest.current!;
 
     setColumnWidth(
       columnId,
-      Math.max(MINIMUM_COLUMN_WIDTH, columnWidth + offset)
+      Math.max(MINIMUM_COLUMN_WIDTH, columnWidth + offsetRef.current)
     );
+    offsetRef.current = 0;
     setOffset(0);
 
     window.removeEventListener('mouseup', onMouseUp);
