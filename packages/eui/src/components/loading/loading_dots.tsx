@@ -25,6 +25,7 @@ import { useEuiI18n } from '../i18n';
 import { useWindowMediaMatcher } from '../provider/system_defaults/match_media_hook';
 import { icon as EuiIconLogoElastic } from '../icon/assets/logo_elastic';
 
+import { ELASTIC_COLORS } from './_elastic_colors';
 import { useLoadingAriaLabel } from './_loading_strings';
 import { euiLoadingDotsStyles, VIEW_BOX_SIZE } from './loading_dots.styles';
 
@@ -98,12 +99,12 @@ const CORNER_CELLS = new Set([0, 3, 12, 15]);
 // Same colors and order as the paths in `logoElastic`. Centers are in its viewBox.
 // The icon is generated, so keep them in sync manually.
 const LOGO_PIECES = [
-  { color: '#0B64DD', center: [25.49, 16.77], cell: 11 },
-  { color: '#9ADC30', center: [23.88, 24.86], cell: 10 },
-  { color: '#1BA9F5', center: [6.43, 15.25], cell: 4 },
-  { color: '#F04E98', center: [8.14, 7.16], cell: 5 },
-  { color: '#02BCB7', center: [13.02, 22.91], cell: 9 },
-  { color: '#FEC514', center: [18.99, 9.26], cell: 6 },
+  { color: ELASTIC_COLORS.blue, center: [25.49, 16.77], cell: 11 },
+  { color: ELASTIC_COLORS.green, center: [23.88, 24.86], cell: 10 },
+  { color: ELASTIC_COLORS.lightBlue, center: [6.43, 15.25], cell: 4 },
+  { color: ELASTIC_COLORS.pink, center: [8.14, 7.16], cell: 5 },
+  { color: ELASTIC_COLORS.teal, center: [13.02, 22.91], cell: 9 },
+  { color: ELASTIC_COLORS.yellow, center: [18.99, 9.26], cell: 6 },
 ] as const;
 
 type LoadingDotStyle = CSSProperties & {

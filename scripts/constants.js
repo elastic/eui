@@ -1,4 +1,9 @@
-const IGNORE_BUILD = ['**/webpack.config.js', '**/*.d.ts'];
+const IGNORE_BUILD = [
+  '**/webpack.config.js',
+  '**/*.d.ts',
+  // Build-time only, see packages/eui/scripts/build-static-assets.js
+  '**/static/build.ts',
+];
 const IGNORE_TESTS = [
   '**/*.test.js',
   '**/*.test.ts',

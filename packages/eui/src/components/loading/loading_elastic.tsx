@@ -20,6 +20,9 @@ export interface EuiLoadingElasticProps {
   size?: EuiLoadingElasticSize;
 }
 
+/**
+ * @deprecated Use `EuiLoadingSpinner` instead.
+ */
 export const EuiLoadingElastic: FunctionComponent<
   CommonProps & HTMLAttributes<HTMLDivElement> & EuiLoadingElasticProps
 > = ({ size = 'm', className, 'aria-label': ariaLabel, ...rest }) => {

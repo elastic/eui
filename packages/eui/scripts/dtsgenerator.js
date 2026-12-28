@@ -38,6 +38,7 @@ const generator = dtsGenerator({
     '**/*.mock.{ts,tsx}',
     '**/__mocks__/*',
     'src/test/**/*', // Separate d.ts files are generated for test utils
+    '**/static/build.ts', // Build-time only, see scripts/build-static-assets.js
     '**/*.docgen.tsx', // Don't include "components" generated just for react-docgen
     '**/*.mdx', // Don't include storybook mdx files
     'cypress/**/*',
