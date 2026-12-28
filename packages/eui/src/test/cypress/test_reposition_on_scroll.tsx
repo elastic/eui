@@ -74,7 +74,24 @@ export const testRepositionOnScroll = ({
 
   cy.get('@panel').then(($panel) => {
     const initialRect = $panel[0].getBoundingClientRect();
-    cy.scrollTo(0, 500);
+
+    // Scroll events fire before the next animation frame, so the panel should
+    // already be repositioned when it is painted
+    cy.window()
+      .then(
+        (win) =>
+          new Cypress.Promise<DOMRect>((resolve) => {
+            win.scrollTo(0, 500);
+            win.requestAnimationFrame(() =>
+              resolve($panel[0].getBoundingClientRect())
+            );
+          })
+      )
+      .then((firstFrameRect) => {
+        if (shouldReposition) {
+          expect(firstFrameRect.top).to.equal(initialRect.top);
+        }
+      });
 
     // Wait for re-positioning to finish
     cy.get('@panel')
