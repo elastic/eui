@@ -26,6 +26,7 @@ import {
   EuiAutoSizeHorizontal,
 } from '../auto_sizer';
 import { nodeToHtml } from './utils';
+import { flushSyncScroll } from '../../services/react_window';
 
 type VirtualizedElementProps = Pick<
   ComponentProps<typeof EuiCodeBlockVirtualized>,
@@ -45,10 +46,16 @@ const VirtualizedElementPropsContext = createContext<VirtualizedElementProps>({
 // container as react-window requires this to be stable for scroll calculations.
 // Instead, inject it into the inner virtualized element.
 const VirtualizedOuterElement = memo(
-  forwardRef<any, any>(({ style, ...props }, ref) => {
+  forwardRef<any, any>(({ style, onScroll, ...props }, ref) => {
     const { preProps } = useContext(VirtualizedElementPropsContext);
     return (
-      <pre style={logicalStyles(style)} {...props} ref={ref} {...preProps} />
+      <pre
+        style={logicalStyles(style)}
+        onScroll={flushSyncScroll(onScroll)}
+        {...props}
+        ref={ref}
+        {...preProps}
+      />
     );
   })
 );
