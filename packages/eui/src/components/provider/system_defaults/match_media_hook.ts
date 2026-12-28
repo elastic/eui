@@ -23,13 +23,14 @@ export const useWindowMediaMatcher = (mediaQuery: string) => {
     };
 
     // Optional chaining here is for test environments - SSR should not run useEffect
-    window.matchMedia?.(mediaQuery).addEventListener?.('change', eventListener);
+    // matchMedia returns a new object on every call, so the listener has to be
+    // removed from the same one it was added to
+    const mediaQueryList = window.matchMedia?.(mediaQuery);
+    mediaQueryList?.addEventListener?.('change', eventListener);
 
     // Clean up the listener on unmount
     return () => {
-      window
-        .matchMedia?.(mediaQuery)
-        .removeEventListener?.('change', eventListener);
+      mediaQueryList?.removeEventListener?.('change', eventListener);
     };
   }, [mediaQuery]);
 
