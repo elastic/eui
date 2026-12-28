@@ -31,6 +31,7 @@ import {
 import { EuiHighlight } from '../../highlight';
 import { EuiMark } from '../../mark';
 import { EuiTextTruncate } from '../../text_truncate';
+import { FlushSyncOuterElement } from '../../../services/react_window';
 
 import type { EuiSelectableOption } from '../selectable_option';
 import type {
@@ -565,6 +566,7 @@ export class EuiSelectableList<T> extends Component<
       outerRef: this.removeScrollableTabStop,
       innerRef: this.setListBoxRef,
       innerElementType: 'ul',
+      outerElementType: FlushSyncOuterElement,
       itemCount: optionArray.length,
       itemData: itemData,
       itemSize: this.getItemSize,

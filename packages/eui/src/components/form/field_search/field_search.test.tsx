@@ -6,7 +6,8 @@
  * Side Public License, v 1.
  */
 
-import React from 'react';
+import React, { StrictMode } from 'react';
+import { fireEvent } from '@testing-library/react';
 import { requiredProps } from '../../../test/required_props';
 import { shouldRenderCustomStyles } from '../../../test/internal';
 import { render } from '../../../test/rtl';
@@ -85,6 +86,17 @@ describe('EuiFieldSearch', () => {
 
       expect(container.firstChild).toMatchSnapshot();
     });
+  });
+
+  test('calls onSearch once per change in StrictMode', () => {
+    const onSearch = jest.fn();
+    const { getByRole } = render(<EuiFieldSearch onSearch={onSearch} />, {
+      wrapper: StrictMode,
+    });
+
+    fireEvent.change(getByRole('searchbox'), { target: { value: 'abc' } });
+
+    expect(onSearch.mock.calls).toEqual([['abc']]);
   });
 
   describe('inherits', () => {

@@ -129,6 +129,10 @@ export class EuiFieldSearchClass extends Component<
       }
     };
     this.inputElement.addEventListener('change', onChange);
+    this.cleanups.push(() => {
+      if (!this.inputElement) return;
+      this.inputElement.removeEventListener('change', onChange);
+    });
   }
 
   onClear = () => {

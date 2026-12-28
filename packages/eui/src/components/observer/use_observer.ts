@@ -47,8 +47,15 @@ export const useObserver = (
     if (childNodeRef.current == null) {
       throw new Error(`${componentNameRef.current} did not receive a ref`);
     }
+    // StrictMode unmounts and remounts effects without re-attaching refs, so
+    // the observer disconnected below has to be re-created here
+    if (observerRef.current == null) {
+      observerRef.current =
+        beginObserveRef.current(childNodeRef.current) ?? null;
+    }
     return () => {
       observerRef.current?.disconnect();
+      observerRef.current = null;
     };
   }, []);
 

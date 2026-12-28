@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { fireEvent } from '@testing-library/react';
+import { act, fireEvent } from '@testing-library/react';
 import { render } from '../../../../test/rtl';
 
 import { EuiDataGridColumnResizer } from './column_resizer';
@@ -99,6 +99,22 @@ describe('EuiDataGridColumnResizer', () => {
       expect(removeEventListenerSpy).toHaveBeenCalledWith('mouseup', anyFn);
       expect(removeEventListenerSpy).toHaveBeenCalledWith('mousemove', anyFn);
       expect(removeEventListenerSpy).toHaveBeenCalledWith('blur', anyFn);
+    });
+
+    it('uses the last move when the drag ends before it renders', () => {
+      const { getByTestSubject } = render(
+        <EuiDataGridColumnResizer {...props} />
+      );
+
+      fireEvent.mouseDown(getByTestSubject('dataGridColumnResizer'), {
+        clientX: 100,
+      });
+      act(() => {
+        dragTo(130);
+        endDrag();
+      });
+
+      expect(props.setColumnWidth).toHaveBeenCalledWith('someColumn', 80);
     });
 
     it('uses the latest columnWidth instead of the one captured on mouse down', () => {
