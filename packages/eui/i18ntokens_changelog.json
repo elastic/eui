@@ -1,5 +1,35 @@
 [
   {
+    "version": "124.1.0",
+    "changes": [
+      {
+        "token": "euiLoadingText.loading",
+        "changeType": "added",
+        "value": "Loading"
+      },
+      {
+        "token": "euiLoadingText.finished",
+        "changeType": "added",
+        "value": "{label} finished"
+      },
+      {
+        "token": "euiLoadingDots.finished",
+        "changeType": "added",
+        "value": "{label} finished"
+      },
+      {
+        "token": "euiComboBoxInput.collapsedSelections",
+        "changeType": "added",
+        "value": "Show {count} hidden selections"
+      },
+      {
+        "token": "euiComboBoxInput.collapsedSelectionsDialog",
+        "changeType": "added",
+        "value": "Hidden selections"
+      }
+    ]
+  },
+  {
     "version": "124.0.0",
     "changes": [
       {

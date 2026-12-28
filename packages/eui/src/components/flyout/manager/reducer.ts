@@ -16,6 +16,7 @@ import {
   ACTION_SET_MAXIMIZED,
   ACTION_SET_RESTORED_WIDTH,
   ACTION_SET_RESIZABLE,
+  ACTION_SET_TITLE,
   ACTION_SET_PAGINATION,
   ACTION_SET_ACTIVITY_STAGE,
   ACTION_GO_BACK,
@@ -78,6 +79,153 @@ const moveHistoryGroupToTop = (
   });
 
   return [...otherSessions, ...groupSessions];
+};
+
+/**
+ * Makes the target session current. When it is in the current history group,
+ * only the group's newer sessions are removed and the group moves to the top.
+ * When it is in another group, every newer session is removed.
+ */
+const goToMainFlyout = (
+  state: EuiFlyoutManagerState,
+  flyoutId: string
+): EuiFlyoutManagerState => {
+  const currentSessionIndex = state.sessions.length - 1;
+  const targetSessionIndex = state.sessions.findIndex(
+    (session) => session.mainFlyoutId === flyoutId
+  );
+
+  if (targetSessionIndex === -1) {
+    return state; // Target flyout not found
+  }
+
+  const currentSession = state.sessions[currentSessionIndex];
+  const targetSession = state.sessions[targetSessionIndex];
+
+  // Group-local navigation: keep other history groups, remove only newer sessions in target's group,
+  // then bring that group to the top.
+  if (targetSession.historyKey === currentSession.historyKey) {
+    const flyoutsToRemove = new Set<string>();
+    const sessionsAfterTargetInGroup = state.sessions.filter(
+      (session, index) =>
+        index > targetSessionIndex &&
+        session.historyKey === targetSession.historyKey
+    );
+
+    sessionsAfterTargetInGroup.forEach((session) => {
+      addSessionFlyoutsToRemove(session, flyoutsToRemove);
+    });
+
+    const sessionsWithoutRemoved = state.sessions.filter(
+      (session) =>
+        !sessionsAfterTargetInGroup.some(
+          (removed) => removed.mainFlyoutId === session.mainFlyoutId
+        )
+    );
+    const reorderedSessions = moveHistoryGroupToTop(
+      sessionsWithoutRemoved,
+      targetSession.historyKey
+    );
+    const newFlyouts = state.flyouts.filter(
+      (f) => !flyoutsToRemove.has(f.flyoutId)
+    );
+
+    return { ...state, sessions: reorderedSessions, flyouts: newFlyouts };
+  }
+
+  const sessionsToClose = state.sessions.slice(targetSessionIndex + 1);
+  const flyoutsToRemove = new Set<string>();
+  sessionsToClose.forEach((session) => {
+    addSessionFlyoutsToRemove(session, flyoutsToRemove);
+  });
+
+  const newFlyouts = state.flyouts.filter(
+    (f) => !flyoutsToRemove.has(f.flyoutId)
+  );
+  const newSessions = state.sessions.slice(0, targetSessionIndex + 1);
+
+  return { ...state, sessions: newSessions, flyouts: newFlyouts };
+};
+
+/** Pops the current session to one of its `childHistory` entries. */
+const popToChildInCurrentSession = (
+  state: EuiFlyoutManagerState,
+  flyoutId: string
+): EuiFlyoutManagerState => {
+  const currentSessionIndex = state.sessions.length - 1;
+  const currentSession = state.sessions[currentSessionIndex];
+  const childHistory = currentSession.childHistory ?? [];
+  const targetIndex = childHistory.findIndex(
+    (entry) => entry.flyoutId === flyoutId
+  );
+
+  if (targetIndex === -1) {
+    return state; // Target child not in history
+  }
+
+  const targetEntry = childHistory[targetIndex];
+  const newChildHistory = childHistory.slice(0, targetIndex);
+
+  const flyoutsToRemove = new Set<string>();
+  if (currentSession.childFlyoutId) {
+    flyoutsToRemove.add(currentSession.childFlyoutId);
+  }
+  childHistory.slice(targetIndex + 1).forEach((e) => {
+    flyoutsToRemove.add(e.flyoutId);
+  });
+
+  const newFlyouts = state.flyouts.filter(
+    (f) => !flyoutsToRemove.has(f.flyoutId)
+  );
+
+  const updatedSessions = [...state.sessions];
+  updatedSessions[currentSessionIndex] = {
+    ...currentSession,
+    childHistory: newChildHistory,
+    childFlyoutId: targetEntry.flyoutId,
+    childTitle: targetEntry.title,
+    childIconType: targetEntry.iconType,
+  };
+
+  return { ...state, sessions: updatedSessions, flyouts: newFlyouts };
+};
+
+/**
+ * Goes to a child of any session in the current history group, whether it is
+ * that session's current child or one in its `childHistory`. When the child
+ * belongs to an earlier session, that session becomes current in the same
+ * update.
+ */
+const goToChildFlyout = (
+  state: EuiFlyoutManagerState,
+  flyoutId: string
+): EuiFlyoutManagerState => {
+  const currentSession = state.sessions[state.sessions.length - 1];
+  if (!currentSession) {
+    return state;
+  }
+
+  const owningSession = state.sessions.find(
+    (session) =>
+      session.historyKey === currentSession.historyKey &&
+      (session.childFlyoutId === flyoutId ||
+        (session.childHistory ?? []).some(
+          (entry) => entry.flyoutId === flyoutId
+        ))
+  );
+  if (!owningSession) {
+    return state;
+  }
+
+  const navigated =
+    owningSession === currentSession
+      ? state
+      : goToMainFlyout(state, owningSession.mainFlyoutId);
+
+  if (owningSession.childFlyoutId === flyoutId) {
+    return navigated;
+  }
+  return popToChildInCurrentSession(navigated, flyoutId);
 };
 
 /**
@@ -254,22 +402,39 @@ export function flyoutManagerReducer(
         );
 
         if (sessionToRemove) {
-          // Remove all flyouts associated with this session (main + current child + child history)
-          const flyoutsToRemove = new Set([action.flyoutId]);
-          if (sessionToRemove.childFlyoutId) {
-            flyoutsToRemove.add(sessionToRemove.childFlyoutId);
-          }
-          (sessionToRemove.childHistory ?? []).forEach((entry) =>
-            flyoutsToRemove.add(entry.flyoutId)
+          const sessionToRemoveIndex = state.sessions.indexOf(sessionToRemove);
+          const sessionsToRemove = state.sessions.filter(
+            (session, index) =>
+              session === sessionToRemove ||
+              (action.includeNewerSessions &&
+                index > sessionToRemoveIndex &&
+                session.historyKey === sessionToRemove.historyKey)
           );
+
+          const flyoutsToRemove = new Set<string>();
+          sessionsToRemove.forEach((session) => {
+            addSessionFlyoutsToRemove(session, flyoutsToRemove);
+          });
 
           const newFlyouts = state.flyouts.filter(
             (f) => !flyoutsToRemove.has(f.flyoutId)
           );
 
-          const newSessions = state.sessions.filter(
-            (session) => session.mainFlyoutId !== action.flyoutId
+          let newSessions = state.sessions.filter(
+            (session) => !sessionsToRemove.includes(session)
           );
+
+          // Removing the current session hands focus to the group's remaining
+          // sessions, not to whichever unrelated session sits just below.
+          const removesCurrentSession = sessionsToRemove.includes(
+            state.sessions[state.sessions.length - 1]
+          );
+          if (action.includeNewerSessions && removesCurrentSession) {
+            newSessions = moveHistoryGroupToTop(
+              newSessions,
+              sessionToRemove.historyKey
+            );
+          }
 
           let newCurrentZIndex = state.currentZIndex;
           if (newSessions.length === 0 && state.unmanagedFlyouts.length === 0) {
@@ -474,6 +639,56 @@ export function flyoutManagerReducer(
       return { ...state, flyouts: updatedFlyouts };
     }
 
+    // Update the title and icon of a registered flyout in place. A main flyout
+    // updates its session; a child updates the session's current child and any
+    // matching history entry. No-op if nothing changes.
+    case ACTION_SET_TITLE: {
+      const { flyoutId, title, iconType } = action;
+      let changed = false;
+
+      const updatedSessions = state.sessions.map((session) => {
+        let updated = session;
+
+        if (
+          session.mainFlyoutId === flyoutId &&
+          (session.title !== title || session.iconType !== iconType)
+        ) {
+          updated = { ...updated, title, iconType };
+        }
+
+        if (
+          session.childFlyoutId === flyoutId &&
+          (session.childTitle !== title || session.childIconType !== iconType)
+        ) {
+          updated = { ...updated, childTitle: title, childIconType: iconType };
+        }
+
+        const history = session.childHistory ?? [];
+        const needsHistoryUpdate = history.some(
+          (entry) =>
+            entry.flyoutId === flyoutId &&
+            (entry.title !== title || entry.iconType !== iconType)
+        );
+        if (needsHistoryUpdate) {
+          updated = {
+            ...updated,
+            childHistory: history.map((entry) =>
+              entry.flyoutId === flyoutId
+                ? { ...entry, title, iconType }
+                : entry
+            ),
+          };
+        }
+
+        if (updated !== session) {
+          changed = true;
+        }
+        return updated;
+      });
+
+      return changed ? { ...state, sessions: updatedSessions } : state;
+    }
+
     // Update a flyout's menu pagination. No-op if unchanged or missing.
     case ACTION_SET_PAGINATION: {
       const { flyoutId, pagination } = action;
@@ -559,104 +774,16 @@ export function flyoutManagerReducer(
       return { ...state, sessions: newSessions, flyouts: newFlyouts };
     }
 
-    // Navigate to a specific flyout (by main session or by child in current session's history)
+    // Navigate to a specific flyout: a main session, or a child of any session
+    // in the current group (its current child or one in its `childHistory`)
     case ACTION_GO_TO_FLYOUT: {
       const { flyoutId, level } = action;
-      const currentSessionIndex = state.sessions.length - 1;
 
-      if (level === LEVEL_CHILD && state.sessions.length > 0) {
-        const currentSession = state.sessions[currentSessionIndex];
-        const childHistory = currentSession.childHistory ?? [];
-        const targetIndex = childHistory.findIndex(
-          (entry) => entry.flyoutId === flyoutId
-        );
-
-        if (targetIndex === -1) {
-          return state; // Target child not in history
-        }
-
-        const targetEntry = childHistory[targetIndex];
-        const newChildHistory = childHistory.slice(0, targetIndex);
-
-        const flyoutsToRemove = new Set<string>();
-        if (currentSession.childFlyoutId) {
-          flyoutsToRemove.add(currentSession.childFlyoutId);
-        }
-        childHistory.slice(targetIndex + 1).forEach((e) => {
-          flyoutsToRemove.add(e.flyoutId);
-        });
-
-        const newFlyouts = state.flyouts.filter(
-          (f) => !flyoutsToRemove.has(f.flyoutId)
-        );
-
-        const updatedSessions = [...state.sessions];
-        updatedSessions[currentSessionIndex] = {
-          ...currentSession,
-          childHistory: newChildHistory,
-          childFlyoutId: targetEntry.flyoutId,
-          childTitle: targetEntry.title,
-          childIconType: targetEntry.iconType,
-        };
-
-        return { ...state, sessions: updatedSessions, flyouts: newFlyouts };
+      if (level === LEVEL_CHILD) {
+        return goToChildFlyout(state, flyoutId);
       }
 
-      // Navigate by main flyout: remove all sessions after the target
-      const targetSessionIndex = state.sessions.findIndex(
-        (session) => session.mainFlyoutId === flyoutId
-      );
-
-      if (targetSessionIndex === -1) {
-        return state; // Target flyout not found
-      }
-
-      const currentSession = state.sessions[currentSessionIndex];
-      const targetSession = state.sessions[targetSessionIndex];
-
-      // Group-local navigation: keep other history groups, remove only newer sessions in target's group,
-      // then bring that group to the top.
-      if (targetSession.historyKey === currentSession.historyKey) {
-        const flyoutsToRemove = new Set<string>();
-        const sessionsAfterTargetInGroup = state.sessions.filter(
-          (session, index) =>
-            index > targetSessionIndex &&
-            session.historyKey === targetSession.historyKey
-        );
-
-        sessionsAfterTargetInGroup.forEach((session) => {
-          addSessionFlyoutsToRemove(session, flyoutsToRemove);
-        });
-
-        const sessionsWithoutRemoved = state.sessions.filter(
-          (session) =>
-            !sessionsAfterTargetInGroup.some(
-              (removed) => removed.mainFlyoutId === session.mainFlyoutId
-            )
-        );
-        const reorderedSessions = moveHistoryGroupToTop(
-          sessionsWithoutRemoved,
-          targetSession.historyKey
-        );
-        const newFlyouts = state.flyouts.filter(
-          (f) => !flyoutsToRemove.has(f.flyoutId)
-        );
-
-        return { ...state, sessions: reorderedSessions, flyouts: newFlyouts };
-      }
-
-      const sessionsToClose = state.sessions.slice(targetSessionIndex + 1);
-      const flyoutsToRemove = new Set<string>();
-      sessionsToClose.forEach((session) => {
-        addSessionFlyoutsToRemove(session, flyoutsToRemove);
-      });
-
-      const newFlyouts = state.flyouts.filter(
-        (f) => !flyoutsToRemove.has(f.flyoutId)
-      );
-      const newSessions = state.sessions.slice(0, targetSessionIndex + 1);
-
-      return { ...state, sessions: newSessions, flyouts: newFlyouts };
+      return goToMainFlyout(state, flyoutId);
     }
 
     // Set push padding offset for a specific side

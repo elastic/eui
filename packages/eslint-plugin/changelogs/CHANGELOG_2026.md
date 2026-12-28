@@ -1,3 +1,9 @@
+## [`v4.1.0`](https://github.com/elastic/eui/releases/tag/%40elastic%2Feslint-plugin-eui%404.1.0)
+
+**Dependency updates**
+
+- Updated `@typescript-eslint/typescript-estree` and `@typescript-eslint/utils` to `^8.73.0` ([#10471](https://github.com/elastic/eui/pull/10471))
+
 ## [`v4.0.0`](https://github.com/elastic/eui/releases/tag/%40elastic%2Feslint-plugin-eui%404.0.0)
 
 - Updated `@elastic/eui/no-deprecated-icon-aliases` to no longer report removed icon names. `@elastic/eui/no-removed-icons` reports them instead ([#10269](https://github.com/elastic/eui/pull/10269))

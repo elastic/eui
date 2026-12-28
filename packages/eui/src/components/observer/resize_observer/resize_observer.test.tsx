@@ -12,6 +12,26 @@ import { sleep } from '../../../test';
 import { render } from '../../../test/rtl';
 import { act } from '@testing-library/react';
 
+// jsdom has no ResizeObserver. This one mimics mocks that call back
+// synchronously from `observe()` when `mockSyncResize` is set.
+jest.mock('./resize_observer', () => {
+  globalThis.ResizeObserver = class {
+    mockCallback: ResizeObserverCallback;
+    constructor(mockCallback: ResizeObserverCallback) {
+      this.mockCallback = mockCallback;
+      (globalThis as any).mockResizeObserver = this;
+    }
+    observe(target: Element) {
+      if (!(globalThis as any).mockSyncResize) return;
+      const borderBoxSize = [{ inlineSize: 100, blockSize: 20 }];
+      this.mockCallback([{ target, borderBoxSize }] as any, this as any);
+    }
+    unobserve() {}
+    disconnect() {}
+  };
+  return jest.requireActual('./resize_observer');
+});
+
 export async function waitforResizeObserver(period = 30) {
   // `period` defaults to 30 because its the delay used by the ResizeObserver polyfill
   await sleep(period);
@@ -121,5 +141,42 @@ describe.skip('testResizeObservers', () => {
       // Expect two more calls because children changed (re-render) & resize observer reacted
       expect(Wrapper).toHaveBeenCalledTimes(5);
     });
+  });
+});
+
+describe('useResizeObserver', () => {
+  const Component = () => {
+    const [ref, setRef] = useState<HTMLDivElement | null>(null);
+    const { width, height } = useResizeObserver(ref);
+    return <div ref={setRef}>{`${width}x${height}`}</div>;
+  };
+
+  afterEach(() => {
+    delete (globalThis as any).mockSyncResize;
+  });
+
+  it('renders size changes synchronously from the observer callback', () => {
+    const { container } = render(<Component />);
+    const observer = (globalThis as any).mockResizeObserver;
+    const borderBoxSize = [{ inlineSize: 300, blockSize: 40 }];
+
+    // Outside `act()`, React only renders synchronously if the callback
+    // flushes the update itself
+    const isActEnvironment = (globalThis as any).IS_REACT_ACT_ENVIRONMENT;
+    (globalThis as any).IS_REACT_ACT_ENVIRONMENT = false;
+    try {
+      observer.mockCallback([{ borderBoxSize }], observer);
+      expect(container).toHaveTextContent('300x40');
+    } finally {
+      (globalThis as any).IS_REACT_ACT_ENVIRONMENT = isActEnvironment;
+    }
+  });
+
+  it('accepts observers that call back synchronously from observe()', () => {
+    (globalThis as any).mockSyncResize = true;
+
+    const { container } = render(<Component />);
+
+    expect(container).toHaveTextContent('100x20');
   });
 });

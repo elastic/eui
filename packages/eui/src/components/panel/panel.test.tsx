@@ -50,6 +50,26 @@ describe('EuiPanel', () => {
 
         expect(container.firstChild).toMatchSnapshot();
       });
+      test('is false by default when the color is transparent', () => {
+        const { container } = render(<EuiPanel color="transparent" />);
+
+        expect(container.firstChild).not.toHaveStyleRule(
+          'border',
+          expect.anything(),
+          { target: '::after' }
+        );
+      });
+      test('can be true when the color is transparent', () => {
+        const { container } = render(
+          <EuiPanel color="transparent" hasBorder />
+        );
+
+        expect(container.firstChild).toHaveStyleRule(
+          'border',
+          expect.stringContaining('solid'),
+          { target: '::after' }
+        );
+      });
     });
 
     describe('paddingSize', () => {

@@ -11,9 +11,9 @@ import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
 import { render } from '../../../test/rtl';
 
-import { _EuiPageOuter as EuiPageOuter } from './page_outer';
+import { EuiPageOuter } from './page_outer';
 
-describe('_EuiPageOuter', () => {
+describe('EuiPageOuter', () => {
   shouldRenderCustomStyles(<EuiPageOuter />);
 
   test('is rendered', () => {

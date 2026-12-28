@@ -58,6 +58,7 @@ export const EuiDataGridCellActions = ({
             disableScreenReaderOutput
             display="flex"
           >
+            {/* eslint-disable-next-line @elastic/eui/no-unnamed-interactive-element -- The grid cell exposes this action to keyboard and screen reader users. */}
             <EuiButtonIcon
               aria-hidden
               className="euiDataGridRowCell__actionButtonIcon euiDataGridRowCell__expandCell"

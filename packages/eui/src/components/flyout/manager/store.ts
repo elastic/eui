@@ -23,6 +23,7 @@ import {
   setFlyoutWidth as setFlyoutWidthAction,
   setFlyoutMaximized as setFlyoutMaximizedAction,
   setFlyoutResizable as setFlyoutResizableAction,
+  setTitle as setTitleAction,
   setPagination as setPaginationAction,
   setPushPadding as setPushPaddingAction,
   goBack as goBackAction,
@@ -61,7 +62,15 @@ export interface FlyoutManagerStore {
     minWidth?: number,
     resizable?: boolean
   ) => void;
-  closeFlyout: (flyoutId: string) => void;
+  /**
+   * Removes a flyout. For a main flyout, `includeNewerSessions` also removes
+   * the sessions opened after it in the same history group, in one update.
+   * Sessions in other history groups are kept.
+   */
+  closeFlyout: (
+    flyoutId: string,
+    options?: { includeNewerSessions?: boolean }
+  ) => void;
   closeAllFlyouts: () => void;
   setActiveFlyout: (flyoutId: string | null) => void;
   setFlyoutWidth: (flyoutId: string, width: number) => void;
@@ -72,6 +81,13 @@ export interface FlyoutManagerStore {
    */
   setFlyoutMaximized: (flyoutId: string, maximized: boolean) => void;
   setFlyoutResizable: (flyoutId: string, resizable: boolean) => void;
+  /**
+   * Updates the title and icon of a registered flyout without re-registering
+   * it. Both values are replaced, so omitting `iconType` removes the current icon.
+   * A managed flyout sets these from its own props, so a call for it is
+   * overwritten the next time its title or icon prop changes.
+   */
+  setTitle: (flyoutId: string, title: string, iconType?: IconType) => void;
   setPagination: (
     flyoutId: string,
     pagination: EuiFlyoutMenuPagination | undefined
@@ -201,7 +217,6 @@ function createStore(
           title: entry.title,
           iconType: entry.iconType,
           onClick: () => {
-            dispatchFn(goToFlyoutAction(mainFlyoutId, 'main'));
             dispatchFn(goToFlyoutAction(entry.flyoutId, 'child'));
           },
         });
@@ -278,7 +293,8 @@ function createStore(
           resizable
         )
       ),
-    closeFlyout: (flyoutId) => dispatch(closeFlyoutAction(flyoutId)),
+    closeFlyout: (flyoutId, options) =>
+      dispatch(closeFlyoutAction(flyoutId, options)),
     closeAllFlyouts: () => dispatch(closeAllFlyoutsAction()),
     setActiveFlyout: (flyoutId) => dispatch(setActiveFlyoutAction(flyoutId)),
     setFlyoutWidth: (flyoutId, width) =>
@@ -287,6 +303,8 @@ function createStore(
       dispatch(setFlyoutMaximizedAction(flyoutId, maximized)),
     setFlyoutResizable: (flyoutId, resizable) =>
       dispatch(setFlyoutResizableAction(flyoutId, resizable)),
+    setTitle: (flyoutId, title, iconType) =>
+      dispatch(setTitleAction(flyoutId, title, iconType)),
     setPagination: (flyoutId, pagination) =>
       dispatch(setPaginationAction(flyoutId, pagination)),
     setPushPadding: (side, width) =>

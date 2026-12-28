@@ -133,12 +133,16 @@ export interface FlyoutManagerApi {
     minWidth?: number,
     resizable?: boolean
   ) => void;
-  closeFlyout: (flyoutId: string) => void;
+  closeFlyout: (
+    flyoutId: string,
+    options?: { includeNewerSessions?: boolean }
+  ) => void;
   closeAllFlyouts: () => void;
   setActiveFlyout: (flyoutId: string | null) => void;
   setFlyoutWidth: (flyoutId: string, width: number) => void;
   setFlyoutMaximized: (flyoutId: string, maximized: boolean) => void;
   setFlyoutResizable: (flyoutId: string, resizable: boolean) => void;
+  setTitle: (flyoutId: string, title: string, iconType?: IconType) => void;
   setPagination: (
     flyoutId: string,
     pagination: EuiFlyoutMenuPagination | undefined

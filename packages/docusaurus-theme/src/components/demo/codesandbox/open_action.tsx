@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import { useMemo } from 'react';
+import { useRef } from 'react';
 import { getParameters } from './get_parameters';
 import dedent from 'dedent';
 import { EuiButtonIcon, EuiToolTip } from '@elastic/eui';
@@ -93,7 +93,9 @@ const processTsxSource = (source: string) => {
 export const createOpenInCodeSandboxAction =
   ({ files = {}, dependencies }: Options): ActionComponent =>
   ({ extraFiles, activeSource, previewWrapperSource }) => {
-    const parameters: string = useMemo(() => {
+    const parametersInputRef = useRef<HTMLInputElement>(null);
+
+    const buildParameters = (): string => {
       const source = activeSource?.code || '';
 
       // Compute list of extra files that may be passed
@@ -140,7 +142,21 @@ export const createOpenInCodeSandboxAction =
           ...codeSandboxFiles,
         },
       });
-    }, [activeSource, extraFiles, previewWrapperSource]);
+    };
+
+    // The payload can reach hundreds of KB, and page scripts that scan input
+    // values with an unanchored regex (e.g. Google Tag Manager's email
+    // detection) take quadratic time on it and hang the tab. It is therefore
+    // only held in the DOM while the browser reads the form data.
+    const onSubmit = () => {
+      const input = parametersInputRef.current;
+      if (!input) return;
+
+      input.value = buildParameters();
+      setTimeout(() => {
+        input.value = '';
+      }, 0);
+    };
 
     const openInCodeSandboxLabel = 'Open in CodeSandbox';
 
@@ -149,8 +165,9 @@ export const createOpenInCodeSandboxAction =
         action="https://codesandbox.io/api/v1/sandboxes/define"
         method="POST"
         target="_blank"
+        onSubmit={onSubmit}
       >
-        <input type="hidden" name="parameters" value={parameters} />
+        <input ref={parametersInputRef} type="hidden" name="parameters" />
         <input
           type="hidden"
           name="query"

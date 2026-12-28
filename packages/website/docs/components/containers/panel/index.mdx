@@ -101,7 +101,7 @@ export default () => {
 
 Use `color` to add background shading to your panel and provide an additional helpful aesthetic to your container in context. Be mindful to use color sparingly. You can also remove the rounded corners depending on the placement of your panel with `borderRadius="none"`
 
-Passing `color="transparent"` can give you a quick empty box simply for adding padding to all sides.
+Passing `color="transparent"` can give you a quick empty box simply for adding padding to all sides. A transparent panel has no border by default. Set `hasBorder` to add one.
 
 ```tsx interactive
 import React from 'react';
@@ -115,7 +115,7 @@ export default () => (
 
     <EuiSpacer />
 
-    <EuiPanel color="transparent" hasBorder={false}>
+    <EuiPanel color="transparent">
       <p>I am a transparent box simply for padding</p>
     </EuiPanel>
   </div>
