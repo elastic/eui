@@ -740,7 +740,7 @@ export default () => {
 
 ### Understanding max-width
 
-By default, flyouts will continue to grow with the width of the window. To stop this growth at an ideal width, set `maxWidth` to `true`, or pass your own custom size.
+By default, flyouts will continue to grow with the width of the window. To stop this growth at an ideal width, pass a numeric `maxWidth` in pixels.
 
 :::warning
 Note that there are some caveats to providing a maxWidth that is smaller than the minWidth.
@@ -770,7 +770,7 @@ export default () => {
   const [isFlyoutVisible, setIsFlyoutVisible] = useState(false);
   const [flyoutSize, setFlyoutSize] = useState<EuiFlyoutProps['size']>('m');
   const [flyoutMaxWidth, setFlyoutMaxWidth] =
-    useState<EuiFlyoutProps['maxWidth']>(false);
+    useState<EuiFlyoutProps['maxWidth']>();
   const maxWidthFlyoutTitleId = useGeneratedHtmlId({
     prefix: 'maxWidthFlyoutTitle',
   });
@@ -782,7 +782,7 @@ export default () => {
 
   const showFlyout = (
     size: EuiFlyoutProps['size'] = 'm',
-    maxWidth: EuiFlyoutProps['maxWidth'] = false
+    maxWidth?: EuiFlyoutProps['maxWidth']
   ) => {
     setFlyoutSize(size);
     setFlyoutMaxWidth(maxWidth);
@@ -792,17 +792,9 @@ export default () => {
   let flyout;
 
   if (isFlyoutVisible) {
-    let maxWidthTitle;
-    switch (flyoutMaxWidth) {
-      case true:
-        maxWidthTitle = 'Default';
-        break;
-      case false:
-        maxWidthTitle = 'No';
-        break;
-      default:
-        maxWidthTitle = `${flyoutMaxWidth}px`;
-        break;
+    let maxWidthTitle = 'No';
+    if (flyoutMaxWidth !== undefined) {
+      maxWidthTitle = `${flyoutMaxWidth}px`;
     }
 
     flyout = (
@@ -872,11 +864,6 @@ export default () => {
         Show <strong>small</strong> flyout with <strong>no max-width</strong>
       </EuiLink>
       <EuiSpacer size="s" />
-      <EuiLink color="success" onClick={() => showFlyout('s', true)}>
-        Show <strong>small</strong> flyout with{' '}
-        <strong>default max-width</strong>
-      </EuiLink>
-      <EuiSpacer size="s" />
       <EuiLink color="danger" onClick={() => showFlyout('s', 200)}>
         Show <strong>small</strong> flyout with{' '}
         <strong>smaller custom max-width</strong> -- minWidth wins except for on
@@ -893,11 +880,6 @@ export default () => {
 
       <EuiLink color="success" onClick={() => showFlyout('m')}>
         Show <strong>medium</strong> flyout with <strong>no max-width</strong>
-      </EuiLink>
-      <EuiSpacer size="s" />
-      <EuiLink color="success" onClick={() => showFlyout('m', true)}>
-        Show <strong>medium</strong> flyout with{' '}
-        <strong>default max-width</strong>
       </EuiLink>
       <EuiSpacer size="s" />
       <EuiLink color="danger" onClick={() => showFlyout('m', 448)}>
@@ -917,11 +899,6 @@ export default () => {
         Show <strong>large</strong> flyout with <strong>no max-width</strong>
       </EuiLink>
       <EuiSpacer size="s" />
-      <EuiLink color="success" onClick={() => showFlyout('l', true)}>
-        Show <strong>large</strong> flyout with{' '}
-        <strong>default max-width</strong>
-      </EuiLink>
-      <EuiSpacer size="s" />
       <EuiLink color="danger" onClick={() => showFlyout('l', 448)}>
         Show <strong>large</strong> flyout with{' '}
         <strong>smaller custom max-width</strong> -- minWidth wins and full
@@ -937,10 +914,6 @@ export default () => {
 
       <EuiLink color="success" onClick={() => showFlyout(240)}>
         Show <strong>240</strong> flyout with <strong>no max-width</strong>
-      </EuiLink>
-      <EuiSpacer size="s" />
-      <EuiLink color="success" onClick={() => showFlyout(240, true)}>
-        Show <strong>240</strong> flyout with <strong>default max-width</strong>
       </EuiLink>
       <EuiSpacer size="s" />
       <EuiLink color="danger" onClick={() => showFlyout(240, 110)}>

@@ -48,6 +48,17 @@ operands of `&&`, `||`, and `??`, in:
 
 See the full table of icon replacements here: https://github.com/elastic/eui/issues/9561
 
+### `@elastic/eui/no-deprecated-flyout-max-width`
+
+Disallows boolean values for the `maxWidth` prop of `EuiFlyout` and `EuiFlyoutResizable`. Resizing only reads a numeric `maxWidth`, so the rule replaces boolean values with a number or removes them.
+
+- `maxWidth={false}` is the default. The rule removes the prop.
+- `maxWidth={true}` keeps the built-in cap of the flyout's size. When `size` is a static `"s"`, `"m"` or `"l"`, or is unset, the rule reports the theme breakpoint to pass, such as `euiTheme.breakpoint.m`, and the autofix writes its current value: `575`, `768` or `992`. For `s`, that is 172px wider than the current cap of 403px, because 403px has no theme token. A fixer can't add a `useEuiTheme()` call, so switch the literal to the token afterward. When `size` is a static `"fill"` or a custom width, `true` has no effect and the rule removes the prop.
+
+- On a resizable flyout (`EuiFlyoutResizable`, or a `resizable` prop that is not `false`), the rule reports `maxWidth={true}` without a fix. There, `true` keeps the initial width within the size's cap but never limited dragging. A numeric `maxWidth` keeps the initial cap and also adds a drag limit. Removing the prop drops the initial cap. Choose which behavior you want.
+
+The rule only reports a static `true` or `false`. It reports without a fix when `size` is dynamic or the element has a spread attribute, because the spread can set `size` or `maxWidth`. It skips dynamic values such as `maxWidth={isMobile ? false : 1180}`.
+
 ### `@elastic/eui/no-removed-icons`
 
 Disallows icon names that were removed from EUI. `EuiIcon` treats an unknown
