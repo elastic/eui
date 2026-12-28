@@ -2,11 +2,6 @@ name: Check PR author
 
 on:
   workflow_call:
-    inputs:
-      user_login:
-        description: Login of the pull request author
-        required: true
-        type: string
     outputs:
       is_member:
         description: Whether the author is a member of the elastic organization, "true" or "false"
@@ -17,13 +12,14 @@ permissions: {}
 jobs:
   membership:
     name: Check Elastic org membership
+    if: ${{ github.repository == 'elastic/eui' && github.event_name == 'pull_request_target' }}
     runs-on: ubuntu-24.04
     permissions:
       id-token: write # Required for OIDC (Vault ephemeral token)
     outputs:
       is_member: ${{ steps.org_membership.outputs.is_member }}
     env:
-      USER_LOGIN: ${{ inputs.user_login }}
+      USER_LOGIN: ${{ github.event.pull_request.user.login }}
     steps:
       - name: Fetch ephemeral GitHub token
         id: fetch_ephemeral_token

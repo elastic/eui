@@ -59,12 +59,25 @@ jobs:
           RELEASE_REF: ${{ github.event_name == 'pull_request_target' && github.event.pull_request.head.sha || inputs.release_ref || github.sha }}
           PR_NUMBER: ${{ github.event.pull_request.number }}
           PR_URL: ${{ github.event.pull_request.html_url }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
+          LABEL_SENDER: ${{ github.event.sender.login }}
           NIGHTLY: ${{ inputs.nightly }}
           INPUT_PR_TITLE: ${{ inputs.pr_title }}
           INPUT_PR_BODY: ${{ inputs.pr_body }}
         # language=bash
         run: |
           set -euo pipefail
+
+          if [[ "$EVENT_NAME" == "pull_request_target" ]]; then
+            for login in "$PR_AUTHOR" "$LABEL_SENDER"; do
+              permission="$(gh api "repos/$GITHUB_REPOSITORY/collaborators/$login/permission" --jq .permission)"
+              if [[ "$permission" != "admin" && "$permission" != "write" ]]; then
+                echo "::error::$login does not have write access to $GITHUB_REPOSITORY"
+                exit 1
+              fi
+            done
+          fi
+
           RELEASE_REF="$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_REF" --jq .sha)"
           workflow_args=(
             "-f" "release_ref=$RELEASE_REF"

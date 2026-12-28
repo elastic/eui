@@ -189,6 +189,11 @@ describe('useImperativeGridRef', () => {
     it('allows the consumer to manually close any open popovers', () => {
       cy.get('[data-gridcell-row-index="0"]').should('exist');
       ref.current!.setFocusedCell({ colIndex: 0, rowIndex: 0 });
+      // With React 18, focus moves when React renders the update, which can be
+      // after the key press below is dispatched
+      cy.focused()
+        .should('have.attr', 'data-gridcell-visible-row-index', '0')
+        .should('have.attr', 'data-gridcell-column-index', '0');
       cy.realPress('Enter');
       cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
         'have.length',
