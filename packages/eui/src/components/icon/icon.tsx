@@ -7,11 +7,15 @@
  */
 
 import React, {
-  PureComponent,
+  FunctionComponent,
   ImgHTMLAttributes,
   ComponentType,
   SVGAttributes,
   CSSProperties,
+  memo,
+  useEffect,
+  useRef,
+  useState,
 } from 'react';
 import classNames from 'classnames';
 
@@ -21,11 +25,7 @@ import { typeToPathMap } from './icon_map';
 import { icon as empty } from './assets/empty';
 import { enqueueStateChange } from '../../services/react';
 
-import {
-  htmlIdGenerator,
-  withEuiStylesMemoizer,
-  WithEuiStylesMemoizerProps,
-} from '../../services';
+import { htmlIdGenerator, useEuiMemoizedStyles } from '../../services';
 export { COLORS } from './named_colors';
 import { isNamedColor, NamedColor } from './named_colors';
 import { euiIconStyles } from './icon.styles';
@@ -82,7 +82,7 @@ export type EuiIconProps = CommonProps &
     onIconLoad?: () => void;
   };
 
-interface State {
+interface IconState {
   icon: undefined | ComponentType | string;
   iconTitle: undefined | string;
   isLoading: boolean;
@@ -129,118 +129,113 @@ export const appendIconComponentCache = (iconTypeToIconComponentMap: {
   }
 };
 
-export class EuiIconClass extends PureComponent<
-  EuiIconProps & WithEuiStylesMemoizerProps,
-  State
-> {
-  isMounted = false;
-  constructor(props: EuiIconProps & WithEuiStylesMemoizerProps) {
-    super(props);
+/**
+ * @see {@link https://eui.elastic.co/docs/components/display/icons/|EuiIcon documentation}
+ */
+export const EuiIcon: FunctionComponent<EuiIconProps> = memo(
+  ({
+    type,
+    size = 'm',
+    color,
+    className,
+    tabIndex,
+    title,
+    role,
+    onIconLoad,
+    style,
+    'aria-hidden': ariaHidden,
+    titleId,
+    ...rest
+  }) => {
+    const styles = useEuiMemoizedStyles(euiIconStyles);
 
-    const { type } = props;
-    const initialIcon = getInitialIcon(type);
+    const [state, setState] = useState<IconState>(() => {
+      const initialIcon = getInitialIcon(type);
+      const needsAsyncLoad = isEuiIconType(type) && initialIcon == null;
 
-    this.state = {
-      icon: initialIcon,
-      iconTitle: undefined,
-      isLoading: false,
-      neededLoading: false,
-    };
-  }
-
-  componentDidMount() {
-    this.isMounted = true;
-    const { type } = this.props;
-
-    if (isEuiIconType(type) && this.state.icon == null) {
-      this.setState({
-        neededLoading: true,
-        isLoading: true,
-      });
-
-      this.loadIconComponent(type);
-    } else {
-      this.onIconLoad();
-    }
-  }
-
-  componentDidUpdate(prevProps: EuiIconProps) {
-    const { type } = this.props;
-    if (type !== prevProps.type) {
-      if (isEuiIconType(type)) {
-        this.setState({
-          neededLoading: iconComponentCache.hasOwnProperty(type),
-          isLoading: true,
-        });
-        this.loadIconComponent(type);
-      } else {
-        this.setState({
-          icon: type,
-          neededLoading: true,
-          isLoading: false,
-        });
-      }
-    }
-  }
-
-  componentWillUnmount() {
-    this.isMounted = false;
-  }
-
-  loadIconComponent = (iconType: EuiIconType) => {
-    if (iconComponentCache.hasOwnProperty(iconType)) {
-      // exists in cache
-      this.setState({
-        isLoading: false,
-        neededLoading: false,
-        icon: iconComponentCache[iconType],
-      });
-      this.onIconLoad();
-      return;
-    }
-
-    typeToPathMap[iconType]().then(({ icon }) => {
-      iconComponentCache[iconType] = icon;
-      enqueueStateChange(() => {
-        if (this.isMounted && this.props.type === iconType) {
-          this.setState(
-            {
-              icon,
-              iconTitle: iconType,
-              isLoading: false,
-            },
-            this.onIconLoad
-          );
-        }
-      });
+      return {
+        icon: initialIcon,
+        iconTitle: undefined,
+        isLoading: needsAsyncLoad,
+        neededLoading: needsAsyncLoad,
+      };
     });
-  };
 
-  onIconLoad = () => {
-    const { onIconLoad } = this.props;
-    if (onIconLoad) {
-      onIconLoad();
-    }
-  };
+    const onIconLoadRef = useRef(onIconLoad);
+    onIconLoadRef.current = onIconLoad;
+    const pendingOnLoadRef = useRef(false);
 
-  render() {
-    const {
-      type,
-      size = 'm',
-      color,
-      className,
-      tabIndex,
-      title,
-      role,
-      onIconLoad,
-      style,
-      stylesMemoizer,
-      'aria-hidden': ariaHidden,
-      titleId,
-      ...rest
-    } = this.props;
+    useEffect(() => {
+      let isCancelled = false;
 
-    const { isLoading, neededLoading, iconTitle } = this.state;
+      if (isEuiIconType(type)) {
+        if (iconComponentCache.hasOwnProperty(type)) {
+          const cachedIcon = iconComponentCache[type];
+          pendingOnLoadRef.current = true;
+          setState((prev) =>
+            prev.icon === cachedIcon && !prev.isLoading && !prev.neededLoading
+              ? prev
+              : {
+                  icon: cachedIcon,
+                  iconTitle: undefined,
+                  isLoading: false,
+                  neededLoading: false,
+                }
+          );
+        } else {
+          pendingOnLoadRef.current = false;
+          setState((prev) =>
+            prev.isLoading && prev.neededLoading
+              ? prev
+              : {
+                  ...prev,
+                  isLoading: true,
+                  neededLoading: true,
+                }
+          );
+
+          typeToPathMap[type]().then(({ icon: loadedIcon }) => {
+            iconComponentCache[type] = loadedIcon;
+            enqueueStateChange(() => {
+              if (!isCancelled) {
+                pendingOnLoadRef.current = true;
+                setState({
+                  icon: loadedIcon,
+                  iconTitle: type,
+                  isLoading: false,
+                  neededLoading: true,
+                });
+              }
+            });
+          });
+        }
+      } else {
+        pendingOnLoadRef.current = true;
+        setState((prev) =>
+          prev.icon === type && !prev.isLoading && !prev.neededLoading
+            ? prev
+            : {
+                icon: type,
+                iconTitle: undefined,
+                isLoading: false,
+                neededLoading: false,
+              }
+        );
+      }
+
+      return () => {
+        isCancelled = true;
+      };
+    }, [type]);
+
+    useEffect(() => {
+      if (!state.isLoading && pendingOnLoadRef.current) {
+        pendingOnLoadRef.current = false;
+        onIconLoadRef.current?.();
+      }
+    }, [type, state.icon, state.isLoading]);
+
+    const { isLoading, neededLoading, iconTitle } = state;
     const isLoaded = !isLoading && neededLoading;
 
     const isCustomColor = color && !isNamedColor(color);
@@ -264,7 +259,6 @@ export class EuiIconClass extends PureComponent<
     const classes = classNames('euiIcon', className);
 
     // Emotion styles
-    const styles = stylesMemoizer(euiIconStyles);
     const cssStyles = [
       styles.euiIcon,
       styles[size],
@@ -276,11 +270,11 @@ export class EuiIconClass extends PureComponent<
       !isLoading && neededLoading && styles.isLoaded,
     ];
 
-    const icon = this.state.icon || empty;
+    const icon = state.icon || empty;
 
     const isAriaHidden = [true, 'true'].includes(ariaHidden ?? false);
     const isPresentationOnly =
-      !(title || this.props['aria-label'] || this.props['aria-labelledby']) ||
+      !(title || rest['aria-label'] || rest['aria-labelledby']) ||
       ['none', 'presentation'].includes(role ?? '') ||
       isAriaHidden;
 
@@ -320,7 +314,7 @@ export class EuiIconClass extends PureComponent<
       //  The svg aria-labelledby attribute gets this titleId
       //  The svg title element gets this titleId as an id
       const accessibleTitleId =
-        !this.props['aria-label'] && !this.props['aria-labelledby'] && title
+        !rest['aria-label'] && !rest['aria-labelledby'] && title
           ? { titleId: titleId || generateId() }
           : undefined;
 
@@ -342,10 +336,5 @@ export class EuiIconClass extends PureComponent<
       );
     }
   }
-}
-
-/**
- * @see {@link https://eui.elastic.co/docs/components/display/icons/|EuiIcon documentation}
- */
-export const EuiIcon = withEuiStylesMemoizer<EuiIconProps>(EuiIconClass);
+);
 EuiIcon.displayName = 'EuiIcon';
