@@ -272,6 +272,12 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         onColumnResize,
       });
 
+      const columnsWidth = useMemo(() => {
+        let width = 0;
+        for (let i = 0; i < visibleColCount; i++) width += getColumnWidth(i);
+        return width;
+      }, [getColumnWidth, visibleColCount]);
+
       /**
        * Header & footer
        */
@@ -358,6 +364,11 @@ export const EuiDataGridBodyVirtualized: FunctionComponent<EuiDataGridBodyProps>
         headerRowHeight,
         footerRowHeight,
         scrollBarHeight,
+        // gridWidth is 0 until its resize observer reports, while columns
+        // already fall back to 100px. Rounded: summing fractional default
+        // widths can exceed gridWidth by a float error
+        hasHorizontalOverflow:
+          gridWidth > 0 && Math.round(columnsWidth) > Math.round(gridWidth),
         innerGridRef,
       });
 
