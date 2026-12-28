@@ -63,6 +63,30 @@ describe('useScroll', () => {
         .should('have.attr', 'data-gridcell-visible-row-index', '0');
     });
 
+    it('fully scrolls far away cells into view in large grids', () => {
+      cy.realMount(
+        <EuiDataGrid
+          {...baseProps}
+          rowCount={1000}
+          renderFooterCellValue={undefined}
+        />
+      );
+      cy.repeatRealPress('Tab', 4);
+      cy.realPress('ArrowDown');
+
+      cy.realPress(['Control', 'End']);
+      cy.focused()
+        .should('have.attr', 'data-gridcell-visible-row-index', '999')
+        .then(([cell]) => {
+          const grid = cell.closest('.euiDataGrid__virtualized')!;
+          const visibleBottom =
+            grid.getBoundingClientRect().top + grid.clientHeight;
+          expect(cell.getBoundingClientRect().bottom).to.be.at.most(
+            visibleBottom
+          );
+        });
+    });
+
     it('handles setFocusedCell being called manually on cells out of view', () => {
       const ref = createRef<EuiDataGridRefProps>();
       cy.realMount(<EuiDataGrid {...baseProps} ref={ref} />);
