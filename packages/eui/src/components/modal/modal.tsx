@@ -70,10 +70,11 @@ export interface EuiModalProps extends HTMLAttributes<HTMLDivElement> {
   outsideClickCloses?: boolean;
 }
 
-/**
- * @see {@link https://eui.elastic.co/docs/containers/modal/|EuiModal documentation}
- */
-export const EuiModal: FunctionComponent<EuiModalProps> = ({
+const EuiModalContent: FunctionComponent<
+  EuiModalProps & {
+    onClickOutside: (event: MouseEvent | TouchEvent) => undefined;
+  }
+> = ({
   className,
   children,
   initialFocus,
@@ -82,7 +83,7 @@ export const EuiModal: FunctionComponent<EuiModalProps> = ({
   role = 'dialog',
   style,
   focusTrapProps,
-  outsideClickCloses = false,
+  onClickOutside,
   'aria-describedby': _ariaDescribedBy,
   ...rest
 }) => {
@@ -98,18 +99,6 @@ export const EuiModal: FunctionComponent<EuiModalProps> = ({
       }
     }
   };
-
-  const maskRef = useRef<HTMLDivElement>(null);
-  const onClickOutside = useCallback(
-    (event: MouseEvent | TouchEvent) => {
-      // The overlay mask is always present
-      if (outsideClickCloses === true && event.target === maskRef.current) {
-        onClose(event);
-      }
-      return undefined;
-    },
-    [onClose, outsideClickCloses]
-  );
 
   let newStyle = style;
 
@@ -141,44 +130,73 @@ export const EuiModal: FunctionComponent<EuiModalProps> = ({
   );
 
   return (
-    <EuiOverlayMask maskRef={maskRef}>
-      <EuiFocusTrap
-        {...focusTrapProps}
-        initialFocus={initialFocus}
-        scrollLock
-        preventScrollOnFocus
-        onClickOutside={onClickOutside}
+    <EuiFocusTrap
+      {...focusTrapProps}
+      initialFocus={initialFocus}
+      scrollLock
+      preventScrollOnFocus
+      onClickOutside={onClickOutside}
+    >
+      <div
+        css={cssStyles}
+        className={classes}
+        onKeyDown={onKeyDown}
+        tabIndex={0}
+        style={newStyle}
+        role={role}
+        aria-modal={true}
+        aria-describedby={ariaDescribedBy}
+        {...rest}
       >
-        <div
-          css={cssStyles}
-          className={classes}
-          onKeyDown={onKeyDown}
-          tabIndex={0}
-          style={newStyle}
-          role={role}
-          aria-modal={true}
-          aria-describedby={ariaDescribedBy}
-          {...rest}
-        >
-          {children}
-          {screenReaderDescription}
-          <EuiI18n
-            token="euiModal.closeModal"
-            default="Closes this modal window"
-          >
-            {(closeModal: string) => (
-              <EuiButtonIcon
-                iconType="cross"
-                onClick={onClose}
-                css={cssCloseIconStyles}
-                className="euiModal__closeIcon"
-                color="text"
-                aria-label={closeModal}
-              />
-            )}
-          </EuiI18n>
-        </div>
-      </EuiFocusTrap>
+        {children}
+        {screenReaderDescription}
+        <EuiI18n token="euiModal.closeModal" default="Closes this modal window">
+          {(closeModal: string) => (
+            <EuiButtonIcon
+              iconType="cross"
+              onClick={onClose}
+              css={cssCloseIconStyles}
+              className="euiModal__closeIcon"
+              color="text"
+              aria-label={closeModal}
+            />
+          )}
+        </EuiI18n>
+      </div>
+    </EuiFocusTrap>
+  );
+};
+
+/**
+ * @see {@link https://eui.elastic.co/docs/containers/modal/|EuiModal documentation}
+ */
+export const EuiModal: FunctionComponent<EuiModalProps> = ({
+  onClose,
+  outsideClickCloses = false,
+  ...rest
+}) => {
+  const maskRef = useRef<HTMLDivElement>(null);
+  const onClickOutside = useCallback(
+    (event: MouseEvent | TouchEvent) => {
+      // The overlay mask is always present
+      if (outsideClickCloses === true && event.target === maskRef.current) {
+        onClose(event);
+      }
+      return undefined;
+    },
+    [onClose, outsideClickCloses]
+  );
+
+  // Render modal content inside EuiOverlayMask so its responsive styles
+  // resolve in the portal's breakpoint scope (viewport) rather than an
+  // ancestor EuiBreakpointContainer.
+  return (
+    <EuiOverlayMask maskRef={maskRef}>
+      <EuiModalContent
+        {...rest}
+        onClose={onClose}
+        onClickOutside={onClickOutside}
+      />
     </EuiOverlayMask>
   );
 };

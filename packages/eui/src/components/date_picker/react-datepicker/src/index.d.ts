@@ -39,6 +39,11 @@ export interface ReactDatePickerProps {
    * Optional class added to the calendar portion of datepicker
    */
   calendarClassName?: string;
+  calendarContainer?: React.ComponentType<{
+    className?: string;
+    children?: React.ReactNode;
+    arrowProps?: React.HTMLAttributes<HTMLDivElement>;
+  }>;
   children?: React.ReactNode;
 
   /**

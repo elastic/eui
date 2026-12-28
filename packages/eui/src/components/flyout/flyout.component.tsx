@@ -9,6 +9,7 @@
 /* eslint-disable local/i18n */
 
 import React, {
+  useContext,
   useEffect,
   useLayoutEffect,
   useRef,
@@ -36,6 +37,8 @@ import {
   useGeneratedHtmlId,
   focusTrapPubSub,
 } from '../../services';
+import { EuiBreakpointContainerEnabledContext } from '../../services/breakpoint';
+import { BreakpointScopeProviders } from '../breakpoint_container/breakpoint_scope';
 import { useIsInManagedFlyout, useFlyoutId, useFlyoutManager } from './manager';
 import { setFlyoutMaximized, setFlyoutRestoredWidth } from './manager/actions';
 import {
@@ -388,7 +391,7 @@ type Props<T extends ElementType> = CommonProps & {
 export type EuiFlyoutComponentProps<T extends ElementType = 'div' | 'nav'> =
   Props<T> & Omit<ComponentPropsWithRef<T>, keyof Props<T>>;
 
-export const EuiFlyoutComponent = forwardRef(
+const EuiFlyoutComponentInner = forwardRef(
   <T extends ElementType = 'div' | 'nav'>(
     props: EuiFlyoutComponentProps<T>,
     ref:
@@ -1553,6 +1556,34 @@ export const EuiFlyoutComponent = forwardRef(
   // React.forwardRef interferes with the inferred element type
   // Casting to ensure correct element prop type checking for `as`
   // e.g., `href` is not on a `div`
+) as <T extends ElementType = 'div' | 'nav'>(
+  props: EuiFlyoutComponentProps<T>
+) => JSX.Element;
+
+export const EuiFlyoutComponent = forwardRef(
+  <T extends ElementType = 'div' | 'nav'>(
+    props: EuiFlyoutComponentProps<T>,
+    ref:
+      | ((instance: HTMLElement | null) => void)
+      | MutableRefObject<HTMLElement | null>
+      | null
+  ) => {
+    const parentEnabled = useContext(EuiBreakpointContainerEnabledContext);
+    const flyout = <EuiFlyoutComponentInner {...props} ref={ref} />;
+
+    // Keep flyout shell sizing in viewport mode: overlay flyouts portal to
+    // document.body, and push flyouts pad the container they sit inside (so
+    // container-scoped width rules would feed back on their own padding).
+    if (!parentEnabled) {
+      return flyout;
+    }
+
+    return (
+      <BreakpointScopeProviders enabled={false} container={null}>
+        {flyout}
+      </BreakpointScopeProviders>
+    );
+  }
 ) as <T extends ElementType = 'div' | 'nav'>(
   props: EuiFlyoutComponentProps<T>
 ) => JSX.Element;
