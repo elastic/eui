@@ -36,6 +36,7 @@ export const RowHeightUtils = jest.fn().mockImplementation(() => {
     isRowHeightOverride: jest.fn(rowHeightUtils.isRowHeightOverride),
     resetRow: jest.fn(),
     resetGrid: jest.fn(),
+    flushPendingReset: jest.fn(),
     compensateForLayoutShift: jest.fn(),
   };
 

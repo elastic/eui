@@ -28,6 +28,14 @@ export type EuiLiveAnnouncerProps = Omit<
    * @default 2000
    */
   clearAfterMs?: number | false;
+  /**
+   * The element to render the live region with.
+   * Use `span` when the announcer is placed inside inline content, such as a
+   * paragraph where a `div` is not valid HTML.
+   *
+   * @default div
+   */
+  component?: 'div' | 'span';
 };
 
 export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
@@ -36,20 +44,26 @@ export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
   isActive = true,
   role = 'status',
   'aria-live': ariaLive = 'polite',
+  component: Component = 'div',
   ...rest
 }) => {
   const [content, setContent] = useState<ReactNode>('');
   const [isMounted, setMounted] = useState(false);
 
   useEffect(() => {
+    let timeout: NodeJS.Timeout | undefined;
+
     if (!isMounted) {
-      setTimeout(() => {
+      timeout = setTimeout(() => {
         // set isMounted with a small delay to trigger an render update after first render
         setMounted(true);
       }, 50);
     }
 
     return () => {
+      if (timeout) {
+        clearTimeout(timeout);
+      }
       setMounted(false);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -77,14 +91,14 @@ export const EuiLiveAnnouncer: FunctionComponent<EuiLiveAnnouncerProps> = ({
 
   return (
     <EuiScreenReaderOnly>
-      <div
+      <Component
         role={role}
         aria-live={isActive ? ariaLive : 'off'}
         aria-atomic="true"
         {...rest}
       >
         {isMounted && content}
-      </div>
+      </Component>
     </EuiScreenReaderOnly>
   );
 };

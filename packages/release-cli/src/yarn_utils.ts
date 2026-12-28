@@ -49,9 +49,14 @@ export const runScriptOnWorkspaces = async (
 
 export const updateWorkspaceVersion = async (
   workspace: string,
-  version: string
+  version: string,
+  { force = false }: { force?: boolean } = {}
 ) => {
-  return execPromise(`yarn workspace ${workspace} version ${version}`);
+  // Snapshot versions (`1.1.0-snapshot.<id>`) sort below the stable version
+  // they are based on. Yarn >=4.19 rejects that without `--force`.
+  return execPromise(
+    `yarn workspace ${workspace} version ${version}${force ? ' --force' : ''}`
+  );
 };
 
 export interface YarnPackRawDetail {

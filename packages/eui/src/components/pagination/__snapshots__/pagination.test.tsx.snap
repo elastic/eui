@@ -73,6 +73,7 @@ exports[`EuiPagination is rendered 1`] = `
 
 exports[`EuiPagination props activePage can be -1 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -152,6 +153,7 @@ exports[`EuiPagination props activePage can be -1 1`] = `
 
 exports[`EuiPagination props activePage is rendered 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -375,6 +377,7 @@ exports[`EuiPagination props activePage is rendered 1`] = `
 
 exports[`EuiPagination props aria-controls is rendered 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -445,6 +448,7 @@ exports[`EuiPagination props aria-controls is rendered 1`] = `
 
 exports[`EuiPagination props compressed is rendered 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -527,6 +531,7 @@ exports[`EuiPagination props compressed is rendered 1`] = `
 
 exports[`EuiPagination props pageCount can be 0 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -606,6 +611,7 @@ exports[`EuiPagination props pageCount can be 0 1`] = `
 
 exports[`EuiPagination props pageCount is rendered 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -785,6 +791,7 @@ exports[`EuiPagination props pageCount is rendered 1`] = `
 
 exports[`EuiPagination props responsive can be customized 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span
@@ -854,6 +861,7 @@ exports[`EuiPagination props responsive can be customized 1`] = `
 
 exports[`EuiPagination props responsive can be false 1`] = `
 <nav
+  aria-label="Pagination"
   class="euiPagination emotion-euiPagination"
 >
   <span

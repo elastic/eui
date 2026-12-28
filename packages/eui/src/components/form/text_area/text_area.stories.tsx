@@ -76,6 +76,7 @@ export const Layers: Story = {
         })}
       >
         <EuiButtonIcon
+          aria-label="Submit"
           iconType="chevronSingleRight"
           color="primary"
           display="base"

@@ -308,10 +308,6 @@ export const EuiCard: FunctionComponent<EuiCardProps> = ({
    * Optional selectable button
    */
 
-  if (selectable && isDisabled && selectable.isDisabled === undefined) {
-    selectable.isDisabled = isDisabled;
-  }
-
   let optionalSelectButton;
   if (selectable) {
     optionalSelectButton = (
@@ -320,6 +316,7 @@ export const EuiCard: FunctionComponent<EuiCardProps> = ({
         <EuiCardSelect
           aria-describedby={`${ariaId}Title ${ariaDesc}`}
           {...selectable}
+          isDisabled={selectable.isDisabled ?? isDisabled}
           buttonRef={(node: HTMLAnchorElement | HTMLButtonElement | null) => {
             link = node;
           }}

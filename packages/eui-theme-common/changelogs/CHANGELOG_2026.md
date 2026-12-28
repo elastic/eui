@@ -1,3 +1,12 @@
+## [`v10.3.0`](https://github.com/elastic/eui/releases/v124.0.0)
+
+- Added types for visualization color tokens: ([#10004](https://github.com/elastic/eui/pull/10004))
+  - `euiTheme.colors.vis.euiColorVis10`
+  - `euiTheme.colors.vis.euiColorVis11`
+  - `euiTheme.colors.vis.euiColorVisText10`
+  - `euiTheme.colors.vis.euiColorVisText11`
+- Added `extended` option to `euiPaletteColorBlind` and `euiPaletteColorBlindBehindText` to append two new visualization colors (`euiColorVis10`, `euiColorVis11`), extending the palette from 10 to 12 colors. ([#10004](https://github.com/elastic/eui/pull/10004))
+
 ## [`v10.2.0`](https://github.com/elastic/eui/releases/tag/v123.4.0)
 
 - Added `colorPalette` and the `euiPalette*` functions (moved from `@elastic/eui`), making the color palettes importable without loading `@elastic/eui` ([#10247](https://github.com/elastic/eui/pull/10247))

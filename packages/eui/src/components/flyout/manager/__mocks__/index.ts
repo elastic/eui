@@ -32,6 +32,7 @@ export const createMockFunctions = (): Omit<
   setFlyoutWidth: jest.fn(),
   setFlyoutMaximized: jest.fn(),
   setFlyoutResizable: jest.fn(),
+  setTitle: jest.fn(),
   setPagination: jest.fn(),
   goBack: jest.fn(),
   goToFlyout: jest.fn(),

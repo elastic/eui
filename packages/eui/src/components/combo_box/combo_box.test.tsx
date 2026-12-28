@@ -7,7 +7,7 @@
  */
 
 import React from 'react';
-import { fireEvent } from '@testing-library/react';
+import { act, createEvent, fireEvent, waitFor } from '@testing-library/react';
 import { render, showEuiComboBoxOptions } from '../../test/rtl';
 import {
   shouldRenderCustomStyles,
@@ -16,6 +16,7 @@ import {
 import { requiredProps } from '../../test';
 
 import { keys } from '../../services';
+import { EuiPopover } from '../popover';
 import { EuiComboBox } from './combo_box';
 import type { EuiComboBoxOptionOption } from './types';
 
@@ -45,10 +46,11 @@ const options: Options[] = [
 ];
 
 describe('EuiComboBox', () => {
-  shouldRenderCustomStyles(<EuiComboBox />);
+  shouldRenderCustomStyles(<EuiComboBox aria-label="Combo box" />);
 
   shouldRenderCustomStyles(
     <EuiComboBox
+      aria-label="Combo box"
       options={[{ label: 'test', truncationProps: { truncation: 'middle' } }]}
     />,
     {
@@ -81,6 +83,7 @@ describe('EuiComboBox', () => {
     async () => {
       const { baseElement } = render(
         <EuiComboBox
+          aria-label="Combo box"
           options={options}
           data-test-subj="alsoGetsAppliedToOptionsList"
         />
@@ -94,6 +97,7 @@ describe('EuiComboBox', () => {
   it('renders selectedOptions as pills', () => {
     const { getAllByTestSubject } = render(
       <EuiComboBox
+        aria-label="Combo box"
         options={options}
         selectedOptions={[options[2], options[4]]}
       />
@@ -114,7 +118,11 @@ describe('EuiComboBox', () => {
 
       it('renders in pills', () => {
         const { getByTestSubject } = render(
-          <EuiComboBox options={options} selectedOptions={options} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options}
+          />
         );
 
         expect(getByTestSubject('prepend')).toBeInTheDocument();
@@ -122,7 +130,9 @@ describe('EuiComboBox', () => {
       });
 
       test('renders in the options dropdown', async () => {
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
         await showEuiComboBoxOptions();
 
         expect(getByTestSubject('prepend')).toBeInTheDocument();
@@ -132,6 +142,7 @@ describe('EuiComboBox', () => {
       test('renders in single selection', () => {
         const { getByTestSubject, queryByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             singleSelection={{ asPlainText: true }}
@@ -143,12 +154,661 @@ describe('EuiComboBox', () => {
       });
     });
 
+    describe('prepend & append', () => {
+      it('renders with multiple selections', () => {
+        const { getByText } = render(
+          <EuiComboBox
+            aria-label="Multiple selection with prepend and append"
+            options={options}
+            selectedOptions={[options[0]]}
+            prepend="Prepend"
+            append="Append"
+          />
+        );
+        expect(getByText('Prepend')).toBeInTheDocument();
+        expect(getByText('Append')).toBeInTheDocument();
+      });
+
+      it.each(['wrap', 'collapse'] as const)(
+        'renders with selectionDisplay="%s"',
+        (selectionDisplay) => {
+          const { getByText } = render(
+            <EuiComboBox
+              aria-label="Multiple selection with prepend and append"
+              options={options}
+              selectedOptions={[options[0]]}
+              selectionDisplay={selectionDisplay}
+              prepend="Prepend"
+              append="Append"
+            />
+          );
+          expect(getByText('Prepend')).toBeInTheDocument();
+          expect(getByText('Append')).toBeInTheDocument();
+        }
+      );
+
+      it('keeps combo box navigation attributes and keys on the input', () => {
+        const { getByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with append button"
+            options={options}
+            selectionDisplay="wrap"
+            append={
+              <button type="button" data-test-subj="appendButton">
+                Append
+              </button>
+            }
+          />
+        );
+        const appendButton = getByTestSubject('appendButton');
+        const input = getByTestSubject('comboBoxSearchInput');
+
+        fireEvent.keyDown(appendButton, { key: keys.ARROW_DOWN });
+
+        expect(appendButton).not.toHaveAttribute('aria-expanded');
+        expect(appendButton).not.toHaveAttribute('aria-controls');
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+        expect(input).toHaveAttribute('aria-controls', '');
+      });
+    });
+
+    describe('keys pressed in portals', () => {
+      it('leaves keys pressed in a popover rendered by the append alone', async () => {
+        const onKeyDown = jest.fn();
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with an append popover"
+            options={options}
+            onKeyDown={onKeyDown}
+            append={
+              <EuiPopover
+                button={<button type="button">Open</button>}
+                isOpen
+                closePopover={() => {}}
+              >
+                <textarea data-test-subj="portalTextarea" />
+              </EuiPopover>
+            }
+          />
+        );
+        const textarea = await findByTestSubject('portalTextarea');
+        // The popover is rendered in a portal, not inside the combo box
+        expect(getByTestSubject('comboBoxInput').contains(textarea)).toBe(
+          false
+        );
+
+        const event = createEvent.keyDown(textarea, { key: keys.ARROW_DOWN });
+        fireEvent(textarea, event);
+
+        expect(event.defaultPrevented).toBe(false);
+        expect(getByTestSubject('comboBoxSearchInput')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+        expect(onKeyDown).toHaveBeenCalledTimes(1);
+      });
+    });
+
+    describe('keyboard handling of inner controls', () => {
+      it('opens the list on Arrow Down from the clear and pill remove buttons', () => {
+        const { getByTestSubject, container } = render(
+          <EuiComboBox
+            aria-label="Combobox"
+            options={options}
+            selectedOptions={[options[0]]}
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+
+        fireEvent.keyDown(getByTestSubject('comboBoxClearButton'), {
+          key: keys.ARROW_DOWN,
+        });
+        expect(input).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.keyDown(input, { key: keys.ESCAPE });
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+
+        fireEvent.keyDown(container.querySelector('.euiBadge button')!, {
+          key: keys.ARROW_DOWN,
+        });
+        expect(input).toHaveAttribute('aria-expanded', 'true');
+      });
+    });
+
+    describe('selectionDisplay="collapse"', () => {
+      const clientWidth = Object.getOwnPropertyDescriptor(
+        Element.prototype,
+        'clientWidth'
+      )!;
+      const offsetWidth = Object.getOwnPropertyDescriptor(
+        HTMLElement.prototype,
+        'offsetWidth'
+      )!;
+
+      let controlWidth = 400;
+      let pillWidth = 100;
+
+      beforeAll(() => {
+        // jsdom has no layout: fake a 400px wide control with 100px pills
+        Object.defineProperty(Element.prototype, 'clientWidth', {
+          configurable: true,
+          get: () => controlWidth,
+        });
+        Object.defineProperty(HTMLElement.prototype, 'offsetWidth', {
+          configurable: true,
+          get(this: HTMLElement) {
+            // Only the selections change width, not the badge used to measure
+            return this.classList.contains('euiComboBoxPill') ? pillWidth : 100;
+          },
+        });
+      });
+      afterEach(() => {
+        controlWidth = 400;
+        pillWidth = 100;
+      });
+      afterAll(() => {
+        Object.defineProperty(Element.prototype, 'clientWidth', clientWidth);
+        Object.defineProperty(
+          HTMLElement.prototype,
+          'offsetWidth',
+          offsetWidth
+        );
+      });
+
+      it('folds selections that do not fit into a +N badge', () => {
+        const { getByTestSubject, container } = render(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+
+        const badge = getByTestSubject('comboBoxCollapsedBadge');
+        expect(badge).toHaveTextContent(/^\+\d+$/);
+        const hidden = container.querySelectorAll(
+          '.euiComboBoxPill--collapsed'
+        );
+        expect(`+${hidden.length}`).toBe(badge.textContent);
+        expect(badge).toHaveAttribute(
+          'aria-label',
+          `Show ${hidden.length} hidden selections`
+        );
+        expect(badge).toHaveAttribute('aria-haspopup', 'dialog');
+      });
+
+      it('renders the spacer after the input in collapse mode only', () => {
+        const { container, rerender } = render(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const spacers = () =>
+          container.querySelectorAll('.euiComboBoxCollapsedSpacer');
+
+        // with hidden selections
+        expect(
+          container.querySelectorAll('.euiComboBoxPill--collapsed').length
+        ).toBeGreaterThan(0);
+        expect(spacers()).toHaveLength(1);
+
+        // and when everything fits
+        rerender(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 2)}
+            selectionDisplay="collapse"
+          />
+        );
+        expect(spacers()).toHaveLength(1);
+
+        rerender(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 2)}
+          />
+        );
+        expect(spacers()).toHaveLength(0);
+      });
+
+      it('prevents the +N trigger from submitting a form', () => {
+        const { getByTestSubject } = render(
+          <form>
+            <EuiComboBox
+              aria-label="Combobox inside a form"
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          </form>
+        );
+        const badge = getByTestSubject('comboBoxCollapsedBadge');
+        const clickEvent = createEvent.click(badge);
+
+        fireEvent(badge, clickEvent);
+
+        expect(clickEvent.defaultPrevented).toBe(true);
+      });
+
+      it('merges custom option classes and forwards option props to overflow pills', async () => {
+        const selectedOptions = options.slice(0, 6).map((option, index) =>
+          index === 5
+            ? {
+                ...option,
+                className: 'custom-pill',
+                'aria-label': 'Custom hidden selection',
+                'data-test-subj': 'customHiddenSelection',
+                disabled: true,
+                onClick: jest.fn(),
+              }
+            : option
+        );
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with custom overflow selection"
+            options={options}
+            selectedOptions={selectedOptions}
+            selectionDisplay="collapse"
+          />
+        );
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        const popover = await findByTestSubject('comboBoxCollapsedPopover');
+        const hiddenPill = popover.querySelector<HTMLElement>(
+          '[data-test-subj="customHiddenSelection"]'
+        );
+
+        expect(hiddenPill).toHaveClass('custom-pill');
+        expect(hiddenPill).toHaveAttribute(
+          'aria-label',
+          'Custom hidden selection'
+        );
+        expect(hiddenPill).toBeDisabled();
+      });
+
+      it('lists the hidden selections in a popover where they can be removed', async () => {
+        const onChange = jest.fn();
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with removable overflow selections"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+            onChange={onChange}
+          />
+        );
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        const popover = await findByTestSubject('comboBoxCollapsedPopover');
+        expect(popover).toHaveAttribute('role', 'dialog');
+        expect(popover).toHaveAttribute('aria-label', 'Hidden selections');
+        const pill = popover.querySelector('.euiComboBoxPill')!;
+        fireEvent.click(pill.querySelector('button')!);
+
+        expect(onChange).toHaveBeenCalledTimes(1);
+      });
+
+      it('does not commit a search draft when focus enters the hidden selections dialog', async () => {
+        const onCreateOption = jest.fn();
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with a search draft"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+            onCreateOption={onCreateOption}
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        fireEvent.change(input, { target: { value: 'Draft' } });
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+
+        const popover = await findByTestSubject('comboBoxCollapsedPopover');
+        fireEvent.blur(input, { relatedTarget: popover });
+
+        expect(onCreateOption).not.toHaveBeenCalled();
+      });
+
+      it('closes the options list when opening the hidden selections', async () => {
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with hidden selections"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        fireEvent.keyDown(input, { key: keys.ARROW_DOWN });
+        expect(input).toHaveAttribute('aria-expanded', 'true');
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+
+        await findByTestSubject('comboBoxCollapsedPopover');
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+      });
+
+      it('does not open the options list when clicking the panel of the hidden selections', async () => {
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with hidden selections"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+
+        // The panel is rendered in a portal, but a click on it (e.g. on its
+        // padding, outside of the list of pills) still bubbles to the combo box
+        fireEvent.click(await findByTestSubject('comboBoxCollapsedPopover'));
+
+        expect(input).toHaveAttribute('aria-expanded', 'false');
+      });
+
+      it('keeps the options list closed when closing the hidden selections', async () => {
+        const { getByTestSubject, findByTestSubject, queryByTestSubject } =
+          render(
+            <EuiComboBox
+              aria-label="Combobox with hidden selections"
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          );
+        const badge = getByTestSubject('comboBoxCollapsedBadge');
+
+        fireEvent.click(badge);
+        await findByTestSubject('comboBoxCollapsedPopover');
+        fireEvent.click(badge);
+
+        await waitFor(() =>
+          expect(queryByTestSubject('comboBoxCollapsedPopover')).toBeNull()
+        );
+        expect(getByTestSubject('comboBoxSearchInput')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+      });
+
+      it('leaves keys pressed on the +N trigger alone', () => {
+        const onKeyDown = jest.fn();
+        const { getByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with hidden selections"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+            onKeyDown={onKeyDown}
+          />
+        );
+
+        const event = createEvent.keyDown(
+          getByTestSubject('comboBoxCollapsedBadge'),
+          { key: keys.ARROW_DOWN }
+        );
+        fireEvent(getByTestSubject('comboBoxCollapsedBadge'), event);
+
+        expect(event.defaultPrevented).toBe(false);
+        expect(getByTestSubject('comboBoxSearchInput')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+        expect(onKeyDown).toHaveBeenCalledTimes(1);
+      });
+
+      it('does not mark a search draft as invalid while the hidden selections are shown', async () => {
+        const { getByTestSubject, findByTestSubject, container } = render(
+          <EuiComboBox
+            aria-label="Combobox with a search draft"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+          />
+        );
+        const input = getByTestSubject('comboBoxSearchInput');
+        fireEvent.focus(input);
+        fireEvent.change(input, { target: { value: 'Draft' } });
+        expect(input).toHaveAttribute('aria-invalid', 'false');
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        await findByTestSubject('comboBoxCollapsedPopover');
+
+        await waitFor(() =>
+          expect(container.querySelector('.euiComboBox-isInvalid')).toBeNull()
+        );
+        expect(input).toHaveAttribute('aria-invalid', 'false');
+      });
+
+      it('does not duplicate the id and data-test-subj of hidden selections', async () => {
+        const selectedOptions = options.slice(0, 6).map((option, index) =>
+          index === 5
+            ? {
+                ...option,
+                id: 'hidden-selection',
+                'data-test-subj': 'hiddenSelection',
+              }
+            : option
+        ) as EuiComboBoxOptionOption[];
+        const { getByTestSubject, findByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combobox with hidden selections"
+            options={options}
+            selectedOptions={selectedOptions}
+            selectionDisplay="collapse"
+          />
+        );
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        await findByTestSubject('comboBoxCollapsedPopover');
+
+        expect(document.querySelectorAll('#hidden-selection')).toHaveLength(1);
+        expect(
+          document.querySelectorAll('[data-test-subj="hiddenSelection"]')
+        ).toHaveLength(1);
+      });
+
+      it('returns focus to the input when removing the last hidden selection', async () => {
+        const StatefulComboBox = () => {
+          const [selectedOptions, setSelectedOptions] = React.useState<
+            EuiComboBoxOptionOption[]
+          >(options.slice(0, 6));
+          return (
+            <EuiComboBox
+              aria-label="Combobox with removable overflow selections"
+              options={options}
+              selectedOptions={selectedOptions}
+              selectionDisplay="collapse"
+              onChange={setSelectedOptions}
+            />
+          );
+        };
+        const { getByTestSubject, findByTestSubject, queryByTestSubject } =
+          render(<StatefulComboBox />);
+
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        await findByTestSubject('comboBoxCollapsedPopover');
+
+        for (let i = 0; i < 6; i++) {
+          const currentPopover = queryByTestSubject('comboBoxCollapsedPopover');
+          const removeButton = currentPopover?.querySelector(
+            '.euiComboBoxPill button'
+          );
+          if (!removeButton) break;
+          fireEvent.click(removeButton);
+        }
+
+        await waitFor(() =>
+          expect(queryByTestSubject('comboBoxCollapsedBadge')).toBeNull()
+        );
+        expect(getByTestSubject('comboBoxSearchInput')).toHaveFocus();
+      });
+
+      it('disables the +N trigger when disabled', () => {
+        const { getByTestSubject, queryByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+            selectionDisplay="collapse"
+            isDisabled
+          />
+        );
+        const badge = getByTestSubject('comboBoxCollapsedBadge');
+
+        expect(badge).toHaveTextContent(/^\+\d+$/);
+        expect(badge).toBeDisabled();
+        expect(badge).not.toHaveAttribute('aria-haspopup');
+        expect(badge).not.toHaveAttribute('aria-expanded');
+
+        fireEvent.click(badge);
+        expect(queryByTestSubject('comboBoxCollapsedPopover')).toBeNull();
+      });
+
+      it('closes the +N popover for good when becoming disabled', () => {
+        const props = {
+          options,
+          selectedOptions: options.slice(0, 6),
+          selectionDisplay: 'collapse' as const,
+        };
+        const { getByTestSubject, queryByTestSubject, rerender } = render(
+          <EuiComboBox {...props} />
+        );
+        const hiddenCount = () =>
+          Number(
+            getByTestSubject('comboBoxCollapsedBadge').textContent!.slice(1)
+          );
+        const hiddenBefore = hiddenCount();
+        fireEvent.click(getByTestSubject('comboBoxCollapsedBadge'));
+        expect(
+          getByTestSubject('comboBoxCollapsedPopover')
+        ).toBeInTheDocument();
+
+        // Change the fit while disabling, so the visible count is recalculated
+        controlWidth = 250;
+        rerender(<EuiComboBox {...props} isDisabled />);
+
+        expect(hiddenCount()).toBeGreaterThan(hiddenBefore);
+
+        expect(queryByTestSubject('comboBoxCollapsedPopover')).toBeNull();
+        expect(getByTestSubject('comboBoxCollapsedBadge')).not.toHaveAttribute(
+          'aria-controls'
+        );
+
+        // A stale open state would show up again when enabling
+        rerender(<EuiComboBox {...props} />);
+
+        expect(queryByTestSubject('comboBoxCollapsedPopover')).toBeNull();
+        expect(getByTestSubject('comboBoxCollapsedBadge')).toHaveAttribute(
+          'aria-expanded',
+          'false'
+        );
+      });
+
+      it('measures the selections again when web fonts finish loading', () => {
+        // The width of the text changes without the control being resized
+        const fonts = new EventTarget();
+        Object.defineProperty(document, 'fonts', {
+          value: fonts,
+          configurable: true,
+        });
+
+        try {
+          const { container } = render(
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          );
+          const hidden = () =>
+            container.querySelectorAll('.euiComboBoxPill--collapsed').length;
+          const hiddenBefore = hidden();
+          expect(hiddenBefore).toBeGreaterThan(0);
+
+          // the fallback font was wider: with the web font, pills are narrower
+          pillWidth = 40;
+          act(() => {
+            fonts.dispatchEvent(new Event('loadingdone'));
+          });
+
+          expect(hidden()).toBeLessThan(hiddenBefore);
+        } finally {
+          delete (document as { fonts?: unknown }).fonts;
+        }
+      });
+
+      it('moves focus to the input when a recount removes the focused badge', () => {
+        const fonts = new EventTarget();
+        Object.defineProperty(document, 'fonts', {
+          value: fonts,
+          configurable: true,
+        });
+
+        try {
+          const { getByTestSubject, queryByTestSubject } = render(
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={options.slice(0, 6)}
+              selectionDisplay="collapse"
+            />
+          );
+          getByTestSubject('comboBoxCollapsedBadge').focus();
+          expect(getByTestSubject('comboBoxCollapsedBadge')).toHaveFocus();
+
+          pillWidth = 20;
+          act(() => {
+            fonts.dispatchEvent(new Event('loadingdone'));
+          });
+
+          expect(queryByTestSubject('comboBoxCollapsedBadge')).toBeNull();
+          expect(getByTestSubject('comboBoxSearchInput')).toHaveFocus();
+        } finally {
+          delete (document as { fonts?: unknown }).fonts;
+        }
+      });
+
+      it('does not render a badge when every selection fits', () => {
+        const { queryByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 2)}
+            selectionDisplay="collapse"
+          />
+        );
+        expect(queryByTestSubject('comboBoxCollapsedBadge')).toBeNull();
+      });
+
+      it('shows every selection by default', () => {
+        const { queryByTestSubject } = render(
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options.slice(0, 6)}
+          />
+        );
+        expect(queryByTestSubject('comboBoxCollapsedBadge')).toBeNull();
+      });
+    });
+
     describe('singleSelection', () => {
       it('does not show or allow selecting more than one option', async () => {
         const onChange = jest.fn();
 
         const { getAllByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             onChange={onChange}
             selectedOptions={[options[2], options[0]]}
@@ -164,6 +824,7 @@ describe('EuiComboBox', () => {
       it('selects existing option when opened', async () => {
         const { getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             singleSelection={true}
@@ -186,6 +847,7 @@ describe('EuiComboBox', () => {
       it('renders prepend and append in form layout', () => {
         const { container } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             singleSelection={true}
             prepend="String"
@@ -204,6 +866,7 @@ describe('EuiComboBox', () => {
       it('renders `asPlainText` in the search input, not as a pill', () => {
         const { queryByTestSubject, getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2]]}
             singleSelection={{ asPlainText: true }}
@@ -240,7 +903,9 @@ describe('EuiComboBox', () => {
           },
         ];
 
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
 
         await showEuiComboBoxOptions();
 
@@ -270,7 +935,9 @@ describe('EuiComboBox', () => {
           },
         ];
 
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
         await showEuiComboBoxOptions();
 
         const input = getByTestSubject('comboBoxSearchInput');
@@ -286,6 +953,7 @@ describe('EuiComboBox', () => {
         it('renders', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[]}
               placeholder="Select something"
@@ -303,6 +971,7 @@ describe('EuiComboBox', () => {
         it('does not render the placeholder if a selection has been made', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[0]]}
               placeholder="Select something"
@@ -314,7 +983,11 @@ describe('EuiComboBox', () => {
 
         it('does not render the placeholder if a search value exists', () => {
           const { getByTestSubject } = render(
-            <EuiComboBox options={options} placeholder="Select something" />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              placeholder="Select something"
+            />
           );
           const searchInput = getByTestSubject('comboBoxSearchInput');
           expect(searchInput).toHaveAttribute('placeholder');
@@ -327,6 +1000,7 @@ describe('EuiComboBox', () => {
       test('isDisabled', () => {
         const { container, queryByTestSubject, queryByTitle } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             isDisabled={true}
@@ -347,6 +1021,7 @@ describe('EuiComboBox', () => {
         // TODO: Should likely be a visual screenshot test
         const { container } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2]]}
             fullWidth={true}
@@ -362,6 +1037,7 @@ describe('EuiComboBox', () => {
       test('autoFocus', () => {
         const { getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2], options[3]]}
             autoFocus
@@ -393,7 +1069,11 @@ describe('EuiComboBox', () => {
         const inputRefCallback = jest.fn();
 
         const { getByRole } = render(
-          <EuiComboBox options={options} inputRef={inputRefCallback} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            inputRef={inputRefCallback}
+          />
         );
         expect(inputRefCallback).toHaveBeenCalledTimes(1);
 
@@ -403,7 +1083,11 @@ describe('EuiComboBox', () => {
       test('onSearchChange', () => {
         const onSearchChange = jest.fn();
         const { getByTestSubject, queryAllByRole } = render(
-          <EuiComboBox options={options} onSearchChange={onSearchChange} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            onSearchChange={onSearchChange}
+          />
         );
         const input = getByTestSubject('comboBoxSearchInput');
 
@@ -425,6 +1109,7 @@ describe('EuiComboBox', () => {
       ];
       const { baseElement } = render(
         <EuiComboBox
+          aria-label="Combo box"
           singleSelection={{ asPlainText: true }}
           options={options}
           selectedOptions={[options[1]]}
@@ -444,7 +1129,7 @@ describe('EuiComboBox', () => {
 
     it('it renders a badge when onFocusBadge is `true`', async () => {
       const { getByTestSubject, getAllByRole } = render(
-        <EuiComboBox options={options} onFocusBadge />
+        <EuiComboBox aria-label="Combo box" options={options} onFocusBadge />
       );
 
       await showEuiComboBoxOptions();
@@ -487,7 +1172,11 @@ describe('EuiComboBox', () => {
           it('selects the option', () => {
             const onChange = jest.fn();
             const { getByTestSubject } = render(
-              <EuiComboBox options={[{ label: 'Red' }]} onChange={onChange} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={[{ label: 'Red' }]}
+                onChange={onChange}
+              />
             );
 
             const input = getByTestSubject('comboBoxSearchInput');
@@ -501,6 +1190,7 @@ describe('EuiComboBox', () => {
             const onChange = jest.fn();
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={[{ label: 'Group', options: [{ label: 'Blue' }] }]}
                 onChange={onChange}
               />
@@ -520,6 +1210,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={options}
                 selectedOptions={[options[2]]}
                 onCreateOption={onCreateOptionHandler}
@@ -539,6 +1230,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={options}
                 selectedOptions={[options[2]]}
                 onCreateOption={onCreateOptionHandler}
@@ -556,6 +1248,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 delimiter=","
                 options={options}
                 selectedOptions={[options[2]]}
@@ -579,7 +1272,11 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <div onKeyDown={keyDownBubbled}>
-              <EuiComboBox options={options} selectedOptions={[options[2]]} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={options}
+                selectedOptions={[options[2]]}
+              />
             </div>
           );
           await showEuiComboBoxOptions();
@@ -598,6 +1295,7 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onCreateOption={onCreateOptionHandler}
@@ -617,7 +1315,11 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <div onKeyDown={keyDownBubbled}>
-              <EuiComboBox options={options} selectedOptions={[options[2]]} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={options}
+                selectedOptions={[options[2]]}
+              />
             </div>
           );
           await showEuiComboBoxOptions();
@@ -635,7 +1337,11 @@ describe('EuiComboBox', () => {
       describe('clear button', () => {
         it('renders when options are selected', () => {
           const { getByTestSubject } = render(
-            <EuiComboBox options={options} selectedOptions={[options[2]]} />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={[options[2]]}
+            />
           );
 
           expect(getByTestSubject('comboBoxClearButton')).toBeInTheDocument();
@@ -643,7 +1349,7 @@ describe('EuiComboBox', () => {
 
         it('does not render when no options are selected', () => {
           const { queryByTestSubject } = render(
-            <EuiComboBox options={options} />
+            <EuiComboBox aria-label="Combo box" options={options} />
           );
 
           expect(queryByTestSubject('comboBoxClearButton')).toBeFalsy();
@@ -652,6 +1358,7 @@ describe('EuiComboBox', () => {
         it('does not render when isClearable is false', () => {
           const { queryByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               isClearable={false}
@@ -666,6 +1373,7 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onChange={onChangeHandler}
@@ -680,6 +1388,7 @@ describe('EuiComboBox', () => {
         it('focuses the input', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onChange={() => {}}
@@ -693,6 +1402,27 @@ describe('EuiComboBox', () => {
         });
       });
 
+      describe('screen reader instructions', () => {
+        it('renders only while the search input has focus', () => {
+          const { getByTestSubject, getByText, queryByText } = render(
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={[options[2]]}
+            />
+          );
+          const input = getByTestSubject('comboBoxSearchInput');
+          const instructions = /Press Backspace to delete Mimas/;
+          expect(queryByText(instructions)).not.toBeInTheDocument();
+
+          fireEvent.focus(input);
+          expect(getByText(instructions)).toBeInTheDocument();
+
+          fireEvent.blur(input);
+          expect(queryByText(instructions)).not.toBeInTheDocument();
+        });
+      });
+
       describe('sortMatchesBy', () => {
         const sortMatchesByOptions = [
           { label: 'Something is Disabled' },
@@ -701,7 +1431,11 @@ describe('EuiComboBox', () => {
 
         test('"none"', () => {
           const { getByTestSubject, getAllByRole } = render(
-            <EuiComboBox options={sortMatchesByOptions} sortMatchesBy="none" />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={sortMatchesByOptions}
+              sortMatchesBy="none"
+            />
           );
           fireEvent.change(getByTestSubject('comboBoxSearchInput'), {
             target: { value: 'di' },
@@ -716,6 +1450,7 @@ describe('EuiComboBox', () => {
         test('"startsWith"', () => {
           const { getByTestSubject, getAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={sortMatchesByOptions}
               sortMatchesBy="startsWith"
             />
@@ -737,6 +1472,7 @@ describe('EuiComboBox', () => {
         test('false', () => {
           const { getByTestSubject, queryAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={isCaseSensitiveOptions}
               isCaseSensitive={false}
             />
@@ -751,6 +1487,7 @@ describe('EuiComboBox', () => {
         test('true', () => {
           const { getByTestSubject, queryAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={isCaseSensitiveOptions}
               isCaseSensitive={true}
             />

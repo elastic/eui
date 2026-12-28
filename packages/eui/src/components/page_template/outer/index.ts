@@ -7,4 +7,4 @@
  */
 
 export type { _EuiPageOuterProps } from './page_outer';
-export { _EuiPageOuter } from './page_outer';
+export { EuiPageOuter } from './page_outer';

@@ -112,6 +112,7 @@ export const EuiForm = forwardRef<HTMLElement, EuiFormProps>(
                 color="danger"
                 role="alert"
                 aria-live="assertive"
+                announceOnMount={false}
               >
                 {optionalErrors}
               </EuiCallOut>

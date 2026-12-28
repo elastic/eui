@@ -49,8 +49,23 @@ export { EuiFieldNumberObject } from './playwright/components/form/field_number/
 export { EuiFieldPasswordObject } from './playwright/components/form/field_password/object';
 export { EuiRadioGroupObject } from './playwright/components/form/radio/object';
 export { EuiFilePickerObject } from './playwright/components/form/file_picker/object';
+export {
+  EuiStepsObject,
+  type EuiStepsStatus,
+} from './playwright/components/steps/object';
 export { EuiBadgeObject } from './playwright/components/badge/object';
 export { EuiNotificationBadgeObject } from './playwright/components/badge/notification_badge/object';
 export { EuiHealthObject } from './playwright/components/health/object';
+export { EuiStatObject } from './playwright/components/stat/object';
+export {
+  EuiDescriptionListObject,
+  type EuiDescriptionListEntry,
+} from './playwright/components/description_list/object';
+export { EuiInlineEditObject } from './playwright/components/inline_edit/object';
+export { EuiDatePickerObject } from './playwright/components/date_picker/object';
+export {
+  EuiSuperDatePickerObject,
+  type EuiSuperDatePickerRange,
+} from './playwright/components/date_picker/super_date_picker/object';
 
 export { selectors } from './selectors';

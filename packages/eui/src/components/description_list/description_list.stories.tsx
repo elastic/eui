@@ -6,6 +6,7 @@
  * Side Public License, v 1.
  */
 
+import React from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { faker } from '@faker-js/faker';
 
@@ -18,6 +19,8 @@ const listItems = Array.from({ length: 3 }, () => ({
 import { moveStorybookControlsToCategory } from '../../../.storybook/utils';
 import { EuiDescriptionListProps } from './description_list_types';
 import { EuiDescriptionList } from './description_list';
+import { EuiDescriptionListTitle } from './description_list_title';
+import { EuiDescriptionListDescription } from './description_list_description';
 
 const meta: Meta<EuiDescriptionListProps> = {
   title: 'Display/EuiDescriptionList',
@@ -98,4 +101,21 @@ export const Inline: Story = {
     listItems,
     type: 'inline',
   },
+};
+
+/**
+ * Renders `EuiDescriptionListTitle` and `EuiDescriptionListDescription`
+ * children with fixed text. Used by `@elastic/eui-test-helpers` specs.
+ */
+export const Children: Story = {
+  render: (args) => (
+    <EuiDescriptionList {...args}>
+      <EuiDescriptionListTitle>Name</EuiDescriptionListTitle>
+      <EuiDescriptionListDescription>First</EuiDescriptionListDescription>
+      <EuiDescriptionListTitle>Name 2</EuiDescriptionListTitle>
+      <EuiDescriptionListDescription>Second</EuiDescriptionListDescription>
+      <EuiDescriptionListTitle>Other</EuiDescriptionListTitle>
+      <EuiDescriptionListDescription>Third</EuiDescriptionListDescription>
+    </EuiDescriptionList>
+  ),
 };

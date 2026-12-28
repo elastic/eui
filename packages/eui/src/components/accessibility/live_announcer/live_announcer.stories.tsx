@@ -20,10 +20,14 @@ import { EuiFlyout, EuiFlyoutBody } from '../../flyout';
 const meta: Meta<EuiLiveAnnouncerProps> = {
   title: 'Utilities/EuiLiveAnnouncer',
   component: EuiLiveAnnouncer,
+  argTypes: {
+    component: { control: 'radio', options: ['div', 'span'] },
+  },
   args: {
     // Component defaults
     role: 'status',
     isActive: true,
+    component: 'div',
   },
   parameters: {
     vrt: {
@@ -34,7 +38,11 @@ const meta: Meta<EuiLiveAnnouncerProps> = {
 };
 
 export default meta;
-type Story = StoryObj<EuiLiveAnnouncerProps>;
+// Workaround: Storybook reads a props type with `component` as meta object
+// and the story args become `{}` which results in TS errors if args are destructured.
+// We omit `component` from the story args and manually define it as control.
+type StoryArgs = Omit<EuiLiveAnnouncerProps, 'component'>;
+type Story = StoryObj<StoryArgs>;
 
 export const Playground: Story = {
   parameters: {
@@ -129,25 +137,26 @@ export const WithinFlyouts: Story = {
         {isShown && (
           <>
             <EuiSpacer size="m" />
+            {/* long text is for testing clearTimeout functionality */}
             <EuiCallOut
               announceOnMount
               onDismiss={() => setShown(false)}
               title="Important notification!"
-            >
-              {/* long text is for testing clearTimeout functionality */}
-              <span>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type and scrambled it to make a type specimen book. It has
-                survived not only five centuries, but also the leap into
-                electronic typesetting, remaining essentially unchanged. It was
-                popularised in the 1960s with the release of Letraset sheets
-                containing Lorem Ipsum passages, and more recently with desktop
-                publishing software like Aldus PageMaker including versions of
-                Lorem Ipsum.
-              </span>
-            </EuiCallOut>
+              text={
+                <span>
+                  Lorem Ipsum is simply dummy text of the printing and
+                  typesetting industry. Lorem Ipsum has been the industry's
+                  standard dummy text ever since the 1500s, when an unknown
+                  printer took a galley of type and scrambled it to make a type
+                  specimen book. It has survived not only five centuries, but
+                  also the leap into electronic typesetting, remaining
+                  essentially unchanged. It was popularised in the 1960s with
+                  the release of Letraset sheets containing Lorem Ipsum
+                  passages, and more recently with desktop publishing software
+                  like Aldus PageMaker including versions of Lorem Ipsum.
+                </span>
+              }
+            />
           </>
         )}
       </>

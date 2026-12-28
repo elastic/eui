@@ -66,6 +66,7 @@ their own version at runtime.
 | `EuiFieldPasswordObject` | [src/components/form/field_password/README.md](src/components/form/field_password/README.md) |
 | `EuiRadioGroupObject` | [src/components/form/radio/README.md](src/components/form/radio/README.md) |
 | `EuiFilePickerObject` | [src/components/form/file_picker/README.md](src/components/form/file_picker/README.md) |
+| `EuiStepsObject` | [src/components/steps/README.md](src/components/steps/README.md) |
 | `EuiFormRowObject` | [src/components/form/form_row/README.md](src/components/form/form_row/README.md) |
 | `EuiSelectObject` | [src/components/form/select/README.md](src/components/form/select/README.md) |
 | `EuiPopoverObject` | [src/components/popover/README.md](src/components/popover/README.md) |
@@ -91,6 +92,11 @@ their own version at runtime.
 | `EuiBadgeObject` | [src/components/badge/README.md](src/components/badge/README.md) |
 | `EuiNotificationBadgeObject` | [src/components/badge/notification_badge/README.md](src/components/badge/notification_badge/README.md) |
 | `EuiHealthObject` | [src/components/health/README.md](src/components/health/README.md) |
+| `EuiStatObject` | [src/components/stat/README.md](src/components/stat/README.md) |
+| `EuiDescriptionListObject` | [src/components/description_list/README.md](src/components/description_list/README.md) |
+| `EuiInlineEditObject` | [src/components/inline_edit/README.md](src/components/inline_edit/README.md) |
+| `EuiDatePickerObject` | [src/components/date_picker/README.md](src/components/date_picker/README.md) |
+| `EuiSuperDatePickerObject` | [src/components/date_picker/super_date_picker/README.md](src/components/date_picker/super_date_picker/README.md) |
 
 ### Selectors
 

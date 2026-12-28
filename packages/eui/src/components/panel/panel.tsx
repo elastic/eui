@@ -57,7 +57,7 @@ export interface _EuiPanelProps extends CommonProps {
   /**
    * Adds a slight 1px border on all edges.
    * Only applies when `color="plain | transparent"`.
-   * @default true
+   * @default true, or false when `color="transparent"`
    */
   hasBorder?: boolean;
   /**
@@ -110,12 +110,15 @@ export const EuiPanel: FunctionComponent<EuiPanelProps> = ({
   borderRadius = 'm',
   color = 'plain',
   hasShadow = false,
-  hasBorder = true,
+  hasBorder: _hasBorder,
   grow = true,
   panelRef,
   element,
   ...rest
 }) => {
+  // A transparent panel is a layout-only box without border
+  const hasBorder = _hasBorder ?? color !== 'transparent';
+
   // Add borders to panels in high contrast mode
   const { highContrastMode, euiTheme } = useEuiTheme();
   const borderColors = useEuiBorderColorCSS();

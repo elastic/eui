@@ -54,6 +54,8 @@ export const DEFAULT_TYPE: _EuiFlyoutType = 'overlay';
 export const DEFAULT_SIDE: _EuiFlyoutSide = 'right';
 /** Default named flyout size. */
 export const DEFAULT_SIZE: EuiFlyoutSize = 'm';
+/** Narrowest width in px that a resizable flyout can be resized to by default. */
+export const DEFAULT_RESIZABLE_MIN_WIDTH = 200;
 /** Default padding size inside flyouts. */
 export const DEFAULT_PADDING_SIZE: _EuiFlyoutPaddingSize = 'l';
 /** Default flyout menu display mode. */

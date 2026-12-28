@@ -31,23 +31,32 @@ const actionProps = {
 
 const Illustration = ({ size }: { size: EuiBannerProps['size'] }) => {
   const { euiTheme } = useEuiTheme();
-  const colors =
-    `${euiTheme.colors.backgroundBaseDisabled}/${euiTheme.colors.textSubdued}`.replaceAll(
-      '#',
-      ''
-    );
+  const length = size === 's' ? 32 : 80;
 
   return (
-    <img
-      src={
-        size === 's'
-          ? `https://placehold.co/32x32/${colors}`
-          : `https://placehold.co/80x80/${colors}`
-      }
-      alt=""
+    <svg
+      width={length}
+      height={length}
+      viewBox={`0 0 ${length} ${length}`}
       aria-hidden="true"
       css={{ border: euiTheme.border.thin }}
-    />
+    >
+      <rect
+        width="100%"
+        height="100%"
+        fill={euiTheme.colors.backgroundBaseDisabled}
+      />
+      <text
+        x="50%"
+        y="50%"
+        textAnchor="middle"
+        dominantBaseline="central"
+        fontSize={size === 's' ? 8 : 14}
+        fill={euiTheme.colors.textSubdued}
+      >
+        {`${length} × ${length}`}
+      </text>
+    </svg>
   );
 };
 

@@ -6,20 +6,24 @@
  * Side Public License, v 1.
  */
 
-import React, { useCallback, useState } from 'react';
+import React, { ReactElement, useCallback, useEffect, useState } from 'react';
+import { css } from '@emotion/react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
-import { userEvent, waitFor, within, expect } from 'storybook/test';
+import { userEvent, waitFor, expect } from 'storybook/test';
 
+import { within } from '../../../.storybook/test';
 import {
   enableFunctionToggleControls,
   hideStorybookControls,
 } from '../../../.storybook/utils';
 import { VRT_SELECTORS, playDecorator } from '../../../.storybook/vrt';
 import { EuiCode } from '../code';
+import { EuiCopy } from '../copy';
 import { EuiFlexItem } from '../flex';
+import { EuiFormAppend, EuiFormRow, EuiRange } from '../form';
 import { EuiLink } from '../link';
 
-import { EuiComboBoxOptionMatcher } from './types';
+import { EuiComboBoxOptionMatcher, EuiComboBoxOptionOption } from './types';
 import { EuiComboBox, EuiComboBoxProps } from './combo_box';
 
 const options = [
@@ -40,6 +44,7 @@ const meta: Meta<EuiComboBoxProps<{}>> = {
   // @ts-ignore typescript shenanigans
   component: EuiComboBox,
   argTypes: {
+    selectionDisplay: { control: 'radio', options: ['wrap', 'collapse'] },
     singleSelection: {
       control: 'radio',
       options: [false, true, 'asPlainText'],
@@ -394,6 +399,215 @@ export const IconsAndManyOptionsSelected: Story = {
   render: (args) => <StatefulComboBox {...args} />,
 };
 
+type AppendRenderer = (
+  selectedOptions: Array<EuiComboBoxOptionOption<{}>>
+) => EuiComboBoxProps<{}>['append'];
+
+const ResizableComboBox = ({
+  appendRenderer,
+  ...args
+}: EuiComboBoxProps<{}> & { appendRenderer?: AppendRenderer }) => {
+  const [width, setWidth] = useState(480);
+
+  return (
+    <>
+      <EuiFormRow label="Width (px)" display="rowCompressed">
+        <EuiRange
+          min={280}
+          max={1000}
+          step={10}
+          value={width}
+          onChange={(e) => setWidth(Number(e.currentTarget.value))}
+          showValue
+          compressed
+          aria-label="Combo box width"
+        />
+      </EuiFormRow>
+      <div style={{ inlineSize: width, maxInlineSize: '100%' }}>
+        <StatefulComboBox {...args} appendRenderer={appendRenderer} fullWidth />
+      </div>
+    </>
+  );
+};
+
+const appendCopyButton: AppendRenderer = (selectedOptions) => (
+  <EuiCopy
+    textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
+    beforeMessage="Copy selected options"
+    // The button has the same accessible name, so don't announce it twice. A
+    // successful copy is still announced by the live region of `EuiCopy`.
+    tooltipProps={{ disableScreenReaderOutput: true }}
+  >
+    {(copy) => (
+      <EuiFormAppend
+        element="button"
+        iconLeft="copy"
+        aria-label="Copy selected options"
+        onClick={copy}
+      />
+    )}
+  </EuiCopy>
+);
+
+const manyOptions = [
+  'docs-checkout-*',
+  'docs-checkout-payments-system-*',
+  'audit-payments-*',
+  'events-2026.11.*',
+  'logs-nginx-*',
+  'metrics-system-*',
+  'traces-apm-*',
+  'profiling-*',
+].map((label) => ({ label }));
+
+export const MultiSelectWithPrependAndAppend: Story = {
+  parameters: {
+    controls: {
+      include: [
+        'prepend',
+        'compressed',
+        'selectionDisplay',
+        'options',
+        'selectedOptions',
+        // Function toggles need their control (and its action mapping), otherwise
+        // the raw `true` arg is used as the callback
+        'onChange',
+        'onCreateOption',
+        'isDisabled',
+      ],
+    },
+    vrt: { selector: '#story-wrapper .euiComboBox' },
+    codeSnippet: {
+      // A function, to only list the props that matter: the generator would print
+      // all args (including the long option lists and the default props)
+      snippet: ({ args }: { args: EuiComboBoxProps<{}> }) => `
+        <EuiComboBox
+          aria-label="Select items"
+          options={options}
+          selectedOptions={selectedOptions}
+          onChange={setSelectedOptions}
+          selectionDisplay="${args.selectionDisplay}"
+          ${typeof args.prepend === 'string' ? `prepend="${args.prepend}"` : ''}
+          ${args.compressed ? 'compressed' : ''}
+          ${args.isDisabled ? 'isDisabled' : ''}
+          append={
+            <EuiCopy
+              textToCopy={selectedOptions.map(({ label }) => label).join(', ')}
+              beforeMessage="Copy selected options"
+              tooltipProps={{ disableScreenReaderOutput: true }}
+            >
+              {(copy) => (
+                <EuiFormAppend
+                  element="button"
+                  iconLeft="copy"
+                  aria-label="Copy selected options"
+                  onClick={copy}
+                />
+              )}
+            </EuiCopy>
+          }
+        />
+      `,
+    },
+  },
+  args: {
+    singleSelection: false,
+    prepend: 'Documents',
+    selectionDisplay: 'wrap',
+    options: manyOptions,
+    selectedOptions: manyOptions,
+  },
+  render: (args) => (
+    <ResizableComboBox {...args} appendRenderer={appendCopyButton} />
+  ),
+};
+
+export const MultiSelectCollapse: Story = {
+  ...MultiSelectWithPrependAndAppend,
+  args: {
+    ...MultiSelectWithPrependAndAppend.args,
+    selectionDisplay: 'collapse',
+  },
+  // Behavior (keyboard, resizing) is covered by unit and Cypress tests. This only
+  // makes sure the overflow has been calculated before the screenshot is taken.
+  play: playDecorator(async ({ bodyElement }) => {
+    const canvas = within(bodyElement);
+    await waitFor(() =>
+      expect(canvas.getByTestSubject('comboBoxCollapsedBadge')).toBeVisible()
+    );
+  }),
+};
+
+const ContainerSizingRow = ({
+  label,
+  inline,
+  children,
+}: {
+  label: string;
+  inline?: boolean;
+  children: ReactElement;
+}) => (
+  <div
+    css={({ euiTheme }) => css`
+      margin-block-end: ${euiTheme.size.base};
+    `}
+  >
+    <EuiFormRow
+      label={label}
+      css={css`
+        ${inline ? 'display: inline-block;' : 'max-inline-size: 400px;'}
+      `}
+    >
+      {children}
+    </EuiFormRow>
+  </div>
+);
+
+export const MultiSelectCollapseContainerSizing: Story = {
+  tags: ['vrt-only'],
+  parameters: {
+    controls: {
+      include: ['selectionDisplay', 'compressed', 'selectedOptions'],
+    },
+  },
+  args: {
+    singleSelection: false,
+    selectionDisplay: 'collapse',
+    options: options,
+    selectedOptions: options,
+  },
+  // Makes sure the overflow has been calculated before the screenshot is taken.
+  play: playDecorator(async ({ bodyElement }) => {
+    const canvas = within(bodyElement);
+    await waitFor(() =>
+      expect(
+        canvas.getAllByTestSubject('comboBoxCollapsedBadge')[0]
+      ).toBeVisible()
+    );
+  }),
+  render: (args) => (
+    <>
+      <ContainerSizingRow label="Block container (400px)">
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (full)" inline>
+        <StatefulComboBox {...args} />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (1)" inline>
+        <StatefulComboBox
+          {...args}
+          selectedOptions={
+            args.selectedOptions?.[0] ? [args.selectedOptions[0]] : []
+          }
+        />
+      </ContainerSizingRow>
+      <ContainerSizingRow label="Inline-block container (0)" inline>
+        <StatefulComboBox {...args} selectedOptions={[]} />
+      </ContainerSizingRow>
+    </>
+  ),
+};
+
 /**
  * Helpers
  */
@@ -402,9 +616,15 @@ const StatefulComboBox = ({
   singleSelection,
   onCreateOption,
   onChange,
+  append,
+  appendRenderer,
   ...args
-}: EuiComboBoxProps<{}>) => {
+}: EuiComboBoxProps<{}> & { appendRenderer?: AppendRenderer }) => {
   const [selectedOptions, setSelectedOptions] = useState(args.selectedOptions);
+  useEffect(() => {
+    setSelectedOptions(args.selectedOptions);
+  }, [args.selectedOptions]);
+
   const handleOnChange: EuiComboBoxProps<{}>['onChange'] = (
     options,
     ...args
@@ -433,6 +653,7 @@ const StatefulComboBox = ({
           : Boolean(singleSelection)
       }
       {...args}
+      append={appendRenderer ? appendRenderer(selectedOptions ?? []) : append}
       selectedOptions={selectedOptions}
       onChange={handleOnChange}
       onCreateOption={onCreateOption ? _onCreateOption : undefined}

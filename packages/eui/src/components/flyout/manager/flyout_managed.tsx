@@ -30,7 +30,11 @@ import {
 } from '../flyout.component';
 import { EuiFlyoutMenuProps } from '../flyout_menu';
 import { EuiFlyoutMenuContext } from '../flyout_menu_context';
-import type { EuiFlyoutCloseEvent, EuiFlyoutCloseMeta } from '../types';
+import type {
+  EuiFlyoutCloseEvent,
+  EuiFlyoutCloseMeta,
+  EuiFlyoutCloseReason,
+} from '../types';
 import { useFlyoutActivityStage } from './activity_stage';
 import {
   LAYOUT_MODE_SIDE_BY_SIDE,
@@ -113,6 +117,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       closeAllFlyouts,
       setFlyoutWidth,
       setFlyoutResizable,
+      setTitle,
       goBack,
       historyItems: _historyItems,
       state: managerState,
@@ -224,39 +229,49 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       flyoutExistsInManagerRef.current = flyoutExistsInManager;
     }, [flyoutExistsInManager]);
 
-    // Closing a main closes its whole history group via `closeAllFlyouts`, which always targets
-    // the *current* session. A main that has been backgrounded by a newer session (e.g. closed
-    // programmatically from another React root) must only remove its own session, otherwise it
-    // tears down the foreground session and leaves its own stale session behind.
-    const closeOwnFlyouts = useCallback(() => {
-      if (level !== LEVEL_MAIN) {
-        closeFlyout(flyoutId);
-        return;
-      }
-      const { sessions } = getFlyoutManagerStore().getState();
-      const ownSession = sessions.find(
-        (session) => session.mainFlyoutId === flyoutId
-      );
-      const isBackgroundedMain =
-        ownSession != null && ownSession !== sessions[sessions.length - 1];
-      isBackgroundedMain ? closeFlyout(flyoutId) : closeAllFlyouts();
-    }, [level, flyoutId, closeFlyout, closeAllFlyouts]);
+    // A main flyout's close button closes its whole history group. Every other
+    // close removes only this flyout's session. `closeAllFlyouts` targets the
+    // current session, so a backgrounded main removes only its own session.
+    const closeOwnFlyouts = useCallback(
+      (reason?: EuiFlyoutCloseReason) => {
+        if (level !== LEVEL_MAIN || reason !== 'close-button') {
+          closeFlyout(flyoutId);
+          return;
+        }
+        const { sessions } = getFlyoutManagerStore().getState();
+        const ownSession = sessions.find(
+          (session) => session.mainFlyoutId === flyoutId
+        );
+        const isBackgroundedMain =
+          ownSession != null && ownSession !== sessions[sessions.length - 1];
+        if (isBackgroundedMain) {
+          closeFlyout(flyoutId);
+        } else {
+          closeAllFlyouts();
+        }
+      },
+      [level, flyoutId, closeFlyout, closeAllFlyouts]
+    );
 
     // Toggling `resizable` must not re-register the flyout, because that closes
     // its session, so registration reads it from a ref and the effect below
     // keeps the manager up to date
     const resizableRef = useLatest(resizable);
 
+    // The same applies to the title and icon, which `setTitle` keeps up to date
+    const titleRef = useLatest(title);
+    const iconTypeRef = useLatest(_flyoutMenuProps?.iconType);
+
     // Register with flyout manager context when open, remove when closed
     // Using useLayoutEffect to run synchronously before DOM updates
     useLayoutEffect(() => {
       addFlyout(
         flyoutId,
-        title!,
+        titleRef.current!,
         level,
         size as string,
         level === LEVEL_MAIN ? historyKey : undefined,
-        _flyoutMenuProps?.iconType,
+        iconTypeRef.current ?? undefined,
         typeof minWidth === 'number' ? minWidth : undefined,
         !!resizableRef.current
       );
@@ -282,16 +297,24 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       };
     }, [
       flyoutId,
-      title,
       level,
       size,
       minWidth,
       historyKey,
-      _flyoutMenuProps?.iconType,
       addFlyout,
       closeOwnFlyouts,
       resizableRef,
+      titleRef,
+      iconTypeRef,
     ]);
+
+    useLayoutEffect(() => {
+      // A child flyout may have no title, and history entries require one
+      if (title === undefined) {
+        return;
+      }
+      setTitle(flyoutId, title, _flyoutMenuProps?.iconType);
+    }, [flyoutId, title, _flyoutMenuProps?.iconType, setTitle]);
 
     useLayoutEffect(() => {
       setFlyoutResizable(flyoutId, !!resizable);
@@ -321,21 +344,27 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
     }, [flyoutExistsInManager, flyoutId]);
 
     // Monitor current session changes and fire onActive callback when this flyout becomes active
+    // Depends on the IDs, not the session object, because updates such as a
+    // new title replace the session without changing which flyout is active.
+    // A main flyout depends on the child ID too, so it fires again when its
+    // child opens, changes or closes.
+    const currentMainFlyoutId = currentSession?.mainFlyoutId;
+    const currentChildFlyoutId = currentSession?.childFlyoutId;
     useEffect(() => {
-      if (!onActiveCallbackRef.current || !currentSession) {
+      if (!onActiveCallbackRef.current || !currentMainFlyoutId) {
         return;
       }
 
       // Make sure callback is only fired for the flyout that changed
       const mainChanged =
-        level === LEVEL_MAIN && currentSession.mainFlyoutId === flyoutId;
+        level === LEVEL_MAIN && currentMainFlyoutId === flyoutId;
       const childChanged =
-        level === LEVEL_CHILD && currentSession.childFlyoutId === flyoutId;
+        level === LEVEL_CHILD && currentChildFlyoutId === flyoutId;
 
       if (mainChanged || childChanged) {
         onActiveCallbackRef.current();
       }
-    }, [currentSession, flyoutId, level]);
+    }, [currentMainFlyoutId, currentChildFlyoutId, flyoutId, level]);
 
     // Track width changes for flyouts
     const { width } = useResizeObserver(isActive ? flyoutRef : null, 'width');
@@ -352,7 +381,7 @@ export const EuiManagedFlyout = forwardRef<HTMLElement, EuiManagedFlyoutProps>(
       // and ensures cascade close logic runs before DOM cleanup begins
       // Using flushSync to force synchronous state update completion
       flushSync(() => {
-        closeOwnFlyouts();
+        closeOwnFlyouts(meta?.reason);
       });
 
       if (onCloseCallbackRef.current) {

@@ -18,7 +18,7 @@ export type _EuiPageEmptyPromptProps = Omit<
     panelled?: boolean;
   };
 
-export const _EuiPageEmptyPrompt: FunctionComponent<
+export const EuiPageEmptyPrompt: FunctionComponent<
   _EuiPageEmptyPromptProps
 > = ({
   children,

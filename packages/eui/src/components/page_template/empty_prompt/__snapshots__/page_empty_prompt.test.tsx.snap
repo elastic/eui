@@ -1,6 +1,6 @@
 // Jest Snapshot v1, https://goo.gl/fbAQLP
 
-exports[`_EuiPageEmptyPrompt EuiEmptyPromptProps is rendered 1`] = `
+exports[`EuiPageEmptyPrompt EuiEmptyPromptProps is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -36,7 +36,7 @@ exports[`_EuiPageEmptyPrompt EuiEmptyPromptProps is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt EuiPageSectionProps is rendered 1`] = `
+exports[`EuiPageEmptyPrompt EuiPageSectionProps is rendered 1`] = `
 <section
   class="emotion-euiPageSection-l-horizontalCenter-transparent"
 >
@@ -58,7 +58,7 @@ exports[`_EuiPageEmptyPrompt EuiPageSectionProps is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt is rendered 1`] = `
+exports[`EuiPageEmptyPrompt is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -82,7 +82,7 @@ exports[`_EuiPageEmptyPrompt is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize l is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize l is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -104,7 +104,7 @@ exports[`_EuiPageEmptyPrompt paddingSize l is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize m is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize m is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-m-center-transparent"
 >
@@ -126,7 +126,7 @@ exports[`_EuiPageEmptyPrompt paddingSize m is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize none is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize none is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-center-transparent"
 >
@@ -148,7 +148,7 @@ exports[`_EuiPageEmptyPrompt paddingSize none is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize s is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize s is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-s-center-transparent"
 >
@@ -170,7 +170,7 @@ exports[`_EuiPageEmptyPrompt paddingSize s is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize xl is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize xl is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-xl-center-transparent"
 >
@@ -192,7 +192,7 @@ exports[`_EuiPageEmptyPrompt paddingSize xl is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt paddingSize xs is rendered 1`] = `
+exports[`EuiPageEmptyPrompt paddingSize xs is rendered 1`] = `
 <section
   class="emotion-euiPageSection-grow-xs-center-transparent"
 >
@@ -214,7 +214,7 @@ exports[`_EuiPageEmptyPrompt paddingSize xs is rendered 1`] = `
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt panelled is false and color is defined, then the prompt inherits the color 1`] = `
+exports[`EuiPageEmptyPrompt panelled is false and color is defined, then the prompt inherits the color 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -236,7 +236,7 @@ exports[`_EuiPageEmptyPrompt panelled is false and color is defined, then the pr
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt panelled is false and color is not defined, then the prompt is plain 1`] = `
+exports[`EuiPageEmptyPrompt panelled is false and color is not defined, then the prompt is plain 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -258,7 +258,7 @@ exports[`_EuiPageEmptyPrompt panelled is false and color is not defined, then th
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt panelled is true and color is defined, then the prompt inherits the color 1`] = `
+exports[`EuiPageEmptyPrompt panelled is true and color is defined, then the prompt inherits the color 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-plain"
 >
@@ -280,7 +280,7 @@ exports[`_EuiPageEmptyPrompt panelled is true and color is defined, then the pro
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt panelled is true and color is not defined, then the prompt is subdued 1`] = `
+exports[`EuiPageEmptyPrompt panelled is true and color is not defined, then the prompt is subdued 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-plain"
 >
@@ -302,7 +302,7 @@ exports[`_EuiPageEmptyPrompt panelled is true and color is not defined, then the
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt restrict width can be set to a custom number 1`] = `
+exports[`EuiPageEmptyPrompt restrict width can be set to a custom number 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -325,7 +325,7 @@ exports[`_EuiPageEmptyPrompt restrict width can be set to a custom number 1`] = 
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt restrict width can be set to a custom value and measurement 1`] = `
+exports[`EuiPageEmptyPrompt restrict width can be set to a custom value and measurement 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >
@@ -348,7 +348,7 @@ exports[`_EuiPageEmptyPrompt restrict width can be set to a custom value and mea
 </section>
 `;
 
-exports[`_EuiPageEmptyPrompt restrict width can be set to a default 1`] = `
+exports[`EuiPageEmptyPrompt restrict width can be set to a default 1`] = `
 <section
   class="emotion-euiPageSection-grow-l-center-transparent"
 >

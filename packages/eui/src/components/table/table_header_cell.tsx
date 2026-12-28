@@ -36,7 +36,7 @@ import { useEuiTableIsResponsive } from './mobile/responsive_context';
 import { EuiTableCellContent } from './_table_cell_content';
 import {
   euiTableHeaderFooterCellStyles,
-  _useEuiTableStickyCellStyles,
+  useEuiTableStickyCellStyles,
 } from './table_cells_shared.styles';
 import { HEADER_CELL_SCOPE } from './table_header_cell_shared';
 import type {
@@ -214,14 +214,14 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
   const isWithinStickyHeader = useEuiTableWithinStickyHeader();
 
   const styles = useEuiMemoizedStyles(euiTableHeaderFooterCellStyles);
-  const stickyStyles = _useEuiTableStickyCellStyles(sticky);
+  const stickyStyles = useEuiTableStickyCellStyles(sticky);
 
   const isResponsive = useEuiTableIsResponsive();
   const hideForDesktop = !isResponsive && mobileOptions?.only;
   const hideForMobile = isResponsive && mobileOptions?.show === false;
 
   const renderHeaderCellRef = useRef<EuiTableStoreRenderHeaderCell>();
-  renderHeaderCellRef.current = (extraProps) => {
+  const renderHeaderCell: EuiTableStoreRenderHeaderCell = (extraProps) => {
     if (hideForDesktop || hideForMobile) return null;
 
     const classes = classNames('euiTableHeaderCell', className);
@@ -295,6 +295,12 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
     );
   };
 
+  // Update the ref only after commit so discarded renders
+  // (e.g. interrupted transitions) don't leak into the sticky header.
+  useEffect(() => {
+    renderHeaderCellRef.current = renderHeaderCell;
+  });
+
   const handleResize = useCallback<ResizeObserverCallback>(
     (entries) => {
       const entry = entries[0];
@@ -362,5 +368,5 @@ export const EuiTableHeaderCell: FunctionComponent<EuiTableHeaderCellProps> = ({
     });
   });
 
-  return renderHeaderCellRef.current({ ref: selfRef });
+  return renderHeaderCell({ ref: selfRef });
 };

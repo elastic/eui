@@ -29,6 +29,7 @@ exports[`EuiSelect props disabled options are rendered 1`] = `
 >
   <eui-validatable-control>
     <select
+      aria-label="Select"
       class="euiSelect emotion-euiSelect"
     >
       <option
@@ -56,6 +57,7 @@ exports[`EuiSelect props fullWidth is rendered 1`] = `
 >
   <eui-validatable-control>
     <select
+      aria-label="Select"
       class="euiSelect emotion-euiSelect-fullWidth"
     />
   </eui-validatable-control>
@@ -74,6 +76,7 @@ exports[`EuiSelect props isInvalid is rendered 1`] = `
     isinvalid="true"
   >
     <select
+      aria-label="Select"
       class="euiSelect emotion-euiSelect"
     />
   </eui-validatable-control>
@@ -89,6 +92,7 @@ exports[`EuiSelect props isLoading is rendered 1`] = `
 >
   <eui-validatable-control>
     <select
+      aria-label="Select"
       class="euiSelect euiSelect-isLoading emotion-euiSelect"
     />
   </eui-validatable-control>
@@ -104,6 +108,7 @@ exports[`EuiSelect props options are rendered 1`] = `
 >
   <eui-validatable-control>
     <select
+      aria-label="Select"
       class="euiSelect emotion-euiSelect"
     >
       <option
@@ -130,6 +135,7 @@ exports[`EuiSelect props value option is rendered 1`] = `
 >
   <eui-validatable-control>
     <select
+      aria-label="Select"
       class="euiSelect emotion-euiSelect"
     >
       <option
