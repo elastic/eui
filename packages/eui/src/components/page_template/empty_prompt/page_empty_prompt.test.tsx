@@ -12,9 +12,9 @@ import { shouldRenderCustomStyles } from '../../../test/internal';
 import { requiredProps } from '../../../test/required_props';
 import { render } from '../../../test/rtl';
 
-import { _EuiPageEmptyPrompt as EuiPageEmptyPrompt } from './page_empty_prompt';
+import { EuiPageEmptyPrompt } from './page_empty_prompt';
 
-describe('_EuiPageEmptyPrompt', () => {
+describe('EuiPageEmptyPrompt', () => {
   shouldRenderCustomStyles(<EuiPageEmptyPrompt />);
 
   test('is rendered', () => {

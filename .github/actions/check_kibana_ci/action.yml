@@ -22,7 +22,7 @@ runs:
   steps:
     - name: Fetch GitHub token
       id: ephemeral_token
-      uses: elastic/ci-gh-actions/fetch-github-token@f1837d5894f688eb909c1d777aaaf2f1df705cef # v1.5.4
+      uses: elastic/ci-gh-actions/fetch-github-token@b49d262201f44e4b8104a68afb02911f2891097c # v1.5.6
       with:
         vault-instance: ci-prod
         vault-role: token-policy-6becee3e5a43

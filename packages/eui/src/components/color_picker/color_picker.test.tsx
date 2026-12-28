@@ -31,7 +31,11 @@ describe('EuiColorPicker', () => {
   beforeEach(() => jest.clearAllMocks());
 
   shouldRenderCustomStyles(
-    <EuiColorPicker onChange={onChange} display="inline" />,
+    <EuiColorPicker
+      aria-label="Color picker"
+      onChange={onChange}
+      display="inline"
+    />,
     { skip: { style: true } } // No ...rest
   );
 
@@ -190,7 +194,11 @@ describe('EuiColorPicker', () => {
   test('popover color selector is shown when the input is clicked', () => {
     const onFocusHandler = jest.fn();
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} onFocus={onFocusHandler} />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        onFocus={onFocusHandler}
+      />
     );
 
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
@@ -325,7 +333,11 @@ describe('EuiColorPicker', () => {
   test('popover color selector is hidden when the ESC key pressed', async () => {
     const onBlurHandler = jest.fn();
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} onBlur={onBlurHandler} />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        onBlur={onBlurHandler}
+      />
     );
 
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
@@ -346,7 +358,11 @@ describe('EuiColorPicker', () => {
   test('popover color selector is hidden and input regains focus when the ENTER key pressed', async () => {
     const onBlurHandler = jest.fn();
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} onBlur={onBlurHandler} />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        onBlur={onBlurHandler}
+      />
     );
 
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
@@ -360,7 +376,9 @@ describe('EuiColorPicker', () => {
   });
 
   test('Setting a new color calls onChange', () => {
-    const { getByTestSubject } = render(<EuiColorPicker onChange={onChange} />);
+    const { getByTestSubject } = render(
+      <EuiColorPicker aria-label="Color picker" onChange={onChange} />
+    );
 
     const event = { target: { value: '#000000' } };
     fireEvent.change(getByTestSubject('euiColorPickerAnchor'), event);
@@ -374,7 +392,9 @@ describe('EuiColorPicker', () => {
   });
 
   test('Clicking a swatch calls onChange', () => {
-    const { getByTestSubject } = render(<EuiColorPicker onChange={onChange} />);
+    const { getByTestSubject } = render(
+      <EuiColorPicker aria-label="Color picker" onChange={onChange} />
+    );
 
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 
@@ -392,7 +412,12 @@ describe('EuiColorPicker', () => {
 
   test('Setting a new alpha value calls onChange', () => {
     const { getByTestSubject, getAllByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} color="#ffeedd" showAlpha={true} />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        color="#ffeedd"
+        showAlpha={true}
+      />
     );
 
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
@@ -416,7 +441,12 @@ describe('EuiColorPicker', () => {
 
   test('Clicking the "clear" button calls onChange', () => {
     const { getByLabelText } = render(
-      <EuiColorPicker onChange={onChange} color="#ffeedd" isClearable={true} />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        color="#ffeedd"
+        isClearable={true}
+      />
     );
 
     fireEvent.click(getByLabelText('Clear input'));
@@ -430,7 +460,11 @@ describe('EuiColorPicker', () => {
 
   test('default mode does renders child components', () => {
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} color="#ffeedd" />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        color="#ffeedd"
+      />
     );
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 
@@ -443,7 +477,11 @@ describe('EuiColorPicker', () => {
 
   test('swatch mode does not render EuiSaturation or EuiHue', () => {
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} mode="swatch" />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        mode="swatch"
+      />
     );
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 
@@ -456,7 +494,11 @@ describe('EuiColorPicker', () => {
 
   test('picker mode does not render swatches', () => {
     const { getByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} mode="picker" />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        mode="picker"
+      />
     );
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 
@@ -469,7 +511,11 @@ describe('EuiColorPicker', () => {
 
   test('secondaryInputDisplay `top` has a popover panel input', () => {
     const { getByTestSubject, queryByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} secondaryInputDisplay="top" />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        secondaryInputDisplay="top"
+      />
     );
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 
@@ -481,7 +527,11 @@ describe('EuiColorPicker', () => {
 
   test('secondaryInputDisplay `bottom` has a popover panel input', () => {
     const { getByTestSubject, queryByTestSubject } = render(
-      <EuiColorPicker onChange={onChange} secondaryInputDisplay="bottom" />
+      <EuiColorPicker
+        aria-label="Color picker"
+        onChange={onChange}
+        secondaryInputDisplay="bottom"
+      />
     );
     fireEvent.click(getByTestSubject('euiColorPickerAnchor'));
 

@@ -90,7 +90,7 @@ exports[`EuiPanel props color success is rendered 1`] = `
 
 exports[`EuiPanel props color transparent is rendered 1`] = `
 <div
-  class="euiPanel euiPanel--transparent euiPanel--paddingMedium emotion-euiPanel-grow-m-m-transparent-hasBorder"
+  class="euiPanel euiPanel--transparent euiPanel--paddingMedium emotion-euiPanel-grow-m-m-transparent"
 />
 `;
 

@@ -1,3 +1,7 @@
+## [`v8.5.0`](https://github.com/elastic/eui/releases/v124.1.0)
+
+- Reverted the teal color ramp update from #10331. Chart colors read as green and could wrongly suggest success. ([#10438](https://github.com/elastic/eui/pull/10438))
+
 ## [`v8.4.0`](https://github.com/elastic/eui/releases/v124.0.0)
 
 - Added visualization color tokens: ([#10004](https://github.com/elastic/eui/pull/10004))

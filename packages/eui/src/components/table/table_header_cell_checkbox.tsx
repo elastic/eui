@@ -61,7 +61,7 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
 
   const renderHeaderCellRef = useRef<EuiTableStoreRenderHeaderCell>();
 
-  renderHeaderCellRef.current = (extraProps) => {
+  const renderHeaderCell: EuiTableStoreRenderHeaderCell = (extraProps) => {
     const classes = classNames('euiTableHeaderCellCheckbox', className);
     const style = resolveWidthPropsAsStyle(_style, {
       width,
@@ -83,6 +83,12 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
       </th>
     );
   };
+
+  // Update the ref only after commit so discarded renders
+  // (e.g. interrupted transitions) don't leak into the sticky header.
+  useEffect(() => {
+    renderHeaderCellRef.current = renderHeaderCell;
+  });
 
   useEffect(() => {
     // Don't register the column inside the sticky header as the original
@@ -112,5 +118,5 @@ export const EuiTableHeaderCellCheckbox: FunctionComponent<
     });
   });
 
-  return renderHeaderCellRef.current({});
+  return renderHeaderCell({});
 };

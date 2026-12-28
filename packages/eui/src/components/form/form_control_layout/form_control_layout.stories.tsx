@@ -913,7 +913,9 @@ export const AppendPrependAPIKitchenSink: Story = {
             {...childProps}
             id="textField-107"
             placeholder="Text field"
-            append={<EuiButtonIcon iconType="faceHappy" />}
+            append={
+              <EuiButtonIcon aria-label="Happy face" iconType="faceHappy" />
+            }
           />
 
           <EuiFieldText

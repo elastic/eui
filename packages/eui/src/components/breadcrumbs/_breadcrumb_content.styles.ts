@@ -117,6 +117,11 @@ export const euiBreadcrumbContentStyles = (euiThemeContext: UseEuiTheme) => {
       })}
       color: ${applicationTextColors.color};
       line-height: ${euiTheme.size.base};
+
+      /* Match the specificity of the base ':not(.euiLink)' color above */
+      &:not(.euiLink) {
+        color: ${applicationTextColors.color};
+      }
       ${logicalCSS('padding-vertical', euiTheme.size.xs)}
       ${logicalCSS('padding-horizontal', euiTheme.size.base)}
 

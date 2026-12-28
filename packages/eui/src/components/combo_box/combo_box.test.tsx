@@ -46,10 +46,11 @@ const options: Options[] = [
 ];
 
 describe('EuiComboBox', () => {
-  shouldRenderCustomStyles(<EuiComboBox />);
+  shouldRenderCustomStyles(<EuiComboBox aria-label="Combo box" />);
 
   shouldRenderCustomStyles(
     <EuiComboBox
+      aria-label="Combo box"
       options={[{ label: 'test', truncationProps: { truncation: 'middle' } }]}
     />,
     {
@@ -117,7 +118,11 @@ describe('EuiComboBox', () => {
 
       it('renders in pills', () => {
         const { getByTestSubject } = render(
-          <EuiComboBox options={options} selectedOptions={options} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            selectedOptions={options}
+          />
         );
 
         expect(getByTestSubject('prepend')).toBeInTheDocument();
@@ -125,7 +130,9 @@ describe('EuiComboBox', () => {
       });
 
       test('renders in the options dropdown', async () => {
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
         await showEuiComboBoxOptions();
 
         expect(getByTestSubject('prepend')).toBeInTheDocument();
@@ -312,6 +319,7 @@ describe('EuiComboBox', () => {
       it('folds selections that do not fit into a +N badge', () => {
         const { getByTestSubject, container } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 6)}
             selectionDisplay="collapse"
@@ -334,6 +342,7 @@ describe('EuiComboBox', () => {
       it('renders the spacer after the input in collapse mode only', () => {
         const { container, rerender } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 6)}
             selectionDisplay="collapse"
@@ -351,6 +360,7 @@ describe('EuiComboBox', () => {
         // and when everything fits
         rerender(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 2)}
             selectionDisplay="collapse"
@@ -360,6 +370,7 @@ describe('EuiComboBox', () => {
 
         rerender(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 2)}
           />
@@ -644,6 +655,7 @@ describe('EuiComboBox', () => {
       it('disables the +N trigger when disabled', () => {
         const { getByTestSubject, queryByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 6)}
             selectionDisplay="collapse"
@@ -712,6 +724,7 @@ describe('EuiComboBox', () => {
         try {
           const { container } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={options.slice(0, 6)}
               selectionDisplay="collapse"
@@ -744,6 +757,7 @@ describe('EuiComboBox', () => {
         try {
           const { getByTestSubject, queryByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={options.slice(0, 6)}
               selectionDisplay="collapse"
@@ -767,6 +781,7 @@ describe('EuiComboBox', () => {
       it('does not render a badge when every selection fits', () => {
         const { queryByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 2)}
             selectionDisplay="collapse"
@@ -778,6 +793,7 @@ describe('EuiComboBox', () => {
       it('shows every selection by default', () => {
         const { queryByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={options.slice(0, 6)}
           />
@@ -792,6 +808,7 @@ describe('EuiComboBox', () => {
 
         const { getAllByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             onChange={onChange}
             selectedOptions={[options[2], options[0]]}
@@ -807,6 +824,7 @@ describe('EuiComboBox', () => {
       it('selects existing option when opened', async () => {
         const { getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             singleSelection={true}
@@ -829,6 +847,7 @@ describe('EuiComboBox', () => {
       it('renders prepend and append in form layout', () => {
         const { container } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             singleSelection={true}
             prepend="String"
@@ -847,6 +866,7 @@ describe('EuiComboBox', () => {
       it('renders `asPlainText` in the search input, not as a pill', () => {
         const { queryByTestSubject, getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2]]}
             singleSelection={{ asPlainText: true }}
@@ -883,7 +903,9 @@ describe('EuiComboBox', () => {
           },
         ];
 
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
 
         await showEuiComboBoxOptions();
 
@@ -913,7 +935,9 @@ describe('EuiComboBox', () => {
           },
         ];
 
-        const { getByTestSubject } = render(<EuiComboBox options={options} />);
+        const { getByTestSubject } = render(
+          <EuiComboBox aria-label="Combo box" options={options} />
+        );
         await showEuiComboBoxOptions();
 
         const input = getByTestSubject('comboBoxSearchInput');
@@ -929,6 +953,7 @@ describe('EuiComboBox', () => {
         it('renders', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[]}
               placeholder="Select something"
@@ -946,6 +971,7 @@ describe('EuiComboBox', () => {
         it('does not render the placeholder if a selection has been made', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[0]]}
               placeholder="Select something"
@@ -957,7 +983,11 @@ describe('EuiComboBox', () => {
 
         it('does not render the placeholder if a search value exists', () => {
           const { getByTestSubject } = render(
-            <EuiComboBox options={options} placeholder="Select something" />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              placeholder="Select something"
+            />
           );
           const searchInput = getByTestSubject('comboBoxSearchInput');
           expect(searchInput).toHaveAttribute('placeholder');
@@ -970,6 +1000,7 @@ describe('EuiComboBox', () => {
       test('isDisabled', () => {
         const { container, queryByTestSubject, queryByTitle } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[0]]}
             isDisabled={true}
@@ -990,6 +1021,7 @@ describe('EuiComboBox', () => {
         // TODO: Should likely be a visual screenshot test
         const { container } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2]]}
             fullWidth={true}
@@ -1005,6 +1037,7 @@ describe('EuiComboBox', () => {
       test('autoFocus', () => {
         const { getByTestSubject } = render(
           <EuiComboBox
+            aria-label="Combo box"
             options={options}
             selectedOptions={[options[2], options[3]]}
             autoFocus
@@ -1036,7 +1069,11 @@ describe('EuiComboBox', () => {
         const inputRefCallback = jest.fn();
 
         const { getByRole } = render(
-          <EuiComboBox options={options} inputRef={inputRefCallback} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            inputRef={inputRefCallback}
+          />
         );
         expect(inputRefCallback).toHaveBeenCalledTimes(1);
 
@@ -1046,7 +1083,11 @@ describe('EuiComboBox', () => {
       test('onSearchChange', () => {
         const onSearchChange = jest.fn();
         const { getByTestSubject, queryAllByRole } = render(
-          <EuiComboBox options={options} onSearchChange={onSearchChange} />
+          <EuiComboBox
+            aria-label="Combo box"
+            options={options}
+            onSearchChange={onSearchChange}
+          />
         );
         const input = getByTestSubject('comboBoxSearchInput');
 
@@ -1068,6 +1109,7 @@ describe('EuiComboBox', () => {
       ];
       const { baseElement } = render(
         <EuiComboBox
+          aria-label="Combo box"
           singleSelection={{ asPlainText: true }}
           options={options}
           selectedOptions={[options[1]]}
@@ -1087,7 +1129,7 @@ describe('EuiComboBox', () => {
 
     it('it renders a badge when onFocusBadge is `true`', async () => {
       const { getByTestSubject, getAllByRole } = render(
-        <EuiComboBox options={options} onFocusBadge />
+        <EuiComboBox aria-label="Combo box" options={options} onFocusBadge />
       );
 
       await showEuiComboBoxOptions();
@@ -1108,7 +1150,11 @@ describe('EuiComboBox', () => {
           it('selects the option', () => {
             const onChange = jest.fn();
             const { getByTestSubject } = render(
-              <EuiComboBox options={[{ label: 'Red' }]} onChange={onChange} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={[{ label: 'Red' }]}
+                onChange={onChange}
+              />
             );
 
             const input = getByTestSubject('comboBoxSearchInput');
@@ -1122,6 +1168,7 @@ describe('EuiComboBox', () => {
             const onChange = jest.fn();
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={[{ label: 'Group', options: [{ label: 'Blue' }] }]}
                 onChange={onChange}
               />
@@ -1141,6 +1188,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={options}
                 selectedOptions={[options[2]]}
                 onCreateOption={onCreateOptionHandler}
@@ -1160,6 +1208,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 options={options}
                 selectedOptions={[options[2]]}
                 onCreateOption={onCreateOptionHandler}
@@ -1177,6 +1226,7 @@ describe('EuiComboBox', () => {
 
             const { getByTestSubject } = render(
               <EuiComboBox
+                aria-label="Combo box"
                 delimiter=","
                 options={options}
                 selectedOptions={[options[2]]}
@@ -1200,7 +1250,11 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <div onKeyDown={keyDownBubbled}>
-              <EuiComboBox options={options} selectedOptions={[options[2]]} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={options}
+                selectedOptions={[options[2]]}
+              />
             </div>
           );
           await showEuiComboBoxOptions();
@@ -1219,6 +1273,7 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onCreateOption={onCreateOptionHandler}
@@ -1238,7 +1293,11 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <div onKeyDown={keyDownBubbled}>
-              <EuiComboBox options={options} selectedOptions={[options[2]]} />
+              <EuiComboBox
+                aria-label="Combo box"
+                options={options}
+                selectedOptions={[options[2]]}
+              />
             </div>
           );
           await showEuiComboBoxOptions();
@@ -1256,7 +1315,11 @@ describe('EuiComboBox', () => {
       describe('clear button', () => {
         it('renders when options are selected', () => {
           const { getByTestSubject } = render(
-            <EuiComboBox options={options} selectedOptions={[options[2]]} />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={options}
+              selectedOptions={[options[2]]}
+            />
           );
 
           expect(getByTestSubject('comboBoxClearButton')).toBeInTheDocument();
@@ -1264,7 +1327,7 @@ describe('EuiComboBox', () => {
 
         it('does not render when no options are selected', () => {
           const { queryByTestSubject } = render(
-            <EuiComboBox options={options} />
+            <EuiComboBox aria-label="Combo box" options={options} />
           );
 
           expect(queryByTestSubject('comboBoxClearButton')).toBeFalsy();
@@ -1273,6 +1336,7 @@ describe('EuiComboBox', () => {
         it('does not render when isClearable is false', () => {
           const { queryByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               isClearable={false}
@@ -1287,6 +1351,7 @@ describe('EuiComboBox', () => {
 
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onChange={onChangeHandler}
@@ -1301,6 +1366,7 @@ describe('EuiComboBox', () => {
         it('focuses the input', () => {
           const { getByTestSubject } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={options}
               selectedOptions={[options[2]]}
               onChange={() => {}}
@@ -1343,7 +1409,11 @@ describe('EuiComboBox', () => {
 
         test('"none"', () => {
           const { getByTestSubject, getAllByRole } = render(
-            <EuiComboBox options={sortMatchesByOptions} sortMatchesBy="none" />
+            <EuiComboBox
+              aria-label="Combo box"
+              options={sortMatchesByOptions}
+              sortMatchesBy="none"
+            />
           );
           fireEvent.change(getByTestSubject('comboBoxSearchInput'), {
             target: { value: 'di' },
@@ -1358,6 +1428,7 @@ describe('EuiComboBox', () => {
         test('"startsWith"', () => {
           const { getByTestSubject, getAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={sortMatchesByOptions}
               sortMatchesBy="startsWith"
             />
@@ -1379,6 +1450,7 @@ describe('EuiComboBox', () => {
         test('false', () => {
           const { getByTestSubject, queryAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={isCaseSensitiveOptions}
               isCaseSensitive={false}
             />
@@ -1393,6 +1465,7 @@ describe('EuiComboBox', () => {
         test('true', () => {
           const { getByTestSubject, queryAllByRole } = render(
             <EuiComboBox
+              aria-label="Combo box"
               options={isCaseSensitiveOptions}
               isCaseSensitive={true}
             />

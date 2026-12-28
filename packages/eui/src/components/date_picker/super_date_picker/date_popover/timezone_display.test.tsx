@@ -60,6 +60,7 @@ describe('EuiTimeZoneDisplay', () => {
 
     const customContent = (
       <EuiButtonIcon
+        aria-label="Documentation"
         href="https://example.com"
         iconType="documentation"
         data-test-subj="customContent"

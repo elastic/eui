@@ -8,6 +8,12 @@ exports[`EuiSuperSelect props compressed 1`] = `
     type="hidden"
     value=""
   />
+  <span
+    class="emotion-euiScreenReaderOnly"
+    id="generated-id_label"
+  >
+    Super select
+  </span>
   <div
     class="euiFormControlLayout emotion-euiFormControlLayout-compressed"
   >
@@ -18,7 +24,9 @@ exports[`EuiSuperSelect props compressed 1`] = `
       <button
         aria-expanded="false"
         aria-haspopup="listbox"
+        aria-labelledby="generated-id_button generated-id_label"
         class="euiSuperSelectControl emotion-euiSuperSelect__control-compressed"
+        id="generated-id_button"
         type="button"
       />
       <div
@@ -47,6 +55,12 @@ exports[`EuiSuperSelect props fullWidth 1`] = `
     type="hidden"
     value=""
   />
+  <span
+    class="emotion-euiScreenReaderOnly"
+    id="generated-id_label"
+  >
+    Super select
+  </span>
   <div
     class="euiFormControlLayout emotion-euiFormControlLayout-fullWidth"
   >
@@ -57,7 +71,9 @@ exports[`EuiSuperSelect props fullWidth 1`] = `
       <button
         aria-expanded="false"
         aria-haspopup="listbox"
+        aria-labelledby="generated-id_button generated-id_label"
         class="euiSuperSelectControl emotion-euiSuperSelect__control-fullWidth"
+        id="generated-id_button"
         type="button"
       />
       <div
@@ -86,6 +102,12 @@ exports[`EuiSuperSelect props prepend and append 1`] = `
     type="hidden"
     value=""
   />
+  <span
+    class="emotion-euiScreenReaderOnly"
+    id="generated-id_label"
+  >
+    Super select
+  </span>
   <div
     class="euiFormControlLayout euiFormControlLayout--group emotion-euiFormControlLayout-group"
   >
@@ -113,7 +135,9 @@ exports[`EuiSuperSelect props prepend and append 1`] = `
       <button
         aria-expanded="false"
         aria-haspopup="listbox"
+        aria-labelledby="generated-id_button generated-id_label"
         class="euiSuperSelectControl emotion-euiSuperSelect__control-inGroup"
+        id="generated-id_button"
         type="button"
       />
       <div
