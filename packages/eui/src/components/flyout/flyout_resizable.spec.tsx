@@ -55,6 +55,38 @@ describe('EuiFlyoutResizable', () => {
       );
       cy.get('.euiFlyout').should('have.css', 'inline-size', '200px');
     });
+
+    it('is clamped when first painted after opening', () => {
+      const OpenOnClick = () => {
+        const [isOpen, setIsOpen] = useState(false);
+        return (
+          <>
+            <button onClick={() => setIsOpen(true)}>Open</button>
+            {isOpen && (
+              <EuiFlyoutResizable onClose={onClose} size="l" maxWidth={350} />
+            )}
+          </>
+        );
+      };
+      cy.mount(<OpenOnClick />);
+
+      // Animation frame callbacks run right before paint, so the first one
+      // that finds the flyout sees the width it is first painted at
+      const paintedWidths: number[] = [];
+      cy.window().then((win) => {
+        const sample = () => {
+          const flyout = win.document.querySelector('.euiFlyout');
+          if (flyout) {
+            paintedWidths.push(flyout.getBoundingClientRect().width);
+          } else {
+            win.requestAnimationFrame(sample);
+          }
+        };
+        win.requestAnimationFrame(sample);
+      });
+      cy.get('button').realClick();
+      cy.wrap(paintedWidths).should('deep.equal', [350]);
+    });
   });
 
   describe('resizing', () => {
