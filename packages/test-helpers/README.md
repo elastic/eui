@@ -94,6 +94,7 @@ their own version at runtime.
 | `EuiHealthObject` | [src/components/health/README.md](src/components/health/README.md) |
 | `EuiStatObject` | [src/components/stat/README.md](src/components/stat/README.md) |
 | `EuiDescriptionListObject` | [src/components/description_list/README.md](src/components/description_list/README.md) |
+| `EuiInlineEditObject` | [src/components/inline_edit/README.md](src/components/inline_edit/README.md) |
 
 ### Selectors
 
