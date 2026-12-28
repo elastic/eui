@@ -1,0 +1,1 @@
+- Reduced the bundle size by removing unused and easily replaceable `lodash` imports

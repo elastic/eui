@@ -15,8 +15,6 @@ import React, {
 } from 'react';
 import classNames from 'classnames';
 
-import range from 'lodash/range';
-
 import { useEuiMemoizedStyles, isEvenlyDivisibleBy } from '../../../services';
 
 import { EuiRangeLevels } from './range_levels';
@@ -39,6 +37,18 @@ export interface EuiRangeTrackProps
   trackWidth: number;
   onChange?: MouseEventHandler<HTMLButtonElement>;
 }
+
+/**
+ * Numbers from `start` up to, but not including, `end`, advancing by `step`.
+ */
+const range = (start: number, end: number, step: number) => {
+  const length = Math.max(Math.ceil((end - start) / (step || 1)), 0);
+  const result: number[] = [];
+  for (let value = start; result.length < length; value += step) {
+    result.push(value);
+  }
+  return result;
+};
 
 export const EuiRangeTrack: FunctionComponent<EuiRangeTrackProps> = ({
   children,
@@ -79,7 +89,7 @@ export const EuiRangeTrack: FunctionComponent<EuiRangeTrackProps> = ({
       const interval = tickInterval || step;
 
       // Calculate sequence - loop from min to max, creating adding values at each interval
-      const sequenceRange = range(min, max, interval);
+      const sequenceRange = range(min, max, interval!);
       // range is non-inclusive of max, so make it inclusive
       if (max % interval! === 0 && !sequenceRange.includes(max)) {
         sequenceRange.push(max);

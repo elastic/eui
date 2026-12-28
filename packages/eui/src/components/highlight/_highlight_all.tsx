@@ -7,9 +7,11 @@
  */
 
 import React, { useMemo, FunctionComponent } from 'react';
-import escapeRegExp from 'lodash/escapeRegExp';
 
 import type { _SharedSubcomponentProps } from './highlight';
+
+const escapeRegExp = (value: string) =>
+  value.replace(/[\\^$.*+?()[\]{}|]/g, '\\$&');
 
 /**
  * Internal subcomponent with logic for highlighting all occurrences
