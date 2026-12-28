@@ -6,24 +6,29 @@
  * Side Public License, v 1.
  */
 
-import React, { Component, InputHTMLAttributes, KeyboardEvent } from 'react';
+import React, {
+  forwardRef,
+  InputHTMLAttributes,
+  KeyboardEvent,
+  useCallback,
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from 'react';
 import classNames from 'classnames';
 
-import {
-  keys,
-  withEuiStylesMemoizer,
-  WithEuiStylesMemoizerProps,
-} from '../../../services';
+import { keys, useEuiMemoizedStyles } from '../../../services';
 import { Browser } from '../../../services/browser';
 import { CommonProps } from '../../common';
-import { EuiI18n } from '../../i18n';
+import { useEuiI18n } from '../../i18n';
 
 import {
   EuiFormControlLayout,
   EuiFormControlLayoutProps,
 } from '../form_control_layout';
 import { EuiValidatableControl } from '../validatable_control';
-import { FormContext, FormContextValue } from '../eui_form_context';
+import { useFormContext } from '../eui_form_context';
 
 import { euiFieldSearchStyles } from './field_search.styles';
 
@@ -74,64 +79,97 @@ export interface EuiFieldSearchProps
   append?: EuiFormControlLayoutProps['append'];
 }
 
-interface EuiFieldSearchState {
-  value: string;
+/**
+ * Matches the instance fields of the former class component, so existing
+ * `ref` consumers keep working
+ */
+export interface EuiFieldSearchRef {
+  inputElement: HTMLInputElement | null;
+  onClear: () => void;
 }
 
 let isSearchSupported: boolean = false;
 
-export class EuiFieldSearchClass extends Component<
-  EuiFieldSearchProps & WithEuiStylesMemoizerProps,
-  EuiFieldSearchState
-> {
-  static contextType = FormContext;
-  static defaultProps = {
-    isLoading: false,
-    incremental: false,
-    compressed: false,
-    isClearable: true,
-  };
+/**
+ * @see {@link https://eui.elastic.co/docs/components/forms/search-and-filter/search/|EuiFieldSearch documentation}
+ */
+export const EuiFieldSearch = forwardRef<
+  EuiFieldSearchRef,
+  EuiFieldSearchProps
+>((props, ref) => {
+  const {
+    className,
+    id,
+    name,
+    placeholder,
+    isInvalid,
+    disabled,
+    fullWidth: _fullWidth,
+    isLoading = false,
+    inputRef,
+    incremental = false,
+    compressed = false,
+    onSearch,
+    isClearable: _isClearable = true,
+    append,
+    prepend,
+    onKeyUp,
+    ...rest
+  } = props;
+  const { defaultFullWidth } = useFormContext();
+  const fullWidth = _fullWidth ?? defaultFullWidth;
 
-  state = {
-    value: this.props.value || String(this.props.defaultValue || ''),
-  };
+  const [stateValue, setStateValue] = useState(
+    rest.value || String(rest.defaultValue || '')
+  );
 
-  inputElement: HTMLInputElement | null = null;
-  cleanups: Array<() => void> = [];
+  const inputElement = useRef<HTMLInputElement | null>(null);
 
-  componentDidMount() {
-    if (!this.inputElement) return;
-    isSearchSupported = Browser.isEventSupported('search', this.inputElement);
-    if (isSearchSupported) {
-      const onSearch = (event?: Event) => {
-        if (this.props.onSearch) {
-          if (!event || !event.target || event.defaultPrevented) return;
-          this.props.onSearch((event.target as HTMLInputElement).value);
-        }
-      };
-      this.inputElement.addEventListener('search', onSearch);
-      this.cleanups.push(() => {
-        if (!this.inputElement) return;
-        this.inputElement.removeEventListener('search', onSearch);
-      });
-    }
-    const onChange = (event: Event) => {
-      if (
-        event.target &&
-        (event.target as HTMLInputElement).value !== this.state.value
-      ) {
-        this.setState({
-          value: (event.target as HTMLInputElement).value,
-        });
-        if (this.props.onSearch) {
-          this.props.onSearch((event.target as HTMLInputElement).value);
-        }
+  // The native listeners are attached once on mount, so they read the
+  // latest value and onSearch from refs
+  const valueRef = useRef(stateValue);
+  valueRef.current = stateValue;
+  const onSearchRef = useRef(onSearch);
+  onSearchRef.current = onSearch;
+
+  useEffect(() => {
+    const input = inputElement.current;
+    if (!input) return;
+
+    isSearchSupported = Browser.isEventSupported('search', input);
+
+    const handleSearch = (event?: Event) => {
+      if (!onSearchRef.current) return;
+      if (!event || !event.target || event.defaultPrevented) return;
+      onSearchRef.current((event.target as HTMLInputElement).value);
+    };
+    const handleChange = (event: Event) => {
+      const target = event.target as HTMLInputElement | null;
+      if (target && target.value !== valueRef.current) {
+        valueRef.current = target.value;
+        setStateValue(target.value);
+        onSearchRef.current?.(target.value);
       }
     };
-    this.inputElement.addEventListener('change', onChange);
-  }
 
-  onClear = () => {
+    if (isSearchSupported) input.addEventListener('search', handleSearch);
+    input.addEventListener('change', handleChange);
+
+    return () => {
+      input.removeEventListener('search', handleSearch);
+      input.removeEventListener('change', handleChange);
+    };
+  }, []);
+
+  const setRef = useCallback(
+    (node: HTMLInputElement | null) => {
+      inputElement.current = node;
+      inputRef?.(node);
+    },
+    [inputRef]
+  );
+
+  const onClear = () => {
     // clear the field's value
 
     // 1. React doesn't listen for `change` events, instead it maps `input` events to `change`
@@ -150,7 +188,7 @@ export class EuiFieldSearchClass extends Component<
       ? nativeInputValue.set
       : undefined;
     if (nativeInputValueSetter) {
-      nativeInputValueSetter.call(this.inputElement, '');
+      nativeInputValueSetter.call(inputElement.current, '');
     }
 
     // dispatch input event
@@ -159,41 +197,32 @@ export class EuiFieldSearchClass extends Component<
       cancelable: false,
     });
 
-    if (this.inputElement) {
-      this.inputElement.dispatchEvent(event);
+    if (inputElement.current) {
+      inputElement.current.dispatchEvent(event);
       // set focus on the search field
-      this.inputElement.focus();
-      this.inputElement.dispatchEvent(new Event('change'));
+      inputElement.current.focus();
+      inputElement.current.dispatchEvent(new Event('change'));
     }
-    this.setState({ value: '' });
-
-    const { incremental, onSearch } = this.props;
+    valueRef.current = '';
+    setStateValue('');
 
     if (onSearch && incremental) {
       onSearch('');
     }
   };
 
-  componentWillUnmount() {
-    this.cleanups.forEach((cleanup) => cleanup());
-  }
+  useImperativeHandle(ref, () => ({
+    get inputElement() {
+      return inputElement.current;
+    },
+    onClear,
+  }));
 
-  setRef = (inputElement: HTMLInputElement | null) => {
-    this.inputElement = inputElement;
-    if (this.props.inputRef) {
-      this.props.inputRef(inputElement);
-    }
-  };
+  const handleKeyUp = (event: KeyboardEvent<HTMLInputElement>) => {
+    setStateValue((event.target as HTMLInputElement).value);
 
-  onKeyUp = (
-    event: KeyboardEvent<HTMLInputElement>,
-    incremental?: boolean,
-    onSearch?: (value: string) => void
-  ) => {
-    this.setState({ value: (event.target as HTMLInputElement).value });
-
-    if (this.props.onKeyUp) {
-      this.props.onKeyUp(event);
+    if (onKeyUp) {
+      onKeyUp(event);
       if (event.defaultPrevented) {
         return;
       }
@@ -208,102 +237,72 @@ export class EuiFieldSearchClass extends Component<
     }
   };
 
-  render() {
-    const { defaultFullWidth } = this.context as FormContextValue;
-    const {
-      stylesMemoizer,
-      className,
-      id,
-      name,
-      placeholder,
-      isInvalid,
-      disabled,
-      fullWidth = defaultFullWidth,
-      isLoading,
-      inputRef,
-      incremental,
-      compressed,
-      onSearch,
-      isClearable: _isClearable,
-      append,
-      prepend,
-      ...rest
-    } = this.props;
+  const value = typeof rest.value === 'string' ? rest.value : stateValue;
 
-    let value = this.props.value;
-    if (typeof this.props.value !== 'string') value = this.state.value;
+  // Set actual value of isClearable if value exists as well
+  const isClearable = Boolean(
+    _isClearable && value && !rest.readOnly && !disabled
+  );
 
-    // Set actual value of isClearable if value exists as well
-    const isClearable = Boolean(
-      _isClearable && value && !rest.readOnly && !disabled
-    );
+  const classes = classNames(
+    'euiFieldSearch',
+    {
+      'euiFieldSearch-isLoading': isLoading,
+      'euiFieldSearch-isClearable': isClearable,
+      'euiFieldSearch-isInvalid': isInvalid,
+    },
+    className
+  );
 
-    const classes = classNames(
-      'euiFieldSearch',
-      {
-        'euiFieldSearch-isLoading': isLoading,
-        'euiFieldSearch-isClearable': isClearable,
-        'euiFieldSearch-isInvalid': isInvalid,
-      },
-      className
-    );
+  const styles = useEuiMemoizedStyles(euiFieldSearchStyles);
+  const cssStyles = [
+    styles.euiFieldSearch,
+    compressed ? styles.compressed : styles.uncompressed,
+    fullWidth ? styles.fullWidth : styles.formWidth,
+    (prepend || append) && styles.inGroup,
+  ];
 
-    const styles = stylesMemoizer(euiFieldSearchStyles);
-    const cssStyles = [
-      styles.euiFieldSearch,
-      compressed ? styles.compressed : styles.uncompressed,
-      fullWidth ? styles.fullWidth : styles.formWidth,
-      (prepend || append) && styles.inGroup,
-    ];
+  const clearSearchButtonLabel = useEuiI18n(
+    'euiFieldSearch.clearSearchButtonLabel',
+    'Clear search input'
+  );
 
-    return (
-      <EuiI18n
-        token="euiFieldSearch.clearSearchButtonLabel"
-        default="Clear search input"
-      >
-        {(clearSearchButtonLabel: string) => (
-          <EuiFormControlLayout
-            icon="magnify"
-            fullWidth={fullWidth}
-            isLoading={isLoading}
-            isInvalid={isInvalid}
-            isDisabled={disabled}
-            clear={
-              isClearable
-                ? {
-                    onClick: this.onClear,
-                    'aria-label': clearSearchButtonLabel,
-                    'data-test-subj': 'clearSearchButton',
-                  }
-                : undefined
+  return (
+    <EuiFormControlLayout
+      icon="magnify"
+      fullWidth={fullWidth}
+      isLoading={isLoading}
+      isInvalid={isInvalid}
+      isDisabled={disabled}
+      clear={
+        isClearable
+          ? {
+              onClick: onClear,
+              'aria-label': clearSearchButtonLabel,
+              'data-test-subj': 'clearSearchButton',
             }
-            compressed={compressed}
-            append={append}
-            prepend={prepend}
-          >
-            <EuiValidatableControl isInvalid={isInvalid}>
-              <input
-                type="search"
-                id={id}
-                name={name}
-                placeholder={placeholder}
-                className={classes}
-                css={cssStyles}
-                onKeyUp={(e) => this.onKeyUp(e, incremental, onSearch)}
-                disabled={disabled}
-                ref={this.setRef}
-                {...rest}
-              />
-            </EuiValidatableControl>
-          </EuiFormControlLayout>
-        )}
-      </EuiI18n>
-    );
-  }
-}
+          : undefined
+      }
+      compressed={compressed}
+      append={append}
+      prepend={prepend}
+    >
+      <EuiValidatableControl isInvalid={isInvalid}>
+        <input
+          type="search"
+          id={id}
+          name={name}
+          placeholder={placeholder}
+          className={classes}
+          css={cssStyles}
+          onKeyUp={handleKeyUp}
+          disabled={disabled}
+          ref={setRef}
+          {...rest}
+        />
+      </EuiValidatableControl>
+    </EuiFormControlLayout>
+  );
+});
 
-/**
- * @see {@link https://eui.elastic.co/docs/components/forms/search-and-filter/search/|EuiFieldSearch documentation}
- */
-export const EuiFieldSearch =
-  withEuiStylesMemoizer<EuiFieldSearchProps>(EuiFieldSearchClass);
+EuiFieldSearch.displayName = 'EuiFieldSearch';
