@@ -6,7 +6,7 @@
  * Side Public License, v 1.
  */
 
-import React, { StrictMode } from 'react';
+import React, { StrictMode, createRef } from 'react';
 import { render } from '../../../test/rtl';
 import { htmlIdGenerator } from '../../../services';
 
@@ -29,6 +29,28 @@ describe('EuiComboBoxOptionsList', () => {
   afterEach(() => {
     Element.prototype.scrollIntoView = originalScrollIntoView;
     scrollIntoView.mockClear();
+  });
+
+  it('forwards `ref` to the same element as `listRef`', () => {
+    const ref = createRef<HTMLDivElement>();
+    const listRef = jest.fn();
+    const { getByTestSubject } = render(
+      <EuiComboBoxOptionsList
+        ref={ref}
+        listboxAriaLabel="Options"
+        listRef={listRef}
+        setListOptionRefs={() => {}}
+        matchingOptions={options}
+        onCloseList={() => {}}
+        options={options}
+        rootId={htmlIdGenerator()}
+        searchValue=""
+        selectedOptions={[]}
+      />
+    );
+
+    expect(ref.current).toBe(getByTestSubject('comboBoxOptionsList'));
+    expect(listRef).toHaveBeenLastCalledWith(ref.current);
   });
 
   it('does not scroll the active option into view on mount in StrictMode', () => {

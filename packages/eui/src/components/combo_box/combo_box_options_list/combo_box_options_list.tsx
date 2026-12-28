@@ -7,8 +7,11 @@
  */
 
 import React, {
+  ReactElement,
   ReactNode,
+  Ref,
   RefCallback,
+  forwardRef,
   useCallback,
   useContext,
   useLayoutEffect,
@@ -23,7 +26,11 @@ import {
   VariableSizeListProps,
 } from 'react-window';
 
-import { htmlIdGenerator, useEuiMemoizedStyles } from '../../../services';
+import {
+  htmlIdGenerator,
+  useCombinedRefs,
+  useEuiMemoizedStyles,
+} from '../../../services';
 import { CommonProps } from '../../common';
 import { EuiFlexGroup, EuiFlexItem } from '../../flex';
 import { EuiHighlight } from '../../highlight';
@@ -107,9 +114,9 @@ const hitEnterBadge = (
   />
 );
 
-export const EuiComboBoxOptionsList = <T,>(
-  props: Omit<EuiComboBoxOptionsListProps<T>, 'rowHeight'> &
-    Partial<Pick<EuiComboBoxOptionsListProps<T>, 'rowHeight'>>
+const EuiComboBoxOptionsListInner = <T,>(
+  props: EuiComboBoxOptionsListProps<T>,
+  ref: Ref<HTMLDivElement>
 ) => {
   const {
     'data-test-subj': dataTestSubj,
@@ -143,6 +150,9 @@ export const EuiComboBoxOptionsList = <T,>(
     ...rest
   } = props;
 
+  const setCombinedRef = useCombinedRefs(
+    useMemo(() => [listRef, ref], [listRef, ref])
+  );
   const inputPopoverWidth = useContext(EuiInputPopoverWidthContext);
   const styles = useEuiMemoizedStyles(euiComboBoxOptionListStyles);
   const groupLabelStyles = useEuiMemoizedStyles(
@@ -614,7 +624,7 @@ export const EuiComboBoxOptionsList = <T,>(
       ]}
       className="euiComboBoxOptionsList"
       data-test-subj={classNames('comboBoxOptionsList', dataTestSubj)}
-      ref={listRef}
+      ref={setCombinedRef}
       {...rest}
       onMouseDown={(e) => {
         // prevent focus shifting; expected behavior to keep focus in the input
@@ -661,3 +671,14 @@ export const EuiComboBoxOptionsList = <T,>(
     </div>
   );
 };
+
+export const EuiComboBoxOptionsList = forwardRef(
+  EuiComboBoxOptionsListInner
+) as (<T>(
+  props: Omit<EuiComboBoxOptionsListProps<T>, 'rowHeight'> &
+    Partial<Pick<EuiComboBoxOptionsListProps<T>, 'rowHeight'>> & {
+      ref?: Ref<HTMLDivElement>;
+    }
+) => ReactElement) & { displayName?: string };
+
+EuiComboBoxOptionsList.displayName = 'EuiComboBoxOptionsList';
