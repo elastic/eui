@@ -102,6 +102,7 @@ jobs:
   release_snapshot:
     name: Create a snapshot release
     runs-on: ubuntu-24.04
+    environment: npm-publish
     if: |
       always() &&
       inputs.type == 'snapshot' &&
@@ -207,6 +208,7 @@ jobs:
   release_official:
     name: Create an official release
     runs-on: ubuntu-24.04
+    environment: npm-publish
     if: |
       inputs.type == 'official' &&
       needs.lint_and_unit_tests.result == 'success' &&
