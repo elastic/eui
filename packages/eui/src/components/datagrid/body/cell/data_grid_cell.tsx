@@ -155,6 +155,7 @@ export class EuiDataGridCell extends Component<
   cellRef = createRef() as MutableRefObject<HTMLDivElement | null>;
   contentObserver!: any; // Cell Content ResizeObserver
   popoverAnchorRef = createRef() as MutableRefObject<HTMLDivElement | null>;
+  actionsWrapperRef = createRef() as MutableRefObject<HTMLDivElement | null>;
   cellContentsRef: HTMLDivElement | null = null;
   state: EuiDataGridCellState = {
     cellProps: {},
@@ -454,6 +455,7 @@ export class EuiDataGridCell extends Component<
       const {
         setPopoverAnchor,
         setPopoverAnchorPosition,
+        setPopoverActionsWrapper,
         setPopoverContent,
         setCellPopoverProps,
       } = this.props.popoverContext;
@@ -461,6 +463,7 @@ export class EuiDataGridCell extends Component<
       // Set popover anchor
       const cellAnchorEl = this.popoverAnchorRef.current!;
       setPopoverAnchor(cellAnchorEl);
+      setPopoverActionsWrapper?.(this.actionsWrapperRef.current);
       // TODO: Potentially switch to `topLeft` based on occlusion with sticky header
       // @see https://github.com/elastic/eui/issues/7828
       setPopoverAnchorPosition('downLeft');
@@ -544,7 +547,42 @@ export class EuiDataGridCell extends Component<
   };
 
   onMouseEnter = () => this.setState({ isHovered: true });
-  onMouseLeave = () => this.setState({ isHovered: false });
+  onMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
+    if (
+      event.relatedTarget instanceof Node &&
+      this.actionsWrapperRef.current?.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+    this.cellRef.current?.classList.remove(
+      'euiDataGridRowCell--actionsHovered'
+    );
+    this.setState({ isHovered: false });
+  };
+
+  setActionsWrapperRef = (node: HTMLDivElement | null) => {
+    this.actionsWrapperRef.current = node;
+    if (this.isPopoverOpen()) {
+      this.props.popoverContext.setPopoverActionsWrapper?.(node);
+    }
+  };
+
+  onActionsMouseEnter = () => {
+    this.cellRef.current?.classList.add('euiDataGridRowCell--actionsHovered');
+  };
+
+  onActionsMouseLeave = (event: React.MouseEvent<HTMLDivElement>) => {
+    this.cellRef.current?.classList.remove(
+      'euiDataGridRowCell--actionsHovered'
+    );
+    if (
+      event.relatedTarget instanceof Node &&
+      this.cellRef.current?.contains(event.relatedTarget)
+    ) {
+      return;
+    }
+    this.setState({ isHovered: false });
+  };
 
   render() {
     const {
@@ -678,6 +716,14 @@ export class EuiDataGridCell extends Component<
               column={column}
               onExpandClick={this.handleCellExpansionClick}
               popoverAnchorRef={this.popoverAnchorRef}
+              placement={visibleRowIndex === 0 ? 'below' : 'above'}
+              cellEl={this.cellRef.current}
+              isFocused={this.state.isFocused}
+              isHovered={this.state.isHovered}
+              isPopoverOpen={popoverIsOpen}
+              onWrapperRef={this.setActionsWrapperRef}
+              onMouseEnter={this.onActionsMouseEnter}
+              onMouseLeave={this.onActionsMouseLeave}
             />
           )}
         </GridCellDiv>

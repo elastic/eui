@@ -11,6 +11,7 @@ import React, {
   useState,
   useCallback,
   useMemo,
+  useRef,
   ReactNode,
 } from 'react';
 import classNames from 'classnames';
@@ -52,12 +53,22 @@ export const useCellPopover = (): {
     'downLeft' | 'upLeft'
   >('downLeft');
   const [popoverContent, setPopoverContent] = useState<ReactNode>();
+  // Track the active cell's actions wrapper separately from popoverAnchor so
+  // portaled first-row actions still count as inside clicks without keeping
+  // popoverAnchor outside the originating cell.
+  const actionsWrapperRef = useRef<HTMLElement | null>(null);
+  const setPopoverActionsWrapper = useCallback((node: HTMLElement | null) => {
+    actionsWrapperRef.current = node;
+  }, []);
   // Allow customization of most (not all) popover props by consumers
   const [cellPopoverProps, setCellPopoverProps] = useState<
     Partial<EuiPopoverProps>
   >({});
 
-  const closeCellPopover = useCallback(() => setPopoverIsOpen(false), []);
+  const closeCellPopover = useCallback(() => {
+    actionsWrapperRef.current = null;
+    setPopoverIsOpen(false);
+  }, []);
   const openCellPopover = useCallback<
     DataGridCellPopoverContextShape['openCellPopover']
   >(
@@ -85,10 +96,11 @@ export const useCellPopover = (): {
   // clicking the expansion cell action triggers an outside click
   const onClickOutside = useCallback(
     (event: Event) => {
-      const cellActions = popoverAnchor?.closest(
-        '.euiDataGridRowCell__actionsWrapper'
-      );
-      if (!cellActions?.contains(event.target as Node)) {
+      const target = event.target as Node;
+      const cellActions =
+        popoverAnchor?.closest('.euiDataGridRowCell__actionsWrapper') ??
+        actionsWrapperRef.current;
+      if (!cellActions?.contains(target)) {
         closeCellPopover();
       }
     },
@@ -123,10 +135,17 @@ export const useCellPopover = (): {
       cellLocation,
       setPopoverAnchorPosition,
       setPopoverAnchor,
+      setPopoverActionsWrapper,
       setPopoverContent,
       setCellPopoverProps,
     };
-  }, [popoverIsOpen, closeCellPopover, openCellPopover, cellLocation]);
+  }, [
+    popoverIsOpen,
+    closeCellPopover,
+    openCellPopover,
+    cellLocation,
+    setPopoverActionsWrapper,
+  ]);
 
   const styles = useEuiMemoizedStyles(euiDataGridCellPopoverStyles);
 

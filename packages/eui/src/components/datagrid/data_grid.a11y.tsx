@@ -244,12 +244,13 @@ describe('EuiDataGrid', () => {
       cy.get(
         'div[data-gridcell-visible-row-index="0"][data-gridcell-column-index="1"]'
       ).realClick();
-      cy.get(
-        'div[data-gridcell-visible-row-index="0"][data-gridcell-column-index="1"]'
-      )
-        .find('button.euiButtonIcon')
-        .last()
+      cy.get('[data-test-subj="euiDataGridCellExpandButton"]')
+        .should('have.length', 1)
+        .and('be.visible')
         .realClick();
+      cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
+        'be.visible'
+      );
       cy.checkAxe();
     });
 

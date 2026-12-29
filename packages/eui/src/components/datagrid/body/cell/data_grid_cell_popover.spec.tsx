@@ -142,7 +142,9 @@ describe('EuiDataGridCellPopover', () => {
     cy.realMount(
       <EuiDataGrid {...baseProps} columns={[{ id: 'A', cellActions }]} />
     );
-    cy.get('[data-test-subj="dataGridRowCell"]').first().click();
+    cy.get(
+      '[data-gridcell-row-index="1"][data-gridcell-column-index="0"]'
+    ).click();
     cy.realPress('Enter');
     cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
 
@@ -163,6 +165,140 @@ describe('EuiDataGridCellPopover', () => {
     cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
       'not.exist'
     );
+  });
+
+  it('does not close the cell popover when portaled first-row actions are clicked', () => {
+    const cellActions = [
+      ({ Component }) => (
+        <Component
+          iconType="plusCircle"
+          aria-label="A"
+          data-test-subj="cellActionA"
+        />
+      ),
+      ({ Component }) => (
+        <Component
+          iconType="minusCircle"
+          aria-label="B"
+          data-test-subj="cellActionB"
+        />
+      ),
+    ];
+    cy.viewport(500, 320);
+    cy.realMount(
+      <div style={{ paddingTop: 150 }}>
+        <EuiDataGrid
+          {...baseProps}
+          rowCount={1}
+          height={120}
+          columns={[{ id: 'A', cellActions }]}
+        />
+      </div>
+    );
+
+    cy.get(
+      '[data-gridcell-row-index="0"][data-gridcell-column-index="0"]'
+    ).click();
+    cy.realPress('Enter');
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+
+    cy.get(
+      '.euiDataGridRowCell__actionsWrapper--below [data-test-subj="cellActionA"]'
+    ).click();
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+
+    cy.get(
+      '.euiDataGridRowCell__actionsWrapper--below [data-test-subj="cellActionB"]'
+    ).click();
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+
+    // Clicking the portaled actions should not have disabled the focus trap
+    cy.repeatRealPress('Tab', 3);
+    cy.focused().should(
+      'have.attr',
+      'data-test-subj',
+      'euiDataGridExpansionPopover'
+    );
+    cy.get('body').realClick({ position: 'topRight' });
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
+      'not.exist'
+    );
+  });
+
+  it('keeps first-row cell actions usable when a downward popover covers them', () => {
+    const onClickA = cy.stub().as('cellActionA');
+    const onClickB = cy.stub().as('cellActionB');
+    const cellActions = [
+      ({ Component }) => (
+        <Component
+          iconType="plusCircle"
+          aria-label="A"
+          data-test-subj="cellActionA"
+          onClick={onClickA}
+        />
+      ),
+      ({ Component }) => (
+        <Component
+          iconType="minusCircle"
+          aria-label="B"
+          data-test-subj="cellActionB"
+          onClick={onClickB}
+        />
+      ),
+    ];
+    cy.realMount(
+      <EuiDataGrid {...baseProps} columns={[{ id: 'A', cellActions }]} />
+    );
+    cy.get(
+      '[data-gridcell-row-index="0"][data-gridcell-column-index="0"]'
+    ).click();
+    cy.realPress('Enter');
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+
+    // The popover opens downward over the portaled first-row actions
+    cy.get('.euiDataGridRowCell__actionsWrapper--below').should(($wrapper) => {
+      const { left, top, width, height } = $wrapper[0].getBoundingClientRect();
+      const topElement = $wrapper[0].ownerDocument.elementFromPoint(
+        left + width / 2,
+        top + height / 2
+      );
+      expect(
+        topElement?.closest('[data-test-subj="euiDataGridExpansionPopover"]')
+      ).to.exist;
+    });
+
+    // The same custom actions remain usable from the popover footer
+    const popoverAction = (subj: string) =>
+      `[data-test-subj="euiDataGridExpansionPopover"] [data-test-subj="${subj}"]`;
+    cy.get(popoverAction('cellActionA')).click();
+    cy.get('@cellActionA').should('have.been.calledOnce');
+    cy.get(popoverAction('cellActionB')).click();
+    cy.get('@cellActionB').should('have.been.calledOnce');
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+
+    // Focus stays trapped in the popover and Escape restores the cell
+    cy.repeatRealPress('Tab', 3);
+    cy.focused()
+      .closest('[data-test-subj="euiDataGridExpansionPopover"]')
+      .should('exist');
+    cy.realPress('Escape');
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
+      'not.exist'
+    );
+    cy.get(
+      '[data-gridcell-row-index="0"][data-gridcell-column-index="0"]'
+    ).should('be.focused');
+
+    // Reopen and verify outside clicks close the popover and leave row 1 clickable
+    cy.realPress('Enter');
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should('exist');
+    cy.get('body').realClick({ position: 'bottomRight' });
+    cy.get('[data-test-subj="euiDataGridExpansionPopover"]').should(
+      'not.exist'
+    );
+    cy.get('[data-gridcell-row-index="1"][data-gridcell-column-index="0"]')
+      .realClick()
+      .should('be.focused');
   });
 
   it('allows consumers to use setCellPopoverProps, passed from renderCellPopover, to customize popover props', () => {

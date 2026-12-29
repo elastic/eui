@@ -78,6 +78,7 @@ export const euiDataGridCellOutlineSelectors = (parentSelector = '&') => {
 
   // Hover selectors
   const hover = ':hover'; // hover styles should not supercede focus styles
+  const actionsHovered = '.euiDataGridRowCell--actionsHovered'; // keeps cell hover outline when pointer moves onto portaled cell actions
   const focusWithin = ':focus-within'; // used by :hover:not() to prevent flash of gray when mouse users are opening/closing the expansion popover via cell action click
 
   // Cell header specific selectors
@@ -89,12 +90,12 @@ export const euiDataGridCellOutlineSelectors = (parentSelector = '&') => {
   const is = (selectors: string) => `${parentSelector}:is(${selectors})`;
   const not = (selectors: string) => `${parentSelector}:not(${selectors})`;
   const hoverNot = (selectors: string) =>
-    `${parentSelector}:hover:not(${selectors})`;
+    `${parentSelector}:is(${hover}, ${actionsHovered}):not(${selectors})`;
   const _ = (selectors: string) => `${parentSelector}${selectors}`;
 
   return {
     outline: {
-      show: is(selectors(hover, focus, isOpen, isEntered)),
+      show: is(selectors(hover, actionsHovered, focus, isOpen, isEntered)),
       hover: hoverNot(selectors(focus, focusWithin, isOpen)),
       focusTrapped: _(isEntered),
       marked: is(selectors(focus, isOpen)),
