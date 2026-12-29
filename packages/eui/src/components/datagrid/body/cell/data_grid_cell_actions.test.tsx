@@ -9,6 +9,10 @@
 import React from 'react';
 import { act } from '@testing-library/react';
 import { render } from '../../../../test/rtl';
+import {
+  createIntersectionObserverMock,
+  createMockIntersectionObserverEntry,
+} from '../../../../test/internal';
 
 import { EuiDataGridColumnCellAction } from '../../data_grid_types';
 import {
@@ -298,6 +302,120 @@ describe('EuiDataGridCellActions', () => {
       expect(wrapper.style.minWidth).toBe('63px');
       expect(actions).toHaveClass('euiDataGridRowCell__actions--hoverColor');
       cellEl.remove();
+    });
+
+    it('tracks layout shifts via clipped IntersectionObserver and cleans up on unmount', () => {
+      jest.useFakeTimers();
+      const originalIntersectionObserver = window.IntersectionObserver;
+      const intersectionObserverMock = createIntersectionObserverMock();
+      window.IntersectionObserver =
+        intersectionObserverMock.IntersectionObserver;
+      const rafSpy = jest.spyOn(window, 'requestAnimationFrame');
+      const cancelRafSpy = jest.spyOn(window, 'cancelAnimationFrame');
+      const cellEl = document.createElement('div');
+      document.body.appendChild(cellEl);
+
+      try {
+        let currentRect = {
+          top: 40,
+          bottom: 76,
+          left: 10,
+          right: 130,
+          width: 120,
+          height: 36,
+          x: 10,
+          y: 40,
+          toJSON: () => {},
+        };
+        jest.spyOn(cellEl, 'getBoundingClientRect').mockImplementation(() => ({
+          ...currentRect,
+        }));
+
+        const { unmount } = render(
+          <EuiDataGridCellActions
+            {...requiredProps}
+            placement="below"
+            cellEl={cellEl}
+            isFocused
+          />
+        );
+
+        const wrapper = document.querySelector(
+          '.euiDataGridRowCell__actionsWrapper--below'
+        ) as HTMLElement;
+        expect(wrapper.style.top).toBe('76px');
+        expect(wrapper.style.left).toBe('10px');
+
+        // Probe observer supplies clipped intersectionRatio (0.75) to watcher
+        const probe =
+          intersectionObserverMock.IntersectionObserver.mock.results[0].value;
+        intersectionObserverMock.triggerCallback(
+          [
+            {
+              ...createMockIntersectionObserverEntry(cellEl, true, currentRect),
+              intersectionRect: { ...currentRect, right: 100, width: 90 },
+              intersectionRatio: 0.75,
+            },
+          ],
+          probe
+        );
+        expect(probe.disconnect).toHaveBeenCalledTimes(1);
+        expect(
+          intersectionObserverMock.IntersectionObserver
+        ).toHaveBeenLastCalledWith(
+          expect.any(Function),
+          expect.objectContaining({
+            root: cellEl.ownerDocument,
+            threshold: expect.any(Number),
+          })
+        );
+        const watcherThreshold =
+          intersectionObserverMock.IntersectionObserver.mock.calls[1][1]
+            ?.threshold;
+        expect(watcherThreshold).toBeLessThan(0.75);
+
+        const watcher =
+          intersectionObserverMock.IntersectionObserver.mock.results[1].value;
+        const rafCallsBeforeMove = rafSpy.mock.calls.length;
+
+        // Initial watcher callback with unchanged rect is ignored
+        intersectionObserverMock.triggerCallback(
+          [createMockIntersectionObserverEntry(cellEl, true, currentRect)],
+          watcher
+        );
+        expect(rafSpy.mock.calls.length).toBe(rafCallsBeforeMove);
+
+        // Shift cell by +12px without scroll/resize events
+        currentRect = { ...currentRect, top: 52, bottom: 88, y: 52 };
+        intersectionObserverMock.triggerCallback(
+          [createMockIntersectionObserverEntry(cellEl, true, currentRect)],
+          watcher
+        );
+        expect(watcher.disconnect).toHaveBeenCalledTimes(1);
+
+        act(() => {
+          jest.runOnlyPendingTimers();
+        });
+        expect(wrapper.style.top).toBe('88px');
+
+        // Unmount cancels pending settle frame and disconnects any active observer
+        const lastRafId = rafSpy.mock.results[rafSpy.mock.results.length - 1]
+          ?.value as number;
+        const rafCallsAtUnmount = rafSpy.mock.calls.length;
+        unmount();
+        expect(cancelRafSpy).toHaveBeenCalledWith(lastRafId);
+
+        act(() => {
+          jest.runAllTimers();
+        });
+        expect(rafSpy.mock.calls.length).toBe(rafCallsAtUnmount);
+      } finally {
+        cellEl.remove();
+        window.IntersectionObserver = originalIntersectionObserver;
+        rafSpy.mockRestore();
+        cancelRafSpy.mockRestore();
+        jest.useRealTimers();
+      }
     });
   });
 });

@@ -69,6 +69,7 @@ export const EuiDataGridCellActions = ({
   const isPortaledBelow = placement === 'below' && Boolean(cellEl);
   const wrapperRef = useRef<HTMLDivElement | null>(null);
   const updatePositionRef = useRef<(() => void) | null>(null);
+  const repositionOnlyRef = useRef<(() => void) | null>(null);
 
   const setWrapperRef = useCallback(
     (node: HTMLDivElement | null) => {
@@ -83,7 +84,6 @@ export const EuiDataGridCellActions = ({
 
   const isHoveredOnly = isHovered && !isFocused && !isPopoverOpen;
   const isHoveredOnlyRef = useRef(isHoveredOnly);
-  isHoveredOnlyRef.current = isHoveredOnly;
   const isClosing =
     isPortaledBelow && Boolean(cellEl?.hasAttribute('data-keyboard-closing'));
   const isMarked =
@@ -105,20 +105,52 @@ export const EuiDataGridCellActions = ({
     ) as HTMLElement | null;
 
     let rafId: number | null = null;
+    let disposed = false;
+    let stableFrames = 0;
+    let prevCellRect: {
+      top: number;
+      right: number;
+      bottom: number;
+      left: number;
+    } | null = null;
+    let positionObserver: IntersectionObserver | undefined;
 
-    const updatePosition = () => {
-      rafId = null;
+    const disconnectPositionObserver = () => {
+      positionObserver?.disconnect();
+      positionObserver = undefined;
+    };
+
+    const updatePosition = (): boolean => {
       const wrapper = wrapperRef.current;
-      if (!wrapper) return;
+      if (!wrapper || disposed) return false;
 
       const cellRect = cellEl.getBoundingClientRect();
       const containerRect = scrollContainer?.getBoundingClientRect();
       const headerRect = headerEl?.getBoundingClientRect();
       const headerBottom = headerRect?.bottom ?? containerRect?.top ?? 0;
 
+      const cellMoved =
+        !prevCellRect ||
+        prevCellRect.top !== cellRect.top ||
+        prevCellRect.right !== cellRect.right ||
+        prevCellRect.bottom !== cellRect.bottom ||
+        prevCellRect.left !== cellRect.left;
+
+      prevCellRect = {
+        top: cellRect.top,
+        right: cellRect.right,
+        bottom: cellRect.bottom,
+        left: cellRect.left,
+      };
+
       const isVisible =
         cellRect.width > 0 &&
         cellRect.height > 0 &&
+        // Hide actions for cells moved fully outside the viewport
+        cellRect.bottom > 0 &&
+        cellRect.top < window.innerHeight &&
+        cellRect.right > 0 &&
+        cellRect.left < window.innerWidth &&
         cellRect.bottom > headerBottom &&
         (containerRect ? cellRect.top < containerRect.bottom : true) &&
         (containerRect
@@ -127,16 +159,29 @@ export const EuiDataGridCellActions = ({
           : true);
 
       if (!isVisible) {
-        wrapper.style.visibility = 'hidden';
-        wrapper.style.pointerEvents = 'none';
-        return;
+        if (wrapper.style.visibility !== 'hidden') {
+          wrapper.style.visibility = 'hidden';
+        }
+        if (wrapper.style.pointerEvents !== 'none') {
+          wrapper.style.pointerEvents = 'none';
+        }
+        return cellMoved;
       }
 
-      if (wrapper.style.top === '') wrapper.style.top = '0px';
-      if (wrapper.style.left === '') wrapper.style.left = '0px';
-      wrapper.style.minWidth = isHoveredOnlyRef.current
+      // Portaled actions inherit direction from the portal location, which can
+      // differ from the cell (e.g. `virtualizationOptions.direction`)
+      const direction = getComputedStyle(cellEl).direction;
+      const isRtl = direction === 'rtl';
+      if (wrapper.style.direction !== direction) {
+        wrapper.style.direction = direction;
+      }
+
+      const desiredMinWidth = isHoveredOnlyRef.current
         ? `${Math.round(cellRect.width * 0.5)}px`
         : '';
+      if (wrapper.style.minWidth !== desiredMinWidth) {
+        wrapper.style.minWidth = desiredMinWidth;
+      }
 
       const wrapperRect = wrapper.getBoundingClientRect();
       const hasLayout = wrapperRect.width > 0 || wrapperRect.height > 0;
@@ -146,7 +191,6 @@ export const EuiDataGridCellActions = ({
       const cbLeft = hasLayout
         ? wrapperRect.left - (parseFloat(wrapper.style.left) || 0)
         : 0;
-      const isRtl = getComputedStyle(cellEl).direction === 'rtl';
 
       const unclampedLeft = isRtl
         ? (containerRect
@@ -156,32 +200,169 @@ export const EuiDataGridCellActions = ({
         ? Math.max(cellRect.left, containerRect.left)
         : cellRect.left;
 
-      const maxViewportLeft = Math.max(
-        0,
-        window.innerWidth - wrapperRect.width
+      const targetLeft = Math.min(
+        Math.max(0, unclampedLeft),
+        Math.max(0, window.innerWidth - wrapperRect.width)
       );
-      const targetLeft = Math.min(Math.max(0, unclampedLeft), maxViewportLeft);
-
-      const maxViewportTop = Math.max(
-        0,
-        window.innerHeight - wrapperRect.height
+      const targetTop = Math.min(
+        cellRect.bottom,
+        Math.max(0, window.innerHeight - wrapperRect.height)
       );
-      const targetTop = Math.min(cellRect.bottom, maxViewportTop);
 
-      wrapper.style.visibility = 'visible';
-      wrapper.style.pointerEvents = '';
-      wrapper.style.top = `${targetTop - cbTop}px`;
-      wrapper.style.left = `${targetLeft - cbLeft}px`;
+      const nextTop = `${targetTop - cbTop}px`;
+      const nextLeft = `${targetLeft - cbLeft}px`;
+
+      if (wrapper.style.visibility !== 'visible') {
+        wrapper.style.visibility = 'visible';
+      }
+      if (wrapper.style.pointerEvents !== '') {
+        wrapper.style.pointerEvents = '';
+      }
+      if (wrapper.style.top !== nextTop) {
+        wrapper.style.top = nextTop;
+      }
+      if (wrapper.style.left !== nextLeft) {
+        wrapper.style.left = nextLeft;
+      }
+
+      return cellMoved;
     };
 
-    const scheduleUpdate = () => {
-      if (rafId == null) {
-        rafId = window.requestAnimationFrame(updatePosition);
+    const observePosition = () => {
+      if (disposed || typeof window.IntersectionObserver === 'undefined') {
+        return;
+      }
+      disconnectPositionObserver();
+
+      const observerRoot = cellEl.ownerDocument;
+
+      // Probe once against the cell's document viewport to capture true clipped
+      // intersectionRect (accounting for intermediate overflow/scroll containers).
+      const probe = new window.IntersectionObserver(
+        (entries) => {
+          if (disposed || positionObserver !== probe || !entries.length) return;
+          const entry = entries[entries.length - 1];
+          probe.disconnect();
+
+          const rect = entry.boundingClientRect;
+          if (
+            prevCellRect &&
+            (rect.top !== prevCellRect.top ||
+              rect.right !== prevCellRect.right ||
+              rect.bottom !== prevCellRect.bottom ||
+              rect.left !== prevCellRect.left)
+          ) {
+            scheduleUpdate();
+            return;
+          }
+
+          const { intersectionRect, intersectionRatio } = entry;
+          const rootBounds = entry.rootBounds ?? {
+            top: 0,
+            left: 0,
+            right: document.documentElement.clientWidth || window.innerWidth,
+            bottom: document.documentElement.clientHeight || window.innerHeight,
+          };
+
+          const options: IntersectionObserverInit =
+            intersectionRatio > 0 &&
+            intersectionRect.width > 0 &&
+            intersectionRect.height > 0
+              ? {
+                  root: observerRoot,
+                  rootMargin: `${-Math.floor(
+                    Math.max(0, intersectionRect.top - rootBounds.top)
+                  )}px ${-Math.floor(
+                    Math.max(0, rootBounds.right - intersectionRect.right)
+                  )}px ${-Math.floor(
+                    Math.max(0, rootBounds.bottom - intersectionRect.bottom)
+                  )}px ${-Math.floor(
+                    Math.max(0, intersectionRect.left - rootBounds.left)
+                  )}px`,
+                  threshold:
+                    intersectionRatio >= 1
+                      ? 1
+                      : Math.max(0, intersectionRatio - 0.0001),
+                }
+              : { root: observerRoot, threshold: 0 };
+
+          let isInitialCallback = true;
+          const watcher = new window.IntersectionObserver((watchEntries) => {
+            if (
+              disposed ||
+              positionObserver !== watcher ||
+              !watchEntries.length
+            ) {
+              return;
+            }
+            const latestRect =
+              watchEntries[watchEntries.length - 1].boundingClientRect;
+            if (
+              isInitialCallback &&
+              latestRect.top === rect.top &&
+              latestRect.right === rect.right &&
+              latestRect.bottom === rect.bottom &&
+              latestRect.left === rect.left
+            ) {
+              isInitialCallback = false;
+              return;
+            }
+            isInitialCallback = false;
+            scheduleUpdate();
+          }, options);
+
+          positionObserver = watcher;
+          watcher.observe(cellEl);
+        },
+        { root: observerRoot }
+      );
+
+      positionObserver = probe;
+      probe.observe(cellEl);
+    };
+
+    const trackPosition = () => {
+      rafId = null;
+      if (disposed) return;
+      if (updatePosition()) {
+        stableFrames = 0;
+        rafId = window.requestAnimationFrame(trackPosition);
+        return;
+      }
+
+      stableFrames += 1;
+      if (stableFrames < 3) {
+        rafId = window.requestAnimationFrame(trackPosition);
+      } else {
+        observePosition();
       }
     };
 
-    updatePositionRef.current = updatePosition;
-    updatePosition();
+    const scheduleUpdate = () => {
+      if (disposed) return;
+      disconnectPositionObserver();
+      stableFrames = 0;
+      if (rafId == null) {
+        rafId = window.requestAnimationFrame(trackPosition);
+      }
+    };
+
+    const syncNow = () => {
+      if (disposed) return;
+      if (rafId != null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+      stableFrames = 0;
+      updatePosition();
+      if (wrapperRef.current) {
+        observePosition();
+      }
+    };
+
+    updatePositionRef.current = syncNow;
+    repositionOnlyRef.current = updatePosition;
+    syncNow();
 
     window.addEventListener('scroll', scheduleUpdate, {
       capture: true,
@@ -211,16 +392,30 @@ export const EuiDataGridCellActions = ({
     }
 
     return () => {
+      disposed = true;
       updatePositionRef.current = null;
+      repositionOnlyRef.current = null;
       if (rafId != null) {
         window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
       window.removeEventListener('scroll', scheduleUpdate, { capture: true });
       window.removeEventListener('resize', scheduleUpdate);
+      disconnectPositionObserver();
       resizeObserver?.disconnect();
       mutationObserver?.disconnect();
     };
   }, [isPortaledBelow, cellEl, colIndex, rowIndex]);
+
+  const prevIsHoveredOnlyRef = useRef(isHoveredOnly);
+  useLayoutEffect(() => {
+    isHoveredOnlyRef.current = isHoveredOnly;
+    if (prevIsHoveredOnlyRef.current === isHoveredOnly) return;
+    prevIsHoveredOnlyRef.current = isHoveredOnly;
+    if (isPortaledBelow) {
+      repositionOnlyRef.current?.();
+    }
+  }, [isPortaledBelow, isHoveredOnly]);
 
   // Note: The cell expand button/expansion popover is *always* rendered if
   // column.cellActions is present (regardless of column.isExpandable).
@@ -331,17 +526,24 @@ export const EuiDataGridCellActions = ({
       {/* The cell expansion popover needs a separate div/ref - otherwise the
           extra popover wrappers mess up the absolute positioning and cause
           animation stuttering on the cell actions */}
-      <div ref={popoverAnchorRef} data-test-subject="cellPopoverAnchor" />
+      {!isPortaledBelow && (
+        <div ref={popoverAnchorRef} data-test-subject="cellPopoverAnchor" />
+      )}
     </div>
   );
 
   if (isPortaledBelow) {
     return (
-      <EuiPortal
-        insert={gridEl ? { sibling: gridEl, position: 'after' } : undefined}
-      >
-        {content}
-      </EuiPortal>
+      <>
+        <div css={styles.euiDataGridRowCell__popoverAnchor}>
+          <div ref={popoverAnchorRef} data-test-subject="cellPopoverAnchor" />
+        </div>
+        <EuiPortal
+          insert={gridEl ? { sibling: gridEl, position: 'after' } : undefined}
+        >
+          {content}
+        </EuiPortal>
+      </>
     );
   }
 

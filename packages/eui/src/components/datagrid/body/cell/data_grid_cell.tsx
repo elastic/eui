@@ -455,6 +455,7 @@ export class EuiDataGridCell extends Component<
       const {
         setPopoverAnchor,
         setPopoverAnchorPosition,
+        setPopoverActionsWrapper,
         setPopoverContent,
         setCellPopoverProps,
       } = this.props.popoverContext;
@@ -462,6 +463,7 @@ export class EuiDataGridCell extends Component<
       // Set popover anchor
       const cellAnchorEl = this.popoverAnchorRef.current!;
       setPopoverAnchor(cellAnchorEl);
+      setPopoverActionsWrapper?.(this.actionsWrapperRef.current);
       // TODO: Potentially switch to `topLeft` based on occlusion with sticky header
       // @see https://github.com/elastic/eui/issues/7828
       setPopoverAnchorPosition('downLeft');
@@ -560,6 +562,9 @@ export class EuiDataGridCell extends Component<
 
   setActionsWrapperRef = (node: HTMLDivElement | null) => {
     this.actionsWrapperRef.current = node;
+    if (this.isPopoverOpen()) {
+      this.props.popoverContext.setPopoverActionsWrapper?.(node);
+    }
   };
 
   onActionsMouseEnter = () => {

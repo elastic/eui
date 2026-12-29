@@ -237,6 +237,7 @@ export interface DataGridCellPopoverContextShape {
   closeCellPopover(): void;
   setPopoverAnchor(anchor: HTMLElement): void;
   setPopoverAnchorPosition(position: 'downLeft' | 'upLeft'): void;
+  setPopoverActionsWrapper?: (wrapper: HTMLElement | null) => void;
   setPopoverContent(content: ReactNode): void;
   setCellPopoverProps: EuiDataGridCellPopoverElementProps['setCellPopoverProps'];
 }

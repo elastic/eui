@@ -53,10 +53,23 @@ export const euiDataGridCellActionsStyles = (euiThemeContext: UseEuiTheme) => {
 
       &.euiDataGridRowCell__actionsWrapper--below {
         position: fixed;
-        ${logicalCSS('left', 'auto')}
+        ${logicalCSS('top', 0)}
         ${logicalCSS('bottom', 'auto')}
+        /* JS positions this wrapper with physical viewport coordinates,
+         * so anchor it physically to avoid stretching in RTL */
+        ${/* eslint-disable-next-line local/css-logical-properties */ ''}
+        left: 0;
+        ${/* eslint-disable-next-line local/css-logical-properties */ ''}
+        right: auto;
         z-index: ${levels.stickyHeader + 1};
       }
+    `,
+
+    euiDataGridRowCell__popoverAnchor: css`
+      position: absolute;
+      ${logicalCSS('top', 0)}
+      ${logicalCSS('left', 0)}
+      pointer-events: none;
     `,
 
     euiDataGridRowCell__actions: css`
