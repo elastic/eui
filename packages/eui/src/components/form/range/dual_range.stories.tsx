@@ -9,7 +9,10 @@
 import React, { useEffect, useState } from 'react';
 import type { Meta, StoryObj } from '@storybook/react-vite';
 
-import { VRT_SELECTORS } from '../../../../.storybook/vrt';
+import { userEvent } from 'storybook/test';
+
+import { within } from '../../../../.storybook/test';
+import { playDecorator, VRT_SELECTORS } from '../../../../.storybook/vrt';
 import {
   enableFunctionToggleControls,
   moveStorybookControlsToCategory,
@@ -221,14 +224,11 @@ export const InputWithPopover: Story = {
       { min: 20, max: 100, color: 'success' },
     ],
   },
-  // Force input popover open via programmatic ref
-  render: function Render(args) {
-    const [ref, setRef] = useState<any>();
-    useEffect(() => {
-      ref?.onInputFocus();
-    }, [ref]);
-    return <EuiDualRange {...args} ref={setRef} />;
-  },
+  play: playDecorator(async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await userEvent.click(canvas.getAllByRole('spinbutton')[0]);
+    await canvas.waitForEuiPopoverVisible();
+  }),
 };
 
 export const HighContrast: Story = {
