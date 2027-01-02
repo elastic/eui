@@ -55,7 +55,7 @@ test.describe('EuiSuperDatePickerObject', () => {
     await datePicker.setQuickRange('Today');
 
     expect(await datePicker.getText()).toBe('Today');
-    expect(await datePicker.quickMenu).not.toBeVisible();
+    await expect(datePicker.quickMenu).not.toBeVisible();
   });
 
   test('setAbsoluteRange types both dates and applies them', async ({
